@@ -1,0 +1,29 @@
+### Suivre un budget et être prévenu avant le dépassement
+
+1. **Configuration > Plugins > FinOps**, onglet **Général** : les champs **Seuil d'alerte par défaut**
+   (80 %) et **Seuil de dépassement par défaut** (100 %) sont proposés à chaque nouveau budget ;
+   **Étiquette du centre de coût** (`cost-center`) sert aux budgets par centre de coût.
+2. Importer un fichier de coûts (données fictives) daté du mois en cours, par exemple dix jours à
+   10 EUR :
+
+   ```csv
+   date,provider,account,service,resource,cost,currency,tags
+   2026-11-01,ovhcloud,projet-demo,Public Cloud,vm-web-01,10,EUR,cost-center=MKT;env=prod
+   2026-11-02,ovhcloud,projet-demo,Public Cloud,vm-web-01,10,EUR,cost-center=MKT;env=prod
+   ```
+
+3. **Gestion > FinOps > Budgets**, **Nouveau budget** : nom, entité, **Portée** (toute l'entité, un
+   fournisseur, un compte, un centre de coût ou une étiquette `clé=valeur`), **Valeur de la portée**
+   (`ovhcloud`, `projet-demo`, `MKT` ou `env=prod`), **Période** (mensuel, trimestriel, annuel),
+   montant et devise. Un **Responsable du budget** reçoit les alertes ; un **Budget GLPI** facultatif
+   relie ce suivi à l'enveloppe de Gestion > Budgets, qui gagne un onglet FinOps.
+4. La liste donne, pour la période en cours, le **consommé**, la **projection** de fin de période (le
+   rythme journalier observé étendu à toute la période) et le **statut** : dans les clous, en
+   risque (projection au-dessus du budget), seuil d'alerte atteint, dépassé. Les cartes **Budgets
+   dépassés** et **Budgets en risque** filtrent la liste ; la page Coûts les reprend.
+5. Les alertes partent par les notifications GLPI : **Configuration > Notifications**, modèle
+   « FinOps - Budget alert » et trois notifications (seuil atteint, dépassé, projection au-dessus),
+   cibles **Administrateur** et **Responsable du budget**. La tâche automatique **budgetalerts**
+   (Configuration > Actions automatiques) vérifie chaque jour ; **Vérifier maintenant** fait de même
+   tout de suite. Une alerte n'est envoyée qu'une fois par budget, par période et par niveau ;
+   l'**Historique des alertes** de la fiche du budget les garde.

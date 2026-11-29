@@ -16,6 +16,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Finops\BudgetMonitor;
 use GlpiPlugin\Finops\CostReport;
 use GlpiPlugin\Finops\Menu;
 
@@ -29,6 +30,9 @@ TemplateRenderer::getInstance()->display('@finops/overview.html.twig', [
     'summary'    => CostReport::summary(),
     'import_url' => Session::haveRight(Menu::RIGHTNAME, CREATE) ? Menu::url(Menu::TAB_IMPORT) : '',
     'resources_url' => Menu::url(Menu::TAB_RESOURCES),
+    // Budgets (issue #9) : dépassés et en risque, sur la période en cours.
+    'budgets'    => BudgetMonitor::summary(),
+    'budgets_url' => Menu::url(Menu::TAB_BUDGETS),
     'config_url' => Session::haveRight('config', UPDATE) ? Menu::url('config') : '',
 ]);
 Html::footer();

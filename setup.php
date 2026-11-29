@@ -16,6 +16,7 @@
  */
 
 use Glpi\Plugin\Hooks;
+use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\CostLine;
 use GlpiPlugin\Finops\Menu;
@@ -47,6 +48,9 @@ function plugin_init_finops(): void
     Plugin::registerClass(Resource::class, ['addtabon' => Resource::ASSET_TYPES]);
     Plugin::registerClass(CostLine::class);
     Plugin::registerClass(CostImport::class);
+    // Budgets (issue #9) : onglet FinOps des budgets natifs de GLPI, et modèle de notification
+    // réglable dans Configuration > Notifications.
+    Plugin::registerClass(CostBudget::class, ['addtabon' => ['Budget'], 'notificationtemplates_types' => true]);
 
     // Charte commune, section 9 : une seule entrée de menu d'usage (Gestion > FinOps, écrans en
     // onglets) et tous les réglages dans la page de configuration du plugin (Configuration > Plugins).

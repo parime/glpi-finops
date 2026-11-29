@@ -1,0 +1,361 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Budgets et alertes de surcoût (issue #9), Gestion > FinOps > Budgets : chiffres clés, liste des
+   budgets avec consommé, projection et statut sur la période en cours, fiche d'un budget (formulaire,
+   historique des alertes), création. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import _self as ui %}
+
+{# Statut d'un budget, en badge de la charte. #}
+{% macro status(status, statuses) %}
+   {% set s = statuses[status] ?? {'label': status, 'kind': 'neutral'} %}
+   {% include '@finops/_badge.html.twig' with {kind: s.kind, label: s.label} %}
+{% endmacro %}
+
+{# Barre de progression du consommé, colorée selon le statut, avec le repère du seuil d'alerte. #}
+{% macro progress(row) %}
+   {% set color = row.status == 'exceeded' ? 'bg-danger' : (row.status in ['warning', 'at_risk'] ? 'bg-warning' : 'bg-success') %}
+   <div class="progress" style="height: 8px; min-width: 120px;" role="progressbar" aria-valuenow="{{ row.ratio }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ __('Consumed (%)', 'finops') }}">
+      <div class="progress-bar {{ color }}" style="width: {{ min(100, row.ratio) }}%"></div>
+   </div>
+   <div class="small text-muted mt-1">
+      {{ row.consumed|number_format(2, '.', ' ') }} / {{ row.amount|number_format(2, '.', ' ') }} {{ row.currency }}
+      <span class="ms-1">({{ row.ratio }} %)</span>
+   </div>
+{% endmacro %}
+
+{# Formulaire d'un budget (création : budget null). Les cases à cocher envoient toujours 0 ou 1. #}
+{% macro form(budget, page_url, entity, scopes, periods, defaults) %}
+   {% import 'components/form/fields_macros.html.twig' as fields %}
+   {% set creation = budget is null %}
+   {% set suffix = creation ? 'new' : budget.id %}
+   <form method="post" action="{{ page_url }}" autocomplete="off">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+      {% if not creation %}<input type="hidden" name="id" value="{{ budget.id }}" />{% endif %}
+      {{ fields.textField('name', creation ? '' : budget.name, __('Name'), {
+         'required': true,
+         'maxlength': 255,
+         'add_field_html': '<div class="form-hint">' ~ __('For example "Production cloud 2026" or "Marketing OVHcloud account".', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.dropdownField('Entity', 'entities_id', creation ? entity : budget.entities_id, __('Entity'), {
+         'add_field_html': '<div class="form-hint">' ~ __('Only the costs imported in this entity count.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.sliderField('is_recursive', creation ? 0 : (budget.is_recursive ? 1 : 0), __('Child entities'), {
+         'add_field_html': '<div class="form-hint">' ~ __('Also count the costs of the child entities.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.dropdownArrayField('scope_type', creation ? 'entity' : budget.scope_type, scopes, __('Scope', 'finops'), {
+         'add_field_html': '<div class="form-hint">' ~ __('What the budget covers: every cost of the entity, one provider, one account, one cost center (tag %s) or any tag written key=value.', 'finops')|format(defaults.cost_center_tag)|e ~ '</div>',
+      }) }}
+      {{ fields.textField('scope_value', creation ? '' : budget.scope_value, __('Scope value', 'finops'), {
+         'maxlength': 255,
+         'add_field_html': '<div class="form-hint">' ~ __('Provider, account or cost center exactly as written in the cost lines (for example ovhcloud, 123456789012, CC-MKT), or key=value for a tag (env=prod). Leave empty for the whole entity.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.dropdownArrayField('period', creation ? 'month' : budget.period, periods, __('Period', 'finops'), {
+         'add_field_html': '<div class="form-hint">' ~ __('The amount applies to each calendar month, quarter or year.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.numberField('amount', creation ? '' : budget.amount, __('Budget amount', 'finops'), {
+         'required': true,
+         'min': 0.01,
+         'step': 0.01,
+      }) }}
+      {{ fields.textField('currency', creation ? defaults.currency : budget.currency, __('Currency', 'finops'), {
+         'maxlength': 3,
+         'add_field_html': '<div class="form-hint">' ~ __('ISO 4217 code. Only the cost lines in this currency are counted: amounts are never converted.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.numberField('warning_threshold', creation ? defaults.warning : budget.warning_threshold, __('Warning threshold (%)', 'finops'), {
+         'min': 1,
+         'max': 500,
+         'step': 1,
+         'add_field_html': '<div class="form-hint">' ~ __('First alert when the consumed amount reaches this share of the budget.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.numberField('critical_threshold', creation ? defaults.critical : budget.critical_threshold, __('Exceeded threshold (%)', 'finops'), {
+         'min': 1,
+         'max': 500,
+         'step': 1,
+         'add_field_html': '<div class="form-hint">' ~ __('The budget is reported as exceeded from this share (100 % by default).', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.sliderField('alert_projection', creation ? 1 : (budget.alert_projection ? 1 : 0), __('Alert when the projection is above the budget', 'finops'), {
+         'add_field_html': '<div class="form-hint">' ~ __('The projection extends the current daily rate to the end of the period.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.dropdownField('User', 'users_id', creation ? 0 : budget.users_id, __('Budget owner', 'finops'), {
+         'right': 'all',
+         'add_field_html': '<div class="form-hint">' ~ __('Receives the alerts (target "Budget owner" of the GLPI notification).', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.dropdownField('Budget', 'budgets_id', creation ? 0 : budget.budgets_id, __('GLPI budget', 'finops'), {
+         'entity': creation ? entity : budget.entities_id,
+         'add_field_html': '<div class="form-hint">' ~ __('Optional: the GLPI budget (Management > Budgets) this cloud budget belongs to. It gets a FinOps tab.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.sliderField('is_active', creation ? 1 : (budget.is_active ? 1 : 0), __('Active')) }}
+      {{ fields.textareaField('comment', creation ? '' : budget.comment, __('Comments'), {'rows': 2}) }}
+      <button type="submit" name="{{ creation ? 'add' : 'update' }}" value="1" class="btn btn-primary">
+         <i class="ti ti-device-floppy me-1"></i>{{ creation ? __('Add') : __('Save') }}
+      </button>
+   </form>
+{% endmacro %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'budgets',
+      purpose: __('Budgets by month, quarter or year for an entity, a provider, an account, a cost center or a tag, compared with the imported costs: consumed, projection at the end of the period and alerts.', 'finops'),
+      expected: __('Create a budget per team or per provider, then watch the exceeded or at-risk budgets; alerts are sent by the GLPI notifications (template in Setup > Notifications).', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   {# Chiffres clés et actions. #}
+   <div class="row row-cards mb-3">
+      <div class="col-sm-6 col-lg-3">
+         <a class="card card-sm card-link" href="{{ page_url }}">
+            <div class="card-body d-flex align-items-center">
+               <span class="bg-blue-lt avatar me-3"><i class="ti ti-wallet"></i></span>
+               <div>
+                  <div class="fw-bold">{{ summary.total }}</div>
+                  <div class="text-muted small">{{ __('Active budgets', 'finops') }}</div>
+               </div>
+            </div>
+         </a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+         <a class="card card-sm card-link" href="{{ page_url }}?status=exceeded">
+            <div class="card-body d-flex align-items-center">
+               <span class="{{ summary.exceeded > 0 ? 'bg-red-lt' : 'bg-green-lt' }} avatar me-3">
+                  <i class="ti {{ summary.exceeded > 0 ? 'ti-alert-octagon' : 'ti-circle-check' }}"></i>
+               </span>
+               <div>
+                  <div class="fw-bold">{{ summary.exceeded }}</div>
+                  <div class="text-muted small">{{ __('Exceeded budgets', 'finops') }}</div>
+               </div>
+            </div>
+         </a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+         <a class="card card-sm card-link" href="{{ page_url }}?status=risk">
+            <div class="card-body d-flex align-items-center">
+               <span class="{{ summary.at_risk > 0 ? 'bg-orange-lt' : 'bg-green-lt' }} avatar me-3">
+                  <i class="ti {{ summary.at_risk > 0 ? 'ti-alert-triangle' : 'ti-circle-check' }}"></i>
+               </span>
+               <div>
+                  <div class="fw-bold">{{ summary.at_risk }}</div>
+                  <div class="text-muted small">{{ __('Budgets at risk', 'finops') }}</div>
+               </div>
+            </div>
+         </a>
+      </div>
+      <div class="col-sm-6 col-lg-3 d-flex align-items-center gap-2">
+         {% if can_manage %}
+            <a href="{{ page_url }}?new=1" class="btn btn-primary">
+               <i class="ti ti-plus me-1"></i>{{ __('New budget', 'finops') }}
+            </a>
+            <form method="post" action="{{ page_url }}" class="d-inline">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+               <button type="submit" name="check" value="1" class="btn btn-outline-secondary" title="{{ __('Compares every budget with the imported costs and sends the alerts not sent yet for this period.', 'finops') }}">
+                  <i class="ti ti-bell-ringing me-1"></i>{{ __('Check now', 'finops') }}
+               </button>
+            </form>
+         {% endif %}
+      </div>
+   </div>
+
+   {# Création. #}
+   {% if creating %}
+      <div class="card mb-3" style="max-width: 1100px;">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-plus me-2"></i>{{ __('New budget', 'finops') }}</h3>
+            <div class="card-actions"><a href="{{ page_url }}" class="btn btn-sm btn-ghost-secondary">{{ __('Cancel') }}</a></div>
+         </div>
+         <div class="card-body">
+            {{ ui.form(null, page_url, entity, scopes, periods, defaults) }}
+         </div>
+      </div>
+   {% endif %}
+
+   {# Fiche du budget choisi : évaluation, formulaire, historique des alertes. #}
+   {% if selected %}
+      <div class="card mb-3" style="max-width: 1100px;">
+         <div class="card-header">
+            <h3 class="card-title">
+               <i class="ti ti-wallet me-2"></i>{{ selected.name }}
+               <span class="ms-2">{{ ui.status(selected.status, statuses) }}</span>
+               {% if not selected.is_active %}
+                  <span class="ms-1">{% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Inactive', 'finops')} %}</span>
+               {% endif %}
+            </h3>
+            <div class="card-actions"><a href="{{ page_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-x me-1"></i>{{ __('Close') }}</a></div>
+         </div>
+         <div class="card-body">
+            <div class="row mb-3">
+               <div class="col-md-6">
+                  <dl class="row mb-0">
+                     <dt class="col-5">{{ __('Scope', 'finops') }}</dt>
+                     <dd class="col-7">{{ selected.scope_label }}{% if selected.scope_value %} <code>{{ selected.scope_value }}</code>{% endif %}</dd>
+                     <dt class="col-5">{{ __('Entity') }}</dt>
+                     <dd class="col-7">{{ selected.entity }}{% if selected.is_recursive %} <span class="text-muted small">({{ __('Child entities') }})</span>{% endif %}</dd>
+                     <dt class="col-5">{{ __('Current period', 'finops') }}</dt>
+                     <dd class="col-7">{{ selected.period_label }} <code>{{ selected.period_key }}</code> <span class="text-muted small">{{ selected.period_start }} / {{ selected.period_end }}</span></dd>
+                     <dt class="col-5">{{ __('Budget owner', 'finops') }}</dt>
+                     <dd class="col-7">
+                        {% if selected.owner %}{% if selected.owner.url %}<a href="{{ selected.owner.url }}">{{ selected.owner.name }}</a>{% else %}{{ selected.owner.name }}{% endif %}{% else %}<span class="text-muted">-</span>{% endif %}
+                     </dd>
+                     <dt class="col-5">{{ __('GLPI budget', 'finops') }}</dt>
+                     <dd class="col-7">
+                        {% if selected.core_budget %}{% if selected.core_budget.url %}<a href="{{ selected.core_budget.url }}"><i class="ti ti-calculator me-1"></i>{{ selected.core_budget.name }}</a>{% else %}{{ selected.core_budget.name }}{% endif %}{% else %}<span class="text-muted">-</span>{% endif %}
+                     </dd>
+                  </dl>
+               </div>
+               <div class="col-md-6">
+                  {{ ui.progress(selected) }}
+                  <dl class="row mb-0 mt-2">
+                     <dt class="col-6">{{ __('Remaining', 'finops') }}</dt>
+                     <dd class="col-6 {{ selected.remaining < 0 ? 'text-danger fw-bold' : '' }}">{{ selected.remaining|number_format(2, '.', ' ') }} {{ selected.currency }}</dd>
+                     <dt class="col-6">{{ __('Projection at the end of the period', 'finops') }}</dt>
+                     <dd class="col-6 {{ selected.projected is not null and selected.projected > selected.amount ? 'text-warning fw-bold' : '' }}">
+                        {{ selected.projected is null ? '-' : selected.projected|number_format(2, '.', ' ') ~ ' ' ~ selected.currency }}
+                     </dd>
+                     <dt class="col-6">{{ __('Last cost day', 'finops') }}</dt>
+                     <dd class="col-6">{{ selected.last_date ?: '-' }}</dd>
+                     <dt class="col-6">{{ __('Thresholds', 'finops') }}</dt>
+                     <dd class="col-6">{{ selected.warning_threshold }} % / {{ selected.critical_threshold }} %{% if selected.alert_projection %} <span class="text-muted small">+ {{ __('projection', 'finops') }}</span>{% endif %}</dd>
+                     <dt class="col-6">{{ __('Last check', 'finops') }}</dt>
+                     <dd class="col-6">{{ selected.last_check ? selected.last_check|date('Y-m-d H:i') : __('Never', 'finops') }}</dd>
+                  </dl>
+               </div>
+            </div>
+            {% if selected.comment %}<p class="text-muted">{{ selected.comment|nl2br }}</p>{% endif %}
+
+            <h4 class="mt-3"><i class="ti ti-history me-1"></i>{{ __('Alert history', 'finops') }}</h4>
+            {% if history is empty %}
+               <p class="text-muted">{{ __('No alert sent yet for this budget.', 'finops') }}</p>
+            {% else %}
+               <div class="table-responsive">
+                  <table class="table table-sm table-vcenter">
+                     <thead>
+                        <tr>
+                           <th>{{ __('Date') }}</th>
+                           <th>{{ __('Period', 'finops') }}</th>
+                           <th>{{ __('Alert', 'finops') }}</th>
+                           <th class="text-end">{{ __('Consumed', 'finops') }}</th>
+                           <th class="text-end">{{ __('Projection', 'finops') }}</th>
+                           <th class="text-end">{{ __('Budget amount', 'finops') }}</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        {% for alert in history %}
+                           <tr>
+                              <td>{{ alert.date|date('Y-m-d H:i') }}</td>
+                              <td><code>{{ alert.period_key }}</code></td>
+                              <td>
+                                 {% set kind = alert.level == 'exceeded' ? 'danger' : 'warning' %}
+                                 {% include '@finops/_badge.html.twig' with {kind: kind, label: levels[alert.level] ?? alert.level} %}
+                              </td>
+                              <td class="text-end">{{ alert.consumed|number_format(2, '.', ' ') }} {{ alert.currency }} ({{ alert.ratio }} %)</td>
+                              <td class="text-end">{{ alert.projected|number_format(2, '.', ' ') }} {{ alert.currency }}</td>
+                              <td class="text-end">{{ alert.amount|number_format(2, '.', ' ') }} {{ alert.currency }}</td>
+                           </tr>
+                        {% endfor %}
+                     </tbody>
+                  </table>
+               </div>
+            {% endif %}
+
+            {% if can_manage %}
+               <h4 class="mt-3"><i class="ti ti-edit me-1"></i>{{ __('Edit the budget', 'finops') }}</h4>
+               {{ ui.form(selected, page_url, entity, scopes, periods, defaults) }}
+            {% endif %}
+         </div>
+         {% if can_purge %}
+            <div class="card-footer">
+               <form method="post" action="{{ page_url }}" onsubmit="return confirm('{{ __('Delete this budget and its alert history?', 'finops')|e('js') }}');">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                  <input type="hidden" name="id" value="{{ selected.id }}" />
+                  <button type="submit" name="purge" value="1" class="btn btn-outline-danger">
+                     <i class="ti ti-trash me-1"></i>{{ __('Delete the budget', 'finops') }}
+                  </button>
+               </form>
+            </div>
+         {% endif %}
+      </div>
+   {% endif %}
+
+   {# Liste des budgets. #}
+   <div class="card">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-list me-2"></i>{{ __('Budgets', 'finops') }}</h3>
+         {% if status %}
+            <div class="card-actions">
+               <a href="{{ page_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-filter-off me-1"></i>{{ __('Show all budgets', 'finops') }}</a>
+            </div>
+         {% endif %}
+      </div>
+      {% if rows is empty %}
+         <div class="card-body">
+            <div class="empty">
+               <div class="empty-icon"><i class="ti ti-wallet"></i></div>
+               <p class="empty-title">{{ status ? __('No budget in this state', 'finops') : __('No budget yet', 'finops') }}</p>
+               <p class="empty-subtitle text-muted">
+                  {{ __('A budget compares a monthly, quarterly or yearly amount with the costs imported for an entity, a provider, an account, a cost center or a tag.', 'finops') }}
+               </p>
+               {% if can_manage and not status %}
+                  <div class="empty-action">
+                     <a href="{{ page_url }}?new=1" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('New budget', 'finops') }}</a>
+                  </div>
+               {% elseif not can_manage and not status %}
+                  <p class="small text-muted">{{ __('Budgets are created by a user allowed to manage them (right "Link resources to assets, manage budgets").', 'finops') }}</p>
+               {% endif %}
+            </div>
+         </div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table table-striped">
+               <thead>
+                  <tr>
+                     <th>{{ __('Name') }}</th>
+                     <th>{{ __('Scope', 'finops') }}</th>
+                     <th>{{ __('Current period', 'finops') }}</th>
+                     <th>{{ __('Consumed', 'finops') }}</th>
+                     <th class="text-end">{{ __('Projection', 'finops') }}</th>
+                     <th>{{ __('Status', 'finops') }}</th>
+                     <th>{{ __('Budget owner', 'finops') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in rows %}
+                     <tr class="{{ not row.is_active ? 'text-muted' : '' }}">
+                        <td>
+                           <a href="{{ row.url }}"><i class="ti ti-wallet me-1"></i>{{ row.name }}</a>
+                           {% if not row.is_active %}<span class="ms-1">{% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Inactive', 'finops')} %}</span>{% endif %}
+                           <div class="small text-muted">{{ row.entity }}{% if row.core_budget %} <i class="ti ti-calculator ms-1"></i> {{ row.core_budget.name }}{% endif %}</div>
+                        </td>
+                        <td>{{ row.scope_label }}{% if row.scope_value %}<div><code>{{ row.scope_value }}</code></div>{% endif %}</td>
+                        <td>{{ row.period_label }}<div><code>{{ row.period_key }}</code></div></td>
+                        <td>{{ ui.progress(row) }}</td>
+                        <td class="text-end {{ row.projected is not null and row.projected > row.amount ? 'text-warning fw-bold' : '' }}">
+                           {{ row.projected is null ? '-' : row.projected|number_format(2, '.', ' ') ~ ' ' ~ row.currency }}
+                        </td>
+                        <td>{{ ui.status(row.status, statuses) }}</td>
+                        <td>{% if row.owner %}{{ row.owner.name }}{% else %}<span class="text-muted">-</span>{% endif %}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+   <p class="small text-muted mt-2">
+      <i class="ti ti-info-circle me-1"></i>
+      {{ __('The projection extends the daily rate observed since the start of the period, up to the last day with costs, to the whole period. Only the cost lines in the budget currency are counted.', 'finops') }}
+      {% if import_url %}<a href="{{ import_url }}" class="ms-1">{{ __('Import a cost file', 'finops') }}</a>{% endif %}
+   </p>
+</div>

@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Tests\Integration;
 
+use GlpiPlugin\Finops\BudgetMath;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\Install\FeatureTables;
 use GlpiPlugin\Finops\Install\FeatureTablesRegistry;
@@ -68,6 +69,9 @@ final class InstallerTest extends TestCase
                 'mandatory_tags'   => $before['mandatory_tags'],
                 'owner_tag'        => $before['owner_tag'],
                 'match_rules'      => $before['match_rules'],
+                'budget_warning'   => $before['budget_warning'],
+                'budget_critical'  => $before['budget_critical'],
+                'cost_center_tag'  => $before['cost_center_tag'],
             ], $saved);
             $this->assertSame(Config::MAX_UPLOAD_MB * 1024 * 1024, Config::maxUploadBytes());
 
@@ -82,6 +86,16 @@ final class InstallerTest extends TestCase
 ", 'owner_tag' => 'owner, team']);
             $this->assertSame('env, team', $saved['mandatory_tags']);
             $this->assertSame('owner', $saved['owner_tag']);
+
+            // Budgets (issue #9) : seuils bornés, étiquette du centre de coût nettoyée.
+            $saved = Config::save(['budget_warning' => '75', 'budget_critical' => '9999',
+                'cost_center_tag' => ' CostCenter, other ']);
+            $this->assertSame('75', $saved['budget_warning']);
+            $this->assertSame((string) BudgetMath::MAX_THRESHOLD, $saved['budget_critical']);
+            $this->assertSame('CostCenter', $saved['cost_center_tag']);
+            $saved = Config::save(['budget_warning' => 'abc', 'cost_center_tag' => '']);
+            $this->assertSame(Config::DEFAULTS['budget_warning'], $saved['budget_warning']);
+            $this->assertSame(Config::DEFAULTS['cost_center_tag'], $saved['cost_center_tag']);
         } finally {
             Config::save($before);
         }
