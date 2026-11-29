@@ -26,9 +26,14 @@ use NotificationTarget;
  * budget dépassé, projection au-dessus du budget), déclenchés par BudgetMonitor. Modèle et
  * destinataires réglables dans Configuration > Notifications ; cible propre « Responsable du
  * budget » en plus de celles du cœur.
+ *
+ * @extends NotificationTarget<CostBudget>
  */
 class NotificationTargetCostBudget extends NotificationTarget
 {
+    /** Cible propre au plugin (hors de la plage du cœur) : le responsable du budget (champ users_id). */
+    public const TARGET_OWNER = 9001;
+
     /**
      * @return array<string, string>
      */
@@ -47,7 +52,7 @@ class NotificationTargetCostBudget extends NotificationTarget
      */
     public function addAdditionalTargets($event = '')
     {
-        $this->addTarget(BudgetMonitor::TARGET_OWNER, __('Budget owner', 'finops'));
+        $this->addTarget(self::TARGET_OWNER, __('Budget owner', 'finops'));
     }
 
     /**
@@ -56,7 +61,7 @@ class NotificationTargetCostBudget extends NotificationTarget
      */
     public function addSpecificTargets($data, $options)
     {
-        if ((int) ($data['items_id'] ?? 0) === BudgetMonitor::TARGET_OWNER) {
+        if ((int) ($data['items_id'] ?? 0) === self::TARGET_OWNER) {
             $this->addUserByField('users_id', true);
         }
     }
@@ -67,7 +72,10 @@ class NotificationTargetCostBudget extends NotificationTarget
      */
     public function addDataForTemplate($event, $options = [])
     {
-        $fields = $this->obj->fields;
+        $fields = $this->obj instanceof CostBudget ? $this->obj->fields : [];
+        if ($fields === []) {
+            return;
+        }
         $evaluation = is_array($options['evaluation'] ?? null)
             ? $options['evaluation']
             : BudgetMonitor::evaluate($fields);

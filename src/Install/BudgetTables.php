@@ -23,6 +23,7 @@ use CronTask;
 use GlpiPlugin\Finops\BudgetAlert;
 use GlpiPlugin\Finops\BudgetMonitor;
 use GlpiPlugin\Finops\CostBudget;
+use GlpiPlugin\Finops\NotificationTargetCostBudget;
 use Migration;
 use Notification;
 use Notification_NotificationTemplate;
@@ -156,7 +157,7 @@ final class BudgetTables implements FeatureTables
                 'mode'                     => Notification_NotificationTemplate::MODE_MAIL,
                 'notificationtemplates_id' => $templateId,
             ]);
-            foreach ([Notification::GLOBAL_ADMINISTRATOR, BudgetMonitor::TARGET_OWNER] as $target) {
+            foreach ([Notification::GLOBAL_ADMINISTRATOR, NotificationTargetCostBudget::TARGET_OWNER] as $target) {
                 (new NotificationTarget())->add([
                     'items_id'         => $target,
                     'type'             => Notification::USER_TYPE,

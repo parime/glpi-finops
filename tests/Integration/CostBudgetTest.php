@@ -128,10 +128,11 @@ final class CostBudgetTest extends TestCase
     private function budget(array $input): int
     {
         $budget = new CostBudget();
-        $id = (int) $budget->add([
+        // Les valeurs données l'emportent sur celles par défaut.
+        $id = (int) $budget->add($input + [
             'entities_id' => $this->parent, 'name' => 'Test ' . bin2hex(random_bytes(3)), 'period' => 'month',
             'currency' => 'EUR', 'scope_type' => 'provider', 'scope_value' => self::PROVIDER,
-        ] + $input);
+        ]);
         $this->assertGreaterThan(0, $id);
         $this->budgets[] = $id;
 
@@ -332,12 +333,11 @@ final class CostBudgetTest extends TestCase
         $this->assertSame('465.00', $target->data['##budget.projected##']);
         $this->assertSame('2026-03', $target->data['##budget.period##']);
         $this->assertStringContainsString('front/budget.php?id=' . $id, $target->data['##budget.url##']);
-        // Cible « Responsable du budget » : l'utilisateur du champ users_id (ajouté s'il a une
-        // adresse de courriel et accepte les notifications).
-        $target->addSpecificTargets(['items_id' => BudgetMonitor::TARGET_OWNER, 'type' => Notification::USER_TYPE], []);
+        // Cible « Responsable du budget » proposée dans Configuration > Notifications (l'ajout du
+        // destinataire lui-même passe par le moteur de notification du cœur).
         $target->addAdditionalTargets(BudgetMonitor::EVENT_EXCEEDED);
         $this->assertArrayHasKey(
-            Notification::USER_TYPE . '_' . BudgetMonitor::TARGET_OWNER,
+            Notification::USER_TYPE . '_' . NotificationTargetCostBudget::TARGET_OWNER,
             $target->notification_targets
         );
     }

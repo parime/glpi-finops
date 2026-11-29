@@ -40,9 +40,6 @@ final class BudgetMonitor
     public const EVENT_PROJECTION = 'budget_projection';
     public const EVENTS = [self::EVENT_WARNING, self::EVENT_EXCEEDED, self::EVENT_PROJECTION];
 
-    /** Cible de notification propre au plugin (hors de la plage du cœur) : le responsable du budget. */
-    public const TARGET_OWNER = 9001;
-
     /**
      * Nom d'un événement, pour Configuration > Notifications.
      */
