@@ -25,10 +25,10 @@ $out['budget'] = $insert('costbudgets', [
     'entities_id' => $ids['a'], 'name' => $canary, 'scope_type' => 'provider', 'scope_value' => $canary,
     'period' => 'month', 'amount' => '10.0000', 'currency' => 'EUR', 'warning_threshold' => 80,
     'critical_threshold' => 100, 'alert_projection' => 1, 'is_active' => 1, 'comment' => $canary,
-    'last_status' => $canary, 'date_creation' => date('Y-m-d H:i:s'),
+    'last_status' => 'exceeded', 'date_creation' => date('Y-m-d H:i:s'),
 ]);
 $insert('budgetalerts', [
     'plugin_finops_costbudgets_id' => $out['budget'], 'entities_id' => $ids['a'], 'period_key' => date('Y-m'),
-    'level' => $canary, 'amount' => '10.0000', 'consumed' => '42.5000', 'projected' => '60.0000', 'ratio' => 425,
+    'level' => 'warning', 'amount' => '10.0000', 'consumed' => '42.5000', 'projected' => '60.0000', 'ratio' => 425,
     'currency' => 'EUR', 'date_creation' => date('Y-m-d H:i:s'),
 ]);
