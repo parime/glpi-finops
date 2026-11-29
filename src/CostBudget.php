@@ -268,7 +268,7 @@ class CostBudget extends RecordBase
         return false;
     }
 
-    public function post_purgeItem()
+    public function cleanDBonPurge()
     {
         global $DB;
 
