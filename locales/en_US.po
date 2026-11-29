@@ -1078,7 +1078,6 @@ msgstr "Compares every budget with the imported costs and sends the alerts not s
 msgid "Consumed"
 msgstr "Consumed"
 
-#, php-format
 msgid "Consumed (%)"
 msgstr "Consumed (%)"
 
@@ -1094,11 +1093,9 @@ msgstr "Create a budget per team or per provider, then watch the exceeded or at-
 msgid "Current period"
 msgstr "Current period"
 
-#, php-format
 msgid "Default exceeded threshold (%)"
 msgstr "Default exceeded threshold (%)"
 
-#, php-format
 msgid "Default warning threshold (%)"
 msgstr "Default warning threshold (%)"
 
@@ -1120,7 +1117,6 @@ msgstr "Exceeded"
 msgid "Exceeded budgets"
 msgstr "Exceeded budgets"
 
-#, php-format
 msgid "Exceeded threshold (%)"
 msgstr "Exceeded threshold (%)"
 
@@ -1241,9 +1237,8 @@ msgstr "Tag whose value is the cost center of a resource, used by the budgets wi
 msgid "The amount applies to each calendar month, quarter or year."
 msgstr "The amount applies to each calendar month, quarter or year."
 
-#, php-format
-msgid "The budget is reported as exceeded from this share (100 % by default)."
-msgstr "The budget is reported as exceeded from this share (100 % by default)."
+msgid "The budget is reported as exceeded from this share (by default 100 %)."
+msgstr "The budget is reported as exceeded from this share (by default 100 %)."
 
 msgid "The projection extends the current daily rate to the end of the period."
 msgstr "The projection extends the current daily rate to the end of the period."
@@ -1254,7 +1249,6 @@ msgstr "The projection extends the daily rate observed since the start of the pe
 msgid "Thresholds"
 msgstr "Thresholds"
 
-#, php-format
 msgid "Warning threshold (%)"
 msgstr "Warning threshold (%)"
 

@@ -85,7 +85,7 @@
          'min': 1,
          'max': 500,
          'step': 1,
-         'add_field_html': '<div class="form-hint">' ~ __('The budget is reported as exceeded from this share (100 % by default).', 'finops')|e ~ '</div>',
+         'add_field_html': '<div class="form-hint">' ~ __('The budget is reported as exceeded from this share (by default 100 %).', 'finops')|e ~ '</div>',
       }) }}
       {{ fields.sliderField('alert_projection', creation ? 1 : (budget.alert_projection ? 1 : 0), __('Alert when the projection is above the budget', 'finops'), {
          'add_field_html': '<div class="form-hint">' ~ __('The projection extends the current daily rate to the end of the period.', 'finops')|e ~ '</div>',

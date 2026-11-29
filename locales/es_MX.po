@@ -1078,7 +1078,6 @@ msgstr "Compara cada presupuesto con los costes importados y envía las alertas 
 msgid "Consumed"
 msgstr "Consumido"
 
-#, php-format
 msgid "Consumed (%)"
 msgstr "Consumido (%)"
 
@@ -1094,11 +1093,9 @@ msgstr "Cree un presupuesto por equipo o por proveedor y vigile los presupuestos
 msgid "Current period"
 msgstr "Periodo en curso"
 
-#, php-format
 msgid "Default exceeded threshold (%)"
 msgstr "Umbral de superación por defecto (%)"
 
-#, php-format
 msgid "Default warning threshold (%)"
 msgstr "Umbral de alerta por defecto (%)"
 
@@ -1120,7 +1117,6 @@ msgstr "Superado"
 msgid "Exceeded budgets"
 msgstr "Presupuestos superados"
 
-#, php-format
 msgid "Exceeded threshold (%)"
 msgstr "Umbral de superación (%)"
 
@@ -1241,9 +1237,8 @@ msgstr "Etiqueta cuyo valor es el centro de coste de un recurso, usada por los p
 msgid "The amount applies to each calendar month, quarter or year."
 msgstr "El importe se aplica a cada mes, trimestre o año natural."
 
-#, php-format
-msgid "The budget is reported as exceeded from this share (100 % by default)."
-msgstr "El presupuesto se señala como superado a partir de esta parte (100 % por defecto)."
+msgid "The budget is reported as exceeded from this share (by default 100 %)."
+msgstr "El presupuesto se señala como superado a partir de esta parte (por defecto 100 %)."
 
 msgid "The projection extends the current daily rate to the end of the period."
 msgstr "La proyección prolonga el ritmo diario actual hasta el final del periodo."
@@ -1254,7 +1249,6 @@ msgstr "La proyección extiende a todo el periodo el ritmo diario observado desd
 msgid "Thresholds"
 msgstr "Umbrales"
 
-#, php-format
 msgid "Warning threshold (%)"
 msgstr "Umbral de alerta (%)"
 

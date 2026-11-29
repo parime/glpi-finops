@@ -1078,7 +1078,6 @@ msgstr "Confronta ogni budget con i costi importati e invia gli avvisi non ancor
 msgid "Consumed"
 msgstr "Consumato"
 
-#, php-format
 msgid "Consumed (%)"
 msgstr "Consumato (%)"
 
@@ -1094,11 +1093,9 @@ msgstr "Crea un budget per team o per fornitore, poi controlla i budget superati
 msgid "Current period"
 msgstr "Periodo in corso"
 
-#, php-format
 msgid "Default exceeded threshold (%)"
 msgstr "Soglia di superamento predefinita (%)"
 
-#, php-format
 msgid "Default warning threshold (%)"
 msgstr "Soglia di avviso predefinita (%)"
 
@@ -1120,7 +1117,6 @@ msgstr "Superato"
 msgid "Exceeded budgets"
 msgstr "Budget superati"
 
-#, php-format
 msgid "Exceeded threshold (%)"
 msgstr "Soglia di superamento (%)"
 
@@ -1241,9 +1237,8 @@ msgstr "Tag il cui valore è il centro di costo di una risorsa, usato dai budget
 msgid "The amount applies to each calendar month, quarter or year."
 msgstr "L'importo vale per ogni mese, trimestre o anno di calendario."
 
-#, php-format
-msgid "The budget is reported as exceeded from this share (100 % by default)."
-msgstr "Il budget è segnalato come superato da questa quota (100 % per impostazione predefinita)."
+msgid "The budget is reported as exceeded from this share (by default 100 %)."
+msgstr "Il budget è segnalato come superato da questa quota (per impostazione predefinita 100 %)."
 
 msgid "The projection extends the current daily rate to the end of the period."
 msgstr "La proiezione estende il ritmo giornaliero attuale fino alla fine del periodo."
@@ -1254,7 +1249,6 @@ msgstr "La proiezione estende all'intero periodo il ritmo giornaliero osservato 
 msgid "Thresholds"
 msgstr "Soglie"
 
-#, php-format
 msgid "Warning threshold (%)"
 msgstr "Soglia di avviso (%)"
 

@@ -1152,8 +1152,7 @@ msgid "The amount applies to each calendar month, quarter or year."
 msgstr ""
 
 #: templates/budgets.html.twig
-#, php-format
-msgid "The budget is reported as exceeded from this share (100 % by default)."
+msgid "The budget is reported as exceeded from this share (by default 100 %)."
 msgstr ""
 
 #: templates/budgets.html.twig

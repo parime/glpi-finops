@@ -1083,7 +1083,6 @@ msgstr "Porównuje każdy budżet z zaimportowanymi kosztami i wysyła alerty je
 msgid "Consumed"
 msgstr "Zużyto"
 
-#, php-format
 msgid "Consumed (%)"
 msgstr "Zużyto (%)"
 
@@ -1099,11 +1098,9 @@ msgstr "Utwórz budżet dla zespołu lub dostawcy, a potem obserwuj budżety prz
 msgid "Current period"
 msgstr "Bieżący okres"
 
-#, php-format
 msgid "Default exceeded threshold (%)"
 msgstr "Domyślny próg przekroczenia (%)"
 
-#, php-format
 msgid "Default warning threshold (%)"
 msgstr "Domyślny próg ostrzegawczy (%)"
 
@@ -1125,7 +1122,6 @@ msgstr "Przekroczony"
 msgid "Exceeded budgets"
 msgstr "Budżety przekroczone"
 
-#, php-format
 msgid "Exceeded threshold (%)"
 msgstr "Próg przekroczenia (%)"
 
@@ -1246,8 +1242,7 @@ msgstr "Tag, którego wartością jest centrum kosztów zasobu, używany przez b
 msgid "The amount applies to each calendar month, quarter or year."
 msgstr "Kwota dotyczy każdego miesiąca, kwartału lub roku kalendarzowego."
 
-#, php-format
-msgid "The budget is reported as exceeded from this share (100 % by default)."
+msgid "The budget is reported as exceeded from this share (by default 100 %)."
 msgstr "Od tej części budżet jest zgłaszany jako przekroczony (domyślnie 100 %)."
 
 msgid "The projection extends the current daily rate to the end of the period."
@@ -1259,7 +1254,6 @@ msgstr "Prognoza rozciąga na cały okres dzienne tempo obserwowane od jego pocz
 msgid "Thresholds"
 msgstr "Progi"
 
-#, php-format
 msgid "Warning threshold (%)"
 msgstr "Próg ostrzegawczy (%)"
 
