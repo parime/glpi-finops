@@ -1,0 +1,27 @@
+### Follow a budget and be warned before it is exceeded
+
+1. **Setup > Plugins > FinOps**, **General** tab: the **Default warning threshold** (80 %) and
+   **Default exceeded threshold** (100 %) fields are proposed for every new budget; the **Cost center
+   tag** (`cost-center`) is used by the budgets with a cost center scope.
+2. Import a cost file (fictitious data) dated in the current month, for example ten days at 10 EUR:
+
+   ```csv
+   date,provider,account,service,resource,cost,currency,tags
+   2026-11-01,ovhcloud,projet-demo,Public Cloud,vm-web-01,10,EUR,cost-center=MKT;env=prod
+   2026-11-02,ovhcloud,projet-demo,Public Cloud,vm-web-01,10,EUR,cost-center=MKT;env=prod
+   ```
+
+3. **Management > FinOps > Budgets**, **New budget**: name, entity, **Scope** (whole entity, one
+   provider, one account, one cost center or a `key=value` tag), **Scope value** (`ovhcloud`,
+   `projet-demo`, `MKT` or `env=prod`), **Period** (monthly, quarterly, yearly), amount and currency.
+   A **Budget owner** receives the alerts; an optional **GLPI budget** links this follow-up to the
+   envelope of Management > Budgets, which gets a FinOps tab.
+4. For the current period, the list shows the **consumed** amount, the **projection** at the end of
+   the period (the observed daily rate extended to the whole period) and the **status**: within
+   budget, at risk (projection above the budget), warning threshold reached, exceeded. The **Exceeded
+   budgets** and **Budgets at risk** cards filter the list; the Costs page repeats them.
+5. Alerts go through the GLPI notifications: **Setup > Notifications**, template "FinOps - Budget
+   alert" and three notifications (threshold reached, exceeded, projection above), targets
+   **Administrator** and **Budget owner**. The **budgetalerts** automatic action (Setup > Automatic
+   actions) checks every day; **Check now** does the same at once. An alert is sent once per budget,
+   per period and per level; the **Alert history** of the budget keeps them.

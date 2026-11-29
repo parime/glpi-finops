@@ -61,6 +61,23 @@
                   'maxlength': 255,
                   'add_field_html': '<div class="form-hint">' ~ rule_hint|e ~ '</div>',
                }) }}
+               {# Budgets (issue #9) : seuils proposés à la création d'un budget, étiquette du centre de coût. #}
+               {{ fields.numberField('budget_warning', values.budget_warning, __('Default warning threshold (%)', 'finops'), {
+                  'min': 1,
+                  'max': 500,
+                  'step': 1,
+                  'add_field_html': '<div class="form-hint">' ~ __('Proposed when a budget is created: first alert when the consumed amount reaches this share of the budget.', 'finops')|e ~ '</div>',
+               }) }}
+               {{ fields.numberField('budget_critical', values.budget_critical, __('Default exceeded threshold (%)', 'finops'), {
+                  'min': 1,
+                  'max': 500,
+                  'step': 1,
+                  'add_field_html': '<div class="form-hint">' ~ __('Proposed when a budget is created: the budget is reported as exceeded from this share. The alert templates and recipients are set in Setup > Notifications.', 'finops')|e ~ '</div>',
+               }) }}
+               {{ fields.textField('cost_center_tag', values.cost_center_tag, __('Cost center tag', 'finops'), {
+                  'maxlength': 100,
+                  'add_field_html': '<div class="form-hint">' ~ __('Tag whose value is the cost center of a resource, used by the budgets with a cost center scope.', 'finops')|e ~ '</div>',
+               }) }}
                {{ fields.sliderField('version_check', values.version_check, __('Check for new versions on GitHub', 'finops'), {
                   'add_field_html': '<div class="form-hint">' ~ __('Reads the latest release published on GitHub at most every 12 hours, without sending any information about this GLPI. Turn it off on a server without Internet access.', 'finops')|e ~ '</div>',
                }) }}

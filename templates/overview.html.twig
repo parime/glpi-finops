@@ -87,6 +87,49 @@
          </div>
       </div>
 
+      {# Budgets (issue #9) : dépassés et en risque sur la période en cours, quand des budgets existent. #}
+      {% if budgets.total > 0 %}
+         <div class="row row-cards mb-3">
+            <div class="col-sm-6 col-lg-3">
+               <a class="card card-sm card-link" href="{{ budgets_url }}?status=exceeded">
+                  <div class="card-body d-flex align-items-center">
+                     <span class="{{ budgets.exceeded > 0 ? 'bg-red-lt' : 'bg-green-lt' }} avatar me-3">
+                        <i class="ti {{ budgets.exceeded > 0 ? 'ti-alert-octagon' : 'ti-circle-check' }}"></i>
+                     </span>
+                     <div>
+                        <div class="fw-bold">{{ budgets.exceeded }}</div>
+                        <div class="text-muted small">{{ __('Exceeded budgets', 'finops') }}</div>
+                     </div>
+                  </div>
+               </a>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+               <a class="card card-sm card-link" href="{{ budgets_url }}?status=risk">
+                  <div class="card-body d-flex align-items-center">
+                     <span class="{{ budgets.at_risk > 0 ? 'bg-orange-lt' : 'bg-green-lt' }} avatar me-3">
+                        <i class="ti {{ budgets.at_risk > 0 ? 'ti-alert-triangle' : 'ti-circle-check' }}"></i>
+                     </span>
+                     <div>
+                        <div class="fw-bold">{{ budgets.at_risk }}</div>
+                        <div class="text-muted small">{{ __('Budgets at risk', 'finops') }}</div>
+                     </div>
+                  </div>
+               </a>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+               <a class="card card-sm card-link" href="{{ budgets_url }}">
+                  <div class="card-body d-flex align-items-center">
+                     <span class="bg-blue-lt avatar me-3"><i class="ti ti-wallet"></i></span>
+                     <div>
+                        <div class="fw-bold">{{ budgets.total }}</div>
+                        <div class="text-muted small">{{ __('Active budgets', 'finops') }}</div>
+                     </div>
+                  </div>
+               </a>
+            </div>
+         </div>
+      {% endif %}
+
       {% for table in tables %}
          <div class="card mb-3">
             <div class="card-header">
