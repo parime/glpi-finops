@@ -42,6 +42,11 @@ final class Config
         'owner_tag'        => 'owner',
         // Règles de rattachement assisté, dans l'ordre (issue #6) ; vide : aucune proposition.
         'match_rules'      => 'instance_id, vm_uuid, serial, name, glpi_id_tag',
+        // Budgets (issue #9) : seuils d'alerte proposés à la création d'un budget (en % du montant)
+        // et étiquette qui porte le centre de coût d'une ressource.
+        'budget_warning'   => '80',
+        'budget_critical'  => '100',
+        'cost_center_tag'  => 'cost-center',
     ];
 
     /**
@@ -86,6 +91,15 @@ final class Config
         $values['match_rules'] = array_key_exists('match_rules', $input)
             ? implode(', ', AssetMatcher::parseRules((string) $input['match_rules']))
             : $current['match_rules'];
+        // Budgets (issue #9) : seuils bornés, étiquette du centre de coût nettoyée (vide : par défaut).
+        foreach (['budget_warning', 'budget_critical'] as $key) {
+            $values[$key] = array_key_exists($key, $input)
+                ? (string) BudgetMath::threshold($input[$key], (int) self::DEFAULTS[$key])
+                : $current[$key];
+        }
+        $values['cost_center_tag'] = array_key_exists('cost_center_tag', $input)
+            ? (TagPolicy::parseList((string) $input['cost_center_tag'])[0] ?? self::DEFAULTS['cost_center_tag'])
+            : $current['cost_center_tag'];
         \Config::setConfigurationValues(self::CONTEXT, $values);
 
         return $values;

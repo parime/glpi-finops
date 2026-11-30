@@ -1009,3 +1009,281 @@ msgstr "Zaznacz wszystkie propozycje"
 
 msgid "Several assets match"
 msgstr "Pasuje kilka zasobów"
+
+#, php-format
+msgid "%1$d budgets checked, %2$d new alerts"
+msgstr "Sprawdzono budżety: %1$d, nowe alerty: %2$d"
+
+msgid "A budget compares a monthly, quarterly or yearly amount with the costs imported for an entity, a provider, an account, a cost center or a tag."
+msgstr "Budżet porównuje kwotę miesięczną, kwartalną lub roczną z kosztami zaimportowanymi dla jednostki, dostawcy, konta, centrum kosztów lub tagu."
+
+msgid "A tag scope is written key=value."
+msgstr "Zakres tagu zapisuje się jako klucz=wartość."
+
+msgid "Active budgets"
+msgstr "Aktywne budżety"
+
+msgid "Alert"
+msgstr "Alert"
+
+msgid "Alert history"
+msgstr "Historia alertów"
+
+msgid "Alert when the projection is above the budget"
+msgstr "Alert, gdy prognoza przekracza budżet"
+
+msgid "Also count the costs of the child entities."
+msgstr "Uwzględnij także koszty jednostek podrzędnych."
+
+msgid "At risk: projection above budget"
+msgstr "Zagrożony: prognoza powyżej budżetu"
+
+msgid "Budget amount"
+msgstr "Kwota budżetu"
+
+msgid "Budget deleted with its alert history."
+msgstr "Budżet usunięty wraz z historią alertów."
+
+msgid "Budget exceeded"
+msgstr "Budżet przekroczony"
+
+msgid "Budget owner"
+msgstr "Właściciel budżetu"
+
+msgid "Budget projection above the amount"
+msgstr "Prognoza budżetu powyżej kwoty"
+
+msgid "Budget saved."
+msgstr "Budżet zapisany."
+
+msgid "Budget warning threshold reached"
+msgstr "Osiągnięto próg ostrzegawczy budżetu"
+
+msgid "Budgets"
+msgstr "Budżety"
+
+msgid "Budgets are created by a user allowed to manage them (right \"Link resources to assets, manage budgets\")."
+msgstr "Budżety tworzy użytkownik uprawniony do zarządzania nimi (uprawnienie „Powiąż zasoby z zasobami GLPI, zarządzaj budżetami”)."
+
+msgid "Budgets at risk"
+msgstr "Budżety zagrożone"
+
+msgid "Budgets by month, quarter or year for an entity, a provider, an account, a cost center or a tag, compared with the imported costs: consumed, projection at the end of the period and alerts."
+msgstr "Budżety miesięczne, kwartalne lub roczne dla jednostki, dostawcy, konta, centrum kosztów lub tagu, porównane z zaimportowanymi kosztami: zużycie, prognoza na koniec okresu i alerty."
+
+msgid "Check now"
+msgstr "Sprawdź teraz"
+
+msgid "Compares each budget with the imported costs and sends the alerts"
+msgstr "Porównuje każdy budżet z zaimportowanymi kosztami i wysyła alerty"
+
+msgid "Compares every budget with the imported costs and sends the alerts not sent yet for this period."
+msgstr "Porównuje każdy budżet z zaimportowanymi kosztami i wysyła alerty jeszcze niewysłane w tym okresie."
+
+msgid "Consumed"
+msgstr "Zużyto"
+
+msgid "Consumed (%)"
+msgstr "Zużyto (%)"
+
+msgid "Cost center"
+msgstr "Centrum kosztów"
+
+msgid "Cost center tag"
+msgstr "Tag centrum kosztów"
+
+msgid "Create a budget per team or per provider, then watch the exceeded or at-risk budgets; alerts are sent by the GLPI notifications (template in Setup > Notifications)."
+msgstr "Utwórz budżet dla zespołu lub dostawcy, a potem obserwuj budżety przekroczone lub zagrożone; alerty wysyłają powiadomienia GLPI (szablon w Ustawienia > Powiadomienia)."
+
+msgid "Current period"
+msgstr "Bieżący okres"
+
+msgid "Default exceeded threshold (%)"
+msgstr "Domyślny próg przekroczenia (%)"
+
+msgid "Default warning threshold (%)"
+msgstr "Domyślny próg ostrzegawczy (%)"
+
+msgid "Delete an import or a budget"
+msgstr "Usuń import lub budżet"
+
+msgid "Delete the budget"
+msgstr "Usuń budżet"
+
+msgid "Delete this budget and its alert history?"
+msgstr "Usunąć ten budżet i jego historię alertów?"
+
+msgid "Edit the budget"
+msgstr "Edytuj budżet"
+
+msgid "Exceeded"
+msgstr "Przekroczony"
+
+msgid "Exceeded budgets"
+msgstr "Budżety przekroczone"
+
+msgid "Exceeded threshold (%)"
+msgstr "Próg przekroczenia (%)"
+
+msgid "FinOps budgets of this GLPI budget"
+msgstr "Budżety FinOps tego budżetu GLPI"
+
+msgid "First alert when the consumed amount reaches this share of the budget."
+msgstr "Pierwszy alert, gdy zużycie osiągnie tę część budżetu."
+
+msgid "For example \"Production cloud 2026\" or \"Marketing OVHcloud account\"."
+msgstr "Na przykład „Chmura produkcyjna 2026” lub „Konto OVHcloud marketingu”."
+
+msgid "GLPI budget"
+msgstr "Budżet GLPI"
+
+msgid "Give a budget amount above zero."
+msgstr "Podaj kwotę budżetu większą od zera."
+
+msgid "Give the budget a name."
+msgstr "Nadaj budżetowi nazwę."
+
+msgid "Give the provider, account, cost center or tag the budget applies to."
+msgstr "Podaj dostawcę, konto, centrum kosztów lub tag, którego dotyczy budżet."
+
+msgid "ISO 4217 code. Only the cost lines in this currency are counted: amounts are never converted."
+msgstr "Kod ISO 4217. Liczone są tylko wiersze kosztów w tej walucie: kwoty nigdy nie są przeliczane."
+
+msgid "Inactive"
+msgstr "Nieaktywny"
+
+msgid "Last check"
+msgstr "Ostatnie sprawdzenie"
+
+msgid "Last cost day"
+msgstr "Ostatni dzień z kosztami"
+
+msgid "Link resources to assets, manage budgets"
+msgstr "Powiąż zasoby z zasobami GLPI, zarządzaj budżetami"
+
+msgid "Monthly"
+msgstr "Miesięczny"
+
+msgid "Never"
+msgstr "Nigdy"
+
+msgid "New budget"
+msgstr "Nowy budżet"
+
+msgid "No FinOps budget refers to this GLPI budget. Choose it in the \"GLPI budget\" field of a budget in Management > FinOps > Budgets."
+msgstr "Żaden budżet FinOps nie odwołuje się do tego budżetu GLPI. Wybierz go w polu „Budżet GLPI” budżetu w Zarządzanie > FinOps > Budżety."
+
+msgid "No alert sent yet for this budget."
+msgstr "Nie wysłano jeszcze alertu dla tego budżetu."
+
+msgid "No budget in this state"
+msgstr "Brak budżetów w tym stanie"
+
+msgid "No budget yet"
+msgstr "Brak budżetów"
+
+msgid "No cost in this period"
+msgstr "Brak kosztów w tym okresie"
+
+msgid "Only the costs imported in this entity count."
+msgstr "Liczą się tylko koszty zaimportowane w tej jednostce."
+
+msgid "Open the budgets"
+msgstr "Otwórz budżety"
+
+msgid "Optional: the GLPI budget (Management > Budgets) this cloud budget belongs to. It gets a FinOps tab."
+msgstr "Opcjonalnie: budżet GLPI (Zarządzanie > Budżety), do którego należy ten budżet chmury. Otrzymuje zakładkę FinOps."
+
+msgid "Period"
+msgstr "Okres"
+
+msgid "Projection"
+msgstr "Prognoza"
+
+msgid "Projection above budget"
+msgstr "Prognoza powyżej budżetu"
+
+msgid "Projection at the end of the period"
+msgstr "Prognoza na koniec okresu"
+
+msgid "Proposed when a budget is created: first alert when the consumed amount reaches this share of the budget."
+msgstr "Proponowane przy tworzeniu budżetu: pierwszy alert, gdy zużycie osiągnie tę część budżetu."
+
+msgid "Proposed when a budget is created: the budget is reported as exceeded from this share. The alert templates and recipients are set in Setup > Notifications."
+msgstr "Proponowane przy tworzeniu budżetu: od tej części budżet jest zgłaszany jako przekroczony. Szablony i odbiorców alertów ustawia się w Ustawienia > Powiadomienia."
+
+msgid "Provider, account or cost center exactly as written in the cost lines (for example ovhcloud, 123456789012, CC-MKT), or key=value for a tag (env=prod). Leave empty for the whole entity."
+msgstr "Dostawca, konto lub centrum kosztów dokładnie tak, jak w wierszach kosztów (np. ovhcloud, 123456789012, CC-MKT), albo klucz=wartość dla tagu (env=prod). Zostaw puste dla całej jednostki."
+
+msgid "Quarterly"
+msgstr "Kwartalny"
+
+msgid "Receives the alerts (target \"Budget owner\" of the GLPI notification)."
+msgstr "Otrzymuje alerty (cel „Właściciel budżetu” powiadomienia GLPI)."
+
+msgid "Remaining"
+msgstr "Pozostało"
+
+msgid "Scope"
+msgstr "Zakres"
+
+msgid "Scope value"
+msgstr "Wartość zakresu"
+
+msgid "Show all budgets"
+msgstr "Pokaż wszystkie budżety"
+
+msgid "Tag (key=value)"
+msgstr "Tag (klucz=wartość)"
+
+msgid "Tag whose value is the cost center of a resource, used by the budgets with a cost center scope."
+msgstr "Tag, którego wartością jest centrum kosztów zasobu, używany przez budżety o zakresie centrum kosztów."
+
+msgid "The amount applies to each calendar month, quarter or year."
+msgstr "Kwota dotyczy każdego miesiąca, kwartału lub roku kalendarzowego."
+
+msgid "The budget is reported as exceeded from this share (by default 100 %)."
+msgstr "Od tej części budżet jest zgłaszany jako przekroczony (domyślnie 100 %)."
+
+msgid "The projection extends the current daily rate to the end of the period."
+msgstr "Prognoza rozciąga bieżące dzienne tempo do końca okresu."
+
+msgid "The projection extends the daily rate observed since the start of the period, up to the last day with costs, to the whole period. Only the cost lines in the budget currency are counted."
+msgstr "Prognoza rozciąga na cały okres dzienne tempo obserwowane od jego początku do ostatniego dnia z kosztami. Liczone są tylko wiersze kosztów w walucie budżetu."
+
+msgid "Thresholds"
+msgstr "Progi"
+
+msgid "Warning threshold (%)"
+msgstr "Próg ostrzegawczy (%)"
+
+msgid "Warning threshold reached"
+msgstr "Osiągnięto próg ostrzegawczy"
+
+#, php-format
+msgid "What the budget covers: every cost of the entity, one provider, one account, one cost center (tag %s) or any tag written key=value."
+msgstr "Co obejmuje budżet: wszystkie koszty jednostki, jednego dostawcę, jedno konto, jedno centrum kosztów (tag %s) lub dowolny tag zapisany jako klucz=wartość."
+
+msgid "Whole entity"
+msgstr "Cała jednostka"
+
+msgid "Within budget"
+msgstr "W budżecie"
+
+msgid "Yearly"
+msgstr "Roczny"
+
+msgid "projection"
+msgstr "prognoza"
+
+msgid "Budget"
+msgid_plural "Budgets"
+msgstr[0] "Budżet"
+msgstr[1] "Budżety"
+msgstr[2] "Budżety"
+
+msgid "Budget alert"
+msgid_plural "Budget alerts"
+msgstr[0] "Alert budżetu"
+msgstr[1] "Alerty budżetu"
+msgstr[2] "Alerty budżetu"

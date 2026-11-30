@@ -124,6 +124,36 @@ suivi des coûts. Toutes les données citées sont fictives.
    vérifier l'actif avec **Ouvrir l'actif proposé**, puis **Confirmer la proposition**.
 5. La carte **Ressources non rattachées** de la page Coûts donne ce qui reste à traiter.
 
+### Étape 7 : Suivre un budget et être prévenu avant le dépassement
+
+1. **Configuration > Plugins > FinOps**, onglet **Général** : les champs **Seuil d'alerte par défaut**
+   (80 %) et **Seuil de dépassement par défaut** (100 %) sont proposés à chaque nouveau budget ;
+   **Étiquette du centre de coût** (`cost-center`) sert aux budgets par centre de coût.
+2. Importer un fichier de coûts (données fictives) daté du mois en cours, par exemple dix jours à
+   10 EUR :
+
+   ```csv
+   date,provider,account,service,resource,cost,currency,tags
+   2026-11-01,ovhcloud,projet-demo,Public Cloud,vm-web-01,10,EUR,cost-center=MKT;env=prod
+   2026-11-02,ovhcloud,projet-demo,Public Cloud,vm-web-01,10,EUR,cost-center=MKT;env=prod
+   ```
+
+3. **Gestion > FinOps > Budgets**, **Nouveau budget** : nom, entité, **Portée** (toute l'entité, un
+   fournisseur, un compte, un centre de coût ou une étiquette `clé=valeur`), **Valeur de la portée**
+   (`ovhcloud`, `projet-demo`, `MKT` ou `env=prod`), **Période** (mensuel, trimestriel, annuel),
+   montant et devise. Un **Responsable du budget** reçoit les alertes ; un **Budget GLPI** facultatif
+   relie ce suivi à l'enveloppe de Gestion > Budgets, qui gagne un onglet FinOps.
+4. La liste donne, pour la période en cours, le **consommé**, la **projection** de fin de période (le
+   rythme journalier observé étendu à toute la période) et le **statut** : dans les clous, en
+   risque (projection au-dessus du budget), seuil d'alerte atteint, dépassé. Les cartes **Budgets
+   dépassés** et **Budgets en risque** filtrent la liste ; la page Coûts les reprend.
+5. Les alertes partent par les notifications GLPI : **Configuration > Notifications**, modèle
+   « FinOps - Budget alert » et trois notifications (seuil atteint, dépassé, projection au-dessus),
+   cibles **Administrateur** et **Responsable du budget**. La tâche automatique **budgetalerts**
+   (Configuration > Actions automatiques) vérifie chaque jour ; **Vérifier maintenant** fait de même
+   tout de suite. Une alerte n'est envoyée qu'une fois par budget, par période et par niveau ;
+   l'**Historique des alertes** de la fiche du budget les garde.
+
 ## 🇬🇧 English
 
 This tutorial follows, step by step, an administrator discovering FinOps: installation, settings,
@@ -241,3 +271,31 @@ then cost tracking. All the data quoted is fictitious.
    **Link the checked resources to the proposed assets**. For a single resource: open it, check the
    asset with **Open the proposed asset**, then **Confirm the proposal**.
 5. The **Resources not linked to an asset** card of the Costs page shows what is left to do.
+
+### Step 7: Follow a budget and be warned before it is exceeded
+
+1. **Setup > Plugins > FinOps**, **General** tab: the **Default warning threshold** (80 %) and
+   **Default exceeded threshold** (100 %) fields are proposed for every new budget; the **Cost center
+   tag** (`cost-center`) is used by the budgets with a cost center scope.
+2. Import a cost file (fictitious data) dated in the current month, for example ten days at 10 EUR:
+
+   ```csv
+   date,provider,account,service,resource,cost,currency,tags
+   2026-11-01,ovhcloud,projet-demo,Public Cloud,vm-web-01,10,EUR,cost-center=MKT;env=prod
+   2026-11-02,ovhcloud,projet-demo,Public Cloud,vm-web-01,10,EUR,cost-center=MKT;env=prod
+   ```
+
+3. **Management > FinOps > Budgets**, **New budget**: name, entity, **Scope** (whole entity, one
+   provider, one account, one cost center or a `key=value` tag), **Scope value** (`ovhcloud`,
+   `projet-demo`, `MKT` or `env=prod`), **Period** (monthly, quarterly, yearly), amount and currency.
+   A **Budget owner** receives the alerts; an optional **GLPI budget** links this follow-up to the
+   envelope of Management > Budgets, which gets a FinOps tab.
+4. For the current period, the list shows the **consumed** amount, the **projection** at the end of
+   the period (the observed daily rate extended to the whole period) and the **status**: within
+   budget, at risk (projection above the budget), warning threshold reached, exceeded. The **Exceeded
+   budgets** and **Budgets at risk** cards filter the list; the Costs page repeats them.
+5. Alerts go through the GLPI notifications: **Setup > Notifications**, template "FinOps - Budget
+   alert" and three notifications (threshold reached, exceeded, projection above), targets
+   **Administrator** and **Budget owner**. The **budgetalerts** automatic action (Setup > Automatic
+   actions) checks every day; **Check now** does the same at once. An alert is sent once per budget,
+   per period and per level; the **Alert history** of the budget keeps them.

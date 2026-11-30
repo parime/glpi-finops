@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 06:20+0000\n"
+"POT-Creation-Date: 2026-11-29 17:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,12 +18,25 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: front/config.php:35
-msgid "Settings saved."
+#: front/budget.php:39 front/import.php:43
+msgid "Choose an entity you have access to."
 msgstr ""
 
-#: front/import.php:43
-msgid "Choose an entity you have access to."
+#: front/budget.php:46 front/budget.php:58
+msgid "Budget saved."
+msgstr ""
+
+#: front/budget.php:65
+msgid "Budget deleted with its alert history."
+msgstr ""
+
+#: front/budget.php:73 src/CostBudget.php:447
+#, php-format
+msgid "%1$d budgets checked, %2$d new alerts"
+msgstr ""
+
+#: front/config.php:35
+msgid "Settings saved."
 msgstr ""
 
 #: front/import.php:47
@@ -139,6 +152,24 @@ msgstr ""
 msgid "glpi_id tag"
 msgstr ""
 
+#: src/BudgetAlert.php:35
+msgid "Budget alert"
+msgid_plural "Budget alerts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/BudgetMonitor.php:52
+msgid "Budget warning threshold reached"
+msgstr ""
+
+#: src/BudgetMonitor.php:53 src/CostBudget.php:150
+msgid "Budget exceeded"
+msgstr ""
+
+#: src/BudgetMonitor.php:54
+msgid "Budget projection above the amount"
+msgstr ""
+
 #: src/ConfigPage.php:51 templates/config.html.twig
 msgid "General"
 msgstr ""
@@ -149,6 +180,90 @@ msgstr ""
 
 #: src/ConfigPage.php:53 templates/config.html.twig
 msgid "About"
+msgstr ""
+
+#: src/CostBudget.php:60
+msgid "Budget"
+msgid_plural "Budgets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/CostBudget.php:104
+msgid "Whole entity"
+msgstr ""
+
+#: src/CostBudget.php:105 templates/import.html.twig
+#: templates/resource_tab.html.twig templates/resources.html.twig
+msgid "Provider"
+msgstr ""
+
+#: src/CostBudget.php:106 templates/import.html.twig
+#: templates/resources.html.twig
+msgid "Account"
+msgstr ""
+
+#: src/CostBudget.php:107
+msgid "Cost center"
+msgstr ""
+
+#: src/CostBudget.php:108
+msgid "Tag (key=value)"
+msgstr ""
+
+#: src/CostBudget.php:118
+msgid "Monthly"
+msgstr ""
+
+#: src/CostBudget.php:119
+msgid "Quarterly"
+msgstr ""
+
+#: src/CostBudget.php:120
+msgid "Yearly"
+msgstr ""
+
+#: src/CostBudget.php:132
+msgid "Exceeded"
+msgstr ""
+
+#: src/CostBudget.php:133 src/CostBudget.php:149
+msgid "Warning threshold reached"
+msgstr ""
+
+#: src/CostBudget.php:135
+msgid "At risk: projection above budget"
+msgstr ""
+
+#: src/CostBudget.php:138
+msgid "Within budget"
+msgstr ""
+
+#: src/CostBudget.php:139
+msgid "No cost in this period"
+msgstr ""
+
+#: src/CostBudget.php:151
+msgid "Projection above budget"
+msgstr ""
+
+#: src/CostBudget.php:191
+msgid "Give the budget a name."
+msgstr ""
+
+#: src/CostBudget.php:205
+msgid "Give the provider, account, cost center or tag the budget applies to."
+msgstr ""
+
+#: src/CostBudget.php:208
+msgid "A tag scope is written key=value."
+msgstr ""
+
+#: src/CostBudget.php:219
+msgid "Give a budget amount above zero."
+msgstr ""
+
+#: src/CostBudget.php:435
+msgid "Compares each budget with the imported costs and sends the alerts"
 msgstr ""
 
 #: src/CostImport.php:38
@@ -212,16 +327,57 @@ msgstr ""
 msgid "Too many cells on the line."
 msgstr ""
 
-#: src/Menu.php:44
+#: src/Menu.php:45
 msgid "FinOps"
 msgstr ""
 
-#: src/Menu.php:111
+#: src/Menu.php:112
 msgid "Costs"
 msgstr ""
 
-#: src/Menu.php:123
+#: src/Menu.php:129
 msgid "Import"
+msgstr ""
+
+#: src/NotificationTargetCostBudget.php:50 templates/budgets.html.twig
+msgid "Budget owner"
+msgstr ""
+
+#: src/NotificationTargetCostBudget.php:109 templates/budget_core_tab.html.twig
+#: templates/budgets.html.twig
+msgid "Scope"
+msgstr ""
+
+#: src/NotificationTargetCostBudget.php:110 templates/budgets.html.twig
+msgid "Period"
+msgstr ""
+
+#: src/NotificationTargetCostBudget.php:111 templates/budget_core_tab.html.twig
+#: templates/budgets.html.twig
+msgid "Current period"
+msgstr ""
+
+#: src/NotificationTargetCostBudget.php:113 templates/budget_core_tab.html.twig
+#: templates/budgets.html.twig
+msgid "Budget amount"
+msgstr ""
+
+#: src/NotificationTargetCostBudget.php:114
+#: templates/_sangfor_accounts.html.twig templates/budgets.html.twig
+msgid "Currency"
+msgstr ""
+
+#: src/NotificationTargetCostBudget.php:115 templates/budget_core_tab.html.twig
+#: templates/budgets.html.twig
+msgid "Consumed"
+msgstr ""
+
+#: src/NotificationTargetCostBudget.php:116 templates/budgets.html.twig
+msgid "Consumed (%)"
+msgstr ""
+
+#: src/NotificationTargetCostBudget.php:117 templates/budgets.html.twig
+msgid "Projection at the end of the period"
 msgstr ""
 
 #: src/Ovh/OvhException.php:46
@@ -297,11 +453,11 @@ msgid "Import costs"
 msgstr ""
 
 #: src/Profile.php:62
-msgid "Link resources to assets"
+msgid "Link resources to assets, manage budgets"
 msgstr ""
 
 #: src/Profile.php:63
-msgid "Delete an import"
+msgid "Delete an import or a budget"
 msgstr ""
 
 #: src/Resource.php:48 templates/import.html.twig
@@ -369,21 +525,21 @@ msgstr[1] ""
 msgid "Give the platform a name."
 msgstr ""
 
-#: src/SangforAccount.php:123
+#: src/SangforAccount.php:128
 msgid ""
 "The address of Sangfor SCP is https:// followed by its name or IP address, "
 "and an optional port, without path."
 msgstr ""
 
-#: src/SangforAccount.php:139
+#: src/SangforAccount.php:144
 msgid "Each price is a positive number, or 0."
 msgstr ""
 
-#: src/SangforAccount.php:152
+#: src/SangforAccount.php:157
 msgid "The user name and the password are required."
 msgstr ""
 
-#: src/SangforAccount.php:157
+#: src/SangforAccount.php:162
 msgid "The user name or the password is too long or not printable."
 msgstr ""
 
@@ -682,10 +838,6 @@ msgid "Address of Sangfor SCP"
 msgstr ""
 
 #: templates/_sangfor_accounts.html.twig
-msgid "Currency"
-msgstr ""
-
-#: templates/_sangfor_accounts.html.twig
 msgid "Delete this Sangfor SCP platform? The costs already read are kept."
 msgstr ""
 
@@ -799,6 +951,240 @@ msgstr ""
 msgid "Virtual machines"
 msgstr ""
 
+#: templates/budget_core_tab.html.twig
+msgid "FinOps budgets of this GLPI budget"
+msgstr ""
+
+#: templates/budget_core_tab.html.twig
+msgid ""
+"No FinOps budget refers to this GLPI budget. Choose it in the \"GLPI "
+"budget\" field of a budget in Management > FinOps > Budgets."
+msgstr ""
+
+#: templates/budget_core_tab.html.twig
+msgid "Open the budgets"
+msgstr ""
+
+#: templates/budget_core_tab.html.twig templates/budgets.html.twig
+msgid "Projection"
+msgstr ""
+
+#: templates/budget_core_tab.html.twig templates/budgets.html.twig
+#: templates/config.html.twig
+msgid "Status"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid ""
+"A budget compares a monthly, quarterly or yearly amount with the costs "
+"imported for an entity, a provider, an account, a cost center or a tag."
+msgstr ""
+
+#: templates/budgets.html.twig templates/overview.html.twig
+msgid "Active budgets"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Alert"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Alert history"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Alert when the projection is above the budget"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Also count the costs of the child entities."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Budgets"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid ""
+"Budgets are created by a user allowed to manage them (right \"Link resources "
+"to assets, manage budgets\")."
+msgstr ""
+
+#: templates/budgets.html.twig templates/overview.html.twig
+msgid "Budgets at risk"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid ""
+"Budgets by month, quarter or year for an entity, a provider, an account, a "
+"cost center or a tag, compared with the imported costs: consumed, projection "
+"at the end of the period and alerts."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Check now"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid ""
+"Compares every budget with the imported costs and sends the alerts not sent "
+"yet for this period."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid ""
+"Create a budget per team or per provider, then watch the exceeded or at-risk "
+"budgets; alerts are sent by the GLPI notifications (template in Setup > "
+"Notifications)."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Delete the budget"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Delete this budget and its alert history?"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Edit the budget"
+msgstr ""
+
+#: templates/budgets.html.twig templates/overview.html.twig
+msgid "Exceeded budgets"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Exceeded threshold (%)"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "First alert when the consumed amount reaches this share of the budget."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid ""
+"For example \"Production cloud 2026\" or \"Marketing OVHcloud account\"."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "GLPI budget"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid ""
+"ISO 4217 code. Only the cost lines in this currency are counted: amounts are "
+"never converted."
+msgstr ""
+
+#: templates/budgets.html.twig templates/import.html.twig
+#: templates/overview.html.twig templates/resources.html.twig
+msgid "Import a cost file"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Inactive"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Last check"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Last cost day"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Never"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "New budget"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "No alert sent yet for this budget."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "No budget in this state"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "No budget yet"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Only the costs imported in this entity count."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid ""
+"Optional: the GLPI budget (Management > Budgets) this cloud budget belongs "
+"to. It gets a FinOps tab."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid ""
+"Provider, account or cost center exactly as written in the cost lines (for "
+"example ovhcloud, 123456789012, CC-MKT), or key=value for a tag (env=prod). "
+"Leave empty for the whole entity."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Receives the alerts (target \"Budget owner\" of the GLPI notification)."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Remaining"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Scope value"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Show all budgets"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "The amount applies to each calendar month, quarter or year."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "The budget is reported as exceeded from this share (by default 100 %)."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "The projection extends the current daily rate to the end of the period."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid ""
+"The projection extends the daily rate observed since the start of the "
+"period, up to the last day with costs, to the whole period. Only the cost "
+"lines in the budget currency are counted."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Thresholds"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Warning threshold (%)"
+msgstr ""
+
+#: templates/budgets.html.twig
+#, php-format
+msgid ""
+"What the budget covers: every cost of the entity, one provider, one account, "
+"one cost center (tag %s) or any tag written key=value."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "projection"
+msgstr ""
+
 #: templates/config.html.twig
 msgid ""
 "AWS, Azure, Google Cloud, Proxmox, Hyper-V and VMware are planned: see the "
@@ -824,11 +1210,23 @@ msgid ""
 msgstr ""
 
 #: templates/config.html.twig
+msgid "Cost center tag"
+msgstr ""
+
+#: templates/config.html.twig
 msgid "Daily use (costs, resources, import): menu Management > FinOps."
 msgstr ""
 
 #: templates/config.html.twig
 msgid "Default currency"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Default exceeded threshold (%)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Default warning threshold (%)"
 msgstr ""
 
 #: templates/config.html.twig
@@ -870,6 +1268,19 @@ msgid "Planned"
 msgstr ""
 
 #: templates/config.html.twig
+msgid ""
+"Proposed when a budget is created: first alert when the consumed amount "
+"reaches this share of the budget."
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Proposed when a budget is created: the budget is reported as exceeded from "
+"this share. The alert templates and recipients are set in Setup > "
+"Notifications."
+msgstr ""
+
+#: templates/config.html.twig
 msgid "Read-only API"
 msgstr ""
 
@@ -893,14 +1304,16 @@ msgid "Source"
 msgstr ""
 
 #: templates/config.html.twig
-msgid "Status"
-msgstr ""
-
-#: templates/config.html.twig
 msgid ""
 "Tag keys every resource should carry, separated by commas (for example "
 "owner, cost-center, env). Letter case is ignored. Leave empty to turn the "
 "check off."
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Tag whose value is the cost center of a resource, used by the budgets with a "
+"cost center scope."
 msgstr ""
 
 #: templates/config.html.twig
@@ -937,10 +1350,6 @@ msgstr ""
 #: templates/import.html.twig
 #, php-format
 msgid "%s rejected"
-msgstr ""
-
-#: templates/import.html.twig templates/resources.html.twig
-msgid "Account"
 msgstr ""
 
 #: templates/import.html.twig
@@ -1003,11 +1412,6 @@ msgstr ""
 msgid "First new lines"
 msgstr ""
 
-#: templates/import.html.twig templates/overview.html.twig
-#: templates/resources.html.twig
-msgid "Import a cost file"
-msgstr ""
-
 #: templates/import.html.twig
 msgid "Import log"
 msgstr ""
@@ -1039,11 +1443,6 @@ msgstr ""
 
 #: templates/import.html.twig
 msgid "Preview before import"
-msgstr ""
-
-#: templates/import.html.twig templates/resource_tab.html.twig
-#: templates/resources.html.twig
-msgid "Provider"
 msgstr ""
 
 #: templates/import.html.twig

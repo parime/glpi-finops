@@ -59,8 +59,8 @@ class Profile extends CommonGLPI
                     'rights'   => [
                         READ   => __('Read'),
                         CREATE => __('Import costs', 'finops'),
-                        UPDATE => __('Link resources to assets', 'finops'),
-                        PURGE  => __('Delete an import', 'finops'),
+                        UPDATE => __('Link resources to assets, manage budgets', 'finops'),
+                        PURGE  => __('Delete an import or a budget', 'finops'),
                     ],
                 ],
             ],

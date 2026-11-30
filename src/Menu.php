@@ -25,11 +25,11 @@ use Session;
 /**
  * Seule entrée de menu d'usage du plugin : Gestion > FinOps (charte commune, section 9). Ses écrans
  * sont des sous-pages reliées par une barre d'onglets commune (templates/_section_nav.html.twig) :
- * coûts par fournisseur et par mois, ressources, import. Les réglages sont dans la page de
+ * coûts par fournisseur et par mois, ressources, budgets, import. Les réglages sont dans la page de
  * configuration du plugin (ConfigPage).
  *
  * Droits (un seul droit, plugin_finops) : READ consulte, CREATE importe, UPDATE rattache une
- * ressource à un actif, PURGE supprime un import et ses lignes.
+ * ressource à un actif et gère les budgets, PURGE supprime un import et ses lignes ou un budget.
  */
 class Menu extends MenuBase
 {
@@ -38,6 +38,7 @@ class Menu extends MenuBase
     public const TAB_OVERVIEW = 'overview';
     public const TAB_RESOURCES = 'resource';
     public const TAB_IMPORT = 'import';
+    public const TAB_BUDGETS = 'budget';
 
     public static function getTypeName($nb = 0)
     {
@@ -116,6 +117,11 @@ class Menu extends MenuBase
                 'label' => Resource::getTypeName(2),
                 'icon'  => Resource::getIcon(),
                 'url'   => self::url(self::TAB_RESOURCES, [], false),
+            ],
+            self::TAB_BUDGETS => [
+                'label' => CostBudget::getTypeName(2),
+                'icon'  => CostBudget::getIcon(),
+                'url'   => self::url(self::TAB_BUDGETS, [], false),
             ],
         ];
         if (CostImport::canCreate()) {
