@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [0.4.0] - 2026-11-30
 
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
+
 ### Added
 
 - **Budgets et alertes de surcoût** (issue #9) : Gestion > FinOps > Budgets. Un budget donne un
