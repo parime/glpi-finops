@@ -1348,3 +1348,7 @@ msgid "Budget ticket"
 msgid_plural "Budget tickets"
 msgstr[0] "Budget-Ticket"
 msgstr[1] "Budget-Tickets"
+
+#, php-format
+msgid "Open the ticket #%d"
+msgstr "Ticket Nr. %d öffnen"

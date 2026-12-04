@@ -153,8 +153,9 @@ class BudgetTicket extends RecordBase
             BudgetMath::LEVEL_PROJECTION => __('Budget at risk, projection above the budget: %s', 'finops'),
         ];
         $present = CostBudget::present($fields, $today);
+        $title = $titles[$figures['level']] ?? $titles[BudgetMath::LEVEL_EXCEEDED];
         $input = [
-            'name'        => sprintf($titles[$figures['level']] ?? $titles[BudgetMath::LEVEL_EXCEEDED], $fields['name']),
+            'name'        => sprintf($title, $fields['name']),
             'content'     => TemplateRenderer::getInstance()->render('@finops/ticket_budget.html.twig', [
                 'budget'  => $present,
                 'figures' => $figures,

@@ -436,7 +436,10 @@ final class CostBudgetTest extends TestCase
 
         // Suppression du budget : les liens partent, les tickets restent dans GLPI.
         (new CostBudget())->delete(['id' => $exceeded], true);
-        $this->assertSame(0, countElementsInTable(BudgetTables::TICKETS, ['plugin_finops_costbudgets_id' => $exceeded]));
+        $this->assertSame(
+            0,
+            countElementsInTable(BudgetTables::TICKETS, ['plugin_finops_costbudgets_id' => $exceeded])
+        );
         $this->assertTrue($ticket->getFromDB($fromAlert['id']));
     }
 }
