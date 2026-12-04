@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [0.5.0] - 2026-12-04
 
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
+
 ### Added
 
 - **Ticket proposé pour un budget en dépassement** (issue #9). Sur la fiche d'un budget dépassé, au
@@ -23,6 +25,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
   relié. Droit requis : lire le budget et créer des tickets.
 
 ## [0.4.0] - 2026-11-30
+
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
 
 ### Added
 
