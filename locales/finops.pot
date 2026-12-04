@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:35+0000\n"
+"POT-Creation-Date: 2026-12-04 20:28+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,19 +18,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: front/budget.php:39 front/import.php:43
+#: front/budget.php:42 front/import.php:43
 msgid "Choose an entity you have access to."
 msgstr ""
 
-#: front/budget.php:46 front/budget.php:58
+#: front/budget.php:49 front/budget.php:61
 msgid "Budget saved."
 msgstr ""
 
-#: front/budget.php:65
+#: front/budget.php:68
 msgid "Budget deleted with its alert history."
 msgstr ""
 
-#: front/budget.php:73 src/CostBudget.php:447
+#: front/budget.php:79
+msgid "An open ticket already exists for this budget and this period."
+msgstr ""
+
+#: front/budget.php:94 src/CostBudget.php:450
 #, php-format
 msgid "%1$d budgets checked, %2$d new alerts"
 msgstr ""
@@ -158,16 +162,53 @@ msgid_plural "Budget alerts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/BudgetMonitor.php:52
+#: src/BudgetMonitor.php:49
 msgid "Budget warning threshold reached"
 msgstr ""
 
-#: src/BudgetMonitor.php:53 src/CostBudget.php:150
+#: src/BudgetMonitor.php:50 src/CostBudget.php:150
 msgid "Budget exceeded"
 msgstr ""
 
-#: src/BudgetMonitor.php:54
+#: src/BudgetMonitor.php:51
 msgid "Budget projection above the amount"
+msgstr ""
+
+#: src/BudgetTicket.php:44
+msgid "Budget ticket"
+msgid_plural "Budget tickets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/BudgetTicket.php:102
+msgid "You are not allowed to create a ticket for this budget."
+msgstr ""
+
+#: src/BudgetTicket.php:112
+msgid "This alert does not belong to the budget."
+msgstr ""
+
+#: src/BudgetTicket.php:126
+msgid "The budget is not exceeded nor at risk: no ticket to propose."
+msgstr ""
+
+#: src/BudgetTicket.php:151
+#, php-format
+msgid "Budget exceeded: %s"
+msgstr ""
+
+#: src/BudgetTicket.php:152
+#, php-format
+msgid "Budget warning threshold reached: %s"
+msgstr ""
+
+#: src/BudgetTicket.php:153
+#, php-format
+msgid "Budget at risk, projection above the budget: %s"
+msgstr ""
+
+#: src/BudgetTicket.php:175
+msgid "The ticket could not be created."
 msgstr ""
 
 #: src/ConfigPage.php:51 templates/config.html.twig
@@ -182,7 +223,7 @@ msgstr ""
 msgid "About"
 msgstr ""
 
-#: src/CostBudget.php:60
+#: src/CostBudget.php:60 templates/ticket_budget.html.twig
 msgid "Budget"
 msgid_plural "Budgets"
 msgstr[0] ""
@@ -262,7 +303,7 @@ msgstr ""
 msgid "Give a budget amount above zero."
 msgstr ""
 
-#: src/CostBudget.php:435
+#: src/CostBudget.php:438
 msgid "Compares each budget with the imported costs and sends the alerts"
 msgstr ""
 
@@ -339,44 +380,50 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
-#: src/NotificationTargetCostBudget.php:50 templates/budgets.html.twig
+#: src/NotificationTargetCostBudget.php:55 templates/budgets.html.twig
+#: templates/ticket_budget.html.twig
 msgid "Budget owner"
 msgstr ""
 
-#: src/NotificationTargetCostBudget.php:109 templates/budget_core_tab.html.twig
-#: templates/budgets.html.twig
+#: src/NotificationTargetCostBudget.php:117 templates/budget_core_tab.html.twig
+#: templates/budget_ticket_tab.html.twig templates/budgets.html.twig
+#: templates/ticket_budget.html.twig
 msgid "Scope"
 msgstr ""
 
-#: src/NotificationTargetCostBudget.php:110 templates/budgets.html.twig
+#: src/NotificationTargetCostBudget.php:118 templates/budgets.html.twig
+#: templates/ticket_budget.html.twig
 msgid "Period"
 msgstr ""
 
-#: src/NotificationTargetCostBudget.php:111 templates/budget_core_tab.html.twig
-#: templates/budgets.html.twig
+#: src/NotificationTargetCostBudget.php:119 templates/budget_core_tab.html.twig
+#: templates/budget_ticket_tab.html.twig templates/budgets.html.twig
 msgid "Current period"
 msgstr ""
 
-#: src/NotificationTargetCostBudget.php:113 templates/budget_core_tab.html.twig
-#: templates/budgets.html.twig
+#: src/NotificationTargetCostBudget.php:121 templates/budget_core_tab.html.twig
+#: templates/budget_ticket_tab.html.twig templates/budgets.html.twig
+#: templates/ticket_budget.html.twig
 msgid "Budget amount"
 msgstr ""
 
-#: src/NotificationTargetCostBudget.php:114
+#: src/NotificationTargetCostBudget.php:122
 #: templates/_sangfor_accounts.html.twig templates/budgets.html.twig
 msgid "Currency"
 msgstr ""
 
-#: src/NotificationTargetCostBudget.php:115 templates/budget_core_tab.html.twig
-#: templates/budgets.html.twig
+#: src/NotificationTargetCostBudget.php:123 templates/budget_core_tab.html.twig
+#: templates/budget_ticket_tab.html.twig templates/budgets.html.twig
+#: templates/ticket_budget.html.twig
 msgid "Consumed"
 msgstr ""
 
-#: src/NotificationTargetCostBudget.php:116 templates/budgets.html.twig
+#: src/NotificationTargetCostBudget.php:124 templates/budgets.html.twig
 msgid "Consumed (%)"
 msgstr ""
 
-#: src/NotificationTargetCostBudget.php:117 templates/budgets.html.twig
+#: src/NotificationTargetCostBudget.php:125 templates/budgets.html.twig
+#: templates/ticket_budget.html.twig
 msgid "Projection at the end of the period"
 msgstr ""
 
@@ -961,17 +1008,26 @@ msgid ""
 "budget\" field of a budget in Management > FinOps > Budgets."
 msgstr ""
 
-#: templates/budget_core_tab.html.twig
+#: templates/budget_core_tab.html.twig templates/budget_ticket_tab.html.twig
 msgid "Open the budgets"
 msgstr ""
 
-#: templates/budget_core_tab.html.twig templates/budgets.html.twig
+#: templates/budget_core_tab.html.twig templates/budget_ticket_tab.html.twig
+#: templates/budgets.html.twig
 msgid "Projection"
 msgstr ""
 
-#: templates/budget_core_tab.html.twig templates/budgets.html.twig
-#: templates/config.html.twig
+#: templates/budget_core_tab.html.twig templates/budget_ticket_tab.html.twig
+#: templates/budgets.html.twig templates/config.html.twig
 msgid "Status"
+msgstr ""
+
+#: templates/budget_ticket_tab.html.twig
+msgid "FinOps budgets of this ticket"
+msgstr ""
+
+#: templates/budget_ticket_tab.html.twig
+msgid "The budget of this ticket is in an entity you cannot see."
 msgstr ""
 
 #: templates/budgets.html.twig
@@ -1036,6 +1092,18 @@ msgid ""
 "Create a budget per team or per provider, then watch the exceeded or at-risk "
 "budgets; alerts are sent by the GLPI notifications (template in Setup > "
 "Notifications)."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Create a ticket"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Create a ticket prefilled with the figures of this alert?"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Create a ticket prefilled with the figures of this budget?"
 msgstr ""
 
 #: templates/budgets.html.twig
@@ -1115,13 +1183,32 @@ msgid "No budget yet"
 msgstr ""
 
 #: templates/budgets.html.twig
+msgid "No ticket created for this budget yet."
+msgstr ""
+
+#: templates/budgets.html.twig
 msgid "Only the costs imported in this entity count."
+msgstr ""
+
+#: templates/budgets.html.twig
+#, php-format
+msgid "Open the ticket #%d"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Open tickets of this budget"
 msgstr ""
 
 #: templates/budgets.html.twig
 msgid ""
 "Optional: the GLPI budget (Management > Budgets) this cloud budget belongs "
 "to. It gets a FinOps tab."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid ""
+"Proposed ticket: it is created only when you click, prefilled with the "
+"figures of the period, then opened so that you can complete it."
 msgstr ""
 
 #: templates/budgets.html.twig
@@ -1167,7 +1254,17 @@ msgid ""
 msgstr ""
 
 #: templates/budgets.html.twig
+msgid ""
+"This budget needs attention: you can create a ticket to follow the overspend "
+"(button \"Create a ticket\"). Nothing is created without your click."
+msgstr ""
+
+#: templates/budgets.html.twig
 msgid "Thresholds"
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Tickets of this budget"
 msgstr ""
 
 #: templates/budgets.html.twig
@@ -1870,4 +1967,15 @@ msgstr ""
 
 #: templates/sangfor_inventory.html.twig
 msgid "vCPU"
+msgstr ""
+
+#: templates/ticket_budget.html.twig
+msgid "Open the budget"
+msgstr ""
+
+#: templates/ticket_budget.html.twig
+msgid ""
+"Ticket proposed by the FinOps plugin and created by the requester. Explain "
+"the cause of the overspend and the decision taken (raise the budget, reduce "
+"the resources)."
 msgstr ""

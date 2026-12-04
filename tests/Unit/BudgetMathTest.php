@@ -106,4 +106,14 @@ final class BudgetMathTest extends TestCase
         $this->assertSame(BudgetMath::MIN_THRESHOLD, BudgetMath::threshold(-5, 80));
         $this->assertSame(BudgetMath::MAX_THRESHOLD, BudgetMath::threshold(9999, 80));
     }
+
+    public function testTicketLevelFollowsTheStatus(): void
+    {
+        $this->assertSame(BudgetMath::LEVEL_EXCEEDED, BudgetMath::ticketLevel(BudgetMath::STATUS_EXCEEDED));
+        $this->assertSame(BudgetMath::LEVEL_WARNING, BudgetMath::ticketLevel(BudgetMath::STATUS_WARNING));
+        $this->assertSame(BudgetMath::LEVEL_PROJECTION, BudgetMath::ticketLevel(BudgetMath::STATUS_AT_RISK));
+        $this->assertNull(BudgetMath::ticketLevel(BudgetMath::STATUS_OK));
+        $this->assertNull(BudgetMath::ticketLevel(BudgetMath::STATUS_NO_DATA));
+        $this->assertNull(BudgetMath::ticketLevel('unknown'));
+    }
 }

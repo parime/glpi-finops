@@ -1,0 +1,30 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Contenu du ticket proposé pour un budget en dépassement (issue #9), créé sur le clic de
+   l'utilisateur : niveau, période, montants et lien vers la fiche du budget. #}
+<p><strong>{{ level }}</strong></p>
+<ul>
+   <li>{{ _n('Budget', 'Budgets', 1, 'finops') }} : {{ budget.name }}</li>
+   <li>{{ __('Entity') }} : {{ budget.entity }}</li>
+   <li>{{ __('Scope', 'finops') }} : {{ budget.scope_label }}{% if budget.scope_value %} ({{ budget.scope_value }}){% endif %}</li>
+   <li>{{ __('Period', 'finops') }} : {{ budget.period_label }} {{ figures.period_key }}</li>
+   <li>{{ __('Budget amount', 'finops') }} : {{ figures.amount|number_format(2, '.', ' ') }} {{ figures.currency }}</li>
+   <li>{{ __('Consumed', 'finops') }} : {{ figures.consumed|number_format(2, '.', ' ') }} {{ figures.currency }} ({{ figures.ratio }} %)</li>
+   <li>{{ __('Projection at the end of the period', 'finops') }} : {{ figures.projected|number_format(2, '.', ' ') }} {{ figures.currency }}</li>
+   {% if budget.owner %}<li>{{ __('Budget owner', 'finops') }} : {{ budget.owner.name }}</li>{% endif %}
+</ul>
+<p>{{ __('Open the budget', 'finops') }} : <a href="{{ url }}">{{ url }}</a></p>
+<p><em>{{ __('Ticket proposed by the FinOps plugin and created by the requester. Explain the cause of the overspend and the decision taken (raise the budget, reduce the resources).', 'finops') }}</em></p>

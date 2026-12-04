@@ -16,6 +16,7 @@
  */
 
 use Glpi\Plugin\Hooks;
+use GlpiPlugin\Finops\BudgetTicket;
 use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\CostLine;
@@ -51,6 +52,8 @@ function plugin_init_finops(): void
     // Budgets (issue #9) : onglet FinOps des budgets natifs de GLPI, et modèle de notification
     // réglable dans Configuration > Notifications.
     Plugin::registerClass(CostBudget::class, ['addtabon' => ['Budget'], 'notificationtemplates_types' => true]);
+    // Tickets proposés pour un budget en dépassement : onglet FinOps du ticket relié.
+    Plugin::registerClass(BudgetTicket::class, ['addtabon' => ['Ticket']]);
 
     // Charte commune, section 9 : une seule entrée de menu d'usage (Gestion > FinOps, écrans en
     // onglets) et tous les réglages dans la page de configuration du plugin (Configuration > Plugins).

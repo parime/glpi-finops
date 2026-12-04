@@ -25,3 +25,9 @@
    **Administrator** and **Budget owner**. The **budgetalerts** automatic action (Setup > Automatic
    actions) checks every day; **Check now** does the same at once. An alert is sent once per budget,
    per period and per level; the **Alert history** of the budget keeps them.
+6. To handle an overspend, open the budget: the **Create a ticket** button (budget exceeded, at its
+   warning threshold or at risk) or the one on a line of the **Alert history** creates a prefilled
+   ticket (period, amount, consumed, projection, link to the budget) and opens it so that you can
+   complete it. Nothing is created without this click. The **Tickets of this budget** section lists
+   them and the ticket gets a **FinOps** tab that leads back to the budget. A ticket still open for
+   the same period is reused instead of creating a second one.

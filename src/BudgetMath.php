@@ -178,4 +178,18 @@ final class BudgetMath
 
         return max(self::MIN_THRESHOLD, min(self::MAX_THRESHOLD, (int) $value));
     }
+
+    /**
+     * Niveau du ticket proposé pour un statut de budget (issue #9) : dépassé, seuil d'alerte atteint
+     * ou projection au-dessus du budget ; null quand le budget est dans les clous ou sans donnée.
+     */
+    public static function ticketLevel(string $status): ?string
+    {
+        return match ($status) {
+            self::STATUS_EXCEEDED => self::LEVEL_EXCEEDED,
+            self::STATUS_WARNING  => self::LEVEL_WARNING,
+            self::STATUS_AT_RISK  => self::LEVEL_PROJECTION,
+            default               => null,
+        };
+    }
 }
