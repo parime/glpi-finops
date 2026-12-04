@@ -18,19 +18,22 @@
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\BudgetAlert;
 use GlpiPlugin\Finops\BudgetMonitor;
+use GlpiPlugin\Finops\BudgetTicket;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\Menu;
 
 // Budgets et alertes de surcoût (issue #9), Gestion > FinOps > Budgets. Lecture : droit READ du
-// plugin ; créer et modifier un budget : droit UPDATE et entité du budget ; supprimer : droit PURGE.
+// plugin ; créer et modifier un budget : droit UPDATE et entité du budget ; supprimer : droit PURGE ;
+// créer le ticket proposé pour un budget en dépassement : lecture du budget et droit de créer un ticket.
 // Jeton CSRF vérifié par GLPI sur chaque POST (csrf_compliant).
 Session::checkRight(Menu::RIGHTNAME, READ);
 
 $pageUrl = Menu::url(Menu::TAB_BUDGETS);
 $budget = new CostBudget();
 $id = (int) ($_POST['id'] ?? 0);
-$input = array_diff_key($_POST, ['add' => true, 'update' => true, 'purge' => true, 'check' => true]);
+$input = array_diff_key($_POST, ['add' => true, 'update' => true, 'purge' => true, 'check' => true,
+    'create_ticket' => true, 'alerts_id' => true]);
 
 if (isset($_POST['add'])) {
     Session::checkRight(Menu::RIGHTNAME, UPDATE);
@@ -64,6 +67,24 @@ if (isset($_POST['add'])) {
     $budget->delete(['id' => $id], true);
     Session::addMessageAfterRedirect(htmlescape(__('Budget deleted with its alert history.', 'finops')), false, INFO);
     Html::redirect($pageUrl);
+} elseif (isset($_POST['create_ticket'])) {
+    // Ticket proposé (issue #9) : créé seulement sur ce clic, prérempli, puis ouvert pour être
+    // complété ; un ticket encore ouvert pour la même période est réutilisé.
+    $budget->check($id, READ);
+    Session::checkRight(Ticket::$rightname, CREATE);
+    $result = BudgetTicket::propose($budget, max(0, (int) ($_POST['alerts_id'] ?? 0)));
+    if ($result['id'] > 0) {
+        if (!$result['created']) {
+            Session::addMessageAfterRedirect(
+                htmlescape(__('An open ticket already exists for this budget and this period.', 'finops')),
+                false,
+                INFO
+            );
+        }
+        Html::redirect(Ticket::getFormURLWithID($result['id']));
+    }
+    Session::addMessageAfterRedirect(htmlescape($result['error']), false, WARNING);
+    Html::redirect($pageUrl . '?' . http_build_query(['id' => $id]));
 } elseif (isset($_POST['check'])) {
     // Vérification immédiate des budgets des entités de la session : mêmes alertes et notifications
     // que la tâche automatique, jamais deux fois pour une même période.
@@ -79,11 +100,13 @@ if (isset($_POST['add'])) {
 
 $selected = null;
 $history = [];
+$tickets = [];
 if (isset($_GET['id'])) {
     // Budget d'une autre entité : refusé.
     $budget->check((int) $_GET['id'], READ);
     $selected = CostBudget::present($budget->fields);
     $history = BudgetAlert::history((int) $_GET['id']);
+    $tickets = BudgetTicket::forBudget((int) $_GET['id']);
 }
 $status = (string) ($_GET['status'] ?? '');
 if (!in_array($status, ['', 'risk', 'exceeded', 'warning', 'at_risk', 'ok', 'no_data'], true)) {
@@ -100,6 +123,8 @@ TemplateRenderer::getInstance()->display('@finops/budgets.html.twig', [
     'status'     => $status,
     'selected'   => $selected,
     'history'    => $history,
+    'tickets'    => $tickets,
+    'can_ticket' => BudgetTicket::canPropose(),
     'creating'   => $selected === null && !empty($_GET['new']) && CostBudget::canCreate(),
     'can_manage' => CostBudget::canCreate(),
     'can_purge'  => CostBudget::canPurge(),

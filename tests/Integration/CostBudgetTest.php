@@ -25,6 +25,7 @@ use Entity;
 use GlpiPlugin\Finops\BudgetAlert;
 use GlpiPlugin\Finops\BudgetMath;
 use GlpiPlugin\Finops\BudgetMonitor;
+use GlpiPlugin\Finops\BudgetTicket;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\CostImport;
@@ -37,6 +38,7 @@ use Notification;
 use NotificationTemplate;
 use PHPUnit\Framework\TestCase;
 use Session;
+use Ticket;
 
 /**
  * Budgets et alertes (issue #9) sur des coûts importés par l'import CSV dans la base de test :
@@ -58,6 +60,8 @@ final class CostBudgetTest extends TestCase
     /** @var list<int> */
     private array $budgets = [];
     private int $coreBudget = 0;
+    /** @var list<int> */
+    private array $tickets = [];
 
     protected function setUp(): void
     {
@@ -102,6 +106,10 @@ final class CostBudgetTest extends TestCase
     {
         global $DB;
 
+        foreach ($this->tickets as $id) {
+            (new Ticket())->delete(['id' => $id], true);
+        }
+        $DB->delete(BudgetTables::TICKETS, ['plugin_finops_costbudgets_id' => $this->budgets ?: [0]]);
         foreach ($this->budgets as $id) {
             (new CostBudget())->delete(['id' => $id], true);
         }
@@ -363,5 +371,72 @@ final class CostBudgetTest extends TestCase
         $summary = BudgetMonitor::summary(self::TODAY);
         $this->assertGreaterThanOrEqual(2, $summary['total']);
         $this->assertGreaterThanOrEqual(1, $summary['exceeded']);
+    }
+
+    public function testProposedTicketIsCreatedOnRequestAndLinked(): void
+    {
+        $exceeded = $this->budget(['amount' => 100, 'users_id' => Session::getLoginUserID()]);
+        $fine = $this->budget(['amount' => 1000]);
+
+        // Jamais de ticket créé par la surveillance : seulement sur la demande de l'utilisateur.
+        $before = countElementsInTable(Ticket::getTable());
+        BudgetMonitor::check(['id' => [$exceeded, $fine]], self::TODAY, false);
+        $this->assertSame($before, countElementsInTable(Ticket::getTable()));
+        $this->assertSame([], BudgetTicket::forBudget($exceeded));
+
+        // Budget dans les clous : rien à proposer.
+        $budget = new CostBudget();
+        $this->assertTrue($budget->getFromDB($fine));
+        $refused = BudgetTicket::propose($budget, 0, self::TODAY);
+        $this->assertSame(0, $refused['id']);
+        $this->assertNotSame('', $refused['error']);
+
+        // Budget dépassé : ticket prérempli dans l'entité du budget, relié au budget.
+        $this->assertTrue($budget->getFromDB($exceeded));
+        $result = BudgetTicket::propose($budget, 0, self::TODAY);
+        $this->assertGreaterThan(0, $result['id']);
+        $this->assertTrue($result['created']);
+        $this->tickets[] = $result['id'];
+        $ticket = new Ticket();
+        $this->assertTrue($ticket->getFromDB($result['id']));
+        $this->assertSame($this->parent, (int) $ticket->fields['entities_id']);
+        $this->assertStringContainsString((string) $budget->fields['name'], (string) $ticket->fields['name']);
+        $content = html_entity_decode((string) $ticket->fields['content']);
+        $this->assertStringContainsString('150.00 EUR', $content);
+        $this->assertStringContainsString('2026-03', $content);
+        $this->assertStringContainsString('front/budget.php?id=' . $exceeded, $content);
+        $linked = BudgetTicket::forBudget($exceeded);
+        $this->assertCount(1, $linked);
+        $this->assertSame($result['id'], $linked[0]['tickets_id']);
+        $this->assertSame(BudgetMath::LEVEL_EXCEEDED, $linked[0]['level']);
+        $this->assertSame('2026-03', $linked[0]['period_key']);
+        $this->assertTrue($linked[0]['is_open']);
+        $this->assertSame(1, BudgetTicket::openCount($exceeded));
+        $this->assertSame([$exceeded], array_column(BudgetTicket::forTicket($result['id']), 'id'));
+        // Onglet FinOps du ticket relié.
+        $this->assertNotSame('', (new BudgetTicket())->getTabNameForItem($ticket));
+
+        // Deuxième demande pour la même période : le ticket ouvert est réutilisé.
+        $again = BudgetTicket::propose($budget, 0, self::TODAY);
+        $this->assertSame($result['id'], $again['id']);
+        $this->assertFalse($again['created']);
+        $this->assertCount(1, BudgetTicket::forBudget($exceeded));
+
+        // Depuis une alerte de l'historique, une fois le premier ticket résolu : nouveau ticket
+        // relié à cette alerte ; une alerte d'un autre budget est refusée.
+        $this->assertTrue($ticket->update(['id' => $result['id'], 'status' => Ticket::SOLVED]));
+        $alert = BudgetAlert::history($exceeded)[0];
+        $fromAlert = BudgetTicket::propose($budget, $alert['id'], self::TODAY);
+        $this->assertTrue($fromAlert['created']);
+        $this->tickets[] = $fromAlert['id'];
+        $this->assertSame($alert['id'], BudgetTicket::forBudget($exceeded)[0]['alerts_id']);
+        $other = new CostBudget();
+        $this->assertTrue($other->getFromDB($fine));
+        $this->assertSame(0, BudgetTicket::propose($other, $alert['id'], self::TODAY)['id']);
+
+        // Suppression du budget : les liens partent, les tickets restent dans GLPI.
+        (new CostBudget())->delete(['id' => $exceeded], true);
+        $this->assertSame(0, countElementsInTable(BudgetTables::TICKETS, ['plugin_finops_costbudgets_id' => $exceeded]));
+        $this->assertTrue($ticket->getFromDB($fromAlert['id']));
     }
 }

@@ -1280,3 +1280,71 @@ msgid "Budget alert"
 msgid_plural "Budget alerts"
 msgstr[0] "Avviso di budget"
 msgstr[1] "Avvisi di budget"
+
+msgid "You are not allowed to create a ticket for this budget."
+msgstr "Non hai il permesso di creare un ticket per questo budget."
+
+msgid "This alert does not belong to the budget."
+msgstr "Questo avviso non appartiene al budget."
+
+msgid "The budget is not exceeded nor at risk: no ticket to propose."
+msgstr "Il budget non è superato né a rischio: nessun ticket da proporre."
+
+#, php-format
+msgid "Budget exceeded: %s"
+msgstr "Budget superato: %s"
+
+#, php-format
+msgid "Budget warning threshold reached: %s"
+msgstr "Soglia di avviso del budget raggiunta: %s"
+
+#, php-format
+msgid "Budget at risk, projection above the budget: %s"
+msgstr "Budget a rischio, proiezione oltre il budget: %s"
+
+msgid "The ticket could not be created."
+msgstr "Impossibile creare il ticket."
+
+msgid "An open ticket already exists for this budget and this period."
+msgstr "Esiste già un ticket aperto per questo budget e questo periodo."
+
+msgid "Create a ticket prefilled with the figures of this budget?"
+msgstr "Creare un ticket precompilato con i dati di questo budget?"
+
+msgid "Create a ticket prefilled with the figures of this alert?"
+msgstr "Creare un ticket precompilato con i dati di questo avviso?"
+
+msgid "Proposed ticket: it is created only when you click, prefilled with the figures of the period, then opened so that you can complete it."
+msgstr "Ticket proposto: viene creato solo al tuo clic, precompilato con i dati del periodo, poi aperto perché tu possa completarlo."
+
+msgid "Create a ticket"
+msgstr "Crea un ticket"
+
+msgid "This budget needs attention: you can create a ticket to follow the overspend (button \"Create a ticket\"). Nothing is created without your click."
+msgstr "Questo budget richiede attenzione: puoi creare un ticket per seguire il superamento (pulsante «Crea un ticket»). Nulla viene creato senza il tuo clic."
+
+msgid "Tickets of this budget"
+msgstr "Ticket di questo budget"
+
+msgid "No ticket created for this budget yet."
+msgstr "Nessun ticket ancora creato per questo budget."
+
+msgid "Open tickets of this budget"
+msgstr "Ticket aperti di questo budget"
+
+msgid "Open the budget"
+msgstr "Apri il budget"
+
+msgid "Ticket proposed by the FinOps plugin and created by the requester. Explain the cause of the overspend and the decision taken (raise the budget, reduce the resources)."
+msgstr "Ticket proposto dal plugin FinOps e creato dal richiedente. Spiega la causa del superamento e la decisione presa (aumentare il budget, ridurre le risorse)."
+
+msgid "FinOps budgets of this ticket"
+msgstr "Budget FinOps di questo ticket"
+
+msgid "The budget of this ticket is in an entity you cannot see."
+msgstr "Il budget di questo ticket è in un'entità che non puoi vedere."
+
+msgid "Budget ticket"
+msgid_plural "Budget tickets"
+msgstr[0] "Ticket di budget"
+msgstr[1] "Ticket di budget"
