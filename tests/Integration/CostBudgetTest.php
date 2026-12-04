@@ -382,7 +382,7 @@ final class CostBudgetTest extends TestCase
         $before = countElementsInTable(Ticket::getTable());
         BudgetMonitor::check(['id' => [$exceeded, $fine]], self::TODAY, false);
         $this->assertSame($before, countElementsInTable(Ticket::getTable()));
-        $this->assertSame([], BudgetTicket::forBudget($exceeded));
+        $this->assertCount(0, BudgetTicket::forBudget($exceeded));
 
         // Budget dans les clous : rien à proposer.
         $budget = new CostBudget();
