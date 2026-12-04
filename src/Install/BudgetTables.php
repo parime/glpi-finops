@@ -22,6 +22,7 @@ namespace GlpiPlugin\Finops\Install;
 use CronTask;
 use GlpiPlugin\Finops\BudgetAlert;
 use GlpiPlugin\Finops\BudgetMonitor;
+use GlpiPlugin\Finops\BudgetTicket;
 use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\NotificationTargetCostBudget;
 use Migration;
@@ -40,6 +41,7 @@ final class BudgetTables implements FeatureTables
 {
     public const BUDGETS = 'glpi_plugin_finops_costbudgets';
     public const ALERTS = 'glpi_plugin_finops_budgetalerts';
+    public const TICKETS = 'glpi_plugin_finops_budgettickets';
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
@@ -89,6 +91,21 @@ final class BudgetTables implements FeatureTables
                 UNIQUE KEY `unicity` (`plugin_finops_costbudgets_id`, `period_key`, `level`),
                 KEY `entities_id` (`entities_id`),
                 KEY `date_creation` (`date_creation`)",
+            // Tickets proposés pour un budget et créés par l'utilisateur (lien budget - ticket).
+            self::TICKETS => "
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `plugin_finops_costbudgets_id` int {$keySign} NOT NULL DEFAULT '0',
+                `plugin_finops_budgetalerts_id` int {$keySign} NOT NULL DEFAULT '0',
+                `tickets_id` int {$keySign} NOT NULL DEFAULT '0',
+                `entities_id` int {$keySign} NOT NULL DEFAULT '0',
+                `period_key` varchar(10) NOT NULL DEFAULT '',
+                `level` varchar(16) NOT NULL DEFAULT '',
+                `users_id` int {$keySign} NOT NULL DEFAULT '0',
+                `date_creation` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                UNIQUE KEY `unicity` (`plugin_finops_costbudgets_id`, `tickets_id`),
+                KEY `tickets_id` (`tickets_id`),
+                KEY `entities_id` (`entities_id`)",
         ];
         foreach ($tables as $table => $columns) {
             if (!$DB->tableExists($table)) {
@@ -200,13 +217,13 @@ final class BudgetTables implements FeatureTables
             $DB->delete(Notification_NotificationTemplate::getTable(), ['notifications_id' => $notifications]);
             $DB->delete(Notification::getTable(), ['id' => $notifications]);
         }
-        foreach ([self::ALERTS, self::BUDGETS] as $table) {
+        foreach ([self::TICKETS, self::ALERTS, self::BUDGETS] as $table) {
             $migration->dropTable($table);
         }
     }
 
     public static function pluginClasses(): array
     {
-        return [CostBudget::class, BudgetAlert::class];
+        return [CostBudget::class, BudgetAlert::class, BudgetTicket::class];
     }
 }

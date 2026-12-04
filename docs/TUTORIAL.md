@@ -153,6 +153,12 @@ suivi des coûts. Toutes les données citées sont fictives.
    (Configuration > Actions automatiques) vérifie chaque jour ; **Vérifier maintenant** fait de même
    tout de suite. Une alerte n'est envoyée qu'une fois par budget, par période et par niveau ;
    l'**Historique des alertes** de la fiche du budget les garde.
+6. Pour traiter un dépassement, ouvrir la fiche du budget : le bouton **Créer un ticket** (budget
+   dépassé, au seuil d'alerte ou en risque) ou celui d'une ligne de l'**Historique des alertes** crée
+   un ticket prérempli (période, montant, consommé, projection, lien vers le budget) et l'ouvre pour
+   le compléter. Rien n'est créé sans ce clic. La section **Tickets de ce budget** les liste et le
+   ticket reçoit un onglet **FinOps** qui ramène au budget. Un ticket encore ouvert pour la même
+   période est réutilisé au lieu d'en créer un second.
 
 ## 🇬🇧 English
 
@@ -299,3 +305,9 @@ then cost tracking. All the data quoted is fictitious.
    **Administrator** and **Budget owner**. The **budgetalerts** automatic action (Setup > Automatic
    actions) checks every day; **Check now** does the same at once. An alert is sent once per budget,
    per period and per level; the **Alert history** of the budget keeps them.
+6. To handle an overspend, open the budget: the **Create a ticket** button (budget exceeded, at its
+   warning threshold or at risk) or the one on a line of the **Alert history** creates a prefilled
+   ticket (period, amount, consumed, projection, link to the budget) and opens it so that you can
+   complete it. Nothing is created without this click. The **Tickets of this budget** section lists
+   them and the ticket gets a **FinOps** tab that leads back to the budget. A ticket still open for
+   the same period is reused instead of creating a second one.

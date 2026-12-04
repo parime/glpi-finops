@@ -273,6 +273,8 @@ class CostBudget extends RecordBase
         global $DB;
 
         $DB->delete(BudgetTables::ALERTS, ['plugin_finops_costbudgets_id' => $this->getID()]);
+        // Lien vers les tickets proposés ; les tickets eux-mêmes restent dans GLPI.
+        $DB->delete(BudgetTables::TICKETS, ['plugin_finops_costbudgets_id' => $this->getID()]);
     }
 
     /**
@@ -389,6 +391,7 @@ class CostBudget extends RecordBase
             'last_status'        => (string) $row['last_status'],
             'last_check'         => (string) ($row['last_check'] ?? ''),
             'url'                => Menu::url(Menu::TAB_BUDGETS, ['id' => (int) $row['id']]),
+            'open_tickets'       => BudgetTicket::openCount((int) $row['id']),
         ] + $evaluation;
     }
 

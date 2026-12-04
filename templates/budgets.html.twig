@@ -193,9 +193,29 @@
                   <span class="ms-1">{% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Inactive', 'finops')} %}</span>
                {% endif %}
             </h3>
-            <div class="card-actions"><a href="{{ page_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-x me-1"></i>{{ __('Close') }}</a></div>
+            <div class="card-actions d-flex gap-2">
+               {% set open_ticket = tickets|filter(t => t.is_open and t.period_key == selected.period_key)|first %}
+               {% if open_ticket and open_ticket.url %}
+                  <a href="{{ open_ticket.url }}" class="btn btn-sm btn-outline-warning"><i class="ti ti-ticket me-1"></i>{{ __('Open the ticket #%d', 'finops')|format(open_ticket.tickets_id) }}</a>
+               {% elseif can_ticket and selected.status in ['exceeded', 'warning', 'at_risk'] %}
+                  <form method="post" action="{{ page_url }}" class="d-inline" onsubmit="return confirm('{{ __('Create a ticket prefilled with the figures of this budget?', 'finops')|e('js') }}');">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                     <input type="hidden" name="id" value="{{ selected.id }}" />
+                     <button type="submit" name="create_ticket" value="1" class="btn btn-sm btn-warning" title="{{ __('Proposed ticket: it is created only when you click, prefilled with the figures of the period, then opened so that you can complete it.', 'finops') }}">
+                        <i class="ti ti-ticket me-1"></i>{{ __('Create a ticket', 'finops') }}
+                     </button>
+                  </form>
+               {% endif %}
+               <a href="{{ page_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-x me-1"></i>{{ __('Close') }}</a>
+            </div>
          </div>
          <div class="card-body">
+            {% if can_ticket and selected.status in ['exceeded', 'warning', 'at_risk'] and selected.open_tickets == 0 %}
+               <div class="alert alert-warning d-flex align-items-center" role="status">
+                  <i class="ti ti-ticket me-2"></i>
+                  <div>{{ __('This budget needs attention: you can create a ticket to follow the overspend (button "Create a ticket"). Nothing is created without your click.', 'finops') }}</div>
+               </div>
+            {% endif %}
             <div class="row mb-3">
                <div class="col-md-6">
                   <dl class="row mb-0">
@@ -249,6 +269,7 @@
                            <th class="text-end">{{ __('Consumed', 'finops') }}</th>
                            <th class="text-end">{{ __('Projection', 'finops') }}</th>
                            <th class="text-end">{{ __('Budget amount', 'finops') }}</th>
+                           <th>{{ __('Ticket') }}</th>
                         </tr>
                      </thead>
                      <tbody>
@@ -263,6 +284,53 @@
                               <td class="text-end">{{ alert.consumed|number_format(2, '.', ' ') }} {{ alert.currency }} ({{ alert.ratio }} %)</td>
                               <td class="text-end">{{ alert.projected|number_format(2, '.', ' ') }} {{ alert.currency }}</td>
                               <td class="text-end">{{ alert.amount|number_format(2, '.', ' ') }} {{ alert.currency }}</td>
+                              <td>
+                                 {% set linked = tickets|filter(t => t.alerts_id == alert.id or (t.period_key == alert.period_key and t.is_open))|first %}
+                                 {% if linked %}
+                                    {% if linked.url %}<a href="{{ linked.url }}"><i class="ti ti-ticket me-1"></i>#{{ linked.tickets_id }}</a>{% else %}#{{ linked.tickets_id }}{% endif %}
+                                 {% elseif can_ticket %}
+                                    <form method="post" action="{{ page_url }}" class="d-inline" onsubmit="return confirm('{{ __('Create a ticket prefilled with the figures of this alert?', 'finops')|e('js') }}');">
+                                       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                                       <input type="hidden" name="id" value="{{ selected.id }}" />
+                                       <input type="hidden" name="alerts_id" value="{{ alert.id }}" />
+                                       <button type="submit" name="create_ticket" value="1" class="btn btn-sm btn-outline-warning">
+                                          <i class="ti ti-ticket me-1"></i>{{ __('Create a ticket', 'finops') }}
+                                       </button>
+                                    </form>
+                                 {% else %}
+                                    <span class="text-muted">-</span>
+                                 {% endif %}
+                              </td>
+                           </tr>
+                        {% endfor %}
+                     </tbody>
+                  </table>
+               </div>
+            {% endif %}
+
+            <h4 class="mt-3"><i class="ti ti-ticket me-1"></i>{{ __('Tickets of this budget', 'finops') }}</h4>
+            {% if tickets is empty %}
+               <p class="text-muted">{{ __('No ticket created for this budget yet.', 'finops') }}</p>
+            {% else %}
+               <div class="table-responsive">
+                  <table class="table table-sm table-vcenter">
+                     <thead>
+                        <tr>
+                           <th>{{ __('Ticket') }}</th>
+                           <th>{{ __('Period', 'finops') }}</th>
+                           <th>{{ __('Alert', 'finops') }}</th>
+                           <th>{{ __('Status') }}</th>
+                           <th>{{ __('Date') }}</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        {% for t in tickets %}
+                           <tr>
+                              <td>{% if t.url %}<a href="{{ t.url }}"><i class="ti ti-ticket me-1"></i>#{{ t.tickets_id }} {{ t.name }}</a>{% else %}#{{ t.tickets_id }}{% endif %}</td>
+                              <td><code>{{ t.period_key }}</code></td>
+                              <td>{% include '@finops/_badge.html.twig' with {kind: t.level == 'exceeded' ? 'danger' : 'warning', label: levels[t.level] ?? t.level} %}</td>
+                              <td>{% include '@finops/_badge.html.twig' with {kind: t.is_open ? 'warning' : 'ok', label: t.status} %}</td>
+                              <td>{{ t.date ? t.date|date('Y-m-d H:i') : '-' }}</td>
                            </tr>
                         {% endfor %}
                      </tbody>
@@ -344,7 +412,12 @@
                         <td class="text-end {{ row.projected is not null and row.projected > row.amount ? 'text-warning fw-bold' : '' }}">
                            {{ row.projected is null ? '-' : row.projected|number_format(2, '.', ' ') ~ ' ' ~ row.currency }}
                         </td>
-                        <td>{{ ui.status(row.status, statuses) }}</td>
+                        <td>
+                           {{ ui.status(row.status, statuses) }}
+                           {% if row.open_tickets > 0 %}
+                              <a href="{{ row.url }}" class="ms-1 text-decoration-none" title="{{ __('Open tickets of this budget', 'finops') }}"><i class="ti ti-ticket"></i> {{ row.open_tickets }}</a>
+                           {% endif %}
+                        </td>
                         <td>{% if row.owner %}{{ row.owner.name }}{% else %}<span class="text-muted">-</span>{% endif %}</td>
                      </tr>
                   {% endfor %}
