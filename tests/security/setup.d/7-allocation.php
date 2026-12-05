@@ -17,7 +17,8 @@
 
 /**
  * Issue #7 : showback et chargeback. Coûts d'août 2026 portant un centre de coût propre à chaque
- * entité (CC-SECU-A, CC-SECU-B), importés par l'import CSV, et une règle de refacturation par
+ * entité (CC-SECU-A, CC-SECU-B), importés par l'import CSV sur les ressources déjà créées par
+ * setup.d/2-cost-import.php (la page Ressources reste inchangée), et une règle de refacturation par
  * entité. Fragment de tests/security/setup.php ($DB, $ids, $a, $b, $add).
  */
 
@@ -33,7 +34,7 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
         "date,provider,account,service,resource,cost,currency,tags\n"
         . "2026-08-10,finops-securite-$lower,compte-$lower,Compute,securite-vm-$lower,30,EUR,"
         . "cost-center=CC-SECU-$suffix\n"
-        . "2026-08-11,finops-securite-$lower,compte-$lower,Network,securite-net-$lower,12,EUR,\n"
+        . "2026-08-11,finops-securite-$lower,compte-$lower,Network,securite-vm-$lower,12,EUR,\n"
     );
     (new CostImporter())->import($parsed, $entity, 'repartition-securite-' . $lower . '.csv');
 
