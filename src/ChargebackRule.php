@@ -176,7 +176,9 @@ class ChargebackRule extends RecordBase
             if ($dimension !== AllocationMath::DIMENSION_TAG) {
                 $key = '';
             } elseif ($key === '') {
-                return $this->refuse(__('Give the tag key that names the recipient (for example app or team).', 'finops'));
+                return $this->refuse(
+                    __('Give the tag key that names the recipient (for example app or team).', 'finops')
+                );
             }
             $clean['tag_key'] = $key;
         }
@@ -187,7 +189,9 @@ class ChargebackRule extends RecordBase
             if ($scope === AllocationMath::SHARED_NONE) {
                 $value = '';
             } elseif ($value === '') {
-                return $this->refuse(__('Give the provider, account, service, cost center or tag of the shared costs.', 'finops'));
+                return $this->refuse(
+                    __('Give the provider, account, service, cost center or tag of the shared costs.', 'finops')
+                );
             } elseif ($scope === CostBudget::SCOPE_TAG && !str_contains(trim($value, '='), '=')) {
                 return $this->refuse(__('A tag scope is written key=value.', 'finops'));
             }
@@ -206,7 +210,9 @@ class ChargebackRule extends RecordBase
                 (string) ($input['allocation_keys'] ?? $this->fields['allocation_keys'] ?? '')
             );
             if ($keys === null) {
-                return $this->refuse(__('Write the manual key as one recipient=percentage per line, 100 % in total at most.', 'finops'));
+                return $this->refuse(
+                    __('Write the manual key as one recipient=percentage per line, 100 % in total at most.', 'finops')
+                );
             }
             if ($method === AllocationMath::METHOD_FIXED && $keys === []) {
                 return $this->refuse(__('A manual key needs at least one recipient=percentage line.', 'finops'));

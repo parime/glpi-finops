@@ -31,7 +31,8 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     // Lignes déjà présentes si le script a déjà tourné (clé d'unicité).
     $parsed = (new CsvCostParser('EUR', 1048576))->parseString(
         "date,provider,account,service,resource,cost,currency,tags\n"
-        . "2026-08-10,finops-securite-$lower,compte-$lower,Compute,securite-vm-$lower,30,EUR,cost-center=CC-SECU-$suffix\n"
+        . "2026-08-10,finops-securite-$lower,compte-$lower,Compute,securite-vm-$lower,30,EUR,"
+        . "cost-center=CC-SECU-$suffix\n"
         . "2026-08-11,finops-securite-$lower,compte-$lower,Network,securite-net-$lower,12,EUR,\n"
     );
     (new CostImporter())->import($parsed, $entity, 'repartition-securite-' . $lower . '.csv');

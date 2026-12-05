@@ -108,8 +108,9 @@ final class AllocationMath
             CostBudget::SCOPE_PROVIDER    => (string) ($line['provider'] ?? '') === $value,
             CostBudget::SCOPE_ACCOUNT     => (string) ($line['account'] ?? '') === $value,
             self::DIMENSION_SERVICE       => (string) ($line['service'] ?? '') === $value,
-            CostBudget::SCOPE_COST_CENTER => self::groupKey(self::dimensionValue($line, self::DIMENSION_COST_CENTER, $costCenterTag))
-                === self::groupKey($value),
+            CostBudget::SCOPE_COST_CENTER => self::groupKey(
+                self::dimensionValue($line, self::DIMENSION_COST_CENTER, $costCenterTag)
+            ) === self::groupKey($value),
             CostBudget::SCOPE_TAG         => self::matchesTag($line, $value),
             default                       => false,
         };
@@ -228,7 +229,9 @@ final class AllocationMath
             // Clé manuelle : les pourcentages portent sur le coût partagé entier (100 % au plus) ;
             // sinon les poids sont relatifs et tout est réparti.
             $base = $method === self::METHOD_FIXED ? 100.0 : $sum;
-            $target = $method === self::METHOD_FIXED ? round($shared * min(100.0, $sum) / 100, self::PRECISION) : $shared;
+            $target = $method === self::METHOD_FIXED
+                ? round($shared * min(100.0, $sum) / 100, self::PRECISION)
+                : $shared;
             $largest = null;
             foreach ($weights as $key => $weight) {
                 $part = round($shared * $weight / $base, self::PRECISION);

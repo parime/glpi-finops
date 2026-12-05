@@ -43,14 +43,15 @@ final class AllocationMathTest extends TestCase
     {
         $line = self::line((string) json_encode(['Cost-Center' => ' CC1 ', 'app' => 'Shop']));
         $this->assertSame('7', AllocationMath::dimensionValue($line, AllocationMath::DIMENSION_ENTITY, ''));
-        $this->assertSame('CC1', AllocationMath::dimensionValue($line, AllocationMath::DIMENSION_COST_CENTER, 'cost-center'));
+        $center = AllocationMath::DIMENSION_COST_CENTER;
+        $this->assertSame('CC1', AllocationMath::dimensionValue($line, $center, 'cost-center'));
         $this->assertSame('Shop', AllocationMath::dimensionValue($line, AllocationMath::DIMENSION_TAG, 'APP'));
         $this->assertSame('', AllocationMath::dimensionValue($line, AllocationMath::DIMENSION_TAG, 'team'));
         $this->assertSame('Compute', AllocationMath::dimensionValue($line, AllocationMath::DIMENSION_SERVICE, ''));
         $this->assertSame('cloud-demo', AllocationMath::dimensionValue($line, AllocationMath::DIMENSION_PROVIDER, ''));
         $this->assertSame('acct-1', AllocationMath::dimensionValue($line, AllocationMath::DIMENSION_ACCOUNT, ''));
         // Ligne sans étiquette : non affectée.
-        $this->assertSame('', AllocationMath::dimensionValue(self::line(), AllocationMath::DIMENSION_COST_CENTER, 'cost-center'));
+        $this->assertSame('', AllocationMath::dimensionValue(self::line(), $center, 'cost-center'));
         $this->assertSame('', AllocationMath::dimensionValue($line, 'unknown', ''));
         $this->assertSame('cc1', AllocationMath::groupKey(' CC1 '));
     }
@@ -86,7 +87,10 @@ final class AllocationMathTest extends TestCase
         $this->assertNull(AllocationMath::parseKeys('A=abc'));
         $this->assertNull(AllocationMath::parseKeys('=50'));
         // Un destinataire peut contenir un signe = (étiquette key=value) : le dernier sépare la part.
-        $this->assertSame(['env=prod' => ['label' => 'env=prod', 'percent' => 100.0]], AllocationMath::parseKeys('env=prod=100'));
+        $this->assertSame(
+            ['env=prod' => ['label' => 'env=prod', 'percent' => 100.0]],
+            AllocationMath::parseKeys('env=prod=100')
+        );
     }
 
     public function testDirectMethodKeepsTheSharedCostsUnallocated(): void
@@ -99,7 +103,8 @@ final class AllocationMathTest extends TestCase
 
     public function testProportionalMethodFollowsTheDirectCosts(): void
     {
-        $result = AllocationMath::allocate(['cc1' => 300.0, 'cc2' => 100.0, 'cc3' => 0.0], 40.0, AllocationMath::METHOD_PROPORTIONAL);
+        $direct = ['cc1' => 300.0, 'cc2' => 100.0, 'cc3' => 0.0];
+        $result = AllocationMath::allocate($direct, 40.0, AllocationMath::METHOD_PROPORTIONAL);
         $this->assertSame(30.0, $result['rows']['cc1']['shared']);
         $this->assertSame(10.0, $result['rows']['cc2']['shared']);
         $this->assertSame(0.0, $result['rows']['cc3']['shared']);

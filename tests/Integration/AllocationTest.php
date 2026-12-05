@@ -79,7 +79,8 @@ final class AllocationTest extends TestCase
         $this->imports[] = $this->import($csv, $this->parent, 'alloc-parent.csv');
         // Entité fille : CC2 50.
         $this->imports[] = $this->import(
-            "date,provider,account,service,resource,cost,currency,tags\n2011-07-08,$p,acct-c,Compute,vm-child,50,EUR,cost-center=CC2\n",
+            "date,provider,account,service,resource,cost,currency,tags\n"
+            . "2011-07-08,$p,acct-c,Compute,vm-child,50,EUR,cost-center=CC2\n",
             $this->child,
             'alloc-child.csv'
         );
@@ -196,7 +197,10 @@ final class AllocationTest extends TestCase
         $this->assertSame(100.0, $rows['@evil']['cost']);
         $this->assertSame(150.0, $eur['unallocated']);
 
-        $rows = self::byKey(self::table(Allocation::showback(self::MONTH, self::MONTH, AllocationMath::DIMENSION_SERVICE), 'EUR'));
+        $rows = self::byKey(self::table(
+            Allocation::showback(self::MONTH, self::MONTH, AllocationMath::DIMENSION_SERVICE),
+            'EUR'
+        ));
         $this->assertSame(350.0, $rows['compute']['cost']);
         $this->assertSame('Compute', $rows['compute']['label']);
 
@@ -207,7 +211,10 @@ final class AllocationTest extends TestCase
     public function testShowbackStaysInTheEntitiesOfTheSession(): void
     {
         Session::changeActiveEntities($this->child, false);
-        $eur = self::table(Allocation::showback(self::MONTH, self::MONTH, AllocationMath::DIMENSION_COST_CENTER), 'EUR');
+        $eur = self::table(
+            Allocation::showback(self::MONTH, self::MONTH, AllocationMath::DIMENSION_COST_CENTER),
+            'EUR'
+        );
         $this->assertSame(['cc2'], array_keys(self::byKey($eur)));
         $this->assertSame(50.0, $eur['total']);
     }
@@ -230,7 +237,8 @@ final class AllocationTest extends TestCase
 
     public function testDirectAndManualRulesLeaveTheRestVisible(): void
     {
-        $eur = self::table(Allocation::chargeback($this->fields($this->rule(['method' => 'direct'])), self::MONTH, self::MONTH), 'EUR');
+        $id = $this->rule(['method' => 'direct']);
+        $eur = self::table(Allocation::chargeback($this->fields($id), self::MONTH, self::MONTH), 'EUR');
         $this->assertSame(100.0, $eur['unallocated']);
         $this->assertSame(300.0, self::byKey($eur)['cc1']['total']);
 

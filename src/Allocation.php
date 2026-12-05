@@ -150,7 +150,12 @@ final class Allocation
             $key = AllocationMath::groupKey($value);
             if (
                 $key === self::UNALLOCATED
-                || AllocationMath::matchesShared($line, (string) $rule['shared_scope'], (string) $rule['shared_value'], $costCenterTag)
+                || AllocationMath::matchesShared(
+                    $line,
+                    (string) $rule['shared_scope'],
+                    (string) $rule['shared_value'],
+                    $costCenterTag
+                )
             ) {
                 $shared[$currency] += (float) $line['total'];
                 continue;
@@ -181,7 +186,10 @@ final class Allocation
                     'share'  => AllocationMath::share($row['total'], $total),
                 ];
             }
-            usort($rows, static fn (array $a, array $b): int => [$b['total'], $a['label']] <=> [$a['total'], $b['label']]);
+            usort(
+                $rows,
+                static fn (array $a, array $b): int => [$b['total'], $a['label']] <=> [$a['total'], $b['label']]
+            );
             $tables[] = [
                 'currency'    => (string) $currency,
                 'rows'        => $rows,
@@ -210,7 +218,9 @@ final class Allocation
         }
         $put = static function (array $cells) use ($stream): void {
             fputcsv($stream, array_map(
-                static fn ($cell): string => is_float($cell) ? number_format($cell, 4, '.', '') : AllocationMath::csvCell((string) $cell),
+                static fn ($cell): string => is_float($cell)
+                    ? number_format($cell, 4, '.', '')
+                    : AllocationMath::csvCell((string) $cell),
                 $cells
             ), ';', '"', '');
         };
@@ -221,15 +231,22 @@ final class Allocation
         foreach ($tables as $table) {
             $put([]);
             if ($chargeback) {
-                $put([__('Recipient', 'finops'), __('Direct costs', 'finops'), __('Share of the shared costs', 'finops'),
-                    __('Total', 'finops'), __('Share (%)', 'finops'), __('Currency', 'finops')]);
+                $put([
+                    __('Recipient', 'finops'), __('Direct costs', 'finops'), __('Share of the shared costs', 'finops'),
+                    __('Total', 'finops'), __('Share (%)', 'finops'), __('Currency', 'finops'),
+                ]);
                 foreach ($table['rows'] as $row) {
-                    $put([$row['label'], $row['direct'], $row['shared'], $row['total'], $row['share'], $table['currency']]);
+                    $put([
+                        $row['label'], $row['direct'], $row['shared'], $row['total'], $row['share'], $table['currency'],
+                    ]);
                 }
                 $put([$unallocated, 0.0, $table['unallocated'], $table['unallocated'],
                     AllocationMath::share($table['unallocated'], $table['total']), $table['currency']]);
             } else {
-                $put([__('Recipient', 'finops'), __('Cost', 'finops'), __('Share (%)', 'finops'), __('Currency', 'finops')]);
+                $put([
+                    __('Recipient', 'finops'), __('Cost', 'finops'),
+                    __('Share (%)', 'finops'), __('Currency', 'finops'),
+                ]);
                 foreach ($table['rows'] as $row) {
                     $put([$row['label'], $row['cost'], $row['share'], $table['currency']]);
                 }
@@ -269,7 +286,9 @@ final class Allocation
         }
 
         return $DB->request([
-            'SELECT'  => ['currency', 'entities_id', 'provider', 'account', 'service', 'tags', 'SUM' => 'cost AS total'],
+            'SELECT'  => [
+                'currency', 'entities_id', 'provider', 'account', 'service', 'tags', 'SUM' => 'cost AS total',
+            ],
             'FROM'    => CostTables::LINES,
             'WHERE'   => $where,
             'GROUPBY' => ['currency', 'entities_id', 'provider', 'account', 'service', 'tags'],

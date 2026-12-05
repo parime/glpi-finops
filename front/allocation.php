@@ -95,7 +95,8 @@ if ($export === 'showback' || ($export === 'chargeback' && $selected !== null)) 
         __('Period', 'finops') => $period['from'] . ' / ' . $period['to'],
         __('Allocated by', 'finops') => $isChargeback
             ? $selected['dimension_label'] . ($selected['tag_key'] !== '' ? ' (' . $selected['tag_key'] . ')' : '')
-            : (ChargebackRule::dimensions()[$dimension] . ($dimension === AllocationMath::DIMENSION_TAG ? ' (' . $tagKey . ')' : '')),
+            : ChargebackRule::dimensions()[$dimension]
+                . ($dimension === AllocationMath::DIMENSION_TAG ? ' (' . $tagKey . ')' : ''),
     ];
     if ($isChargeback) {
         $context[__('Chargeback rule', 'finops')] = $selected['name'];
