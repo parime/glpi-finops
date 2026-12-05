@@ -1352,3 +1352,200 @@ msgstr[1] "Tickets de presupuesto"
 #, php-format
 msgid "Open the ticket #%d"
 msgstr "Abrir el ticket n.º %d"
+
+msgid "Allocation"
+msgstr "Reparto"
+
+msgid "Who consumes what: the imported costs split by GLPI entity, cost center, tag (application, team), service, provider or account over the chosen months (showback), and the chargeback statements computed by your rules."
+msgstr "Quién consume qué: los costes importados repartidos por entidad de GLPI, centro de coste, etiqueta (aplicación, equipo), servicio, proveedor o cuenta en los meses elegidos (showback), y los extractos de refacturación calculados por sus reglas (chargeback)."
+
+msgid "Pick the months and the recipients, check the unallocated costs, then export the statement in CSV. A chargeback rule spreads the shared costs; nothing is booked in GLPI or in an accounting tool."
+msgstr "Elija los meses y los destinatarios, revise los costes no asignados y exporte el extracto en CSV. Una regla de refacturación reparte los costes compartidos; nada se contabiliza en GLPI ni en una herramienta contable."
+
+msgid "From (month)"
+msgstr "Desde (mes)"
+
+msgid "To (month)"
+msgstr "Hasta (mes)"
+
+msgid "Allocated by"
+msgstr "Repartido por"
+
+msgid "Tag key"
+msgstr "Clave de etiqueta"
+
+msgid "Show"
+msgstr "Mostrar"
+
+msgid "Export CSV"
+msgstr "Exportar en CSV"
+
+msgid "Showback: consumption by recipient"
+msgstr "Showback: consumo por destinatario"
+
+msgid "No cost imported for these months in your entities."
+msgstr "No hay costes importados para estos meses en sus entidades."
+
+msgid "Give the tag key to read (for example app or team): without it every cost is unallocated."
+msgstr "Indique la clave de etiqueta que se debe leer (por ejemplo app o team): sin ella, todos los costes quedan sin asignar."
+
+#, php-format
+msgid "Costs in %s"
+msgstr "Costes en %s"
+
+msgid "Share (%)"
+msgstr "Parte (%)"
+
+msgid "costs that do not carry this value"
+msgstr "costes que no llevan este valor"
+
+msgid "Chargeback rules"
+msgstr "Reglas de refacturación"
+
+msgid "New chargeback rule"
+msgstr "Nueva regla de refacturación"
+
+msgid "No chargeback rule yet. A rule says who is charged, which costs are shared and how they are spread."
+msgstr "Todavía no hay reglas de refacturación. Una regla indica a quién se refactura, qué costes son compartidos y cómo se reparten."
+
+msgid "Recipients"
+msgstr "Destinatarios"
+
+msgid "Recipient"
+msgstr "Destinatario"
+
+msgid "Shared costs"
+msgstr "Costes compartidos"
+
+msgid "Allocation key"
+msgstr "Clave de reparto"
+
+msgid "Chargeback statement"
+msgstr "Extracto de refacturación"
+
+msgid "Statement to send to the recipients: nothing is booked in GLPI or in an accounting tool."
+msgstr "Extracto para enviar a los destinatarios: nada se contabiliza en GLPI ni en una herramienta contable."
+
+msgid "No cost imported for these months in the entities of this rule."
+msgstr "No hay costes importados para estos meses en las entidades de esta regla."
+
+#, php-format
+msgid "shared costs to spread: %s"
+msgstr "costes compartidos por repartir: %s"
+
+msgid "Direct costs"
+msgstr "Costes directos"
+
+msgid "Share of the shared costs"
+msgstr "Parte de los costes compartidos"
+
+msgid "shared costs the rule does not spread"
+msgstr "costes compartidos que la regla no reparte"
+
+msgid "Edit the rule"
+msgstr "Modificar la regla"
+
+msgid "Delete this chargeback rule? The imported costs are kept."
+msgstr "¿Eliminar esta regla de refacturación? Los costes importados se conservan."
+
+msgid "For example \"Monthly chargeback by cost center\"."
+msgstr "Por ejemplo «Refacturación mensual por centro de coste»."
+
+msgid "Only the costs imported in this entity are allocated."
+msgstr "Solo se reparten los costes importados en esta entidad."
+
+msgid "Also allocate the costs of the child entities."
+msgstr "Repartir también los costes de las entidades hijas."
+
+#, php-format
+msgid "Who is charged: each GLPI entity, each cost center (tag %s), each value of a tag such as app or team, each provider service, provider or account."
+msgstr "A quién se refactura: cada entidad de GLPI, cada centro de coste (etiqueta %s), cada valor de una etiqueta como app o team, cada servicio, proveedor o cuenta."
+
+msgid "Only for the recipients \"Tag\": the tag key whose value names the recipient (for example app or team)."
+msgstr "Solo para los destinatarios «Etiqueta»: la clave de etiqueta cuyo valor nombra al destinatario (por ejemplo app o team)."
+
+msgid "The costs without recipient are always shared. You can add the costs of a provider, account, service, cost center or tag that serve everyone (support, network...)."
+msgstr "Los costes sin destinatario siempre son compartidos. Puede añadir los costes de un proveedor, cuenta, servicio, centro de coste o etiqueta que sirven a todos (soporte, red...)."
+
+msgid "Shared costs value"
+msgstr "Valor de los costes compartidos"
+
+msgid "Exactly as written in the cost lines (for example network, CC-SHARED), or key=value for a tag (shared=yes)."
+msgstr "Exactamente como figura en las líneas de coste (por ejemplo network, CC-SHARED), o clave=valor para una etiqueta (shared=yes)."
+
+msgid "How the shared costs are spread between the recipients. Whatever is not spread stays visible as unallocated."
+msgstr "Cómo se reparten los costes compartidos entre los destinatarios. Lo que no se reparte sigue visible como no asignado."
+
+msgid "Manual key"
+msgstr "Clave manual"
+
+msgid "Only for the manual key: one recipient=percentage per line (CC-MKT=60), 100 % in total at most. A GLPI entity is written with its name or its ID."
+msgstr "Solo para la clave manual: una línea destinatario=porcentaje por destinatario (CC-MKT=60), 100 % en total como máximo. Una entidad de GLPI se escribe con su nombre o su ID."
+
+msgid "Unallocated"
+msgstr "Sin asignar"
+
+msgid "Default allocation key"
+msgstr "Clave de reparto por defecto"
+
+msgid "Proposed when a chargeback rule is created: how the shared and unallocated costs are spread between the recipients. The rules themselves are managed in Management > FinOps > Allocation."
+msgstr "Propuesta al crear una regla de refacturación: cómo se reparten los costes compartidos y no asignados entre los destinatarios. Las reglas se gestionan en Gestión > FinOps > Reparto."
+
+msgid "Chargeback rule saved."
+msgstr "Regla de refacturación guardada."
+
+msgid "Chargeback rule deleted."
+msgstr "Regla de refacturación eliminada."
+
+msgid "Report"
+msgstr "Extracto"
+
+msgid "Chargeback"
+msgstr "Refacturación (chargeback)"
+
+msgid "Showback"
+msgstr "Consumo (showback)"
+
+msgid "GLPI entity"
+msgstr "Entidad de GLPI"
+
+msgid "Tag (application, team...)"
+msgstr "Etiqueta (aplicación, equipo...)"
+
+msgid "Provider service"
+msgstr "Servicio del proveedor"
+
+msgid "Direct only: shared costs stay unallocated"
+msgstr "Solo directa: los costes compartidos quedan sin asignar"
+
+msgid "Pro rata of the direct costs"
+msgstr "A prorrata de los costes directos"
+
+msgid "Equal parts"
+msgstr "Partes iguales"
+
+msgid "Manual key (percentages)"
+msgstr "Clave manual (porcentajes)"
+
+msgid "Only the unallocated costs"
+msgstr "Solo los costes sin asignar"
+
+msgid "Give the rule a name."
+msgstr "Dé un nombre a la regla."
+
+msgid "Give the tag key that names the recipient (for example app or team)."
+msgstr "Indique la clave de etiqueta que nombra al destinatario (por ejemplo app o team)."
+
+msgid "Give the provider, account, service, cost center or tag of the shared costs."
+msgstr "Indique el proveedor, la cuenta, el servicio, el centro de coste o la etiqueta de los costes compartidos."
+
+msgid "Write the manual key as one recipient=percentage per line, 100 % in total at most."
+msgstr "Escriba la clave manual como una línea destinatario=porcentaje por destinatario, 100 % en total como máximo."
+
+msgid "A manual key needs at least one recipient=percentage line."
+msgstr "Una clave manual necesita al menos una línea destinatario=porcentaje."
+
+msgid "Chargeback rule"
+msgid_plural "Chargeback rules"
+msgstr[0] "Regla de refacturación"
+msgstr[1] "Reglas de refacturación"

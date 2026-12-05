@@ -78,6 +78,10 @@
                   'maxlength': 100,
                   'add_field_html': '<div class="form-hint">' ~ __('Tag whose value is the cost center of a resource, used by the budgets with a cost center scope.', 'finops')|e ~ '</div>',
                }) }}
+               {# Répartition (issue #7) : règle proposée pour les coûts partagés d'une nouvelle règle de refacturation. #}
+               {{ fields.dropdownArrayField('allocation_method', values.allocation_method, allocation_methods, __('Default allocation key', 'finops'), {
+                  'add_field_html': '<div class="form-hint">' ~ __('Proposed when a chargeback rule is created: how the shared and unallocated costs are spread between the recipients. The rules themselves are managed in Management > FinOps > Allocation.', 'finops')|e ~ '</div>',
+               }) }}
                {{ fields.sliderField('version_check', values.version_check, __('Check for new versions on GitHub', 'finops'), {
                   'add_field_html': '<div class="form-hint">' ~ __('Reads the latest release published on GitHub at most every 12 hours, without sending any information about this GLPI. Turn it off on a server without Internet access.', 'finops')|e ~ '</div>',
                }) }}
