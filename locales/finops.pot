@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 00:24+0000\n"
+"POT-Creation-Date: 2026-12-05 01:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -70,7 +70,7 @@ msgstr ""
 msgid "Inactive"
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/optimization.html.twig
 #, php-format
 msgid "Open the ticket #%d"
 msgstr ""
@@ -85,7 +85,7 @@ msgid ""
 "figures of the period, then opened so that you can complete it."
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/optimization.html.twig
 msgid "Create a ticket"
 msgstr ""
 
@@ -129,7 +129,7 @@ msgstr ""
 msgid "Last cost day"
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/optimization.html.twig
 msgid "Thresholds"
 msgstr ""
 
@@ -231,8 +231,9 @@ msgid ""
 "to assets, manage budgets\")."
 msgstr ""
 
-#: templates/budgets.html.twig templates/budget_core_tab.html.twig
-#: templates/budget_ticket_tab.html.twig templates/config.html.twig
+#: templates/budgets.html.twig templates/optimization.html.twig
+#: templates/budget_core_tab.html.twig templates/budget_ticket_tab.html.twig
+#: templates/config.html.twig
 msgid "Status"
 msgstr ""
 
@@ -293,7 +294,7 @@ msgid "The amount applies to each calendar month, quarter or year."
 msgstr ""
 
 #: templates/budgets.html.twig templates/_sangfor_accounts.html.twig
-#: src/Allocation.php:225 src/Allocation.php:232
+#: src/Allocation.php:236 src/Allocation.php:248
 #: src/NotificationTargetCostBudget.php:122
 msgid "Currency"
 msgstr ""
@@ -336,6 +337,206 @@ msgstr ""
 msgid ""
 "Optional: the GLPI budget (Management > Budgets) this cloud budget belongs "
 "to. It gets a FinOps tab."
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid ""
+"Resources that cost money while being little or not used: machines stopped "
+"but still billed, disks and IP addresses attached to nothing, resources "
+"billed without usage, machines with a low CPU usage. Each finding comes with "
+"the estimated monthly saving and a proposed action."
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid ""
+"Review each finding with its owner: create the proposed ticket to follow the "
+"clean-up, or mark the finding as justified with a reason and a review date. "
+"Nothing is stopped or deleted by the plugin."
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Findings to review"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Estimated monthly saving"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Justified findings"
+msgstr ""
+
+#: templates/optimization.html.twig
+#, php-format
+msgid "Resources billed in the last %d days"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "What your data can measure"
+msgstr ""
+
+#: templates/optimization.html.twig
+#, php-format
+msgid ""
+"The plugin only uses the imported costs and the state given with them. A "
+"finding is shown only when the data can show it: without data, the check is "
+"not measurable, never assumed. Thresholds: CPU below %1$d %% over %2$d days, "
+"%3$d %% of the monthly cost saved by a smaller size."
+msgstr ""
+
+#: templates/optimization.html.twig templates/underused_ticket_tab.html.twig
+msgid "Finding"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Data needed"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Where it comes from"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "tags"
+msgstr ""
+
+#: templates/optimization.html.twig
+#, php-format
+msgid "Measured on %d resource"
+msgid_plural "Measured on %d resources"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/optimization.html.twig
+msgid "Not measurable: no data"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Never measurable with the current sources"
+msgstr ""
+
+#: templates/optimization.html.twig templates/allocation.html.twig
+msgid "Show"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Filter"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "No finding is marked as justified."
+msgstr ""
+
+#: templates/optimization.html.twig
+#, php-format
+msgid "No resource was billed in the last %d days: import recent costs first."
+msgstr ""
+
+#: templates/optimization.html.twig src/Profile.php:61
+msgid "Import costs"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid ""
+"No under-used resource found with the data available. Check above what your "
+"data can measure."
+msgstr ""
+
+#: templates/optimization.html.twig
+#, php-format
+msgid ""
+"Only the %d findings with the highest saving are shown: use the filter to "
+"see the others."
+msgstr ""
+
+#: templates/optimization.html.twig templates/resource_tab.html.twig
+#: templates/ticket_underused.html.twig templates/import.html.twig
+#: templates/underused_ticket_tab.html.twig templates/resources.html.twig
+#: src/Resource.php:48
+msgid "Resource"
+msgid_plural "Resources"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/optimization.html.twig templates/ticket_underused.html.twig
+msgid "Monthly cost"
+msgstr ""
+
+#: templates/optimization.html.twig templates/ticket_underused.html.twig
+msgid "Estimated saving"
+msgstr ""
+
+#: templates/optimization.html.twig templates/ticket_underused.html.twig
+msgid "Proposed action"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Decision"
+msgstr ""
+
+#: templates/optimization.html.twig templates/ticket_underused.html.twig
+#, php-format
+msgid "Last cost: %s"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Review due"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Create a ticket prefilled with this finding and its estimated saving?"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid ""
+"Proposed ticket: it is created only when you click, prefilled with the "
+"finding, then opened so that you can complete it."
+msgstr ""
+
+#: templates/optimization.html.twig
+#, php-format
+msgid "Justified until %s"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Change the justification"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Mark as justified"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Why is it kept as it is?"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Review date"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Remove the justification"
+msgstr ""
+
+#: templates/optimization.html.twig
+#, php-format
+msgid "Power state on the last cost line: %s"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Not attached to any machine on the last cost line."
+msgstr ""
+
+#: templates/optimization.html.twig
+#, php-format
+msgid "Consumed quantity 0 on the %1$d days measured (window of %2$d days)."
+msgstr ""
+
+#: templates/optimization.html.twig
+#, php-format
+msgid ""
+"Average CPU %1$s %% on the %2$d days measured (window of %3$d days, "
+"threshold %4$d %%)."
 msgstr ""
 
 #: templates/_sangfor_accounts.html.twig
@@ -499,10 +700,6 @@ msgid "Tag key"
 msgstr ""
 
 #: templates/allocation.html.twig
-msgid "Show"
-msgstr ""
-
-#: templates/allocation.html.twig
 msgid "Export CSV"
 msgstr ""
 
@@ -526,11 +723,11 @@ msgid "Costs in %s"
 msgstr ""
 
 #: templates/allocation.html.twig templates/import.html.twig
-#: src/Allocation.php:232
+#: src/Allocation.php:247
 msgid "Cost"
 msgstr ""
 
-#: templates/allocation.html.twig src/Allocation.php:225 src/Allocation.php:232
+#: templates/allocation.html.twig src/Allocation.php:236 src/Allocation.php:248
 msgid "Share (%)"
 msgstr ""
 
@@ -539,7 +736,7 @@ msgid "costs that do not carry this value"
 msgstr ""
 
 #: templates/allocation.html.twig templates/overview.html.twig
-#: src/Allocation.php:225 src/Allocation.php:238
+#: src/Allocation.php:236 src/Allocation.php:256 src/Allocation.php:257
 msgid "Total"
 msgstr ""
 
@@ -561,11 +758,11 @@ msgstr ""
 msgid "Recipients"
 msgstr ""
 
-#: templates/allocation.html.twig front/allocation.php:102
+#: templates/allocation.html.twig front/allocation.php:103
 msgid "Shared costs"
 msgstr ""
 
-#: templates/allocation.html.twig front/allocation.php:104
+#: templates/allocation.html.twig front/allocation.php:105
 msgid "Allocation key"
 msgstr ""
 
@@ -588,15 +785,15 @@ msgstr ""
 msgid "shared costs to spread: %s"
 msgstr ""
 
-#: templates/allocation.html.twig src/Allocation.php:224 src/Allocation.php:232
+#: templates/allocation.html.twig src/Allocation.php:235 src/Allocation.php:247
 msgid "Recipient"
 msgstr ""
 
-#: templates/allocation.html.twig src/Allocation.php:224
+#: templates/allocation.html.twig src/Allocation.php:235
 msgid "Direct costs"
 msgstr ""
 
-#: templates/allocation.html.twig src/Allocation.php:224
+#: templates/allocation.html.twig src/Allocation.php:235
 msgid "Share of the shared costs"
 msgstr ""
 
@@ -670,7 +867,7 @@ msgid ""
 "% in total at most. A GLPI entity is written with its name or its ID."
 msgstr ""
 
-#: templates/allocation.html.twig src/Allocation.php:220
+#: templates/allocation.html.twig src/Allocation.php:230
 msgid "Unallocated"
 msgstr ""
 
@@ -690,20 +887,15 @@ msgstr ""
 msgid "Linked resources"
 msgstr ""
 
-#: templates/resource_tab.html.twig templates/import.html.twig
-#: templates/resources.html.twig src/Resource.php:48
-msgid "Resource"
-msgid_plural "Resources"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/resource_tab.html.twig templates/import.html.twig
+#: templates/resource_tab.html.twig templates/ticket_underused.html.twig
+#: templates/import.html.twig templates/underused_ticket_tab.html.twig
 #: templates/resources.html.twig src/ChargebackRule.php:92
 #: src/ChargebackRule.php:121 src/CostBudget.php:105
 msgid "Provider"
 msgstr ""
 
-#: templates/resource_tab.html.twig templates/import.html.twig
+#: templates/resource_tab.html.twig templates/ticket_underused.html.twig
+#: templates/import.html.twig templates/underused_ticket_tab.html.twig
 #: templates/resources.html.twig
 msgid "Service"
 msgstr ""
@@ -714,6 +906,23 @@ msgstr ""
 
 #: templates/resource_tab.html.twig
 msgid "Cost by month"
+msgstr ""
+
+#: templates/ticket_underused.html.twig templates/import.html.twig
+#: templates/resources.html.twig src/ChargebackRule.php:93
+#: src/ChargebackRule.php:122 src/CostBudget.php:106
+msgid "Account"
+msgstr ""
+
+#: templates/ticket_underused.html.twig
+msgid "Open the resource"
+msgstr ""
+
+#: templates/ticket_underused.html.twig
+msgid ""
+"Ticket proposed by the FinOps plugin and created by the requester. Check "
+"with the owner, then write the decision taken (resource removed, resized, or "
+"kept with its reason)."
 msgstr ""
 
 #: templates/sangfor_inventory.html.twig
@@ -1080,11 +1289,6 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: templates/import.html.twig templates/resources.html.twig
-#: src/ChargebackRule.php:93 src/ChargebackRule.php:122 src/CostBudget.php:106
-msgid "Account"
-msgstr ""
-
 #: templates/import.html.twig
 msgid "Rejected lines"
 msgstr ""
@@ -1273,6 +1477,37 @@ msgid ""
 msgstr ""
 
 #: templates/config.html.twig
+msgid "Low CPU threshold (%)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"A resource whose average CPU usage stays below this value over the "
+"observation window is reported as under-used. Only measurable when the "
+"imported cost lines carry a CPU tag (cpu_avg)."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Observation window (days)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Number of days, up to the last imported cost of each resource, over which "
+"the CPU usage and the consumed quantity are read."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Estimated saving of a smaller size (%)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Share of the monthly cost saved by moving a low CPU resource to a smaller "
+"size. The other findings count the whole monthly cost."
+msgstr ""
+
+#: templates/config.html.twig
 msgid "Check for new versions on GitHub"
 msgstr ""
 
@@ -1373,6 +1608,18 @@ msgstr ""
 
 #: templates/_sangfor_read.html.twig
 msgid "Manage the Sangfor SCP platforms"
+msgstr ""
+
+#: templates/underused_ticket_tab.html.twig
+msgid "Under-used resources of this ticket"
+msgstr ""
+
+#: templates/underused_ticket_tab.html.twig
+msgid "Open the optimization page"
+msgstr ""
+
+#: templates/underused_ticket_tab.html.twig
+msgid "The resource of this ticket is in an entity you cannot see."
 msgstr ""
 
 #: templates/_ovh_accounts.html.twig
@@ -1697,7 +1944,7 @@ msgstr ""
 msgid "Showback"
 msgstr ""
 
-#: front/allocation.php:101 src/ChargebackRule.php:42
+#: front/allocation.php:102 src/ChargebackRule.php:42
 msgid "Chargeback rule"
 msgid_plural "Chargeback rules"
 msgstr[0] ""
@@ -1751,6 +1998,18 @@ msgstr ""
 
 #: front/import.php:118
 msgid "Import deleted with its cost lines."
+msgstr ""
+
+#: front/optimization.php:48
+msgid "An open ticket already exists for this resource and this finding."
+msgstr ""
+
+#: front/optimization.php:67
+msgid "Finding marked as justified until its review date."
+msgstr ""
+
+#: front/optimization.php:76
+msgid "Justification removed: the finding is to review again."
 msgstr ""
 
 #: front/ovh.php:39 front/ovh.php:50
@@ -1888,7 +2147,7 @@ msgstr ""
 msgid "Budget at risk, projection above the budget: %s"
 msgstr ""
 
-#: src/BudgetTicket.php:176
+#: src/BudgetTicket.php:176 src/UnderusedTicket.php:141
 msgid "The ticket could not be created."
 msgstr ""
 
@@ -1936,26 +2195,26 @@ msgstr ""
 msgid "Give the rule a name."
 msgstr ""
 
-#: src/ChargebackRule.php:179
+#: src/ChargebackRule.php:180
 msgid "Give the tag key that names the recipient (for example app or team)."
 msgstr ""
 
-#: src/ChargebackRule.php:190
+#: src/ChargebackRule.php:193
 msgid ""
 "Give the provider, account, service, cost center or tag of the shared costs."
 msgstr ""
 
-#: src/ChargebackRule.php:192 src/CostBudget.php:208
+#: src/ChargebackRule.php:196 src/CostBudget.php:208
 msgid "A tag scope is written key=value."
 msgstr ""
 
-#: src/ChargebackRule.php:209
+#: src/ChargebackRule.php:214
 msgid ""
 "Write the manual key as one recipient=percentage per line, 100 % in total at "
 "most."
 msgstr ""
 
-#: src/ChargebackRule.php:212
+#: src/ChargebackRule.php:218
 msgid "A manual key needs at least one recipient=percentage line."
 msgstr ""
 
@@ -2076,19 +2335,23 @@ msgstr ""
 msgid "Too many cells on the line."
 msgstr ""
 
-#: src/Menu.php:47
+#: src/Menu.php:48
 msgid "FinOps"
 msgstr ""
 
-#: src/Menu.php:114
+#: src/Menu.php:115
 msgid "Costs"
 msgstr ""
 
-#: src/Menu.php:130
+#: src/Menu.php:131
 msgid "Allocation"
 msgstr ""
 
 #: src/Menu.php:137
+msgid "Optimization"
+msgstr ""
+
+#: src/Menu.php:144
 msgid "Import"
 msgstr ""
 
@@ -2158,10 +2421,6 @@ msgstr ""
 
 #: src/Profile.php:57
 msgid "Cloud and virtualisation costs"
-msgstr ""
-
-#: src/Profile.php:61
-msgid "Import costs"
 msgstr ""
 
 #: src/Profile.php:62
@@ -2276,4 +2535,153 @@ msgstr ""
 msgid ""
 "Virtual machines, nodes and allocations read on request from the Sangfor "
 "Cloud Platform OpenAPI, with a monthly cost from your own price grid."
+msgstr ""
+
+#: src/Underused.php:51
+msgid "Stopped but still billed"
+msgstr ""
+
+#: src/Underused.php:53
+msgid ""
+"Delete the machine or its disks once a backup is kept, or restart it if it "
+"is still needed."
+msgstr ""
+
+#: src/Underused.php:57
+msgid "Unattached disk"
+msgstr ""
+
+#: src/Underused.php:59
+msgid ""
+"Delete the disk after a last snapshot, or attach it to the machine that "
+"needs it."
+msgstr ""
+
+#: src/Underused.php:63
+msgid "Reserved IP address not in use"
+msgstr ""
+
+#: src/Underused.php:65
+msgid "Release the address if no service depends on it."
+msgstr ""
+
+#: src/Underused.php:69
+msgid "Billed without usage"
+msgstr ""
+
+#: src/Underused.php:71
+msgid ""
+"Check with the owner whether the resource is still needed, then remove it."
+msgstr ""
+
+#: src/Underused.php:75
+msgid "Low CPU usage"
+msgstr ""
+
+#: src/Underused.php:77
+msgid "Move to a smaller size, or group the workload with another machine."
+msgstr ""
+
+#: src/Underused.php:92
+msgid "Power state"
+msgstr ""
+
+#: src/Underused.php:94
+msgid ""
+"Read automatically from Sangfor SCP; in a CSV file, a tag such as power=off."
+msgstr ""
+
+#: src/Underused.php:97
+msgid "Attachment of disks and IP addresses"
+msgstr ""
+
+#: src/Underused.php:99
+msgid "Only from a CSV file: a tag such as attached=no or state=unattached."
+msgstr ""
+
+#: src/Underused.php:102
+msgid "Consumed quantity"
+msgstr ""
+
+#: src/Underused.php:104
+msgid "Only from a CSV file: a tag such as usage=0 on each daily line."
+msgstr ""
+
+#: src/Underused.php:107
+msgid "Average CPU usage (%)"
+msgstr ""
+
+#: src/Underused.php:109
+msgid "Only from a CSV file: a tag such as cpu_avg=3.5 on each daily line."
+msgstr ""
+
+#: src/Underused.php:122
+msgid ""
+"Memory usage, network traffic and disk activity: no source of the plugin "
+"reads them."
+msgstr ""
+
+#: src/Underused.php:123
+msgid ""
+"CPU usage of the Sangfor SCP machines: the plugin reads their inventory and "
+"power state, not their performance figures."
+msgstr ""
+
+#: src/Underused.php:124
+msgid "State and usage of OVHcloud resources: the plugin reads the bills only."
+msgstr ""
+
+#: src/Underused.php:125
+msgid ""
+"Idle databases, empty storage buckets and unused licences: only as billed "
+"without usage, when a CSV file gives the consumed quantity."
+msgstr ""
+
+#: src/UnderusedReview.php:44
+msgid "Justified finding"
+msgid_plural "Justified findings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/UnderusedReview.php:101
+msgid "You are not allowed to change this resource."
+msgstr ""
+
+#: src/UnderusedReview.php:104
+msgid "Unknown finding."
+msgstr ""
+
+#: src/UnderusedReview.php:108
+msgid "Explain why the resource is kept as it is."
+msgstr ""
+
+#: src/UnderusedReview.php:113
+msgid "Choose a review date between tomorrow and three years from now."
+msgstr ""
+
+#: src/UnderusedReview.php:132
+msgid "The justification could not be saved."
+msgstr ""
+
+#: src/UnderusedTicket.php:47
+msgid "Optimization ticket"
+msgid_plural "Optimization tickets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/UnderusedTicket.php:104
+msgid "You are not allowed to create a ticket for this resource."
+msgstr ""
+
+#: src/UnderusedTicket.php:108
+msgid "This resource is not under-used any more: no ticket to propose."
+msgstr ""
+
+#: src/UnderusedTicket.php:121
+#, php-format
+msgid "Under-used resource: %1$s (%2$s)"
+msgstr ""
+
+#: src/UnderusedTicket.php:270
+msgid "FinOps optimization"
 msgstr ""

@@ -82,6 +82,25 @@
                {{ fields.dropdownArrayField('allocation_method', values.allocation_method, allocation_methods, __('Default allocation key', 'finops'), {
                   'add_field_html': '<div class="form-hint">' ~ __('Proposed when a chargeback rule is created: how the shared and unallocated costs are spread between the recipients. The rules themselves are managed in Management > FinOps > Allocation.', 'finops')|e ~ '</div>',
                }) }}
+               {# Ressources sous-utilisées (issue #8) : seuils des constats de Gestion > FinOps > Optimisation. #}
+               {{ fields.numberField('underused_cpu', values.underused_cpu, __('Low CPU threshold (%)', 'finops'), {
+                  'min': 1,
+                  'max': 100,
+                  'step': 1,
+                  'add_field_html': '<div class="form-hint">' ~ __('A resource whose average CPU usage stays below this value over the observation window is reported as under-used. Only measurable when the imported cost lines carry a CPU tag (cpu_avg).', 'finops')|e ~ '</div>',
+               }) }}
+               {{ fields.numberField('underused_days', values.underused_days, __('Observation window (days)', 'finops'), {
+                  'min': 1,
+                  'max': 90,
+                  'step': 1,
+                  'add_field_html': '<div class="form-hint">' ~ __('Number of days, up to the last imported cost of each resource, over which the CPU usage and the consumed quantity are read.', 'finops')|e ~ '</div>',
+               }) }}
+               {{ fields.numberField('underused_rightsizing', values.underused_rightsizing, __('Estimated saving of a smaller size (%)', 'finops'), {
+                  'min': 0,
+                  'max': 100,
+                  'step': 1,
+                  'add_field_html': '<div class="form-hint">' ~ __('Share of the monthly cost saved by moving a low CPU resource to a smaller size. The other findings count the whole monthly cost.', 'finops')|e ~ '</div>',
+               }) }}
                {{ fields.sliderField('version_check', values.version_check, __('Check for new versions on GitHub', 'finops'), {
                   'add_field_html': '<div class="form-hint">' ~ __('Reads the latest release published on GitHub at most every 12 hours, without sending any information about this GLPI. Turn it off on a server without Internet access.', 'finops')|e ~ '</div>',
                }) }}

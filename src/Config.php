@@ -50,6 +50,11 @@ final class Config
         // Répartition (issue #7) : règle proposée pour les coûts partagés d'une nouvelle règle de
         // refacturation (AllocationMath::METHODS).
         'allocation_method' => 'proportional',
+        // Ressources sous-utilisées (issue #8) : seuil CPU (%), fenêtre d'observation (jours) et
+        // économie estimée d'un redimensionnement (% du coût mensuel).
+        'underused_cpu'         => '5',
+        'underused_days'        => '14',
+        'underused_rightsizing' => '50',
     ];
 
     /**
@@ -108,6 +113,13 @@ final class Config
         $values['allocation_method'] = in_array($method, AllocationMath::METHODS, true)
             ? $method
             : self::DEFAULTS['allocation_method'];
+        // Ressources sous-utilisées (issue #8) : valeurs bornées par UnderusedMath::settings().
+        $underused = UnderusedMath::settings(array_intersect_key($input, array_flip([
+            'underused_cpu', 'underused_days', 'underused_rightsizing',
+        ])) + $current);
+        $values['underused_cpu'] = (string) $underused['cpu_threshold'];
+        $values['underused_days'] = (string) $underused['days'];
+        $values['underused_rightsizing'] = (string) $underused['rightsizing'];
         \Config::setConfigurationValues(self::CONTEXT, $values);
 
         return $values;
