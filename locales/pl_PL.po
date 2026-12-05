@@ -1360,3 +1360,201 @@ msgstr[2] "Zgłoszenia budżetu"
 #, php-format
 msgid "Open the ticket #%d"
 msgstr "Otwórz zgłoszenie nr %d"
+
+msgid "Allocation"
+msgstr "Podział kosztów"
+
+msgid "Who consumes what: the imported costs split by GLPI entity, cost center, tag (application, team), service, provider or account over the chosen months (showback), and the chargeback statements computed by your rules."
+msgstr "Kto co zużywa: zaimportowane koszty podzielone według jednostki GLPI, centrum kosztów, etykiety (aplikacja, zespół), usługi, dostawcy lub konta w wybranych miesiącach (showback) oraz zestawienia refakturowania wyliczone przez Twoje reguły (chargeback)."
+
+msgid "Pick the months and the recipients, check the unallocated costs, then export the statement in CSV. A chargeback rule spreads the shared costs; nothing is booked in GLPI or in an accounting tool."
+msgstr "Wybierz miesiące i odbiorców, sprawdź nieprzypisane koszty, a następnie wyeksportuj zestawienie do CSV. Reguła refakturowania rozdziela koszty wspólne; nic nie jest księgowane w GLPI ani w programie księgowym."
+
+msgid "From (month)"
+msgstr "Od (miesiąc)"
+
+msgid "To (month)"
+msgstr "Do (miesiąc)"
+
+msgid "Allocated by"
+msgstr "Podział według"
+
+msgid "Tag key"
+msgstr "Klucz etykiety"
+
+msgid "Show"
+msgstr "Pokaż"
+
+msgid "Export CSV"
+msgstr "Eksportuj do CSV"
+
+msgid "Showback: consumption by recipient"
+msgstr "Showback: zużycie według odbiorcy"
+
+msgid "No cost imported for these months in your entities."
+msgstr "Brak zaimportowanych kosztów za te miesiące w Twoich jednostkach."
+
+msgid "Give the tag key to read (for example app or team): without it every cost is unallocated."
+msgstr "Podaj klucz etykiety do odczytu (na przykład app lub team): bez niego wszystkie koszty są nieprzypisane."
+
+#, php-format
+msgid "Costs in %s"
+msgstr "Koszty w %s"
+
+msgid "Share (%)"
+msgstr "Udział (%)"
+
+msgid "costs that do not carry this value"
+msgstr "koszty bez tej wartości"
+
+msgid "Chargeback rules"
+msgstr "Reguły refakturowania"
+
+msgid "New chargeback rule"
+msgstr "Nowa reguła refakturowania"
+
+msgid "No chargeback rule yet. A rule says who is charged, which costs are shared and how they are spread."
+msgstr "Brak reguł refakturowania. Reguła określa, kogo obciążyć, które koszty są wspólne i jak je rozdzielić."
+
+msgid "Recipients"
+msgstr "Odbiorcy"
+
+msgid "Recipient"
+msgstr "Odbiorca"
+
+msgid "Shared costs"
+msgstr "Koszty wspólne"
+
+msgid "Allocation key"
+msgstr "Klucz podziału"
+
+msgid "Chargeback statement"
+msgstr "Zestawienie refakturowania"
+
+msgid "Statement to send to the recipients: nothing is booked in GLPI or in an accounting tool."
+msgstr "Zestawienie do przekazania odbiorcom: nic nie jest księgowane w GLPI ani w programie księgowym."
+
+msgid "No cost imported for these months in the entities of this rule."
+msgstr "Brak zaimportowanych kosztów za te miesiące w jednostkach tej reguły."
+
+#, php-format
+msgid "shared costs to spread: %s"
+msgstr "koszty wspólne do rozdzielenia: %s"
+
+msgid "Direct costs"
+msgstr "Koszty bezpośrednie"
+
+msgid "Share of the shared costs"
+msgstr "Udział w kosztach wspólnych"
+
+msgid "shared costs the rule does not spread"
+msgstr "koszty wspólne, których reguła nie rozdziela"
+
+msgid "Edit the rule"
+msgstr "Edytuj regułę"
+
+msgid "Delete this chargeback rule? The imported costs are kept."
+msgstr "Usunąć tę regułę refakturowania? Zaimportowane koszty zostaną zachowane."
+
+msgid "For example \"Monthly chargeback by cost center\"."
+msgstr "Na przykład „Miesięczne refakturowanie według centrum kosztów”."
+
+msgid "Only the costs imported in this entity are allocated."
+msgstr "Rozdzielane są tylko koszty zaimportowane w tej jednostce."
+
+msgid "Also allocate the costs of the child entities."
+msgstr "Rozdzielaj również koszty jednostek podrzędnych."
+
+#, php-format
+msgid "Who is charged: each GLPI entity, each cost center (tag %s), each value of a tag such as app or team, each provider service, provider or account."
+msgstr "Kogo obciążyć: każdą jednostkę GLPI, każde centrum kosztów (etykieta %s), każdą wartość etykiety, np. app lub team, każdą usługę, dostawcę lub konto."
+
+msgid "Only for the recipients \"Tag\": the tag key whose value names the recipient (for example app or team)."
+msgstr "Tylko dla odbiorców „Etykieta”: klucz etykiety, którego wartość wskazuje odbiorcę (na przykład app lub team)."
+
+msgid "The costs without recipient are always shared. You can add the costs of a provider, account, service, cost center or tag that serve everyone (support, network...)."
+msgstr "Koszty bez odbiorcy są zawsze wspólne. Możesz dodać koszty dostawcy, konta, usługi, centrum kosztów lub etykiety, z których korzystają wszyscy (wsparcie, sieć...)."
+
+msgid "Shared costs value"
+msgstr "Wartość kosztów wspólnych"
+
+msgid "Exactly as written in the cost lines (for example network, CC-SHARED), or key=value for a tag (shared=yes)."
+msgstr "Dokładnie tak, jak w wierszach kosztów (na przykład network, CC-SHARED), lub klucz=wartość dla etykiety (shared=yes)."
+
+msgid "How the shared costs are spread between the recipients. Whatever is not spread stays visible as unallocated."
+msgstr "Jak koszty wspólne są rozdzielane między odbiorców. To, co nie zostanie rozdzielone, pozostaje widoczne jako nieprzypisane."
+
+msgid "Manual key"
+msgstr "Klucz ręczny"
+
+msgid "Only for the manual key: one recipient=percentage per line (CC-MKT=60), 100 % in total at most. A GLPI entity is written with its name or its ID."
+msgstr "Tylko dla klucza ręcznego: jeden wiersz odbiorca=procent na odbiorcę (CC-MKT=60), łącznie najwyżej 100 %. Jednostkę GLPI zapisuje się jej nazwą lub ID."
+
+msgid "Unallocated"
+msgstr "Nieprzypisane"
+
+msgid "Default allocation key"
+msgstr "Domyślny klucz podziału"
+
+msgid "Proposed when a chargeback rule is created: how the shared and unallocated costs are spread between the recipients. The rules themselves are managed in Management > FinOps > Allocation."
+msgstr "Proponowany przy tworzeniu reguły refakturowania: jak koszty wspólne i nieprzypisane są rozdzielane między odbiorców. Same reguły zarządza się w Zarządzanie > FinOps > Podział kosztów."
+
+msgid "Chargeback rule saved."
+msgstr "Reguła refakturowania zapisana."
+
+msgid "Chargeback rule deleted."
+msgstr "Reguła refakturowania usunięta."
+
+msgid "Report"
+msgstr "Zestawienie"
+
+msgid "Chargeback"
+msgstr "Refakturowanie (chargeback)"
+
+msgid "Showback"
+msgstr "Zużycie (showback)"
+
+msgid "GLPI entity"
+msgstr "Jednostka GLPI"
+
+msgid "Tag (application, team...)"
+msgstr "Etykieta (aplikacja, zespół...)"
+
+msgid "Provider service"
+msgstr "Usługa dostawcy"
+
+msgid "Direct only: shared costs stay unallocated"
+msgstr "Tylko bezpośrednio: koszty wspólne pozostają nieprzypisane"
+
+msgid "Pro rata of the direct costs"
+msgstr "Proporcjonalnie do kosztów bezpośrednich"
+
+msgid "Equal parts"
+msgstr "Równe części"
+
+msgid "Manual key (percentages)"
+msgstr "Klucz ręczny (procenty)"
+
+msgid "Only the unallocated costs"
+msgstr "Tylko koszty nieprzypisane"
+
+msgid "Give the rule a name."
+msgstr "Nadaj regule nazwę."
+
+msgid "Give the tag key that names the recipient (for example app or team)."
+msgstr "Podaj klucz etykiety, który wskazuje odbiorcę (na przykład app lub team)."
+
+msgid "Give the provider, account, service, cost center or tag of the shared costs."
+msgstr "Podaj dostawcę, konto, usługę, centrum kosztów lub etykietę kosztów wspólnych."
+
+msgid "Write the manual key as one recipient=percentage per line, 100 % in total at most."
+msgstr "Zapisz klucz ręczny jako jeden wiersz odbiorca=procent na odbiorcę, łącznie najwyżej 100 %."
+
+msgid "A manual key needs at least one recipient=percentage line."
+msgstr "Klucz ręczny wymaga co najmniej jednego wiersza odbiorca=procent."
+
+msgid "Chargeback rule"
+msgid_plural "Chargeback rules"
+msgstr[0] "Reguła refakturowania"
+msgstr[1] "Reguły refakturowania"
+msgstr[2] "Reguł refakturowania"

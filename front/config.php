@@ -17,6 +17,7 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\AssetMatcher;
+use GlpiPlugin\Finops\ChargebackRule;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Menu;
@@ -50,6 +51,8 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'tabs'      => ConfigPage::tabs($tab),
     'values'    => $values,
     'match_rules' => AssetMatcher::labels(),
+    // Répartition (issue #7) : règle par défaut des coûts partagés.
+    'allocation_methods' => ChargebackRule::methods(),
     'min_mb'    => Config::MIN_UPLOAD_MB,
     'max_mb'    => Config::MAX_UPLOAD_MB,
     'sources'   => SourceRegistry::describe(),
