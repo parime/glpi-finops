@@ -73,12 +73,15 @@ if (isset($_POST['create_ticket'])) {
     Session::checkRight(Menu::RIGHTNAME, UPDATE);
     (new Resource())->check($resourceId, UPDATE);
     if (UnderusedReview::reopen($resourceId, $detection)) {
-        Session::addMessageAfterRedirect(htmlescape(__('Justification removed: the finding is to review again.', 'finops')), false, INFO);
+        $message = __('Justification removed: the finding is to review again.', 'finops');
+        Session::addMessageAfterRedirect(htmlescape($message), false, INFO);
     }
     Html::redirect($back);
 }
 
-$view = (string) ($_GET['view'] ?? '') === Underused::STATUS_JUSTIFIED ? Underused::STATUS_JUSTIFIED : Underused::STATUS_OPEN;
+$view = (string) ($_GET['view'] ?? '') === Underused::STATUS_JUSTIFIED
+    ? Underused::STATUS_JUSTIFIED
+    : Underused::STATUS_OPEN;
 $filter = (string) ($_GET['detection'] ?? '');
 if (!in_array($filter, UnderusedMath::DETECTIONS, true)) {
     $filter = '';

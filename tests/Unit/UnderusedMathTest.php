@@ -51,8 +51,11 @@ final class UnderusedMathTest extends TestCase
      * @param array<string, string> $tags
      * @return array{last_seen: string, service: string, resource: string, tags: array<string, string>}
      */
-    private static function resource(array $tags = [], string $service = 'Compute', string $lastSeen = '2026-03-15'): array
-    {
+    private static function resource(
+        array $tags = [],
+        string $service = 'Compute',
+        string $lastSeen = '2026-03-15'
+    ): array {
         return ['last_seen' => $lastSeen, 'service' => $service, 'resource' => 'vm-test-1', 'tags' => $tags];
     }
 
@@ -243,7 +246,9 @@ final class UnderusedMathTest extends TestCase
         );
         $this->assertSame(
             ['cpu_threshold' => 100, 'days' => 1, 'rightsizing' => 0],
-            UnderusedMath::settings(['underused_cpu' => '400', 'underused_days' => '-3', 'underused_rightsizing' => '-1'])
+            UnderusedMath::settings(
+                ['underused_cpu' => '400', 'underused_days' => '-3', 'underused_rightsizing' => '-1']
+            )
         );
         $this->assertSame(90, UnderusedMath::settings(['underused_days' => '365'])['days']);
         $this->assertSame(5, UnderusedMath::settings(['underused_cpu' => 'abc'])['cpu_threshold']);

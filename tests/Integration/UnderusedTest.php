@@ -154,12 +154,13 @@ final class UnderusedTest extends TestCase
         $id = (int) $finding['id'];
 
         // Refusé : sans commentaire, date passée, constat inconnu.
-        $this->assertNotSame('', UnderusedReview::justify($id, UnderusedMath::STOPPED, '  ', '2026-06-01', self::TODAY));
-        $this->assertNotSame('', UnderusedReview::justify($id, UnderusedMath::STOPPED, 'Backup', '2026-03-01', self::TODAY));
+        $stopped = UnderusedMath::STOPPED;
+        $this->assertNotSame('', UnderusedReview::justify($id, $stopped, '  ', '2026-06-01', self::TODAY));
+        $this->assertNotSame('', UnderusedReview::justify($id, $stopped, 'Backup', '2026-03-01', self::TODAY));
         $this->assertNotSame('', UnderusedReview::justify($id, 'deleted', 'Backup', '2026-06-01', self::TODAY));
-        $this->assertNotSame('', UnderusedReview::justify($id, UnderusedMath::STOPPED, 'Backup', '2026-02-30', self::TODAY));
+        $this->assertNotSame('', UnderusedReview::justify($id, $stopped, 'Backup', '2026-02-30', self::TODAY));
 
-        $this->assertSame('', UnderusedReview::justify($id, UnderusedMath::STOPPED, 'Cold standby', '2026-04-15', self::TODAY));
+        $this->assertSame('', UnderusedReview::justify($id, $stopped, 'Cold standby', '2026-04-15', self::TODAY));
         $justified = $this->findings()['vm-stopped'];
         $this->assertSame(Underused::STATUS_JUSTIFIED, $justified['status']);
         $this->assertSame('Cold standby', $justified['review']['comment']);
@@ -174,7 +175,7 @@ final class UnderusedTest extends TestCase
         $this->assertSame(['EUR' => 30.0], $summary['savings']);
 
         // Mise à jour du marquage, une seule ligne par ressource et constat.
-        $this->assertSame('', UnderusedReview::justify($id, UnderusedMath::STOPPED, 'Kept for audit', '2026-04-01', self::TODAY));
+        $this->assertSame('', UnderusedReview::justify($id, $stopped, 'Kept for audit', '2026-04-01', self::TODAY));
         $this->assertSame(1, countElementsInTable(UnderusedTables::REVIEWS, ['plugin_finops_resources_id' => $id]));
 
         // Date de revue passée : le constat revient « à revoir ».

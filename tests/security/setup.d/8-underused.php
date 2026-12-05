@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 /**
  * Issue #8 : une machine virtuelle arrêtée mais facturée dans chaque entité (A et B), coût daté
  * d'aujourd'hui pour rester « encore facturée » quel que soit le jour du test. Fournisseur propre à

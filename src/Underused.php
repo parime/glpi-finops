@@ -50,13 +50,19 @@ final class Underused
             UnderusedMath::STOPPED => [
                 'label'  => __('Stopped but still billed', 'finops'),
                 'icon'   => 'ti ti-player-stop',
-                'action' => __('Delete the machine or its disks once a backup is kept, or restart it if it is still needed.', 'finops'),
+                'action' => __(
+                    'Delete the machine or its disks once a backup is kept, or restart it if it is still needed.',
+                    'finops'
+                ),
                 'kind'   => 'danger',
             ],
             UnderusedMath::UNATTACHED => [
                 'label'  => __('Unattached disk', 'finops'),
                 'icon'   => 'ti ti-database-off',
-                'action' => __('Delete the disk after a last snapshot, or attach it to the machine that needs it.', 'finops'),
+                'action' => __(
+                    'Delete the disk after a last snapshot, or attach it to the machine that needs it.',
+                    'finops'
+                ),
                 'kind'   => 'danger',
             ],
             UnderusedMath::UNUSED_IP => [
@@ -91,7 +97,10 @@ final class Underused
             UnderusedMath::SIGNAL_POWER => [
                 'label'  => __('Power state', 'finops'),
                 'tags'   => implode(', ', UnderusedMath::POWER_TAGS),
-                'source' => __('Read automatically from Sangfor SCP; in a CSV file, a tag such as power=off.', 'finops'),
+                'source' => __(
+                    'Read automatically from Sangfor SCP; in a CSV file, a tag such as power=off.',
+                    'finops'
+                ),
             ],
             UnderusedMath::SIGNAL_ATTACHMENT => [
                 'label'  => __('Attachment of disks and IP addresses', 'finops'),
@@ -120,9 +129,17 @@ final class Underused
     {
         return [
             __('Memory usage, network traffic and disk activity: no source of the plugin reads them.', 'finops'),
-            __('CPU usage of the Sangfor SCP machines: the plugin reads their inventory and power state, not their performance figures.', 'finops'),
+            __(
+                'CPU usage of the Sangfor SCP machines: the plugin reads their inventory and power state, '
+                . 'not their performance figures.',
+                'finops'
+            ),
             __('State and usage of OVHcloud resources: the plugin reads the bills only.', 'finops'),
-            __('Idle databases, empty storage buckets and unused licences: only as billed without usage, when a CSV file gives the consumed quantity.', 'finops'),
+            __(
+                'Idle databases, empty storage buckets and unused licences: only as billed without usage, '
+                . 'when a CSV file gives the consumed quantity.',
+                'finops'
+            ),
         ];
     }
 
@@ -296,7 +313,8 @@ final class Underused
                 $summary['review_due']++;
             }
             $currency = (string) $finding['currency'];
-            $summary['savings'][$currency] = round(($summary['savings'][$currency] ?? 0.0) + (float) $finding['saving'], 2);
+            $previous = $summary['savings'][$currency] ?? 0.0;
+            $summary['savings'][$currency] = round($previous + (float) $finding['saving'], 2);
         }
         arsort($summary['savings']);
 

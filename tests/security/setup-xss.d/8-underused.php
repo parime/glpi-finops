@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 /**
  * Issue #8 : ressources piégées dans l'entité A, arrêtées mais facturées aujourd'hui (fournisseur,
  * compte, service et identifiant piégés), l'une marquée « justifiée » avec un commentaire piégé,
