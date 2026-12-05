@@ -1352,3 +1352,200 @@ msgstr[1] "Budget-Tickets"
 #, php-format
 msgid "Open the ticket #%d"
 msgstr "Ticket Nr. %d öffnen"
+
+msgid "Allocation"
+msgstr "Kostenverteilung"
+
+msgid "Who consumes what: the imported costs split by GLPI entity, cost center, tag (application, team), service, provider or account over the chosen months (showback), and the chargeback statements computed by your rules."
+msgstr "Wer verbraucht was: die importierten Kosten nach GLPI-Einheit, Kostenstelle, Tag (Anwendung, Team), Dienst, Anbieter oder Konto über die gewählten Monate (Showback) und die von Ihren Regeln berechneten Verrechnungsaufstellungen (Chargeback)."
+
+msgid "Pick the months and the recipients, check the unallocated costs, then export the statement in CSV. A chargeback rule spreads the shared costs; nothing is booked in GLPI or in an accounting tool."
+msgstr "Wählen Sie die Monate und die Empfänger, prüfen Sie die nicht zugeordneten Kosten und exportieren Sie die Aufstellung als CSV. Eine Verrechnungsregel verteilt die gemeinsamen Kosten; nichts wird in GLPI oder in einer Buchhaltungssoftware verbucht."
+
+msgid "From (month)"
+msgstr "Von (Monat)"
+
+msgid "To (month)"
+msgstr "Bis (Monat)"
+
+msgid "Allocated by"
+msgstr "Verteilt nach"
+
+msgid "Tag key"
+msgstr "Tag-Schlüssel"
+
+msgid "Show"
+msgstr "Anzeigen"
+
+msgid "Export CSV"
+msgstr "Als CSV exportieren"
+
+msgid "Showback: consumption by recipient"
+msgstr "Showback: Verbrauch je Empfänger"
+
+msgid "No cost imported for these months in your entities."
+msgstr "Keine importierten Kosten für diese Monate in Ihren Einheiten."
+
+msgid "Give the tag key to read (for example app or team): without it every cost is unallocated."
+msgstr "Geben Sie den zu lesenden Tag-Schlüssel an (zum Beispiel app oder team): ohne ihn sind alle Kosten nicht zugeordnet."
+
+#, php-format
+msgid "Costs in %s"
+msgstr "Kosten in %s"
+
+msgid "Share (%)"
+msgstr "Anteil (%)"
+
+msgid "costs that do not carry this value"
+msgstr "Kosten ohne diesen Wert"
+
+msgid "Chargeback rules"
+msgstr "Verrechnungsregeln"
+
+msgid "New chargeback rule"
+msgstr "Neue Verrechnungsregel"
+
+msgid "No chargeback rule yet. A rule says who is charged, which costs are shared and how they are spread."
+msgstr "Noch keine Verrechnungsregel. Eine Regel legt fest, wem Kosten belastet werden, welche Kosten gemeinsam sind und wie sie verteilt werden."
+
+msgid "Recipients"
+msgstr "Empfänger"
+
+msgid "Recipient"
+msgstr "Empfänger"
+
+msgid "Shared costs"
+msgstr "Gemeinsame Kosten"
+
+msgid "Allocation key"
+msgstr "Verteilungsschlüssel"
+
+msgid "Chargeback statement"
+msgstr "Verrechnungsaufstellung"
+
+msgid "Statement to send to the recipients: nothing is booked in GLPI or in an accounting tool."
+msgstr "Aufstellung zur Weitergabe an die Empfänger: nichts wird in GLPI oder in einer Buchhaltungssoftware verbucht."
+
+msgid "No cost imported for these months in the entities of this rule."
+msgstr "Keine importierten Kosten für diese Monate in den Einheiten dieser Regel."
+
+#, php-format
+msgid "shared costs to spread: %s"
+msgstr "zu verteilende gemeinsame Kosten: %s"
+
+msgid "Direct costs"
+msgstr "Direkte Kosten"
+
+msgid "Share of the shared costs"
+msgstr "Anteil an den gemeinsamen Kosten"
+
+msgid "shared costs the rule does not spread"
+msgstr "gemeinsame Kosten, die die Regel nicht verteilt"
+
+msgid "Edit the rule"
+msgstr "Regel bearbeiten"
+
+msgid "Delete this chargeback rule? The imported costs are kept."
+msgstr "Diese Verrechnungsregel löschen? Die importierten Kosten bleiben erhalten."
+
+msgid "For example \"Monthly chargeback by cost center\"."
+msgstr "Zum Beispiel „Monatliche Verrechnung nach Kostenstelle“."
+
+msgid "Only the costs imported in this entity are allocated."
+msgstr "Nur die in dieser Einheit importierten Kosten werden verteilt."
+
+msgid "Also allocate the costs of the child entities."
+msgstr "Auch die Kosten der untergeordneten Einheiten verteilen."
+
+#, php-format
+msgid "Who is charged: each GLPI entity, each cost center (tag %s), each value of a tag such as app or team, each provider service, provider or account."
+msgstr "Wem Kosten belastet werden: jeder GLPI-Einheit, jeder Kostenstelle (Tag %s), jedem Wert eines Tags wie app oder team, jedem Dienst, Anbieter oder Konto."
+
+msgid "Only for the recipients \"Tag\": the tag key whose value names the recipient (for example app or team)."
+msgstr "Nur für die Empfänger „Tag“: der Tag-Schlüssel, dessen Wert den Empfänger benennt (zum Beispiel app oder team)."
+
+msgid "The costs without recipient are always shared. You can add the costs of a provider, account, service, cost center or tag that serve everyone (support, network...)."
+msgstr "Kosten ohne Empfänger sind immer gemeinsam. Sie können die Kosten eines Anbieters, Kontos, Dienstes, einer Kostenstelle oder eines Tags hinzufügen, die allen dienen (Support, Netzwerk...)."
+
+msgid "Shared costs value"
+msgstr "Wert der gemeinsamen Kosten"
+
+msgid "Exactly as written in the cost lines (for example network, CC-SHARED), or key=value for a tag (shared=yes)."
+msgstr "Genau wie in den Kostenzeilen geschrieben (zum Beispiel network, CC-SHARED) oder Schlüssel=Wert für einen Tag (shared=yes)."
+
+msgid "How the shared costs are spread between the recipients. Whatever is not spread stays visible as unallocated."
+msgstr "Wie die gemeinsamen Kosten auf die Empfänger verteilt werden. Was nicht verteilt wird, bleibt als nicht zugeordnet sichtbar."
+
+msgid "Manual key"
+msgstr "Manueller Schlüssel"
+
+msgid "Only for the manual key: one recipient=percentage per line (CC-MKT=60), 100 % in total at most. A GLPI entity is written with its name or its ID."
+msgstr "Nur für den manuellen Schlüssel: eine Zeile Empfänger=Prozentsatz pro Empfänger (CC-MKT=60), insgesamt höchstens 100 %. Eine GLPI-Einheit wird mit ihrem Namen oder ihrer ID angegeben."
+
+msgid "Unallocated"
+msgstr "Nicht zugeordnet"
+
+msgid "Default allocation key"
+msgstr "Standard-Verteilungsschlüssel"
+
+msgid "Proposed when a chargeback rule is created: how the shared and unallocated costs are spread between the recipients. The rules themselves are managed in Management > FinOps > Allocation."
+msgstr "Vorgeschlagen beim Anlegen einer Verrechnungsregel: wie die gemeinsamen und nicht zugeordneten Kosten auf die Empfänger verteilt werden. Die Regeln selbst werden unter Verwaltung > FinOps > Kostenverteilung gepflegt."
+
+msgid "Chargeback rule saved."
+msgstr "Verrechnungsregel gespeichert."
+
+msgid "Chargeback rule deleted."
+msgstr "Verrechnungsregel gelöscht."
+
+msgid "Report"
+msgstr "Aufstellung"
+
+msgid "Chargeback"
+msgstr "Verrechnung (Chargeback)"
+
+msgid "Showback"
+msgstr "Verbrauch (Showback)"
+
+msgid "GLPI entity"
+msgstr "GLPI-Einheit"
+
+msgid "Tag (application, team...)"
+msgstr "Tag (Anwendung, Team...)"
+
+msgid "Provider service"
+msgstr "Dienst des Anbieters"
+
+msgid "Direct only: shared costs stay unallocated"
+msgstr "Nur direkt: gemeinsame Kosten bleiben nicht zugeordnet"
+
+msgid "Pro rata of the direct costs"
+msgstr "Anteilig nach den direkten Kosten"
+
+msgid "Equal parts"
+msgstr "Zu gleichen Teilen"
+
+msgid "Manual key (percentages)"
+msgstr "Manueller Schlüssel (Prozentsätze)"
+
+msgid "Only the unallocated costs"
+msgstr "Nur die nicht zugeordneten Kosten"
+
+msgid "Give the rule a name."
+msgstr "Geben Sie der Regel einen Namen."
+
+msgid "Give the tag key that names the recipient (for example app or team)."
+msgstr "Geben Sie den Tag-Schlüssel an, der den Empfänger benennt (zum Beispiel app oder team)."
+
+msgid "Give the provider, account, service, cost center or tag of the shared costs."
+msgstr "Geben Sie den Anbieter, das Konto, den Dienst, die Kostenstelle oder den Tag der gemeinsamen Kosten an."
+
+msgid "Write the manual key as one recipient=percentage per line, 100 % in total at most."
+msgstr "Schreiben Sie den manuellen Schlüssel als eine Zeile Empfänger=Prozentsatz pro Empfänger, insgesamt höchstens 100 %."
+
+msgid "A manual key needs at least one recipient=percentage line."
+msgstr "Ein manueller Schlüssel braucht mindestens eine Zeile Empfänger=Prozentsatz."
+
+msgid "Chargeback rule"
+msgid_plural "Chargeback rules"
+msgstr[0] "Verrechnungsregel"
+msgstr[1] "Verrechnungsregeln"

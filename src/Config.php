@@ -47,6 +47,9 @@ final class Config
         'budget_warning'   => '80',
         'budget_critical'  => '100',
         'cost_center_tag'  => 'cost-center',
+        // Répartition (issue #7) : règle proposée pour les coûts partagés d'une nouvelle règle de
+        // refacturation (AllocationMath::METHODS).
+        'allocation_method' => 'proportional',
     ];
 
     /**
@@ -100,6 +103,11 @@ final class Config
         $values['cost_center_tag'] = array_key_exists('cost_center_tag', $input)
             ? (TagPolicy::parseList((string) $input['cost_center_tag'])[0] ?? self::DEFAULTS['cost_center_tag'])
             : $current['cost_center_tag'];
+        // Répartition (issue #7) : règle connue seulement.
+        $method = (string) ($input['allocation_method'] ?? $current['allocation_method']);
+        $values['allocation_method'] = in_array($method, AllocationMath::METHODS, true)
+            ? $method
+            : self::DEFAULTS['allocation_method'];
         \Config::setConfigurationValues(self::CONTEXT, $values);
 
         return $values;

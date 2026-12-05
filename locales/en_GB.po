@@ -1352,3 +1352,200 @@ msgstr[1] "Budget tickets"
 #, php-format
 msgid "Open the ticket #%d"
 msgstr "Open the ticket #%d"
+
+msgid "Allocation"
+msgstr "Allocation"
+
+msgid "Who consumes what: the imported costs split by GLPI entity, cost center, tag (application, team), service, provider or account over the chosen months (showback), and the chargeback statements computed by your rules."
+msgstr "Who consumes what: the imported costs split by GLPI entity, cost center, tag (application, team), service, provider or account over the chosen months (showback), and the chargeback statements computed by your rules."
+
+msgid "Pick the months and the recipients, check the unallocated costs, then export the statement in CSV. A chargeback rule spreads the shared costs; nothing is booked in GLPI or in an accounting tool."
+msgstr "Pick the months and the recipients, check the unallocated costs, then export the statement in CSV. A chargeback rule spreads the shared costs; nothing is booked in GLPI or in an accounting tool."
+
+msgid "From (month)"
+msgstr "From (month)"
+
+msgid "To (month)"
+msgstr "To (month)"
+
+msgid "Allocated by"
+msgstr "Allocated by"
+
+msgid "Tag key"
+msgstr "Tag key"
+
+msgid "Show"
+msgstr "Show"
+
+msgid "Export CSV"
+msgstr "Export CSV"
+
+msgid "Showback: consumption by recipient"
+msgstr "Showback: consumption by recipient"
+
+msgid "No cost imported for these months in your entities."
+msgstr "No cost imported for these months in your entities."
+
+msgid "Give the tag key to read (for example app or team): without it every cost is unallocated."
+msgstr "Give the tag key to read (for example app or team): without it every cost is unallocated."
+
+#, php-format
+msgid "Costs in %s"
+msgstr "Costs in %s"
+
+msgid "Share (%)"
+msgstr "Share (%)"
+
+msgid "costs that do not carry this value"
+msgstr "costs that do not carry this value"
+
+msgid "Chargeback rules"
+msgstr "Chargeback rules"
+
+msgid "New chargeback rule"
+msgstr "New chargeback rule"
+
+msgid "No chargeback rule yet. A rule says who is charged, which costs are shared and how they are spread."
+msgstr "No chargeback rule yet. A rule says who is charged, which costs are shared and how they are spread."
+
+msgid "Recipients"
+msgstr "Recipients"
+
+msgid "Recipient"
+msgstr "Recipient"
+
+msgid "Shared costs"
+msgstr "Shared costs"
+
+msgid "Allocation key"
+msgstr "Allocation key"
+
+msgid "Chargeback statement"
+msgstr "Chargeback statement"
+
+msgid "Statement to send to the recipients: nothing is booked in GLPI or in an accounting tool."
+msgstr "Statement to send to the recipients: nothing is booked in GLPI or in an accounting tool."
+
+msgid "No cost imported for these months in the entities of this rule."
+msgstr "No cost imported for these months in the entities of this rule."
+
+#, php-format
+msgid "shared costs to spread: %s"
+msgstr "shared costs to spread: %s"
+
+msgid "Direct costs"
+msgstr "Direct costs"
+
+msgid "Share of the shared costs"
+msgstr "Share of the shared costs"
+
+msgid "shared costs the rule does not spread"
+msgstr "shared costs the rule does not spread"
+
+msgid "Edit the rule"
+msgstr "Edit the rule"
+
+msgid "Delete this chargeback rule? The imported costs are kept."
+msgstr "Delete this chargeback rule? The imported costs are kept."
+
+msgid "For example \"Monthly chargeback by cost center\"."
+msgstr "For example \"Monthly chargeback by cost center\"."
+
+msgid "Only the costs imported in this entity are allocated."
+msgstr "Only the costs imported in this entity are allocated."
+
+msgid "Also allocate the costs of the child entities."
+msgstr "Also allocate the costs of the child entities."
+
+#, php-format
+msgid "Who is charged: each GLPI entity, each cost center (tag %s), each value of a tag such as app or team, each provider service, provider or account."
+msgstr "Who is charged: each GLPI entity, each cost center (tag %s), each value of a tag such as app or team, each provider service, provider or account."
+
+msgid "Only for the recipients \"Tag\": the tag key whose value names the recipient (for example app or team)."
+msgstr "Only for the recipients \"Tag\": the tag key whose value names the recipient (for example app or team)."
+
+msgid "The costs without recipient are always shared. You can add the costs of a provider, account, service, cost center or tag that serve everyone (support, network...)."
+msgstr "The costs without recipient are always shared. You can add the costs of a provider, account, service, cost center or tag that serve everyone (support, network...)."
+
+msgid "Shared costs value"
+msgstr "Shared costs value"
+
+msgid "Exactly as written in the cost lines (for example network, CC-SHARED), or key=value for a tag (shared=yes)."
+msgstr "Exactly as written in the cost lines (for example network, CC-SHARED), or key=value for a tag (shared=yes)."
+
+msgid "How the shared costs are spread between the recipients. Whatever is not spread stays visible as unallocated."
+msgstr "How the shared costs are spread between the recipients. Whatever is not spread stays visible as unallocated."
+
+msgid "Manual key"
+msgstr "Manual key"
+
+msgid "Only for the manual key: one recipient=percentage per line (CC-MKT=60), 100 % in total at most. A GLPI entity is written with its name or its ID."
+msgstr "Only for the manual key: one recipient=percentage per line (CC-MKT=60), 100 % in total at most. A GLPI entity is written with its name or its ID."
+
+msgid "Unallocated"
+msgstr "Unallocated"
+
+msgid "Default allocation key"
+msgstr "Default allocation key"
+
+msgid "Proposed when a chargeback rule is created: how the shared and unallocated costs are spread between the recipients. The rules themselves are managed in Management > FinOps > Allocation."
+msgstr "Proposed when a chargeback rule is created: how the shared and unallocated costs are spread between the recipients. The rules themselves are managed in Management > FinOps > Allocation."
+
+msgid "Chargeback rule saved."
+msgstr "Chargeback rule saved."
+
+msgid "Chargeback rule deleted."
+msgstr "Chargeback rule deleted."
+
+msgid "Report"
+msgstr "Report"
+
+msgid "Chargeback"
+msgstr "Chargeback"
+
+msgid "Showback"
+msgstr "Showback"
+
+msgid "GLPI entity"
+msgstr "GLPI entity"
+
+msgid "Tag (application, team...)"
+msgstr "Tag (application, team...)"
+
+msgid "Provider service"
+msgstr "Provider service"
+
+msgid "Direct only: shared costs stay unallocated"
+msgstr "Direct only: shared costs stay unallocated"
+
+msgid "Pro rata of the direct costs"
+msgstr "Pro rata of the direct costs"
+
+msgid "Equal parts"
+msgstr "Equal parts"
+
+msgid "Manual key (percentages)"
+msgstr "Manual key (percentages)"
+
+msgid "Only the unallocated costs"
+msgstr "Only the unallocated costs"
+
+msgid "Give the rule a name."
+msgstr "Give the rule a name."
+
+msgid "Give the tag key that names the recipient (for example app or team)."
+msgstr "Give the tag key that names the recipient (for example app or team)."
+
+msgid "Give the provider, account, service, cost center or tag of the shared costs."
+msgstr "Give the provider, account, service, cost center or tag of the shared costs."
+
+msgid "Write the manual key as one recipient=percentage per line, 100 % in total at most."
+msgstr "Write the manual key as one recipient=percentage per line, 100 % in total at most."
+
+msgid "A manual key needs at least one recipient=percentage line."
+msgstr "A manual key needs at least one recipient=percentage line."
+
+msgid "Chargeback rule"
+msgid_plural "Chargeback rules"
+msgstr[0] "Chargeback rule"
+msgstr[1] "Chargeback rules"

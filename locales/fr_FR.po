@@ -1352,3 +1352,200 @@ msgstr[1] "Tickets de budget"
 #, php-format
 msgid "Open the ticket #%d"
 msgstr "Ouvrir le ticket n° %d"
+
+msgid "Allocation"
+msgstr "Répartition"
+
+msgid "Who consumes what: the imported costs split by GLPI entity, cost center, tag (application, team), service, provider or account over the chosen months (showback), and the chargeback statements computed by your rules."
+msgstr "Qui consomme quoi : les coûts importés répartis par entité GLPI, centre de coût, étiquette (application, équipe), service, fournisseur ou compte sur les mois choisis (showback), et les relevés de refacturation calculés par vos règles (chargeback)."
+
+msgid "Pick the months and the recipients, check the unallocated costs, then export the statement in CSV. A chargeback rule spreads the shared costs; nothing is booked in GLPI or in an accounting tool."
+msgstr "Choisissez les mois et les destinataires, vérifiez les coûts non affectés, puis exportez le relevé en CSV. Une règle de refacturation répartit les coûts partagés ; rien n'est comptabilisé dans GLPI ni dans un outil comptable."
+
+msgid "From (month)"
+msgstr "Du (mois)"
+
+msgid "To (month)"
+msgstr "Au (mois)"
+
+msgid "Allocated by"
+msgstr "Réparti par"
+
+msgid "Tag key"
+msgstr "Clé d'étiquette"
+
+msgid "Show"
+msgstr "Afficher"
+
+msgid "Export CSV"
+msgstr "Exporter en CSV"
+
+msgid "Showback: consumption by recipient"
+msgstr "Showback : consommation par destinataire"
+
+msgid "No cost imported for these months in your entities."
+msgstr "Aucun coût importé pour ces mois dans vos entités."
+
+msgid "Give the tag key to read (for example app or team): without it every cost is unallocated."
+msgstr "Indiquez la clé d'étiquette à lire (par exemple app ou team) : sans elle, tous les coûts sont non affectés."
+
+#, php-format
+msgid "Costs in %s"
+msgstr "Coûts en %s"
+
+msgid "Share (%)"
+msgstr "Part (%)"
+
+msgid "costs that do not carry this value"
+msgstr "coûts qui ne portent pas cette valeur"
+
+msgid "Chargeback rules"
+msgstr "Règles de refacturation"
+
+msgid "New chargeback rule"
+msgstr "Nouvelle règle de refacturation"
+
+msgid "No chargeback rule yet. A rule says who is charged, which costs are shared and how they are spread."
+msgstr "Aucune règle de refacturation pour l'instant. Une règle indique qui est refacturé, quels coûts sont partagés et comment ils sont répartis."
+
+msgid "Recipients"
+msgstr "Destinataires"
+
+msgid "Recipient"
+msgstr "Destinataire"
+
+msgid "Shared costs"
+msgstr "Coûts partagés"
+
+msgid "Allocation key"
+msgstr "Clé de répartition"
+
+msgid "Chargeback statement"
+msgstr "Relevé de refacturation"
+
+msgid "Statement to send to the recipients: nothing is booked in GLPI or in an accounting tool."
+msgstr "Relevé à transmettre aux destinataires : rien n'est comptabilisé dans GLPI ni dans un outil comptable."
+
+msgid "No cost imported for these months in the entities of this rule."
+msgstr "Aucun coût importé pour ces mois dans les entités de cette règle."
+
+#, php-format
+msgid "shared costs to spread: %s"
+msgstr "coûts partagés à répartir : %s"
+
+msgid "Direct costs"
+msgstr "Coûts directs"
+
+msgid "Share of the shared costs"
+msgstr "Part des coûts partagés"
+
+msgid "shared costs the rule does not spread"
+msgstr "coûts partagés que la règle ne répartit pas"
+
+msgid "Edit the rule"
+msgstr "Modifier la règle"
+
+msgid "Delete this chargeback rule? The imported costs are kept."
+msgstr "Supprimer cette règle de refacturation ? Les coûts importés sont conservés."
+
+msgid "For example \"Monthly chargeback by cost center\"."
+msgstr "Par exemple « Refacturation mensuelle par centre de coût »."
+
+msgid "Only the costs imported in this entity are allocated."
+msgstr "Seuls les coûts importés dans cette entité sont répartis."
+
+msgid "Also allocate the costs of the child entities."
+msgstr "Répartir aussi les coûts des entités filles."
+
+#, php-format
+msgid "Who is charged: each GLPI entity, each cost center (tag %s), each value of a tag such as app or team, each provider service, provider or account."
+msgstr "Qui est refacturé : chaque entité GLPI, chaque centre de coût (étiquette %s), chaque valeur d'une étiquette comme app ou team, chaque service, fournisseur ou compte."
+
+msgid "Only for the recipients \"Tag\": the tag key whose value names the recipient (for example app or team)."
+msgstr "Seulement pour les destinataires « Étiquette » : la clé d'étiquette dont la valeur nomme le destinataire (par exemple app ou team)."
+
+msgid "The costs without recipient are always shared. You can add the costs of a provider, account, service, cost center or tag that serve everyone (support, network...)."
+msgstr "Les coûts sans destinataire sont toujours partagés. Vous pouvez y ajouter les coûts d'un fournisseur, compte, service, centre de coût ou étiquette qui servent à tous (support, réseau...)."
+
+msgid "Shared costs value"
+msgstr "Valeur des coûts partagés"
+
+msgid "Exactly as written in the cost lines (for example network, CC-SHARED), or key=value for a tag (shared=yes)."
+msgstr "Exactement comme dans les lignes de coût (par exemple network, CC-SHARED), ou clé=valeur pour une étiquette (shared=yes)."
+
+msgid "How the shared costs are spread between the recipients. Whatever is not spread stays visible as unallocated."
+msgstr "Comment les coûts partagés sont répartis entre les destinataires. Ce qui n'est pas réparti reste visible comme non affecté."
+
+msgid "Manual key"
+msgstr "Clé manuelle"
+
+msgid "Only for the manual key: one recipient=percentage per line (CC-MKT=60), 100 % in total at most. A GLPI entity is written with its name or its ID."
+msgstr "Seulement pour la clé manuelle : une ligne destinataire=pourcentage par destinataire (CC-MKT=60), 100 % au plus au total. Une entité GLPI s'écrit avec son nom ou son ID."
+
+msgid "Unallocated"
+msgstr "Non affecté"
+
+msgid "Default allocation key"
+msgstr "Clé de répartition par défaut"
+
+msgid "Proposed when a chargeback rule is created: how the shared and unallocated costs are spread between the recipients. The rules themselves are managed in Management > FinOps > Allocation."
+msgstr "Proposée à la création d'une règle de refacturation : comment les coûts partagés et non affectés sont répartis entre les destinataires. Les règles elles-mêmes se gèrent dans Gestion > FinOps > Répartition."
+
+msgid "Chargeback rule saved."
+msgstr "Règle de refacturation enregistrée."
+
+msgid "Chargeback rule deleted."
+msgstr "Règle de refacturation supprimée."
+
+msgid "Report"
+msgstr "Relevé"
+
+msgid "Chargeback"
+msgstr "Refacturation (chargeback)"
+
+msgid "Showback"
+msgstr "Consommation (showback)"
+
+msgid "GLPI entity"
+msgstr "Entité GLPI"
+
+msgid "Tag (application, team...)"
+msgstr "Étiquette (application, équipe...)"
+
+msgid "Provider service"
+msgstr "Service du fournisseur"
+
+msgid "Direct only: shared costs stay unallocated"
+msgstr "Directe seulement : les coûts partagés restent non affectés"
+
+msgid "Pro rata of the direct costs"
+msgstr "Au prorata des coûts directs"
+
+msgid "Equal parts"
+msgstr "Parts égales"
+
+msgid "Manual key (percentages)"
+msgstr "Clé manuelle (pourcentages)"
+
+msgid "Only the unallocated costs"
+msgstr "Seulement les coûts non affectés"
+
+msgid "Give the rule a name."
+msgstr "Donnez un nom à la règle."
+
+msgid "Give the tag key that names the recipient (for example app or team)."
+msgstr "Indiquez la clé d'étiquette qui nomme le destinataire (par exemple app ou team)."
+
+msgid "Give the provider, account, service, cost center or tag of the shared costs."
+msgstr "Indiquez le fournisseur, le compte, le service, le centre de coût ou l'étiquette des coûts partagés."
+
+msgid "Write the manual key as one recipient=percentage per line, 100 % in total at most."
+msgstr "Écrivez la clé manuelle avec une ligne destinataire=pourcentage par destinataire, 100 % au plus au total."
+
+msgid "A manual key needs at least one recipient=percentage line."
+msgstr "Une clé manuelle demande au moins une ligne destinataire=pourcentage."
+
+msgid "Chargeback rule"
+msgid_plural "Chargeback rules"
+msgstr[0] "Règle de refacturation"
+msgstr[1] "Règles de refacturation"
