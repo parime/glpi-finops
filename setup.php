@@ -23,8 +23,9 @@ use GlpiPlugin\Finops\CostLine;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\Profile;
 use GlpiPlugin\Finops\Resource;
+use GlpiPlugin\Finops\UnderusedTicket;
 
-define('PLUGIN_FINOPS_VERSION', '0.6.0');
+define('PLUGIN_FINOPS_VERSION', '0.7.0');
 define('PLUGIN_FINOPS_MIN_GLPI', '11.0.0');
 // GLPI 11 et 12 depuis un seul code source (voir src/Compat/).
 define('PLUGIN_FINOPS_MAX_GLPI', '12.99.99');
@@ -54,6 +55,8 @@ function plugin_init_finops(): void
     Plugin::registerClass(CostBudget::class, ['addtabon' => ['Budget'], 'notificationtemplates_types' => true]);
     // Tickets proposés pour un budget en dépassement : onglet FinOps du ticket relié.
     Plugin::registerClass(BudgetTicket::class, ['addtabon' => ['Ticket']]);
+    // Tickets proposés pour une ressource sous-utilisée (issue #8) : onglet du ticket relié.
+    Plugin::registerClass(UnderusedTicket::class, ['addtabon' => ['Ticket']]);
 
     // Charte commune, section 9 : une seule entrée de menu d'usage (Gestion > FinOps, écrans en
     // onglets) et tous les réglages dans la page de configuration du plugin (Configuration > Plugins).

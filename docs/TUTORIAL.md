@@ -191,6 +191,42 @@ suivi des coûts. Toutes les données citées sont fictives.
    25 EUR à CC-COM. Ce qui n'est pas réparti reste affiché en **Non affecté**. Le relevé s'exporte
    en CSV pour être transmis : rien n'est comptabilisé dans GLPI.
 
+### Étape 9 : Repérer les ressources sous-utilisées (VM zombies)
+
+1. **Configuration > Plugins > FinOps**, onglet **Général** : **Seuil de CPU faible** (5 %),
+   **Fenêtre d'observation** (14 jours) et **Économie estimée d'une taille plus petite** (50 % du
+   coût mensuel) règlent les constats.
+2. Le plugin ne lit que des coûts : il ne repère que ce que les données importées montrent. La
+   lecture Sangfor SCP donne seule l'état des VM (`power`). Un fichier CSV peut ajouter, dans sa
+   colonne `tags`, l'état (`power=off`), l'attachement d'un disque ou d'une adresse IP
+   (`attached=no`), la quantité consommée (`usage=0`) ou l'utilisation CPU moyenne du jour en %
+   (`cpu_avg=1.5`). Exemple (données fictives), daté des derniers jours :
+
+   ```csv
+   date,provider,account,service,resource,cost,currency,tags
+   2026-11-01,demo-cloud,compte-demo,Compute,vm-oubliee,3,EUR,power=off;owner=jdupont
+   2026-11-01,demo-cloud,compte-demo,Block storage,disque-libre,1,EUR,attached=no
+   2026-11-01,demo-cloud,compte-demo,Compute,vm-calme,4,EUR,cpu_avg=1.5
+   ```
+
+3. **Gestion > FinOps > Optimisation** : les cartes donnent les **Constats à traiter**, l'**Économie
+   mensuelle estimée** et les **Constats justifiés**. Le bloc **Ce que vos données permettent de
+   mesurer** indique pour chaque constat (VM arrêtée mais facturée, disque non attaché, adresse IP
+   réservée non utilisée, facturée sans usage, CPU faible) combien de ressources portent la donnée,
+   ou **Non mesurable : aucune donnée** ; il liste aussi ce que les sources actuelles ne mesurent
+   jamais (mémoire, réseau, CPU des VM Sangfor, état des ressources OVHcloud).
+4. Chaque ligne donne la ressource (lien vers sa fiche), la preuve du constat, le **coût mensuel**
+   (dernier mois connu), l'**économie estimée** et l'action proposée. Rien n'est arrêté ni
+   supprimé par le plugin.
+5. **Créer un ticket** crée, sur ce clic seulement, un ticket prérempli dans l'entité de la
+   ressource, avec le propriétaire (étiquette `owner`) en observateur, et l'ouvre pour le compléter.
+   Le ticket reçoit un onglet **Optimisation FinOps** qui ramène à la ressource ; tant qu'il est
+   ouvert, la ligne propose **Ouvrir le ticket** au lieu d'en créer un second.
+6. Une ressource gardée volontairement (machine de secours, archive) : **Marquer comme justifiée**,
+   avec la raison et une **Date de revue**. Le constat passe dans **Constats justifiés** jusqu'à
+   cette date, puis revient dans la liste avec le badge **À revoir**. **Retirer la justification**
+   le remet aussitôt à traiter.
+
 ## 🇬🇧 English
 
 This tutorial follows, step by step, an administrator discovering FinOps: installation, settings,
@@ -372,3 +408,39 @@ then cost tracking. All the data quoted is fictitious.
    100 EUR shared (40 of network and 60 of support) go 75 EUR to CC-SALES and 25 EUR to CC-COM.
    Whatever is not spread stays shown as **Unallocated**. The statement is exported in CSV to be
    sent: nothing is booked in GLPI.
+
+### Step 9: Find the under-used resources (zombie VMs)
+
+1. **Setup > Plugins > FinOps**, **General** tab: **Low CPU threshold** (5 %), **Observation
+   window** (14 days) and **Estimated saving of a smaller size** (50 % of the monthly cost) tune the
+   findings.
+2. The plugin only reads costs: it only finds what the imported data shows. The Sangfor SCP reading
+   gives the power state of the VMs on its own (`power`). A CSV file can add, in its `tags` column,
+   the state (`power=off`), the attachment of a disk or an IP address (`attached=no`), the consumed
+   quantity (`usage=0`) or the average CPU usage of the day in % (`cpu_avg=1.5`). Example
+   (fictitious data), dated from the last days:
+
+   ```csv
+   date,provider,account,service,resource,cost,currency,tags
+   2026-11-01,demo-cloud,demo-account,Compute,forgotten-vm,3,EUR,power=off;owner=jdoe
+   2026-11-01,demo-cloud,demo-account,Block storage,free-disk,1,EUR,attached=no
+   2026-11-01,demo-cloud,demo-account,Compute,quiet-vm,4,EUR,cpu_avg=1.5
+   ```
+
+3. **Management > FinOps > Optimization**: the cards give the **Findings to review**, the
+   **Estimated monthly saving** and the **Justified findings**. The **What your data can measure**
+   block tells, for each finding (stopped but still billed, unattached disk, reserved IP address not
+   in use, billed without usage, low CPU usage), how many resources carry the data, or **Not
+   measurable: no data**; it also lists what the current sources never measure (memory, network,
+   CPU of the Sangfor VMs, state of the OVHcloud resources).
+4. Each line gives the resource (link to its page), the evidence of the finding, the **monthly
+   cost** (last known month), the **estimated saving** and the proposed action. The plugin never
+   stops or deletes anything.
+5. **Create a ticket** creates, on this click only, a prefilled ticket in the entity of the
+   resource, with the owner (`owner` tag) as observer, and opens it to be completed. The ticket gets
+   a **FinOps optimization** tab that leads back to the resource; while it is open, the line offers
+   **Open the ticket** instead of creating a second one.
+6. A resource kept on purpose (standby machine, archive): **Mark as justified**, with the reason and
+   a **Review date**. The finding moves to **Justified findings** until that date, then comes back
+   in the list with the **Review due** badge. **Remove the justification** puts it back to review at
+   once.

@@ -1,0 +1,56 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Onglet « Optimisation FinOps » d'un ticket créé pour une ressource sous-utilisée (issue #8) : les
+   ressources reliées et leur constat. #}
+<div class="card">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-bulb me-2"></i>{{ __('Under-used resources of this ticket', 'finops') }}</h3>
+      <div class="card-actions">
+         <a href="{{ optimization_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-report-money me-1"></i>{{ __('Open the optimization page', 'finops') }}</a>
+      </div>
+   </div>
+   {% if rows is empty %}
+      <div class="card-body">
+         <p class="text-muted mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('The resource of this ticket is in an entity you cannot see.', 'finops') }}</p>
+      </div>
+   {% else %}
+      <div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th>{{ _n('Resource', 'Resources', 1, 'finops') }}</th>
+                  <th>{{ __('Provider', 'finops') }}</th>
+                  <th>{{ __('Service', 'finops') }}</th>
+                  <th>{{ __('Entity') }}</th>
+                  <th>{{ __('Finding', 'finops') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for row in rows %}
+                  {% set d = detections[row.detection] ?? {'label': row.detection, 'kind': 'neutral'} %}
+                  <tr>
+                     <td><a href="{{ row.url }}"><i class="ti ti-server-2 me-1"></i>{{ row.resource }}</a></td>
+                     <td>{{ row.provider }}</td>
+                     <td>{{ row.service }}</td>
+                     <td>{{ row.entity }}</td>
+                     <td>{% include '@finops/_badge.html.twig' with {kind: d.kind, label: d.label} %}</td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+</div>

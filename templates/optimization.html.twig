@@ -1,0 +1,299 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Ressources sous-utilisées (issue #8), Gestion > FinOps > Optimisation : chiffres clés, ce qui est
+   mesurable avec les données importées, constats avec l'économie estimée et l'action proposée,
+   ticket proposé et marquage « justifiée ». Rien n'est arrêté ni supprimé par le plugin. #}
+{% import _self as ui %}
+
+{% macro money(amount, currency) %}{{ amount|number_format(2, '.', ' ') }} {{ currency }}{% endmacro %}
+
+{# Preuve du constat, en clair. #}
+{% macro evidence(row) %}
+   {% set e = row.evidence %}
+   {% if row.detection == 'stopped' %}
+      {{ __('Power state on the last cost line: %s', 'finops')|format(e.state) }}
+   {% elseif row.detection in ['unattached', 'unused_ip'] %}
+      {{ __('Not attached to any machine on the last cost line.', 'finops') }}
+   {% elseif row.detection == 'no_usage' %}
+      {{ __('Consumed quantity 0 on the %1$d days measured (window of %2$d days).', 'finops')|format(e.days, e.window) }}
+   {% elseif row.detection == 'low_cpu' %}
+      {{ __('Average CPU %1$s %% on the %2$d days measured (window of %3$d days, threshold %4$d %%).', 'finops')|format(e.cpu, e.days, e.window, e.threshold) }}
+   {% endif %}
+{% endmacro %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'optimization',
+      purpose: __('Resources that cost money while being little or not used: machines stopped but still billed, disks and IP addresses attached to nothing, resources billed without usage, machines with a low CPU usage. Each finding comes with the estimated monthly saving and a proposed action.', 'finops'),
+      expected: __('Review each finding with its owner: create the proposed ticket to follow the clean-up, or mark the finding as justified with a reason and a review date. Nothing is stopped or deleted by the plugin.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   {# Chiffres clés. #}
+   <div class="row row-cards mb-3">
+      <div class="col-sm-6 col-lg-3">
+         <a class="card card-sm card-link" href="{{ page_url }}">
+            <div class="card-body d-flex align-items-center">
+               <span class="{{ summary.to_review > 0 ? 'bg-orange-lt' : 'bg-green-lt' }} avatar me-3">
+                  <i class="ti {{ summary.to_review > 0 ? 'ti-zzz' : 'ti-circle-check' }}"></i>
+               </span>
+               <div>
+                  <div class="fw-bold">{{ summary.to_review }}</div>
+                  <div class="text-muted small">{{ __('Findings to review', 'finops') }}</div>
+               </div>
+            </div>
+         </a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+         <div class="card card-sm">
+            <div class="card-body d-flex align-items-center">
+               <span class="bg-green-lt avatar me-3"><i class="ti ti-pig-money"></i></span>
+               <div>
+                  <div class="fw-bold">
+                     {% for currency, amount in summary.savings %}{{ ui.money(amount, currency) }}{{ loop.last ? '' : ' + ' }}{% else %}0.00{% endfor %}
+                  </div>
+                  <div class="text-muted small">{{ __('Estimated monthly saving', 'finops') }}</div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+         <a class="card card-sm card-link" href="{{ page_url }}?view=justified">
+            <div class="card-body d-flex align-items-center">
+               <span class="bg-blue-lt avatar me-3"><i class="ti ti-shield-check"></i></span>
+               <div>
+                  <div class="fw-bold">{{ summary.justified }}</div>
+                  <div class="text-muted small">{{ __('Justified findings', 'finops') }}</div>
+               </div>
+            </div>
+         </a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+         <div class="card card-sm">
+            <div class="card-body d-flex align-items-center">
+               <span class="bg-secondary-lt avatar me-3"><i class="ti ti-server-2"></i></span>
+               <div>
+                  <div class="fw-bold">{{ evaluated }}</div>
+                  <div class="text-muted small">{{ __('Resources billed in the last %d days', 'finops')|format(recent_days) }}</div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   {# Ce qui est mesurable avec les données importées, et ce qui ne l'est pas. #}
+   <div class="card mb-3" style="max-width: 1100px;">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-ruler-measure me-2"></i>{{ __('What your data can measure', 'finops') }}</h3>
+         {% if config_url %}
+            <div class="card-actions">
+               <a href="{{ config_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-adjustments me-1"></i>{{ __('Thresholds', 'finops') }}</a>
+            </div>
+         {% endif %}
+      </div>
+      <div class="card-body">
+         <p class="text-muted small">
+            {{ __('The plugin only uses the imported costs and the state given with them. A finding is shown only when the data can show it: without data, the check is not measurable, never assumed. Thresholds: CPU below %1$d %% over %2$d days, %3$d %% of the monthly cost saved by a smaller size.', 'finops')|format(settings.cpu_threshold, settings.days, settings.rightsizing) }}
+         </p>
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table table-sm">
+               <thead>
+                  <tr>
+                     <th>{{ __('Finding', 'finops') }}</th>
+                     <th>{{ __('Data needed', 'finops') }}</th>
+                     <th>{{ __('Where it comes from', 'finops') }}</th>
+                     <th>{{ __('Status', 'finops') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for key, d in detections %}
+                     {% set signal = signal_of[key] %}
+                     {% set count = coverage[signal] ?? 0 %}
+                     <tr>
+                        <td><i class="{{ d.icon }} me-1" aria-hidden="true"></i>{{ d.label }}</td>
+                        <td>{{ signals[signal].label }} <span class="text-muted small">({{ __('tags', 'finops') }} <code>{{ signals[signal].tags }}</code>)</span></td>
+                        <td class="small">{{ signals[signal].source }}</td>
+                        <td>
+                           {% if count > 0 %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'ok', label: _n('Measured on %d resource', 'Measured on %d resources', count, 'finops')|format(count)} %}
+                           {% else %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Not measurable: no data', 'finops')} %}
+                           {% endif %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+         <p class="mt-3 mb-1 fw-bold"><i class="ti ti-eye-off me-1 text-muted"></i>{{ __('Never measurable with the current sources', 'finops') }}</p>
+         <ul class="mb-0 small">
+            {% for line in not_measurable %}<li>{{ line }}</li>{% endfor %}
+         </ul>
+      </div>
+   </div>
+
+   {# Filtres. #}
+   <form method="get" action="{{ page_url }}" class="card mb-3" style="max-width: 1100px;">
+      <div class="card-body row g-2 align-items-end">
+         <div class="col-sm-6 col-lg-4">
+            <label class="form-label" for="finops-view">{{ __('Show', 'finops') }}</label>
+            <select class="form-select" id="finops-view" name="view">
+               <option value="open"{{ view != 'justified' ? ' selected' : '' }}>{{ __('Findings to review', 'finops') }}</option>
+               <option value="justified"{{ view == 'justified' ? ' selected' : '' }}>{{ __('Justified findings', 'finops') }}</option>
+            </select>
+         </div>
+         <div class="col-sm-6 col-lg-4">
+            <label class="form-label" for="finops-detection">{{ __('Finding', 'finops') }}</label>
+            <select class="form-select" id="finops-detection" name="detection">
+               <option value="">{{ __('All') }}</option>
+               {% for key, d in detections %}
+                  <option value="{{ key }}"{{ filter == key ? ' selected' : '' }}>{{ d.label }}</option>
+               {% endfor %}
+            </select>
+         </div>
+         <div class="col-sm-6 col-lg-2">
+            <button type="submit" class="btn btn-outline-primary"><i class="ti ti-filter me-1"></i>{{ __('Filter', 'finops') }}</button>
+         </div>
+      </div>
+   </form>
+
+   {# Constats. #}
+   <div class="card">
+      <div class="card-header">
+         <h3 class="card-title">
+            <i class="ti {{ view == 'justified' ? 'ti-shield-check' : 'ti-zzz' }} me-2"></i>
+            {{ view == 'justified' ? __('Justified findings', 'finops') : __('Findings to review', 'finops') }}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2">{{ total_rows }}</span>
+         </h3>
+      </div>
+      {% if rows is empty %}
+         <div class="card-body">
+            {% if view == 'justified' %}
+               <p class="text-muted mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('No finding is marked as justified.', 'finops') }}</p>
+            {% elseif evaluated == 0 %}
+               <p class="text-muted mb-0">
+                  <i class="ti ti-info-circle me-1"></i>{{ __('No resource was billed in the last %d days: import recent costs first.', 'finops')|format(recent_days) }}
+                  {% if import_url %}<a href="{{ import_url }}" class="ms-1"><i class="ti ti-file-import me-1"></i>{{ __('Import costs', 'finops') }}</a>{% endif %}
+               </p>
+            {% else %}
+               <p class="text-muted mb-0"><i class="ti ti-circle-check me-1 text-success"></i>{{ __('No under-used resource found with the data available. Check above what your data can measure.', 'finops') }}</p>
+            {% endif %}
+         </div>
+      {% else %}
+         {% if total_rows > max_rows %}
+            <div class="card-body py-2">
+               <p class="text-muted small mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('Only the %d findings with the highest saving are shown: use the filter to see the others.', 'finops')|format(max_rows) }}</p>
+            </div>
+         {% endif %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th>{{ _n('Resource', 'Resources', 1, 'finops') }}</th>
+                     <th>{{ __('Finding', 'finops') }}</th>
+                     <th class="text-end">{{ __('Monthly cost', 'finops') }}</th>
+                     <th class="text-end">{{ __('Estimated saving', 'finops') }}</th>
+                     <th>{{ __('Proposed action', 'finops') }}</th>
+                     <th>{{ __('Decision', 'finops') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in rows %}
+                     {% set d = detections[row.detection] %}
+                     <tr>
+                        <td>
+                           <a href="{{ row.url }}"><i class="ti ti-server-2 me-1"></i>{{ row.resource }}</a>
+                           <div class="text-muted small">{{ row.provider }}{% if row.service %} · {{ row.service }}{% endif %} · {{ row.entity }}</div>
+                           <div class="text-muted small">{{ __('Last cost: %s', 'finops')|format(row.last_seen) }}</div>
+                        </td>
+                        <td>
+                           {% include '@finops/_badge.html.twig' with {kind: d.kind, label: d.label} %}
+                           {% if row.status == 'review_due' %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Review due', 'finops')} %}
+                           {% endif %}
+                           <div class="text-muted small mt-1">{{ ui.evidence(row) }}</div>
+                        </td>
+                        <td class="text-end text-nowrap">{{ ui.money(row.monthly_cost, row.currency) }}</td>
+                        <td class="text-end text-nowrap fw-bold">{{ ui.money(row.saving, row.currency) }}</td>
+                        <td class="small">{{ d.action }}</td>
+                        <td>
+                           <div class="d-flex flex-column gap-1 align-items-start">
+                              {# Ticket proposé : un ticket encore ouvert est réutilisé. #}
+                              {% if row.open_ticket %}
+                                 {% if row.open_ticket.url %}
+                                    <a href="{{ row.open_ticket.url }}" class="btn btn-sm btn-outline-warning"><i class="ti ti-ticket me-1"></i>{{ __('Open the ticket #%d', 'finops')|format(row.open_ticket.tickets_id) }}</a>
+                                 {% else %}
+                                    <span class="small"><i class="ti ti-ticket me-1"></i>#{{ row.open_ticket.tickets_id }}</span>
+                                 {% endif %}
+                              {% elseif can_ticket and view != 'justified' %}
+                                 <form method="post" action="{{ page_url }}" class="d-inline" onsubmit="return confirm('{{ __('Create a ticket prefilled with this finding and its estimated saving?', 'finops')|e('js') }}');">
+                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                                    <input type="hidden" name="id" value="{{ row.id }}" />
+                                    <button type="submit" name="create_ticket" value="1" class="btn btn-sm btn-warning" title="{{ __('Proposed ticket: it is created only when you click, prefilled with the finding, then opened so that you can complete it.', 'finops') }}">
+                                       <i class="ti ti-ticket me-1"></i>{{ __('Create a ticket', 'finops') }}
+                                    </button>
+                                 </form>
+                              {% endif %}
+                              {% for ticket in row.tickets|filter(t => not t.is_open) %}
+                                 <span class="small text-muted"><i class="ti ti-ticket me-1"></i>{% if ticket.url %}<a href="{{ ticket.url }}">#{{ ticket.tickets_id }}</a>{% else %}#{{ ticket.tickets_id }}{% endif %} ({{ ticket.status }})</span>
+                              {% endfor %}
+
+                              {# Marquage « justifiée » : raison et date de revue. #}
+                              {% if row.review %}
+                                 <div class="small">
+                                    <i class="ti ti-shield-check me-1 text-info"></i>{{ __('Justified until %s', 'finops')|format(row.review.review_date) }}
+                                    {% if row.review.user %}<span class="text-muted">({{ row.review.user }})</span>{% endif %}
+                                    <div class="text-muted">{{ row.review.comment }}</div>
+                                 </div>
+                              {% endif %}
+                              {% if can_justify %}
+                                 <details>
+                                    <summary class="small text-primary" style="cursor: pointer;">
+                                       <i class="ti ti-shield-check me-1"></i>{{ row.review ? __('Change the justification', 'finops') : __('Mark as justified', 'finops') }}
+                                    </summary>
+                                    <form method="post" action="{{ page_url }}" class="mt-2" style="min-width: 16rem;">
+                                       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                                       <input type="hidden" name="id" value="{{ row.id }}" />
+                                       <input type="hidden" name="detection" value="{{ row.detection }}" />
+                                       <input type="hidden" name="view" value="{{ view }}" />
+                                       <label class="form-label small" for="finops-comment-{{ row.id }}">{{ __('Why is it kept as it is?', 'finops') }}</label>
+                                       <textarea class="form-control form-control-sm mb-2" id="finops-comment-{{ row.id }}" name="comment" rows="2" maxlength="2000" required>{{ row.review ? row.review.comment : '' }}</textarea>
+                                       <label class="form-label small" for="finops-review-{{ row.id }}">{{ __('Review date', 'finops') }}</label>
+                                       <input type="date" class="form-control form-control-sm mb-2" id="finops-review-{{ row.id }}" name="review_date" min="{{ tomorrow }}" value="{{ row.review ? row.review.review_date : review_default }}" required />
+                                       <button type="submit" name="justify" value="1" class="btn btn-sm btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+                                    </form>
+                                 </details>
+                                 {% if row.review %}
+                                    <form method="post" action="{{ page_url }}" class="d-inline">
+                                       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                                       <input type="hidden" name="id" value="{{ row.id }}" />
+                                       <input type="hidden" name="detection" value="{{ row.detection }}" />
+                                       <input type="hidden" name="view" value="{{ view }}" />
+                                       <button type="submit" name="reopen" value="1" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-arrow-back-up me-1"></i>{{ __('Remove the justification', 'finops') }}</button>
+                                    </form>
+                                 {% endif %}
+                              {% endif %}
+                           </div>
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>

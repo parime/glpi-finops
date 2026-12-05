@@ -1,0 +1,31 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Contenu du ticket proposé pour une ressource sous-utilisée (issue #8), créé sur le clic de
+   l'utilisateur : constat, coûts, économie estimée, action proposée et lien vers la ressource. #}
+<p><strong>{{ detection.label }}</strong></p>
+<ul>
+   <li>{{ _n('Resource', 'Resources', 1, 'finops') }} : {{ finding.resource }}</li>
+   <li>{{ __('Provider', 'finops') }} : {{ finding.provider }}</li>
+   {% if finding.account %}<li>{{ __('Account', 'finops') }} : {{ finding.account }}</li>{% endif %}
+   {% if finding.service %}<li>{{ __('Service', 'finops') }} : {{ finding.service }}</li>{% endif %}
+   <li>{{ __('Entity') }} : {{ finding.entity }}</li>
+   <li>{{ __('Last cost: %s', 'finops')|format(finding.last_seen) }}</li>
+   <li>{{ __('Monthly cost', 'finops') }} : {{ finding.monthly_cost|number_format(2, '.', ' ') }} {{ finding.currency }}</li>
+   <li>{{ __('Estimated saving', 'finops') }} : {{ finding.saving|number_format(2, '.', ' ') }} {{ finding.currency }}</li>
+   <li>{{ __('Proposed action', 'finops') }} : {{ detection.action }}</li>
+</ul>
+<p>{{ __('Open the resource', 'finops') }} : <a href="{{ url }}">{{ url }}</a></p>
+<p><em>{{ __('Ticket proposed by the FinOps plugin and created by the requester. Check with the owner, then write the decision taken (resource removed, resized, or kept with its reason).', 'finops') }}</em></p>
