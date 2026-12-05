@@ -160,6 +160,37 @@ suivi des coûts. Toutes les données citées sont fictives.
    ticket reçoit un onglet **FinOps** qui ramène au budget. Un ticket encore ouvert pour la même
    période est réutilisé au lieu d'en créer un second.
 
+### Étape 8 : Répartir les coûts et préparer les relevés de refacturation
+
+1. **Configuration > Plugins > FinOps**, onglet **Général** : la **Clé de répartition par défaut**
+   (au prorata des coûts directs) est proposée à chaque nouvelle règle de refacturation ;
+   l'**Étiquette du centre de coût** (`cost-center`) désigne le centre de coût d'une ligne.
+2. Importer un fichier de coûts (données fictives) avec des étiquettes :
+
+   ```csv
+   date,provider,account,service,resource,cost,currency,tags
+   2026-10-03,ovhcloud,projet-demo,Public Cloud,vm-shop-01,300,EUR,cost-center=CC-VENTES;app=boutique
+   2026-10-04,ovhcloud,projet-demo,Object Storage,stock-blog,100,EUR,cost-center=CC-COM;app=blog
+   2026-10-05,ovhcloud,projet-demo,Network,reseau-commun,40,EUR,
+   2026-10-06,support-demo,contrat-1,Support,support,60,EUR,cost-center=CC-COMMUN
+   ```
+
+3. **Gestion > FinOps > Répartition** : choisir les mois (**Du**, **Au**) et **Réparti par** (entité
+   GLPI, centre de coût, étiquette avec sa **Clé d'étiquette** comme `app`, service, fournisseur ou
+   compte), puis **Afficher**. Le relevé de **showback** donne le coût et la part de chaque
+   destinataire ; la ligne **Non affecté** montre les coûts qui ne portent pas la valeur (ici les
+   40 EUR de réseau sans étiquette). **Exporter en CSV** télécharge le relevé.
+4. **Nouvelle règle de refacturation** : nom, entité (et entités filles), **Destinataires** (par
+   exemple Centre de coût), **Coûts partagés** (les coûts non affectés sont toujours partagés ; on
+   peut y ajouter un centre de coût comme `CC-COMMUN` ou une étiquette `shared=yes`) et **Clé de
+   répartition** : directe, au prorata des coûts directs, à parts égales ou clé manuelle (une ligne
+   `CC-VENTES=60` par destinataire, 100 % au plus).
+5. Ouvrir la règle dans la liste : le **Relevé de refacturation** de la période donne, par
+   destinataire, les coûts directs, la part des coûts partagés et le total. Avec l'exemple et le
+   prorata, les 100 EUR partagés (40 de réseau et 60 de support) vont pour 75 EUR à CC-VENTES et
+   25 EUR à CC-COM. Ce qui n'est pas réparti reste affiché en **Non affecté**. Le relevé s'exporte
+   en CSV pour être transmis : rien n'est comptabilisé dans GLPI.
+
 ## 🇬🇧 English
 
 This tutorial follows, step by step, an administrator discovering FinOps: installation, settings,
@@ -311,3 +342,33 @@ then cost tracking. All the data quoted is fictitious.
    complete it. Nothing is created without this click. The **Tickets of this budget** section lists
    them and the ticket gets a **FinOps** tab that leads back to the budget. A ticket still open for
    the same period is reused instead of creating a second one.
+
+### Step 8: Allocate the costs and prepare the chargeback statements
+
+1. **Setup > Plugins > FinOps**, **General** tab: the **Default allocation key** (pro rata of the
+   direct costs) is proposed for every new chargeback rule; the **Cost center tag** (`cost-center`)
+   names the cost center of a line.
+2. Import a cost file (fictitious data) with tags:
+
+   ```csv
+   date,provider,account,service,resource,cost,currency,tags
+   2026-10-03,ovhcloud,demo-project,Public Cloud,vm-shop-01,300,EUR,cost-center=CC-SALES;app=shop
+   2026-10-04,ovhcloud,demo-project,Object Storage,blog-storage,100,EUR,cost-center=CC-COM;app=blog
+   2026-10-05,ovhcloud,demo-project,Network,shared-network,40,EUR,
+   2026-10-06,support-demo,contract-1,Support,support,60,EUR,cost-center=CC-SHARED
+   ```
+
+3. **Management > FinOps > Allocation**: choose the months (**From**, **To**) and **Allocated by**
+   (GLPI entity, cost center, tag with its **Tag key** such as `app`, service, provider or account),
+   then **Show**. The **showback** statement gives the cost and share of each recipient; the
+   **Unallocated** line shows the costs that do not carry the value (here the 40 EUR of untagged
+   network). **Export CSV** downloads the statement.
+4. **New chargeback rule**: name, entity (and child entities), **Recipients** (for example Cost
+   center), **Shared costs** (the unallocated costs are always shared; you can add a cost center such
+   as `CC-SHARED` or a tag `shared=yes`) and **Allocation key**: direct, pro rata of the direct costs,
+   equal parts or manual key (one `CC-SALES=60` line per recipient, 100 % at most).
+5. Open the rule in the list: the **Chargeback statement** of the period gives, for each recipient,
+   the direct costs, the share of the shared costs and the total. With the example and pro rata, the
+   100 EUR shared (40 of network and 60 of support) go 75 EUR to CC-SALES and 25 EUR to CC-COM.
+   Whatever is not spread stays shown as **Unallocated**. The statement is exported in CSV to be
+   sent: nothing is booked in GLPI.
