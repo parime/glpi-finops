@@ -23,7 +23,7 @@
    ou **Non mesurable : aucune donnée** ; il liste aussi ce que les sources actuelles ne mesurent
    jamais (mémoire, réseau, CPU des VM Sangfor, état des ressources OVHcloud).
 4. Chaque ligne donne la ressource (lien vers sa fiche), la preuve du constat, le **coût mensuel**
-   (30 derniers jours connus), l'**économie estimée** et l'action proposée. Rien n'est arrêté ni
+   (dernier mois connu), l'**économie estimée** et l'action proposée. Rien n'est arrêté ni
    supprimé par le plugin.
 5. **Créer un ticket** crée, sur ce clic seulement, un ticket prérempli dans l'entité de la
    ressource, avec le propriétaire (étiquette `owner`) en observateur, et l'ouvre pour le compléter.

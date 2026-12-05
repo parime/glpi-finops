@@ -10,7 +10,7 @@
   données permettent de mesurer » indique, pour chaque constat, combien de ressources portent la
   donnée ou « Non mesurable : aucune donnée », et liste ce qui n'est jamais mesurable avec les
   sources actuelles (mémoire, réseau, CPU des VM Sangfor, état des ressources OVHcloud).
-- Pour chaque constat : coût mensuel (30 derniers jours connus), **économie estimée** (tout le coût,
+- Pour chaque constat : coût mensuel (dernier mois connu), **économie estimée** (tout le coût,
   ou la part réglable d'un redimensionnement pour le CPU faible) et action proposée. Rien n'est
   arrêté ni supprimé : **Créer un ticket** crée, sur clic seulement, un ticket prérempli dans
   l'entité de la ressource (demandeur, propriétaire de l'étiquette `owner` en observateur), relié à

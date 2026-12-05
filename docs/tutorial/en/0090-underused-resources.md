@@ -23,7 +23,7 @@
    measurable: no data**; it also lists what the current sources never measure (memory, network,
    CPU of the Sangfor VMs, state of the OVHcloud resources).
 4. Each line gives the resource (link to its page), the evidence of the finding, the **monthly
-   cost** (last 30 known days), the **estimated saving** and the proposed action. The plugin never
+   cost** (last known month), the **estimated saving** and the proposed action. The plugin never
    stops or deletes anything.
 5. **Create a ticket** creates, on this click only, a prefilled ticket in the entity of the
    resource, with the owner (`owner` tag) as observer, and opens it to be completed. The ticket gets

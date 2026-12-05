@@ -38,8 +38,8 @@ namespace GlpiPlugin\Finops;
  * mesurable », affiché à l'écran), jamais supposée sous-utilisée.
  *
  * Une ressource n'est retenue que si elle est encore facturée : vue dans les coûts depuis moins de
- * RECENT_DAYS jours, avec un coût positif sur ses COST_DAYS derniers jours connus (coût mensuel
- * estimé). Un seul constat par ressource, le plus net d'abord (ordre de DETECTIONS).
+ * RECENT_DAYS jours, avec un coût positif sur son dernier mois connu (coût mensuel estimé). Un
+ * seul constat par ressource, le plus net d'abord (ordre de DETECTIONS).
  */
 final class UnderusedMath
 {
@@ -70,8 +70,11 @@ final class UnderusedMath
 
     /** Ressource encore facturée : vue dans les coûts depuis moins de jours que cela. */
     public const RECENT_DAYS = 45;
-    /** Coût mensuel estimé : somme des coûts des 30 derniers jours connus de la ressource. */
-    public const COST_DAYS = 30;
+    /**
+     * Coût mensuel estimé : somme des coûts du dernier mois connu de la ressource (après la même date
+     * du mois précédent, jusqu'à la dernière ligne). Lignes lues sur COST_DAYS jours au plus.
+     */
+    public const COST_DAYS = 31;
 
     public const POWER_TAGS = ['power', 'power_state', 'state', 'status'];
     public const STOPPED_VALUES = ['off', 'stopped', 'shutoff', 'poweroff', 'power_off', 'powered_off',
@@ -214,15 +217,21 @@ final class UnderusedMath
     }
 
     /**
-     * Coût des COST_DAYS derniers jours connus (jusqu'à $lastSeen), dans la devise de la ligne la
-     * plus récente.
+     * Coût du dernier mois connu (après la même date du mois précédent, jusqu'à $lastSeen compris),
+     * dans la devise de la ligne la plus récente. Une lecture mensuelle (Sangfor SCP, ligne datée du
+     * 1er) ne compte ainsi que le dernier mois.
      *
      * @param list<array{usage_date: string, cost: float|string, currency: string, tags: array<string, string>}> $lines
      * @return array{0: float, 1: string}
      */
     public static function monthlyCost(array $lines, string $lastSeen): array
     {
-        $window = self::window($lines, $lastSeen, self::COST_DAYS);
+        $start = (new \DateTimeImmutable($lastSeen))->modify('-1 month')->format('Y-m-d');
+        $window = array_values(array_filter(
+            $lines,
+            static fn (array $line): bool => (string) $line['usage_date'] > $start
+                && (string) $line['usage_date'] <= $lastSeen
+        ));
         if ($window === []) {
             return [0.0, ''];
         }

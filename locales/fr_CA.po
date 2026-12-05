@@ -1658,7 +1658,7 @@ msgid "Power state on the last cost line: %s"
 msgstr "État sur la dernière ligne de coût : %s"
 
 msgid "Not attached to any machine on the last cost line."
-msgstr "Rattaché à aucune machine sur la dernière ligne de coût."
+msgstr "Non attaché à une machine sur la dernière ligne de coût."
 
 msgid "Consumed quantity 0 on the %1$d days measured (window of %2$d days)."
 msgstr "Quantité consommée 0 sur les %1$d jours mesurés (fenêtre de %2$d jours)."

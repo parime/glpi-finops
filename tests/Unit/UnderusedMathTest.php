@@ -122,7 +122,7 @@ final class UnderusedMathTest extends TestCase
             self::TODAY
         );
         $this->assertSame(UnderusedMath::UNUSED_IP, $ip['detection'] ?? null);
-        $this->assertSame(1.5, $ip['saving'] ?? null);
+        $this->assertSame(1.5, $ip['saving']);
         // Disque attaché : rien.
         $this->assertNull(UnderusedMath::evaluate(
             self::resource(['attached' => 'yes'], 'Block storage'),
@@ -219,7 +219,7 @@ final class UnderusedMathTest extends TestCase
             self::TODAY
         );
         $this->assertSame(UnderusedMath::STOPPED, $finding['detection'] ?? null);
-        $this->assertSame(8.0, $finding['monthly_cost'] ?? null);
+        $this->assertSame(8.0, $finding['monthly_cost']);
     }
 
     public function testSignalsSayWhatIsMeasurable(): void
