@@ -1549,3 +1549,267 @@ msgid "Chargeback rule"
 msgid_plural "Chargeback rules"
 msgstr[0] "Regola di riaddebito"
 msgstr[1] "Regole di riaddebito"
+
+msgid "Resources that cost money while being little or not used: machines stopped but still billed, disks and IP addresses attached to nothing, resources billed without usage, machines with a low CPU usage. Each finding comes with the estimated monthly saving and a proposed action."
+msgstr "Le risorse che costano pur essendo poco o per nulla usate: macchine spente ma fatturate, dischi e indirizzi IP non collegati, risorse fatturate senza utilizzo, macchine con un uso della CPU basso. Ogni rilievo indica il risparmio mensile stimato e un'azione proposta."
+
+msgid "Review each finding with its owner: create the proposed ticket to follow the clean-up, or mark the finding as justified with a reason and a review date. Nothing is stopped or deleted by the plugin."
+msgstr "Esaminare ogni rilievo con il suo responsabile: creare il ticket proposto per seguire la pulizia, oppure segnare il rilievo come giustificato con un motivo e una data di revisione. Il plugin non spegne né elimina nulla."
+
+msgid "Findings to review"
+msgstr "Rilievi da esaminare"
+
+msgid "Estimated monthly saving"
+msgstr "Risparmio mensile stimato"
+
+msgid "Justified findings"
+msgstr "Rilievi giustificati"
+
+msgid "Resources billed in the last %d days"
+msgstr "Risorse fatturate negli ultimi %d giorni"
+
+msgid "What your data can measure"
+msgstr "Cosa permettono di misurare i vostri dati"
+
+msgid "The plugin only uses the imported costs and the state given with them. A finding is shown only when the data can show it: without data, the check is not measurable, never assumed. Thresholds: CPU below %1$d %% over %2$d days, %3$d %% of the monthly cost saved by a smaller size."
+msgstr "Il plugin usa solo i costi importati e lo stato fornito con essi. Un rilievo appare solo se i dati lo mostrano: senza dati, il controllo non è misurabile e non viene mai supposto. Soglie: CPU sotto il %1$d %% per %2$d giorni, %3$d %% del costo mensile risparmiato con una taglia più piccola."
+
+msgid "Finding"
+msgstr "Rilievo"
+
+msgid "Data needed"
+msgstr "Dato necessario"
+
+msgid "Where it comes from"
+msgstr "Da dove proviene"
+
+msgid "tags"
+msgstr "tag"
+
+msgid "Measured on %d resource"
+msgid_plural "Measured on %d resources"
+msgstr[0] "Misurato su %d risorsa"
+msgstr[1] "Misurato su %d risorse"
+
+msgid "Not measurable: no data"
+msgstr "Non misurabile: nessun dato"
+
+msgid "Never measurable with the current sources"
+msgstr "Mai misurabile con le fonti attuali"
+
+msgid "Filter"
+msgstr "Filtra"
+
+msgid "No finding is marked as justified."
+msgstr "Nessun rilievo è segnato come giustificato."
+
+msgid "No resource was billed in the last %d days: import recent costs first."
+msgstr "Nessuna risorsa fatturata negli ultimi %d giorni: importate prima dei costi recenti."
+
+msgid "No under-used resource found with the data available. Check above what your data can measure."
+msgstr "Nessuna risorsa sottoutilizzata trovata con i dati disponibili. Verificate qui sopra cosa permettono di misurare i vostri dati."
+
+msgid "Only the %d findings with the highest saving are shown: use the filter to see the others."
+msgstr "Sono mostrati solo i %d rilievi con il risparmio più alto: usate il filtro per vedere gli altri."
+
+msgid "Monthly cost"
+msgstr "Costo mensile"
+
+msgid "Estimated saving"
+msgstr "Risparmio stimato"
+
+msgid "Proposed action"
+msgstr "Azione proposta"
+
+msgid "Decision"
+msgstr "Decisione"
+
+msgid "Last cost: %s"
+msgstr "Ultimo costo: %s"
+
+msgid "Review due"
+msgstr "Da rivedere"
+
+msgid "Create a ticket prefilled with this finding and its estimated saving?"
+msgstr "Creare un ticket precompilato con questo rilievo e il suo risparmio stimato?"
+
+msgid "Proposed ticket: it is created only when you click, prefilled with the finding, then opened so that you can complete it."
+msgstr "Ticket proposto: viene creato solo al vostro clic, precompilato con il rilievo, poi aperto perché possiate completarlo."
+
+msgid "Justified until %s"
+msgstr "Giustificato fino al %s"
+
+msgid "Change the justification"
+msgstr "Modificare la giustificazione"
+
+msgid "Mark as justified"
+msgstr "Segna come giustificato"
+
+msgid "Why is it kept as it is?"
+msgstr "Perché viene mantenuta così?"
+
+msgid "Review date"
+msgstr "Data di revisione"
+
+msgid "Remove the justification"
+msgstr "Rimuovere la giustificazione"
+
+msgid "Power state on the last cost line: %s"
+msgstr "Stato sull'ultima riga di costo: %s"
+
+msgid "Not attached to any machine on the last cost line."
+msgstr "Non collegato ad alcuna macchina sull'ultima riga di costo."
+
+msgid "Consumed quantity 0 on the %1$d days measured (window of %2$d days)."
+msgstr "Quantità consumata 0 nei %1$d giorni misurati (finestra di %2$d giorni)."
+
+msgid "Average CPU %1$s %% on the %2$d days measured (window of %3$d days, threshold %4$d %%)."
+msgstr "CPU media %1$s %% nei %2$d giorni misurati (finestra di %3$d giorni, soglia %4$d %%)."
+
+msgid "Open the resource"
+msgstr "Aprire la risorsa"
+
+msgid "Ticket proposed by the FinOps plugin and created by the requester. Check with the owner, then write the decision taken (resource removed, resized, or kept with its reason)."
+msgstr "Ticket proposto dal plugin FinOps e creato dal richiedente. Verificare con il responsabile, poi annotare la decisione presa (risorsa eliminata, ridimensionata o mantenuta con il suo motivo)."
+
+msgid "Low CPU threshold (%)"
+msgstr "Soglia di CPU bassa (%)"
+
+msgid "A resource whose average CPU usage stays below this value over the observation window is reported as under-used. Only measurable when the imported cost lines carry a CPU tag (cpu_avg)."
+msgstr "Una risorsa il cui uso medio della CPU resta sotto questo valore nella finestra di osservazione è segnalata come sottoutilizzata. Misurabile solo se le righe di costo importate portano un tag CPU (cpu_avg)."
+
+msgid "Observation window (days)"
+msgstr "Finestra di osservazione (giorni)"
+
+msgid "Number of days, up to the last imported cost of each resource, over which the CPU usage and the consumed quantity are read."
+msgstr "Numero di giorni, fino all'ultimo costo importato di ogni risorsa, su cui vengono letti l'uso della CPU e la quantità consumata."
+
+msgid "Estimated saving of a smaller size (%)"
+msgstr "Risparmio stimato di una taglia più piccola (%)"
+
+msgid "Share of the monthly cost saved by moving a low CPU resource to a smaller size. The other findings count the whole monthly cost."
+msgstr "Quota del costo mensile risparmiata passando una risorsa con CPU bassa a una taglia più piccola. Gli altri rilievi contano tutto il costo mensile."
+
+msgid "Under-used resources of this ticket"
+msgstr "Risorse sottoutilizzate di questo ticket"
+
+msgid "Open the optimization page"
+msgstr "Aprire la pagina di ottimizzazione"
+
+msgid "The resource of this ticket is in an entity you cannot see."
+msgstr "La risorsa di questo ticket è in un'entità che non potete vedere."
+
+msgid "An open ticket already exists for this resource and this finding."
+msgstr "Esiste già un ticket aperto per questa risorsa e questo rilievo."
+
+msgid "Finding marked as justified until its review date."
+msgstr "Rilievo segnato come giustificato fino alla sua data di revisione."
+
+msgid "Justification removed: the finding is to review again."
+msgstr "Giustificazione rimossa: il rilievo è di nuovo da esaminare."
+
+msgid "Optimization"
+msgstr "Ottimizzazione"
+
+msgid "Stopped but still billed"
+msgstr "Spenta ma fatturata"
+
+msgid "Delete the machine or its disks once a backup is kept, or restart it if it is still needed."
+msgstr "Eliminare la macchina o i suoi dischi dopo averne conservato un backup, oppure riavviarla se serve ancora."
+
+msgid "Unattached disk"
+msgstr "Disco non collegato"
+
+msgid "Delete the disk after a last snapshot, or attach it to the machine that needs it."
+msgstr "Eliminare il disco dopo un'ultima istantanea, oppure collegarlo alla macchina che ne ha bisogno."
+
+msgid "Reserved IP address not in use"
+msgstr "Indirizzo IP riservato non usato"
+
+msgid "Release the address if no service depends on it."
+msgstr "Rilasciare l'indirizzo se nessun servizio ne dipende."
+
+msgid "Billed without usage"
+msgstr "Fatturata senza utilizzo"
+
+msgid "Check with the owner whether the resource is still needed, then remove it."
+msgstr "Verificare con il responsabile se la risorsa serve ancora, poi eliminarla."
+
+msgid "Low CPU usage"
+msgstr "Uso della CPU basso"
+
+msgid "Move to a smaller size, or group the workload with another machine."
+msgstr "Passare a una taglia più piccola, oppure raggruppare il carico con un'altra macchina."
+
+msgid "Power state"
+msgstr "Stato di accensione"
+
+msgid "Read automatically from Sangfor SCP; in a CSV file, a tag such as power=off."
+msgstr "Letto automaticamente da Sangfor SCP; in un file CSV, un tag come power=off."
+
+msgid "Attachment of disks and IP addresses"
+msgstr "Collegamento di dischi e indirizzi IP"
+
+msgid "Only from a CSV file: a tag such as attached=no or state=unattached."
+msgstr "Solo da un file CSV: un tag come attached=no o state=unattached."
+
+msgid "Consumed quantity"
+msgstr "Quantità consumata"
+
+msgid "Only from a CSV file: a tag such as usage=0 on each daily line."
+msgstr "Solo da un file CSV: un tag come usage=0 su ogni riga giornaliera."
+
+msgid "Average CPU usage (%)"
+msgstr "Uso medio della CPU (%)"
+
+msgid "Only from a CSV file: a tag such as cpu_avg=3.5 on each daily line."
+msgstr "Solo da un file CSV: un tag come cpu_avg=3.5 su ogni riga giornaliera."
+
+msgid "Memory usage, network traffic and disk activity: no source of the plugin reads them."
+msgstr "Uso della memoria, traffico di rete e attività dei dischi: nessuna fonte del plugin li legge."
+
+msgid "CPU usage of the Sangfor SCP machines: the plugin reads their inventory and power state, not their performance figures."
+msgstr "Uso della CPU delle macchine Sangfor SCP: il plugin legge il loro inventario e lo stato di accensione, non le misure di prestazione."
+
+msgid "State and usage of OVHcloud resources: the plugin reads the bills only."
+msgstr "Stato e utilizzo delle risorse OVHcloud: il plugin legge solo le fatture."
+
+msgid "Idle databases, empty storage buckets and unused licences: only as billed without usage, when a CSV file gives the consumed quantity."
+msgstr "Database inattivi, bucket di archiviazione vuoti e licenze inutilizzate: solo come fatturati senza utilizzo, quando un file CSV fornisce la quantità consumata."
+
+msgid "Justified finding"
+msgid_plural "Justified findings"
+msgstr[0] "Rilievo giustificato"
+msgstr[1] "Rilievi giustificati"
+
+msgid "You are not allowed to change this resource."
+msgstr "Non avete il permesso di modificare questa risorsa."
+
+msgid "Unknown finding."
+msgstr "Rilievo sconosciuto."
+
+msgid "Explain why the resource is kept as it is."
+msgstr "Spiegate perché la risorsa viene mantenuta così."
+
+msgid "Choose a review date between tomorrow and three years from now."
+msgstr "Scegliete una data di revisione tra domani e fra tre anni."
+
+msgid "The justification could not be saved."
+msgstr "Non è stato possibile salvare la giustificazione."
+
+msgid "Optimization ticket"
+msgid_plural "Optimization tickets"
+msgstr[0] "Ticket di ottimizzazione"
+msgstr[1] "Ticket di ottimizzazione"
+
+msgid "You are not allowed to create a ticket for this resource."
+msgstr "Non avete il permesso di creare un ticket per questa risorsa."
+
+msgid "This resource is not under-used any more: no ticket to propose."
+msgstr "Questa risorsa non è più sottoutilizzata: nessun ticket da proporre."
+
+msgid "Under-used resource: %1$s (%2$s)"
+msgstr "Risorsa sottoutilizzata: %1$s (%2$s)"
+
+msgid "FinOps optimization"
+msgstr "Ottimizzazione FinOps"
