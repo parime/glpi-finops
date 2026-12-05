@@ -72,6 +72,7 @@ final class InstallerTest extends TestCase
                 'budget_warning'   => $before['budget_warning'],
                 'budget_critical'  => $before['budget_critical'],
                 'cost_center_tag'  => $before['cost_center_tag'],
+                'allocation_method' => $before['allocation_method'],
             ], $saved);
             $this->assertSame(Config::MAX_UPLOAD_MB * 1024 * 1024, Config::maxUploadBytes());
 
@@ -96,6 +97,11 @@ final class InstallerTest extends TestCase
             $saved = Config::save(['budget_warning' => 'abc', 'cost_center_tag' => '']);
             $this->assertSame(Config::DEFAULTS['budget_warning'], $saved['budget_warning']);
             $this->assertSame(Config::DEFAULTS['cost_center_tag'], $saved['cost_center_tag']);
+
+            // Répartition (issue #7) : règle connue seulement.
+            $this->assertSame('even', Config::save(['allocation_method' => 'even'])['allocation_method']);
+            $saved = Config::save(['allocation_method' => 'bogus']);
+            $this->assertSame(Config::DEFAULTS['allocation_method'], $saved['allocation_method']);
         } finally {
             Config::save($before);
         }

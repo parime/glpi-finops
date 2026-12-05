@@ -157,7 +157,7 @@ final class AllocationTest extends TestCase
 
     /**
      * @param array<string, mixed> $table
-     * @return array<string, array<string, mixed>>
+     * @return array<int|string, array<string, mixed>>
      */
     private static function byKey(array $table): array
     {
@@ -316,6 +316,8 @@ final class AllocationTest extends TestCase
         $id = $this->rule(['method' => 'proportional']);
         $csv = Allocation::csv(Allocation::chargeback($this->fields($id), self::MONTH, self::MONTH), true, []);
         $this->assertStringContainsString('CC1;300.0000;66.6667;366.6667;66.7000;EUR', $csv);
+        // Total dans la colonne des totaux.
+        $this->assertMatchesRegularExpression('/\n[^;\n]+;;;550\.0000;;EUR\n/', $csv);
     }
 
     public function testTablesAreInstalled(): void

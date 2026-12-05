@@ -252,7 +252,9 @@ final class Allocation
                 }
                 $put([$unallocated, $table['unallocated'], $table['unallocated_share'], $table['currency']]);
             }
-            $put([__('Total', 'finops'), $table['total'], '', $table['currency']]);
+            $put($chargeback
+                ? [__('Total', 'finops'), '', '', $table['total'], '', $table['currency']]
+                : [__('Total', 'finops'), $table['total'], '', $table['currency']]);
         }
         rewind($stream);
         $csv = (string) stream_get_contents($stream);
