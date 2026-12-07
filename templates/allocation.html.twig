@@ -172,6 +172,9 @@
       {% endif %}
    </div>
 
+   {# Export comptable du mois (issue #22). #}
+   {% include '@finops/_accounting_export.html.twig' with {accounting: accounting} %}
+
    {# Règles de refacturation. #}
    <div class="card mb-3" style="max-width: 1100px;">
       <div class="card-header">

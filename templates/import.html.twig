@@ -42,7 +42,16 @@
                   kind: preview.rejected > 0 ? 'warning' : 'neutral',
                   label: __('%s rejected', 'finops')|format(preview.rejected)
                } %}
+               {% if preview.frozen > 0 %}
+                  {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('%s in a closed month', 'finops')|format(preview.frozen)} %}
+               {% endif %}
             </div>
+            {# Mois clos (issue #22) : ces lignes ne seront pas importées. #}
+            {% if preview.frozen > 0 %}
+               <div class="alert alert-warning" role="status">
+                  <i class="ti ti-lock me-2"></i>{{ __('Months already exported and closed: %s. Their lines will not be imported; the month must be reopened first (Management > FinOps > Allocation).', 'finops')|format(preview.frozen_months|join(', ')) }}
+               </div>
+            {% endif %}
             <div class="row">
                <div class="col-md-4">
                   <h4 class="subheader">{{ __('Providers', 'finops') }}</h4>
@@ -206,7 +215,11 @@
                               {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('%s rejected', 'finops')|format(import.rejected)} %}
                            {% endif %}
                         </td>
-                        {% if can_purge %}
+                        {% if can_purge and import.frozen %}
+                           <td class="text-end">
+                              {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Closed month', 'finops')} %}
+                           </td>
+                        {% elseif can_purge %}
                            <td class="text-end">
                               <form method="post" action="{{ page_url }}"
                                     onsubmit="return confirm('{{ __('Delete this import and its cost lines?', 'finops')|e('js') }}');">

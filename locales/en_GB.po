@@ -1813,3 +1813,152 @@ msgstr "Under-used resource: %1$s (%2$s)"
 
 msgid "FinOps optimization"
 msgstr "FinOps optimization"
+
+msgid "Accounting export: column separator"
+msgstr "Accounting export: column separator"
+
+msgid "Character between the columns of the accounting export (costs of a month by entity and cost center, in Management > FinOps > Allocation). Use the one your accounting software expects."
+msgstr "Character between the columns of the accounting export (costs of a month by entity and cost centre, in Management > FinOps > Allocation). Use the one your accounting software expects."
+
+msgid "Accounting export: decimal separator"
+msgstr "Accounting export: decimal separator"
+
+msgid "How the amounts are written. With the comma as column separator, the point is always used."
+msgstr "How the amounts are written. With the comma as column separator, the point is always used."
+
+msgid "Accounting export: encoding"
+msgstr "Accounting export: encoding"
+
+msgid "UTF-8 with byte order mark opens with its accents in Excel. Windows-1252 and ISO-8859-15 suit older accounting software; characters they lack are replaced by a question mark."
+msgstr "UTF-8 with byte order mark opens with its accents in Excel. Windows-1252 and ISO-8859-15 suit older accounting software; characters they lack are replaced by a question mark."
+
+msgid "Accounting export"
+msgid_plural "Accounting exports"
+msgstr[0] "Accounting export"
+msgstr[1] "Accounting exports"
+
+msgid "Costs of one month by entity and cost center, for the entities you are working in, in a file your accounting software imports. Amounts have two decimals; text cells that could be read as a formula are prefixed with an apostrophe."
+msgstr "Costs of one month by entity and cost centre, for the entities you are working in, in a file your accounting software imports. Amounts have two decimals; text cells that could be read as a formula are prefixed with an apostrophe."
+
+msgid "File format: %s."
+msgstr "File format: %s."
+
+msgid "Change the format"
+msgstr "Change the format"
+
+msgid "Close the month: no cost of this month can then be imported or deleted in these entities"
+msgstr "Close the month: no cost of this month can then be imported or deleted in these entities"
+
+msgid "Export for accounting"
+msgstr "Export for accounting"
+
+msgid "The accounting export is recorded in a journal and can close the month: it needs the update right on FinOps. The showback above can still be exported in CSV."
+msgstr "The accounting export is recorded in a journal and can close the month: it needs the update right on FinOps. The showback above can still be exported in CSV."
+
+msgid "Closed months"
+msgstr "Closed months"
+
+msgid "No closed month: the costs of every month can still be imported or deleted."
+msgstr "No closed month: the costs of every month can still be imported or deleted."
+
+msgid "Entities"
+msgstr "Entities"
+
+msgid "Closed by"
+msgstr "Closed by"
+
+msgid "Reopen this month in your entities? Its costs can then be imported or deleted again."
+msgstr "Reopen this month in your entities? Its costs can then be imported or deleted again."
+
+msgid "Reopen"
+msgstr "Reopen"
+
+msgid "Export journal"
+msgstr "Export journal"
+
+msgid "No accounting export yet."
+msgstr "No accounting export yet."
+
+msgid "Action"
+msgstr "Action"
+
+msgid "Entity"
+msgstr "Entity"
+
+msgid "Month closed"
+msgstr "Month closed"
+
+msgid "%d entity"
+msgid_plural "%d entities"
+msgstr[0] "%d entity"
+msgstr[1] "%d entities"
+
+msgid "%d row"
+msgid_plural "%d rows"
+msgstr[0] "%d row"
+msgstr[1] "%d rows"
+
+msgid "%s in a closed month"
+msgstr "%s in a closed month"
+
+msgid "Months already exported and closed: %s. Their lines will not be imported; the month must be reopened first (Management > FinOps > Allocation)."
+msgstr "Months already exported and closed: %s. Their lines will not be imported; the month must be reopened first (Management > FinOps > Allocation)."
+
+msgid "Closed month"
+msgstr "Closed month"
+
+msgid "Choose the month to export."
+msgstr "Choose the month to export."
+
+msgid "Choose the month to reopen."
+msgstr "Choose the month to reopen."
+
+msgid "Month %s reopened: its costs can be imported or deleted again."
+msgstr "Month %s reopened: its costs can be imported or deleted again."
+
+msgid "Month %s is not closed in your entities."
+msgstr "Month %s is not closed in your entities."
+
+msgid "%d line belongs to a closed month and was not imported."
+msgid_plural "%d lines belong to a closed month and were not imported."
+msgstr[0] "%d line belongs to a closed month and was not imported."
+msgstr[1] "%d lines belong to a closed month and were not imported."
+
+msgid "This import contains costs of a closed month: reopen the month before deleting it."
+msgstr "This import contains costs of a closed month: reopen the month before deleting it."
+
+msgid "Entity ID"
+msgstr "Entity ID"
+
+msgid "Amount"
+msgstr "Amount"
+
+msgid "Number of cost lines"
+msgstr "Number of cost lines"
+
+msgid "Month reopened"
+msgstr "Month reopened"
+
+msgid "Export"
+msgstr "Export"
+
+msgid "Semicolon (;)"
+msgstr "Semicolon (;)"
+
+msgid "Comma (,)"
+msgstr "Comma (,)"
+
+msgid "Tab"
+msgstr "Tab"
+
+msgid "Vertical bar (|)"
+msgstr "Vertical bar (|)"
+
+msgid "Comma (1234,56)"
+msgstr "Comma (1234,56)"
+
+msgid "Point (1234.56)"
+msgstr "Point (1234.56)"
+
+msgid "UTF-8 with byte order mark (Excel)"
+msgstr "UTF-8 with byte order mark (Excel)"

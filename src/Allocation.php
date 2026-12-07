@@ -305,7 +305,10 @@ final class Allocation
         return $dimension === AllocationMath::DIMENSION_COST_CENTER ? self::costCenterTag() : trim($tagKey);
     }
 
-    private static function costCenterTag(): string
+    /**
+     * Étiquette qui porte le centre de coût (configuration), aussi lue par l'export comptable.
+     */
+    public static function costCenterTag(): string
     {
         return TagPolicy::parseList(Config::load()['cost_center_tag'])[0] ?? 'cost-center';
     }

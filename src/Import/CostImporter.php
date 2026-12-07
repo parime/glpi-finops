@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Import;
 
+use GlpiPlugin\Finops\ClosedMonth;
 use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\Install\CostTables;
 use Session;
@@ -34,20 +35,30 @@ final class CostImporter
     private const CHUNK = 500;
 
     /**
-     * Ce que l'import créerait, sans rien écrire.
+     * Ce que l'import créerait, sans rien écrire. Les lignes d'un mois clos de l'entité (issue #22)
+     * sont comptées à part (frozen) : elles ne seront pas importées.
      *
      * @param array{rows: list<array<string, string>>, rejected: int} $parsed
-     * @return array{new: int, known: int, rejected: int, providers: array<string, int>,
+     * @return array{new: int, known: int, rejected: int, frozen: int, frozen_months: list<string>,
+     *     providers: array<string, int>,
      *     months: list<string>, totals: array<string, float>, sample: list<array<string, string>>}
      */
     public function preview(array $parsed, int $entity): array
     {
         $known = $this->knownKeys($parsed['rows'], $entity);
-        $providers = $totals = $months = [];
+        $closed = ClosedMonth::months($entity);
+        $providers = $totals = $months = $frozenMonths = [];
         $new = 0;
+        $frozen = 0;
         $sample = [];
         foreach ($parsed['rows'] as $row) {
             if (isset($known[$row['source_key']])) {
+                continue;
+            }
+            // Mois clos (issue #22) : la ligne ne sera pas importée.
+            if (isset($closed[$row['usage_month']])) {
+                $frozen++;
+                $frozenMonths[$row['usage_month']] = true;
                 continue;
             }
             $new++;
@@ -62,11 +73,15 @@ final class CostImporter
         ksort($totals);
         $months = array_keys($months);
         sort($months);
+        $frozenMonths = array_keys($frozenMonths);
+        sort($frozenMonths);
 
         return [
             'new'       => $new,
-            'known'     => count($parsed['rows']) - $new,
+            'known'     => count($parsed['rows']) - $new - $frozen,
             'rejected'  => $parsed['rejected'],
+            'frozen'    => $frozen,
+            'frozen_months' => $frozenMonths,
             'providers' => $providers,
             'months'    => $months,
             'totals'    => $totals,
@@ -76,16 +91,20 @@ final class CostImporter
 
     /**
      * Écrit les lignes nouvelles et le journal. L'appelant a vérifié le droit CREATE et l'entité.
-     * $source : clé de la source (csv, ovhcloud...) ; $filename : fichier ou nom du compte lu.
+     * $source : clé de la source (csv, ovhcloud...) ; $filename : fichier ou nom du compte lu. Les
+     * lignes d'un mois clos de l'entité (issue #22) ne sont pas écrites : comptées dans frozen, et
+     * parmi les lignes rejetées du journal.
      *
      * @param array{rows: list<array<string, string>>, rejected: int} $parsed
-     * @return array{import: int, created: int, known: int, rejected: int}
+     * @return array{import: int, created: int, known: int, rejected: int, frozen: int}
      */
     public function import(array $parsed, int $entity, string $filename, string $source = 'csv'): array
     {
         global $DB;
 
         $known = $this->knownKeys($parsed['rows'], $entity);
+        $closed = ClosedMonth::months($entity);
+        $frozen = 0;
         $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
         $journal = new CostImport();
         $importId = (int) $journal->add([
@@ -100,6 +119,10 @@ final class CostImporter
         try {
             foreach ($parsed['rows'] as $row) {
                 if (isset($known[$row['source_key']])) {
+                    continue;
+                }
+                if (isset($closed[$row['usage_month']])) {
+                    $frozen++;
                     continue;
                 }
                 $known[$row['source_key']] = true;
@@ -135,8 +158,8 @@ final class CostImporter
             }
             $DB->update(CostTables::IMPORTS, [
                 'lines_created'  => $created,
-                'lines_known'    => count($parsed['rows']) - $created,
-                'lines_rejected' => $parsed['rejected'],
+                'lines_known'    => count($parsed['rows']) - $created - $frozen,
+                'lines_rejected' => $parsed['rejected'] + $frozen,
             ], ['id' => $importId]);
             $DB->commit();
         } catch (\Throwable $e) {
@@ -148,8 +171,9 @@ final class CostImporter
         return [
             'import'   => $importId,
             'created'  => $created,
-            'known'    => count($parsed['rows']) - $created,
+            'known'    => count($parsed['rows']) - $created - $frozen,
             'rejected' => $parsed['rejected'],
+            'frozen'   => $frozen,
         ];
     }
 

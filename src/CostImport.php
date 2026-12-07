@@ -75,6 +75,19 @@ class CostImport extends RecordBase
         return (bool) Session::haveRight(self::RIGHTNAME, PURGE);
     }
 
+    /**
+     * Un import qui contient des coûts d'un mois clos de son entité (issue #22) ne se supprime pas
+     * tant que le mois n'est pas rouvert.
+     */
+    public function canPurgeItem(): bool
+    {
+        if (!parent::canPurgeItem()) {
+            return false;
+        }
+
+        return !ClosedMonth::importIsFrozen((int) $this->getID(), (int) ($this->fields['entities_id'] ?? 0));
+    }
+
     public function cleanDBonPurge()
     {
         global $DB;
@@ -108,6 +121,8 @@ class CostImport extends RecordBase
                 'created'  => (int) $row['lines_created'],
                 'known'    => (int) $row['lines_known'],
                 'rejected' => (int) $row['lines_rejected'],
+                // Coûts d'un mois clos (issue #22) : suppression impossible.
+                'frozen'   => ClosedMonth::importIsFrozen((int) $row['id'], (int) $row['entities_id']),
             ];
         }
 
