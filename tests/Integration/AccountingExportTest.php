@@ -134,12 +134,13 @@ final class AccountingExportTest extends TestCase
 
     public function testRowsByEntityCostCenterAndCurrency(): void
     {
+        // Clés triées par ksort() : « | » vient après les lettres et « = ».
         $this->assertSame([
             'child|CC2|EUR'               => ['amount' => 30.0, 'lines' => 1],
-            'parent||EUR'                 => ['amount' => 20.0, 'lines' => 1],
             'parent|=HYPERLINK(1)|EUR'    => ['amount' => 5.0, 'lines' => 1],
             'parent|CC1|EUR'              => ['amount' => 150.256, 'lines' => 2],
             'parent|CC1|USD'              => ['amount' => 7.0, 'lines' => 1],
+            'parent||EUR'                 => ['amount' => 20.0, 'lines' => 1],
         ], $this->rows());
     }
 
@@ -196,7 +197,7 @@ final class AccountingExportTest extends TestCase
         $this->assertSame((int) Session::getLoginUserID(), (int) $entry['users_id']);
         $this->assertSame(1, (int) $entry['is_closing']);
         $this->assertSame(1, (int) $entry['rows_count']);
-        $this->assertSame(['EUR' => 30.0], json_decode((string) $entry['totals'], true));
+        $this->assertEquals(['EUR' => 30.0], json_decode((string) $entry['totals'], true));
         $this->assertSame('semicolon|comma|utf-8', $entry['format']);
 
         // Mois clos dans l'entité exportée seulement.

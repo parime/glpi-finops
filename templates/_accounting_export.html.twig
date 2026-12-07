@@ -30,7 +30,7 @@
       </p>
       <p class="small mb-3">
          <i class="ti ti-settings me-1"></i>{{ __('File format: %s.', 'finops')|format(accounting.format) }}
-         {% if accounting.config_url %}<a href="{{ accounting.config_url }}" class="ms-1">{{ __('Change the format', 'finops') }}</a>{% endif %}
+         {% if accounting.config_url %}<a href="{{ accounting.config_url }}" class="ms-1 text-decoration-underline">{{ __('Change the format', 'finops') }}</a>{% endif %}
       </p>
       {% if accounting.can_export %}
          <form method="post" action="{{ accounting.url }}" class="row g-2 align-items-end" id="finops-accounting-export">
