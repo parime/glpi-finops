@@ -1,0 +1,191 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Export comptable (issue #22), dans Gestion > FinOps > Répartition : coûts d'un mois par entité et
+   centre de coût, au format réglé dans la configuration ; mois clos et journal des exports, des
+   entités de la session. Exporter : droit UPDATE ; rouvrir un mois : droit PURGE (vérifiés par
+   front/accountingexport.php). L'export part en requête AJAX (jeton CSRF de la page, que GLPI 11
+   conserve, au lieu du jeton du formulaire, qui ne sert qu'une fois) : le fichier est téléchargé,
+   puis la page se recharge avec le journal à jour. Sans JavaScript, le formulaire reste un POST
+   ordinaire avec son jeton. #}
+<div class="card mb-3" style="max-width: 1100px;">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-file-spreadsheet me-2"></i>{{ __('Accounting export', 'finops') }}</h3>
+   </div>
+   <div class="card-body">
+      <p class="text-muted mb-2">
+         {{ __('Costs of one month by entity and cost center, for the entities you are working in, in a file your accounting software imports. Amounts have two decimals; text cells that could be read as a formula are prefixed with an apostrophe.', 'finops') }}
+      </p>
+      <p class="small mb-3">
+         <i class="ti ti-settings me-1"></i>{{ __('File format: %s.', 'finops')|format(accounting.format) }}
+         {% if accounting.config_url %}<a href="{{ accounting.config_url }}" class="ms-1 text-decoration-underline">{{ __('Change the format', 'finops') }}</a>{% endif %}
+      </p>
+      {% if accounting.can_export %}
+         <form method="post" action="{{ accounting.url }}" class="row g-2 align-items-end" id="finops-accounting-export">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+            <div class="col-sm-6 col-lg-3">
+               <label class="form-label" for="finops-accounting-month">{{ __('Month', 'finops') }}</label>
+               <input type="month" class="form-control" id="finops-accounting-month" name="month" value="{{ accounting.month }}" required />
+            </div>
+            <div class="col-sm-6 col-lg-5">
+               <label class="form-check mb-2">
+                  <input type="checkbox" class="form-check-input" name="close" value="1" />
+                  <span class="form-check-label">{{ __('Close the month: no cost of this month can then be imported or deleted in these entities', 'finops') }}</span>
+               </label>
+            </div>
+            <div class="col-lg-4">
+               <button type="submit" name="export" value="1" class="btn btn-primary">
+                  <i class="ti ti-download me-1"></i>{{ __('Export for accounting', 'finops') }}
+               </button>
+            </div>
+         </form>
+         <script>
+            (function () {
+               const form = document.getElementById('finops-accounting-export');
+               if (!form || !window.fetch || !window.URL || typeof getAjaxCsrfToken !== 'function') {
+                  return;
+               }
+               form.addEventListener('submit', function (event) {
+                  event.preventDefault();
+                  const data = new FormData(form);
+                  data.delete('_glpi_csrf_token');
+                  data.set('export', '1');
+                  form.querySelector('button[type="submit"]').disabled = true;
+                  fetch(form.action, {
+                     method: 'POST',
+                     body: data,
+                     credentials: 'same-origin',
+                     headers: {'X-Requested-With': 'XMLHttpRequest', 'X-Glpi-Csrf-Token': getAjaxCsrfToken()},
+                  }).then(function (response) {
+                     const type = response.headers.get('Content-Type') || '';
+                     if (!response.ok || type.indexOf('text/csv') !== 0) {
+                        window.location.reload();
+                        return null;
+                     }
+                     const match = /filename="([^"]+)"/.exec(response.headers.get('Content-Disposition') || '');
+                     return response.blob().then(function (blob) {
+                        const link = document.createElement('a');
+                        link.href = window.URL.createObjectURL(blob);
+                        link.download = match ? match[1] : 'finops-accounting.csv';
+                        document.body.appendChild(link);
+                        link.click();
+                        link.remove();
+                        window.setTimeout(function () {
+                           window.URL.revokeObjectURL(link.href);
+                           window.location.reload();
+                        }, 500);
+                     });
+                  }).catch(function () {
+                     window.location.reload();
+                  });
+               });
+            })();
+         </script>
+      {% else %}
+         <div class="alert alert-info mb-0" role="note">
+            <i class="ti ti-info-circle me-2"></i>{{ __('The accounting export is recorded in a journal and can close the month: it needs the update right on FinOps. The showback above can still be exported in CSV.', 'finops') }}
+         </div>
+      {% endif %}
+   </div>
+
+   {# Mois clos des entités de la session. #}
+   <div class="card-body border-top">
+      <h4 class="mb-2"><i class="ti ti-lock me-1"></i>{{ __('Closed months', 'finops') }}</h4>
+      {% if accounting.closed is empty %}
+         <p class="text-muted mb-0">{{ __('No closed month: the costs of every month can still be imported or deleted.', 'finops') }}</p>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-sm card-table mb-0">
+               <thead>
+                  <tr>
+                     <th scope="col">{{ __('Month', 'finops') }}</th>
+                     <th scope="col">{{ __('Entities', 'finops') }}</th>
+                     <th scope="col">{{ __('Closed by', 'finops') }}</th>
+                     <th scope="col">{{ __('Date', 'finops') }}</th>
+                     {% if accounting.can_reopen %}<th scope="col"></th>{% endif %}
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for closed in accounting.closed %}
+                     <tr>
+                        <td>{{ closed.month }}</td>
+                        <td>{{ closed.entities|join(', ') }}</td>
+                        <td>{{ closed.user }}</td>
+                        <td>{{ closed.date }}</td>
+                        {% if accounting.can_reopen %}
+                           <td class="text-end">
+                              <form method="post" action="{{ accounting.url }}"
+                                    onsubmit="return confirm('{{ __('Reopen this month in your entities? Its costs can then be imported or deleted again.', 'finops')|e('js') }}');">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                                 <input type="hidden" name="month" value="{{ closed.month }}" />
+                                 <button type="submit" name="reopen" value="1" class="btn btn-sm btn-outline-warning">
+                                    <i class="ti ti-lock-open me-1"></i>{{ __('Reopen', 'finops') }}
+                                 </button>
+                              </form>
+                           </td>
+                        {% endif %}
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+
+   {# Journal des exports et des réouvertures. #}
+   <div class="card-body border-top">
+      <h4 class="mb-2"><i class="ti ti-history me-1"></i>{{ __('Export journal', 'finops') }}</h4>
+      {% if accounting.journal is empty %}
+         <p class="text-muted mb-0">{{ __('No accounting export yet.', 'finops') }}</p>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-sm card-table mb-0">
+               <thead>
+                  <tr>
+                     <th scope="col">{{ __('Date', 'finops') }}</th>
+                     <th scope="col">{{ __('Action', 'finops') }}</th>
+                     <th scope="col">{{ __('Month', 'finops') }}</th>
+                     <th scope="col">{{ __('Entity', 'finops') }}</th>
+                     <th scope="col">{{ __('By', 'finops') }}</th>
+                     <th scope="col">{{ __('Result', 'finops') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for entry in accounting.journal %}
+                     <tr>
+                        <td>{{ entry.date }}</td>
+                        <td>
+                           {{ entry.action_label }}
+                           {% if entry.closing %}{% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Month closed', 'finops')} %}{% endif %}
+                        </td>
+                        <td>{{ entry.month }}</td>
+                        <td>{{ entry.entity }}{% if entry.recursive %} <span class="text-muted small">({{ __('Child entities') }})</span>{% endif %}</td>
+                        <td>{{ entry.user }}</td>
+                        <td>
+                           {% if entry.action == 'reopen' %}
+                              {{ _n('%d entity', '%d entities', entry.rows, 'finops')|format(entry.rows) }}
+                           {% else %}
+                              {{ _n('%d row', '%d rows', entry.rows, 'finops')|format(entry.rows) }}{% if entry.totals %} ; {{ entry.totals }}{% endif %}
+                              {% if entry.format %}<div class="text-muted small">{{ entry.format }}</div>{% endif %}
+                           {% endif %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>

@@ -16,6 +16,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Finops\ClosedMonth;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\CostImport;
@@ -105,6 +106,18 @@ if (isset($_POST['upload'])) {
         $result['known'],
         $result['rejected']
     )), false, INFO);
+    if ($result['frozen'] > 0) {
+        // Mois clos (issue #22) : lignes non importées.
+        Session::addMessageAfterRedirect(htmlescape(sprintf(
+            _n(
+                '%d line belongs to a closed month and was not imported.',
+                '%d lines belong to a closed month and were not imported.',
+                $result['frozen'],
+                'finops'
+            ),
+            $result['frozen']
+        )), false, WARNING);
+    }
     Html::redirect(Menu::url(Menu::TAB_OVERVIEW));
 } elseif (isset($_POST['cancel'])) {
     PendingUpload::clear();
@@ -112,7 +125,20 @@ if (isset($_POST['upload'])) {
 } elseif (isset($_POST['purge'])) {
     $import = new CostImport();
     $id = (int) ($_POST['id'] ?? 0);
-    // Droit PURGE et entité de l'import vérifiés par can().
+    // Coûts d'un mois clos (issue #22) : suppression refusée tant que le mois n'est pas rouvert.
+    if (
+        CostImport::canPurge() && $import->getFromDB($id)
+        && Session::haveAccessToEntity((int) $import->fields['entities_id'])
+        && ClosedMonth::importIsFrozen($id, (int) $import->fields['entities_id'])
+    ) {
+        $message = __(
+            'This import contains costs of a closed month: reopen the month before deleting it.',
+            'finops'
+        );
+        Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
+        Html::redirect($pageUrl);
+    }
+    // Droit PURGE et entité de l'import vérifiés par can() (qui refuse aussi un mois clos).
     $import->check($id, PURGE);
     $import->delete(['id' => $id], true);
     Session::addMessageAfterRedirect(htmlescape(__('Import deleted with its cost lines.', 'finops')), false, INFO);

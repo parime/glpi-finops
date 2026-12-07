@@ -2685,3 +2685,231 @@ msgstr ""
 #: src/UnderusedTicket.php:270
 msgid "FinOps optimization"
 msgstr ""
+
+#: templates/config.html.twig
+msgid "Accounting export: column separator"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Character between the columns of the accounting export (costs of a month by "
+"entity and cost center, in Management > FinOps > Allocation). Use the one "
+"your accounting software expects."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Accounting export: decimal separator"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"How the amounts are written. With the comma as column separator, the point "
+"is always used."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Accounting export: encoding"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"UTF-8 with byte order mark opens with its accents in Excel. Windows-1252 and "
+"ISO-8859-15 suit older accounting software; characters they lack are "
+"replaced by a question mark."
+msgstr ""
+
+#: templates/_accounting_export.html.twig src/AccountingExport.php:46
+msgid "Accounting export"
+msgid_plural "Accounting exports"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_accounting_export.html.twig
+msgid ""
+"Costs of one month by entity and cost center, for the entities you are "
+"working in, in a file your accounting software imports. Amounts have two "
+"decimals; text cells that could be read as a formula are prefixed with an "
+"apostrophe."
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+#, php-format
+msgid "File format: %s."
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Change the format"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid ""
+"Close the month: no cost of this month can then be imported or deleted in "
+"these entities"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Export for accounting"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid ""
+"The accounting export is recorded in a journal and can close the month: it "
+"needs the update right on FinOps. The showback above can still be exported "
+"in CSV."
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Closed months"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid ""
+"No closed month: the costs of every month can still be imported or deleted."
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Entities"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Closed by"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid ""
+"Reopen this month in your entities? Its costs can then be imported or "
+"deleted again."
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Reopen"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Export journal"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "No accounting export yet."
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Action"
+msgstr ""
+
+#: templates/_accounting_export.html.twig src/AccountingExport.php:239
+msgid "Entity"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Month closed"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+#, php-format
+msgid "%d entity"
+msgid_plural "%d entities"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_accounting_export.html.twig
+#, php-format
+msgid "%d row"
+msgid_plural "%d rows"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/import.html.twig
+#, php-format
+msgid "%s in a closed month"
+msgstr ""
+
+#: templates/import.html.twig
+#, php-format
+msgid ""
+"Months already exported and closed: %s. Their lines will not be imported; "
+"the month must be reopened first (Management > FinOps > Allocation)."
+msgstr ""
+
+#: templates/import.html.twig
+msgid "Closed month"
+msgstr ""
+
+#: front/accountingexport.php:34
+msgid "Choose the month to export."
+msgstr ""
+
+#: front/accountingexport.php:50
+msgid "Choose the month to reopen."
+msgstr ""
+
+#: front/accountingexport.php:55
+#, php-format
+msgid "Month %s reopened: its costs can be imported or deleted again."
+msgstr ""
+
+#: front/accountingexport.php:56
+#, php-format
+msgid "Month %s is not closed in your entities."
+msgstr ""
+
+#: front/import.php:113
+#, php-format
+msgid "%d line belongs to a closed month and was not imported."
+msgid_plural "%d lines belong to a closed month and were not imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#: front/import.php:135
+msgid ""
+"This import contains costs of a closed month: reopen the month before "
+"deleting it."
+msgstr ""
+
+#: src/AccountingExport.php:239
+msgid "Entity ID"
+msgstr ""
+
+#: src/AccountingExport.php:240
+msgid "Amount"
+msgstr ""
+
+#: src/AccountingExport.php:241
+msgid "Number of cost lines"
+msgstr ""
+
+#: src/AccountingExport.php:277
+msgid "Month reopened"
+msgstr ""
+
+#: src/AccountingExport.php:278
+msgid "Export"
+msgstr ""
+
+#: src/AccountingExport.php:302
+msgid "Semicolon (;)"
+msgstr ""
+
+#: src/AccountingExport.php:303
+msgid "Comma (,)"
+msgstr ""
+
+#: src/AccountingExport.php:304
+msgid "Tab"
+msgstr ""
+
+#: src/AccountingExport.php:305
+msgid "Vertical bar (|)"
+msgstr ""
+
+#: src/AccountingExport.php:308
+msgid "Comma (1234,56)"
+msgstr ""
+
+#: src/AccountingExport.php:309
+msgid "Point (1234.56)"
+msgstr ""
+
+#: src/AccountingExport.php:312
+msgid "UTF-8 with byte order mark (Excel)"
+msgstr ""

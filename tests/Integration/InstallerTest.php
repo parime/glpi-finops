@@ -76,8 +76,24 @@ final class InstallerTest extends TestCase
                 'underused_cpu'     => $before['underused_cpu'],
                 'underused_days'    => $before['underused_days'],
                 'underused_rightsizing' => $before['underused_rightsizing'],
+                'csv_separator'     => $before['csv_separator'],
+                'csv_decimal'       => $before['csv_decimal'],
+                'csv_encoding'      => $before['csv_encoding'],
             ], $saved);
             $this->assertSame(Config::MAX_UPLOAD_MB * 1024 * 1024, Config::maxUploadBytes());
+
+            // Export comptable (issue #22) : valeurs connues seulement, jamais virgule et virgule.
+            $saved = Config::save([
+                'csv_separator' => 'comma', 'csv_decimal' => 'comma', 'csv_encoding' => 'UTF-16',
+            ]);
+            $this->assertSame(['comma', 'point', 'utf-8-bom'], [
+                $saved['csv_separator'], $saved['csv_decimal'], $saved['csv_encoding'],
+            ]);
+            Config::save(['csv_separator' => 'tab', 'csv_decimal' => 'comma', 'csv_encoding' => 'windows-1252']);
+            $this->assertSame(
+                ['separator' => 'tab', 'decimal' => 'comma', 'encoding' => 'windows-1252'],
+                Config::csvSettings()
+            );
 
             $saved = Config::save(['default_currency' => '<b>', 'max_upload_mb' => '-3']);
             $this->assertSame('EUR', $saved['default_currency']);

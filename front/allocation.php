@@ -16,10 +16,13 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Finops\AccountingExport;
 use GlpiPlugin\Finops\Allocation;
 use GlpiPlugin\Finops\AllocationMath;
 use GlpiPlugin\Finops\ChargebackRule;
+use GlpiPlugin\Finops\ClosedMonth;
 use GlpiPlugin\Finops\Config;
+use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Menu;
 
 // Showback et chargeback (issue #7), Gestion > FinOps > Répartition. Lecture et export CSV : droit
@@ -138,5 +141,17 @@ TemplateRenderer::getInstance()->display('@finops/allocation.html.twig', [
     ],
     'entity'      => (int) Session::getActiveEntity(),
     'import_url'  => Session::haveRight(Menu::RIGHTNAME, CREATE) ? Menu::url(Menu::TAB_IMPORT) : '',
+    // Export comptable (issue #22) : formulaire (droit UPDATE), journal et mois clos des entités de
+    // la session ; rouvrir un mois : droit PURGE.
+    'accounting'  => [
+        'url'        => Menu::url('accountingexport'),
+        'month'      => $period['to'],
+        'can_export' => AccountingExport::canCreate(),
+        'can_reopen' => AccountingExport::canReopen(),
+        'format'     => AccountingExport::formatLabel(implode('|', Config::csvSettings())),
+        'config_url' => Session::haveRight('config', UPDATE) ? ConfigPage::url() : '',
+        'journal'    => AccountingExport::journal(),
+        'closed'     => ClosedMonth::listing(),
+    ],
 ]);
 Html::footer();

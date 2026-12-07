@@ -9,3 +9,8 @@ gitleaks tests/Fake/FakeScp.php:generic-api-key:34 : jeton fictif du faux SCP de
 # depuis Configuration > Plugins > FinOps > Sources de coût ou Gestion > FinOps > Import) ; ouvert sans
 # formulaire, il renvoie vers Gestion > FinOps > Import. Ce n'est pas un écran (issue #37).
 crawl orphan front/ovh.php : point d'action POST sans écran propre, renvoie vers Gestion > FinOps > Import
+
+# front/accountingexport.php ne reçoit que des formulaires POST (export comptable, réouverture d'un mois
+# clos, depuis Gestion > FinOps > Répartition) ; ouvert sans formulaire, il renvoie vers la Répartition.
+# Ce n'est pas un écran (issue #22).
+crawl orphan front/accountingexport.php : point d'action POST sans écran propre, renvoie vers Gestion > FinOps > Répartition
