@@ -19,9 +19,10 @@
  * Issue #22 : export comptable. Coûts de mars 2026 dans les entités A et B (centres de coût
  * CC-COMPTA-A et CC-COMPTA-B, et dans A un centre de coût qui ressemble à une formule), importés
  * par l'import CSV sans colonne ressource (aucune ressource créée : les identifiants des ressources
- * des fragments suivants, que le parcours des pages ouvre, restent ceux de dev), et un mois (février 2026) déjà clos dans B seulement : un gestionnaire de A ne
- * le voit pas et ne peut pas le rouvrir. Les clôtures de mars laissées par une exécution précédente
- * sont retirées. Fragment de tests/security/setup.php ($DB, $ids, $a, $b).
+ * des fragments suivants, que le parcours des pages ouvre, restent ceux de dev), et un mois
+ * (février 2026) déjà clos dans B seulement : un gestionnaire de A ne le voit pas et ne peut pas le
+ * rouvrir. Les clôtures de mars laissées par une exécution précédente sont retirées. Fragment de
+ * tests/security/setup.php ($DB, $ids, $a, $b).
  */
 
 use GlpiPlugin\Finops\Import\CostImporter;
