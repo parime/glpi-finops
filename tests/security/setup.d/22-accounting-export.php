@@ -18,7 +18,8 @@
 /**
  * Issue #22 : export comptable. Coûts de mars 2026 dans les entités A et B (centres de coût
  * CC-COMPTA-A et CC-COMPTA-B, et dans A un centre de coût qui ressemble à une formule), importés
- * par l'import CSV, et un mois (février 2026) déjà clos dans B seulement : un gestionnaire de A ne
+ * par l'import CSV sans colonne ressource (aucune ressource créée : les identifiants des ressources
+ * des fragments suivants, que le parcours des pages ouvre, restent ceux de dev), et un mois (février 2026) déjà clos dans B seulement : un gestionnaire de A ne
  * le voit pas et ne peut pas le rouvrir. Les clôtures de mars laissées par une exécution précédente
  * sont retirées. Fragment de tests/security/setup.php ($DB, $ids, $a, $b).
  */
@@ -39,10 +40,10 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     ])->current();
     if ($import === null) {
         $csv = "date,provider,account,service,resource,cost,currency,tags\n"
-            . "2026-03-10,finops-compta-$lower,compte-$lower,Compute,compta-vm-$lower,25,EUR,"
+            . "2026-03-10,finops-compta-$lower,compte-$lower,Compute,,25,EUR,"
             . "cost-center=CC-COMPTA-$suffix\n";
         if ($suffix === 'A') {
-            $csv .= "2026-03-11,finops-compta-a,compte-a,Storage,compta-disk-a,5,EUR,cost-center=@SUM(1)\n";
+            $csv .= "2026-03-11,finops-compta-a,compte-a,Storage,,5,EUR,cost-center=@SUM(1)\n";
         }
         $parsed = (new CsvCostParser('EUR', 1048576))->parseString($csv);
         $ids['accounting_import_' . $suffix] = (new CostImporter())->import($parsed, $entity, $filename)['import'];
