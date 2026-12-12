@@ -1,5 +1,11 @@
 # FinOps pour GLPI
 
+[![Barrière qualité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-finops&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=parime_glpi-finops)
+[![Couverture](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-finops&metric=coverage)](https://sonarcloud.io/summary/new_code?id=parime_glpi-finops)
+[![Fiabilité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-finops&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-finops)
+[![Sécurité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-finops&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-finops)
+[![Maintenabilité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-finops&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-finops)
+
 [🇬🇧 English](README.en.md)
 
 Plugin GLPI qui suit le **coût des ressources cloud et virtualisées** directement dans le parc :
