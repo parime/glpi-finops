@@ -114,31 +114,34 @@ final class Http
 
     /**
      * Option « proxy » de Guzzle d'après la configuration de GLPI (même forme que
-     * Toolbox::getGuzzleClient() du cœur), null sans proxy configuré.
+     * Toolbox::getGuzzleClient() du cœur), à ajouter aux options du client ; vide sans proxy configuré.
      *
      * Le schéma http:// désigne la connexion au proxy lui-même, comme dans le cœur GLPI : pour une
      * adresse https://, Guzzle ouvre un tunnel CONNECT et le TLS reste de bout en bout avec le
      * serveur distant, le proxy ne voit pas le contenu.
      *
      * @param array<string, mixed> $cfg $CFG_GLPI
-     * @param callable(string): string $decrypt déchiffre le mot de passe du proxy (GLPIKey)
+     * @param (callable(string): string)|null $decrypt déchiffre le mot de passe du proxy (GLPIKey par
+     *     défaut)
+     * @return array{proxy?: string}
      */
-    public static function proxyUrl(array $cfg, callable $decrypt): ?string
+    public static function proxyOption(array $cfg, ?callable $decrypt = null): array
     {
         if (empty($cfg['proxy_name'])) {
-            return null;
+            return [];
         }
         $credentials = '';
         if (!empty($cfg['proxy_user'])) {
+            $decrypt ??= static fn (string $secret): string => (string) (new \GLPIKey())->decrypt($secret);
             $password = (string) $decrypt((string) ($cfg['proxy_passwd'] ?? ''));
             $credentials = rawurlencode((string) $cfg['proxy_user']) . ':' . rawurlencode($password) . '@';
         }
 
-        return sprintf(
+        return ['proxy' => sprintf(
             'http://%s%s:%d', // NOSONAR : schéma de la connexion au proxy, HTTPS tunnelé par CONNECT
             $credentials,
             (string) $cfg['proxy_name'],
             (int) ($cfg['proxy_port'] ?? 0)
-        );
+        )];
     }
 }

@@ -32,8 +32,8 @@ final class HttpProxyTest extends TestCase
     {
         $decrypt = static fn (string $secret): string => throw new \LogicException('jamais appelé');
 
-        $this->assertNull(Http::proxyUrl([], $decrypt));
-        $this->assertNull(Http::proxyUrl(['proxy_name' => '', 'proxy_port' => 3128], $decrypt));
+        $this->assertSame([], Http::proxyOption([], $decrypt));
+        $this->assertSame([], Http::proxyOption(['proxy_name' => '', 'proxy_port' => 3128], $decrypt));
     }
 
     public function testProxyWithoutCredentials(): void
@@ -41,20 +41,20 @@ final class HttpProxyTest extends TestCase
         $decrypt = static fn (string $secret): string => throw new \LogicException('jamais appelé');
 
         $this->assertSame(
-            'http://proxy.exemple.test:3128',
-            Http::proxyUrl(['proxy_name' => 'proxy.exemple.test', 'proxy_port' => '3128'], $decrypt)
+            ['proxy' => 'http://proxy.exemple.test:3128'],
+            Http::proxyOption(['proxy_name' => 'proxy.exemple.test', 'proxy_port' => '3128'], $decrypt)
         );
     }
 
     public function testCredentialsAreDecryptedAndEncoded(): void
     {
-        $url = Http::proxyUrl([
+        $option = Http::proxyOption([
             'proxy_name'   => 'proxy.exemple.test',
             'proxy_port'   => 8080,
             'proxy_user'   => 'compte proxy',
             'proxy_passwd' => 'chiffré',
         ], static fn (string $secret): string => $secret === 'chiffré' ? 'p@ss:/word' : '');
 
-        $this->assertSame('http://compte%20proxy:p%40ss%3A%2Fword@proxy.exemple.test:8080', $url);
+        $this->assertSame(['proxy' => 'http://compte%20proxy:p%40ss%3A%2Fword@proxy.exemple.test:8080'], $option);
     }
 }

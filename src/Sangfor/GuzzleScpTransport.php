@@ -19,7 +19,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Sangfor;
 
-use GLPIKey;
 use GlpiPlugin\Finops\Compat\Http;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ConnectException;
@@ -48,13 +47,7 @@ final class GuzzleScpTransport implements ScpTransport
             'allow_redirects' => false,
             'verify'          => !$allowSelfSigned,
         ];
-        $proxy = Http::proxyUrl(
-            (array) $CFG_GLPI,
-            static fn (string $secret): string => (string) (new GLPIKey())->decrypt($secret)
-        );
-        if ($proxy !== null) {
-            $options['proxy'] = $proxy;
-        }
+        $options += Http::proxyOption((array) $CFG_GLPI);
         $this->client = new Client($options);
     }
 

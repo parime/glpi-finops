@@ -19,7 +19,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Ovh;
 
-use GLPIKey;
 use GlpiPlugin\Finops\Compat\Http;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
@@ -37,13 +36,7 @@ final class GuzzleTransport implements OvhTransport
         global $CFG_GLPI;
 
         $options = ['timeout' => 30, 'connect_timeout' => 5, 'http_errors' => false, 'allow_redirects' => false];
-        $proxy = Http::proxyUrl(
-            (array) $CFG_GLPI,
-            static fn (string $secret): string => (string) (new GLPIKey())->decrypt($secret)
-        );
-        if ($proxy !== null) {
-            $options['proxy'] = $proxy;
-        }
+        $options += Http::proxyOption((array) $CFG_GLPI);
         $this->client = new Client($options);
     }
 
