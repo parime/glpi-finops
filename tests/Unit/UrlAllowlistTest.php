@@ -29,39 +29,67 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Liste d'adresses autorisées côté serveur de GLPI 11 (GLPI_SERVERSIDE_URL_ALLOWLIST) appliquée à
- * chaque appel sortant du plugin, comme aux webhooks et flux RSS du cœur : une adresse refusée par
- * Toolbox::isUrlSafe() n'est jamais appelée. La liste par défaut refuse un port explicite et des
- * identifiants dans l'adresse. Le motif (et non un échec réseau) prouve que rien n'a été appelé.
- * GLPI 12 a retiré cette liste : test ignoré.
+ * chaque appel sortant du plugin, comme aux webhooks et flux RSS du cœur : protocole et hôte
+ * contrôlés, port et identifiants ignorés (un connecteur sur un port explicite reste accepté).
+ * Une adresse refusée n'est jamais appelée : le motif (et non un échec réseau) le prouve. Aucun
+ * accès réseau. GLPI 12 a retiré cette liste : tests ignorés.
  */
 final class UrlAllowlistTest extends TestCase
 {
+    private const ONLY = ['#^https://only\.example\.test/#'];
+
+    protected function setUp(): void
+    {
+        if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
+            $this->markTestSkipped('GLPI 12 : GLPI_SERVERSIDE_URL_ALLOWLIST n\'existe plus.');
+        }
+    }
+
+    public function testAllowlistUrlDropsPortAndCredentialsOnly(): void
+    {
+        $this->assertSame(
+            'https://allowlist.example.test/api/v1?a=1&b=2',
+            Http::allowlistUrl('https://compte:secret@allowlist.example.test:8443/api/v1?a=1&b=2#frag')
+        );
+        $this->assertSame('https://[2001:db8::1]/x', Http::allowlistUrl('HTTPS://[2001:db8::1]:4430/x'));
+        $this->assertSame('https://allowlist.example.test', Http::allowlistUrl('https://allowlist.example.test'));
+        $this->assertSame('pas une adresse', Http::allowlistUrl('pas une adresse'));
+    }
+
+    public function testExplicitPortOnAnAllowedHostPassesTheDefaultList(): void
+    {
+        $this->assertTrue(Http::isAllowedByGlpi('https://allowlist.example.test:8443/x'));
+        $this->assertTrue(Http::isAllowedByGlpi('https://allowlist.example.test/x'));
+        $this->assertTrue(Http::isAllowedByGlpi('https://compte:secret@allowlist.example.test:4430/x'));
+        $this->assertFalse(Http::isAllowedByGlpi('ftp://allowlist.example.test/x'));
+    }
+
+    public function testCustomListRefusesOtherHostsWithAndWithoutPort(): void
+    {
+        $this->assertTrue(Http::isAllowedByGlpi('https://only.example.test/x', self::ONLY));
+        $this->assertTrue(Http::isAllowedByGlpi('https://only.example.test:8443/x', self::ONLY));
+        $this->assertFalse(Http::isAllowedByGlpi('https://other.example.test/x', self::ONLY));
+        $this->assertFalse(Http::isAllowedByGlpi('https://other.example.test:8443/x', self::ONLY));
+        $this->assertFalse(Http::isAllowedByGlpi('http://only.example.test/x', self::ONLY));
+    }
+
     /**
+     * Adresses refusées par la liste par défaut (protocole), port ou non.
+     *
      * @return array<string, array{string}>
      */
     public static function refusedProvider(): array
     {
         return [
-            'port explicite' => ['https://allowlist.example.test:8443/x'],
-            'identifiants'   => ['https://compte:secret@allowlist.example.test/x'],
-            'schéma ftp'     => ['ftp://allowlist.example.test/x'],
+            'schéma ftp'          => ['ftp://allowlist.example.test/x'],
+            'schéma ftp et port'  => ['ftp://allowlist.example.test:2121/x'],
+            'schéma file'         => ['file:///etc/hostname'],
         ];
-    }
-
-    private function requireAllowlist(string $url): void
-    {
-        if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
-            $this->markTestSkipped('GLPI 12 : GLPI_SERVERSIDE_URL_ALLOWLIST n\'existe plus.');
-        }
-        if (\Toolbox::isUrlSafe($url)) {
-            $this->markTestSkipped('Liste GLPI_SERVERSIDE_URL_ALLOWLIST personnalisée : adresse acceptée.');
-        }
     }
 
     #[DataProvider('refusedProvider')]
     public function testCompatHttpRefusesWithoutCalling(string $url): void
     {
-        $this->requireAllowlist($url);
         try {
             Http::get($url);
             $this->fail('Adresse appelée malgré la liste de GLPI.');
@@ -73,7 +101,6 @@ final class UrlAllowlistTest extends TestCase
     #[DataProvider('refusedProvider')]
     public function testOvhTransportRefusesWithoutCalling(string $url): void
     {
-        $this->requireAllowlist($url);
         try {
             (new GuzzleTransport())->get($url, []);
             $this->fail('Adresse appelée malgré la liste de GLPI.');
@@ -86,7 +113,6 @@ final class UrlAllowlistTest extends TestCase
     #[DataProvider('refusedProvider')]
     public function testScpTransportRefusesWithoutCalling(string $url): void
     {
-        $this->requireAllowlist($url);
         try {
             (new GuzzleScpTransport())->request('POST', $url, [], '{}');
             $this->fail('Adresse appelée malgré la liste de GLPI.');
@@ -94,14 +120,5 @@ final class UrlAllowlistTest extends TestCase
             $this->assertSame(ScpException::R_URL_NOT_ALLOWED, $e->reason);
             $this->assertNotSame('', $e->label());
         }
-    }
-
-    public function testDefaultListAcceptsAPlainHttpsAddress(): void
-    {
-        if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
-            $this->markTestSkipped('GLPI 12 : GLPI_SERVERSIDE_URL_ALLOWLIST n\'existe plus.');
-        }
-        // Adresse de forme ordinaire (API OVHcloud, GitHub) : rien ne change pour elle.
-        $this->assertTrue(\Toolbox::isUrlSafe('https://eu.api.ovh.com/1.0/me/bill?date.from=2026-01-01'));
     }
 }

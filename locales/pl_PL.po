@@ -1979,6 +1979,6 @@ msgstr "Kropka (1234.56)"
 msgid "UTF-8 with byte order mark (Excel)"
 msgstr "UTF-8 ze znacznikiem kolejności bajtów (Excel)"
 
-#: src/Compat/Http.php:53
-msgid "GLPI refuses this address: it does not match the server-side URL allowlist (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php). The default list refuses an address with an explicit port or with credentials."
-msgstr "GLPI odrzuca ten adres: nie pasuje do listy adresów URL dozwolonych po stronie serwera (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php). Domyślna lista odrzuca adres z jawnie podanym portem lub z danymi logowania."
+#: src/Compat/Http.php:54
+msgid "GLPI refuses this address: its protocol or host does not match the server-side URL allowlist (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgstr "GLPI odrzuca ten adres: protokół lub host nie pasuje do listy adresów URL dozwolonych po stronie serwera (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."

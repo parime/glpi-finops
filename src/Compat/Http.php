@@ -31,7 +31,8 @@ use GlpiPlugin\Finops\Menu;
  * Redirections jamais suivies ; délai total borné ; aucun en-tête de GLPI (session, cookie) transmis.
  * En GLPI 11, une adresse refusée par la liste d'adresses autorisées côté serveur de GLPI
  * (GLPI_SERVERSIDE_URL_ALLOWLIST, la même que pour les webhooks, flux RSS et calendriers externes
- * du cœur) n'est jamais appelée, avant toute résolution DNS ; chaque transport du plugin
+ * du cœur ; protocole et hôte, le port n'est pas contrôlé) n'est jamais appelée, avant toute
+ * résolution DNS ; chaque transport du plugin
  * (Ovh\GuzzleTransport, Sangfor\GuzzleScpTransport) fait le même contrôle. GLPI 12 a retiré cette
  * liste au profit des contextes de réseaux privés de Glpi\Toolbox\HttpClient.
  * Version minimale du modèle : un plugin qui appelle des adresses saisies par un administrateur
@@ -51,11 +52,46 @@ final class Http
     public static function urlNotAllowedMessage(): string
     {
         return __(
-            'GLPI refuses this address: it does not match the server-side URL allowlist '
-                . '(GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php). The default list refuses '
-                . 'an address with an explicit port or with credentials.',
+            'GLPI refuses this address: its protocol or host does not match the server-side URL '
+                . 'allowlist (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php).',
             'finops'
         );
+    }
+
+    /**
+     * Copie de l'adresse contrôlée par la liste de GLPI : schéma://hôte[/chemin][?requête], sans
+     * port ni identifiants (crochets d'une adresse IPv6 conservés). La liste fait respecter le
+     * protocole et l'hôte choisis par l'administrateur ; le port n'est pas contrôlé, pour ne pas
+     * couper un connecteur configuré sur un port explicite. La requête part sur l'adresse complète.
+     */
+    public static function allowlistUrl(string $url): string
+    {
+        $parts = parse_url(trim($url));
+        if (!is_array($parts) || !isset($parts['scheme'], $parts['host'])) {
+            return $url;
+        }
+
+        return strtolower($parts['scheme']) . '://' . $parts['host'] . ($parts['path'] ?? '')
+            . (isset($parts['query']) ? '?' . $parts['query'] : '');
+    }
+
+    /**
+     * Adresse acceptée par la liste d'adresses autorisées côté serveur de GLPI 11
+     * (GLPI_SERVERSIDE_URL_ALLOWLIST, ou $allowlist pour les tests), protocole et hôte seulement
+     * (allowlistUrl()). Toujours vrai en GLPI 12, qui n'a plus cette liste.
+     *
+     * @param list<string>|null $allowlist
+     */
+    public static function isAllowedByGlpi(string $url, ?array $allowlist = null): bool
+    {
+        if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
+            return true;
+        }
+        $normalized = self::allowlistUrl($url);
+
+        return $allowlist === null
+            ? \Toolbox::isUrlSafe($normalized)
+            : \Toolbox::isUrlSafe($normalized, $allowlist);
     }
 
     /**
@@ -69,7 +105,7 @@ final class Http
      */
     public static function get(string $url, array $headers = [], int $timeout = 10): array
     {
-        if (method_exists(\Toolbox::class, 'isUrlSafe') && !\Toolbox::isUrlSafe($url)) {
+        if (!self::isAllowedByGlpi($url)) {
             throw new \RuntimeException(self::ERROR_URL_NOT_ALLOWED);
         }
         $timeout = max(1, $timeout);

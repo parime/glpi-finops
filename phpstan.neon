@@ -51,5 +51,7 @@ parameters:
             reportUnmatched: false
         -
             identifier: booleanNot.alwaysFalse
-            path: tests/Unit/UrlAllowlistTest.php
+            paths:
+                - src/Compat/Http.php
+                - tests/Unit/UrlAllowlistTest.php
             reportUnmatched: false
