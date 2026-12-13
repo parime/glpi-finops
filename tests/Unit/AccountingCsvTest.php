@@ -78,7 +78,13 @@ final class AccountingCsvTest extends TestCase
     public function testNeutralizeRowKeepsKeysAndNeutralizesEveryCell(): void
     {
         $this->assertSame(
-            ['a' => "'=HYPERLINK(\"http://x.invalid\")", 'b' => 'CC 1', 'c' => '-12.50', 'd' => "'\t=1", 'e' => "'\r=1"],
+            [
+                'a' => "'=HYPERLINK(\"http://x.invalid\")",
+                'b' => 'CC 1',
+                'c' => '-12.50',
+                'd' => "'\t=1",
+                'e' => "'\r=1",
+            ],
             AccountingCsv::neutralizeRow(
                 ['a' => '=HYPERLINK("http://x.invalid")', 'b' => 'CC 1', 'c' => '-12.50', 'd' => "\t=1", 'e' => "\r=1"]
             )
