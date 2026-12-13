@@ -20,7 +20,6 @@ declare(strict_types=1);
 namespace GlpiPlugin\Finops\Tests\Unit;
 
 use GlpiPlugin\Finops\AccountingCsv;
-use GlpiPlugin\Finops\AllocationMath;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
