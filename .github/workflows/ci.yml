@@ -1,6 +1,7 @@
 # Intégration continue : CI officielle GLPI (GLPI 11), installation et tests sur GLPI 12, chargement
 # des classes sur chaque PHP supporté, matrice d'accès et test XSS de bout en bout, traductions
-# complètes, CHANGELOG et tutoriel en fragments.
+# complètes, CHANGELOG et tutoriel en fragments, analyse SonarQube Cloud avec la couverture des tests
+# unitaires et d'intégration.
 name: CI
 
 on:
@@ -97,6 +98,12 @@ jobs:
           $c plugin:install finops --username=glpi --no-interaction
           $c plugin:activate finops --no-interaction
 
+      # pcov (couverture de code) : absent de l'image glpi/glpi, compilé par pecl (quelques
+      # secondes, chaîne de compilation présente dans l'image). Root : www-data ne peut pas écrire
+      # dans le dossier des extensions PHP. Activé seulement pour PHPUnit (php -d extension=pcov.so).
+      - name: "Installe pcov (couverture de code)"
+        run: docker exec -u root glpi sh -c 'pecl install pcov </dev/null'
+
       # Dépendances de dev APRÈS les commandes console : leur symfony/console entrerait en conflit
       # avec celui de GLPI 12.
       - name: "PHPUnit et PHPStan sur GLPI 12"
@@ -104,7 +111,11 @@ jobs:
           tar cf - vendor tests phpunit.xml phpstan.neon phpstan.glpi12.neon .phpstan-bootstrap.php composer.json | \
             docker cp - glpi:/var/www/glpi/plugins/finops
           docker exec -u root glpi chown -R www-data:www-data /var/www/glpi/plugins/finops
-          docker exec -u www-data glpi sh -c 'cd /var/www/glpi/plugins/finops && php vendor/bin/phpunit'
+          # Toute la suite (unitaires et intégration dans le vrai GLPI 12) avec couverture : rapport
+          # clover transmis à SonarQube Cloud par le job sonar (fin de ce fichier).
+          docker exec -u www-data glpi sh -c 'cd /var/www/glpi/plugins/finops && \
+            php -d extension=pcov.so -d pcov.enabled=1 -d pcov.directory=/var/www/glpi/plugins/finops/src \
+            -d memory_limit=1G vendor/bin/phpunit --coverage-text --coverage-clover /tmp/finops-clover.xml'
           docker exec -u www-data glpi sh -c 'cd /var/www/glpi/plugins/finops && \
             php vendor/bin/phpstan analyse -c phpstan.glpi12.neon --no-progress --memory-limit=2G'
 
@@ -130,6 +141,19 @@ jobs:
           ids=$(setup)
           xss=$(setup xss "$ids")
           bash tests/security/xss-check.sh http://localhost:8080 "$ids" "$xss"
+
+      - name: "Récupère le rapport de couverture (clover)"
+        if: ${{ !cancelled() }}
+        run: docker cp glpi:/tmp/finops-clover.xml coverage-clover.xml || echo "::warning::rapport de couverture absent"
+
+      - name: "Publie le rapport de couverture pour SonarQube Cloud"
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 (SHA pinned)
+        with:
+          name: coverage-integration-glpi12
+          path: coverage-clover.xml
+          if-no-files-found: ignore
+          retention-days: 3
 
       - name: "Journal GLPI (en cas d'échec)"
         if: failure()
@@ -267,3 +291,21 @@ jobs:
     steps:
       - name: "Tous les contrôles sont passés"
         run: echo "OK"
+
+  # Analyse SonarQube Cloud (parime/glpi-plugin-security#62) : fiabilité, sécurité, maintenabilité,
+  # doublons et couverture. Couverture : tests unitaires (lancés par le workflow commun) et toute la
+  # suite PHPUnit du job glpi12 (vrai GLPI 12, pcov), rapport clover transmis en artefact.
+  # Réglages : sonar-project.properties. Sans secret SONAR_TOKEN (PR d'un fork, Dependabot), le job
+  # passe en vert avec un avis, sans analyse. Pas d'analyse sur l'exécution planifiée.
+  sonar:
+    needs: glpi12
+    if: ${{ !cancelled() && github.event_name != 'schedule' }}
+    # Commit de fusion de parime/glpi-plugin-security#63, à remplacer par l'étiquette v1.14.0 une
+    # fois publiée.
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@11989527bd72f39814e1655c37c52b65d6724e25
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    with:
+      unit-command: vendor/bin/phpunit --testsuite unit --bootstrap vendor/autoload.php
+      coverage-artifacts: coverage-integration-*
+      coverage-source-root: /var/www/glpi/plugins/finops
