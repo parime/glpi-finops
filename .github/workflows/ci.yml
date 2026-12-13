@@ -230,8 +230,14 @@ jobs:
       - name: "CHANGELOG : fragments valides, un fragment par PR"
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           python3 tools/build_changelog.py --check
+          # Mises à jour de dépendances de développement par Dependabot : rien à annoncer aux
+          # utilisateurs, pas de fragment exigé (le reste du contrôle s'applique).
+          if [ "$PR_AUTHOR" = "dependabot[bot]" ]; then
+            exit 0
+          fi
           if [ -n "$BASE_SHA" ] && ! git diff --name-only "$BASE_SHA...HEAD" | grep -qE '^(changes/unreleased/.+\.md|CHANGELOG\.md)$'; then
             echo "::error::ajouter une entrée de CHANGELOG dans changes/unreleased/<issue>-<sujet>.md"
             exit 1
