@@ -20,7 +20,6 @@ declare(strict_types=1);
 namespace GlpiPlugin\Finops\Tests\Unit;
 
 use GlpiPlugin\Finops\AccountingCsv;
-use GlpiPlugin\Finops\AllocationMath;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -56,13 +55,39 @@ final class AccountingCsvTest extends TestCase
     #[DataProvider('formulaProvider')]
     public function testCellNeutralizesFormulas(string $value, string $expected): void
     {
-        $this->assertSame($expected, AccountingCsv::cell($value));
+        $this->assertSame($expected, AccountingCsv::neutralizeCell($value));
     }
 
-    public function testShowbackExportUsesTheSameRule(): void
+    public function testNeutralizeCellKeepsNumbersAndNull(): void
     {
-        $this->assertSame("'@cmd", AllocationMath::csvCell('@cmd'));
-        $this->assertSame("'＋1", AllocationMath::csvCell('＋1'));
+        $this->assertSame('-5', AccountingCsv::neutralizeCell('-5'));
+        $this->assertSame('12.50', AccountingCsv::neutralizeCell('12.50'));
+        $this->assertSame('-12,30', AccountingCsv::neutralizeCell('-12,30'));
+        $this->assertSame('+3', AccountingCsv::neutralizeCell('+3'));
+        $this->assertSame('-7', AccountingCsv::neutralizeCell(-7));
+        $this->assertSame('2.5', AccountingCsv::neutralizeCell(2.5));
+        $this->assertSame('', AccountingCsv::neutralizeCell(null));
+        // Un nombre suivi d'une opération reste une formule.
+        $this->assertSame("'-1+1", AccountingCsv::neutralizeCell('-1+1'));
+        $this->assertSame("'+1+1", AccountingCsv::neutralizeCell('+1+1'));
+        $this->assertSame("'@cmd", AccountingCsv::neutralizeCell('@cmd'));
+        $this->assertSame("'＋1", AccountingCsv::neutralizeCell('＋1'));
+    }
+
+    public function testNeutralizeRowKeepsKeysAndNeutralizesEveryCell(): void
+    {
+        $this->assertSame(
+            [
+                'a' => "'=HYPERLINK(\"http://x.invalid\")",
+                'b' => 'CC 1',
+                'c' => '-12.50',
+                'd' => "'\t=1",
+                'e' => "'\r=1",
+            ],
+            AccountingCsv::neutralizeRow(
+                ['a' => '=HYPERLINK("http://x.invalid")', 'b' => 'CC 1', 'c' => '-12.50', 'd' => "\t=1", 'e' => "\r=1"]
+            )
+        );
     }
 
     public function testAmounts(): void

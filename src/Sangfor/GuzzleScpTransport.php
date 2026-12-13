@@ -28,6 +28,9 @@ use GuzzleHttp\Exception\GuzzleException;
  * Transport réel : client HTTP livré avec GLPI, derrière le proxy de la configuration de GLPI, sans
  * suivre de redirection. Le certificat de SCP est vérifié, sauf si l'administrateur a coché
  * explicitement « certificat auto-signé accepté » pour cette plateforme.
+ * En GLPI 11, une adresse refusée par la liste d'adresses autorisées côté serveur de GLPI
+ * (GLPI_SERVERSIDE_URL_ALLOWLIST ; protocole et hôte, voir Compat\Http::allowlistUrl()) n'est
+ * jamais appelée (motif R_URL_NOT_ALLOWED).
  */
 final class GuzzleScpTransport implements ScpTransport
 {
@@ -53,6 +56,9 @@ final class GuzzleScpTransport implements ScpTransport
 
     public function request(string $method, string $url, array $headers, string $body = ''): array
     {
+        if (method_exists(\Toolbox::class, 'isUrlSafe') && !\Toolbox::isUrlSafe(Http::allowlistUrl($url))) {
+            throw new ScpException(ScpException::R_URL_NOT_ALLOWED);
+        }
         $options = ['headers' => $headers];
         if ($body !== '') {
             $options['body'] = $body;

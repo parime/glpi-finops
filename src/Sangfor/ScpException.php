@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Sangfor;
 
+use GlpiPlugin\Finops\Compat\Http;
+
 /**
  * Lecture Sangfor SCP en échec. Le motif (constantes R_*) donne le message traduit affiché ; le
  * détail technique ne contient jamais l'identifiant, le mot de passe ni le texte renvoyé par SCP.
@@ -32,6 +34,8 @@ final class ScpException extends \RuntimeException
     public const R_RATE = 'rate';
     public const R_SERVER = 'server';
     public const R_RESPONSE = 'response';
+    /** GLPI 11 : adresse refusée par GLPI_SERVERSIDE_URL_ALLOWLIST (Compat\Http). */
+    public const R_URL_NOT_ALLOWED = 'url_not_allowed';
     public const R_TOO_MUCH = 'too_much';
     public const R_CONFIG = 'config';
     public const R_CRYPTO = 'crypto';
@@ -68,6 +72,7 @@ final class ScpException extends \RuntimeException
                 . 'or public key not recognized).',
                 'finops'
             ),
+            self::R_URL_NOT_ALLOWED => Http::urlNotAllowedMessage(),
             default           => __('Sangfor SCP sent an unexpected answer.', 'finops'),
         };
     }

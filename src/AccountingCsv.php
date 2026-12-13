@@ -76,12 +76,21 @@ final class AccountingCsv
     }
 
     /**
-     * Cellule texte sans formule : préfixée d'une apostrophe quand elle commence par un caractère
-     * de FORMULA_STARTS (injection de formules dans un tableur, OWASP « CSV Injection »).
+     * Cellule de CSV sans formule, pour tous les exports du plugin (comptable, répartition) :
+     * préfixée d'une apostrophe quand elle commence par un caractère de FORMULA_STARTS (injection de
+     * formules dans un tableur, OWASP « CSV Injection »). null devient vide ; un entier, un flottant
+     * ou un texte qui n'est qu'un nombre décimal signé (montant négatif « -12,50 ») reste tel quel.
      */
-    public static function cell(string $value): string
+    public static function neutralizeCell(mixed $value): string
     {
-        if ($value === '') {
+        if ($value === null) {
+            return '';
+        }
+        if (is_int($value) || is_float($value)) {
+            return (string) $value;
+        }
+        $value = is_bool($value) ? ($value ? '1' : '0') : (string) $value;
+        if ($value === '' || preg_match('/^[+-]?\d+(?:[.,]\d+)?$/', $value) === 1) {
             return $value;
         }
         foreach (self::FORMULA_STARTS as $start) {
@@ -91,6 +100,18 @@ final class AccountingCsv
         }
 
         return $value;
+    }
+
+    /**
+     * Ligne de CSV dont chaque cellule passe par neutralizeCell(), clés conservées. Tout appel à
+     * fputcsv() du plugin s'écrit fputcsv($flux, AccountingCsv::neutralizeRow($ligne), ...).
+     *
+     * @param array<array-key, mixed> $row
+     * @return array<array-key, string>
+     */
+    public static function neutralizeRow(array $row): array
+    {
+        return array_map(self::neutralizeCell(...), $row);
     }
 
     /**
@@ -124,14 +145,11 @@ final class AccountingCsv
         }
         $separator = self::SEPARATORS[$settings['separator']];
         $put = static function (array $cells) use ($stream, $separator, $settings): void {
-            fputcsv($stream, array_map(
-                static fn ($cell): string => match (true) {
-                    is_float($cell) => self::amount($cell, $settings['decimal']),
-                    is_int($cell)   => (string) $cell,
-                    default         => self::cell((string) $cell),
-                },
+            // Montants mis en forme d'abord : un montant négatif reste un nombre (neutralizeCell()).
+            fputcsv($stream, self::neutralizeRow(array_map(
+                static fn ($cell): mixed => is_float($cell) ? self::amount($cell, $settings['decimal']) : $cell,
                 $cells
-            ), $separator, '"', '', "\r\n");
+            )), $separator, '"', '', "\r\n");
         };
         $put($header);
         foreach ($rows as $row) {

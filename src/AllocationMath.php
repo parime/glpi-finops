@@ -274,14 +274,4 @@ final class AllocationMath
 
         return $default;
     }
-
-    /**
-     * Cellule de CSV sans formule : une valeur qui commence par =, +, -, @, tabulation ou retour
-     * chariot est préfixée d'une apostrophe (injection de formules dans un tableur). Même règle que
-     * l'export comptable (AccountingCsv::cell).
-     */
-    public static function csvCell(string $value): string
-    {
-        return AccountingCsv::cell($value);
-    }
 }

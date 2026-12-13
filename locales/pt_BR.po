@@ -1962,3 +1962,7 @@ msgstr "Ponto (1234.56)"
 
 msgid "UTF-8 with byte order mark (Excel)"
 msgstr "UTF-8 com marca de ordem de bytes (Excel)"
+
+#: src/Compat/Http.php:54
+msgid "GLPI refuses this address: its protocol or host does not match the server-side URL allowlist (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgstr "O GLPI recusa este endereço: o protocolo ou o host não corresponde à lista de URLs permitidas no servidor (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
