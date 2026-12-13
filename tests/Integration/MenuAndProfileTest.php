@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Tests\Integration;
@@ -132,7 +131,10 @@ final class MenuAndProfileTest extends TestCase
         $this->assertSame(ConfigPage::TAB_GENERAL, ConfigPage::tab('../../config'));
         $this->assertSame(ConfigPage::TAB_GENERAL, ConfigPage::tab(''));
         $this->assertSame(Menu::url('config'), ConfigPage::url());
-        $this->assertSame(Menu::url('config', ['tab' => ConfigPage::TAB_SOURCES]), ConfigPage::url(ConfigPage::TAB_SOURCES));
+        $this->assertSame(
+            Menu::url('config', ['tab' => ConfigPage::TAB_SOURCES]),
+            ConfigPage::url(ConfigPage::TAB_SOURCES)
+        );
 
         $tabs = ConfigPage::tabs(ConfigPage::TAB_SOURCES);
         $this->assertSame(
