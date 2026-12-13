@@ -8,6 +8,9 @@
    path), the user name and the password (encrypted by GLPI, never shown again). Leave **Accept a
    self-signed certificate** unticked, unless SCP keeps its factory certificate: installing the
    authority of the certificate on the GLPI server is safer.
+   On GLPI 11, an address with a port (`https://scp.example.org:4430`) must also be accepted by the
+   `GLPI_SERVERSIDE_URL_ALLOWLIST` list of the GLPI server (`config/local_define.php`), whose default
+   value refuses any explicit port.
 3. Fill in the **price grid** (per month: one vCPU, 1 GB of memory, 1 GB of disk) to get a cost,
    or leave 0 for a plain inventory. vCPU and memory count only when the machine is not powered
    off; the disk always counts.

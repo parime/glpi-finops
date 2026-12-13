@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Tests\Unit;
 
+use GlpiPlugin\Finops\AccountingCsv;
 use GlpiPlugin\Finops\AllocationMath;
 use PHPUnit\Framework\TestCase;
 
@@ -156,9 +157,9 @@ final class AllocationMathTest extends TestCase
         $this->assertSame('2026-03', AllocationMath::month('2026-03', '2026-01'));
         $this->assertSame('2026-01', AllocationMath::month('2026-13', '2026-01'));
         $this->assertSame('2026-01', AllocationMath::month(['x'], '2026-01'));
-        $this->assertSame("'=SUM(A1)", AllocationMath::csvCell('=SUM(A1)'));
-        $this->assertSame("'-1+2", AllocationMath::csvCell('-1+2'));
-        $this->assertSame('CC1', AllocationMath::csvCell('CC1'));
-        $this->assertSame('', AllocationMath::csvCell(''));
+        $this->assertSame("'=SUM(A1)", AccountingCsv::neutralizeCell('=SUM(A1)'));
+        $this->assertSame("'-1+2", AccountingCsv::neutralizeCell('-1+2'));
+        $this->assertSame('CC1', AccountingCsv::neutralizeCell('CC1'));
+        $this->assertSame('', AccountingCsv::neutralizeCell(''));
     }
 }

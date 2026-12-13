@@ -217,12 +217,10 @@ final class Allocation
             return '';
         }
         $put = static function (array $cells) use ($stream): void {
-            fputcsv($stream, array_map(
-                static fn ($cell): string => is_float($cell)
-                    ? number_format($cell, 4, '.', '')
-                    : AllocationMath::csvCell((string) $cell),
+            fputcsv($stream, AccountingCsv::neutralizeRow(array_map(
+                static fn ($cell): mixed => is_float($cell) ? number_format($cell, 4, '.', '') : $cell,
                 $cells
-            ), ';', '"', '');
+            )), ';', '"', '');
         };
         foreach ($context as $label => $value) {
             $put([$label, $value]);

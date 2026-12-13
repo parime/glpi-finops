@@ -8,6 +8,9 @@
    (`https://scp.example.org`, sans chemin), l'identifiant et le mot de passe (chiffrés par GLPI,
    plus jamais affichés). Laisser **Accepter un certificat auto-signé** décoché, sauf si SCP garde
    son certificat d'usine : installer l'autorité du certificat sur le serveur GLPI est plus sûr.
+   En GLPI 11, une adresse avec un port (`https://scp.example.org:4430`) doit aussi être acceptée
+   par la liste `GLPI_SERVERSIDE_URL_ALLOWLIST` du serveur GLPI (`config/local_define.php`), dont
+   la valeur par défaut refuse tout port explicite.
 3. Remplir la **grille de prix** (par mois : un vCPU, 1 Go de mémoire, 1 Go de disque) pour
    obtenir un coût, ou laisser 0 pour un simple inventaire. vCPU et mémoire ne comptent que si la
    VM n'est pas éteinte ; le disque compte toujours.

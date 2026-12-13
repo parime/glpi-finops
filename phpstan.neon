@@ -39,3 +39,17 @@ parameters:
             identifier: class.notFound
             path: src/Compat/Http.php
             reportUnmatched: false
+        -
+            # Toolbox::isUrlSafe() (GLPI_SERVERSIDE_URL_ALLOWLIST) n'existe qu'en GLPI 11 : appelée
+            # seulement après method_exists(), toujours vrai face au cœur GLPI 11 de l'analyse.
+            identifier: function.alreadyNarrowedType
+            paths:
+                - src/Compat/Http.php
+                - src/Ovh/GuzzleTransport.php
+                - src/Sangfor/GuzzleScpTransport.php
+                - tests/Unit/UrlAllowlistTest.php
+            reportUnmatched: false
+        -
+            identifier: booleanNot.alwaysFalse
+            path: tests/Unit/UrlAllowlistTest.php
+            reportUnmatched: false

@@ -26,6 +26,8 @@ use GuzzleHttp\Exception\GuzzleException;
 /**
  * Transport réel : client HTTP livré avec GLPI, derrière le proxy de la configuration de GLPI.
  * Seulement des GET, sans suivre de redirection.
+ * En GLPI 11, une adresse refusée par la liste d'adresses autorisées côté serveur de GLPI
+ * (GLPI_SERVERSIDE_URL_ALLOWLIST) n'est jamais appelée (motif R_URL_NOT_ALLOWED).
  */
 final class GuzzleTransport implements OvhTransport
 {
@@ -42,6 +44,9 @@ final class GuzzleTransport implements OvhTransport
 
     public function get(string $url, array $headers): array
     {
+        if (method_exists(\Toolbox::class, 'isUrlSafe') && !\Toolbox::isUrlSafe($url)) {
+            throw new OvhException(OvhException::R_URL_NOT_ALLOWED);
+        }
         try {
             $response = $this->client->request('GET', $url, ['headers' => $headers]);
         } catch (GuzzleException $e) {

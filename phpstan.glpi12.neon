@@ -10,3 +10,9 @@ parameters:
           path: src/Compat/GlpiVersion.php
         - message: '#Toolbox::getGuzzleClient\(\)#'
           path: src/Compat/Http.php
+        - message: '#Toolbox::isUrlSafe\(\)#'
+          paths:
+              - src/Compat/Http.php
+              - src/Ovh/GuzzleTransport.php
+              - src/Sangfor/GuzzleScpTransport.php
+              - tests/Unit/UrlAllowlistTest.php

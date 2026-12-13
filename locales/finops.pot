@@ -2913,3 +2913,7 @@ msgstr ""
 #: src/AccountingExport.php:312
 msgid "UTF-8 with byte order mark (Excel)"
 msgstr ""
+
+#: src/Compat/Http.php:53
+msgid "GLPI refuses this address: it does not match the server-side URL allowlist (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php). The default list refuses an address with an explicit port or with credentials."
+msgstr ""

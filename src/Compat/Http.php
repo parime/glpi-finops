@@ -29,6 +29,11 @@ use GlpiPlugin\Finops\Menu;
  * - GLPI 11 : Toolbox::getGuzzleClient() (Glpi\Toolbox\HttpClient n'y existe pas).
  *
  * Redirections jamais suivies ; délai total borné ; aucun en-tête de GLPI (session, cookie) transmis.
+ * En GLPI 11, une adresse refusée par la liste d'adresses autorisées côté serveur de GLPI
+ * (GLPI_SERVERSIDE_URL_ALLOWLIST, la même que pour les webhooks, flux RSS et calendriers externes
+ * du cœur) n'est jamais appelée, avant toute résolution DNS ; chaque transport du plugin
+ * (Ovh\GuzzleTransport, Sangfor\GuzzleScpTransport) fait le même contrôle. GLPI 12 a retiré cette
+ * liste au profit des contextes de réseaux privés de Glpi\Toolbox\HttpClient.
  * Version minimale du modèle : un plugin qui appelle des adresses saisies par un administrateur
  * reprend la version complète de GRC (contrôle des adresses internes, épinglage DNS).
  */
@@ -37,15 +42,36 @@ final class Http
     /** Contexte passé au client du cœur GLPI 12 (proxy et réseaux privés par contexte). */
     public const CONTEXT = Menu::class;
 
+    /** Message de l'exception levée pour une adresse refusée par la liste de GLPI. */
+    public const ERROR_URL_NOT_ALLOWED = 'url_not_allowed';
+
+    /**
+     * Message traduit d'une adresse refusée par la liste d'adresses autorisées côté serveur de GLPI.
+     */
+    public static function urlNotAllowedMessage(): string
+    {
+        return __(
+            'GLPI refuses this address: it does not match the server-side URL allowlist '
+                . '(GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php). The default list refuses '
+                . 'an address with an explicit port or with credentials.',
+            'finops'
+        );
+    }
+
     /**
      * Requête GET. Un code HTTP (2xx à 5xx) est renvoyé tel quel, jamais levé en exception ; un
      * échec réseau (nom inconnu, connexion refusée, délai dépassé) lève une exception.
+     * Une adresse refusée par la liste de GLPI 11 lève une \RuntimeException de message
+     * ERROR_URL_NOT_ALLOWED, sans aucun appel réseau.
      *
      * @param array<string, string> $headers
      * @return array{status: int, body: string, headers: array<string, string>} en-têtes en minuscules
      */
     public static function get(string $url, array $headers = [], int $timeout = 10): array
     {
+        if (method_exists(\Toolbox::class, 'isUrlSafe') && !\Toolbox::isUrlSafe($url)) {
+            throw new \RuntimeException(self::ERROR_URL_NOT_ALLOWED);
+        }
         $timeout = max(1, $timeout);
 
         return class_exists(\Glpi\Toolbox\HttpClient::class)
