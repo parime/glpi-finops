@@ -26,7 +26,7 @@ use GlpiPlugin\Finops\Menu;
  * GLPI, donc avec son proxy et ses exclusions de proxy :
  * - GLPI 12 : Glpi\Toolbox\HttpClient, avec le contexte Menu::class (qu'un administrateur peut
  *   ajouter à GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS) ;
- * - GLPI 11 : Toolbox::getGuzzleClient() (Glpi\Toolbox\HttpClient n'y existe pas).
+ * - GLPI 11 : méthode getGuzzleClient de Toolbox (Glpi\Toolbox\HttpClient n'y existe pas).
  *
  * Redirections jamais suivies ; délai total borné ; aucun en-tête de GLPI (session, cookie) transmis.
  * En GLPI 11, une adresse refusée par la liste d'adresses autorisées côté serveur de GLPI
