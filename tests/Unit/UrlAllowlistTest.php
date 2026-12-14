@@ -38,13 +38,14 @@ final class UrlAllowlistTest extends TestCase
 {
     private const ONLY = ['#^https://only\.example\.test/#'];
 
-    protected function setUp(): void
+    private function requireGlpi11(): void
     {
         if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
             $this->markTestSkipped('GLPI 12 : GLPI_SERVERSIDE_URL_ALLOWLIST n\'existe plus.');
         }
     }
 
+    /** Copie contrôlée par la liste : fonction pure, la même en GLPI 11 et 12. */
     public function testAllowlistUrlDropsPortAndCredentialsOnly(): void
     {
         $this->assertSame(
@@ -58,6 +59,7 @@ final class UrlAllowlistTest extends TestCase
 
     public function testExplicitPortOnAnAllowedHostPassesTheDefaultList(): void
     {
+        $this->requireGlpi11();
         $this->assertTrue(Http::isAllowedByGlpi('https://allowlist.example.test:8443/x'));
         $this->assertTrue(Http::isAllowedByGlpi('https://allowlist.example.test/x'));
         $this->assertTrue(Http::isAllowedByGlpi('https://compte:secret@allowlist.example.test:4430/x'));
@@ -66,6 +68,7 @@ final class UrlAllowlistTest extends TestCase
 
     public function testCustomListRefusesOtherHostsWithAndWithoutPort(): void
     {
+        $this->requireGlpi11();
         $this->assertTrue(Http::isAllowedByGlpi('https://only.example.test/x', self::ONLY));
         $this->assertTrue(Http::isAllowedByGlpi('https://only.example.test:8443/x', self::ONLY));
         $this->assertFalse(Http::isAllowedByGlpi('https://other.example.test/x', self::ONLY));
@@ -90,6 +93,7 @@ final class UrlAllowlistTest extends TestCase
     #[DataProvider('refusedProvider')]
     public function testCompatHttpRefusesWithoutCalling(string $url): void
     {
+        $this->requireGlpi11();
         try {
             Http::get($url);
             $this->fail('Adresse appelée malgré la liste de GLPI.');
@@ -101,6 +105,7 @@ final class UrlAllowlistTest extends TestCase
     #[DataProvider('refusedProvider')]
     public function testOvhTransportRefusesWithoutCalling(string $url): void
     {
+        $this->requireGlpi11();
         try {
             (new GuzzleTransport())->get($url, []);
             $this->fail('Adresse appelée malgré la liste de GLPI.');
@@ -113,6 +118,7 @@ final class UrlAllowlistTest extends TestCase
     #[DataProvider('refusedProvider')]
     public function testScpTransportRefusesWithoutCalling(string $url): void
     {
+        $this->requireGlpi11();
         try {
             (new GuzzleScpTransport())->request('POST', $url, [], '{}');
             $this->fail('Adresse appelée malgré la liste de GLPI.');
@@ -120,5 +126,28 @@ final class UrlAllowlistTest extends TestCase
             $this->assertSame(ScpException::R_URL_NOT_ALLOWED, $e->reason);
             $this->assertNotSame('', $e->label());
         }
+    }
+
+    /** GLPI 12 (ou tests sans GLPI) : plus de liste côté serveur, rien n'est refusé à ce niveau. */
+    public function testWithoutTheGlpi11ListNothingIsRefusedHere(): void
+    {
+        if (method_exists(\Toolbox::class, 'isUrlSafe')) {
+            $this->markTestSkipped('GLPI 11 : la liste s\'applique (tests ci-dessus).');
+        }
+        $this->assertTrue(Http::isAllowedByGlpi('ftp://allowlist.example.test/x'));
+        $this->assertTrue(Http::isAllowedByGlpi('https://other.example.test:8443/x', self::ONLY));
+    }
+
+    /** Le refus a le même message explicite partout où il est affiché, jamais le code brut. */
+    public function testRefusalHasTheSameMessageForEverySource(): void
+    {
+        if (!function_exists('__')) {
+            $this->markTestSkipped('Sans GLPI : fonctions de traduction absentes.');
+        }
+        $message = Http::urlNotAllowedMessage();
+        $this->assertStringContainsString('GLPI_SERVERSIDE_URL_ALLOWLIST', $message);
+        $this->assertNotSame(Http::ERROR_URL_NOT_ALLOWED, $message);
+        $this->assertSame($message, (new OvhException(OvhException::R_URL_NOT_ALLOWED))->label());
+        $this->assertSame($message, (new ScpException(ScpException::R_URL_NOT_ALLOWED))->label());
     }
 }

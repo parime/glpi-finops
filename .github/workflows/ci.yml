@@ -46,11 +46,24 @@ jobs:
       # fragments » exige un fragment par PR, à la place du contrôle de CHANGELOG.md de la CI officielle.
       skip-changelog-check: true
 
+  # GLPI 12 (installation, PHPUnit, PHPStan, matrice d'accès, XSS : contrôle requis) et GLPI 11
+  # (PHPUnit avec couverture : la CI officielle ci-dessus y lance déjà PHPUnit et PHPStan, mais sans
+  # rapport de couverture). SonarQube Cloud fusionne les deux rapports clover : les branches propres
+  # à GLPI 11 (liste GLPI_SERVERSIDE_URL_ALLOWLIST, transports Guzzle) sont ainsi mesurées.
   glpi12:
-    name: "GLPI 12 : installation, PHPUnit et PHPStan"
+    name: "${{ matrix.glpi == '12' && 'GLPI 12 : installation, PHPUnit et PHPStan' || 'GLPI 11 : couverture' }}"
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - glpi: "12"
+            image: glpi/glpi:12.0.1
+          - glpi: "11"
+            image: glpi/glpi:11.0.12
     env:
-      GLPI12_IMAGE: glpi/glpi:12.0.1
+      GLPI_MAJOR: ${{ matrix.glpi }}
+      GLPI_IMAGE: ${{ matrix.image }}
     steps:
       - name: "Checkout"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
@@ -65,17 +78,17 @@ jobs:
       - name: "Installe les dépendances"
         run: composer install --no-interaction --no-progress --prefer-dist
 
-      - name: "Démarre MariaDB et GLPI 12"
+      - name: "Démarre MariaDB et GLPI ${{ matrix.glpi }}"
         run: |
-          docker network create finops-glpi12
-          docker run -d --name mariadb --network finops-glpi12 \
+          docker network create finops-glpi
+          docker run -d --name mariadb --network finops-glpi \
             -e MARIADB_ROOT_PASSWORD=glpi_password -e MARIADB_DATABASE=glpidb \
             -e MARIADB_USER=glpi_user -e MARIADB_PASSWORD=glpi_password mariadb:11
           for i in $(seq 1 30); do
             docker exec mariadb mariadb-admin ping -h 127.0.0.1 -u root -pglpi_password --silent && break
             sleep 2
           done
-          docker run -d --name glpi --network finops-glpi12 -p 8080:80 -e TIMEZONE=Europe/Paris "$GLPI12_IMAGE"
+          docker run -d --name glpi --network finops-glpi -p 8080:80 -e TIMEZONE=Europe/Paris "$GLPI_IMAGE"
           for i in $(seq 1 12); do
             docker exec glpi php bin/console database:install --db-host=mariadb --db-name=glpidb \
               --db-user=glpi_user --db-password=glpi_password --no-interaction && exit 0
@@ -106,22 +119,25 @@ jobs:
 
       # Dépendances de dev APRÈS les commandes console : leur symfony/console entrerait en conflit
       # avec celui de GLPI 12.
-      - name: "PHPUnit et PHPStan sur GLPI 12"
+      - name: "PHPUnit (avec couverture) et PHPStan (GLPI 12 seulement)"
         run: |
           tar cf - vendor tests phpunit.xml phpstan.neon phpstan.glpi12.neon .phpstan-bootstrap.php composer.json | \
             docker cp - glpi:/var/www/glpi/plugins/finops
           docker exec -u root glpi chown -R www-data:www-data /var/www/glpi/plugins/finops
-          # Toute la suite (unitaires et intégration dans le vrai GLPI 12) avec couverture : rapport
-          # clover transmis à SonarQube Cloud par le job sonar (fin de ce fichier).
+          # Toute la suite (unitaires et intégration dans le vrai GLPI) avec couverture : rapport
+          # clover transmis à SonarQube Cloud par le job sonar (fin de ce fichier), GLPI 11 et 12.
           docker exec -u www-data glpi sh -c 'cd /var/www/glpi/plugins/finops && \
             php -d extension=pcov.so -d pcov.enabled=1 -d pcov.directory=/var/www/glpi/plugins/finops/src \
             -d memory_limit=1G vendor/bin/phpunit --coverage-text --coverage-clover /tmp/finops-clover.xml'
-          docker exec -u www-data glpi sh -c 'cd /var/www/glpi/plugins/finops && \
-            php vendor/bin/phpstan analyse -c phpstan.glpi12.neon --no-progress --memory-limit=2G'
+          if [ "$GLPI_MAJOR" = 12 ]; then
+            docker exec -u www-data glpi sh -c 'cd /var/www/glpi/plugins/finops && \
+              php vendor/bin/phpstan analyse -c phpstan.glpi12.neon --no-progress --memory-limit=2G'
+          fi
 
       # Matrice d'accès et test XSS de bout en bout (vraies requêtes HTTP, vraie session) :
       # tests/security/ (fragments par fonctionnalité dans tests/security/*.d/).
       - name: "Matrice de contrôle d'accès (profils limités à une entité, puis super-admin)"
+        if: matrix.glpi == '12'
         run: |
           docker exec -u root glpi sh -c 'chown -R www-data:www-data /var/glpi/files 2>/dev/null || true'
           setup() { docker exec -u www-data glpi php /var/www/glpi/plugins/finops/tests/security/setup.php "$@" | tail -1; }
@@ -136,6 +152,7 @@ jobs:
           bash tests/security/access-matrix.sh http://localhost:8080 admin glpi glpi "$ids"
 
       - name: "Test XSS (charge piégée dans chaque champ texte libre)"
+        if: matrix.glpi == '12'
         run: |
           setup() { docker exec -u www-data glpi php /var/www/glpi/plugins/finops/tests/security/setup.php "$@" | tail -1; }
           ids=$(setup)
@@ -150,7 +167,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 (SHA pinned)
         with:
-          name: coverage-integration-glpi12
+          name: coverage-integration-glpi${{ matrix.glpi }}
           path: coverage-clover.xml
           if-no-files-found: ignore
           retention-days: 3
