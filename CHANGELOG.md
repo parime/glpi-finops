@@ -8,6 +8,93 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-16
+
+### Added
+
+- **Export comptable** (issue #22) : Gestion > FinOps > Répartition, encadré « Export comptable ».
+  Les coûts d'un mois, par entité et centre de coût (étiquette `cost-center`, réglable), une ligne
+  par entité, centre de coût et devise (mois, entité, identifiant de l'entité, centre de coût,
+  montant à deux décimales, devise, nombre de lignes de coût), dans un fichier CSV que la
+  comptabilité importe sans retraitement. Seules les entités actives de la session sont exportées.
+  Les cellules de texte qui commencent par `=`, `+`, `-`, `@`, une tabulation, un retour chariot ou
+  un saut de ligne sont préfixées d'une apostrophe (injection de formules) ; les montants négatifs
+  restent des nombres.
+- **Journal des exports** : qui, quand, quel mois, depuis quelle entité (et ses entités filles),
+  nombre de lignes, totaux par devise et format du fichier ; les réouvertures de mois y figurent
+  aussi.
+- **Mois clos figé** : un export peut clore le mois dans les entités exportées. L'import (fichier
+  CSV, OVHcloud, Sangfor SCP) n'y ajoute alors plus aucune ligne (lignes comptées à part dans
+  l'aperçu et dans le message de fin d'import) et un import qui contient des coûts de ce mois ne se
+  supprime plus. Liste des mois clos sur la page Répartition ; rouvrir un mois demande le droit de
+  purge et ne concerne que les entités de la session.
+- Configuration > Plugins > FinOps, onglet Général : **séparateur de colonnes** (point-virgule,
+  virgule, tabulation, barre verticale), **séparateur décimal** (virgule ou point) et **encodage**
+  (UTF-8 avec marque d'ordre des octets, UTF-8, Windows-1252, ISO-8859-15) de l'export comptable.
+
+### Changed
+
+- **CI : couverture des tests d'intégration dans SonarQube Cloud** (parime/glpi-plugin-security#62) :
+  la suite PHPUnit complète, lancée dans un vrai GLPI 12, est mesurée avec pcov et son rapport est
+  transmis à SonarQube Cloud avec celui des tests unitaires. L'analyse devient un job de la CI
+  (`ci.yml`), le workflow `sonar.yml` séparé est supprimé.
+
+- **CI : analyse SonarQube Cloud** (parime/glpi-plugin-security#62) : fiabilité, sécurité,
+  maintenabilité et couverture des tests unitaires, réglages dans `sonar-project.properties`,
+  badges qualité dans les README.
+
+- **Tests** (parime/glpi-plugin-security#62) : nouveaux tests d'intégration du menu et de l'onglet des
+  profils selon le droit FinOps, du fichier déposé en attente d'import (jeton, expiration,
+  suppression), du journal des imports limité aux entités de la session et des messages d'échec
+  des fournisseurs, qui ne reprennent jamais le détail technique.
+
+- **CI** (PR #90) : les mises à jour de dépendances de développement proposées par Dependabot
+  n'exigent plus d'entrée de CHANGELOG.
+
+- **CI : couverture mesurée aussi sur GLPI 11** (suite de #93) : le job GLPI 12 devient une matrice
+  GLPI 11 et 12 (le nom du contrôle requis GLPI 12 ne change pas ; matrice d'accès, test XSS et
+  PHPStan GLPI 12 restent sur GLPI 12). SonarQube Cloud fusionne les deux rapports de couverture,
+  ce qui mesure les branches propres à GLPI 11 : liste `GLPI_SERVERSIDE_URL_ALLOWLIST` de
+  `Compat\Http` et refus des transports OVHcloud et Sangfor SCP avant tout appel.
+- **Tests** : la copie d'adresse soumise à la liste (sans port ni identifiants) est vérifiée sur
+  GLPI 11 et 12 ; sur GLPI 12, aucune adresse n'est refusée à ce niveau ; le refus affiche le même
+  message explicite pour OVHcloud et Sangfor SCP.
+
+- CI : paquets installés même quand un dépôt tiers du runner GitHub (packages.microsoft.com, 403
+  sur Ubuntu 26.04) fait échouer `apt-get update` ; contrôles communs passés à v1.15.1.
+
+### Security
+
+- Export comptable : droit de modification du plugin (l'export écrit au journal et peut clore le
+  mois), vérifié côté serveur ; requête POST avec jeton CSRF ; réouverture d'un mois : droit de
+  purge. Coûts, journal et mois clos limités aux entités de la session. Matrice d'accès et test XSS
+  de bout en bout complétés (`tests/security/*.d/22-accounting-export.*`).
+
+- **Contrôles de sécurité communs v1.15.0** : règles Semgrep sur les exports CSV (formules neutralisées) et sur la liste d'adresses autorisées de GLPI pour les appels HTTP sortants ; analyse SonarQube Cloud par le même workflow commun ; `sonar-project.properties` exclu de l'archive publiée.
+
+- **Alertes de sécurité SonarQube Cloud** (issue #85) : les quatre alertes encore ouvertes sont des
+  faux positifs, justifiés dans le code. Signature SHA1 et remplissage RSA PKCS#1 v1.5 imposés par
+  les API OVHcloud et Sangfor SCP ; schéma `http://` de l'adresse du proxy de GLPI, comme dans le
+  cœur GLPI (le trafic HTTPS passe dans un tunnel CONNECT, chiffré de bout en bout). L'adresse du
+  proxy, jusqu'ici construite deux fois, est calculée à un seul endroit et testée.
+
+- **Exports CSV** (export comptable, relevés de showback et de chargeback) : une seule fonction de
+  neutralisation, `AccountingCsv::neutralizeRow()`, appliquée à chaque ligne écrite, en-têtes
+  compris ; la copie `AllocationMath::csvCell()` est retirée. Toute cellule qui commence par `=`,
+  `+`, `-`, `@`, une tabulation, un retour chariot ou un saut de ligne (et leurs formes pleine
+  chasse) est préfixée d'une apostrophe ; les nombres, montants négatifs compris, restent des
+  nombres.
+- **Appels sortants** (OVHcloud, Sangfor SCP, vérification de la dernière version) : respecte la
+  liste `GLPI_SERVERSIDE_URL_ALLOWLIST` de GLPI 11 (protocole et hôte ; le port n'est pas contrôlé,
+  pour ne pas couper les connecteurs existants), celle des webhooks, flux RSS et calendriers
+  externes du cœur. Une adresse refusée n'est jamais appelée, avant toute résolution DNS, avec un
+  message explicite. Les redirections restent refusées. GLPI 12 n'a plus cette liste (contextes de
+  réseaux privés du client HTTP du cœur, inchangés).
+
+- **Contrôles de sécurité communs v1.15.2** (parime/glpi-plugin-security#71) : la règle Semgrep
+  sur la liste d'adresses autorisées ne signale plus `Toolbox::callCurl()` appelé avec
+  `check_url_safeness` à `true`, déjà contrôlé par GLPI lui-même.
+
 ## [0.7.0] - 2026-12-05
 
 - Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
