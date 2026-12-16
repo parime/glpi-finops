@@ -8,6 +8,15 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-16
+
+### Fixed
+
+- Archive publiée sans documents internes : la copie de la charte commune (`CHARTE.md`, dont la
+  référence est dans glpi-plugin-template) et le brouillon d'annonce du forum
+  (`docs/forum-announcement.md`) sont exclus de l'archive (`export-ignore`). Aucun changement du
+  plugin.
+
 ## [0.8.0] - 2026-12-16
 
 - Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
