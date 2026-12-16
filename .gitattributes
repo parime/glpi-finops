@@ -23,3 +23,7 @@
 /phpstan.glpi12.neon export-ignore
 /phpunit.xml export-ignore
 /sonar-project.properties export-ignore
+# Copie de la charte commune (référence : glpi-plugin-template) et brouillon d'annonce du forum :
+# documents internes, hors de l'archive publiée.
+/CHARTE.md export-ignore
+/docs/forum-announcement.md export-ignore
