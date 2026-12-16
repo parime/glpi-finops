@@ -158,7 +158,16 @@ final class ScpClient
             . chunk_split(base64_encode(self::der(0x30, $algorithm . self::der(0x03, "\0" . $rsa))), 64, "\n")
             . "-----END PUBLIC KEY-----\n";
         $encrypted = '';
-        if (!@openssl_public_encrypt($password, $encrypted, $pem, OPENSSL_PKCS1_PADDING)) {
+        // Remplissage imposé par l'API Sangfor SCP (PKCS#1 v1.5, celui de l'exemple de la documentation) :
+        // le serveur déchiffre le mot de passe avec ce remplissage, un autre serait refusé.
+        if (
+            !@openssl_public_encrypt(
+                $password,
+                $encrypted,
+                $pem,
+                OPENSSL_PKCS1_PADDING // NOSONAR : remplissage imposé par l'API Sangfor SCP
+            )
+        ) {
             throw new ScpException(ScpException::R_CRYPTO);
         }
 

@@ -65,7 +65,10 @@ final class OvhClient
         string $body,
         int $time
     ): string {
-        return '$1$' . sha1(implode('+', [$secret, $consumer, $method, $url, $body, (string) $time]));
+        // Algorithme imposé par l'API OVHcloud (signature « $1$ » + SHA1, seul format accepté).
+        $payload = implode('+', [$secret, $consumer, $method, $url, $body, (string) $time]);
+
+        return '$1$' . sha1($payload); // NOSONAR : SHA1 imposé par la signature de l'API OVHcloud
     }
 
     /**

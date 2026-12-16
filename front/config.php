@@ -16,6 +16,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Finops\AccountingExport;
 use GlpiPlugin\Finops\AssetMatcher;
 use GlpiPlugin\Finops\ChargebackRule;
 use GlpiPlugin\Finops\Config;
@@ -53,6 +54,8 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'match_rules' => AssetMatcher::labels(),
     // Répartition (issue #7) : règle par défaut des coûts partagés.
     'allocation_methods' => ChargebackRule::methods(),
+    // Export comptable (issue #22) : séparateur, décimale, encodage.
+    'csv_options' => AccountingExport::formatOptions(),
     'min_mb'    => Config::MIN_UPLOAD_MB,
     'max_mb'    => Config::MAX_UPLOAD_MB,
     'sources'   => SourceRegistry::describe(),

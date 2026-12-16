@@ -55,6 +55,11 @@ final class Config
         'underused_cpu'         => '5',
         'underused_days'        => '14',
         'underused_rightsizing' => '50',
+        // Export comptable (issue #22) : séparateur de colonnes, séparateur décimal et encodage du
+        // fichier (AccountingCsv).
+        'csv_separator' => AccountingCsv::DEFAULTS['separator'],
+        'csv_decimal'   => AccountingCsv::DEFAULTS['decimal'],
+        'csv_encoding'  => AccountingCsv::DEFAULTS['encoding'],
     ];
 
     /**
@@ -120,6 +125,15 @@ final class Config
         $values['underused_cpu'] = (string) $underused['cpu_threshold'];
         $values['underused_days'] = (string) $underused['days'];
         $values['underused_rightsizing'] = (string) $underused['rightsizing'];
+        // Export comptable (issue #22) : valeurs connues seulement (AccountingCsv::settings()).
+        $csv = AccountingCsv::settings([
+            'separator' => $input['csv_separator'] ?? $current['csv_separator'],
+            'decimal'   => $input['csv_decimal'] ?? $current['csv_decimal'],
+            'encoding'  => $input['csv_encoding'] ?? $current['csv_encoding'],
+        ]);
+        $values['csv_separator'] = $csv['separator'];
+        $values['csv_decimal'] = $csv['decimal'];
+        $values['csv_encoding'] = $csv['encoding'];
         \Config::setConfigurationValues(self::CONTEXT, $values);
 
         return $values;
@@ -128,6 +142,22 @@ final class Config
     public static function defaultCurrency(): string
     {
         return self::load()['default_currency'];
+    }
+
+    /**
+     * Format du fichier de l'export comptable (issue #22).
+     *
+     * @return array{separator: string, decimal: string, encoding: string}
+     */
+    public static function csvSettings(): array
+    {
+        $values = self::load();
+
+        return AccountingCsv::settings([
+            'separator' => $values['csv_separator'],
+            'decimal'   => $values['csv_decimal'],
+            'encoding'  => $values['csv_encoding'],
+        ]);
     }
 
     public static function maxUploadBytes(): int

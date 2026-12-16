@@ -19,13 +19,16 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Ovh;
 
-use GLPIKey;
+use GlpiPlugin\Finops\Compat\Http;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 
 /**
  * Transport réel : client HTTP livré avec GLPI, derrière le proxy de la configuration de GLPI.
  * Seulement des GET, sans suivre de redirection.
+ * En GLPI 11, une adresse refusée par la liste d'adresses autorisées côté serveur de GLPI
+ * (GLPI_SERVERSIDE_URL_ALLOWLIST ; protocole et hôte, voir Compat\Http::allowlistUrl()) n'est
+ * jamais appelée (motif R_URL_NOT_ALLOWED).
  */
 final class GuzzleTransport implements OvhTransport
 {
@@ -36,24 +39,15 @@ final class GuzzleTransport implements OvhTransport
         global $CFG_GLPI;
 
         $options = ['timeout' => 30, 'connect_timeout' => 5, 'http_errors' => false, 'allow_redirects' => false];
-        if (!empty($CFG_GLPI['proxy_name'])) {
-            $credentials = '';
-            if (!empty($CFG_GLPI['proxy_user'])) {
-                $password = (string) (new GLPIKey())->decrypt((string) ($CFG_GLPI['proxy_passwd'] ?? ''));
-                $credentials = rawurlencode((string) $CFG_GLPI['proxy_user']) . ':' . rawurlencode($password) . '@';
-            }
-            $options['proxy'] = sprintf(
-                'http://%s%s:%d',
-                $credentials,
-                (string) $CFG_GLPI['proxy_name'],
-                (int) ($CFG_GLPI['proxy_port'] ?? 0)
-            );
-        }
+        $options += Http::proxyOption((array) $CFG_GLPI);
         $this->client = new Client($options);
     }
 
     public function get(string $url, array $headers): array
     {
+        if (method_exists(\Toolbox::class, 'isUrlSafe') && !\Toolbox::isUrlSafe(Http::allowlistUrl($url))) {
+            throw new OvhException(OvhException::R_URL_NOT_ALLOWED);
+        }
         try {
             $response = $this->client->request('GET', $url, ['headers' => $headers]);
         } catch (GuzzleException $e) {

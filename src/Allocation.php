@@ -217,12 +217,10 @@ final class Allocation
             return '';
         }
         $put = static function (array $cells) use ($stream): void {
-            fputcsv($stream, array_map(
-                static fn ($cell): string => is_float($cell)
-                    ? number_format($cell, 4, '.', '')
-                    : AllocationMath::csvCell((string) $cell),
+            fputcsv($stream, AccountingCsv::neutralizeRow(array_map(
+                static fn ($cell): mixed => is_float($cell) ? number_format($cell, 4, '.', '') : $cell,
                 $cells
-            ), ';', '"', '');
+            )), ';', '"', '');
         };
         foreach ($context as $label => $value) {
             $put([$label, $value]);
@@ -305,7 +303,10 @@ final class Allocation
         return $dimension === AllocationMath::DIMENSION_COST_CENTER ? self::costCenterTag() : trim($tagKey);
     }
 
-    private static function costCenterTag(): string
+    /**
+     * Étiquette qui porte le centre de coût (configuration), aussi lue par l'export comptable.
+     */
+    public static function costCenterTag(): string
     {
         return TagPolicy::parseList(Config::load()['cost_center_tag'])[0] ?? 'cost-center';
     }

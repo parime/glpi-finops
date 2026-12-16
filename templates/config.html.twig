@@ -82,6 +82,16 @@
                {{ fields.dropdownArrayField('allocation_method', values.allocation_method, allocation_methods, __('Default allocation key', 'finops'), {
                   'add_field_html': '<div class="form-hint">' ~ __('Proposed when a chargeback rule is created: how the shared and unallocated costs are spread between the recipients. The rules themselves are managed in Management > FinOps > Allocation.', 'finops')|e ~ '</div>',
                }) }}
+               {# Export comptable (issue #22) : format du fichier téléchargé depuis Gestion > FinOps > Répartition. #}
+               {{ fields.dropdownArrayField('csv_separator', values.csv_separator, csv_options.separator, __('Accounting export: column separator', 'finops'), {
+                  'add_field_html': '<div class="form-hint">' ~ __('Character between the columns of the accounting export (costs of a month by entity and cost center, in Management > FinOps > Allocation). Use the one your accounting software expects.', 'finops')|e ~ '</div>',
+               }) }}
+               {{ fields.dropdownArrayField('csv_decimal', values.csv_decimal, csv_options.decimal, __('Accounting export: decimal separator', 'finops'), {
+                  'add_field_html': '<div class="form-hint">' ~ __('How the amounts are written. With the comma as column separator, the point is always used.', 'finops')|e ~ '</div>',
+               }) }}
+               {{ fields.dropdownArrayField('csv_encoding', values.csv_encoding, csv_options.encoding, __('Accounting export: encoding', 'finops'), {
+                  'add_field_html': '<div class="form-hint">' ~ __('UTF-8 with byte order mark opens with its accents in Excel. Windows-1252 and ISO-8859-15 suit older accounting software; characters they lack are replaced by a question mark.', 'finops')|e ~ '</div>',
+               }) }}
                {# Ressources sous-utilisées (issue #8) : seuils des constats de Gestion > FinOps > Optimisation. #}
                {{ fields.numberField('underused_cpu', values.underused_cpu, __('Low CPU threshold (%)', 'finops'), {
                   'min': 1,
