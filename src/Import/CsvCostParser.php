@@ -30,6 +30,11 @@ namespace GlpiPlugin\Finops\Import;
  *
  * Un export au format FOCUS (FinOps Open Cost and Usage Specification) est reconnu à ses colonnes et
  * lu d'après la spécification (voir FocusFormat) ; le résultat porte alors le format « focus ».
+ * Un export AWS Cost and Usage Report (CUR historique ou CUR 2.0) est reconnu de même et lu d'après
+ * la documentation d'AWS (voir AwsCurFormat) ; le résultat porte alors le format « aws-cur ».
+ *
+ * Un fichier compressé en gzip (.csv.gz, forme de livraison du CUR) est décompressé en mémoire, avec
+ * la même limite de taille appliquée au contenu décompressé (protection contre les bombes gzip).
  */
 final class CsvCostParser
 {
@@ -42,6 +47,9 @@ final class CsvCostParser
     public const MAX_AMOUNT = 1000000000000;
 
     public const ALLOWED_EXTENSIONS = ['csv', 'txt'];
+
+    /** Fichier compressé : .csv.gz ou .txt.gz (issue #3). */
+    public const GZIP_EXTENSION = 'gz';
 
     /** Colonnes reconnues et leurs synonymes (en-tête normalisé : minuscules, « _ » pour les séparateurs). */
     public const COLUMNS = [
@@ -77,6 +85,7 @@ final class CsvCostParser
     // Format reconnu d'après l'en-tête.
     public const FORMAT_CSV = 'csv';
     public const FORMAT_FOCUS = 'focus';
+    public const FORMAT_AWS_CUR = 'aws-cur';
 
     public function __construct(
         private readonly string $defaultCurrency = 'EUR',
@@ -86,7 +95,18 @@ final class CsvCostParser
 
     public static function isAllowedName(string $filename): bool
     {
-        return in_array(strtolower(pathinfo($filename, PATHINFO_EXTENSION)), self::ALLOWED_EXTENSIONS, true);
+        $filename = strtolower($filename);
+        if (self::isGzipName($filename)) {
+            $filename = substr($filename, 0, -strlen('.' . self::GZIP_EXTENSION));
+        }
+
+        return in_array(pathinfo($filename, PATHINFO_EXTENSION), self::ALLOWED_EXTENSIONS, true);
+    }
+
+    /** Nom de fichier compressé en gzip (.csv.gz, .txt.gz). */
+    public static function isGzipName(string $filename): bool
+    {
+        return strtolower(pathinfo($filename, PATHINFO_EXTENSION)) === self::GZIP_EXTENSION;
     }
 
     /**
@@ -103,8 +123,45 @@ final class CsvCostParser
             return self::fatal(self::E_TOO_LARGE);
         }
         $content = file_get_contents($path, false, null, 0, $this->maxBytes + 1);
+        if ($content === false) {
+            return self::fatal(self::E_UNREADABLE);
+        }
+        if (str_starts_with($content, "\x1F\x8B")) {
+            $content = $this->gunzip($path);
+            if (!is_string($content)) {
+                return self::fatal($content === null ? self::E_UNREADABLE : self::E_TOO_LARGE);
+            }
+        }
 
-        return $content === false ? self::fatal(self::E_UNREADABLE) : $this->parseString($content);
+        return $this->parseString($content);
+    }
+
+    /**
+     * Décompression gzip bornée : lecture par blocs, arrêtée dès que le contenu dépasse la taille
+     * maximale (rendu false), sans jamais décompresser tout le fichier d'un coup.
+     */
+    private function gunzip(string $path): string|false|null
+    {
+        $handle = @gzopen($path, 'rb');
+        if ($handle === false) {
+            return null;
+        }
+        $content = '';
+        while (!gzeof($handle)) {
+            $chunk = gzread($handle, 65536);
+            if ($chunk === false) {
+                gzclose($handle);
+                return null;
+            }
+            $content .= $chunk;
+            if (strlen($content) > $this->maxBytes) {
+                gzclose($handle);
+                return false;
+            }
+        }
+        gzclose($handle);
+
+        return $content;
     }
 
     /**
@@ -146,13 +203,19 @@ final class CsvCostParser
             fclose($stream);
             return self::fatal(self::E_EMPTY);
         }
-        $focus = count($header) <= FocusFormat::MAX_COLUMNS && FocusFormat::detect($header);
-        if (count($header) > ($focus ? FocusFormat::MAX_COLUMNS : self::MAX_COLUMNS)) {
+        $format = self::detectFormat($header);
+        if (count($header) > self::maxColumns($format)) {
             fclose($stream);
             return self::fatal(self::E_TOO_MANY_COLUMNS);
         }
-        $map = $focus ? FocusFormat::mapHeader($header) : self::mapHeader($header);
-        $missing = array_values(array_diff(self::REQUIRED, array_keys($map)));
+        $map = match ($format) {
+            self::FORMAT_FOCUS   => FocusFormat::mapHeader($header),
+            self::FORMAT_AWS_CUR => AwsCurFormat::mapHeader($header),
+            default              => self::mapHeader($header),
+        };
+        $tagColumns = $format === self::FORMAT_AWS_CUR ? AwsCurFormat::tagColumns($header) : [];
+        $required = $format === self::FORMAT_AWS_CUR ? AwsCurFormat::REQUIRED : self::REQUIRED;
+        $missing = array_values(array_diff($required, array_keys($map)));
         if ($missing !== []) {
             fclose($stream);
             return self::fatal(self::E_COLUMNS, $missing);
@@ -171,7 +234,7 @@ final class CsvCostParser
             if ($cells === [null] || implode('', array_map('strval', $cells)) === '') {
                 continue;
             }
-            $result = $this->parseRow($cells, $map, count($header), $focus);
+            $result = $this->parseRow($cells, $map, count($header), $format, $tagColumns);
             if (is_string($result)) {
                 $rejected++;
                 if (count($errors) < self::MAX_ERRORS_KEPT) {
@@ -195,20 +258,54 @@ final class CsvCostParser
             'rejected' => $rejected,
             'fatal'    => null,
             'missing'  => [],
-            'format'   => $focus ? self::FORMAT_FOCUS : self::FORMAT_CSV,
+            'format'   => $format,
         ];
+    }
+
+    /**
+     * Format reconnu d'après l'en-tête : FOCUS, AWS CUR, sinon CSV commun.
+     *
+     * @param list<string|null> $header
+     */
+    public static function detectFormat(array $header): string
+    {
+        if (count($header) <= FocusFormat::MAX_COLUMNS && FocusFormat::detect($header)) {
+            return self::FORMAT_FOCUS;
+        }
+        if (count($header) <= AwsCurFormat::MAX_COLUMNS && AwsCurFormat::detect($header)) {
+            return self::FORMAT_AWS_CUR;
+        }
+
+        return self::FORMAT_CSV;
+    }
+
+    private static function maxColumns(string $format): int
+    {
+        return match ($format) {
+            self::FORMAT_FOCUS   => FocusFormat::MAX_COLUMNS,
+            self::FORMAT_AWS_CUR => AwsCurFormat::MAX_COLUMNS,
+            default              => self::MAX_COLUMNS,
+        };
     }
 
     /**
      * @param list<string|null> $cells
      * @param array<string, list<int>> $map Colonne commune => positions, la première non vide l'emporte.
+     * @param array<int, string> $tagColumns Colonnes d'étiquettes du CUR historique (position => clé).
      * @return array<string, string>|string Ligne au format commun, ou code d'erreur.
      */
-    private function parseRow(array $cells, array $map, int $width, bool $focus = false): array|string
-    {
-        if (count($cells) > max($width, $focus ? FocusFormat::MAX_COLUMNS : self::MAX_COLUMNS)) {
+    private function parseRow(
+        array $cells,
+        array $map,
+        int $width,
+        string $format = self::FORMAT_CSV,
+        array $tagColumns = []
+    ): array|string {
+        if (count($cells) > max($width, self::maxColumns($format))) {
             return self::E_SHAPE;
         }
+        $focus = $format === self::FORMAT_FOCUS;
+        $aws = $format === self::FORMAT_AWS_CUR;
         $raw = static function (string $column) use ($cells, $map, $focus): string {
             foreach ($map[$column] ?? [] as $position) {
                 $value = (string) ($cells[$position] ?? '');
@@ -228,11 +325,16 @@ final class CsvCostParser
         if ($date === null) {
             return self::E_DATE;
         }
-        $provider = $focus ? FocusFormat::provider($get('provider')) : strtolower($get('provider'));
+        $provider = match ($format) {
+            self::FORMAT_FOCUS   => FocusFormat::provider($get('provider')),
+            self::FORMAT_AWS_CUR => AwsCurFormat::PROVIDER,
+            default              => strtolower($get('provider')),
+        };
         if (preg_match('/^[a-z0-9][a-z0-9 ._-]{0,63}$/', $provider) !== 1) {
             return self::E_PROVIDER;
         }
-        $cost = self::parseAmount($focus ? FocusFormat::amount($get('cost')) : $get('cost'));
+        // Montants FOCUS et AWS (double en CUR 2.0) : décimal libre ou notation scientifique.
+        $cost = self::parseAmount($focus || $aws ? FocusFormat::amount($get('cost')) : $get('cost'));
         if ($cost === null) {
             return self::E_COST;
         }
@@ -252,7 +354,7 @@ final class CsvCostParser
             'resource'    => $get('resource'),
             'cost'        => $cost,
             'currency'    => $currency,
-            'tags'        => self::parseTags($raw('tags')),
+            'tags'        => self::parseTags($aws ? AwsCurFormat::tags($cells, $tagColumns) : $raw('tags')),
         ];
     }
 

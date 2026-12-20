@@ -1976,7 +1976,7 @@ msgid "Choose a CSV file."
 msgstr ""
 
 #: front/import.php:49
-msgid "Only .csv and .txt files are accepted."
+msgid "Only .csv, .txt, .csv.gz and .txt.gz files are accepted."
 msgstr ""
 
 #: front/import.php:63
@@ -2931,4 +2931,19 @@ msgid "FOCUS file (FinOps Foundation)"
 msgstr ""
 
 msgid "Cost export in the FOCUS format (AWS, Azure, Google Cloud, Oracle...), recognised from its columns: the billed cost of each line is imported."
+msgstr ""
+
+msgid "AWS CUR format"
+msgstr ""
+
+msgid "Unblended cost (UnblendedCost) of each line, all line item types included."
+msgstr ""
+
+msgid "AWS Cost and Usage Reports (legacy CUR or CUR 2.0, CSV file, gzip-compressed or not) are recognised from their columns: the unblended cost (UnblendedCost) of each line is imported, with the resource tags of the legacy CUR."
+msgstr ""
+
+msgid "AWS Cost and Usage Report file"
+msgstr ""
+
+msgid "AWS Cost and Usage Report (legacy CUR or CUR 2.0) in CSV, compressed or not, recognised from its columns: the unblended cost of each line is imported."
 msgstr ""

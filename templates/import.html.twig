@@ -42,6 +42,12 @@
                      <i class="ti ti-file-certificate me-1"></i>{{ __('FOCUS format', 'finops') }}
                   </span>
                {% endif %}
+               {# Export AWS Cost and Usage Report reconnu à ses colonnes (issue #3). #}
+               {% if preview.aws_cur %}
+                  <span class="badge bg-info-subtle text-info-emphasis" title="{{ __('Unblended cost (UnblendedCost) of each line, all line item types included.', 'finops') }}">
+                     <i class="ti ti-brand-aws me-1"></i>{{ __('AWS CUR format', 'finops') }}
+                  </span>
+               {% endif %}
                {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('%s new lines', 'finops')|format(preview.new)} %}
                {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s already imported', 'finops')|format(preview.known)} %}
                {% include '@finops/_badge.html.twig' with {
@@ -153,7 +159,7 @@
                   </label>
                   <div class="col-xxl-7 field-container">
                      <input type="file" class="form-control" id="finops-cost-file" name="cost_file" required
-                            accept=".csv,.txt,text/csv,text/plain" />
+                            accept=".csv,.txt,.gz,text/csv,text/plain,application/gzip" />
                      <div class="form-hint">{{ __('CSV or text file, %s MB at most.', 'finops')|format(max_mb) }}</div>
                   </div>
                </div>
@@ -174,8 +180,11 @@
                   <p class="small text-muted mb-2">
                      {{ __('Dates as YYYY-MM-DD or DD/MM/YYYY. Without currency, %s is used. Tags as key=value;key2=value2 or a JSON object.', 'finops')|format(currency) }}
                   </p>
-                  <p class="small text-muted mb-0">
+                  <p class="small text-muted mb-2">
                      <i class="ti ti-file-certificate me-1"></i>{{ __('Exports in the FOCUS format (FinOps Open Cost and Usage Specification 1.0 or later, from AWS, Azure, Google Cloud, Oracle...) are recognised from their columns and imported as is: the billed cost (BilledCost) is used.', 'finops') }}
+                  </p>
+                  <p class="small text-muted mb-0">
+                     <i class="ti ti-brand-aws me-1"></i>{{ __('AWS Cost and Usage Reports (legacy CUR or CUR 2.0, CSV file, gzip-compressed or not) are recognised from their columns: the unblended cost (UnblendedCost) of each line is imported, with the resource tags of the legacy CUR.', 'finops') }}
                   </p>
                </div>
             </div>
