@@ -76,6 +76,8 @@ if (isset($_POST['upload'])) {
                             $parsed['errors']
                         ),
                         'entity_name' => Dropdown::getDropdownName('glpi_entities', $entity),
+                        // Export FOCUS reconnu à ses colonnes (issue #105).
+                        'focus'       => $parsed['format'] === CsvCostParser::FORMAT_FOCUS,
                     ];
                 }
             }
@@ -99,7 +101,7 @@ if (isset($_POST['upload'])) {
         Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
         Html::redirect($pageUrl);
     }
-    $result = (new CostImporter())->import($parsed, $pending['entity'], $pending['filename']);
+    $result = (new CostImporter())->import($parsed, $pending['entity'], $pending['filename'], $parsed['format']);
     Session::addMessageAfterRedirect(htmlescape(sprintf(
         __('Import done: %1$d new lines, %2$d already known, %3$d rejected.', 'finops'),
         $result['created'],

@@ -36,6 +36,12 @@
          </div>
          <div class="card-body">
             <div class="d-flex flex-wrap gap-2 mb-3">
+               {# Export FOCUS reconnu à ses colonnes (issue #105). #}
+               {% if preview.focus %}
+                  <span class="badge bg-info-subtle text-info-emphasis" title="{{ __('Billed cost (BilledCost) of each line, all charge categories included.', 'finops') }}">
+                     <i class="ti ti-file-certificate me-1"></i>{{ __('FOCUS format', 'finops') }}
+                  </span>
+               {% endif %}
                {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('%s new lines', 'finops')|format(preview.new)} %}
                {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s already imported', 'finops')|format(preview.known)} %}
                {% include '@finops/_badge.html.twig' with {
@@ -165,8 +171,11 @@
                         </li>
                      {% endfor %}
                   </ul>
-                  <p class="small text-muted mb-0">
+                  <p class="small text-muted mb-2">
                      {{ __('Dates as YYYY-MM-DD or DD/MM/YYYY. Without currency, %s is used. Tags as key=value;key2=value2 or a JSON object.', 'finops')|format(currency) }}
+                  </p>
+                  <p class="small text-muted mb-0">
+                     <i class="ti ti-file-certificate me-1"></i>{{ __('Exports in the FOCUS format (FinOps Open Cost and Usage Specification 1.0 or later, from AWS, Azure, Google Cloud, Oracle...) are recognised from their columns and imported as is: the billed cost (BilledCost) is used.', 'finops') }}
                   </p>
                </div>
             </div>

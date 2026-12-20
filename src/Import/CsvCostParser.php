@@ -27,6 +27,9 @@ namespace GlpiPlugin\Finops\Import;
  * du code PHP refusé, encodage converti en UTF-8, nombre de lignes et de colonnes borné, cellules
  * sans caractère de contrôle et tronquées, nombres et dates validés. Une ligne invalide est rejetée
  * avec son numéro et sa raison ; le reste du fichier est lu. Rien n'est écrit ici.
+ *
+ * Un export au format FOCUS (FinOps Open Cost and Usage Specification) est reconnu à ses colonnes et
+ * lu d'après la spécification (voir FocusFormat) ; le résultat porte alors le format « focus ».
  */
 final class CsvCostParser
 {
@@ -71,6 +74,10 @@ final class CsvCostParser
     public const E_CURRENCY = 'currency';
     public const E_SHAPE = 'shape';
 
+    // Format reconnu d'après l'en-tête.
+    public const FORMAT_CSV = 'csv';
+    public const FORMAT_FOCUS = 'focus';
+
     public function __construct(
         private readonly string $defaultCurrency = 'EUR',
         private readonly int $maxBytes = 5242880
@@ -84,7 +91,7 @@ final class CsvCostParser
 
     /**
      * @return array{rows: list<array<string, string>>, errors: list<array{line: int, code: string}>,
-     *     rejected: int, fatal: ?string, missing: list<string>}
+     *     rejected: int, fatal: ?string, missing: list<string>, format: string}
      */
     public function parseFile(string $path): array
     {
@@ -102,7 +109,7 @@ final class CsvCostParser
 
     /**
      * @return array{rows: list<array<string, string>>, errors: list<array{line: int, code: string}>,
-     *     rejected: int, fatal: ?string, missing: list<string>}
+     *     rejected: int, fatal: ?string, missing: list<string>, format: string}
      */
     public function parseString(string $content): array
     {
@@ -135,11 +142,16 @@ final class CsvCostParser
         rewind($stream);
 
         $header = fgetcsv($stream, null, $delimiter, '"', '');
-        if (!is_array($header) || count($header) > self::MAX_COLUMNS) {
+        if (!is_array($header)) {
             fclose($stream);
-            return self::fatal(is_array($header) ? self::E_TOO_MANY_COLUMNS : self::E_EMPTY);
+            return self::fatal(self::E_EMPTY);
         }
-        $map = self::mapHeader($header);
+        $focus = count($header) <= FocusFormat::MAX_COLUMNS && FocusFormat::detect($header);
+        if (count($header) > ($focus ? FocusFormat::MAX_COLUMNS : self::MAX_COLUMNS)) {
+            fclose($stream);
+            return self::fatal(self::E_TOO_MANY_COLUMNS);
+        }
+        $map = $focus ? FocusFormat::mapHeader($header) : self::mapHeader($header);
         $missing = array_values(array_diff(self::REQUIRED, array_keys($map)));
         if ($missing !== []) {
             fclose($stream);
@@ -159,7 +171,7 @@ final class CsvCostParser
             if ($cells === [null] || implode('', array_map('strval', $cells)) === '') {
                 continue;
             }
-            $result = $this->parseRow($cells, $map, count($header));
+            $result = $this->parseRow($cells, $map, count($header), $focus);
             if (is_string($result)) {
                 $rejected++;
                 if (count($errors) < self::MAX_ERRORS_KEPT) {
@@ -177,32 +189,50 @@ final class CsvCostParser
         }
         fclose($stream);
 
-        return ['rows' => $rows, 'errors' => $errors, 'rejected' => $rejected, 'fatal' => null, 'missing' => []];
+        return [
+            'rows'     => $rows,
+            'errors'   => $errors,
+            'rejected' => $rejected,
+            'fatal'    => null,
+            'missing'  => [],
+            'format'   => $focus ? self::FORMAT_FOCUS : self::FORMAT_CSV,
+        ];
     }
 
     /**
      * @param list<string|null> $cells
-     * @param array<string, int> $map
+     * @param array<string, list<int>> $map Colonne commune => positions, la première non vide l'emporte.
      * @return array<string, string>|string Ligne au format commun, ou code d'erreur.
      */
-    private function parseRow(array $cells, array $map, int $width): array|string
+    private function parseRow(array $cells, array $map, int $width, bool $focus = false): array|string
     {
-        if (count($cells) > max($width, self::MAX_COLUMNS)) {
+        if (count($cells) > max($width, $focus ? FocusFormat::MAX_COLUMNS : self::MAX_COLUMNS)) {
             return self::E_SHAPE;
         }
-        $get = static fn (string $column): string => isset($map[$column])
-            ? self::clean((string) ($cells[$map[$column]] ?? ''))
-            : '';
+        $raw = static function (string $column) use ($cells, $map, $focus): string {
+            foreach ($map[$column] ?? [] as $position) {
+                $value = (string) ($cells[$position] ?? '');
+                if ($focus) {
+                    $value = FocusFormat::value($value);
+                }
+                if (trim($value) !== '') {
+                    return $value;
+                }
+            }
+
+            return '';
+        };
+        $get = static fn (string $column): string => self::clean($raw($column));
 
         $date = self::parseDate($get('date'));
         if ($date === null) {
             return self::E_DATE;
         }
-        $provider = strtolower($get('provider'));
+        $provider = $focus ? FocusFormat::provider($get('provider')) : strtolower($get('provider'));
         if (preg_match('/^[a-z0-9][a-z0-9 ._-]{0,63}$/', $provider) !== 1) {
             return self::E_PROVIDER;
         }
-        $cost = self::parseAmount($get('cost'));
+        $cost = self::parseAmount($focus ? FocusFormat::amount($get('cost')) : $get('cost'));
         if ($cost === null) {
             return self::E_COST;
         }
@@ -222,13 +252,13 @@ final class CsvCostParser
             'resource'    => $get('resource'),
             'cost'        => $cost,
             'currency'    => $currency,
-            'tags'        => self::parseTags(isset($map['tags']) ? (string) ($cells[$map['tags']] ?? '') : ''),
+            'tags'        => self::parseTags($raw('tags')),
         ];
     }
 
     /**
      * @param list<string|null> $header
-     * @return array<string, int> Colonne commune => position.
+     * @return array<string, list<int>> Colonne commune => position (une seule par colonne).
      */
     private static function mapHeader(array $header): array
     {
@@ -237,7 +267,7 @@ final class CsvCostParser
             $normalized = trim((string) preg_replace('/[^a-z0-9]+/', '_', strtolower(trim((string) $name))), '_');
             foreach (self::COLUMNS as $column => $aliases) {
                 if (!isset($map[$column]) && in_array($normalized, $aliases, true)) {
-                    $map[$column] = $position;
+                    $map[$column] = [$position];
                 }
             }
         }
@@ -343,10 +373,17 @@ final class CsvCostParser
     /**
      * @param list<string> $missing
      * @return array{rows: list<array<string, string>>, errors: list<array{line: int, code: string}>,
-     *     rejected: int, fatal: ?string, missing: list<string>}
+     *     rejected: int, fatal: ?string, missing: list<string>, format: string}
      */
     private static function fatal(string $code, array $missing = []): array
     {
-        return ['rows' => [], 'errors' => [], 'rejected' => 0, 'fatal' => $code, 'missing' => $missing];
+        return [
+            'rows'     => [],
+            'errors'   => [],
+            'rejected' => 0,
+            'fatal'    => $code,
+            'missing'  => $missing,
+            'format'   => self::FORMAT_CSV,
+        ];
     }
 }

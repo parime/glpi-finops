@@ -7,3 +7,7 @@ GNU General Public License as published by the Free Software Foundation, either 
 License, or (at your option) any later version (GPL-3.0-or-later). See LICENSE.
 
 Any copy or derived work must keep this notice and the copyright header of each file.
+
+tests/fixtures/focus-1.0-extract.csv: six lines of "FOCUS Sample Data" (FinOps Foundation, FinOps
+Open Cost and Usage Specification), https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS-Sample-Data,
+licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), reused without change.
