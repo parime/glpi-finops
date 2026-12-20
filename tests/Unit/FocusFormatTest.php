@@ -71,7 +71,10 @@ final class FocusFormatTest extends TestCase
         $this->assertSame('', $first['tags']);
 
         $tagged = $result['rows'][1];
-        $this->assertSame('{"application":"BrightLensMatrix","business_unit":"ViennaAI","environment":"dev"}', $tagged['tags']);
+        $this->assertSame(
+            '{"application":"BrightLensMatrix","business_unit":"ViennaAI","environment":"dev"}',
+            $tagged['tags']
+        );
         $this->assertSame('0.000016', $tagged['cost']);
     }
 
