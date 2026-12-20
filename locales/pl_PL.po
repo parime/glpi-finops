@@ -1982,3 +1982,18 @@ msgstr "UTF-8 ze znacznikiem kolejności bajtów (Excel)"
 #: src/Compat/Http.php:54
 msgid "GLPI refuses this address: its protocol or host does not match the server-side URL allowlist (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
 msgstr "GLPI odrzuca ten adres: protokół lub host nie pasuje do listy adresów URL dozwolonych po stronie serwera (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+
+msgid "FOCUS format"
+msgstr "Format FOCUS"
+
+msgid "Billed cost (BilledCost) of each line, all charge categories included."
+msgstr "Koszt zafakturowany (BilledCost) każdego wiersza, wszystkie kategorie opłat łącznie."
+
+msgid "Exports in the FOCUS format (FinOps Open Cost and Usage Specification 1.0 or later, from AWS, Azure, Google Cloud, Oracle...) are recognised from their columns and imported as is: the billed cost (BilledCost) is used."
+msgstr "Eksporty w formacie FOCUS (FinOps Open Cost and Usage Specification 1.0 lub nowsza, z AWS, Azure, Google Cloud, Oracle...) są rozpoznawane po kolumnach i importowane bez zmian: używany jest koszt zafakturowany (BilledCost)."
+
+msgid "FOCUS file (FinOps Foundation)"
+msgstr "Plik FOCUS (FinOps Foundation)"
+
+msgid "Cost export in the FOCUS format (AWS, Azure, Google Cloud, Oracle...), recognised from its columns: the billed cost of each line is imported."
+msgstr "Eksport kosztów w formacie FOCUS (AWS, Azure, Google Cloud, Oracle...), rozpoznawany po kolumnach: importowany jest koszt zafakturowany każdego wiersza."

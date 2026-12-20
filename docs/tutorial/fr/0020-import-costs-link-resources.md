@@ -10,6 +10,13 @@
 
    Les colonnes `date`, `provider` et `cost` sont obligatoires ; d'autres noms sont acceptés
    (`subscription`, `amount`, `resource_id`...). Séparateur virgule, point-virgule ou tabulation.
+
+   Un export au format **FOCUS** (FinOps Open Cost and Usage Specification 1.0 ou plus récente,
+   https://focus.finops.org/focus-specification/), produit par AWS, Azure, Google Cloud ou
+   Oracle, se dépose tel quel : il est reconnu à ses colonnes et l'aperçu affiche le badge
+   **Format FOCUS**. Le coût importé est le coût facturé (`BilledCost`), toutes catégories de
+   charge comprises (usage, achats, taxes, crédits, ajustements) ; la date est `ChargePeriodStart`,
+   le compte `SubAccountId` (ou `BillingAccountId`), la ressource `ResourceId`.
 2. **Gestion > FinOps > Import** : choisir l'entité, déposer le fichier, cliquer sur **Aperçu**.
    L'aperçu compte les lignes nouvelles, déjà importées et rejetées (avec le numéro de ligne et la
    raison) ; rien n'est encore écrit.
