@@ -17,6 +17,14 @@
    **Format FOCUS**. Le coût importé est le coût facturé (`BilledCost`), toutes catégories de
    charge comprises (usage, achats, taxes, crédits, ajustements) ; la date est `ChargePeriodStart`,
    le compte `SubAccountId` (ou `BillingAccountId`), la ressource `ResourceId`.
+
+   Un rapport **AWS Cost and Usage Report** (CUR historique ou CUR 2.0 d'AWS Data Exports,
+   https://docs.aws.amazon.com/cur/latest/userguide/data-dictionary.html) se dépose tel quel, en
+   `.csv` ou compressé en `.csv.gz` : l'aperçu affiche le badge **Format AWS CUR**. Le coût importé
+   est le coût non mixé (`UnblendedCost`), tous types de ligne compris ; le fournisseur est `aws`,
+   le compte `UsageAccountId`, la ressource `ResourceId`. Les étiquettes `resourceTags/user:*` du
+   CUR historique sont reprises sans le préfixe `user:` (le CUR 2.0 range les étiquettes dans une
+   colonne dont AWS ne documente pas la forme CSV : elles ne sont pas lues).
 2. **Gestion > FinOps > Import** : choisir l'entité, déposer le fichier, cliquer sur **Aperçu**.
    L'aperçu compte les lignes nouvelles, déjà importées et rejetées (avec le numéro de ligne et la
    raison) ; rien n'est encore écrit.

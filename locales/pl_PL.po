@@ -19,8 +19,8 @@ msgstr "Wybierz jednostkę, do której masz dostęp."
 msgid "Choose a CSV file."
 msgstr "Wybierz plik CSV."
 
-msgid "Only .csv and .txt files are accepted."
-msgstr "Akceptowane są tylko pliki .csv i .txt."
+msgid "Only .csv, .txt, .csv.gz and .txt.gz files are accepted."
+msgstr "Akceptowane są tylko pliki .csv, .txt, .csv.gz i .txt.gz."
 
 msgid "No valid cost line in the file."
 msgstr "Brak prawidłowego wiersza kosztu w pliku."
@@ -1997,3 +1997,18 @@ msgstr "Plik FOCUS (FinOps Foundation)"
 
 msgid "Cost export in the FOCUS format (AWS, Azure, Google Cloud, Oracle...), recognised from its columns: the billed cost of each line is imported."
 msgstr "Eksport kosztów w formacie FOCUS (AWS, Azure, Google Cloud, Oracle...), rozpoznawany po kolumnach: importowany jest koszt zafakturowany każdego wiersza."
+
+msgid "AWS CUR format"
+msgstr "Format AWS CUR"
+
+msgid "Unblended cost (UnblendedCost) of each line, all line item types included."
+msgstr "Koszt niemieszany (UnblendedCost) każdego wiersza, wszystkie typy wierszy włącznie."
+
+msgid "AWS Cost and Usage Reports (legacy CUR or CUR 2.0, CSV file, gzip-compressed or not) are recognised from their columns: the unblended cost (UnblendedCost) of each line is imported, with the resource tags of the legacy CUR."
+msgstr "Raporty AWS Cost and Usage Report (starszy CUR lub CUR 2.0, plik CSV, skompresowany gzip lub nie) są rozpoznawane po kolumnach: importowany jest koszt niemieszany (UnblendedCost) każdego wiersza, wraz z tagami zasobów starszego CUR."
+
+msgid "AWS Cost and Usage Report file"
+msgstr "Plik AWS Cost and Usage Report"
+
+msgid "AWS Cost and Usage Report (legacy CUR or CUR 2.0) in CSV, compressed or not, recognised from its columns: the unblended cost of each line is imported."
+msgstr "AWS Cost and Usage Report (starszy CUR lub CUR 2.0) w CSV, skompresowany lub nie, rozpoznawany po kolumnach: importowany jest koszt niemieszany każdego wiersza."
