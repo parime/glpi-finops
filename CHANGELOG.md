@@ -8,6 +8,54 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-21
+
+### Added
+
+- **Import des exports au format FOCUS** (issue #105). Un fichier de coûts au format FOCUS
+  (FinOps Open Cost and Usage Specification 1.0 ou plus récente, produit par AWS, Azure, Google
+  Cloud, Oracle...) se dépose dans **Gestion > FinOps > Import** comme un CSV : il est reconnu à
+  ses colonnes obligatoires et l'aperçu affiche le badge « Format FOCUS ». Correspondance d'après
+  la spécification officielle (https://focus.finops.org/focus-specification/) : date
+  `ChargePeriodStart`, fournisseur `ServiceProviderName` ou `ProviderName`, compte `SubAccountId`
+  ou `BillingAccountId`, service `ServiceName`, ressource `ResourceId` ou `ResourceName`, coût
+  `BilledCost` (coût facturé, jamais additionné à `EffectiveCost`), devise `BillingCurrency`,
+  étiquettes `Tags`. Toutes les catégories de charge sont gardées avec leur signe, pour que le
+  total corresponde aux factures. Le format apparaît aussi dans **Configuration > Sources de
+  coûts**. Le CSV commun ne change pas.
+
+- **Import des rapports AWS Cost and Usage Report (CUR) en CSV** (issue #3). Un export CUR,
+  historique (en-têtes `lineItem/UsageStartDate`...) ou CUR 2.0 d'AWS Data Exports (en-têtes
+  `line_item_usage_start_date`...), se dépose dans **Gestion > FinOps > Import**, tel quel ou
+  compressé en gzip (`.csv.gz`, forme de livraison d'AWS) : il est reconnu à ses colonnes et
+  l'aperçu affiche le badge « Format AWS CUR ». Correspondance d'après la documentation d'AWS
+  (https://docs.aws.amazon.com/cur/latest/userguide/data-dictionary.html et
+  https://docs.aws.amazon.com/cur/latest/userguide/table-dictionary-cur2.html) : date
+  `UsageStartDate`, fournisseur `aws`, compte `UsageAccountId`, service `product/ProductName` ou
+  le code produit, ressource `ResourceId`, coût non mixé `UnblendedCost`, devise `CurrencyCode`,
+  étiquettes `resourceTags/user:*` (sans le préfixe `user:`) et `resourceTags/aws:*` du CUR
+  historique. Tous les types de ligne sont gardés avec leur signe (les lignes `SavingsPlanNegation`
+  compensent l'usage couvert par un Savings Plan), pour que le total corresponde à la facture. La
+  décompression est bornée par la taille maximale d'import. Le format apparaît aussi dans
+  **Configuration > Sources de coûts**. L'export FOCUS d'AWS reste lu par l'import FOCUS ; l'API
+  Cost Explorer viendra plus tard.
+
+- **Import des exports Azure Cost Management en CSV** (issue #4). Un export « Cost and usage
+  details » d'Azure, coût réel (« actual ») ou coût amorti (« amortized »), Enterprise Agreement
+  ou Microsoft Customer Agreement, se dépose dans **Gestion > FinOps > Import**, tel quel ou
+  compressé en gzip : il est reconnu à ses colonnes (noms comparés sans tenir compte de la casse ni
+  des espaces, comme l'annonce la documentation) et l'aperçu affiche le badge « Export Azure, coût
+  réel » ou « coût amorti » quand le fichier permet de le dire (achats d'engagements ou heures
+  inutilisées). Correspondance d'après la documentation de Microsoft
+  (https://learn.microsoft.com/en-us/azure/cost-management-billing/automate/understand-usage-details-fields) :
+  date `Date` (`BillingPeriodStartDate` pour les lignes d'arrondi), fournisseur `Provider` ou
+  `azure`, compte `SubscriptionId`, service `MeterCategory` puis `ProductName`, ressource
+  `ResourceId`, coût `CostInBillingCurrency`, devise `BillingCurrencyCode` ou `BillingCurrency`,
+  étiquettes `Tags` (objet JSON). Les dates JJ/MM/AAAA ou MM/JJ/AAAA sont lues dans l'ordre déduit
+  du fichier ; une date indécidable rejette la ligne plutôt que de la mal dater. Il ne faut pas
+  importer l'export réel et l'export amorti d'une même période. L'export FOCUS d'Azure reste lu
+  par l'import FOCUS ; l'API viendra plus tard.
+
 ## [0.8.1] - 2026-12-16
 
 - Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
