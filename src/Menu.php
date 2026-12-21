@@ -43,6 +43,11 @@ class Menu extends MenuBase
     public const TAB_ALLOCATION = 'allocation';
     public const TAB_OPTIMIZATION = 'optimization';
     public const TAB_ANOMALIES = 'anomaly';
+    /**
+     * Prévisions et tendances (issue #17) : sous-page de l'onglet Coûts, ouverte depuis la page des
+     * coûts et les cartes du tableau de bord (la barre d'onglets est limitée à 7 écrans).
+     */
+    public const TAB_FORECAST = 'forecast';
 
     public static function getTypeName($nb = 0)
     {
