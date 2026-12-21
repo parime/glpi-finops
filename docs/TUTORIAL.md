@@ -251,7 +251,36 @@ suivi des coûts. Toutes les données citées sont fictives.
    cette date, puis revient dans la liste avec le badge **À revoir**. **Retirer la justification**
    le remet aussitôt à traiter.
 
-### Étape 10 : Exporter les coûts d'un mois pour la comptabilité
+### Étape 10 : Repérer les hausses brutales de coût (anomalies)
+
+1. **Configuration > Plugins > FinOps**, onglet **Général** : **Seuil d'anomalie** (3 écarts
+   habituels), **Fenêtre de référence des anomalies** (28 jours), **Hausse minimale d'une anomalie**
+   (10, dans la devise des coûts) et la case **Envoyer une notification GLPI pour chaque nouvelle
+   anomalie** (désactivée par défaut ; destinataires dans Configuration > Notifications, notification
+   « FinOps - Cost anomaly »).
+2. Importez des coûts quotidiens sur au moins une semaine. Exemple (données fictives) : un service à
+   20 EUR par jour qui passe à 200 EUR le dernier jour.
+
+   ```csv
+   date,provider,account,service,resource,cost,currency
+   2026-11-01,demo-cloud,compte-demo,Compute,vm-demo,20,EUR
+   2026-11-02,demo-cloud,compte-demo,Compute,vm-demo,20,EUR
+   ...
+   2026-11-15,demo-cloud,compte-demo,Compute,vm-demo,200,EUR
+   ```
+
+3. **Gestion > FinOps > Anomalies** : le bloc **Comment les anomalies sont détectées** rappelle la
+   méthode avec les seuils en vigueur. **Détecter maintenant** recalcule les 31 derniers jours des
+   entités de la session ; l'action automatique `costanomalies` le fait chaque jour pour toutes les
+   entités.
+4. Chaque ligne donne le jour, le fournisseur et le service, le **coût du jour**, le **coût
+   quotidien habituel** (médiane des jours précédents), la hausse et sa gravité (**Modérée** ou
+   **Forte**, avec le score). Chaque devise forme sa propre série : les montants ne sont jamais
+   additionnés entre devises.
+5. Sur le tableau de bord de GLPI, la carte **FinOps : anomalies de coût des 30 derniers jours**
+   donne leur nombre et ouvre cette page.
+
+### Étape 11 : Exporter les coûts d'un mois pour la comptabilité
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : choisir le format que votre logiciel
    de comptabilité importe. **Export comptable : séparateur de colonnes** (point-virgule par
@@ -518,7 +547,33 @@ then cost tracking. All the data quoted is fictitious.
    in the list with the **Review due** badge. **Remove the justification** puts it back to review at
    once.
 
-### Step 10: Export the costs of a month for accounting
+### Step 10: Spot sudden cost increases (anomalies)
+
+1. **Setup > Plugins > FinOps**, **General** tab: **Anomaly threshold** (3 times the usual spread),
+   **Anomaly reference window** (28 days), **Minimum increase of an anomaly** (10, in the currency of
+   the costs) and the **Send a GLPI notification for each new anomaly** switch (off by default;
+   recipients in Setup > Notifications, notification "FinOps - Cost anomaly").
+2. Import daily costs over at least a week. Example (fictitious data): a service at 20 EUR a day that
+   jumps to 200 EUR on the last day.
+
+   ```csv
+   date,provider,account,service,resource,cost,currency
+   2026-11-01,demo-cloud,demo-account,Compute,vm-demo,20,EUR
+   2026-11-02,demo-cloud,demo-account,Compute,vm-demo,20,EUR
+   ...
+   2026-11-15,demo-cloud,demo-account,Compute,vm-demo,200,EUR
+   ```
+
+3. **Management > FinOps > Anomalies**: the **How anomalies are detected** block recalls the method
+   with the current thresholds. **Detect now** checks again the last 31 days of the session
+   entities; the `costanomalies` automatic action does it every day for all entities.
+4. Each row gives the day, the provider and service, the **cost of the day**, the **usual daily
+   cost** (median of the previous days), the increase and its severity (**Moderate** or **Strong**,
+   with the score). Each currency is its own series: amounts are never added across currencies.
+5. On the GLPI dashboard, the **FinOps: cost anomalies of the last 30 days** card gives their number
+   and opens this page.
+
+### Step 11: Export the costs of a month for accounting
 
 1. **Setup > Plugins > FinOps**, **General** tab: choose the format your accounting software
    imports. **Accounting export: column separator** (semicolon by default), **decimal separator**
