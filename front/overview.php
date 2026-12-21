@@ -33,6 +33,8 @@ TemplateRenderer::getInstance()->display('@finops/overview.html.twig', [
     // Budgets (issue #9) : dépassés et en risque, sur la période en cours.
     'budgets'    => BudgetMonitor::summary(),
     'budgets_url' => Menu::url(Menu::TAB_BUDGETS),
+    // Prévisions et tendances (issue #17).
+    'forecast_url' => Menu::url(Menu::TAB_FORECAST),
     'config_url' => Session::haveRight('config', UPDATE) ? Menu::url('config') : '',
 ]);
 Html::footer();

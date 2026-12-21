@@ -2297,3 +2297,6 @@ msgstr "FinOps: costs of the last months and forecast"
 #, php-format
 msgid "Projected end of %1$s (%2$s), range %3$s to %4$s"
 msgstr "Projected end of %1$s (%2$s), range %3$s to %4$s"
+
+msgid "Forecast and trends"
+msgstr "Forecast and trends"

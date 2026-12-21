@@ -1,6 +1,6 @@
 ### Forecast the costs and follow their trends
 
-1. **Management > FinOps > Forecast**: one section per currency. The left card projects the end of
+1. **Management > FinOps > Costs**, **Forecast and trends** button: one section per currency. The left card projects the end of
    the current month (cost consumed, number of days known and likely range); the next ones forecast
    the next three months, each with its range.
 2. At least 3 complete months of costs are needed to forecast the next months. Example (fictitious

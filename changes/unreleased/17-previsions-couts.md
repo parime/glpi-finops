@@ -1,7 +1,8 @@
 ### Added
 
-- **Prévisions et tendances des coûts** (issue #17). Nouvel écran **Gestion > FinOps > Prévisions**,
-  une section par devise (jamais d'addition entre devises), sur les coûts des entités de la session :
+- **Prévisions et tendances des coûts** (issue #17). Nouvel écran **Prévisions et tendances**,
+  ouvert depuis **Gestion > FinOps > Coûts**, une section par devise (jamais d'addition entre
+  devises), sur les coûts des entités de la session :
   - projection de la fin du mois en cours : coût consommé plus la moyenne quotidienne multipliée
     par les jours restants, avec une fourchette (1,96 écart type des coûts quotidiens multiplié par
     la racine des jours restants), jamais sous le coût déjà consommé ;

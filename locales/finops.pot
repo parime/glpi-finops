@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 17:57+0000\n"
+"POT-Creation-Date: 2026-12-21 18:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1206,6 +1206,10 @@ msgid "Export the costs of your provider as CSV, then import the file."
 msgstr ""
 
 #: templates/overview.html.twig
+msgid "Forecast and trends"
+msgstr ""
+
+#: templates/overview.html.twig
 msgid "Cost lines"
 msgstr ""
 
@@ -1566,6 +1570,10 @@ msgid ""
 "the owners of rising services whether the increase is expected."
 msgstr ""
 
+#: templates/forecast.html.twig src/Menu.php:121
+msgid "Costs"
+msgstr ""
+
 #: templates/forecast.html.twig
 msgid "How the forecasts are computed"
 msgstr ""
@@ -1635,7 +1643,7 @@ msgid ""
 "At least %d complete months of costs are needed to forecast the next months."
 msgstr ""
 
-#: templates/forecast.html.twig src/DashboardCards.php:295 src/Menu.php:139
+#: templates/forecast.html.twig src/DashboardCards.php:295
 msgid "Forecast"
 msgstr ""
 
@@ -2921,7 +2929,7 @@ msgid_plural "Cost lines"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/DashboardCards.php:61 src/Menu.php:50
+#: src/DashboardCards.php:61 src/Menu.php:54
 msgid "FinOps"
 msgstr ""
 
@@ -3053,23 +3061,19 @@ msgid ""
 "first."
 msgstr ""
 
-#: src/Menu.php:117
-msgid "Costs"
-msgstr ""
-
-#: src/Menu.php:133
+#: src/Menu.php:137
 msgid "Anomalies"
 msgstr ""
 
-#: src/Menu.php:145
+#: src/Menu.php:143
 msgid "Allocation"
 msgstr ""
 
-#: src/Menu.php:151
+#: src/Menu.php:149
 msgid "Optimization"
 msgstr ""
 
-#: src/Menu.php:158
+#: src/Menu.php:156
 msgid "Import"
 msgstr ""
 

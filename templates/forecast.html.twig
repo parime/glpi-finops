@@ -41,6 +41,10 @@
 
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
 
+   <div class="mb-3">
+      <a href="{{ costs_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-arrow-left me-1"></i>{{ __('Costs', 'finops') }}</a>
+   </div>
+
    <div class="card mb-3" style="max-width: 1100px;">
       <div class="card-header">
          <h3 class="card-title"><i class="ti ti-math-function me-2"></i>{{ __('How the forecasts are computed', 'finops') }}</h3>

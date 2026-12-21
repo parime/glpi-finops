@@ -22,11 +22,13 @@ use GlpiPlugin\Finops\Menu;
 
 // Prévisions et tendances des coûts (issue #17), Gestion > FinOps > Prévisions. Lecture seule :
 // droit READ du plugin, coûts des entités de la session seulement, une prévision par devise.
+// Sous-page de l'onglet Coûts (la barre d'onglets est limitée à 7 écrans).
 Session::checkRight(Menu::RIGHTNAME, READ);
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_FORECAST);
+Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_OVERVIEW);
 TemplateRenderer::getInstance()->display('@finops/forecast.html.twig', [
-    'tabs'       => Menu::tabs(Menu::TAB_FORECAST),
+    'tabs'       => Menu::tabs(Menu::TAB_OVERVIEW),
+    'costs_url'  => Menu::url(Menu::TAB_OVERVIEW),
     'reports'    => CostForecast::report(),
     'history'    => ForecastMath::HISTORY_MONTHS,
     'min_months' => ForecastMath::MIN_MONTHS,
