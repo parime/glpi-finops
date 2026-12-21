@@ -41,6 +41,16 @@ final class InstallCycleTest extends TestCase
 {
     private const PROVIDER = 'finops-install-test';
 
+    protected function setUp(): void
+    {
+        global $DB;
+
+        parent::setUp();
+        // Le cache des tables de GLPI croirait encore présentes les tables supprimées ici, et la
+        // réinstallation ne les recréerait pas : tout le cycle lit donc la base elle-même.
+        $DB->disableTableCaching();
+    }
+
     private static function migration(): Migration
     {
         return new Migration(PLUGIN_FINOPS_VERSION);
