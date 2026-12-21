@@ -47,13 +47,17 @@ if (isset($_POST['upload'])) {
             ? CostImporter::errorLabel(CsvCostParser::E_TOO_LARGE)
             : __('Choose a CSV file.', 'finops');
     } elseif (!CsvCostParser::isAllowedName((string) $file['name'])) {
-        $error = __('Only .csv and .txt files are accepted.', 'finops');
+        $error = __('Only .csv, .txt, .csv.gz and .txt.gz files are accepted.', 'finops');
     } elseif ((int) $file['size'] > Config::maxUploadBytes()) {
         $error = CostImporter::errorLabel(CsvCostParser::E_TOO_LARGE);
     } else {
         $mime = (string) (new finfo(FILEINFO_MIME_TYPE))->file((string) $file['tmp_name']);
         $textMime = str_starts_with($mime, 'text/')
-            || in_array($mime, ['application/csv', 'application/vnd.ms-excel'], true);
+            || in_array($mime, ['application/csv', 'application/vnd.ms-excel'], true)
+            // CSV compressé en gzip (.csv.gz, livraison du CUR AWS, issue #3) : contenu vérifié
+            // après décompression bornée par CsvCostParser::parseFile.
+            || (CsvCostParser::isGzipName((string) $file['name'])
+                && in_array($mime, ['application/gzip', 'application/x-gzip'], true));
         if (!$textMime) {
             $error = CostImporter::errorLabel(CsvCostParser::E_BINARY);
         } else {
@@ -76,6 +80,13 @@ if (isset($_POST['upload'])) {
                             $parsed['errors']
                         ),
                         'entity_name' => Dropdown::getDropdownName('glpi_entities', $entity),
+                        // Export FOCUS reconnu à ses colonnes (issue #105).
+                        'focus'       => $parsed['format'] === CsvCostParser::FORMAT_FOCUS,
+                        // Export AWS Cost and Usage Report reconnu à ses colonnes (issue #3).
+                        'aws_cur'     => $parsed['format'] === CsvCostParser::FORMAT_AWS_CUR,
+                        // Export Azure Cost Management, réel ou amorti si le fichier le dit (issue #4).
+                        'azure'         => $parsed['format'] === CsvCostParser::FORMAT_AZURE,
+                        'azure_variant' => $parsed['variant'],
                     ];
                 }
             }
@@ -99,7 +110,7 @@ if (isset($_POST['upload'])) {
         Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
         Html::redirect($pageUrl);
     }
-    $result = (new CostImporter())->import($parsed, $pending['entity'], $pending['filename']);
+    $result = (new CostImporter())->import($parsed, $pending['entity'], $pending['filename'], $parsed['format']);
     Session::addMessageAfterRedirect(htmlescape(sprintf(
         __('Import done: %1$d new lines, %2$d already known, %3$d rejected.', 'finops'),
         $result['created'],

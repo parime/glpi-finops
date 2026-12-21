@@ -19,8 +19,8 @@ msgstr "Escolha uma entidade à qual você tenha acesso."
 msgid "Choose a CSV file."
 msgstr "Escolha um arquivo CSV."
 
-msgid "Only .csv and .txt files are accepted."
-msgstr "Somente arquivos .csv e .txt são aceitos."
+msgid "Only .csv, .txt, .csv.gz and .txt.gz files are accepted."
+msgstr "Somente arquivos .csv, .txt, .csv.gz e .txt.gz são aceitos."
 
 msgid "No valid cost line in the file."
 msgstr "Nenhuma linha de custo válida no arquivo."
@@ -1966,3 +1966,57 @@ msgstr "UTF-8 com marca de ordem de bytes (Excel)"
 #: src/Compat/Http.php:54
 msgid "GLPI refuses this address: its protocol or host does not match the server-side URL allowlist (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
 msgstr "O GLPI recusa este endereço: o protocolo ou o host não corresponde à lista de URLs permitidas no servidor (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+
+msgid "FOCUS format"
+msgstr "Formato FOCUS"
+
+msgid "Billed cost (BilledCost) of each line, all charge categories included."
+msgstr "Custo faturado (BilledCost) de cada linha, incluindo todas as categorias de cobrança."
+
+msgid "Exports in the FOCUS format (FinOps Open Cost and Usage Specification 1.0 or later, from AWS, Azure, Google Cloud, Oracle...) are recognised from their columns and imported as is: the billed cost (BilledCost) is used."
+msgstr "As exportações no formato FOCUS (FinOps Open Cost and Usage Specification 1.0 ou posterior, da AWS, Azure, Google Cloud, Oracle...) são reconhecidas pelas colunas e importadas como estão: é usado o custo faturado (BilledCost)."
+
+msgid "FOCUS file (FinOps Foundation)"
+msgstr "Arquivo FOCUS (FinOps Foundation)"
+
+msgid "Cost export in the FOCUS format (AWS, Azure, Google Cloud, Oracle...), recognised from its columns: the billed cost of each line is imported."
+msgstr "Exportação de custos no formato FOCUS (AWS, Azure, Google Cloud, Oracle...), reconhecida pelas colunas: é importado o custo faturado de cada linha."
+
+msgid "AWS CUR format"
+msgstr "Formato AWS CUR"
+
+msgid "Unblended cost (UnblendedCost) of each line, all line item types included."
+msgstr "Custo não combinado (UnblendedCost) de cada linha, todos os tipos de linha incluídos."
+
+msgid "AWS Cost and Usage Reports (legacy CUR or CUR 2.0, CSV file, gzip-compressed or not) are recognised from their columns: the unblended cost (UnblendedCost) of each line is imported, with the resource tags of the legacy CUR."
+msgstr "Os AWS Cost and Usage Reports (CUR legado ou CUR 2.0, arquivo CSV, compactado com gzip ou não) são reconhecidos pelas suas colunas: é importado o custo não combinado (UnblendedCost) de cada linha, com as etiquetas de recurso do CUR legado."
+
+msgid "AWS Cost and Usage Report file"
+msgstr "Arquivo AWS Cost and Usage Report"
+
+msgid "AWS Cost and Usage Report (legacy CUR or CUR 2.0) in CSV, compressed or not, recognised from its columns: the unblended cost of each line is imported."
+msgstr "AWS Cost and Usage Report (CUR legado ou CUR 2.0) em CSV, compactado ou não, reconhecido pelas suas colunas: é importado o custo não combinado de cada linha."
+
+msgid "Ambiguous date: the file does not show whether the day or the month comes first."
+msgstr "Data ambígua: o arquivo não mostra se o dia ou o mês vem primeiro."
+
+msgid "Cost in billing currency (CostInBillingCurrency) of each line, before credits and taxes. Do not import both the actual and the amortized export of the same period."
+msgstr "Custo na moeda de cobrança (CostInBillingCurrency) de cada linha, antes de créditos e impostos. Não importe ao mesmo tempo a exportação de custo real e a de custo amortizado do mesmo período."
+
+msgid "Azure export, actual cost"
+msgstr "Exportação do Azure, custo real"
+
+msgid "Azure export, amortized cost"
+msgstr "Exportação do Azure, custo amortizado"
+
+msgid "Azure cost export"
+msgstr "Exportação de custos do Azure"
+
+msgid "Azure Cost Management exports (cost and usage details, actual or amortized cost, CSV file, gzip-compressed or not) are recognised from their columns: the cost in billing currency (CostInBillingCurrency) of each line is imported. Import either the actual or the amortized export of a period, not both."
+msgstr "As exportações do Azure Cost Management (detalhes de custo e uso, custo real ou amortizado, arquivo CSV, compactado com gzip ou não) são reconhecidas pelas suas colunas: é importado o custo na moeda de cobrança (CostInBillingCurrency) de cada linha. Para um período, importe a exportação de custo real ou a de custo amortizado, não as duas."
+
+msgid "Azure Cost Management export file"
+msgstr "Arquivo de exportação do Azure Cost Management"
+
+msgid "Azure Cost Management export (cost and usage details, actual or amortized cost) in CSV, compressed or not, recognised from its columns: the cost in billing currency of each line is imported."
+msgstr "Exportação do Azure Cost Management (detalhes de custo e uso, custo real ou amortizado) em CSV, compactada ou não, reconhecida pelas suas colunas: é importado o custo na moeda de cobrança de cada linha."

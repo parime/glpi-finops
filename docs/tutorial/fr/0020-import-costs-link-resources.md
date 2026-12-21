@@ -10,6 +10,30 @@
 
    Les colonnes `date`, `provider` et `cost` sont obligatoires ; d'autres noms sont acceptés
    (`subscription`, `amount`, `resource_id`...). Séparateur virgule, point-virgule ou tabulation.
+
+   Un export au format **FOCUS** (FinOps Open Cost and Usage Specification 1.0 ou plus récente,
+   https://focus.finops.org/focus-specification/), produit par AWS, Azure, Google Cloud ou
+   Oracle, se dépose tel quel : il est reconnu à ses colonnes et l'aperçu affiche le badge
+   **Format FOCUS**. Le coût importé est le coût facturé (`BilledCost`), toutes catégories de
+   charge comprises (usage, achats, taxes, crédits, ajustements) ; la date est `ChargePeriodStart`,
+   le compte `SubAccountId` (ou `BillingAccountId`), la ressource `ResourceId`.
+
+   Un rapport **AWS Cost and Usage Report** (CUR historique ou CUR 2.0 d'AWS Data Exports,
+   https://docs.aws.amazon.com/cur/latest/userguide/data-dictionary.html) se dépose tel quel, en
+   `.csv` ou compressé en `.csv.gz` : l'aperçu affiche le badge **Format AWS CUR**. Le coût importé
+   est le coût non mixé (`UnblendedCost`), tous types de ligne compris ; le fournisseur est `aws`,
+   le compte `UsageAccountId`, la ressource `ResourceId`. Les étiquettes `resourceTags/user:*` du
+   CUR historique sont reprises sans le préfixe `user:` (le CUR 2.0 range les étiquettes dans une
+   colonne dont AWS ne documente pas la forme CSV : elles ne sont pas lues).
+
+   Un export **Azure Cost Management** « Cost and usage details » (coût réel ou coût amorti,
+   https://learn.microsoft.com/en-us/azure/cost-management-billing/automate/understand-usage-details-fields)
+   se dépose tel quel, en `.csv` ou `.csv.gz` : l'aperçu affiche le badge **Export Azure**, avec
+   « coût réel » ou « coût amorti » quand le fichier permet de le dire. Le coût importé est
+   `CostInBillingCurrency` (avant crédits et taxes) ; le fournisseur est `azure` (ou la colonne
+   `Provider`), le compte `SubscriptionId`, la ressource `ResourceId`, les étiquettes `Tags` (objet
+   JSON). Pour une période, importez l'export du coût réel **ou** celui du coût amorti, pas les
+   deux : les engagements (réservations, plans d'économies) seraient comptés deux fois.
 2. **Gestion > FinOps > Import** : choisir l'entité, déposer le fichier, cliquer sur **Aperçu**.
    L'aperçu compte les lignes nouvelles, déjà importées et rejetées (avec le numéro de ligne et la
    raison) ; rien n'est encore écrit.

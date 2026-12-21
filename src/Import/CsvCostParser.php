@@ -27,6 +27,17 @@ namespace GlpiPlugin\Finops\Import;
  * du code PHP refusé, encodage converti en UTF-8, nombre de lignes et de colonnes borné, cellules
  * sans caractère de contrôle et tronquées, nombres et dates validés. Une ligne invalide est rejetée
  * avec son numéro et sa raison ; le reste du fichier est lu. Rien n'est écrit ici.
+ *
+ * Un export au format FOCUS (FinOps Open Cost and Usage Specification) est reconnu à ses colonnes et
+ * lu d'après la spécification (voir FocusFormat) ; le résultat porte alors le format « focus ».
+ * Un export AWS Cost and Usage Report (CUR historique ou CUR 2.0) est reconnu de même et lu d'après
+ * la documentation d'AWS (voir AwsCurFormat) ; le résultat porte alors le format « aws-cur ».
+ * Un export Azure Cost Management « Cost and usage details » (coût réel ou amorti) est reconnu de
+ * même et lu d'après la documentation de Microsoft (voir AzureCostFormat) ; le résultat porte alors
+ * le format « azure-cost » et, quand le fichier permet de le dire, le type d'export (« variant »).
+ *
+ * Un fichier compressé en gzip (.csv.gz, forme de livraison du CUR) est décompressé en mémoire, avec
+ * la même limite de taille appliquée au contenu décompressé (protection contre les bombes gzip).
  */
 final class CsvCostParser
 {
@@ -39,6 +50,9 @@ final class CsvCostParser
     public const MAX_AMOUNT = 1000000000000;
 
     public const ALLOWED_EXTENSIONS = ['csv', 'txt'];
+
+    /** Fichier compressé : .csv.gz ou .txt.gz (issue #3). */
+    public const GZIP_EXTENSION = 'gz';
 
     /** Colonnes reconnues et leurs synonymes (en-tête normalisé : minuscules, « _ » pour les séparateurs). */
     public const COLUMNS = [
@@ -70,6 +84,13 @@ final class CsvCostParser
     public const E_COST = 'cost';
     public const E_CURRENCY = 'currency';
     public const E_SHAPE = 'shape';
+    public const E_DATE_ORDER = 'date_order';
+
+    // Format reconnu d'après l'en-tête.
+    public const FORMAT_CSV = 'csv';
+    public const FORMAT_FOCUS = 'focus';
+    public const FORMAT_AWS_CUR = 'aws-cur';
+    public const FORMAT_AZURE = 'azure-cost';
 
     public function __construct(
         private readonly string $defaultCurrency = 'EUR',
@@ -79,12 +100,24 @@ final class CsvCostParser
 
     public static function isAllowedName(string $filename): bool
     {
-        return in_array(strtolower(pathinfo($filename, PATHINFO_EXTENSION)), self::ALLOWED_EXTENSIONS, true);
+        $filename = strtolower($filename);
+        if (self::isGzipName($filename)) {
+            $filename = substr($filename, 0, -strlen('.' . self::GZIP_EXTENSION));
+        }
+
+        return in_array(pathinfo($filename, PATHINFO_EXTENSION), self::ALLOWED_EXTENSIONS, true);
+    }
+
+    /** Nom de fichier compressé en gzip (.csv.gz, .txt.gz). */
+    public static function isGzipName(string $filename): bool
+    {
+        return strtolower(pathinfo($filename, PATHINFO_EXTENSION)) === self::GZIP_EXTENSION;
     }
 
     /**
      * @return array{rows: list<array<string, string>>, errors: list<array{line: int, code: string}>,
-     *     rejected: int, fatal: ?string, missing: list<string>}
+     *     rejected: int, fatal: ?string, missing: list<string>, format: string,
+     *     variant: string}
      */
     public function parseFile(string $path): array
     {
@@ -96,13 +129,51 @@ final class CsvCostParser
             return self::fatal(self::E_TOO_LARGE);
         }
         $content = file_get_contents($path, false, null, 0, $this->maxBytes + 1);
+        if ($content === false) {
+            return self::fatal(self::E_UNREADABLE);
+        }
+        if (str_starts_with($content, "\x1F\x8B")) {
+            $content = $this->gunzip($path);
+            if (!is_string($content)) {
+                return self::fatal($content === null ? self::E_UNREADABLE : self::E_TOO_LARGE);
+            }
+        }
 
-        return $content === false ? self::fatal(self::E_UNREADABLE) : $this->parseString($content);
+        return $this->parseString($content);
+    }
+
+    /**
+     * Décompression gzip bornée : lecture par blocs, arrêtée dès que le contenu dépasse la taille
+     * maximale (rendu false), sans jamais décompresser tout le fichier d'un coup.
+     */
+    private function gunzip(string $path): string|false|null
+    {
+        $handle = @gzopen($path, 'rb');
+        if ($handle === false) {
+            return null;
+        }
+        $content = '';
+        while (!gzeof($handle)) {
+            $chunk = gzread($handle, 65536);
+            if ($chunk === false) {
+                gzclose($handle);
+                return null;
+            }
+            $content .= $chunk;
+            if (strlen($content) > $this->maxBytes) {
+                gzclose($handle);
+                return false;
+            }
+        }
+        gzclose($handle);
+
+        return $content;
     }
 
     /**
      * @return array{rows: list<array<string, string>>, errors: list<array{line: int, code: string}>,
-     *     rejected: int, fatal: ?string, missing: list<string>}
+     *     rejected: int, fatal: ?string, missing: list<string>, format: string,
+     *     variant: string}
      */
     public function parseString(string $content): array
     {
@@ -135,15 +206,37 @@ final class CsvCostParser
         rewind($stream);
 
         $header = fgetcsv($stream, null, $delimiter, '"', '');
-        if (!is_array($header) || count($header) > self::MAX_COLUMNS) {
+        if (!is_array($header)) {
             fclose($stream);
-            return self::fatal(is_array($header) ? self::E_TOO_MANY_COLUMNS : self::E_EMPTY);
+            return self::fatal(self::E_EMPTY);
         }
-        $map = self::mapHeader($header);
-        $missing = array_values(array_diff(self::REQUIRED, array_keys($map)));
+        $format = self::detectFormat($header);
+        if (count($header) > self::maxColumns($format)) {
+            fclose($stream);
+            return self::fatal(self::E_TOO_MANY_COLUMNS);
+        }
+        $map = match ($format) {
+            self::FORMAT_FOCUS   => FocusFormat::mapHeader($header),
+            self::FORMAT_AWS_CUR => AwsCurFormat::mapHeader($header),
+            self::FORMAT_AZURE   => AzureCostFormat::mapHeader($header),
+            default              => self::mapHeader($header),
+        };
+        $tagColumns = $format === self::FORMAT_AWS_CUR ? AwsCurFormat::tagColumns($header) : [];
+        $required = match ($format) {
+            self::FORMAT_AWS_CUR => AwsCurFormat::REQUIRED,
+            self::FORMAT_AZURE   => AzureCostFormat::REQUIRED,
+            default              => self::REQUIRED,
+        };
+        $missing = array_values(array_diff($required, array_keys($map)));
         if ($missing !== []) {
             fclose($stream);
             return self::fatal(self::E_COLUMNS, $missing);
+        }
+        // Export Azure : ordre jour/mois des dates et type d'export, déduits du fichier entier.
+        $dateOrder = null;
+        $variant = '';
+        if ($format === self::FORMAT_AZURE) {
+            [$dateOrder, $variant] = self::scanAzure($stream, $delimiter, $header, $map);
         }
 
         $rows = $errors = [];
@@ -159,7 +252,7 @@ final class CsvCostParser
             if ($cells === [null] || implode('', array_map('strval', $cells)) === '') {
                 continue;
             }
-            $result = $this->parseRow($cells, $map, count($header));
+            $result = $this->parseRow($cells, $map, count($header), $format, $tagColumns, $dateOrder);
             if (is_string($result)) {
                 $rejected++;
                 if (count($errors) < self::MAX_ERRORS_KEPT) {
@@ -177,32 +270,144 @@ final class CsvCostParser
         }
         fclose($stream);
 
-        return ['rows' => $rows, 'errors' => $errors, 'rejected' => $rejected, 'fatal' => null, 'missing' => []];
+        return [
+            'rows'     => $rows,
+            'errors'   => $errors,
+            'rejected' => $rejected,
+            'fatal'    => null,
+            'missing'  => [],
+            'format'   => $format,
+            'variant'  => $variant,
+        ];
+    }
+
+    /**
+     * Premier passage sur un export Azure (lignes bornées par MAX_LINES) : ordre jour/mois des dates
+     * à barres et type d'export (réel ou amorti), puis retour au début des données.
+     *
+     * @param resource $stream
+     * @param list<string|null> $header
+     * @param array<string, list<int>> $map
+     * @return array{0: ?string, 1: string}
+     */
+    private static function scanAzure($stream, string $delimiter, array $header, array $map): array
+    {
+        $chargeType = AzureCostFormat::position($header, 'chargetype');
+        $pricingModel = AzureCostFormat::position($header, 'pricingmodel');
+        $dates = [];
+        $variants = [];
+        $line = 1;
+        while (($cells = fgetcsv($stream, null, $delimiter, '"', '')) !== false && ++$line <= self::MAX_LINES + 1) {
+            foreach ($map['date'] as $position) {
+                $date = trim((string) ($cells[$position] ?? ''));
+                if ($date !== '') {
+                    if (AzureCostFormat::isSlashDate($date)) {
+                        $dates[] = $date;
+                    }
+                    break;
+                }
+            }
+            $variant = AzureCostFormat::variantOf(
+                $chargeType === null ? '' : (string) ($cells[$chargeType] ?? ''),
+                $pricingModel === null ? '' : (string) ($cells[$pricingModel] ?? '')
+            );
+            if ($variant !== '') {
+                $variants[$variant] = true;
+            }
+        }
+        rewind($stream);
+        fgetcsv($stream, null, $delimiter, '"', '');
+
+        return [AzureCostFormat::dateOrder($dates), count($variants) === 1 ? (string) array_key_first($variants) : ''];
+    }
+
+    /**
+     * Format reconnu d'après l'en-tête : FOCUS, AWS CUR, sinon CSV commun.
+     *
+     * @param list<string|null> $header
+     */
+    public static function detectFormat(array $header): string
+    {
+        if (count($header) <= FocusFormat::MAX_COLUMNS && FocusFormat::detect($header)) {
+            return self::FORMAT_FOCUS;
+        }
+        if (count($header) <= AwsCurFormat::MAX_COLUMNS && AwsCurFormat::detect($header)) {
+            return self::FORMAT_AWS_CUR;
+        }
+        if (count($header) <= AzureCostFormat::MAX_COLUMNS && AzureCostFormat::detect($header)) {
+            return self::FORMAT_AZURE;
+        }
+
+        return self::FORMAT_CSV;
+    }
+
+    private static function maxColumns(string $format): int
+    {
+        return match ($format) {
+            self::FORMAT_FOCUS   => FocusFormat::MAX_COLUMNS,
+            self::FORMAT_AWS_CUR => AwsCurFormat::MAX_COLUMNS,
+            self::FORMAT_AZURE   => AzureCostFormat::MAX_COLUMNS,
+            default              => self::MAX_COLUMNS,
+        };
     }
 
     /**
      * @param list<string|null> $cells
-     * @param array<string, int> $map
+     * @param array<string, list<int>> $map Colonne commune => positions, la première non vide l'emporte.
+     * @param array<int, string> $tagColumns Colonnes d'étiquettes du CUR historique (position => clé).
+     * @param ?string $dateOrder Ordre jour/mois des dates à barres d'un export Azure (null : inconnu).
      * @return array<string, string>|string Ligne au format commun, ou code d'erreur.
      */
-    private function parseRow(array $cells, array $map, int $width): array|string
-    {
-        if (count($cells) > max($width, self::MAX_COLUMNS)) {
+    private function parseRow(
+        array $cells,
+        array $map,
+        int $width,
+        string $format = self::FORMAT_CSV,
+        array $tagColumns = [],
+        ?string $dateOrder = null
+    ): array|string {
+        if (count($cells) > max($width, self::maxColumns($format))) {
             return self::E_SHAPE;
         }
-        $get = static fn (string $column): string => isset($map[$column])
-            ? self::clean((string) ($cells[$map[$column]] ?? ''))
-            : '';
+        $focus = $format === self::FORMAT_FOCUS;
+        $aws = $format === self::FORMAT_AWS_CUR;
+        $azure = $format === self::FORMAT_AZURE;
+        $raw = static function (string $column) use ($cells, $map, $focus, $azure): string {
+            foreach ($map[$column] ?? [] as $position) {
+                $value = (string) ($cells[$position] ?? '');
+                if ($focus) {
+                    $value = FocusFormat::value($value);
+                }
+                if ($azure) {
+                    $value = AzureCostFormat::value($column, $value);
+                }
+                if (trim($value) !== '') {
+                    return $value;
+                }
+            }
 
-        $date = self::parseDate($get('date'));
+            return '';
+        };
+        $get = static fn (string $column): string => self::clean($raw($column));
+
+        if ($azure && AzureCostFormat::isSlashDate($get('date')) && $dateOrder === null) {
+            return self::E_DATE_ORDER;
+        }
+        $date = self::parseDate($azure ? AzureCostFormat::date($get('date'), $dateOrder) : $get('date'));
         if ($date === null) {
             return self::E_DATE;
         }
-        $provider = strtolower($get('provider'));
+        $provider = match ($format) {
+            self::FORMAT_FOCUS   => FocusFormat::provider($get('provider')),
+            self::FORMAT_AWS_CUR => AwsCurFormat::PROVIDER,
+            self::FORMAT_AZURE   => FocusFormat::provider($get('provider')) ?: AzureCostFormat::PROVIDER,
+            default              => strtolower($get('provider')),
+        };
         if (preg_match('/^[a-z0-9][a-z0-9 ._-]{0,63}$/', $provider) !== 1) {
             return self::E_PROVIDER;
         }
-        $cost = self::parseAmount($get('cost'));
+        // Montants FOCUS et AWS (double en CUR 2.0) : décimal libre ou notation scientifique.
+        $cost = self::parseAmount($focus || $aws || $azure ? FocusFormat::amount($get('cost')) : $get('cost'));
         if ($cost === null) {
             return self::E_COST;
         }
@@ -222,13 +427,17 @@ final class CsvCostParser
             'resource'    => $get('resource'),
             'cost'        => $cost,
             'currency'    => $currency,
-            'tags'        => self::parseTags(isset($map['tags']) ? (string) ($cells[$map['tags']] ?? '') : ''),
+            'tags'        => self::parseTags(match (true) {
+                $aws    => AwsCurFormat::tags($cells, $tagColumns),
+                $azure  => AzureCostFormat::tags($raw('tags')),
+                default => $raw('tags'),
+            }),
         ];
     }
 
     /**
      * @param list<string|null> $header
-     * @return array<string, int> Colonne commune => position.
+     * @return array<string, list<int>> Colonne commune => position (une seule par colonne).
      */
     private static function mapHeader(array $header): array
     {
@@ -237,7 +446,7 @@ final class CsvCostParser
             $normalized = trim((string) preg_replace('/[^a-z0-9]+/', '_', strtolower(trim((string) $name))), '_');
             foreach (self::COLUMNS as $column => $aliases) {
                 if (!isset($map[$column]) && in_array($normalized, $aliases, true)) {
-                    $map[$column] = $position;
+                    $map[$column] = [$position];
                 }
             }
         }
@@ -343,10 +552,19 @@ final class CsvCostParser
     /**
      * @param list<string> $missing
      * @return array{rows: list<array<string, string>>, errors: list<array{line: int, code: string}>,
-     *     rejected: int, fatal: ?string, missing: list<string>}
+     *     rejected: int, fatal: ?string, missing: list<string>, format: string,
+     *     variant: string}
      */
     private static function fatal(string $code, array $missing = []): array
     {
-        return ['rows' => [], 'errors' => [], 'rejected' => 0, 'fatal' => $code, 'missing' => $missing];
+        return [
+            'rows'     => [],
+            'errors'   => [],
+            'rejected' => 0,
+            'fatal'    => $code,
+            'missing'  => $missing,
+            'format'   => self::FORMAT_CSV,
+            'variant'  => '',
+        ];
     }
 }
