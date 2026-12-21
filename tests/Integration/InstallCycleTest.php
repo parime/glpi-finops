@@ -206,6 +206,9 @@ final class InstallCycleTest extends TestCase
             'WHERE' => ['profiles_id' => 4, 'name' => Menu::RIGHTNAME],
         ])->current();
         $this->assertSame(READ | CREATE | UPDATE | PURGE, (int) $right['rights'] & (READ | CREATE | UPDATE | PURGE));
-        $this->assertSame($settings, Config::load(), 'réglages remis');
+        $restored = Config::load();
+        ksort($settings);
+        ksort($restored);
+        $this->assertSame($settings, $restored, 'réglages remis');
     }
 }
