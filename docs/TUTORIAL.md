@@ -34,6 +34,30 @@ suivi des coûts. Toutes les données citées sont fictives.
 
    Les colonnes `date`, `provider` et `cost` sont obligatoires ; d'autres noms sont acceptés
    (`subscription`, `amount`, `resource_id`...). Séparateur virgule, point-virgule ou tabulation.
+
+   Un export au format **FOCUS** (FinOps Open Cost and Usage Specification 1.0 ou plus récente,
+   https://focus.finops.org/focus-specification/), produit par AWS, Azure, Google Cloud ou
+   Oracle, se dépose tel quel : il est reconnu à ses colonnes et l'aperçu affiche le badge
+   **Format FOCUS**. Le coût importé est le coût facturé (`BilledCost`), toutes catégories de
+   charge comprises (usage, achats, taxes, crédits, ajustements) ; la date est `ChargePeriodStart`,
+   le compte `SubAccountId` (ou `BillingAccountId`), la ressource `ResourceId`.
+
+   Un rapport **AWS Cost and Usage Report** (CUR historique ou CUR 2.0 d'AWS Data Exports,
+   https://docs.aws.amazon.com/cur/latest/userguide/data-dictionary.html) se dépose tel quel, en
+   `.csv` ou compressé en `.csv.gz` : l'aperçu affiche le badge **Format AWS CUR**. Le coût importé
+   est le coût non mixé (`UnblendedCost`), tous types de ligne compris ; le fournisseur est `aws`,
+   le compte `UsageAccountId`, la ressource `ResourceId`. Les étiquettes `resourceTags/user:*` du
+   CUR historique sont reprises sans le préfixe `user:` (le CUR 2.0 range les étiquettes dans une
+   colonne dont AWS ne documente pas la forme CSV : elles ne sont pas lues).
+
+   Un export **Azure Cost Management** « Cost and usage details » (coût réel ou coût amorti,
+   https://learn.microsoft.com/en-us/azure/cost-management-billing/automate/understand-usage-details-fields)
+   se dépose tel quel, en `.csv` ou `.csv.gz` : l'aperçu affiche le badge **Export Azure**, avec
+   « coût réel » ou « coût amorti » quand le fichier permet de le dire. Le coût importé est
+   `CostInBillingCurrency` (avant crédits et taxes) ; le fournisseur est `azure` (ou la colonne
+   `Provider`), le compte `SubscriptionId`, la ressource `ResourceId`, les étiquettes `Tags` (objet
+   JSON). Pour une période, importez l'export du coût réel **ou** celui du coût amorti, pas les
+   deux : les engagements (réservations, plans d'économies) seraient comptés deux fois.
 2. **Gestion > FinOps > Import** : choisir l'entité, déposer le fichier, cliquer sur **Aperçu**.
    L'aperçu compte les lignes nouvelles, déjà importées et rejetées (avec le numéro de ligne et la
    raison) ; rien n'est encore écrit.
@@ -227,6 +251,31 @@ suivi des coûts. Toutes les données citées sont fictives.
    cette date, puis revient dans la liste avec le badge **À revoir**. **Retirer la justification**
    le remet aussitôt à traiter.
 
+### Étape 10 : Exporter les coûts d'un mois pour la comptabilité
+
+1. **Configuration > Plugins > FinOps**, onglet **Général** : choisir le format que votre logiciel
+   de comptabilité importe. **Export comptable : séparateur de colonnes** (point-virgule par
+   défaut), **séparateur décimal** (virgule par défaut) et **encodage** (UTF-8 avec marque d'ordre
+   des octets, qui s'ouvre avec ses accents dans Excel ; Windows-1252 ou ISO-8859-15 pour un
+   logiciel plus ancien).
+2. **Gestion > FinOps > Répartition**, encadré **Export comptable** : choisir le **Mois** (par
+   exemple `2026-10` avec les coûts fictifs de l'étape sur la répartition) puis **Exporter pour la
+   comptabilité**. Le fichier donne une ligne par entité, centre de coût et devise : mois, entité,
+   identifiant de l'entité, centre de coût (vide pour les coûts sans étiquette `cost-center`),
+   montant, devise et nombre de lignes de coût. Seules les entités dans lesquelles vous travaillez
+   sont exportées ; une valeur qui commence par `=`, `+`, `-` ou `@` est précédée d'une apostrophe
+   pour qu'aucun tableur ne l'exécute comme une formule.
+3. Pour figer le mois une fois transmis, cocher **Clore le mois** avant d'exporter. Les coûts de ce
+   mois ne peuvent plus être importés ni supprimés dans ces entités : un nouvel import les compte à
+   part (« dans un mois clos ») et un import qui contient des coûts du mois ne se supprime plus.
+4. Le **Journal des exports** garde chaque export (date, auteur, mois, entité, nombre de lignes,
+   totaux, format) et chaque réouverture. Les **Mois clos** sont listés au-dessus ; **Rouvrir**
+   (droit de purge) rend le mois de nouveau modifiable dans vos entités, par exemple pour importer
+   une facture rectificative, puis on exporte et on clôt de nouveau.
+
+L'export comptable demande le droit de modification sur FinOps : il est journalisé et peut clore
+le mois. Avec le seul droit de lecture, le relevé de showback reste exportable en CSV.
+
 ## 🇬🇧 English
 
 This tutorial follows, step by step, an administrator discovering FinOps: installation, settings,
@@ -257,6 +306,30 @@ then cost tracking. All the data quoted is fictitious.
 
    The `date`, `provider` and `cost` columns are required; other names are accepted
    (`subscription`, `amount`, `resource_id`...). Separator: comma, semicolon or tab.
+
+   An export in the **FOCUS** format (FinOps Open Cost and Usage Specification 1.0 or later,
+   https://focus.finops.org/focus-specification/), produced by AWS, Azure, Google Cloud or Oracle,
+   is uploaded as is: it is recognised from its columns and the preview shows the **FOCUS format**
+   badge. The imported cost is the billed cost (`BilledCost`), all charge categories included
+   (usage, purchases, taxes, credits, adjustments); the date is `ChargePeriodStart`, the account
+   `SubAccountId` (or `BillingAccountId`), the resource `ResourceId`.
+
+   An **AWS Cost and Usage Report** (legacy CUR or CUR 2.0 from AWS Data Exports,
+   https://docs.aws.amazon.com/cur/latest/userguide/data-dictionary.html) is uploaded as is, as a
+   `.csv` or compressed as `.csv.gz`: the preview shows the **AWS CUR format** badge. The imported
+   cost is the unblended cost (`UnblendedCost`), all line item types included; the provider is
+   `aws`, the account `UsageAccountId`, the resource `ResourceId`. The `resourceTags/user:*` tags
+   of the legacy CUR are kept without the `user:` prefix (CUR 2.0 stores tags in a column whose CSV
+   form AWS does not document: they are not read).
+
+   An **Azure Cost Management** "Cost and usage details" export (actual or amortized cost,
+   https://learn.microsoft.com/en-us/azure/cost-management-billing/automate/understand-usage-details-fields)
+   is uploaded as is, as a `.csv` or `.csv.gz`: the preview shows the **Azure export** badge, with
+   "actual cost" or "amortized cost" when the file tells. The imported cost is
+   `CostInBillingCurrency` (before credits and taxes); the provider is `azure` (or the `Provider`
+   column), the account `SubscriptionId`, the resource `ResourceId`, the tags `Tags` (JSON object).
+   For a period, import the actual **or** the amortized export, not both: commitments
+   (reservations, savings plans) would be counted twice.
 2. **Management > FinOps > Import**: choose the entity, upload the file, click **Preview**. The
    preview counts the new, already imported and rejected lines (with the line number and the
    reason); nothing is written yet.
@@ -444,3 +517,27 @@ then cost tracking. All the data quoted is fictitious.
    a **Review date**. The finding moves to **Justified findings** until that date, then comes back
    in the list with the **Review due** badge. **Remove the justification** puts it back to review at
    once.
+
+### Step 10: Export the costs of a month for accounting
+
+1. **Setup > Plugins > FinOps**, **General** tab: choose the format your accounting software
+   imports. **Accounting export: column separator** (semicolon by default), **decimal separator**
+   (comma by default) and **encoding** (UTF-8 with byte order mark, which opens with its accents in
+   Excel; Windows-1252 or ISO-8859-15 for older software).
+2. **Management > FinOps > Allocation**, **Accounting export** box: choose the **Month** (for
+   example `2026-10` with the fictitious costs of the allocation step), then **Export for
+   accounting**. The file has one row per entity, cost center and currency: month, entity, entity
+   ID, cost center (empty for the costs without a `cost-center` tag), amount, currency and number of
+   cost lines. Only the entities you are working in are exported; a value starting with `=`, `+`,
+   `-` or `@` is prefixed with an apostrophe so that no spreadsheet runs it as a formula.
+3. To freeze the month once it has been sent, tick **Close the month** before exporting. The costs
+   of this month can then no longer be imported or deleted in these entities: a new import counts
+   them apart ("in a closed month") and an import that holds costs of the month can no longer be
+   deleted.
+4. The **Export journal** keeps every export (date, author, month, entity, number of rows, totals,
+   format) and every reopening. The **Closed months** are listed above it; **Reopen** (purge right)
+   makes the month editable again in your entities, for example to import a corrected invoice, then
+   export and close it again.
+
+The accounting export needs the update right on FinOps: it is recorded and can close the month.
+With the read right only, the showback statement can still be exported in CSV.
