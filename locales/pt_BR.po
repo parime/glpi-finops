@@ -2020,3 +2020,44 @@ msgstr "Arquivo de exportação do Azure Cost Management"
 
 msgid "Azure Cost Management export (cost and usage details, actual or amortized cost) in CSV, compressed or not, recognised from its columns: the cost in billing currency of each line is imported."
 msgstr "Exportação do Azure Cost Management (detalhes de custo e uso, custo real ou amortizado) em CSV, compactada ou não, reconhecida pelas suas colunas: é importado o custo na moeda de cobrança de cada linha."
+
+#, php-format
+msgid "Change from %1$s to %2$s, in %% (%3$s)"
+msgstr "Variação de %1$s para %2$s, em %% (%3$s)"
+
+#, php-format
+msgid "Cost of %1$s (%2$s)"
+msgstr "Custo de %1$s (%2$s)"
+
+msgid "Cost sources whose last reading failed"
+msgstr "Fontes de custos cuja última leitura falhou"
+
+msgid "FinOps: budgets compared with costs"
+msgstr "FinOps: orçamentos comparados com os custos"
+
+msgid "FinOps: change from the previous month (%)"
+msgstr "FinOps: variação em relação ao mês anterior (%)"
+
+msgid "FinOps: cost of the last imported month"
+msgstr "FinOps: custo do último mês importado"
+
+msgid "FinOps: cost sources in error"
+msgstr "FinOps: fontes de custos com erro"
+
+msgid "FinOps: main providers of the month"
+msgstr "FinOps: principais fornecedores do mês"
+
+msgid "FinOps: main services of the month"
+msgstr "FinOps: principais serviços do mês"
+
+msgid "FinOps: resources not linked to an asset"
+msgstr "FinOps: recursos não vinculados a um ativo"
+
+msgid "No previous month to compare with"
+msgstr "Nenhum mês anterior para comparar"
+
+msgid "Not specified"
+msgstr "Não especificado"
+
+msgid "Threshold reached or projection above budget"
+msgstr "Limite atingido ou projeção acima do orçamento"
