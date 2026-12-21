@@ -2197,3 +2197,103 @@ msgid "Cost anomaly"
 msgid_plural "Cost anomalies"
 msgstr[0] "Anomalia de custo"
 msgstr[1] "Anomalias de custo"
+
+msgid "Where the costs are heading: projection of the current month, forecast of the next three months with a likely range, and the trend of each provider and service."
+msgstr "Para onde vão os custos: projeção do mês em curso, previsão dos três meses seguintes com uma faixa provável e a tendência de cada fornecedor e serviço."
+
+msgid "Compare the forecasts with your budgets to act before an overrun, and ask the owners of rising services whether the increase is expected."
+msgstr "Compare as previsões com seus orçamentos para agir antes de um estouro, e pergunte aos responsáveis pelos serviços em alta se o aumento é esperado."
+
+msgid "How the forecasts are computed"
+msgstr "Como as previsões são calculadas"
+
+msgid "End of the current month: cost already consumed plus the average daily cost times the remaining days. Range: 1.96 times the spread of the daily costs, times the square root of the remaining days."
+msgstr "Fim do mês em curso: custo já consumido mais o custo diário médio vezes os dias restantes. Faixa: 1,96 vezes a dispersão dos custos diários, vezes a raiz quadrada dos dias restantes."
+
+#, php-format
+msgid "Next months: straight line fitted on the totals of the last %1$d complete months (at least %2$d), then extended. Range: usual 95 %% prediction interval of that line, wider the further it goes."
+msgstr "Meses seguintes: reta ajustada aos totais dos últimos %1$d meses completos (pelo menos %2$d) e depois prolongada. Faixa: intervalo de previsão usual de 95 %% dessa reta, mais largo quanto mais distante."
+
+#, php-format
+msgid "Trend: slope of the same line over the last %1$d complete months, as a share of the average monthly cost; stable below %2$s %%."
+msgstr "Tendência: inclinação da mesma reta nos últimos %1$d meses completos, como parte do custo mensal médio; estável abaixo de %2$s %%."
+
+msgid "One section per currency: amounts in different currencies are never added. Only the costs of the entities you are working in are used. A forecast is an estimate from past costs: a new project or a price change is not foreseen."
+msgstr "Uma seção por moeda: valores em moedas diferentes nunca são somados. Apenas os custos das entidades em que você trabalha são usados. Uma previsão é uma estimativa a partir dos custos passados: um novo projeto ou uma mudança de preço não é prevista."
+
+#, php-format
+msgid "Costs known until %s"
+msgstr "Custos conhecidos até %s"
+
+#, php-format
+msgid "Projected end of %1$s (%2$d of %3$d days known)"
+msgstr "Fim de %1$s projetado (%2$d de %3$d dias conhecidos)"
+
+#, php-format
+msgid "Range: %1$s to %2$s; already consumed: %3$s"
+msgstr "Faixa: %1$s a %2$s; já consumido: %3$s"
+
+#, php-format
+msgid "%s is complete: no projection needed"
+msgstr "%s está completo: nenhuma projeção necessária"
+
+#, php-format
+msgid "Forecast for %s"
+msgstr "Previsão para %s"
+
+#, php-format
+msgid "Range: %1$s to %2$s"
+msgstr "Faixa: %1$s a %2$s"
+
+#, php-format
+msgid "At least %d complete months of costs are needed to forecast the next months."
+msgstr "São necessários pelo menos %d meses completos de custos para prever os meses seguintes."
+
+msgid "Forecast"
+msgstr "Previsão"
+
+msgid "Likely range"
+msgstr "Faixa provável"
+
+msgid "in progress"
+msgstr "em curso"
+
+msgid "Trend by provider"
+msgstr "Tendência por fornecedor"
+
+msgid "Trend by service"
+msgstr "Tendência por serviço"
+
+msgid "Monthly average"
+msgstr "Média mensal"
+
+msgid "Trend"
+msgstr "Tendência"
+
+#, php-format
+msgid "No cost imported yet: forecasts need at least a few days of costs, and %d complete months for the next months."
+msgstr "Nenhum custo importado ainda: as previsões precisam de pelo menos alguns dias de custos e de %d meses completos para os meses seguintes."
+
+msgid "Not enough history"
+msgstr "Histórico insuficiente"
+
+#, php-format
+msgid "Rising: %s %% a month"
+msgstr "Em alta: %s %% ao mês"
+
+#, php-format
+msgid "Falling: %s %% a month"
+msgstr "Em queda: %s %% ao mês"
+
+msgid "Stable"
+msgstr "Estável"
+
+msgid "FinOps: projected cost at the end of the month"
+msgstr "FinOps: custo projetado no fim do mês"
+
+msgid "FinOps: costs of the last months and forecast"
+msgstr "FinOps: custos dos últimos meses e previsão"
+
+#, php-format
+msgid "Projected end of %1$s (%2$s), range %3$s to %4$s"
+msgstr "Fim de %1$s projetado (%2$s), faixa %3$s a %4$s"

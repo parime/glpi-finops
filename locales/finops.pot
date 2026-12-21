@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 17:05+0000\n"
+"POT-Creation-Date: 2026-12-21 17:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -204,7 +204,7 @@ msgstr ""
 msgid "Delete the budget"
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/forecast.html.twig
 msgid "Budgets"
 msgstr ""
 
@@ -434,8 +434,8 @@ msgstr ""
 msgid "No resource was billed in the last %d days: import recent costs first."
 msgstr ""
 
-#: templates/optimization.html.twig templates/anomalies.html.twig
-#: src/Profile.php:61
+#: templates/optimization.html.twig templates/forecast.html.twig
+#: templates/anomalies.html.twig src/Profile.php:61
 msgid "Import costs"
 msgstr ""
 
@@ -677,7 +677,7 @@ msgid "Change the format"
 msgstr ""
 
 #: templates/_accounting_export.html.twig templates/overview.html.twig
-#: src/AccountingExport.php:239
+#: templates/forecast.html.twig src/AccountingExport.php:239
 msgid "Month"
 msgstr ""
 
@@ -844,7 +844,8 @@ msgid "Costs in %s"
 msgstr ""
 
 #: templates/allocation.html.twig templates/import.html.twig
-#: src/Allocation.php:245
+#: templates/forecast.html.twig src/Allocation.php:245
+#: src/DashboardCards.php:294
 msgid "Cost"
 msgstr ""
 
@@ -1001,7 +1002,7 @@ msgid "Link a resource to this asset from Management > FinOps > Resources."
 msgstr ""
 
 #: templates/resource_tab.html.twig templates/overview.html.twig
-#: src/DashboardCards.php:195
+#: src/DashboardCards.php:204
 msgid "Resources not linked to an asset"
 msgstr ""
 
@@ -1195,7 +1196,8 @@ msgid ""
 "Import a cost file, then review the months and providers that cost the most."
 msgstr ""
 
-#: templates/overview.html.twig src/DashboardCards.php:116
+#: templates/overview.html.twig src/DashboardCards.php:125
+#: src/DashboardCards.php:245
 msgid "No cost imported yet"
 msgstr ""
 
@@ -1549,6 +1551,145 @@ msgstr ""
 
 #: templates/import.html.twig
 msgid "Delete"
+msgstr ""
+
+#: templates/forecast.html.twig
+msgid ""
+"Where the costs are heading: projection of the current month, forecast of "
+"the next three months with a likely range, and the trend of each provider "
+"and service."
+msgstr ""
+
+#: templates/forecast.html.twig
+msgid ""
+"Compare the forecasts with your budgets to act before an overrun, and ask "
+"the owners of rising services whether the increase is expected."
+msgstr ""
+
+#: templates/forecast.html.twig
+msgid "How the forecasts are computed"
+msgstr ""
+
+#: templates/forecast.html.twig
+msgid ""
+"End of the current month: cost already consumed plus the average daily cost "
+"times the remaining days. Range: 1.96 times the spread of the daily costs, "
+"times the square root of the remaining days."
+msgstr ""
+
+#: templates/forecast.html.twig
+#, php-format
+msgid ""
+"Next months: straight line fitted on the totals of the last %1$d complete "
+"months (at least %2$d), then extended. Range: usual 95 %% prediction "
+"interval of that line, wider the further it goes."
+msgstr ""
+
+#: templates/forecast.html.twig
+#, php-format
+msgid ""
+"Trend: slope of the same line over the last %1$d complete months, as a share "
+"of the average monthly cost; stable below %2$s %%."
+msgstr ""
+
+#: templates/forecast.html.twig
+msgid ""
+"One section per currency: amounts in different currencies are never added. "
+"Only the costs of the entities you are working in are used. A forecast is an "
+"estimate from past costs: a new project or a price change is not foreseen."
+msgstr ""
+
+#: templates/forecast.html.twig
+#, php-format
+msgid "Costs known until %s"
+msgstr ""
+
+#: templates/forecast.html.twig
+#, php-format
+msgid "Projected end of %1$s (%2$d of %3$d days known)"
+msgstr ""
+
+#: templates/forecast.html.twig
+#, php-format
+msgid "Range: %1$s to %2$s; already consumed: %3$s"
+msgstr ""
+
+#: templates/forecast.html.twig
+#, php-format
+msgid "%s is complete: no projection needed"
+msgstr ""
+
+#: templates/forecast.html.twig
+#, php-format
+msgid "Forecast for %s"
+msgstr ""
+
+#: templates/forecast.html.twig
+#, php-format
+msgid "Range: %1$s to %2$s"
+msgstr ""
+
+#: templates/forecast.html.twig
+#, php-format
+msgid ""
+"At least %d complete months of costs are needed to forecast the next months."
+msgstr ""
+
+#: templates/forecast.html.twig src/DashboardCards.php:295 src/Menu.php:139
+msgid "Forecast"
+msgstr ""
+
+#: templates/forecast.html.twig
+msgid "Likely range"
+msgstr ""
+
+#: templates/forecast.html.twig
+msgid "in progress"
+msgstr ""
+
+#: templates/forecast.html.twig
+msgid "Trend by provider"
+msgstr ""
+
+#: templates/forecast.html.twig
+msgid "Trend by service"
+msgstr ""
+
+#: templates/forecast.html.twig
+msgid "Monthly average"
+msgstr ""
+
+#: templates/forecast.html.twig
+msgid "Trend"
+msgstr ""
+
+#: templates/forecast.html.twig src/DashboardCards.php:406
+msgid "Not specified"
+msgstr ""
+
+#: templates/forecast.html.twig
+#, php-format
+msgid ""
+"No cost imported yet: forecasts need at least a few days of costs, and %d "
+"complete months for the next months."
+msgstr ""
+
+#: templates/forecast.html.twig
+msgid "Not enough history"
+msgstr ""
+
+#: templates/forecast.html.twig
+#, php-format
+msgid "Rising: %s %% a month"
+msgstr ""
+
+#: templates/forecast.html.twig
+#, php-format
+msgid "Falling: %s %% a month"
+msgstr ""
+
+#: templates/forecast.html.twig
+msgid "Stable"
 msgstr ""
 
 #: templates/config.html.twig
@@ -2780,72 +2921,81 @@ msgid_plural "Cost lines"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/DashboardCards.php:58 src/Menu.php:49
+#: src/DashboardCards.php:61 src/Menu.php:50
 msgid "FinOps"
 msgstr ""
 
-#: src/DashboardCards.php:61
+#: src/DashboardCards.php:64
 msgid "FinOps: cost of the last imported month"
 msgstr ""
 
-#: src/DashboardCards.php:62
+#: src/DashboardCards.php:65
 msgid "FinOps: change from the previous month (%)"
 msgstr ""
 
-#: src/DashboardCards.php:63
+#: src/DashboardCards.php:66
 msgid "FinOps: main providers of the month"
 msgstr ""
 
-#: src/DashboardCards.php:64
+#: src/DashboardCards.php:67
 msgid "FinOps: main services of the month"
 msgstr ""
 
-#: src/DashboardCards.php:65
+#: src/DashboardCards.php:68
 msgid "FinOps: resources not linked to an asset"
 msgstr ""
 
-#: src/DashboardCards.php:66
+#: src/DashboardCards.php:69
 msgid "FinOps: budgets compared with costs"
 msgstr ""
 
-#: src/DashboardCards.php:67
+#: src/DashboardCards.php:70
 msgid "FinOps: cost sources in error"
 msgstr ""
 
-#: src/DashboardCards.php:69
+#: src/DashboardCards.php:72
 #, php-format
 msgid "FinOps: cost anomalies of the last %d days"
 msgstr ""
 
-#: src/DashboardCards.php:121
+#: src/DashboardCards.php:75
+msgid "FinOps: projected cost at the end of the month"
+msgstr ""
+
+#: src/DashboardCards.php:78
+msgid "FinOps: costs of the last months and forecast"
+msgstr ""
+
+#: src/DashboardCards.php:130 src/DashboardCards.php:251
 #, php-format
 msgid "Cost of %1$s (%2$s)"
 msgstr ""
 
-#: src/DashboardCards.php:140
+#: src/DashboardCards.php:149
 msgid "No previous month to compare with"
 msgstr ""
 
-#: src/DashboardCards.php:146
+#: src/DashboardCards.php:155
 #, php-format
 msgid "Change from %1$s to %2$s, in %% (%3$s)"
 msgstr ""
 
-#: src/DashboardCards.php:216
+#: src/DashboardCards.php:225
 #, php-format
 msgid "Sudden cost increases in the last %d days"
 msgstr ""
 
-#: src/DashboardCards.php:250
+#: src/DashboardCards.php:260
+#, php-format
+msgid "Projected end of %1$s (%2$s), range %3$s to %4$s"
+msgstr ""
+
+#: src/DashboardCards.php:331
 msgid "Threshold reached or projection above budget"
 msgstr ""
 
-#: src/DashboardCards.php:286
+#: src/DashboardCards.php:367
 msgid "Cost sources whose last reading failed"
-msgstr ""
-
-#: src/DashboardCards.php:325
-msgid "Not specified"
 msgstr ""
 
 #: src/Import/CostImporter.php:248
@@ -2903,23 +3053,23 @@ msgid ""
 "first."
 msgstr ""
 
-#: src/Menu.php:116
+#: src/Menu.php:117
 msgid "Costs"
 msgstr ""
 
-#: src/Menu.php:132
+#: src/Menu.php:133
 msgid "Anomalies"
 msgstr ""
 
-#: src/Menu.php:138
+#: src/Menu.php:145
 msgid "Allocation"
 msgstr ""
 
-#: src/Menu.php:144
+#: src/Menu.php:151
 msgid "Optimization"
 msgstr ""
 
-#: src/Menu.php:151
+#: src/Menu.php:158
 msgid "Import"
 msgstr ""
 
