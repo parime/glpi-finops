@@ -17,15 +17,17 @@
 
 use Glpi\Plugin\Hooks;
 use GlpiPlugin\Finops\BudgetTicket;
+use GlpiPlugin\Finops\CostAnomaly;
 use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\CostLine;
+use GlpiPlugin\Finops\DashboardCards;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\Profile;
 use GlpiPlugin\Finops\Resource;
 use GlpiPlugin\Finops\UnderusedTicket;
 
-define('PLUGIN_FINOPS_VERSION', '0.9.0');
+define('PLUGIN_FINOPS_VERSION', '0.10.0');
 define('PLUGIN_FINOPS_MIN_GLPI', '11.0.0');
 // GLPI 11 et 12 depuis un seul code source (voir src/Compat/).
 define('PLUGIN_FINOPS_MAX_GLPI', '12.99.99');
@@ -57,11 +59,17 @@ function plugin_init_finops(): void
     Plugin::registerClass(BudgetTicket::class, ['addtabon' => ['Ticket']]);
     // Tickets proposés pour une ressource sous-utilisée (issue #8) : onglet du ticket relié.
     Plugin::registerClass(UnderusedTicket::class, ['addtabon' => ['Ticket']]);
+    // Anomalies de coût (issue #18) : modèle de notification réglable dans Configuration >
+    // Notifications (notification envoyée seulement si activée dans la configuration du plugin).
+    Plugin::registerClass(CostAnomaly::class, ['notificationtemplates_types' => true]);
 
     // Charte commune, section 9 : une seule entrée de menu d'usage (Gestion > FinOps, écrans en
     // onglets) et tous les réglages dans la page de configuration du plugin (Configuration > Plugins).
     $PLUGIN_HOOKS[Hooks::MENU_TOADD]['finops'] = ['management' => [Menu::class]];
     $PLUGIN_HOOKS[Hooks::CONFIG_PAGE]['finops'] = 'front/config.php';
+
+    // Cartes du tableau de bord natif de GLPI (issue #23), proposées avec le droit de lecture du plugin.
+    $PLUGIN_HOOKS[Hooks::DASHBOARD_CARDS]['finops'] = [DashboardCards::class, 'cards'];
 }
 
 /**

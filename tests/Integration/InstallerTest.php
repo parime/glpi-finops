@@ -76,11 +76,27 @@ final class InstallerTest extends TestCase
                 'underused_cpu'     => $before['underused_cpu'],
                 'underused_days'    => $before['underused_days'],
                 'underused_rightsizing' => $before['underused_rightsizing'],
+                'anomaly_factor'     => $before['anomaly_factor'],
+                'anomaly_window'     => $before['anomaly_window'],
+                'anomaly_min_amount' => $before['anomaly_min_amount'],
+                'anomaly_notify'     => $before['anomaly_notify'],
                 'csv_separator'     => $before['csv_separator'],
                 'csv_decimal'       => $before['csv_decimal'],
                 'csv_encoding'      => $before['csv_encoding'],
             ], $saved);
             $this->assertSame(Config::MAX_UPLOAD_MB * 1024 * 1024, Config::maxUploadBytes());
+
+            // Anomalies de coût (issue #18) : valeurs bornées, case de notification gardée si absente.
+            $saved = Config::save([
+                'anomaly_factor' => '0.2', 'anomaly_window' => '500', 'anomaly_min_amount' => 'abc',
+                'anomaly_notify' => '1',
+            ]);
+            $this->assertSame(['1', '90', '10', '1'], [
+                $saved['anomaly_factor'], $saved['anomaly_window'], $saved['anomaly_min_amount'],
+                $saved['anomaly_notify'],
+            ]);
+            $this->assertSame('1', Config::save(['anomaly_factor' => '2.5'])['anomaly_notify']);
+            $this->assertSame('2.5', Config::load()['anomaly_factor']);
 
             // Export comptable (issue #22) : valeurs connues seulement, jamais virgule et virgule.
             $saved = Config::save([

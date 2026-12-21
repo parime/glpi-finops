@@ -2020,3 +2020,180 @@ msgstr "Azure-Cost-Management-Exportdatei"
 
 msgid "Azure Cost Management export (cost and usage details, actual or amortized cost) in CSV, compressed or not, recognised from its columns: the cost in billing currency of each line is imported."
 msgstr "Azure-Cost-Management-Export (Kosten- und Nutzungsdetails, tatsächliche oder amortisierte Kosten) als CSV, komprimiert oder nicht, an seinen Spalten erkannt: importiert werden die Kosten in Abrechnungswährung jeder Zeile."
+
+#, php-format
+msgid "Change from %1$s to %2$s, in %% (%3$s)"
+msgstr "Veränderung von %1$s zu %2$s, in %% (%3$s)"
+
+#, php-format
+msgid "Cost of %1$s (%2$s)"
+msgstr "Kosten für %1$s (%2$s)"
+
+msgid "Cost sources whose last reading failed"
+msgstr "Kostenquellen, deren letzter Abruf fehlgeschlagen ist"
+
+msgid "FinOps: budgets compared with costs"
+msgstr "FinOps: Budgets im Vergleich zu den Kosten"
+
+msgid "FinOps: change from the previous month (%)"
+msgstr "FinOps: Veränderung gegenüber dem Vormonat (%)"
+
+msgid "FinOps: cost of the last imported month"
+msgstr "FinOps: Kosten des zuletzt importierten Monats"
+
+msgid "FinOps: cost sources in error"
+msgstr "FinOps: Kostenquellen mit Fehler"
+
+msgid "FinOps: main providers of the month"
+msgstr "FinOps: wichtigste Anbieter des Monats"
+
+msgid "FinOps: main services of the month"
+msgstr "FinOps: wichtigste Dienste des Monats"
+
+msgid "FinOps: resources not linked to an asset"
+msgstr "FinOps: keinem Asset zugeordnete Ressourcen"
+
+msgid "No previous month to compare with"
+msgstr "Kein Vormonat zum Vergleich"
+
+msgid "Not specified"
+msgstr "Nicht angegeben"
+
+msgid "Threshold reached or projection above budget"
+msgstr "Schwelle erreicht oder Prognose über dem Budget"
+
+msgid "Anomaly threshold (times the usual spread)"
+msgstr "Anomalieschwelle (Vielfaches der üblichen Streuung)"
+
+msgid "A day is an anomaly when its cost exceeds the median of the previous days by at least this many times their usual spread (median absolute deviation, at least a tenth of the median). Lower: more anomalies; higher: only the sharpest increases."
+msgstr "Ein Tag ist eine Anomalie, wenn seine Kosten den Median der vorherigen Tage um mindestens so viele Male ihre übliche Streuung übersteigen (mittlere absolute Abweichung, mindestens ein Zehntel des Medians). Niedriger: mehr Anomalien; höher: nur die deutlichsten Anstiege."
+
+msgid "Anomaly reference window (days)"
+msgstr "Referenzzeitraum für Anomalien (Tage)"
+
+msgid "Number of previous days used to compute the usual daily cost of each provider and service. At least 7 days of history are needed before a day is checked."
+msgstr "Anzahl der vorherigen Tage, aus denen die üblichen Tageskosten jedes Anbieters und Dienstes berechnet werden. Mindestens 7 Tage Verlauf sind nötig, bevor ein Tag geprüft wird."
+
+msgid "Minimum increase of an anomaly"
+msgstr "Mindestanstieg einer Anomalie"
+
+msgid "Increases smaller than this amount, in the currency of the costs, are never reported, so that small services do not raise alerts for a few cents."
+msgstr "Anstiege unter diesem Betrag, in der Währung der Kosten, werden nie gemeldet, damit kleine Dienste nicht wegen einiger Cent Alarm auslösen."
+
+msgid "Send a GLPI notification for each new anomaly"
+msgstr "Für jede neue Anomalie eine GLPI-Benachrichtigung senden"
+
+msgid "Uses the \"FinOps - Cost anomaly\" notification, whose recipients are set in Setup > Notifications. Off: anomalies are only listed in Management > FinOps > Anomalies."
+msgstr "Verwendet die Benachrichtigung \"FinOps - Cost anomaly\", deren Empfänger unter Einrichtung > Benachrichtigungen festgelegt werden. Aus: Anomalien werden nur unter Verwaltung > FinOps > Anomalien aufgeführt."
+
+msgid "Sudden cost increases: for each provider and service, the cost of a day is compared with the usual daily cost of the previous days. A day well above its usual level is reported, with its severity."
+msgstr "Plötzliche Kostenanstiege: Für jeden Anbieter und Dienst werden die Kosten eines Tages mit den üblichen Tageskosten der vorherigen Tage verglichen. Ein Tag deutlich über seinem üblichen Niveau wird mit seinem Schweregrad gemeldet."
+
+msgid "Check each anomaly with the owner of the service: an expected change (new project, migration) needs nothing more; an unexpected one should be investigated before it lasts."
+msgstr "Prüfen Sie jede Anomalie mit dem Verantwortlichen des Dienstes: Eine erwartete Änderung (neues Projekt, Migration) erfordert nichts weiter; eine unerwartete sollte untersucht werden, bevor sie andauert."
+
+msgid "How anomalies are detected"
+msgstr "Wie Anomalien erkannt werden"
+
+msgid "The automatic action does it every day; use this button after an import."
+msgstr "Die automatische Aktion erledigt das täglich; verwenden Sie diese Schaltfläche nach einem Import."
+
+msgid "Detect now"
+msgstr "Jetzt erkennen"
+
+#, php-format
+msgid "Usual daily cost: median of the %d previous days, a day without cost counting as zero."
+msgstr "Übliche Tageskosten: Median der %d vorherigen Tage, ein Tag ohne Kosten zählt als null."
+
+msgid "Usual spread: median absolute deviation of those days, times 1.4826, and at least a tenth of the usual cost."
+msgstr "Übliche Streuung: mittlere absolute Abweichung dieser Tage, mal 1,4826, und mindestens ein Zehntel der üblichen Kosten."
+
+#, php-format
+msgid "Anomaly: cost of the day above the usual cost by at least %1$s times the usual spread and by at least %2$s (in the currency of the costs)."
+msgstr "Anomalie: Tageskosten über den üblichen Kosten um mindestens das %1$s-fache der üblichen Streuung und um mindestens %2$s (in der Währung der Kosten)."
+
+#, php-format
+msgid "Strong anomaly: score of at least %s, twice the threshold."
+msgstr "Starke Anomalie: Wert von mindestens %s, das Doppelte der Schwelle."
+
+#, php-format
+msgid "Each provider, service, entity and currency is a separate series: amounts in different currencies are never added. A day needs at least %1$d days of history. The last %2$d days are checked again at each detection, so a re-import or a new threshold updates them."
+msgstr "Jeder Anbieter, Dienst, jede Entität und Währung bildet eine eigene Reihe: Beträge in verschiedenen Währungen werden nie addiert. Ein Tag braucht mindestens %1$d Tage Verlauf. Die letzten %2$d Tage werden bei jeder Erkennung neu geprüft, ein erneuter Import oder eine neue Schwelle aktualisiert sie."
+
+msgid "GLPI notification on"
+msgstr "GLPI-Benachrichtigung an"
+
+msgid "GLPI notification off"
+msgstr "GLPI-Benachrichtigung aus"
+
+msgid "Severity"
+msgstr "Schweregrad"
+
+msgid "Strong"
+msgstr "Stark"
+
+msgid "Moderate"
+msgstr "Mäßig"
+
+#, php-format
+msgid "Anomalies of the last %d days"
+msgstr "Anomalien der letzten %d Tage"
+
+msgid "No sudden cost increase found. Anomalies need daily costs: import them regularly, then detect again."
+msgstr "Kein plötzlicher Kostenanstieg gefunden. Anomalien benötigen tägliche Kosten: Importieren Sie sie regelmäßig und starten Sie die Erkennung erneut."
+
+#, php-format
+msgid "Only the %d most recent anomalies are shown: use the filter to see the others."
+msgstr "Nur die %d neuesten Anomalien werden angezeigt: Verwenden Sie den Filter, um die anderen zu sehen."
+
+msgid "Day"
+msgstr "Tag"
+
+msgid "Provider and service"
+msgstr "Anbieter und Dienst"
+
+msgid "Cost of the day"
+msgstr "Tageskosten"
+
+msgid "Usual daily cost"
+msgstr "Übliche Tageskosten"
+
+msgid "Increase"
+msgstr "Anstieg"
+
+#, php-format
+msgid "Score %s"
+msgstr "Wert %s"
+
+#, php-format
+msgid "%1$d cost series checked: %2$d anomalies, %3$d new, %4$d no longer valid."
+msgstr "%1$d Kostenreihen geprüft: %2$d Anomalien, %3$d neu, %4$d nicht mehr gültig."
+
+msgid "Sudden cost increase"
+msgstr "Plötzlicher Kostenanstieg"
+
+msgid "Detects the sudden cost increases in the imported costs"
+msgstr "Erkennt plötzliche Anstiege in den importierten Kosten"
+
+#, php-format
+msgid "%1$d cost series checked, %2$d new anomalies"
+msgstr "%1$d Kostenreihen geprüft, %2$d neue Anomalien"
+
+#, php-format
+msgid "FinOps: cost anomalies of the last %d days"
+msgstr "FinOps: Kostenanomalien der letzten %d Tage"
+
+#, php-format
+msgid "Sudden cost increases in the last %d days"
+msgstr "Plötzliche Kostenanstiege der letzten %d Tage"
+
+msgid "Anomalies"
+msgstr "Anomalien"
+
+msgid "Score"
+msgstr "Wert"
+
+msgid "Cost anomaly"
+msgid_plural "Cost anomalies"
+msgstr[0] "Kostenanomalie"
+msgstr[1] "Kostenanomalien"

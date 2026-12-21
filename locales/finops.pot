@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 01:08+0000\n"
+"POT-Creation-Date: 2026-12-21 17:05+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -130,6 +130,7 @@ msgid "Last cost day"
 msgstr ""
 
 #: templates/budgets.html.twig templates/optimization.html.twig
+#: templates/anomalies.html.twig
 msgid "Thresholds"
 msgstr ""
 
@@ -154,7 +155,7 @@ msgid "No alert sent yet for this budget."
 msgstr ""
 
 #: templates/budgets.html.twig templates/ticket_budget.html.twig
-#: front/allocation.php:95 src/NotificationTargetCostBudget.php:118
+#: front/allocation.php:98 src/NotificationTargetCostBudget.php:118
 msgid "Period"
 msgstr ""
 
@@ -294,7 +295,8 @@ msgid "The amount applies to each calendar month, quarter or year."
 msgstr ""
 
 #: templates/budgets.html.twig templates/_sangfor_accounts.html.twig
-#: src/Allocation.php:236 src/Allocation.php:248
+#: src/AccountingExport.php:240 src/Allocation.php:234 src/Allocation.php:246
+#: src/NotificationTargetCostAnomaly.php:81
 #: src/NotificationTargetCostBudget.php:122
 msgid "Currency"
 msgstr ""
@@ -419,7 +421,7 @@ msgstr ""
 msgid "Show"
 msgstr ""
 
-#: templates/optimization.html.twig
+#: templates/optimization.html.twig templates/anomalies.html.twig
 msgid "Filter"
 msgstr ""
 
@@ -432,7 +434,8 @@ msgstr ""
 msgid "No resource was billed in the last %d days: import recent costs first."
 msgstr ""
 
-#: templates/optimization.html.twig src/Profile.php:61
+#: templates/optimization.html.twig templates/anomalies.html.twig
+#: src/Profile.php:61
 msgid "Import costs"
 msgstr ""
 
@@ -650,6 +653,124 @@ msgstr ""
 msgid "ISO 4217 code of the prices (EUR, USD...)."
 msgstr ""
 
+#: templates/_accounting_export.html.twig src/AccountingExport.php:46
+msgid "Accounting export"
+msgid_plural "Accounting exports"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_accounting_export.html.twig
+msgid ""
+"Costs of one month by entity and cost center, for the entities you are "
+"working in, in a file your accounting software imports. Amounts have two "
+"decimals; text cells that could be read as a formula are prefixed with an "
+"apostrophe."
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+#, php-format
+msgid "File format: %s."
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Change the format"
+msgstr ""
+
+#: templates/_accounting_export.html.twig templates/overview.html.twig
+#: src/AccountingExport.php:239
+msgid "Month"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid ""
+"Close the month: no cost of this month can then be imported or deleted in "
+"these entities"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Export for accounting"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid ""
+"The accounting export is recorded in a journal and can close the month: it "
+"needs the update right on FinOps. The showback above can still be exported "
+"in CSV."
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Closed months"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid ""
+"No closed month: the costs of every month can still be imported or deleted."
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Entities"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Closed by"
+msgstr ""
+
+#: templates/_accounting_export.html.twig templates/import.html.twig
+msgid "Date"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid ""
+"Reopen this month in your entities? Its costs can then be imported or "
+"deleted again."
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Reopen"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Export journal"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "No accounting export yet."
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Action"
+msgstr ""
+
+#: templates/_accounting_export.html.twig src/AccountingExport.php:239
+msgid "Entity"
+msgstr ""
+
+#: templates/_accounting_export.html.twig templates/import.html.twig
+msgid "By"
+msgstr ""
+
+#: templates/_accounting_export.html.twig templates/import.html.twig
+msgid "Result"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+msgid "Month closed"
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+#, php-format
+msgid "%d entity"
+msgid_plural "%d entities"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_accounting_export.html.twig
+#, php-format
+msgid "%d row"
+msgid_plural "%d rows"
+msgstr[0] ""
+msgstr[1] ""
+
 #: templates/_ovh_status.html.twig
 #, php-format
 msgid "Read on %s"
@@ -691,7 +812,7 @@ msgstr ""
 msgid "To (month)"
 msgstr ""
 
-#: templates/allocation.html.twig front/allocation.php:96
+#: templates/allocation.html.twig front/allocation.php:99
 msgid "Allocated by"
 msgstr ""
 
@@ -723,11 +844,11 @@ msgid "Costs in %s"
 msgstr ""
 
 #: templates/allocation.html.twig templates/import.html.twig
-#: src/Allocation.php:247
+#: src/Allocation.php:245
 msgid "Cost"
 msgstr ""
 
-#: templates/allocation.html.twig src/Allocation.php:236 src/Allocation.php:248
+#: templates/allocation.html.twig src/Allocation.php:234 src/Allocation.php:246
 msgid "Share (%)"
 msgstr ""
 
@@ -736,7 +857,7 @@ msgid "costs that do not carry this value"
 msgstr ""
 
 #: templates/allocation.html.twig templates/overview.html.twig
-#: src/Allocation.php:236 src/Allocation.php:256 src/Allocation.php:257
+#: src/Allocation.php:234 src/Allocation.php:254 src/Allocation.php:255
 msgid "Total"
 msgstr ""
 
@@ -758,11 +879,11 @@ msgstr ""
 msgid "Recipients"
 msgstr ""
 
-#: templates/allocation.html.twig front/allocation.php:103
+#: templates/allocation.html.twig front/allocation.php:106
 msgid "Shared costs"
 msgstr ""
 
-#: templates/allocation.html.twig front/allocation.php:105
+#: templates/allocation.html.twig front/allocation.php:108
 msgid "Allocation key"
 msgstr ""
 
@@ -785,15 +906,15 @@ msgstr ""
 msgid "shared costs to spread: %s"
 msgstr ""
 
-#: templates/allocation.html.twig src/Allocation.php:235 src/Allocation.php:247
+#: templates/allocation.html.twig src/Allocation.php:233 src/Allocation.php:245
 msgid "Recipient"
 msgstr ""
 
-#: templates/allocation.html.twig src/Allocation.php:235
+#: templates/allocation.html.twig src/Allocation.php:233
 msgid "Direct costs"
 msgstr ""
 
-#: templates/allocation.html.twig src/Allocation.php:235
+#: templates/allocation.html.twig src/Allocation.php:233
 msgid "Share of the shared costs"
 msgstr ""
 
@@ -867,7 +988,7 @@ msgid ""
 "% in total at most. A GLPI entity is written with its name or its ID."
 msgstr ""
 
-#: templates/allocation.html.twig src/Allocation.php:230
+#: templates/allocation.html.twig src/Allocation.php:228
 msgid "Unallocated"
 msgstr ""
 
@@ -880,6 +1001,7 @@ msgid "Link a resource to this asset from Management > FinOps > Resources."
 msgstr ""
 
 #: templates/resource_tab.html.twig templates/overview.html.twig
+#: src/DashboardCards.php:195
 msgid "Resources not linked to an asset"
 msgstr ""
 
@@ -891,12 +1013,13 @@ msgstr ""
 #: templates/import.html.twig templates/underused_ticket_tab.html.twig
 #: templates/resources.html.twig src/ChargebackRule.php:92
 #: src/ChargebackRule.php:121 src/CostBudget.php:105
+#: src/NotificationTargetCostAnomaly.php:75
 msgid "Provider"
 msgstr ""
 
 #: templates/resource_tab.html.twig templates/ticket_underused.html.twig
 #: templates/import.html.twig templates/underused_ticket_tab.html.twig
-#: templates/resources.html.twig
+#: templates/resources.html.twig src/NotificationTargetCostAnomaly.php:76
 msgid "Service"
 msgstr ""
 
@@ -1072,7 +1195,7 @@ msgid ""
 "Import a cost file, then review the months and providers that cost the most."
 msgstr ""
 
-#: templates/overview.html.twig
+#: templates/overview.html.twig src/DashboardCards.php:116
 msgid "No cost imported yet"
 msgstr ""
 
@@ -1094,10 +1217,6 @@ msgstr ""
 
 #: templates/overview.html.twig
 msgid "Costs by provider and by month"
-msgstr ""
-
-#: templates/overview.html.twig
-msgid "Month"
 msgstr ""
 
 #: templates/overview.html.twig
@@ -1255,6 +1374,42 @@ msgid "Preview before import"
 msgstr ""
 
 #: templates/import.html.twig
+msgid "Billed cost (BilledCost) of each line, all charge categories included."
+msgstr ""
+
+#: templates/import.html.twig
+msgid "FOCUS format"
+msgstr ""
+
+#: templates/import.html.twig
+msgid ""
+"Unblended cost (UnblendedCost) of each line, all line item types included."
+msgstr ""
+
+#: templates/import.html.twig
+msgid "AWS CUR format"
+msgstr ""
+
+#: templates/import.html.twig
+msgid ""
+"Cost in billing currency (CostInBillingCurrency) of each line, before "
+"credits and taxes. Do not import both the actual and the amortized export of "
+"the same period."
+msgstr ""
+
+#: templates/import.html.twig
+msgid "Azure export, actual cost"
+msgstr ""
+
+#: templates/import.html.twig
+msgid "Azure export, amortized cost"
+msgstr ""
+
+#: templates/import.html.twig
+msgid "Azure cost export"
+msgstr ""
+
+#: templates/import.html.twig
 #, php-format
 msgid "%s new lines"
 msgstr ""
@@ -1267,6 +1422,18 @@ msgstr ""
 #: templates/import.html.twig
 #, php-format
 msgid "%s rejected"
+msgstr ""
+
+#: templates/import.html.twig
+#, php-format
+msgid "%s in a closed month"
+msgstr ""
+
+#: templates/import.html.twig
+#, php-format
+msgid ""
+"Months already exported and closed: %s. Their lines will not be imported; "
+"the month must be reopened first (Management > FinOps > Allocation)."
 msgstr ""
 
 #: templates/import.html.twig
@@ -1283,10 +1450,6 @@ msgstr ""
 
 #: templates/import.html.twig
 msgid "First new lines"
-msgstr ""
-
-#: templates/import.html.twig
-msgid "Date"
 msgstr ""
 
 #: templates/import.html.twig
@@ -1337,6 +1500,30 @@ msgid ""
 msgstr ""
 
 #: templates/import.html.twig
+msgid ""
+"Exports in the FOCUS format (FinOps Open Cost and Usage Specification 1.0 or "
+"later, from AWS, Azure, Google Cloud, Oracle...) are recognised from their "
+"columns and imported as is: the billed cost (BilledCost) is used."
+msgstr ""
+
+#: templates/import.html.twig
+msgid ""
+"AWS Cost and Usage Reports (legacy CUR or CUR 2.0, CSV file, gzip-compressed "
+"or not) are recognised from their columns: the unblended cost "
+"(UnblendedCost) of each line is imported, with the resource tags of the "
+"legacy CUR."
+msgstr ""
+
+#: templates/import.html.twig
+msgid ""
+"Azure Cost Management exports (cost and usage details, actual or amortized "
+"cost, CSV file, gzip-compressed or not) are recognised from their columns: "
+"the cost in billing currency (CostInBillingCurrency) of each line is "
+"imported. Import either the actual or the amortized export of a period, not "
+"both."
+msgstr ""
+
+#: templates/import.html.twig
 msgid "Preview"
 msgstr ""
 
@@ -1353,11 +1540,7 @@ msgid "File"
 msgstr ""
 
 #: templates/import.html.twig
-msgid "By"
-msgstr ""
-
-#: templates/import.html.twig
-msgid "Result"
+msgid "Closed month"
 msgstr ""
 
 #: templates/import.html.twig
@@ -1477,6 +1660,38 @@ msgid ""
 msgstr ""
 
 #: templates/config.html.twig
+msgid "Accounting export: column separator"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Character between the columns of the accounting export (costs of a month by "
+"entity and cost center, in Management > FinOps > Allocation). Use the one "
+"your accounting software expects."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Accounting export: decimal separator"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"How the amounts are written. With the comma as column separator, the point "
+"is always used."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Accounting export: encoding"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"UTF-8 with byte order mark opens with its accents in Excel. Windows-1252 and "
+"ISO-8859-15 suit older accounting software; characters they lack are "
+"replaced by a question mark."
+msgstr ""
+
+#: templates/config.html.twig
 msgid "Low CPU threshold (%)"
 msgstr ""
 
@@ -1505,6 +1720,50 @@ msgstr ""
 msgid ""
 "Share of the monthly cost saved by moving a low CPU resource to a smaller "
 "size. The other findings count the whole monthly cost."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Anomaly threshold (times the usual spread)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"A day is an anomaly when its cost exceeds the median of the previous days by "
+"at least this many times their usual spread (median absolute deviation, at "
+"least a tenth of the median). Lower: more anomalies; higher: only the "
+"sharpest increases."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Anomaly reference window (days)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Number of previous days used to compute the usual daily cost of each "
+"provider and service. At least 7 days of history are needed before a day is "
+"checked."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Minimum increase of an anomaly"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Increases smaller than this amount, in the currency of the costs, are never "
+"reported, so that small services do not raise alerts for a few cents."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Send a GLPI notification for each new anomaly"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Uses the \"FinOps - Cost anomaly\" notification, whose recipients are set in "
+"Setup > Notifications. Off: anomalies are only listed in Management > FinOps "
+"> Anomalies."
 msgstr ""
 
 #: templates/config.html.twig
@@ -1620,6 +1879,130 @@ msgstr ""
 
 #: templates/underused_ticket_tab.html.twig
 msgid "The resource of this ticket is in an entity you cannot see."
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid ""
+"Sudden cost increases: for each provider and service, the cost of a day is "
+"compared with the usual daily cost of the previous days. A day well above "
+"its usual level is reported, with its severity."
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid ""
+"Check each anomaly with the owner of the service: an expected change (new "
+"project, migration) needs nothing more; an unexpected one should be "
+"investigated before it lasts."
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "How anomalies are detected"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid ""
+"The automatic action does it every day; use this button after an import."
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "Detect now"
+msgstr ""
+
+#: templates/anomalies.html.twig
+#, php-format
+msgid ""
+"Usual daily cost: median of the %d previous days, a day without cost "
+"counting as zero."
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid ""
+"Usual spread: median absolute deviation of those days, times 1.4826, and at "
+"least a tenth of the usual cost."
+msgstr ""
+
+#: templates/anomalies.html.twig
+#, php-format
+msgid ""
+"Anomaly: cost of the day above the usual cost by at least %1$s times the "
+"usual spread and by at least %2$s (in the currency of the costs)."
+msgstr ""
+
+#: templates/anomalies.html.twig
+#, php-format
+msgid "Strong anomaly: score of at least %s, twice the threshold."
+msgstr ""
+
+#: templates/anomalies.html.twig
+#, php-format
+msgid ""
+"Each provider, service, entity and currency is a separate series: amounts in "
+"different currencies are never added. A day needs at least %1$d days of "
+"history. The last %2$d days are checked again at each detection, so a re-"
+"import or a new threshold updates them."
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "GLPI notification on"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "GLPI notification off"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "Severity"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "Strong"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "Moderate"
+msgstr ""
+
+#: templates/anomalies.html.twig
+#, php-format
+msgid "Anomalies of the last %d days"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid ""
+"No sudden cost increase found. Anomalies need daily costs: import them "
+"regularly, then detect again."
+msgstr ""
+
+#: templates/anomalies.html.twig
+#, php-format
+msgid ""
+"Only the %d most recent anomalies are shown: use the filter to see the "
+"others."
+msgstr ""
+
+#: templates/anomalies.html.twig src/NotificationTargetCostAnomaly.php:78
+msgid "Day"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "Provider and service"
+msgstr ""
+
+#: templates/anomalies.html.twig src/NotificationTargetCostAnomaly.php:79
+msgid "Cost of the day"
+msgstr ""
+
+#: templates/anomalies.html.twig src/NotificationTargetCostAnomaly.php:80
+msgid "Usual daily cost"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "Increase"
+msgstr ""
+
+#: templates/anomalies.html.twig
+#, php-format
+msgid "Score %s"
 msgstr ""
 
 #: templates/_ovh_accounts.html.twig
@@ -1920,35 +2303,59 @@ msgstr ""
 msgid "Manage the OVHcloud accounts"
 msgstr ""
 
-#: front/allocation.php:40 front/budget.php:42 front/import.php:43
+#: front/accountingexport.php:34
+msgid "Choose the month to export."
+msgstr ""
+
+#: front/accountingexport.php:50
+msgid "Choose the month to reopen."
+msgstr ""
+
+#: front/accountingexport.php:55
+#, php-format
+msgid "Month %s reopened: its costs can be imported or deleted again."
+msgstr ""
+
+#: front/accountingexport.php:56
+#, php-format
+msgid "Month %s is not closed in your entities."
+msgstr ""
+
+#: front/allocation.php:43 front/budget.php:42 front/import.php:44
 msgid "Choose an entity you have access to."
 msgstr ""
 
-#: front/allocation.php:47 front/allocation.php:59
+#: front/allocation.php:50 front/allocation.php:62
 msgid "Chargeback rule saved."
 msgstr ""
 
-#: front/allocation.php:66
+#: front/allocation.php:69
 msgid "Chargeback rule deleted."
 msgstr ""
 
-#: front/allocation.php:94
+#: front/allocation.php:97
 msgid "Report"
 msgstr ""
 
-#: front/allocation.php:94
+#: front/allocation.php:97
 msgid "Chargeback"
 msgstr ""
 
-#: front/allocation.php:94
+#: front/allocation.php:97
 msgid "Showback"
 msgstr ""
 
-#: front/allocation.php:102 src/ChargebackRule.php:42
+#: front/allocation.php:105 src/ChargebackRule.php:42
 msgid "Chargeback rule"
 msgid_plural "Chargeback rules"
 msgstr[0] ""
 msgstr[1] ""
+
+#: front/anomaly.php:36
+#, php-format
+msgid ""
+"%1$d cost series checked: %2$d anomalies, %3$d new, %4$d no longer valid."
+msgstr ""
 
 #: front/budget.php:49 front/budget.php:61
 msgid "Budget saved."
@@ -1967,36 +2374,49 @@ msgstr ""
 msgid "%1$d budgets checked, %2$d new alerts"
 msgstr ""
 
-#: front/config.php:36
+#: front/config.php:37
 msgid "Settings saved."
 msgstr ""
 
-#: front/import.php:47
+#: front/import.php:48
 msgid "Choose a CSV file."
 msgstr ""
 
-#: front/import.php:49
+#: front/import.php:50
 msgid "Only .csv, .txt, .csv.gz and .txt.gz files are accepted."
 msgstr ""
 
-#: front/import.php:63
+#: front/import.php:68
 msgid "No valid cost line in the file."
 msgstr ""
 
-#: front/import.php:67 src/Import/CostImporter.php:241
+#: front/import.php:72 src/Import/CostImporter.php:269
 msgid "The file cannot be read."
 msgstr ""
 
-#: front/import.php:90
+#: front/import.php:102
 msgid "The preview has expired: upload the file again."
 msgstr ""
 
-#: front/import.php:103
+#: front/import.php:115
 #, php-format
 msgid "Import done: %1$d new lines, %2$d already known, %3$d rejected."
 msgstr ""
 
-#: front/import.php:118
+#: front/import.php:124
+#, php-format
+msgid "%d line belongs to a closed month and was not imported."
+msgid_plural "%d lines belong to a closed month and were not imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#: front/import.php:146
+msgid ""
+"This import contains costs of a closed month: reopen the month before "
+"deleting it."
+msgstr ""
+
+#: front/import.php:155
 msgid "Import deleted with its cost lines."
 msgstr ""
 
@@ -2074,6 +2494,59 @@ msgstr ""
 msgid ""
 "Sangfor SCP read failed, the inventory and the costs already read are kept: "
 "%s"
+msgstr ""
+
+#: src/AccountingExport.php:239
+msgid "Entity ID"
+msgstr ""
+
+#: src/AccountingExport.php:240 src/ChargebackRule.php:89
+#: src/ChargebackRule.php:124 src/CostBudget.php:107
+msgid "Cost center"
+msgstr ""
+
+#: src/AccountingExport.php:240
+msgid "Amount"
+msgstr ""
+
+#: src/AccountingExport.php:241
+msgid "Number of cost lines"
+msgstr ""
+
+#: src/AccountingExport.php:277
+msgid "Month reopened"
+msgstr ""
+
+#: src/AccountingExport.php:278
+msgid "Export"
+msgstr ""
+
+#: src/AccountingExport.php:302
+msgid "Semicolon (;)"
+msgstr ""
+
+#: src/AccountingExport.php:303
+msgid "Comma (,)"
+msgstr ""
+
+#: src/AccountingExport.php:304
+msgid "Tab"
+msgstr ""
+
+#: src/AccountingExport.php:305
+msgid "Vertical bar (|)"
+msgstr ""
+
+#: src/AccountingExport.php:308
+msgid "Comma (1234,56)"
+msgstr ""
+
+#: src/AccountingExport.php:309
+msgid "Point (1234.56)"
+msgstr ""
+
+#: src/AccountingExport.php:312
+msgid "UTF-8 with byte order mark (Excel)"
 msgstr ""
 
 #: src/AssetMatcher.php:68
@@ -2155,10 +2628,6 @@ msgstr ""
 msgid "GLPI entity"
 msgstr ""
 
-#: src/ChargebackRule.php:89 src/ChargebackRule.php:124 src/CostBudget.php:107
-msgid "Cost center"
-msgstr ""
-
 #: src/ChargebackRule.php:90
 msgid "Tag (application, team...)"
 msgstr ""
@@ -2216,6 +2685,31 @@ msgstr ""
 
 #: src/ChargebackRule.php:218
 msgid "A manual key needs at least one recipient=percentage line."
+msgstr ""
+
+#: src/Compat/Http.php:55
+msgid ""
+"GLPI refuses this address: its protocol or host does not match the server-"
+"side URL allowlist (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgstr ""
+
+#: src/CostAnomaly.php:57
+msgid "Cost anomaly"
+msgid_plural "Cost anomalies"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/CostAnomaly.php:93
+msgid "Sudden cost increase"
+msgstr ""
+
+#: src/CostAnomaly.php:279
+msgid "Detects the sudden cost increases in the imported costs"
+msgstr ""
+
+#: src/CostAnomaly.php:291
+#, php-format
+msgid "%1$d cost series checked, %2$d new anomalies"
 msgstr ""
 
 #: src/CostBudget.php:104
@@ -2286,106 +2780,184 @@ msgid_plural "Cost lines"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Import/CostImporter.php:224
+#: src/DashboardCards.php:58 src/Menu.php:49
+msgid "FinOps"
+msgstr ""
+
+#: src/DashboardCards.php:61
+msgid "FinOps: cost of the last imported month"
+msgstr ""
+
+#: src/DashboardCards.php:62
+msgid "FinOps: change from the previous month (%)"
+msgstr ""
+
+#: src/DashboardCards.php:63
+msgid "FinOps: main providers of the month"
+msgstr ""
+
+#: src/DashboardCards.php:64
+msgid "FinOps: main services of the month"
+msgstr ""
+
+#: src/DashboardCards.php:65
+msgid "FinOps: resources not linked to an asset"
+msgstr ""
+
+#: src/DashboardCards.php:66
+msgid "FinOps: budgets compared with costs"
+msgstr ""
+
+#: src/DashboardCards.php:67
+msgid "FinOps: cost sources in error"
+msgstr ""
+
+#: src/DashboardCards.php:69
+#, php-format
+msgid "FinOps: cost anomalies of the last %d days"
+msgstr ""
+
+#: src/DashboardCards.php:121
+#, php-format
+msgid "Cost of %1$s (%2$s)"
+msgstr ""
+
+#: src/DashboardCards.php:140
+msgid "No previous month to compare with"
+msgstr ""
+
+#: src/DashboardCards.php:146
+#, php-format
+msgid "Change from %1$s to %2$s, in %% (%3$s)"
+msgstr ""
+
+#: src/DashboardCards.php:216
+#, php-format
+msgid "Sudden cost increases in the last %d days"
+msgstr ""
+
+#: src/DashboardCards.php:250
+msgid "Threshold reached or projection above budget"
+msgstr ""
+
+#: src/DashboardCards.php:286
+msgid "Cost sources whose last reading failed"
+msgstr ""
+
+#: src/DashboardCards.php:325
+msgid "Not specified"
+msgstr ""
+
+#: src/Import/CostImporter.php:248
 msgid "The file is larger than the size allowed in the settings."
 msgstr ""
 
-#: src/Import/CostImporter.php:227
+#: src/Import/CostImporter.php:251
 msgid "The file is empty."
 msgstr ""
 
-#: src/Import/CostImporter.php:228
+#: src/Import/CostImporter.php:252
 msgid "The file is not a text file."
 msgstr ""
 
-#: src/Import/CostImporter.php:229
+#: src/Import/CostImporter.php:253
 msgid "The file contains program code and was refused."
 msgstr ""
 
-#: src/Import/CostImporter.php:231
+#: src/Import/CostImporter.php:255
 #, php-format
 msgid "Required columns missing: %s."
 msgstr ""
 
-#: src/Import/CostImporter.php:234
+#: src/Import/CostImporter.php:258
 msgid "The file has too many columns."
 msgstr ""
 
-#: src/Import/CostImporter.php:235
+#: src/Import/CostImporter.php:259
 msgid "The file has too many lines."
 msgstr ""
 
-#: src/Import/CostImporter.php:236
+#: src/Import/CostImporter.php:260
 msgid "Invalid date (expected YYYY-MM-DD or DD/MM/YYYY)."
 msgstr ""
 
-#: src/Import/CostImporter.php:237
+#: src/Import/CostImporter.php:261
 msgid "Missing or invalid provider."
 msgstr ""
 
-#: src/Import/CostImporter.php:238
+#: src/Import/CostImporter.php:262
 msgid "Invalid cost (expected a number)."
 msgstr ""
 
-#: src/Import/CostImporter.php:239
+#: src/Import/CostImporter.php:263
 msgid "Invalid currency (expected a three-letter code)."
 msgstr ""
 
-#: src/Import/CostImporter.php:240
+#: src/Import/CostImporter.php:264
 msgid "Too many cells on the line."
 msgstr ""
 
-#: src/Menu.php:48
-msgid "FinOps"
+#: src/Import/CostImporter.php:266
+msgid ""
+"Ambiguous date: the file does not show whether the day or the month comes "
+"first."
 msgstr ""
 
-#: src/Menu.php:115
+#: src/Menu.php:116
 msgid "Costs"
 msgstr ""
 
-#: src/Menu.php:131
+#: src/Menu.php:132
+msgid "Anomalies"
+msgstr ""
+
+#: src/Menu.php:138
 msgid "Allocation"
 msgstr ""
 
-#: src/Menu.php:137
+#: src/Menu.php:144
 msgid "Optimization"
 msgstr ""
 
-#: src/Menu.php:144
+#: src/Menu.php:151
 msgid "Import"
 msgstr ""
 
-#: src/Ovh/OvhException.php:46
-msgid "OVHcloud cannot be reached (network, proxy or firewall)."
+#: src/NotificationTargetCostAnomaly.php:82
+msgid "Score"
 msgstr ""
 
-#: src/Ovh/OvhException.php:48
-msgid ""
-"OVHcloud refused the keys: check them and the rights of the consumer key."
+#: src/Ovh/OvhException.php:50
+msgid "OVHcloud cannot be reached (network, proxy or firewall)."
 msgstr ""
 
 #: src/Ovh/OvhException.php:52
 msgid ""
-"OVHcloud does not know an item asked for: check the project identifiers."
-msgstr ""
-
-#: src/Ovh/OvhException.php:55
-msgid "OVHcloud limits the number of calls: try again in a few minutes."
+"OVHcloud refused the keys: check them and the rights of the consumer key."
 msgstr ""
 
 #: src/Ovh/OvhException.php:56
-msgid "OVHcloud is unavailable: try again later."
-msgstr ""
-
-#: src/Ovh/OvhException.php:57
-msgid "Too much data to read at once: reduce the number of months."
-msgstr ""
-
-#: src/Ovh/OvhException.php:58
-msgid "The keys of this account are incomplete."
+msgid ""
+"OVHcloud does not know an item asked for: check the project identifiers."
 msgstr ""
 
 #: src/Ovh/OvhException.php:59
+msgid "OVHcloud limits the number of calls: try again in a few minutes."
+msgstr ""
+
+#: src/Ovh/OvhException.php:60
+msgid "OVHcloud is unavailable: try again later."
+msgstr ""
+
+#: src/Ovh/OvhException.php:61
+msgid "Too much data to read at once: reduce the number of months."
+msgstr ""
+
+#: src/Ovh/OvhException.php:62
+msgid "The keys of this account are incomplete."
+msgstr ""
+
+#: src/Ovh/OvhException.php:64
 msgid "OVHcloud sent an unexpected answer."
 msgstr ""
 
@@ -2431,51 +3003,51 @@ msgstr ""
 msgid "Delete an import or a budget"
 msgstr ""
 
-#: src/Sangfor/ScpException.php:48
+#: src/Sangfor/ScpException.php:52
 msgid "Sangfor SCP cannot be reached (address, network, proxy or firewall)."
 msgstr ""
 
-#: src/Sangfor/ScpException.php:50
+#: src/Sangfor/ScpException.php:54
 msgid ""
 "The certificate of Sangfor SCP is not trusted: install its authority on the "
 "GLPI server, or allow self-signed certificates for this platform."
 msgstr ""
 
-#: src/Sangfor/ScpException.php:55
+#: src/Sangfor/ScpException.php:59
 msgid ""
 "Sangfor SCP refused the login: check the user name, the password and the "
 "rights of the account."
 msgstr ""
 
-#: src/Sangfor/ScpException.php:59
+#: src/Sangfor/ScpException.php:63
 msgid ""
 "This address does not answer like Sangfor SCP 6.3.0 or later (OpenAPI not "
 "found)."
 msgstr ""
 
-#: src/Sangfor/ScpException.php:62
+#: src/Sangfor/ScpException.php:66
 msgid "Sangfor SCP limits the number of calls: try again in a few minutes."
 msgstr ""
 
-#: src/Sangfor/ScpException.php:63
+#: src/Sangfor/ScpException.php:67
 msgid "Sangfor SCP is unavailable: try again later."
 msgstr ""
 
-#: src/Sangfor/ScpException.php:64
+#: src/Sangfor/ScpException.php:68
 msgid "Too many virtual machines to read at once."
 msgstr ""
 
-#: src/Sangfor/ScpException.php:65
+#: src/Sangfor/ScpException.php:69
 msgid "The address or the login of this platform is incomplete."
 msgstr ""
 
-#: src/Sangfor/ScpException.php:67
+#: src/Sangfor/ScpException.php:71
 msgid ""
 "The password cannot be encrypted for Sangfor SCP (OpenSSL extension of PHP "
 "missing or public key not recognized)."
 msgstr ""
 
-#: src/Sangfor/ScpException.php:71
+#: src/Sangfor/ScpException.php:76
 msgid "Sangfor SCP sent an unexpected answer."
 msgstr ""
 
@@ -2505,6 +3077,37 @@ msgstr ""
 
 #: src/SangforAccount.php:162
 msgid "The user name or the password is too long or not printable."
+msgstr ""
+
+#: src/Source/AwsCurSource.php:38
+msgid "AWS Cost and Usage Report file"
+msgstr ""
+
+#: src/Source/AwsCurSource.php:44
+msgid ""
+"AWS Cost and Usage Report (legacy CUR or CUR 2.0) in CSV, compressed or not, "
+"recognised from its columns: the unblended cost of each line is imported."
+msgstr ""
+
+#: src/Source/AzureCostSource.php:38
+msgid "Azure Cost Management export file"
+msgstr ""
+
+#: src/Source/AzureCostSource.php:44
+msgid ""
+"Azure Cost Management export (cost and usage details, actual or amortized "
+"cost) in CSV, compressed or not, recognised from its columns: the cost in "
+"billing currency of each line is imported."
+msgstr ""
+
+#: src/Source/FocusCsvSource.php:38
+msgid "FOCUS file (FinOps Foundation)"
+msgstr ""
+
+#: src/Source/FocusCsvSource.php:44
+msgid ""
+"Cost export in the FOCUS format (AWS, Azure, Google Cloud, Oracle...), "
+"recognised from its columns: the billed cost of each line is imported."
 msgstr ""
 
 #: src/Source/GenericCsvSource.php:35
@@ -2541,97 +3144,97 @@ msgstr ""
 msgid "Stopped but still billed"
 msgstr ""
 
-#: src/Underused.php:53
+#: src/Underused.php:54
 msgid ""
 "Delete the machine or its disks once a backup is kept, or restart it if it "
 "is still needed."
 msgstr ""
 
-#: src/Underused.php:57
+#: src/Underused.php:60
 msgid "Unattached disk"
 msgstr ""
 
-#: src/Underused.php:59
+#: src/Underused.php:63
 msgid ""
 "Delete the disk after a last snapshot, or attach it to the machine that "
 "needs it."
 msgstr ""
 
-#: src/Underused.php:63
+#: src/Underused.php:69
 msgid "Reserved IP address not in use"
 msgstr ""
 
-#: src/Underused.php:65
+#: src/Underused.php:71
 msgid "Release the address if no service depends on it."
 msgstr ""
 
-#: src/Underused.php:69
+#: src/Underused.php:75
 msgid "Billed without usage"
 msgstr ""
 
-#: src/Underused.php:71
+#: src/Underused.php:77
 msgid ""
 "Check with the owner whether the resource is still needed, then remove it."
 msgstr ""
 
-#: src/Underused.php:75
+#: src/Underused.php:81
 msgid "Low CPU usage"
 msgstr ""
 
-#: src/Underused.php:77
+#: src/Underused.php:83
 msgid "Move to a smaller size, or group the workload with another machine."
 msgstr ""
 
-#: src/Underused.php:92
+#: src/Underused.php:98
 msgid "Power state"
 msgstr ""
 
-#: src/Underused.php:94
+#: src/Underused.php:101
 msgid ""
 "Read automatically from Sangfor SCP; in a CSV file, a tag such as power=off."
 msgstr ""
 
-#: src/Underused.php:97
+#: src/Underused.php:106
 msgid "Attachment of disks and IP addresses"
 msgstr ""
 
-#: src/Underused.php:99
+#: src/Underused.php:108
 msgid "Only from a CSV file: a tag such as attached=no or state=unattached."
 msgstr ""
 
-#: src/Underused.php:102
+#: src/Underused.php:111
 msgid "Consumed quantity"
 msgstr ""
 
-#: src/Underused.php:104
+#: src/Underused.php:113
 msgid "Only from a CSV file: a tag such as usage=0 on each daily line."
 msgstr ""
 
-#: src/Underused.php:107
+#: src/Underused.php:116
 msgid "Average CPU usage (%)"
 msgstr ""
 
-#: src/Underused.php:109
+#: src/Underused.php:118
 msgid "Only from a CSV file: a tag such as cpu_avg=3.5 on each daily line."
 msgstr ""
 
-#: src/Underused.php:122
+#: src/Underused.php:131
 msgid ""
 "Memory usage, network traffic and disk activity: no source of the plugin "
 "reads them."
 msgstr ""
 
-#: src/Underused.php:123
+#: src/Underused.php:133
 msgid ""
 "CPU usage of the Sangfor SCP machines: the plugin reads their inventory and "
 "power state, not their performance figures."
 msgstr ""
 
-#: src/Underused.php:124
+#: src/Underused.php:137
 msgid "State and usage of OVHcloud resources: the plugin reads the bills only."
 msgstr ""
 
-#: src/Underused.php:125
+#: src/Underused.php:139
 msgid ""
 "Idle databases, empty storage buckets and unused licences: only as billed "
 "without usage, when a CSV file gives the consumed quantity."
@@ -2684,290 +3287,4 @@ msgstr ""
 
 #: src/UnderusedTicket.php:270
 msgid "FinOps optimization"
-msgstr ""
-
-#: templates/config.html.twig
-msgid "Accounting export: column separator"
-msgstr ""
-
-#: templates/config.html.twig
-msgid ""
-"Character between the columns of the accounting export (costs of a month by "
-"entity and cost center, in Management > FinOps > Allocation). Use the one "
-"your accounting software expects."
-msgstr ""
-
-#: templates/config.html.twig
-msgid "Accounting export: decimal separator"
-msgstr ""
-
-#: templates/config.html.twig
-msgid ""
-"How the amounts are written. With the comma as column separator, the point "
-"is always used."
-msgstr ""
-
-#: templates/config.html.twig
-msgid "Accounting export: encoding"
-msgstr ""
-
-#: templates/config.html.twig
-msgid ""
-"UTF-8 with byte order mark opens with its accents in Excel. Windows-1252 and "
-"ISO-8859-15 suit older accounting software; characters they lack are "
-"replaced by a question mark."
-msgstr ""
-
-#: templates/_accounting_export.html.twig src/AccountingExport.php:46
-msgid "Accounting export"
-msgid_plural "Accounting exports"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/_accounting_export.html.twig
-msgid ""
-"Costs of one month by entity and cost center, for the entities you are "
-"working in, in a file your accounting software imports. Amounts have two "
-"decimals; text cells that could be read as a formula are prefixed with an "
-"apostrophe."
-msgstr ""
-
-#: templates/_accounting_export.html.twig
-#, php-format
-msgid "File format: %s."
-msgstr ""
-
-#: templates/_accounting_export.html.twig
-msgid "Change the format"
-msgstr ""
-
-#: templates/_accounting_export.html.twig
-msgid ""
-"Close the month: no cost of this month can then be imported or deleted in "
-"these entities"
-msgstr ""
-
-#: templates/_accounting_export.html.twig
-msgid "Export for accounting"
-msgstr ""
-
-#: templates/_accounting_export.html.twig
-msgid ""
-"The accounting export is recorded in a journal and can close the month: it "
-"needs the update right on FinOps. The showback above can still be exported "
-"in CSV."
-msgstr ""
-
-#: templates/_accounting_export.html.twig
-msgid "Closed months"
-msgstr ""
-
-#: templates/_accounting_export.html.twig
-msgid ""
-"No closed month: the costs of every month can still be imported or deleted."
-msgstr ""
-
-#: templates/_accounting_export.html.twig
-msgid "Entities"
-msgstr ""
-
-#: templates/_accounting_export.html.twig
-msgid "Closed by"
-msgstr ""
-
-#: templates/_accounting_export.html.twig
-msgid ""
-"Reopen this month in your entities? Its costs can then be imported or "
-"deleted again."
-msgstr ""
-
-#: templates/_accounting_export.html.twig
-msgid "Reopen"
-msgstr ""
-
-#: templates/_accounting_export.html.twig
-msgid "Export journal"
-msgstr ""
-
-#: templates/_accounting_export.html.twig
-msgid "No accounting export yet."
-msgstr ""
-
-#: templates/_accounting_export.html.twig
-msgid "Action"
-msgstr ""
-
-#: templates/_accounting_export.html.twig src/AccountingExport.php:239
-msgid "Entity"
-msgstr ""
-
-#: templates/_accounting_export.html.twig
-msgid "Month closed"
-msgstr ""
-
-#: templates/_accounting_export.html.twig
-#, php-format
-msgid "%d entity"
-msgid_plural "%d entities"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/_accounting_export.html.twig
-#, php-format
-msgid "%d row"
-msgid_plural "%d rows"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/import.html.twig
-#, php-format
-msgid "%s in a closed month"
-msgstr ""
-
-#: templates/import.html.twig
-#, php-format
-msgid ""
-"Months already exported and closed: %s. Their lines will not be imported; "
-"the month must be reopened first (Management > FinOps > Allocation)."
-msgstr ""
-
-#: templates/import.html.twig
-msgid "Closed month"
-msgstr ""
-
-#: front/accountingexport.php:34
-msgid "Choose the month to export."
-msgstr ""
-
-#: front/accountingexport.php:50
-msgid "Choose the month to reopen."
-msgstr ""
-
-#: front/accountingexport.php:55
-#, php-format
-msgid "Month %s reopened: its costs can be imported or deleted again."
-msgstr ""
-
-#: front/accountingexport.php:56
-#, php-format
-msgid "Month %s is not closed in your entities."
-msgstr ""
-
-#: front/import.php:113
-#, php-format
-msgid "%d line belongs to a closed month and was not imported."
-msgid_plural "%d lines belong to a closed month and were not imported."
-msgstr[0] ""
-msgstr[1] ""
-
-#: front/import.php:135
-msgid ""
-"This import contains costs of a closed month: reopen the month before "
-"deleting it."
-msgstr ""
-
-#: src/AccountingExport.php:239
-msgid "Entity ID"
-msgstr ""
-
-#: src/AccountingExport.php:240
-msgid "Amount"
-msgstr ""
-
-#: src/AccountingExport.php:241
-msgid "Number of cost lines"
-msgstr ""
-
-#: src/AccountingExport.php:277
-msgid "Month reopened"
-msgstr ""
-
-#: src/AccountingExport.php:278
-msgid "Export"
-msgstr ""
-
-#: src/AccountingExport.php:302
-msgid "Semicolon (;)"
-msgstr ""
-
-#: src/AccountingExport.php:303
-msgid "Comma (,)"
-msgstr ""
-
-#: src/AccountingExport.php:304
-msgid "Tab"
-msgstr ""
-
-#: src/AccountingExport.php:305
-msgid "Vertical bar (|)"
-msgstr ""
-
-#: src/AccountingExport.php:308
-msgid "Comma (1234,56)"
-msgstr ""
-
-#: src/AccountingExport.php:309
-msgid "Point (1234.56)"
-msgstr ""
-
-#: src/AccountingExport.php:312
-msgid "UTF-8 with byte order mark (Excel)"
-msgstr ""
-
-#: src/Compat/Http.php:54
-msgid "GLPI refuses this address: its protocol or host does not match the server-side URL allowlist (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
-msgstr ""
-
-msgid "FOCUS format"
-msgstr ""
-
-msgid "Billed cost (BilledCost) of each line, all charge categories included."
-msgstr ""
-
-msgid "Exports in the FOCUS format (FinOps Open Cost and Usage Specification 1.0 or later, from AWS, Azure, Google Cloud, Oracle...) are recognised from their columns and imported as is: the billed cost (BilledCost) is used."
-msgstr ""
-
-msgid "FOCUS file (FinOps Foundation)"
-msgstr ""
-
-msgid "Cost export in the FOCUS format (AWS, Azure, Google Cloud, Oracle...), recognised from its columns: the billed cost of each line is imported."
-msgstr ""
-
-msgid "AWS CUR format"
-msgstr ""
-
-msgid "Unblended cost (UnblendedCost) of each line, all line item types included."
-msgstr ""
-
-msgid "AWS Cost and Usage Reports (legacy CUR or CUR 2.0, CSV file, gzip-compressed or not) are recognised from their columns: the unblended cost (UnblendedCost) of each line is imported, with the resource tags of the legacy CUR."
-msgstr ""
-
-msgid "AWS Cost and Usage Report file"
-msgstr ""
-
-msgid "AWS Cost and Usage Report (legacy CUR or CUR 2.0) in CSV, compressed or not, recognised from its columns: the unblended cost of each line is imported."
-msgstr ""
-
-msgid "Ambiguous date: the file does not show whether the day or the month comes first."
-msgstr ""
-
-msgid "Cost in billing currency (CostInBillingCurrency) of each line, before credits and taxes. Do not import both the actual and the amortized export of the same period."
-msgstr ""
-
-msgid "Azure export, actual cost"
-msgstr ""
-
-msgid "Azure export, amortized cost"
-msgstr ""
-
-msgid "Azure cost export"
-msgstr ""
-
-msgid "Azure Cost Management exports (cost and usage details, actual or amortized cost, CSV file, gzip-compressed or not) are recognised from their columns: the cost in billing currency (CostInBillingCurrency) of each line is imported. Import either the actual or the amortized export of a period, not both."
-msgstr ""
-
-msgid "Azure Cost Management export file"
-msgstr ""
-
-msgid "Azure Cost Management export (cost and usage details, actual or amortized cost) in CSV, compressed or not, recognised from its columns: the cost in billing currency of each line is imported."
 msgstr ""

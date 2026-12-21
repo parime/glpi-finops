@@ -1,0 +1,147 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Anomalies de coût (issue #18), Gestion > FinOps > Anomalies : méthode expliquée, détection à la
+   demande, liste des hausses brutales avec leur gravité. Montants toujours dans la devise de leur
+   série, jamais additionnés entre devises. #}
+{% import _self as ui %}
+
+{% macro money(amount, currency) %}{{ amount|number_format(2, '.', ' ') }} {{ currency }}{% endmacro %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'anomalies',
+      purpose: __('Sudden cost increases: for each provider and service, the cost of a day is compared with the usual daily cost of the previous days. A day well above its usual level is reported, with its severity.', 'finops'),
+      expected: __('Check each anomaly with the owner of the service: an expected change (new project, migration) needs nothing more; an unexpected one should be investigated before it lasts.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   {# Méthode, réglages et détection à la demande. #}
+   <div class="card mb-3" style="max-width: 1100px;">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-math-function me-2"></i>{{ __('How anomalies are detected', 'finops') }}</h3>
+         <div class="card-actions d-flex gap-2">
+            {% if config_url %}
+               <a href="{{ config_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-adjustments me-1"></i>{{ __('Thresholds', 'finops') }}</a>
+            {% endif %}
+            {% if can_detect %}
+               <form method="post" action="{{ page_url }}" class="d-inline">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                  <button type="submit" name="detect" value="1" class="btn btn-sm btn-primary" title="{{ __('The automatic action does it every day; use this button after an import.', 'finops') }}">
+                     <i class="ti ti-refresh me-1"></i>{{ __('Detect now', 'finops') }}
+                  </button>
+               </form>
+            {% endif %}
+         </div>
+      </div>
+      <div class="card-body">
+         <ul class="mb-2">
+            <li>{{ __('Usual daily cost: median of the %d previous days, a day without cost counting as zero.', 'finops')|format(settings.window) }}</li>
+            <li>{{ __('Usual spread: median absolute deviation of those days, times 1.4826, and at least a tenth of the usual cost.', 'finops') }}</li>
+            <li>{{ __('Anomaly: cost of the day above the usual cost by at least %1$s times the usual spread and by at least %2$s (in the currency of the costs).', 'finops')|format(settings.factor, settings.min_amount|number_format(2, '.', ' ')) }}</li>
+            <li>{{ __('Strong anomaly: score of at least %s, twice the threshold.', 'finops')|format(settings.factor * 2) }}</li>
+         </ul>
+         <p class="text-muted small mb-0">
+            <i class="ti ti-info-circle me-1"></i>{{ __('Each provider, service, entity and currency is a separate series: amounts in different currencies are never added. A day needs at least %1$d days of history. The last %2$d days are checked again at each detection, so a re-import or a new threshold updates them.', 'finops')|format(min_history, detect_days) }}
+            {% if settings.notify %}
+               {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('GLPI notification on', 'finops')} %}
+            {% else %}
+               {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('GLPI notification off', 'finops')} %}
+            {% endif %}
+         </p>
+      </div>
+   </div>
+
+   {# Filtre de gravité. #}
+   <form method="get" action="{{ page_url }}" class="card mb-3" style="max-width: 1100px;">
+      <div class="card-body row g-2 align-items-end">
+         <div class="col-sm-6 col-lg-4">
+            <label class="form-label" for="finops-severity">{{ __('Severity', 'finops') }}</label>
+            <select class="form-select" id="finops-severity" name="severity">
+               <option value="">{{ __('All') }}</option>
+               <option value="strong"{{ severity == 'strong' ? ' selected' : '' }}>{{ __('Strong', 'finops') }}</option>
+               <option value="moderate"{{ severity == 'moderate' ? ' selected' : '' }}>{{ __('Moderate', 'finops') }}</option>
+            </select>
+         </div>
+         <div class="col-sm-6 col-lg-2">
+            <button type="submit" class="btn btn-outline-primary"><i class="ti ti-filter me-1"></i>{{ __('Filter', 'finops') }}</button>
+         </div>
+      </div>
+   </form>
+
+   {# Anomalies. #}
+   <div class="card">
+      <div class="card-header">
+         <h3 class="card-title">
+            <i class="ti ti-activity-heartbeat me-2"></i>{{ __('Anomalies of the last %d days', 'finops')|format(list_days) }}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2">{{ total_rows }}</span>
+         </h3>
+      </div>
+      {% if rows is empty %}
+         <div class="card-body">
+            <p class="text-muted mb-0">
+               <i class="ti ti-circle-check me-1 text-success"></i>{{ __('No sudden cost increase found. Anomalies need daily costs: import them regularly, then detect again.', 'finops') }}
+               {% if import_url %}<a href="{{ import_url }}" class="ms-1"><i class="ti ti-file-import me-1"></i>{{ __('Import costs', 'finops') }}</a>{% endif %}
+            </p>
+         </div>
+      {% else %}
+         {% if total_rows > max_rows %}
+            <div class="card-body py-2">
+               <p class="text-muted small mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('Only the %d most recent anomalies are shown: use the filter to see the others.', 'finops')|format(max_rows) }}</p>
+            </div>
+         {% endif %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Day', 'finops') }}</th>
+                     <th>{{ __('Provider and service', 'finops') }}</th>
+                     <th class="text-end">{{ __('Cost of the day', 'finops') }}</th>
+                     <th class="text-end">{{ __('Usual daily cost', 'finops') }}</th>
+                     <th class="text-end">{{ __('Increase', 'finops') }}</th>
+                     <th>{{ __('Severity', 'finops') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in rows %}
+                     <tr>
+                        <td class="text-nowrap">{{ row.usage_date }}</td>
+                        <td>
+                           <i class="ti ti-cloud me-1"></i>{{ row.provider }}{% if row.service %} · {{ row.service }}{% endif %}
+                           <div class="text-muted small">{{ row.entity }}</div>
+                        </td>
+                        <td class="text-end text-nowrap fw-bold">{{ ui.money(row.amount, row.currency) }}</td>
+                        <td class="text-end text-nowrap">{{ ui.money(row.baseline, row.currency) }}</td>
+                        <td class="text-end text-nowrap">
+                           +{{ ui.money(row.increase, row.currency) }}
+                           {% if row.multiple is not null %}<div class="text-muted small">x {{ row.multiple }}</div>{% endif %}
+                        </td>
+                        <td>
+                           {% if row.severity == 'strong' %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'danger', label: __('Strong', 'finops')} %}
+                           {% else %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Moderate', 'finops')} %}
+                           {% endif %}
+                           <div class="text-muted small mt-1">{{ __('Score %s', 'finops')|format(row.score|number_format(1, '.', ' ')) }}</div>
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>
