@@ -84,6 +84,9 @@ if (isset($_POST['upload'])) {
                         'focus'       => $parsed['format'] === CsvCostParser::FORMAT_FOCUS,
                         // Export AWS Cost and Usage Report reconnu à ses colonnes (issue #3).
                         'aws_cur'     => $parsed['format'] === CsvCostParser::FORMAT_AWS_CUR,
+                        // Export Azure Cost Management, réel ou amorti si le fichier le dit (issue #4).
+                        'azure'         => $parsed['format'] === CsvCostParser::FORMAT_AZURE,
+                        'azure_variant' => $parsed['variant'],
                     ];
                 }
             }

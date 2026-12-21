@@ -1996,3 +1996,27 @@ msgstr "File AWS Cost and Usage Report"
 
 msgid "AWS Cost and Usage Report (legacy CUR or CUR 2.0) in CSV, compressed or not, recognised from its columns: the unblended cost of each line is imported."
 msgstr "AWS Cost and Usage Report (CUR legacy o CUR 2.0) in CSV, compresso o no, riconosciuto dalle sue colonne: viene importato il costo non combinato di ogni riga."
+
+msgid "Ambiguous date: the file does not show whether the day or the month comes first."
+msgstr "Data ambigua: il file non indica se viene prima il giorno o il mese."
+
+msgid "Cost in billing currency (CostInBillingCurrency) of each line, before credits and taxes. Do not import both the actual and the amortized export of the same period."
+msgstr "Costo nella valuta di fatturazione (CostInBillingCurrency) di ogni riga, prima di crediti e imposte. Non importare sia l'esportazione del costo effettivo sia quella del costo ammortizzato dello stesso periodo."
+
+msgid "Azure export, actual cost"
+msgstr "Esportazione Azure, costo effettivo"
+
+msgid "Azure export, amortized cost"
+msgstr "Esportazione Azure, costo ammortizzato"
+
+msgid "Azure cost export"
+msgstr "Esportazione dei costi Azure"
+
+msgid "Azure Cost Management exports (cost and usage details, actual or amortized cost, CSV file, gzip-compressed or not) are recognised from their columns: the cost in billing currency (CostInBillingCurrency) of each line is imported. Import either the actual or the amortized export of a period, not both."
+msgstr "Le esportazioni di Azure Cost Management (dettagli di costo e utilizzo, costo effettivo o ammortizzato, file CSV, compresso con gzip o no) sono riconosciute dalle loro colonne: viene importato il costo nella valuta di fatturazione (CostInBillingCurrency) di ogni riga. Per un periodo importare l'esportazione del costo effettivo o quella del costo ammortizzato, non entrambe."
+
+msgid "Azure Cost Management export file"
+msgstr "File di esportazione Azure Cost Management"
+
+msgid "Azure Cost Management export (cost and usage details, actual or amortized cost) in CSV, compressed or not, recognised from its columns: the cost in billing currency of each line is imported."
+msgstr "Esportazione Azure Cost Management (dettagli di costo e utilizzo, costo effettivo o ammortizzato) in CSV, compressa o no, riconosciuta dalle sue colonne: viene importato il costo nella valuta di fatturazione di ogni riga."

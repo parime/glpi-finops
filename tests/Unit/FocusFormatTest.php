@@ -42,7 +42,8 @@ final class FocusFormatTest extends TestCase
 
     /**
      * @return array{rows: list<array<string, string>>, errors: list<array{line: int, code: string}>,
-     *     rejected: int, fatal: ?string, missing: list<string>, format: string}
+     *     rejected: int, fatal: ?string, missing: list<string>, format: string,
+     *     variant: string}
      */
     private function parse(string $content): array
     {
