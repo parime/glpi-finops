@@ -193,7 +193,8 @@ final class CostImporterTest extends TestCase
             ['provider' => self::PROVIDER, 'resource' => 'vm-dates-1']
         );
 
-        $this->imports[] = $importer->import($this->oneLine('2026-06-15', 'acct-june', 'env=prod'), 0, 'june.csv')['import'];
+        $june = $this->oneLine('2026-06-15', 'acct-june', 'env=prod');
+        $this->imports[] = $importer->import($june, 0, 'june.csv')['import'];
         $rows = $resource();
         $this->assertCount(1, $rows);
         $row = reset($rows);
@@ -201,7 +202,8 @@ final class CostImporterTest extends TestCase
         $this->assertSame('{"env":"prod"}', $row['tags']);
 
         // Ligne plus ancienne : première date reculée, le reste garde la ligne de juin.
-        $this->imports[] = $importer->import($this->oneLine('2026-05-02', 'acct-may', 'env=old'), 0, 'may.csv')['import'];
+        $may = $this->oneLine('2026-05-02', 'acct-may', 'env=old');
+        $this->imports[] = $importer->import($may, 0, 'may.csv')['import'];
         $rows = $resource();
         $this->assertCount(1, $rows, 'toujours une seule ressource');
         $row = reset($rows);

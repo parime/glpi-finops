@@ -54,7 +54,10 @@ final class InstallCycleTest extends TestCase
         return [
             'rights'        => countElementsInTable('glpi_profilerights', ['name' => Menu::RIGHTNAME]),
             'notifications' => countElementsInTable(Notification::getTable(), ['itemtype' => CostBudget::class]),
-            'templates'     => countElementsInTable(NotificationTemplate::getTable(), ['itemtype' => CostBudget::class]),
+            'templates'     => countElementsInTable(
+                NotificationTemplate::getTable(),
+                ['itemtype' => CostBudget::class]
+            ),
             'crontasks'     => countElementsInTable('glpi_crontasks', ['itemtype' => CostBudget::class]),
         ];
     }
