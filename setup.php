@@ -20,6 +20,7 @@ use GlpiPlugin\Finops\BudgetTicket;
 use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\CostLine;
+use GlpiPlugin\Finops\DashboardCards;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\Profile;
 use GlpiPlugin\Finops\Resource;
@@ -62,6 +63,9 @@ function plugin_init_finops(): void
     // onglets) et tous les réglages dans la page de configuration du plugin (Configuration > Plugins).
     $PLUGIN_HOOKS[Hooks::MENU_TOADD]['finops'] = ['management' => [Menu::class]];
     $PLUGIN_HOOKS[Hooks::CONFIG_PAGE]['finops'] = 'front/config.php';
+
+    // Cartes du tableau de bord natif de GLPI (issue #23), proposées avec le droit de lecture du plugin.
+    $PLUGIN_HOOKS[Hooks::DASHBOARD_CARDS]['finops'] = [DashboardCards::class, 'cards'];
 }
 
 /**
