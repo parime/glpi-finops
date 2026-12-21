@@ -25,7 +25,7 @@ use Session;
 /**
  * Seule entrée de menu d'usage du plugin : Gestion > FinOps (charte commune, section 9). Ses écrans
  * sont des sous-pages reliées par une barre d'onglets commune (templates/_section_nav.html.twig) :
- * coûts par fournisseur et par mois, ressources, budgets, anomalies, répartition, optimisation, import. Les
+ * coûts par fournisseur et par mois, ressources, budgets, anomalies, prévisions, répartition, optimisation, import. Les
  * réglages sont dans la page de configuration du plugin (ConfigPage).
  *
  * Droits (un seul droit, plugin_finops) : READ consulte, CREATE importe, UPDATE rattache une
@@ -43,6 +43,7 @@ class Menu extends MenuBase
     public const TAB_ALLOCATION = 'allocation';
     public const TAB_OPTIMIZATION = 'optimization';
     public const TAB_ANOMALIES = 'anomaly';
+    public const TAB_FORECAST = 'forecast';
 
     public static function getTypeName($nb = 0)
     {
@@ -132,6 +133,12 @@ class Menu extends MenuBase
                 'label' => __('Anomalies', 'finops'),
                 'icon'  => CostAnomaly::getIcon(),
                 'url'   => self::url(self::TAB_ANOMALIES, [], false),
+            ],
+            // Prévisions et tendances (issue #17).
+            self::TAB_FORECAST => [
+                'label' => __('Forecast', 'finops'),
+                'icon'  => 'ti ti-chart-line',
+                'url'   => self::url(self::TAB_FORECAST, [], false),
             ],
             // Showback et chargeback (issue #7).
             self::TAB_ALLOCATION => [

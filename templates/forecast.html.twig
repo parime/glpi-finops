@@ -1,0 +1,186 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Prévisions et tendances des coûts (issue #17), Gestion > FinOps > Prévisions : une section par
+   devise (jamais d'addition entre devises), projection du mois en cours, trois mois suivants avec
+   leur intervalle, tendances par fournisseur et par service. #}
+{% import _self as ui %}
+
+{% macro money(amount, currency) %}{{ amount|number_format(2, '.', ' ') }} {{ currency }}{% endmacro %}
+
+{% macro trend(t) %}
+   {% if t is null %}
+      {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Not enough history', 'finops')} %}
+   {% elseif t.direction == 'up' %}
+      {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Rising: %s %% a month', 'finops')|format('+' ~ t.percent)} %}
+   {% elseif t.direction == 'down' %}
+      {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Falling: %s %% a month', 'finops')|format(t.percent)} %}
+   {% else %}
+      {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Stable', 'finops')} %}
+   {% endif %}
+{% endmacro %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'forecast',
+      purpose: __('Where the costs are heading: projection of the current month, forecast of the next three months with a likely range, and the trend of each provider and service.', 'finops'),
+      expected: __('Compare the forecasts with your budgets to act before an overrun, and ask the owners of rising services whether the increase is expected.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   <div class="card mb-3" style="max-width: 1100px;">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-math-function me-2"></i>{{ __('How the forecasts are computed', 'finops') }}</h3>
+         <div class="card-actions">
+            <a href="{{ budget_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-wallet me-1"></i>{{ __('Budgets', 'finops') }}</a>
+         </div>
+      </div>
+      <div class="card-body">
+         <ul class="mb-2">
+            <li>{{ __('End of the current month: cost already consumed plus the average daily cost times the remaining days. Range: 1.96 times the spread of the daily costs, times the square root of the remaining days.', 'finops') }}</li>
+            <li>{{ __('Next months: straight line fitted on the totals of the last %1$d complete months (at least %2$d), then extended. Range: usual 95 %% prediction interval of that line, wider the further it goes.', 'finops')|format(history, min_months) }}</li>
+            <li>{{ __('Trend: slope of the same line over the last %1$d complete months, as a share of the average monthly cost; stable below %2$s %%.', 'finops')|format(trend_months, stable) }}</li>
+         </ul>
+         <p class="text-muted small mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('One section per currency: amounts in different currencies are never added. Only the costs of the entities you are working in are used. A forecast is an estimate from past costs: a new project or a price change is not foreseen.', 'finops') }}</p>
+      </div>
+   </div>
+
+   {% for r in reports %}
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title">
+               <i class="ti ti-currency me-2"></i>{{ r.currency }}
+               <span class="text-muted small ms-2">{{ __('Costs known until %s', 'finops')|format(r.last_date) }}</span>
+            </h3>
+            <div class="card-actions">{{ ui.trend(r.trend) }}</div>
+         </div>
+         <div class="card-body">
+            <div class="row row-cards mb-3">
+               <div class="col-sm-6 col-lg-4">
+                  <div class="card card-sm">
+                     <div class="card-body d-flex align-items-center">
+                        <span class="bg-blue-lt avatar me-3"><i class="ti ti-calendar-stats"></i></span>
+                        <div>
+                           {% if r.month_end %}
+                              <div class="fw-bold">{{ ui.money(r.month_end.projected, r.currency) }}</div>
+                              <div class="text-muted small">{{ __('Projected end of %1$s (%2$d of %3$d days known)', 'finops')|format(r.last_month, r.month_end.days, r.month_end.days_in_month) }}</div>
+                              <div class="text-muted small">{{ __('Range: %1$s to %2$s; already consumed: %3$s', 'finops')|format(ui.money(r.month_end.low, r.currency), ui.money(r.month_end.high, r.currency), ui.money(r.month_end.consumed, r.currency)) }}</div>
+                           {% else %}
+                              <div class="fw-bold">{{ ui.money(r.last_total, r.currency) }}</div>
+                              <div class="text-muted small">{{ __('%s is complete: no projection needed', 'finops')|format(r.last_month) }}</div>
+                           {% endif %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               {% for f in r.forecast %}
+                  <div class="col-sm-6 col-lg-{{ r.forecast|length == 3 ? 'auto' : '4' }}">
+                     <div class="card card-sm">
+                        <div class="card-body d-flex align-items-center">
+                           <span class="bg-purple-lt avatar me-3"><i class="ti ti-crystal-ball"></i></span>
+                           <div>
+                              <div class="fw-bold">{{ ui.money(f.value, r.currency) }}</div>
+                              <div class="text-muted small">{{ __('Forecast for %s', 'finops')|format(f.month) }}</div>
+                              <div class="text-muted small">{{ __('Range: %1$s to %2$s', 'finops')|format(ui.money(f.low, r.currency), ui.money(f.high, r.currency)) }}</div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               {% else %}
+                  <div class="col-sm-6 col-lg-8">
+                     <p class="text-muted mb-0 mt-2"><i class="ti ti-info-circle me-1"></i>{{ __('At least %d complete months of costs are needed to forecast the next months.', 'finops')|format(min_months) }}</p>
+                  </div>
+               {% endfor %}
+            </div>
+
+            {% if r.history is not empty %}
+               <div class="table-responsive mb-3">
+                  <table class="table table-sm table-vcenter card-table">
+                     <thead>
+                        <tr>
+                           <th>{{ __('Month', 'finops') }}</th>
+                           <th class="text-end">{{ __('Cost', 'finops') }}</th>
+                           <th class="text-end">{{ __('Forecast', 'finops') }}</th>
+                           <th class="text-end">{{ __('Likely range', 'finops') }}</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        {% for month, amount in r.history %}
+                           <tr><td>{{ month }}</td><td class="text-end">{{ ui.money(amount, r.currency) }}</td><td></td><td></td></tr>
+                        {% endfor %}
+                        {% if r.month_end %}
+                           <tr>
+                              <td>{{ r.last_month }} <span class="text-muted small">({{ __('in progress', 'finops') }})</span></td>
+                              <td class="text-end">{{ ui.money(r.month_end.consumed, r.currency) }}</td>
+                              <td class="text-end fw-bold">{{ ui.money(r.month_end.projected, r.currency) }}</td>
+                              <td class="text-end text-muted small">{{ ui.money(r.month_end.low, r.currency) }} - {{ ui.money(r.month_end.high, r.currency) }}</td>
+                           </tr>
+                        {% endif %}
+                        {% for f in r.forecast %}
+                           <tr>
+                              <td>{{ f.month }}</td>
+                              <td></td>
+                              <td class="text-end fw-bold">{{ ui.money(f.value, r.currency) }}</td>
+                              <td class="text-end text-muted small">{{ ui.money(f.low, r.currency) }} - {{ ui.money(f.high, r.currency) }}</td>
+                           </tr>
+                        {% endfor %}
+                     </tbody>
+                  </table>
+               </div>
+            {% endif %}
+
+            <div class="row">
+               {% for part in [{key: 'providers', title: __('Trend by provider', 'finops'), icon: 'ti-cloud'}, {key: 'services', title: __('Trend by service', 'finops'), icon: 'ti-stack-2'}] %}
+                  <div class="col-lg-6">
+                     <h4><i class="ti {{ part.icon }} me-1"></i>{{ part.title }}</h4>
+                     <div class="table-responsive">
+                        <table class="table table-sm table-vcenter">
+                           <thead>
+                              <tr>
+                                 <th>{{ __('Name') }}</th>
+                                 <th class="text-end">{{ r.last_month }}</th>
+                                 <th class="text-end">{{ __('Monthly average', 'finops') }}</th>
+                                 <th>{{ __('Trend', 'finops') }}</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              {% for row in attribute(r, part.key) %}
+                                 <tr>
+                                    <td>{{ row.name != '' ? row.name : __('Not specified', 'finops') }}</td>
+                                    <td class="text-end text-nowrap">{{ ui.money(row.last, r.currency) }}</td>
+                                    <td class="text-end text-nowrap">{{ ui.money(row.average, r.currency) }}</td>
+                                    <td>{{ ui.trend(row.trend) }}</td>
+                                 </tr>
+                              {% endfor %}
+                           </tbody>
+                        </table>
+                     </div>
+                  </div>
+               {% endfor %}
+            </div>
+         </div>
+      </div>
+   {% else %}
+      <div class="card">
+         <div class="card-body">
+            <p class="text-muted mb-0">
+               <i class="ti ti-info-circle me-1"></i>{{ __('No cost imported yet: forecasts need at least a few days of costs, and %d complete months for the next months.', 'finops')|format(min_months) }}
+               {% if import_url %}<a href="{{ import_url }}" class="ms-1"><i class="ti ti-file-import me-1"></i>{{ __('Import costs', 'finops') }}</a>{% endif %}
+            </p>
+         </div>
+      </div>
+   {% endfor %}
+</div>

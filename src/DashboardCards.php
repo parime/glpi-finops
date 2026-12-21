@@ -29,7 +29,8 @@ use Session;
  * Cartes FinOps du tableau de bord natif de GLPI (issue #23, hook « dashboard_cards ») : coût du
  * dernier mois importé, évolution sur le mois précédent, principaux fournisseurs et services,
  * ressources non rattachées à un actif, budgets dépassés ou menacés, sources de coûts en erreur,
- * anomalies de coût récentes (issue #18).
+ * anomalies de coût récentes (issue #18), projection de fin de mois et prévision des mois suivants
+ * (issue #17).
  *
  * Un tableau de bord GLPI est partagé : une carte ajoutée par un administrateur s'affiche à tous ceux
  * qui voient ce tableau de bord. Les cartes ne sont donc proposées qu'avec le droit de lecture du
@@ -41,6 +42,8 @@ use Session;
 final class DashboardCards
 {
     public const PREFIX = 'plugin_finops_';
+    /** Mois connus affichés par la carte de prévision, avant les mois prévus. */
+    public const CHART_MONTHS = 6;
 
     /**
      * Catalogue des cartes, ajouté à celui de GLPI (Plugin::doHookFunction passe les cartes des
@@ -69,6 +72,10 @@ final class DashboardCards
                 __('FinOps: cost anomalies of the last %d days', 'finops'),
                 CostAnomaly::CARD_DAYS
             )],
+            'month_end_forecast' => [['bigNumber'], __('FinOps: projected cost at the end of the month', 'finops')],
+            // Barres seulement : une série sans valeur un mois donné vaut 0, ce qu'une ligne
+            // montrerait comme une chute.
+            'cost_forecast'      => [['bars'], __('FinOps: costs of the last months and forecast', 'finops')],
         ];
         $providers = [
             'month_cost'         => 'monthCost',
@@ -79,6 +86,8 @@ final class DashboardCards
             'budget_status'      => 'budgetStatus',
             'sources_in_error'   => 'sourcesInError',
             'cost_anomalies'     => 'costAnomalies',
+            'month_end_forecast' => 'monthEndForecast',
+            'cost_forecast'      => 'costForecast',
         ];
         foreach ($own as $key => [$types, $label]) {
             $cards[self::PREFIX . $key] = [
@@ -217,6 +226,78 @@ final class DashboardCards
             CostAnomaly::getIcon(),
             Menu::url(Menu::TAB_ANOMALIES)
         );
+    }
+
+    /**
+     * Projection de fin du dernier mois connu (issue #17), dans la devise principale (la plus
+     * coûteuse du dernier mois), avec son intervalle.
+     *
+     * @param array<string, mixed> $params
+     * @return array<string, mixed>
+     */
+    public static function monthEndForecast(array $params = []): array
+    {
+        if (!self::canView()) {
+            return [];
+        }
+        $report = CostForecast::report()[0] ?? null;
+        if ($report === null) {
+            return self::big(0, __('No cost imported yet', 'finops'), 'ti ti-calendar-stats');
+        }
+        $end = $report['month_end'];
+        if ($end === null) {
+            return self::big(
+                $report['last_total'],
+                sprintf(__('Cost of %1$s (%2$s)', 'finops'), $report['last_month'], $report['currency']),
+                'ti ti-calendar-stats',
+                Menu::url(Menu::TAB_FORECAST)
+            );
+        }
+
+        return self::big(
+            $end['projected'],
+            sprintf(
+                __('Projected end of %1$s (%2$s), range %3$s to %4$s', 'finops'),
+                $report['last_month'],
+                $report['currency'],
+                number_format($end['low'], 2, '.', ' '),
+                number_format($end['high'], 2, '.', ' ')
+            ),
+            'ti ti-calendar-stats',
+            Menu::url(Menu::TAB_FORECAST)
+        );
+    }
+
+    /**
+     * Coûts des derniers mois et prévision des mois suivants (issue #17), dans la devise principale :
+     * série des coûts connus, série de la prévision (projection du mois en cours comprise).
+     *
+     * @param array<string, mixed> $params
+     * @return array<string, mixed>
+     */
+    public static function costForecast(array $params = []): array
+    {
+        if (!self::canView()) {
+            return [];
+        }
+        $label = (string) ($params['label'] ?? '');
+        $report = CostForecast::report()[0] ?? null;
+        if ($report === null) {
+            return ['data' => ['nodata' => true], 'label' => $label, 'icon' => 'ti ti-chart-line'];
+        }
+        $chart = DashboardMath::forecastChart($report, self::CHART_MONTHS);
+
+        return [
+            'data'  => [
+                'labels' => $chart['labels'],
+                'series' => [
+                    ['name' => __('Cost', 'finops'), 'data' => $chart['actual']],
+                    ['name' => __('Forecast', 'finops'), 'data' => $chart['forecast']],
+                ],
+            ],
+            'label' => sprintf('%1$s (%2$s)', $label, $report['currency']),
+            'icon'  => 'ti ti-chart-line',
+        ];
     }
 
     /**

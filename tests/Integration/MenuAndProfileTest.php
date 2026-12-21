@@ -80,8 +80,8 @@ final class MenuAndProfileTest extends TestCase
         $this->assertSame(Menu::url(Menu::TAB_OVERVIEW, [], false), $menu['page']);
         $this->assertSame(Menu::getIcon(), $menu['icon']);
         $this->assertSame([
-            Menu::TAB_OVERVIEW, Menu::TAB_RESOURCES, Menu::TAB_BUDGETS, Menu::TAB_ANOMALIES, Menu::TAB_ALLOCATION,
-            Menu::TAB_OPTIMIZATION, Menu::TAB_IMPORT,
+            Menu::TAB_OVERVIEW, Menu::TAB_RESOURCES, Menu::TAB_BUDGETS, Menu::TAB_ANOMALIES,
+            Menu::TAB_FORECAST, Menu::TAB_ALLOCATION, Menu::TAB_OPTIMIZATION, Menu::TAB_IMPORT,
         ], array_keys($menu['options']));
         foreach ($menu['options'] as $key => $option) {
             $this->assertSame(Menu::url($key, [], false), $option['page']);
@@ -112,7 +112,7 @@ final class MenuAndProfileTest extends TestCase
 
         $this->grant(self::ALL);
         $tabs = Menu::tabs(Menu::TAB_BUDGETS);
-        $this->assertCount(7, $tabs);
+        $this->assertCount(8, $tabs);
         $active = array_values(array_filter($tabs, static fn (array $tab): bool => $tab['active']));
         $this->assertCount(1, $active);
         $this->assertSame(
@@ -121,7 +121,7 @@ final class MenuAndProfileTest extends TestCase
         );
 
         $this->grant(READ | UPDATE);
-        $this->assertCount(6, Menu::tabs('unknown'));
+        $this->assertCount(7, Menu::tabs('unknown'));
         $this->assertSame([], array_filter(array_column(Menu::tabs('unknown'), 'active')));
     }
 
