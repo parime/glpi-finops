@@ -166,4 +166,86 @@ final class CostImporterTest extends TestCase
         $this->assertTrue((new CostImport())->delete(['id' => $result['import']], true));
         $this->assertSame(0, countElementsInTable(CostTables::LINES, $lines));
     }
+
+    /**
+     * @return array{rows: list<array<string, string>>, errors: list<array{line: int, code: string}>,
+     *     rejected: int, fatal: ?string, missing: list<string>}
+     */
+    private function oneLine(string $date, string $account, string $tags): array
+    {
+        $p = self::PROVIDER;
+
+        return (new CsvCostParser('EUR', 1048576))->parseString(
+            "date,provider,account,service,resource,cost,currency,tags\n"
+            . "$date,$p,$account,Compute,vm-dates-1,3,EUR,$tags\n"
+        );
+    }
+
+    /**
+     * Ressource déjà connue : un import plus ancien n'avance que sa première date ; un import plus
+     * récent avance la dernière date et reprend compte et étiquettes de la ligne la plus récente.
+     */
+    public function testLaterImportsMoveTheResourceDatesAndKeepTheLatestTags(): void
+    {
+        $importer = new CostImporter();
+        $resource = static fn (): array => getAllDataFromTable(
+            CostTables::RESOURCES,
+            ['provider' => self::PROVIDER, 'resource' => 'vm-dates-1']
+        );
+
+        $june = $this->oneLine('2026-06-15', 'acct-june', 'env=prod');
+        $this->imports[] = $importer->import($june, 0, 'june.csv')['import'];
+        $rows = $resource();
+        $this->assertCount(1, $rows);
+        $row = reset($rows);
+        $this->assertSame(['2026-06-15', '2026-06-15'], [$row['first_seen'], $row['last_seen']]);
+        $this->assertSame('{"env":"prod"}', $row['tags']);
+
+        // Ligne plus ancienne : première date reculée, le reste garde la ligne de juin.
+        $may = $this->oneLine('2026-05-02', 'acct-may', 'env=old');
+        $this->imports[] = $importer->import($may, 0, 'may.csv')['import'];
+        $rows = $resource();
+        $this->assertCount(1, $rows, 'toujours une seule ressource');
+        $row = reset($rows);
+        $this->assertSame(['2026-05-02', '2026-06-15'], [$row['first_seen'], $row['last_seen']]);
+        $this->assertSame('acct-june', $row['account']);
+        $this->assertSame('{"env":"prod"}', $row['tags']);
+
+        // Ligne plus récente : dernière date avancée, étiquette corrigée chez le fournisseur reprise.
+        $this->imports[] = $importer->import(
+            $this->oneLine('2026-08-31', 'acct-august', 'env=staging;team=ops'),
+            0,
+            'august.csv'
+        )['import'];
+        $rows = $resource();
+        $row = reset($rows);
+        $this->assertSame(['2026-05-02', '2026-08-31'], [$row['first_seen'], $row['last_seen']]);
+        $this->assertSame('acct-august', $row['account']);
+        $this->assertSame('{"env":"staging","team":"ops"}', $row['tags']);
+    }
+
+    /**
+     * Chaque code d'erreur du lecteur a son propre message (jamais le message générique), et
+     * l'erreur de colonnes cite les colonnes manquantes. Pas de comparaison avec un texte traduit.
+     */
+    public function testEveryParserErrorCodeHasItsOwnMessage(): void
+    {
+        $codes = array_filter(
+            (new \ReflectionClass(CsvCostParser::class))->getConstants(),
+            static fn (string $name): bool => str_starts_with($name, 'E_'),
+            ARRAY_FILTER_USE_KEY
+        );
+        $generic = CostImporter::errorLabel('finops-unknown-code');
+        $labels = [];
+        foreach ($codes as $name => $code) {
+            $label = CostImporter::errorLabel((string) $code, ['usage_date', 'cost']);
+            $this->assertNotSame('', $label, $name);
+            if ($code !== CsvCostParser::E_UNREADABLE) {
+                $this->assertNotSame($generic, $label, $name . ' : message générique');
+            }
+            $labels[$name] = $label;
+        }
+        $this->assertSame(count($labels), count(array_unique($labels)), 'un message par code');
+        $this->assertStringContainsString('usage_date, cost', $labels['E_COLUMNS']);
+    }
 }
