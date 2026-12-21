@@ -55,6 +55,12 @@ final class Config
         'underused_cpu'         => '5',
         'underused_days'        => '14',
         'underused_rightsizing' => '50',
+        // Anomalies de coût (issue #18) : facteur de l'écart habituel, fenêtre de la référence
+        // (jours), hausse minimale (montant dans la devise de la série) et notification GLPI.
+        'anomaly_factor'     => '3',
+        'anomaly_window'     => '28',
+        'anomaly_min_amount' => '10',
+        'anomaly_notify'     => '0',
         // Export comptable (issue #22) : séparateur de colonnes, séparateur décimal et encodage du
         // fichier (AccountingCsv).
         'csv_separator' => AccountingCsv::DEFAULTS['separator'],
@@ -125,6 +131,15 @@ final class Config
         $values['underused_cpu'] = (string) $underused['cpu_threshold'];
         $values['underused_days'] = (string) $underused['days'];
         $values['underused_rightsizing'] = (string) $underused['rightsizing'];
+        // Anomalies de coût (issue #18) : valeurs bornées par AnomalyMath::settings() ; la case de
+        // notification absente du formulaire garde sa valeur.
+        $anomaly = AnomalyMath::settings(array_intersect_key($input, array_flip([
+            'anomaly_factor', 'anomaly_window', 'anomaly_min_amount', 'anomaly_notify',
+        ])) + $current);
+        $values['anomaly_factor'] = (string) $anomaly['factor'];
+        $values['anomaly_window'] = (string) $anomaly['window'];
+        $values['anomaly_min_amount'] = (string) $anomaly['min_amount'];
+        $values['anomaly_notify'] = $anomaly['notify'] ? '1' : '0';
         // Export comptable (issue #22) : valeurs connues seulement (AccountingCsv::settings()).
         $csv = AccountingCsv::settings([
             'separator' => $input['csv_separator'] ?? $current['csv_separator'],

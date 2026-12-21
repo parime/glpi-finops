@@ -111,6 +111,27 @@
                   'step': 1,
                   'add_field_html': '<div class="form-hint">' ~ __('Share of the monthly cost saved by moving a low CPU resource to a smaller size. The other findings count the whole monthly cost.', 'finops')|e ~ '</div>',
                }) }}
+               {# Anomalies de coût (issue #18) : seuils de Gestion > FinOps > Anomalies. #}
+               {{ fields.numberField('anomaly_factor', values.anomaly_factor, __('Anomaly threshold (times the usual spread)', 'finops'), {
+                  'min': 1,
+                  'max': 20,
+                  'step': 0.1,
+                  'add_field_html': '<div class="form-hint">' ~ __('A day is an anomaly when its cost exceeds the median of the previous days by at least this many times their usual spread (median absolute deviation, at least a tenth of the median). Lower: more anomalies; higher: only the sharpest increases.', 'finops')|e ~ '</div>',
+               }) }}
+               {{ fields.numberField('anomaly_window', values.anomaly_window, __('Anomaly reference window (days)', 'finops'), {
+                  'min': 7,
+                  'max': 90,
+                  'step': 1,
+                  'add_field_html': '<div class="form-hint">' ~ __('Number of previous days used to compute the usual daily cost of each provider and service. At least 7 days of history are needed before a day is checked.', 'finops')|e ~ '</div>',
+               }) }}
+               {{ fields.numberField('anomaly_min_amount', values.anomaly_min_amount, __('Minimum increase of an anomaly', 'finops'), {
+                  'min': 0,
+                  'step': 0.01,
+                  'add_field_html': '<div class="form-hint">' ~ __('Increases smaller than this amount, in the currency of the costs, are never reported, so that small services do not raise alerts for a few cents.', 'finops')|e ~ '</div>',
+               }) }}
+               {{ fields.sliderField('anomaly_notify', values.anomaly_notify, __('Send a GLPI notification for each new anomaly', 'finops'), {
+                  'add_field_html': '<div class="form-hint">' ~ __('Uses the "FinOps - Cost anomaly" notification, whose recipients are set in Setup > Notifications. Off: anomalies are only listed in Management > FinOps > Anomalies.', 'finops')|e ~ '</div>',
+               }) }}
                {{ fields.sliderField('version_check', values.version_check, __('Check for new versions on GitHub', 'finops'), {
                   'add_field_html': '<div class="form-hint">' ~ __('Reads the latest release published on GitHub at most every 12 hours, without sending any information about this GLPI. Turn it off on a server without Internet access.', 'finops')|e ~ '</div>',
                }) }}

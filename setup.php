@@ -17,6 +17,7 @@
 
 use Glpi\Plugin\Hooks;
 use GlpiPlugin\Finops\BudgetTicket;
+use GlpiPlugin\Finops\CostAnomaly;
 use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\CostLine;
@@ -58,6 +59,9 @@ function plugin_init_finops(): void
     Plugin::registerClass(BudgetTicket::class, ['addtabon' => ['Ticket']]);
     // Tickets proposés pour une ressource sous-utilisée (issue #8) : onglet du ticket relié.
     Plugin::registerClass(UnderusedTicket::class, ['addtabon' => ['Ticket']]);
+    // Anomalies de coût (issue #18) : modèle de notification réglable dans Configuration >
+    // Notifications (notification envoyée seulement si activée dans la configuration du plugin).
+    Plugin::registerClass(CostAnomaly::class, ['notificationtemplates_types' => true]);
 
     // Charte commune, section 9 : une seule entrée de menu d'usage (Gestion > FinOps, écrans en
     // onglets) et tous les réglages dans la page de configuration du plugin (Configuration > Plugins).
