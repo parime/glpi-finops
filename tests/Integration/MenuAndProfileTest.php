@@ -80,7 +80,7 @@ final class MenuAndProfileTest extends TestCase
         $this->assertSame(Menu::url(Menu::TAB_OVERVIEW, [], false), $menu['page']);
         $this->assertSame(Menu::getIcon(), $menu['icon']);
         $this->assertSame([
-            Menu::TAB_OVERVIEW, Menu::TAB_RESOURCES, Menu::TAB_BUDGETS, Menu::TAB_ALLOCATION,
+            Menu::TAB_OVERVIEW, Menu::TAB_RESOURCES, Menu::TAB_BUDGETS, Menu::TAB_ANOMALIES, Menu::TAB_ALLOCATION,
             Menu::TAB_OPTIMIZATION, Menu::TAB_IMPORT,
         ], array_keys($menu['options']));
         foreach ($menu['options'] as $key => $option) {
