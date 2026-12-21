@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:21+0000\n"
+"POT-Creation-Date: 2026-12-21 17:05+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -130,6 +130,7 @@ msgid "Last cost day"
 msgstr ""
 
 #: templates/budgets.html.twig templates/optimization.html.twig
+#: templates/anomalies.html.twig
 msgid "Thresholds"
 msgstr ""
 
@@ -295,6 +296,7 @@ msgstr ""
 
 #: templates/budgets.html.twig templates/_sangfor_accounts.html.twig
 #: src/AccountingExport.php:240 src/Allocation.php:234 src/Allocation.php:246
+#: src/NotificationTargetCostAnomaly.php:81
 #: src/NotificationTargetCostBudget.php:122
 msgid "Currency"
 msgstr ""
@@ -419,7 +421,7 @@ msgstr ""
 msgid "Show"
 msgstr ""
 
-#: templates/optimization.html.twig
+#: templates/optimization.html.twig templates/anomalies.html.twig
 msgid "Filter"
 msgstr ""
 
@@ -432,7 +434,8 @@ msgstr ""
 msgid "No resource was billed in the last %d days: import recent costs first."
 msgstr ""
 
-#: templates/optimization.html.twig src/Profile.php:61
+#: templates/optimization.html.twig templates/anomalies.html.twig
+#: src/Profile.php:61
 msgid "Import costs"
 msgstr ""
 
@@ -998,7 +1001,7 @@ msgid "Link a resource to this asset from Management > FinOps > Resources."
 msgstr ""
 
 #: templates/resource_tab.html.twig templates/overview.html.twig
-#: src/DashboardCards.php:189
+#: src/DashboardCards.php:195
 msgid "Resources not linked to an asset"
 msgstr ""
 
@@ -1010,12 +1013,13 @@ msgstr ""
 #: templates/import.html.twig templates/underused_ticket_tab.html.twig
 #: templates/resources.html.twig src/ChargebackRule.php:92
 #: src/ChargebackRule.php:121 src/CostBudget.php:105
+#: src/NotificationTargetCostAnomaly.php:75
 msgid "Provider"
 msgstr ""
 
 #: templates/resource_tab.html.twig templates/ticket_underused.html.twig
 #: templates/import.html.twig templates/underused_ticket_tab.html.twig
-#: templates/resources.html.twig
+#: templates/resources.html.twig src/NotificationTargetCostAnomaly.php:76
 msgid "Service"
 msgstr ""
 
@@ -1191,7 +1195,7 @@ msgid ""
 "Import a cost file, then review the months and providers that cost the most."
 msgstr ""
 
-#: templates/overview.html.twig src/DashboardCards.php:110
+#: templates/overview.html.twig src/DashboardCards.php:116
 msgid "No cost imported yet"
 msgstr ""
 
@@ -1719,6 +1723,50 @@ msgid ""
 msgstr ""
 
 #: templates/config.html.twig
+msgid "Anomaly threshold (times the usual spread)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"A day is an anomaly when its cost exceeds the median of the previous days by "
+"at least this many times their usual spread (median absolute deviation, at "
+"least a tenth of the median). Lower: more anomalies; higher: only the "
+"sharpest increases."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Anomaly reference window (days)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Number of previous days used to compute the usual daily cost of each "
+"provider and service. At least 7 days of history are needed before a day is "
+"checked."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Minimum increase of an anomaly"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Increases smaller than this amount, in the currency of the costs, are never "
+"reported, so that small services do not raise alerts for a few cents."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Send a GLPI notification for each new anomaly"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Uses the \"FinOps - Cost anomaly\" notification, whose recipients are set in "
+"Setup > Notifications. Off: anomalies are only listed in Management > FinOps "
+"> Anomalies."
+msgstr ""
+
+#: templates/config.html.twig
 msgid "Check for new versions on GitHub"
 msgstr ""
 
@@ -1831,6 +1879,130 @@ msgstr ""
 
 #: templates/underused_ticket_tab.html.twig
 msgid "The resource of this ticket is in an entity you cannot see."
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid ""
+"Sudden cost increases: for each provider and service, the cost of a day is "
+"compared with the usual daily cost of the previous days. A day well above "
+"its usual level is reported, with its severity."
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid ""
+"Check each anomaly with the owner of the service: an expected change (new "
+"project, migration) needs nothing more; an unexpected one should be "
+"investigated before it lasts."
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "How anomalies are detected"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid ""
+"The automatic action does it every day; use this button after an import."
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "Detect now"
+msgstr ""
+
+#: templates/anomalies.html.twig
+#, php-format
+msgid ""
+"Usual daily cost: median of the %d previous days, a day without cost "
+"counting as zero."
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid ""
+"Usual spread: median absolute deviation of those days, times 1.4826, and at "
+"least a tenth of the usual cost."
+msgstr ""
+
+#: templates/anomalies.html.twig
+#, php-format
+msgid ""
+"Anomaly: cost of the day above the usual cost by at least %1$s times the "
+"usual spread and by at least %2$s (in the currency of the costs)."
+msgstr ""
+
+#: templates/anomalies.html.twig
+#, php-format
+msgid "Strong anomaly: score of at least %s, twice the threshold."
+msgstr ""
+
+#: templates/anomalies.html.twig
+#, php-format
+msgid ""
+"Each provider, service, entity and currency is a separate series: amounts in "
+"different currencies are never added. A day needs at least %1$d days of "
+"history. The last %2$d days are checked again at each detection, so a re-"
+"import or a new threshold updates them."
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "GLPI notification on"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "GLPI notification off"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "Severity"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "Strong"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "Moderate"
+msgstr ""
+
+#: templates/anomalies.html.twig
+#, php-format
+msgid "Anomalies of the last %d days"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid ""
+"No sudden cost increase found. Anomalies need daily costs: import them "
+"regularly, then detect again."
+msgstr ""
+
+#: templates/anomalies.html.twig
+#, php-format
+msgid ""
+"Only the %d most recent anomalies are shown: use the filter to see the "
+"others."
+msgstr ""
+
+#: templates/anomalies.html.twig src/NotificationTargetCostAnomaly.php:78
+msgid "Day"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "Provider and service"
+msgstr ""
+
+#: templates/anomalies.html.twig src/NotificationTargetCostAnomaly.php:79
+msgid "Cost of the day"
+msgstr ""
+
+#: templates/anomalies.html.twig src/NotificationTargetCostAnomaly.php:80
+msgid "Usual daily cost"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "Increase"
+msgstr ""
+
+#: templates/anomalies.html.twig
+#, php-format
+msgid "Score %s"
 msgstr ""
 
 #: templates/_ovh_accounts.html.twig
@@ -2179,6 +2351,12 @@ msgid_plural "Chargeback rules"
 msgstr[0] ""
 msgstr[1] ""
 
+#: front/anomaly.php:36
+#, php-format
+msgid ""
+"%1$d cost series checked: %2$d anomalies, %3$d new, %4$d no longer valid."
+msgstr ""
+
 #: front/budget.php:49 front/budget.php:61
 msgid "Budget saved."
 msgstr ""
@@ -2515,6 +2693,25 @@ msgid ""
 "side URL allowlist (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
 msgstr ""
 
+#: src/CostAnomaly.php:57
+msgid "Cost anomaly"
+msgid_plural "Cost anomalies"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/CostAnomaly.php:93
+msgid "Sudden cost increase"
+msgstr ""
+
+#: src/CostAnomaly.php:279
+msgid "Detects the sudden cost increases in the imported costs"
+msgstr ""
+
+#: src/CostAnomaly.php:291
+#, php-format
+msgid "%1$d cost series checked, %2$d new anomalies"
+msgstr ""
+
 #: src/CostBudget.php:104
 msgid "Whole entity"
 msgstr ""
@@ -2583,61 +2780,71 @@ msgid_plural "Cost lines"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/DashboardCards.php:57 src/Menu.php:48
+#: src/DashboardCards.php:58 src/Menu.php:49
 msgid "FinOps"
 msgstr ""
 
-#: src/DashboardCards.php:60
+#: src/DashboardCards.php:61
 msgid "FinOps: cost of the last imported month"
 msgstr ""
 
-#: src/DashboardCards.php:61
+#: src/DashboardCards.php:62
 msgid "FinOps: change from the previous month (%)"
 msgstr ""
 
-#: src/DashboardCards.php:62
+#: src/DashboardCards.php:63
 msgid "FinOps: main providers of the month"
 msgstr ""
 
-#: src/DashboardCards.php:63
+#: src/DashboardCards.php:64
 msgid "FinOps: main services of the month"
 msgstr ""
 
-#: src/DashboardCards.php:64
+#: src/DashboardCards.php:65
 msgid "FinOps: resources not linked to an asset"
 msgstr ""
 
-#: src/DashboardCards.php:65
+#: src/DashboardCards.php:66
 msgid "FinOps: budgets compared with costs"
 msgstr ""
 
-#: src/DashboardCards.php:66
+#: src/DashboardCards.php:67
 msgid "FinOps: cost sources in error"
 msgstr ""
 
-#: src/DashboardCards.php:115
+#: src/DashboardCards.php:69
+#, php-format
+msgid "FinOps: cost anomalies of the last %d days"
+msgstr ""
+
+#: src/DashboardCards.php:121
 #, php-format
 msgid "Cost of %1$s (%2$s)"
 msgstr ""
 
-#: src/DashboardCards.php:134
+#: src/DashboardCards.php:140
 msgid "No previous month to compare with"
 msgstr ""
 
-#: src/DashboardCards.php:140
+#: src/DashboardCards.php:146
 #, php-format
 msgid "Change from %1$s to %2$s, in %% (%3$s)"
 msgstr ""
 
-#: src/DashboardCards.php:223
+#: src/DashboardCards.php:216
+#, php-format
+msgid "Sudden cost increases in the last %d days"
+msgstr ""
+
+#: src/DashboardCards.php:250
 msgid "Threshold reached or projection above budget"
 msgstr ""
 
-#: src/DashboardCards.php:259
+#: src/DashboardCards.php:286
 msgid "Cost sources whose last reading failed"
 msgstr ""
 
-#: src/DashboardCards.php:298
+#: src/DashboardCards.php:325
 msgid "Not specified"
 msgstr ""
 
@@ -2696,20 +2903,28 @@ msgid ""
 "first."
 msgstr ""
 
-#: src/Menu.php:115
+#: src/Menu.php:116
 msgid "Costs"
 msgstr ""
 
-#: src/Menu.php:131
+#: src/Menu.php:132
+msgid "Anomalies"
+msgstr ""
+
+#: src/Menu.php:138
 msgid "Allocation"
 msgstr ""
 
-#: src/Menu.php:137
+#: src/Menu.php:144
 msgid "Optimization"
 msgstr ""
 
-#: src/Menu.php:144
+#: src/Menu.php:151
 msgid "Import"
+msgstr ""
+
+#: src/NotificationTargetCostAnomaly.php:82
+msgid "Score"
 msgstr ""
 
 #: src/Ovh/OvhException.php:50

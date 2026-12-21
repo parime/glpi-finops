@@ -28,7 +28,8 @@ use Session;
 /**
  * Cartes FinOps du tableau de bord natif de GLPI (issue #23, hook « dashboard_cards ») : coût du
  * dernier mois importé, évolution sur le mois précédent, principaux fournisseurs et services,
- * ressources non rattachées à un actif, budgets dépassés ou menacés, sources de coûts en erreur.
+ * ressources non rattachées à un actif, budgets dépassés ou menacés, sources de coûts en erreur,
+ * anomalies de coût récentes (issue #18).
  *
  * Un tableau de bord GLPI est partagé : une carte ajoutée par un administrateur s'affiche à tous ceux
  * qui voient ce tableau de bord. Les cartes ne sont donc proposées qu'avec le droit de lecture du
@@ -64,6 +65,10 @@ final class DashboardCards
             'unlinked_resources' => [['bigNumber'], __('FinOps: resources not linked to an asset', 'finops')],
             'budget_status'      => [$charts, __('FinOps: budgets compared with costs', 'finops')],
             'sources_in_error'   => [['bigNumber'], __('FinOps: cost sources in error', 'finops')],
+            'cost_anomalies'     => [['bigNumber'], sprintf(
+                __('FinOps: cost anomalies of the last %d days', 'finops'),
+                CostAnomaly::CARD_DAYS
+            )],
         ];
         $providers = [
             'month_cost'         => 'monthCost',
@@ -73,6 +78,7 @@ final class DashboardCards
             'unlinked_resources' => 'unlinkedResources',
             'budget_status'      => 'budgetStatus',
             'sources_in_error'   => 'sourcesInError',
+            'cost_anomalies'     => 'costAnomalies',
         ];
         foreach ($own as $key => [$types, $label]) {
             $cards[self::PREFIX . $key] = [
@@ -189,6 +195,27 @@ final class DashboardCards
             __('Resources not linked to an asset', 'finops'),
             'ti ti-link-off',
             Menu::url(Menu::TAB_RESOURCES, ['unlinked' => 1])
+        );
+    }
+
+    /**
+     * Anomalies de coût (issue #18) des CostAnomaly::CARD_DAYS derniers jours : un nombre, jamais une
+     * somme de montants (devises différentes).
+     *
+     * @param array<string, mixed> $params
+     * @return array<string, mixed>
+     */
+    public static function costAnomalies(array $params = []): array
+    {
+        if (!self::canView()) {
+            return [];
+        }
+
+        return self::big(
+            CostAnomaly::recentCount(),
+            sprintf(__('Sudden cost increases in the last %d days', 'finops'), CostAnomaly::CARD_DAYS),
+            CostAnomaly::getIcon(),
+            Menu::url(Menu::TAB_ANOMALIES)
         );
     }
 
