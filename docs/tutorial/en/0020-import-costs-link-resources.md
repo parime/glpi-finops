@@ -25,6 +25,15 @@
    `aws`, the account `UsageAccountId`, the resource `ResourceId`. The `resourceTags/user:*` tags
    of the legacy CUR are kept without the `user:` prefix (CUR 2.0 stores tags in a column whose CSV
    form AWS does not document: they are not read).
+
+   An **Azure Cost Management** "Cost and usage details" export (actual or amortized cost,
+   https://learn.microsoft.com/en-us/azure/cost-management-billing/automate/understand-usage-details-fields)
+   is uploaded as is, as a `.csv` or `.csv.gz`: the preview shows the **Azure export** badge, with
+   "actual cost" or "amortized cost" when the file tells. The imported cost is
+   `CostInBillingCurrency` (before credits and taxes); the provider is `azure` (or the `Provider`
+   column), the account `SubscriptionId`, the resource `ResourceId`, the tags `Tags` (JSON object).
+   For a period, import the actual **or** the amortized export, not both: commitments
+   (reservations, savings plans) would be counted twice.
 2. **Management > FinOps > Import**: choose the entity, upload the file, click **Preview**. The
    preview counts the new, already imported and rejected lines (with the line number and the
    reason); nothing is written yet.

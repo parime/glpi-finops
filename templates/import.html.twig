@@ -48,6 +48,12 @@
                      <i class="ti ti-brand-aws me-1"></i>{{ __('AWS CUR format', 'finops') }}
                   </span>
                {% endif %}
+               {# Export Azure Cost Management, réel ou amorti si le fichier le dit (issue #4). #}
+               {% if preview.azure %}
+                  <span class="badge bg-info-subtle text-info-emphasis" title="{{ __('Cost in billing currency (CostInBillingCurrency) of each line, before credits and taxes. Do not import both the actual and the amortized export of the same period.', 'finops') }}">
+                     <i class="ti ti-brand-azure me-1"></i>{% if preview.azure_variant == 'actual' %}{{ __('Azure export, actual cost', 'finops') }}{% elseif preview.azure_variant == 'amortized' %}{{ __('Azure export, amortized cost', 'finops') }}{% else %}{{ __('Azure cost export', 'finops') }}{% endif %}
+                  </span>
+               {% endif %}
                {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('%s new lines', 'finops')|format(preview.new)} %}
                {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s already imported', 'finops')|format(preview.known)} %}
                {% include '@finops/_badge.html.twig' with {
@@ -183,8 +189,11 @@
                   <p class="small text-muted mb-2">
                      <i class="ti ti-file-certificate me-1"></i>{{ __('Exports in the FOCUS format (FinOps Open Cost and Usage Specification 1.0 or later, from AWS, Azure, Google Cloud, Oracle...) are recognised from their columns and imported as is: the billed cost (BilledCost) is used.', 'finops') }}
                   </p>
-                  <p class="small text-muted mb-0">
+                  <p class="small text-muted mb-2">
                      <i class="ti ti-brand-aws me-1"></i>{{ __('AWS Cost and Usage Reports (legacy CUR or CUR 2.0, CSV file, gzip-compressed or not) are recognised from their columns: the unblended cost (UnblendedCost) of each line is imported, with the resource tags of the legacy CUR.', 'finops') }}
+                  </p>
+                  <p class="small text-muted mb-0">
+                     <i class="ti ti-brand-azure me-1"></i>{{ __('Azure Cost Management exports (cost and usage details, actual or amortized cost, CSV file, gzip-compressed or not) are recognised from their columns: the cost in billing currency (CostInBillingCurrency) of each line is imported. Import either the actual or the amortized export of a period, not both.', 'finops') }}
                   </p>
                </div>
             </div>

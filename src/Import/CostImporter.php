@@ -262,6 +262,10 @@ final class CostImporter
             CsvCostParser::E_COST             => __('Invalid cost (expected a number).', 'finops'),
             CsvCostParser::E_CURRENCY         => __('Invalid currency (expected a three-letter code).', 'finops'),
             CsvCostParser::E_SHAPE            => __('Too many cells on the line.', 'finops'),
+            CsvCostParser::E_DATE_ORDER       => __(
+                'Ambiguous date: the file does not show whether the day or the month comes first.',
+                'finops'
+            ),
             default                           => __('The file cannot be read.', 'finops'),
         };
     }

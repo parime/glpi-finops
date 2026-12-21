@@ -1996,3 +1996,27 @@ msgstr "Arquivo AWS Cost and Usage Report"
 
 msgid "AWS Cost and Usage Report (legacy CUR or CUR 2.0) in CSV, compressed or not, recognised from its columns: the unblended cost of each line is imported."
 msgstr "AWS Cost and Usage Report (CUR legado ou CUR 2.0) em CSV, compactado ou não, reconhecido pelas suas colunas: é importado o custo não combinado de cada linha."
+
+msgid "Ambiguous date: the file does not show whether the day or the month comes first."
+msgstr "Data ambígua: o arquivo não mostra se o dia ou o mês vem primeiro."
+
+msgid "Cost in billing currency (CostInBillingCurrency) of each line, before credits and taxes. Do not import both the actual and the amortized export of the same period."
+msgstr "Custo na moeda de cobrança (CostInBillingCurrency) de cada linha, antes de créditos e impostos. Não importe ao mesmo tempo a exportação de custo real e a de custo amortizado do mesmo período."
+
+msgid "Azure export, actual cost"
+msgstr "Exportação do Azure, custo real"
+
+msgid "Azure export, amortized cost"
+msgstr "Exportação do Azure, custo amortizado"
+
+msgid "Azure cost export"
+msgstr "Exportação de custos do Azure"
+
+msgid "Azure Cost Management exports (cost and usage details, actual or amortized cost, CSV file, gzip-compressed or not) are recognised from their columns: the cost in billing currency (CostInBillingCurrency) of each line is imported. Import either the actual or the amortized export of a period, not both."
+msgstr "As exportações do Azure Cost Management (detalhes de custo e uso, custo real ou amortizado, arquivo CSV, compactado com gzip ou não) são reconhecidas pelas suas colunas: é importado o custo na moeda de cobrança (CostInBillingCurrency) de cada linha. Para um período, importe a exportação de custo real ou a de custo amortizado, não as duas."
+
+msgid "Azure Cost Management export file"
+msgstr "Arquivo de exportação do Azure Cost Management"
+
+msgid "Azure Cost Management export (cost and usage details, actual or amortized cost) in CSV, compressed or not, recognised from its columns: the cost in billing currency of each line is imported."
+msgstr "Exportação do Azure Cost Management (detalhes de custo e uso, custo real ou amortizado) em CSV, compactada ou não, reconhecida pelas suas colunas: é importado o custo na moeda de cobrança de cada linha."
