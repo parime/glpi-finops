@@ -132,7 +132,7 @@ final class DashboardCardsTest extends TestCase
     private static function providers(): array
     {
         return ['monthCost', 'monthTrend', 'topProviders', 'topServices', 'unlinkedResources', 'budgetStatus',
-            'sourcesInError', 'costAnomalies'];
+            'sourcesInError', 'costAnomalies', 'monthEndForecast', 'costForecast'];
     }
 
     public function testWithoutTheReadRightNoCardIsOfferedAndNoProviderReturnsData(): void

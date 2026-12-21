@@ -70,4 +70,24 @@ final class DashboardMathTest extends TestCase
         $this->assertSame([], DashboardMath::top($amounts, 0));
         $this->assertSame([], DashboardMath::top([]));
     }
+    public function testForecastChartPutsKnownProjectedAndForecastMonthsInOrder(): void
+    {
+        $report = [
+            'history'    => ['2026-01' => 100.0, '2026-02' => 110.0, '2026-03' => 120.0],
+            'last_month' => '2026-04',
+            'month_end'  => ['consumed' => 40.0, 'projected' => 130.0],
+            'forecast'   => [['month' => '2026-05', 'value' => 140.0], ['month' => '2026-06', 'value' => 150.0]],
+        ];
+        $this->assertSame([
+            'labels'   => ['2026-02', '2026-03', '2026-04', '2026-05', '2026-06'],
+            'actual'   => [110.0, 120.0, 40.0, 0.0, 0.0],
+            'forecast' => [0.0, 0.0, 130.0, 140.0, 150.0],
+        ], DashboardMath::forecastChart($report, 2));
+
+        $report['month_end'] = null;
+        $this->assertSame(
+            ['2026-02', '2026-03', '2026-05', '2026-06'],
+            DashboardMath::forecastChart($report, 2)['labels']
+        );
+    }
 }

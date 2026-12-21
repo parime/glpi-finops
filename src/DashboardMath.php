@@ -99,4 +99,36 @@ final class DashboardMath
 
         return array_slice($rows, 0, max(0, $limit));
     }
+    /**
+     * Données du graphique de prévision (issue #17) : les $months derniers mois complets, le mois en
+     * cours (coût consommé et projection) puis les mois prévus. Une série vaut 0 là où elle n'a pas
+     * de valeur (graphique en barres).
+     *
+     * @param array<string, mixed> $report Entrée de CostForecast::report().
+     * @return array{labels: list<string>, actual: list<float>, forecast: list<float>}
+     */
+    public static function forecastChart(array $report, int $months): array
+    {
+        $labels = [];
+        $actual = [];
+        $forecast = [];
+        $history = array_slice((array) $report['history'], -$months, null, true);
+        foreach ($history as $month => $amount) {
+            $labels[] = (string) $month;
+            $actual[] = (float) $amount;
+            $forecast[] = 0.0;
+        }
+        if (is_array($report['month_end'])) {
+            $labels[] = (string) $report['last_month'];
+            $actual[] = (float) $report['month_end']['consumed'];
+            $forecast[] = (float) $report['month_end']['projected'];
+        }
+        foreach ((array) $report['forecast'] as $row) {
+            $labels[] = (string) $row['month'];
+            $actual[] = 0.0;
+            $forecast[] = (float) $row['value'];
+        }
+
+        return ['labels' => $labels, 'actual' => $actual, 'forecast' => $forecast];
+    }
 }
