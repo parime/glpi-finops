@@ -92,6 +92,18 @@ final class OvhAccountTest extends TestCase
         }
     }
 
+    /**
+     * Les trois clés chiffrées sont déclarées à GLPI : la commande de changement de clé
+     * (security:change_key) ne rechiffre que les colonnes de GLPIKey::getFields().
+     */
+    public function testKeyColumnsFollowTheGlpiKeyChange(): void
+    {
+        $fields = (new GLPIKey())->getFields();
+        foreach (OvhAccount::SECRETS as $column) {
+            $this->assertContains(OvhTables::ACCOUNTS . '.' . $column, $fields);
+        }
+    }
+
     public function testEmptyKeyOnUpdateKeepsTheSavedKey(): void
     {
         $account = $this->account();

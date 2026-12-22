@@ -42,6 +42,12 @@ class OvhAccount extends RecordBase
     public const RIGHTNAME = Menu::RIGHTNAME;
 
     public const SECRETS = ['application_key', 'application_secret', 'consumer_key'];
+    /** Colonnes chiffrées par GLPIKey, déclarées dans Hooks::SECURED_FIELDS (security:change_key). */
+    public const SECURED_FIELDS = [
+        OvhTables::ACCOUNTS . '.application_key',
+        OvhTables::ACCOUNTS . '.application_secret',
+        OvhTables::ACCOUNTS . '.consumer_key',
+    ];
     public const MAX_PROJECTS = 20;
     public const MIN_MONTHS = 1;
     public const MAX_MONTHS = 12;

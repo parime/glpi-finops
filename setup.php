@@ -68,6 +68,13 @@ function plugin_init_finops(): void
     $PLUGIN_HOOKS[Hooks::MENU_TOADD]['finops'] = ['management' => [Menu::class]];
     $PLUGIN_HOOKS[Hooks::CONFIG_PAGE]['finops'] = 'front/config.php';
 
+    // Clés OVHcloud et identifiants Sangfor, chiffrés par GLPIKey : déclarés pour que la commande de
+    // changement de clé de GLPI (security:change_key) les rechiffre.
+    $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['finops'] = array_merge(
+        \GlpiPlugin\Finops\OvhAccount::SECURED_FIELDS,
+        \GlpiPlugin\Finops\SangforAccount::SECURED_FIELDS
+    );
+
     // Cartes du tableau de bord natif de GLPI (issue #23), proposées avec le droit de lecture du plugin.
     $PLUGIN_HOOKS[Hooks::DASHBOARD_CARDS]['finops'] = [DashboardCards::class, 'cards'];
 }

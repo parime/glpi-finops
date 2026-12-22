@@ -104,6 +104,18 @@ final class SangforAccountTest extends TestCase
         $this->assertStringNotContainsString(FakeScp::USER, (string) $listing);
     }
 
+    /**
+     * L'identifiant et le mot de passe chiffrés sont déclarés à GLPI : la commande de changement de
+     * clé (security:change_key) ne rechiffre que les colonnes de GLPIKey::getFields().
+     */
+    public function testLoginColumnsFollowTheGlpiKeyChange(): void
+    {
+        $fields = (new GLPIKey())->getFields();
+        foreach (SangforAccount::SECRETS as $column) {
+            $this->assertContains(SangforTables::ACCOUNTS . '.' . $column, $fields);
+        }
+    }
+
     public function testFormSendsTheNameAndThePortInsteadOfAnUrl(): void
     {
         // Issue #48 : saisie séparée, l'URL est reconstruite côté serveur en https.
