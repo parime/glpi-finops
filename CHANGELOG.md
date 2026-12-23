@@ -8,6 +8,20 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-23
+
+### Changed
+
+- **CI : contrôles de sécurité communs v1.15.4** (parime/glpi-plugin-security#78). Le contrôle de
+  l'archive publiée refuse aussi les consignes destinées aux assistants de code (`AGENTS.md`,
+  `CLAUDE.md`, `.cursorrules`).
+
+### Fixed
+
+- **Archive publiée sans consignes des assistants de code** : `AGENTS.md`, destiné aux assistants
+  de code qui travaillent sur le dépôt, est un fichier de développement ; il est exclu de l'archive
+  (`export-ignore`). Aucun changement du plugin.
+
 ## [0.11.0] - 2026-12-23
 
 ### Added
