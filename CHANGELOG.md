@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [0.11.0] - 2026-12-23
 
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
+
 ### Added
 
 - **Prévisions et tendances des coûts** (issue #17). Nouvel écran **Prévisions et tendances**,
