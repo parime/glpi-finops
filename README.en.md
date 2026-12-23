@@ -4,21 +4,40 @@
 
 [🇫🇷 Français](README.md)
 
-GLPI plugin that follows the **cost of cloud and virtualised resources** right inside the asset
-inventory: costs imported by provider and by month, resources linked to GLPI computers and
-appliances, then (roadmap) showback per entity, under-used resources and overspending alerts.
+**See what your cloud and virtualisation really cost, per GLPI asset, entity and cost centre.**
+Cloud bills usually live outside the asset inventory: nobody knows which server, application or
+department a cost line belongs to. FinOps brings those costs into GLPI and ties them to the assets
+they pay for.
 
 ## Overview
 
-- **Cost import** from a CSV file in the common format (date, provider, account or subscription,
-  service, resource, cost, currency, tags): any billing export from AWS, Azure, Google Cloud,
-  OVHcloud, a hosting company or a hypervisor can be brought back to it. Preview before writing,
-  re-runnable import without duplicates, import log.
-- **Table by provider and by month**, one table per currency (the plugin never adds up two
-  currencies).
-- **Linking a resource** (instance, VM, database...) to a GLPI asset, with a "FinOps" tab on the asset.
-- **Extensible sources**: a source (AWS, Azure, GCP, OVHcloud, Proxmox, Hyper-V, VMware, Sangfor,
-  H3C...) is a `src/Source/<Name>Source.php` class, discovered without any central list.
+**All your providers in one place**
+
+- **Imports** of AWS Cost and Usage Reports (CUR), Azure Cost Management exports, FOCUS files and a
+  generic CSV format: preview before writing, re-import without duplicates, import log.
+- **Direct read-only connections**: OVHcloud (invoices and Public Cloud usage) and Sangfor SCP
+  (virtual machines costed from a price grid you set).
+- **Costs by provider and by month**, one table per currency: the plugin never adds up two
+  currencies.
+
+**Costs tied to your assets**
+
+- **Assisted linking** of a resource (instance, VM, disk, database) to a GLPI computer, application
+  or network device, with the rule that found it; "FinOps" tab on the asset.
+- **Mandatory tags** (owner, cost centre, environment): compliance rate and resources without a
+  known owner.
+
+**Control and allocation** (Management > FinOps)
+
+- **Budgets** per entity, provider, account, cost centre or tag: alert thresholds, end-of-period
+  projection, notifications, proposed ticket when a budget is overrun.
+- **Cost anomalies** per provider and service, method explained on screen.
+- **Forecasts and trends**: month-end projection, three-month forecast with a confidence range.
+- **Showback and chargeback**: allocation per entity, cost centre or tag, chargeback rules with
+  shared costs, **accounting export** and frozen closed months.
+- **Under-used resources**: stopped but billed VMs, unattached disks, unused reserved IPs, low CPU,
+  with a review ticket.
+- **GLPI dashboard cards**.
 
 Roadmap: [repository issues](https://github.com/parime/glpi-finops/issues).
 
@@ -51,7 +70,7 @@ The plugin follows the [common charter of the plugins](https://github.com/parime
 
 - **Setup > Plugins > FinOps**: installed version and latest release on GitHub, default currency,
   largest file accepted, available cost sources.
-- **Management > FinOps**: costs by provider and by month, resources, import.
+- **Management > FinOps**: costs, forecasts, resources, budgets, anomalies, allocation, optimisation, import.
 
 The step-by-step tutorial is assembled in `docs/TUTORIAL.md` at each release, from `docs/tutorial/`.
 

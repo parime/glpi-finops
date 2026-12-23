@@ -4,22 +4,42 @@
 
 [🇬🇧 English](README.en.md)
 
-Plugin GLPI qui suit le **coût des ressources cloud et virtualisées** directement dans le parc :
-coûts importés par fournisseur et par mois, ressources rattachées aux ordinateurs et applications de
-GLPI, puis (feuille de route) showback par entité, ressources sous-utilisées et alertes de surcoût.
+**Voyez ce que coûtent vraiment votre cloud et votre virtualisation, par actif GLPI, entité et
+centre de coût.** Les factures du cloud vivent souvent hors du parc : personne ne sait à quel
+serveur, quelle application ou quel service se rattache une ligne de coût. FinOps ramène ces coûts
+dans GLPI et les relie aux actifs qu'ils financent.
 
 ## Présentation
 
-- **Import des coûts** depuis un fichier CSV au format commun (date, fournisseur, compte ou
-  abonnement, service, ressource, coût, devise, étiquettes) : tout export de facturation AWS, Azure,
-  Google Cloud, OVHcloud, d'un hébergeur ou d'un hyperviseur peut y être ramené. Aperçu avant
-  écriture, import rejouable sans doublon, journal des imports.
-- **Tableau par fournisseur et par mois**, une table par devise (le plugin n'additionne jamais deux
-  devises).
-- **Rattachement d'une ressource** (instance, VM, base...) à un actif de GLPI, avec un onglet
-  « FinOps » sur l'actif.
-- **Sources extensibles** : une source (AWS, Azure, GCP, OVHcloud, Proxmox, Hyper-V, VMware, Sangfor,
-  H3C...) est une classe `src/Source/<Nom>Source.php`, découverte sans liste centrale.
+**Tous vos fournisseurs au même endroit**
+
+- **Imports** des rapports AWS Cost and Usage (CUR), des exports Azure Cost Management, des fichiers
+  FOCUS et d'un format CSV générique : aperçu avant écriture, réimport sans doublon, journal des
+  imports.
+- **Connexions directes en lecture seule** : OVHcloud (factures et consommation Public Cloud) et
+  Sangfor SCP (machines virtuelles chiffrées selon votre grille de prix).
+- **Coûts par fournisseur et par mois**, une table par devise : le plugin n'additionne jamais deux
+  devises.
+
+**Des coûts reliés à vos actifs**
+
+- **Rattachement assisté** d'une ressource (instance, VM, disque, base) à un ordinateur, une
+  application ou un matériel réseau de GLPI, avec la règle qui l'a trouvé ; onglet « FinOps » sur
+  l'actif.
+- **Étiquetage obligatoire** (propriétaire, centre de coût, environnement) : taux de conformité et
+  ressources sans propriétaire connu.
+
+**Piloter et répartir** (Gestion > FinOps)
+
+- **Budgets** par entité, fournisseur, compte, centre de coût ou étiquette : seuils d'alerte,
+  projection de fin de période, notifications, ticket proposé en cas de dépassement.
+- **Anomalies de coût** par fournisseur et par service, méthode expliquée à l'écran.
+- **Prévisions et tendances** : projection de fin de mois, prévision à trois mois avec fourchette.
+- **Showback et chargeback** : répartition par entité, centre de coût ou étiquette, règles de
+  refacturation avec coûts partagés, **export comptable** et mois clos figés.
+- **Ressources sous-utilisées** : VM arrêtées mais facturées, disques non attachés, adresses IP
+  réservées inutilisées, CPU faible, avec un ticket de revue.
+- **Cartes du tableau de bord** de GLPI.
 
 Feuille de route : [issues du dépôt](https://github.com/parime/glpi-finops/issues).
 
@@ -52,7 +72,7 @@ Le plugin suit la [charte commune des plugins](https://github.com/parime/glpi-pl
 
 - **Configuration > Plugins > FinOps** : version installée et dernière version publiée sur GitHub,
   devise par défaut, taille maximale d'un fichier, sources de coûts disponibles.
-- **Gestion > FinOps** : coûts par fournisseur et par mois, ressources, import.
+- **Gestion > FinOps** : coûts, prévisions, ressources, budgets, anomalies, répartition, optimisation, import.
 
 Le tutoriel pas à pas est assemblé dans `docs/TUTORIAL.md` à chaque version, à partir de
 `docs/tutorial/`.
