@@ -6,29 +6,63 @@
     <logo>https://raw.githubusercontent.com/parime/glpi-finops/main/logo-40.png</logo>
     <description>
         <short>
-            <en>Cost of cloud and virtualised resources inside GLPI: cost import by provider and month, resources linked to GLPI assets.</en>
-            <fr>Coût des ressources cloud et virtualisées dans GLPI : import des coûts par fournisseur et par mois, ressources rattachées aux actifs de GLPI.</fr>
+            <en>See what your cloud and virtualisation really cost, per GLPI asset, entity and cost centre: imports from AWS, Azure, FOCUS, OVHcloud and Sangfor, budgets, anomalies, forecasts, showback and chargeback.</en>
+            <fr>Voyez ce que coûtent vraiment votre cloud et votre virtualisation, par actif GLPI, entité et centre de coût : imports AWS, Azure, FOCUS, OVHcloud et Sangfor, budgets, anomalies, prévisions, showback et refacturation.</fr>
         </short>
         <long>
             <en>
-Cloud and virtualisation bills often live outside the asset inventory: nobody knows which computer, application or department a cost line belongs to. FinOps brings these costs into GLPI, next to the assets they pay for.
+Cloud and virtualisation bills usually live outside the asset inventory: nobody knows which server, application or department a cost line belongs to. FinOps brings those costs into GLPI and ties them to the assets they pay for, so the team that runs the fleet can also explain and control its cost.
 
-- **Cost import** from a CSV file in a common format (date, provider, account or subscription, service, resource, cost, currency, tags): any billing export from AWS, Azure, Google Cloud, OVHcloud, a hosting company or a hypervisor can be brought back to it. Size-limited and safe reading, preview before writing, re-runnable import without duplicates, import log.
-- **Costs by provider and by month**, one table per currency (two currencies are never added up).
-- **Resources linked to GLPI assets** (computers, appliances, network devices), with a FinOps tab on the asset.
-- **Extensible sources**: each provider or hypervisor is a separate class, discovered automatically. AWS, Azure, Google Cloud, OVHcloud, Scaleway, Proxmox, Hyper-V and VMware are on the roadmap, Sangfor and H3C are open to contributions.
+Compatible with GLPI 11 and 12, PHP 8.2 and later.
 
-**Principles**: read-only towards providers, nothing changes by itself in GLPI, entities respected, settings only in the plugin page, a single menu entry (Management > FinOps), 18 languages.
+**All your providers in one place**
+
+- Import of AWS Cost and Usage Reports, Azure Cost Management exports, FOCUS files and a generic CSV format: preview before writing, re-import without duplicates, import log.
+- Direct read-only connection to OVHcloud (invoices and Public Cloud usage) and to Sangfor SCP (virtual machines costed from a price grid you set).
+- Costs by provider and by month, one table per currency: two currencies are never added up.
+
+**Costs tied to your assets**
+
+- Each resource (instance, VM, disk, database) linked to a GLPI computer, application or network device, with a suggested match and the rule that found it, and a FinOps tab on the asset.
+- Mandatory tags (owner, cost centre, environment) with a compliance rate and the resources without a known owner.
+
+**Control and allocation**
+
+- Budgets per entity, provider, account, cost centre or tag, with alert thresholds, end-of-period projection, notifications and a proposed ticket when a budget is overrun.
+- Cost anomalies per provider and service, with a simple method explained on screen.
+- Month-end projection and three-month forecast with a confidence range, trend per provider and service.
+- Showback per entity, cost centre or tag, chargeback rules with shared costs, accounting export and closed months that can no longer change.
+- Under-used resources: stopped but billed VMs, unattached disks, unused reserved IPs, low CPU, with a review ticket.
+- GLPI dashboard cards.
+
+Read only towards providers, nothing changes by itself in GLPI, entities respected, secrets encrypted, no outgoing call without an explicit setting. Free software (GPL), self-hosted. Interface in 7 languages.
             </en>
             <fr>
-Les factures du cloud et de la virtualisation vivent souvent hors du parc : personne ne sait à quel ordinateur, quelle application ou quel service se rattache une ligne de coût. FinOps ramène ces coûts dans GLPI, à côté des actifs qu'ils paient.
+Les factures du cloud et de la virtualisation vivent souvent hors du parc : personne ne sait à quel serveur, quelle application ou quel service se rattache une ligne de coût. FinOps ramène ces coûts dans GLPI et les relie aux actifs qu’ils financent : l’équipe qui gère le parc peut aussi en expliquer et en maîtriser le coût.
 
-- **Import des coûts** depuis un fichier CSV au format commun (date, fournisseur, compte ou abonnement, service, ressource, coût, devise, étiquettes) : tout export de facturation AWS, Azure, Google Cloud, OVHcloud, d'un hébergeur ou d'un hyperviseur peut y être ramené. Lecture sûre et de taille bornée, aperçu avant écriture, import rejouable sans doublon, journal des imports.
-- **Coûts par fournisseur et par mois**, une table par devise (deux devises ne sont jamais additionnées).
-- **Ressources rattachées aux actifs de GLPI** (ordinateurs, applications, matériels réseau), avec un onglet FinOps sur l'actif.
-- **Sources extensibles** : chaque fournisseur ou hyperviseur est une classe à part, découverte automatiquement. AWS, Azure, Google Cloud, OVHcloud, Scaleway, Proxmox, Hyper-V et VMware sont sur la feuille de route, Sangfor et H3C attendent des contributions.
+Compatible GLPI 11 et 12, PHP 8.2 et plus.
 
-**Principes** : lecture seule vers les fournisseurs, rien ne change tout seul dans GLPI, entités respectées, réglages dans la page du plugin seulement, une seule entrée de menu (Gestion > FinOps), 18 langues.
+**Tous vos fournisseurs au même endroit**
+
+- Import des rapports AWS Cost and Usage, des exports Azure Cost Management, des fichiers FOCUS et d’un format CSV générique : aperçu avant écriture, réimport sans doublon, journal des imports.
+- Connexion directe en lecture seule à OVHcloud (factures et consommation Public Cloud) et à Sangfor SCP (machines virtuelles chiffrées selon votre grille de prix).
+- Coûts par fournisseur et par mois, une table par devise : deux devises ne sont jamais additionnées.
+
+**Des coûts reliés à vos actifs**
+
+- Chaque ressource (instance, VM, disque, base) rattachée à un ordinateur, une application ou un matériel réseau de GLPI, avec une proposition de rapprochement et la règle qui l’a trouvée, et un onglet FinOps sur l’actif.
+- Étiquetage obligatoire (propriétaire, centre de coût, environnement) avec un taux de conformité et les ressources sans propriétaire connu.
+
+**Piloter et répartir**
+
+- Budgets par entité, fournisseur, compte, centre de coût ou étiquette, avec seuils d’alerte, projection de fin de période, notifications et ticket proposé en cas de dépassement.
+- Anomalies de coût par fournisseur et par service, avec une méthode simple expliquée à l’écran.
+- Projection de fin de mois et prévision à trois mois avec une fourchette, tendance par fournisseur et par service.
+- Showback par entité, centre de coût ou étiquette, règles de refacturation avec coûts partagés, export comptable et mois clos qui ne bougent plus.
+- Ressources sous-utilisées : VM arrêtées mais facturées, disques non attachés, adresses IP réservées inutilisées, CPU faible, avec un ticket de revue.
+- Cartes pour le tableau de bord de GLPI.
+
+Lecture seule vers les fournisseurs, rien ne change tout seul dans GLPI, entités respectées, secrets chiffrés, aucun appel sortant sans réglage explicite. Logiciel libre (GPL), auto-hébergé. Interface en 7 langues.
             </fr>
         </long>
     </description>
@@ -124,19 +158,37 @@ Les factures du cloud et de la virtualisation vivent souvent hors du parc : pers
     <license>GPL v3</license>
     <tags>
         <en>
-            <tag>finops</tag>
-            <tag>cloud</tag>
-            <tag>costs</tag>
-            <tag>showback</tag>
+            <tag>FinOps</tag>
+            <tag>cloud costs</tag>
             <tag>virtualisation</tag>
+            <tag>showback</tag>
+            <tag>chargeback</tag>
+            <tag>budget</tag>
+            <tag>cost anomalies</tag>
+            <tag>forecast</tag>
+            <tag>AWS</tag>
+            <tag>Azure</tag>
+            <tag>FOCUS</tag>
+            <tag>OVHcloud</tag>
+            <tag>Sangfor</tag>
+            <tag>tagging</tag>
             <tag>asset management</tag>
         </en>
         <fr>
-            <tag>finops</tag>
-            <tag>cloud</tag>
-            <tag>coûts</tag>
-            <tag>refacturation</tag>
+            <tag>FinOps</tag>
+            <tag>coûts cloud</tag>
             <tag>virtualisation</tag>
+            <tag>showback</tag>
+            <tag>refacturation</tag>
+            <tag>budget</tag>
+            <tag>anomalies de coût</tag>
+            <tag>prévisions</tag>
+            <tag>AWS</tag>
+            <tag>Azure</tag>
+            <tag>FOCUS</tag>
+            <tag>OVHcloud</tag>
+            <tag>Sangfor</tag>
+            <tag>étiquetage</tag>
             <tag>gestion de parc</tag>
         </fr>
     </tags>
