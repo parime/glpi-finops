@@ -27,7 +27,7 @@ use GlpiPlugin\Finops\Profile;
 use GlpiPlugin\Finops\Resource;
 use GlpiPlugin\Finops\UnderusedTicket;
 
-define('PLUGIN_FINOPS_VERSION', '0.10.0');
+define('PLUGIN_FINOPS_VERSION', '0.11.0');
 define('PLUGIN_FINOPS_MIN_GLPI', '11.0.0');
 // GLPI 11 et 12 depuis un seul code source (voir src/Compat/).
 define('PLUGIN_FINOPS_MAX_GLPI', '12.99.99');
@@ -67,6 +67,13 @@ function plugin_init_finops(): void
     // onglets) et tous les réglages dans la page de configuration du plugin (Configuration > Plugins).
     $PLUGIN_HOOKS[Hooks::MENU_TOADD]['finops'] = ['management' => [Menu::class]];
     $PLUGIN_HOOKS[Hooks::CONFIG_PAGE]['finops'] = 'front/config.php';
+
+    // Clés OVHcloud et identifiants Sangfor, chiffrés par GLPIKey : déclarés pour que la commande de
+    // changement de clé de GLPI (security:change_key) les rechiffre.
+    $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['finops'] = array_merge(
+        \GlpiPlugin\Finops\OvhAccount::SECURED_FIELDS,
+        \GlpiPlugin\Finops\SangforAccount::SECURED_FIELDS
+    );
 
     // Cartes du tableau de bord natif de GLPI (issue #23), proposées avec le droit de lecture du plugin.
     $PLUGIN_HOOKS[Hooks::DASHBOARD_CARDS]['finops'] = [DashboardCards::class, 'cards'];

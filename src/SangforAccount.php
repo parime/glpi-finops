@@ -45,6 +45,8 @@ class SangforAccount extends RecordBase
     public const RIGHTNAME = Menu::RIGHTNAME;
 
     public const SECRETS = ['username', 'password'];
+    /** Colonnes chiffrées par GLPIKey, déclarées dans Hooks::SECURED_FIELDS (security:change_key). */
+    public const SECURED_FIELDS = [SangforTables::ACCOUNTS . '.username', SangforTables::ACCOUNTS . '.password'];
     public const PRICES = ['price_vcpu', 'price_ram_gb', 'price_disk_gb'];
     public const MAX_PRICE = 1000000;
     public const MAX_SUGGESTIONS = 2000;

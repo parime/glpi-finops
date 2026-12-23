@@ -280,7 +280,30 @@ suivi des coûts. Toutes les données citées sont fictives.
 5. Sur le tableau de bord de GLPI, la carte **FinOps : anomalies de coût des 30 derniers jours**
    donne leur nombre et ouvre cette page.
 
-### Étape 11 : Exporter les coûts d'un mois pour la comptabilité
+### Étape 11 : Prévoir les coûts et suivre leurs tendances
+
+1. **Gestion > FinOps > Coûts**, bouton **Prévisions et tendances** : une section par devise. La carte de gauche projette la fin du
+   mois en cours (coût consommé, nombre de jours connus et fourchette probable) ; les suivantes
+   prévoient les trois prochains mois, chacun avec sa fourchette.
+2. Il faut au moins 3 mois complets de coûts pour prévoir les mois suivants. Exemple (données
+   fictives) : 100, 110 et 120 EUR en janvier, février et mars donnent une prévision qui continue la
+   hausse de 10 EUR par mois.
+
+   ```csv
+   date,provider,account,service,resource,cost,currency
+   2026-01-01,demo-cloud,compte-demo,Compute,vm-demo,100,EUR
+   2026-02-01,demo-cloud,compte-demo,Compute,vm-demo,110,EUR
+   2026-03-01,demo-cloud,compte-demo,Compute,vm-demo,120,EUR
+   ```
+
+3. Le tableau des mois montre les coûts connus, le mois en cours puis les mois prévus. Les tableaux
+   **Tendance par fournisseur** et **Tendance par service** indiquent, pour chacun, le coût du
+   dernier mois, la moyenne mensuelle et un badge **En hausse**, **En baisse** ou **Stable**.
+4. Comparez avec **Gestion > FinOps > Budgets** pour agir avant un dépassement.
+5. Sur le tableau de bord de GLPI, les cartes **FinOps : coût projeté en fin de mois** et **FinOps :
+   coûts des derniers mois et prévision** reprennent ces chiffres dans la devise principale.
+
+### Étape 12 : Exporter les coûts d'un mois pour la comptabilité
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : choisir le format que votre logiciel
    de comptabilité importe. **Export comptable : séparateur de colonnes** (point-virgule par
@@ -573,7 +596,30 @@ then cost tracking. All the data quoted is fictitious.
 5. On the GLPI dashboard, the **FinOps: cost anomalies of the last 30 days** card gives their number
    and opens this page.
 
-### Step 11: Export the costs of a month for accounting
+### Step 11: Forecast the costs and follow their trends
+
+1. **Management > FinOps > Costs**, **Forecast and trends** button: one section per currency. The left card projects the end of
+   the current month (cost consumed, number of days known and likely range); the next ones forecast
+   the next three months, each with its range.
+2. At least 3 complete months of costs are needed to forecast the next months. Example (fictitious
+   data): 100, 110 and 120 EUR in January, February and March give a forecast that continues the
+   increase of 10 EUR a month.
+
+   ```csv
+   date,provider,account,service,resource,cost,currency
+   2026-01-01,demo-cloud,demo-account,Compute,vm-demo,100,EUR
+   2026-02-01,demo-cloud,demo-account,Compute,vm-demo,110,EUR
+   2026-03-01,demo-cloud,demo-account,Compute,vm-demo,120,EUR
+   ```
+
+3. The table of months shows the known costs, the current month and then the forecast months. The
+   **Trend by provider** and **Trend by service** tables give, for each one, the cost of the last
+   month, the monthly average and a **Rising**, **Falling** or **Stable** badge.
+4. Compare with **Management > FinOps > Budgets** to act before an overrun.
+5. On the GLPI dashboard, the **FinOps: projected cost at the end of the month** and **FinOps: costs
+   of the last months and forecast** cards show these figures in the main currency.
+
+### Step 12: Export the costs of a month for accounting
 
 1. **Setup > Plugins > FinOps**, **General** tab: choose the format your accounting software
    imports. **Accounting export: column separator** (semicolon by default), **decimal separator**
