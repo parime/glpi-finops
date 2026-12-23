@@ -8,6 +8,41 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-23
+
+### Added
+
+- **Prévisions et tendances des coûts** (issue #17). Nouvel écran **Prévisions et tendances**,
+  ouvert depuis **Gestion > FinOps > Coûts**, une section par devise (jamais d'addition entre
+  devises), sur les coûts des entités de la session :
+  - projection de la fin du mois en cours : coût consommé plus la moyenne quotidienne multipliée
+    par les jours restants, avec une fourchette (1,96 écart type des coûts quotidiens multiplié par
+    la racine des jours restants), jamais sous le coût déjà consommé ;
+  - prévision des trois mois suivants par régression linéaire sur les 12 derniers mois complets (au
+    moins 3), avec l'intervalle de prévision à 95 % qui s'élargit avec l'horizon, jamais négative ;
+  - tendance de chaque fournisseur et de chaque service sur les 6 derniers mois complets, en % du
+    coût mensuel moyen (en hausse, en baisse ou stable sous 5 %).
+
+  La méthode est expliquée sur la page. Le tableau de bord de GLPI gagne deux cartes : **FinOps :
+  coût projeté en fin de mois** (avec la fourchette) et **FinOps : coûts des derniers mois et
+  prévision** (barres), dans la devise principale.
+
+### Changed
+
+- **CI : contrôles de sécurité communs v1.15.3** (parime/glpi-plugin-security#74, #76). L'archive
+  publiée est contrôlée aussi pour les documents et scripts internes (`composer.lock` de dev,
+  `CHARTE.md`, `tools/`, brouillons sous `docs/`), et un contrôle dans un vrai GLPI vérifie que tout
+  secret chiffré par GLPIKey est déclaré à GLPI.
+
+### Security
+
+- **Comptes OVHcloud et Sangfor : secrets repris au changement de clé de GLPI** (PR #122). Les clés
+  OVHcloud et l'identifiant et le mot de passe Sangfor sont chiffrés par la clé de GLPI ; leurs
+  colonnes sont désormais déclarées à GLPI, si bien que la commande de changement de clé
+  (`glpi:security:change_key`) les rechiffre comme les autres secrets. Sans cela, les lectures
+  échouaient après un changement de clé. Si la clé de GLPI a déjà été changée depuis
+  l'enregistrement d'un compte, saisissez à nouveau ses secrets.
+
 ## [0.10.0] - 2026-12-21
 
 - Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
