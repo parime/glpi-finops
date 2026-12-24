@@ -16,8 +16,9 @@ dans GLPI et les relie aux actifs qu'ils financent.
 - **Imports** des rapports AWS Cost and Usage (CUR), des exports Azure Cost Management, des fichiers
   FOCUS et d'un format CSV générique : aperçu avant écriture, réimport sans doublon, journal des
   imports.
-- **Connexions directes en lecture seule** : OVHcloud (factures et consommation Public Cloud) et
-  Sangfor SCP (machines virtuelles chiffrées selon votre grille de prix).
+- **Connexions directes en lecture seule** : AWS Cost Explorer (coûts quotidiens par compte et par
+  service, appels payants bornés), OVHcloud (factures et consommation Public Cloud) et Sangfor SCP
+  (machines virtuelles chiffrées selon votre grille de prix).
 - **Coûts par fournisseur et par mois**, une table par devise : le plugin n'additionne jamais deux
   devises.
 
