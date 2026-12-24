@@ -33,7 +33,7 @@
    <div class="card mb-3" style="max-width: 1100px;">
       <div class="card-header">
          <h3 class="card-title"><i class="ti ti-math-function me-2"></i>{{ __('How anomalies are detected', 'finops') }}</h3>
-         <div class="card-actions d-flex gap-2">
+         <div class="card-actions d-flex flex-wrap gap-2">
             {% if config_url %}
                <a href="{{ config_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-adjustments me-1"></i>{{ __('Thresholds', 'finops') }}</a>
             {% endif %}
