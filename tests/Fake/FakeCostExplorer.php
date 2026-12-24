@@ -57,7 +57,7 @@ final class FakeCostExplorer implements CeTransport
     /** @var list<array<string, mixed>> Requêtes reçues (JSON décodé). */
     public array $requests = [];
 
-    /** Réponse imposée à chaque appel : [code HTTP, corps]. */
+    /** @var array{0: int, 1: string}|null Réponse imposée à chaque appel : [code HTTP, corps]. */
     public ?array $forced = null;
 
     public function post(string $url, array $headers, string $body): array
@@ -85,7 +85,11 @@ final class FakeCostExplorer implements CeTransport
         return $this->answer($request);
     }
 
-    /** Type d'erreur d'authentification, '' si la signature est bonne. */
+    /**
+     * Type d'erreur d'authentification, '' si la signature est bonne.
+     *
+     * @param array<string, string> $headers
+     */
     private function authenticate(string $url, array $headers, string $body): string
     {
         $pattern = '#^AWS4-HMAC-SHA256 Credential=(\w+)/(\d{8})/us-east-1/ce/aws4_request, '

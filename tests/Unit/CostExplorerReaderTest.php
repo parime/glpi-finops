@@ -127,6 +127,8 @@ final class CostExplorerReaderTest extends TestCase
     {
         $cases = [
             AwsException::R_RATE        => FakeCostExplorer::error(400, 'LimitExceededException'),
+            // Clé inconnue : code 400 renvoyé en réalité par AWS, le type fait foi.
+            AwsException::R_AUTH        => FakeCostExplorer::error(400, 'UnrecognizedClientException'),
             AwsException::R_UNAVAILABLE => FakeCostExplorer::error(400, 'DataUnavailableException'),
             AwsException::R_SERVER      => FakeCostExplorer::error(500, 'InternalFailure'),
             AwsException::R_RESPONSE    => FakeCostExplorer::error(400, 'BillExpirationException'),

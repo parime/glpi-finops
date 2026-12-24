@@ -2316,15 +2316,6 @@ msgstr "A conexão com o AWS Cost Explorer falhou: %s"
 msgid "AWS read: nothing new to ask for, no call made. The days of the current month are read once AWS marks them final."
 msgstr "Leitura AWS: nada de novo a pedir, nenhuma chamada feita. Os dias do mês atual são lidos quando a AWS os marca como definitivos."
 
-msgid "AWS read: %1$d new lines, %2$d already known, %3$d paid calls."
-msgstr "Leitura AWS: %1$d novas linhas, %2$d já conhecidas, %3$d chamadas pagas."
-
-msgid "%d lines left out: their month is already imported from a cost file for the same AWS account."
-msgstr "%d linhas descartadas: o mês delas já foi importado de um arquivo de custos da mesma conta AWS."
-
-msgid "%d days still estimated by AWS will be read later."
-msgstr "%d dias ainda estimados pela AWS serão lidos mais tarde."
-
 msgid "AWS read failed, the costs already read are kept: %s"
 msgstr "A leitura AWS falhou, os custos já lidos são mantidos: %s"
 
@@ -2372,17 +2363,11 @@ msgstr "Uma chave de acesso secreta tem pelo menos 16 caracteres, sem espaços."
 msgid "Reads the AWS costs (Cost Explorer, paid calls) of the accounts marked for it"
 msgstr "Lê os custos AWS (Cost Explorer, chamadas pagas) das contas marcadas para isso"
 
-msgid "%1$d new lines, %2$d paid calls"
-msgstr "%1$d novas linhas, %2$d chamadas pagas"
-
 msgid "AWS Cost Explorer"
 msgstr "AWS Cost Explorer"
 
 msgid "Daily unblended costs per AWS account and service, read from the Cost Explorer API (each call is billed 0.01 USD by AWS)."
 msgstr "Custos diários não combinados por conta AWS e serviço, lidos da API do Cost Explorer (a AWS cobra 0,01 USD por chamada)."
-
-msgid "%1$d months, %2$d paid calls at most (%3$s USD)"
-msgstr "%1$d meses, no máximo %2$d chamadas pagas (%3$s USD)"
 
 msgid "AWS accounts (Cost Explorer)"
 msgstr "Contas AWS (Cost Explorer)"
@@ -2438,12 +2423,6 @@ msgstr "Qual chave de acesso?"
 msgid "With the management account of an AWS organisation, the costs of all member accounts are read."
 msgstr "Com a conta de gerenciamento de uma organização AWS, os custos de todas as contas-membro são lidos."
 
-msgid "%1$d paid calls at most (%2$s USD)"
-msgstr "No máximo %1$d chamadas pagas (%2$s USD)"
-
-msgid "%d paid calls"
-msgstr "%d chamadas pagas"
-
 msgid "AWS bills 0.01 USD for each call (one call per page of results). \"Read now\" asks only for the days not read yet."
 msgstr "A AWS cobra 0,01 USD por chamada (uma chamada por página de resultados). \"Ler agora\" pede apenas os dias ainda não lidos."
 
@@ -2467,3 +2446,41 @@ msgstr "Lido até"
 
 msgid "Reads the daily unblended costs per AWS account and service, in read-only mode (without the detail per resource of the AWS cost file). Only the days that AWS marks final are imported; a month already imported from a cost file of the same AWS account is left out. A failed read writes nothing: the costs already read stay as they are."
 msgstr "Lê os custos diários não combinados por conta AWS e serviço, somente leitura (sem o detalhe por recurso do arquivo de custos da AWS). Apenas os dias que a AWS marca como definitivos são importados; um mês já importado de um arquivo de custos da mesma conta AWS é descartado. Uma leitura com falha não grava nada: os custos já lidos ficam como estão."
+
+msgid "AWS read: %1$d new lines, %2$d already known."
+msgstr "Leitura AWS: %1$d novas linhas, %2$d já conhecidas."
+
+msgid "%d paid call made."
+msgid_plural "%d paid calls made."
+msgstr[0] "%d chamada paga feita."
+msgstr[1] "%d chamadas pagas feitas."
+
+msgid "%d line left out: its month is already imported from a cost file for the same AWS account."
+msgid_plural "%d lines left out: their month is already imported from a cost file for the same AWS account."
+msgstr[0] "%d linha descartada: o mês dela já foi importado de um arquivo de custos da mesma conta AWS."
+msgstr[1] "%d linhas descartadas: o mês delas já foi importado de um arquivo de custos da mesma conta AWS."
+
+msgid "%d day still estimated by AWS will be read later."
+msgid_plural "%d days still estimated by AWS will be read later."
+msgstr[0] "%d dia ainda estimado pela AWS será lido mais tarde."
+msgstr[1] "%d dias ainda estimados pela AWS serão lidos mais tarde."
+
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] "%d mês"
+msgstr[1] "%d meses"
+
+msgid "%d paid call at most"
+msgid_plural "%d paid calls at most"
+msgstr[0] "no máximo %d chamada paga"
+msgstr[1] "no máximo %d chamadas pagas"
+
+msgid "%1$d paid call at most (%2$s USD)"
+msgid_plural "%1$d paid calls at most (%2$s USD)"
+msgstr[0] "No máximo %1$d chamada paga (%2$s USD)"
+msgstr[1] "No máximo %1$d chamadas pagas (%2$s USD)"
+
+msgid "%d paid call"
+msgid_plural "%d paid calls"
+msgstr[0] "%d chamada paga"
+msgstr[1] "%d chamadas pagas"

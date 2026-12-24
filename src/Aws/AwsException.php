@@ -32,6 +32,9 @@ use GlpiPlugin\Finops\Compat\Http;
  *   https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html#API_GetCostAndUsage_Errors
  * - le type se lit dans le champ « __type » du corps (protocole awsJson1_1), réduit au nom de
  *   l'erreur : https://smithy.io/2.0/aws/protocols/aws-json-1_1-protocol.html
+ * Le motif suit d'abord le type, puis seulement le code HTTP : une clé inconnue revient en réalité
+ * avec le code 400 (et non 403 comme dans la liste des erreurs communes), type
+ * UnrecognizedClientException.
  */
 final class AwsException extends \RuntimeException
 {

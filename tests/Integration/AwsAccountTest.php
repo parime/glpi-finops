@@ -155,11 +155,11 @@ final class AwsAccountTest extends TestCase
         $this->assertSame('2026-10-01', $account->fields['read_until']);
         $this->assertSame(5, (int) $account->fields['last_calls']);
 
-        // Seconde lecture : seulement les jours d'octobre, encore estimés, en un appel.
+        // Seconde lecture : seulement les 14 jours d'octobre, encore estimés (deux pages).
         $again = new FakeCostExplorer();
         $second = $account->readCosts($again, self::TODAY);
         $this->assertSame(0, $second['created']);
-        $this->assertSame(1, $second['calls']);
+        $this->assertSame(2, $second['calls']);
         $this->assertSame('2026-10-01', $again->requests[0]['TimePeriod']['Start']);
 
         // Rien de nouveau à demander : aucun appel.

@@ -84,27 +84,7 @@ if (isset($_POST['add'])) {
         Html::redirect(Menu::url(Menu::TAB_IMPORT));
     }
     if ($result['ok']) {
-        $message = sprintf(
-            __('AWS read: %1$d new lines, %2$d already known, %3$d paid calls.', 'finops'),
-            $result['created'],
-            $result['known'],
-            $result['calls']
-        );
-        if ($result['skipped'] > 0) {
-            $message .= ' ' . sprintf(
-                __(
-                    '%d lines left out: their month is already imported from a cost file for the same AWS account.',
-                    'finops'
-                ),
-                $result['skipped']
-            );
-        }
-        if ($result['estimated'] > 0) {
-            $message .= ' ' . sprintf(
-                __('%d days still estimated by AWS will be read later.', 'finops'),
-                $result['estimated']
-            );
-        }
+        $message = AwsAccount::readSummary($result);
         Session::addMessageAfterRedirect(htmlescape($message), false, INFO);
         Html::redirect(Menu::url(Menu::TAB_OVERVIEW));
     }

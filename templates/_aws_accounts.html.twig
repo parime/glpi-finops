@@ -117,7 +117,11 @@
                   {% for account in aws_accounts %}
                      <tr>
                         <td><strong>{{ account.name }}</strong>
-                           <div class="small text-muted">{{ __('%1$d months, %2$d paid calls at most (%3$s USD)', 'finops')|format(account.months, account.max_calls, account.max_cost) }}</div>
+                           <div class="small text-muted">
+                              {{ _n('%d month', '%d months', account.months, 'finops')|format(account.months) }},
+                              {{ _n('%d paid call at most', '%d paid calls at most', account.max_calls, 'finops')|format(account.max_calls) }}
+                              ({{ account.max_cost }} USD)
+                           </div>
                         </td>
                         <td>{{ account.entity }}</td>
                         <td>

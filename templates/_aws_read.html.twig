@@ -63,8 +63,8 @@
                         </td>
                         <td>
                            {% include '@finops/_ovh_status.html.twig' with {account: account} %}
-                           {% if account.last_calls > 0 %}
-                              <div class="small text-muted">{{ __('%d paid calls', 'finops')|format(account.last_calls) }}</div>
+                           {% if account.status == 'ok' and account.last_calls > 0 %}
+                              <div class="small text-muted">{{ _n('%d paid call', '%d paid calls', account.last_calls, 'finops')|format(account.last_calls) }}</div>
                            {% endif %}
                         </td>
                         <td class="text-end">
@@ -72,7 +72,7 @@
                               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
                               <input type="hidden" name="id" value="{{ account.id }}" />
                               <button type="submit" name="read" value="1" class="btn btn-sm btn-primary" {{ account.keys_set ? '' : 'disabled' }}
-                                      title="{{ __('%1$d paid calls at most (%2$s USD)', 'finops')|format(account.max_calls, account.max_cost) }}">
+                                      title="{{ _n('%1$d paid call at most (%2$s USD)', '%1$d paid calls at most (%2$s USD)', account.max_calls, 'finops')|format(account.max_calls, account.max_cost) }}">
                                  <i class="ti ti-refresh me-1"></i>{{ __('Read now', 'finops') }}
                               </button>
                            </form>

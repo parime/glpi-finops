@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 23:41+0000\n"
+"POT-Creation-Date: 2026-12-24 23:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3463,23 +3463,6 @@ msgstr ""
 
 #: front/aws.php
 #, php-format
-msgid "AWS read: %1$d new lines, %2$d already known, %3$d paid calls."
-msgstr ""
-
-#: front/aws.php
-#, php-format
-msgid ""
-"%d lines left out: their month is already imported from a cost file for the "
-"same AWS account."
-msgstr ""
-
-#: front/aws.php
-#, php-format
-msgid "%d days still estimated by AWS will be read later."
-msgstr ""
-
-#: front/aws.php
-#, php-format
 msgid "AWS read failed, the costs already read are kept: %s"
 msgstr ""
 
@@ -3550,11 +3533,6 @@ msgid ""
 "Reads the AWS costs (Cost Explorer, paid calls) of the accounts marked for it"
 msgstr ""
 
-#: src/AwsAccount.php
-#, php-format
-msgid "%1$d new lines, %2$d paid calls"
-msgstr ""
-
 #: src/Source/AwsCostExplorerSource.php
 msgid "AWS Cost Explorer"
 msgstr ""
@@ -3563,11 +3541,6 @@ msgstr ""
 msgid ""
 "Daily unblended costs per AWS account and service, read from the Cost "
 "Explorer API (each call is billed 0.01 USD by AWS)."
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-#, php-format
-msgid "%1$d months, %2$d paid calls at most (%3$s USD)"
 msgstr ""
 
 #: templates/_aws_accounts.html.twig
@@ -3660,16 +3633,6 @@ msgid ""
 msgstr ""
 
 #: templates/_aws_read.html.twig
-#, php-format
-msgid "%1$d paid calls at most (%2$s USD)"
-msgstr ""
-
-#: templates/_aws_read.html.twig
-#, php-format
-msgid "%d paid calls"
-msgstr ""
-
-#: templates/_aws_read.html.twig
 msgid ""
 "AWS bills 0.01 USD for each call (one call per page of results). \"Read "
 "now\" asks only for the days not read yet."
@@ -3714,3 +3677,61 @@ msgid ""
 "Google Cloud, Proxmox, Hyper-V and VMware are planned: see the roadmap "
 "issues of the project."
 msgstr ""
+
+#: src/AwsAccount.php
+#, php-format
+msgid "AWS read: %1$d new lines, %2$d already known."
+msgstr ""
+
+#: src/AwsAccount.php
+#, php-format
+msgid "%d paid call made."
+msgid_plural "%d paid calls made."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/AwsAccount.php
+#, php-format
+msgid ""
+"%d line left out: its month is already imported from a cost file for the "
+"same AWS account."
+msgid_plural ""
+"%d lines left out: their month is already imported from a cost file for the "
+"same AWS account."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/AwsAccount.php
+#, php-format
+msgid "%d day still estimated by AWS will be read later."
+msgid_plural "%d days still estimated by AWS will be read later."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_aws_accounts.html.twig
+#, php-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_aws_accounts.html.twig
+#, php-format
+msgid "%d paid call at most"
+msgid_plural "%d paid calls at most"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_aws_read.html.twig
+#, php-format
+msgid "%1$d paid call at most (%2$s USD)"
+msgid_plural "%1$d paid calls at most (%2$s USD)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_aws_read.html.twig
+#, php-format
+msgid "%d paid call"
+msgid_plural "%d paid calls"
+msgstr[0] ""
+msgstr[1] ""

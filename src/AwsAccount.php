@@ -420,14 +420,48 @@ class AwsAccount extends RecordBase
             $task->log(sprintf(
                 '%s: %s',
                 (string) $row['name'],
-                $result['ok']
-                    ? sprintf(__('%1$d new lines, %2$d paid calls', 'finops'), $result['created'], $result['calls'])
-                    : $result['message']
+                $result['ok'] ? self::readSummary($result) : $result['message']
             ));
         }
         $task->addVolume($created);
 
         return $read > 0 ? 1 : 0;
+    }
+
+    /**
+     * Bilan traduit d'une lecture réussie : lignes nouvelles et connues, appels payants faits,
+     * lignes écartées (mois déjà importé d'un fichier) et jours encore estimés.
+     *
+     * @param array{created: int, known: int, skipped: int, estimated: int, calls: int} $result
+     */
+    public static function readSummary(array $result): string
+    {
+        $parts = [
+            sprintf(
+                __('AWS read: %1$d new lines, %2$d already known.', 'finops'),
+                $result['created'],
+                $result['known']
+            ),
+            sprintf(_n('%d paid call made.', '%d paid calls made.', $result['calls'], 'finops'), $result['calls']),
+        ];
+        if ($result['skipped'] > 0) {
+            $parts[] = sprintf(_n(
+                '%d line left out: its month is already imported from a cost file for the same AWS account.',
+                '%d lines left out: their month is already imported from a cost file for the same AWS account.',
+                $result['skipped'],
+                'finops'
+            ), $result['skipped']);
+        }
+        if ($result['estimated'] > 0) {
+            $parts[] = sprintf(_n(
+                '%d day still estimated by AWS will be read later.',
+                '%d days still estimated by AWS will be read later.',
+                $result['estimated'],
+                'finops'
+            ), $result['estimated']);
+        }
+
+        return implode(' ', $parts);
     }
 
     /**
@@ -457,7 +491,7 @@ class AwsAccount extends RecordBase
                 'entity'       => \Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
                 'months'       => (int) $row['months'],
                 'max_calls'    => (int) $row['max_calls'],
-                'max_cost'     => sprintf('%.2F', (int) $row['max_calls'] * self::CALL_PRICE_USD),
+                'max_cost'     => \Html::formatNumber((int) $row['max_calls'] * self::CALL_PRICE_USD, false, 2),
                 'is_scheduled' => (bool) $row['is_scheduled'],
                 'read_until'   => (string) ($row['read_until'] ?? ''),
                 'last_calls'   => (int) $row['last_calls'],
