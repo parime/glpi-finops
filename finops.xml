@@ -194,13 +194,5 @@ Lecture seule vers les fournisseurs, rien ne change tout seul dans GLPI, entité
     </tags>
     <!-- Captures ajoutées avec le premier lot visible (docs/screenshots/), une balise <screenshot> par image. -->
     <screenshots>
-        <screenshot>https://raw.githubusercontent.com/parime/glpi-finops/main/docs/screenshots/01-couts-par-fournisseur.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/glpi-finops/main/docs/screenshots/02-ressources-et-actifs.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/glpi-finops/main/docs/screenshots/03-cout-par-actif.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/glpi-finops/main/docs/screenshots/04-repartition-par-entite.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/glpi-finops/main/docs/screenshots/05-budgets.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/glpi-finops/main/docs/screenshots/06-anomalies.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/glpi-finops/main/docs/screenshots/07-previsions.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/glpi-finops/main/docs/screenshots/08-showback-centres-de-cout.png</screenshot>
     </screenshots>
 </root>
