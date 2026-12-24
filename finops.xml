@@ -35,7 +35,14 @@ Compatible with GLPI 11 and 12, PHP 8.2 and later.
 - Under-used resources: stopped but billed VMs, unattached disks, unused reserved IPs, low CPU, with a review ticket.
 - GLPI dashboard cards.
 
-Read only towards providers, nothing changes by itself in GLPI, entities respected, secrets encrypted, no outgoing call without an explicit setting. Free software (GPL), self-hosted. Interface in 7 languages.
+**With our other plugins**
+
+- Configuration GLPI Auto: a blank GLPI set up step by step (entities, SLAs, categories, forms), then audited continuously.
+- Docker Inventory: what runs in your containers, in which version, up to date or vulnerable.
+- AssetSign: signed equipment handovers and returns, fleet renewal with a forecast budget.
+- GRC Manager: risks, ISO 27001 and NIS2 compliance, evidence and audits tied to the same GLPI assets.
+
+Read only towards providers, nothing changes by itself in GLPI, entities respected, secrets encrypted, no outgoing call without an explicit setting.
             </en>
             <fr>
 Les factures du cloud et de la virtualisation vivent souvent hors du parc : personne ne sait à quel serveur, quelle application ou quel service se rattache une ligne de coût. FinOps ramène ces coûts dans GLPI et les relie aux actifs qu’ils financent : l’équipe qui gère le parc peut aussi en expliquer et en maîtriser le coût.
@@ -62,7 +69,14 @@ Compatible GLPI 11 et 12, PHP 8.2 et plus.
 - Ressources sous-utilisées : VM arrêtées mais facturées, disques non attachés, adresses IP réservées inutilisées, CPU faible, avec un ticket de revue.
 - Cartes pour le tableau de bord de GLPI.
 
-Lecture seule vers les fournisseurs, rien ne change tout seul dans GLPI, entités respectées, secrets chiffrés, aucun appel sortant sans réglage explicite. Logiciel libre (GPL), auto-hébergé. Interface en 7 langues.
+**Avec nos autres plugins**
+
+- Configuration GLPI Auto : un GLPI vierge configuré pas à pas (entités, SLA, catégories, formulaires), puis audité en continu.
+- Inventaire Docker : ce qui tourne dans vos conteneurs, en quelle version, à jour ou vulnérable.
+- AssetSign : remise et restitution du matériel signées, renouvellement du parc avec budget prévisionnel.
+- GRC Manager : risques, conformité ISO 27001 et NIS2, preuves et audits reliés aux mêmes actifs GLPI.
+
+Lecture seule vers les fournisseurs, rien ne change tout seul dans GLPI, entités respectées, secrets chiffrés, aucun appel sortant sans réglage explicite.
             </fr>
         </long>
     </description>

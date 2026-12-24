@@ -106,7 +106,7 @@
             <label class="form-label" for="finops-tag">{{ __('Tag key', 'finops') }}</label>
             <input type="text" class="form-control" id="finops-tag" name="tag_key" value="{{ tag_key }}" maxlength="100" placeholder="app" />
          </div>
-         <div class="col-lg-3 d-flex gap-2">
+         <div class="col-12 col-lg-auto d-flex flex-wrap gap-2">
             <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Show', 'finops') }}</button>
             <a class="btn btn-outline-secondary" href="{{ page_url }}?{{ query|merge({'export': 'showback'})|url_encode }}">
                <i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export CSV', 'finops') }}
@@ -240,7 +240,7 @@
             <h3 class="card-title">
                <i class="ti ti-receipt me-2"></i>{{ __('Chargeback statement', 'finops') }} : {{ selected.name }}
             </h3>
-            <div class="card-actions d-flex gap-2">
+            <div class="card-actions d-flex flex-wrap gap-2">
                <a class="btn btn-sm btn-outline-secondary" href="{{ page_url }}?{{ query|merge({'rule': selected.id, 'export': 'chargeback'})|url_encode }}">
                   <i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export CSV', 'finops') }}
                </a>
