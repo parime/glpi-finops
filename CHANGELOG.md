@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [0.12.0] - 2026-12-25
 
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
+
 ### Added
 
 - **Lecture des coûts AWS par l'API Cost Explorer** (issue #3, seconde phase). Onglet **Sources de
