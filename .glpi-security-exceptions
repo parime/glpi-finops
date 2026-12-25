@@ -9,6 +9,9 @@ gitleaks tests/Fake/FakeScp.php:generic-api-key:34 : jeton fictif du faux SCP de
 # (awslabs/aws-c-auth, tests/aws-signing-test-suite/v4) : valeur publiée, aucun compte réel.
 gitleaks tests/Unit/SigV4Test.php:generic-api-key:107 : jeton du vecteur de test SigV4 publié par AWS, aucun compte réel
 
+# Message d'erreur fictif d'un compte AWS de test (sentinelle finops-detail-7f3a), vérifié comme jamais affiché : aucun secret.
+gitleaks tests/Integration/AwsAccountTest.php:generic-api-key:289 : sentinelle fictive d'un message d'erreur de test, aucun secret
+
 # front/ovh.php ne reçoit que des formulaires POST (enregistrer, supprimer ou lire un compte OVHcloud,
 # depuis Configuration > Plugins > FinOps > Sources de coût ou Gestion > FinOps > Import) ; ouvert sans
 # formulaire, il renvoie vers Gestion > FinOps > Import. Ce n'est pas un écran (issue #37).
