@@ -8,6 +8,68 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-25
+
+### Added
+
+- **Lecture des coûts AWS par l'API Cost Explorer** (issue #3, seconde phase). Onglet **Sources de
+  coûts** de la configuration : comptes AWS avec identifiant de clé d'accès et clé secrète chiffrés
+  par GLPI (jamais réaffichés), modèle de stratégie IAM limitée à `ce:GetCostAndUsage`, bouton
+  **Tester la connexion** (un seul appel). Page **Import** : **Lire maintenant** importe les coûts
+  quotidiens non mixés (`UnblendedCost`) par compte AWS et par service, sous le fournisseur `aws`
+  comme le fichier CUR. Seuls les jours qu'AWS donne définitifs sont importés, sans doublon ; un
+  mois déjà importé d'un fichier CUR pour le même compte AWS est écarté. Chaque appel étant facturé
+  0,01 USD par AWS, une lecture ne redemande que les jours pas encore lus et s'arrête au nombre
+  d'appels réglé (5 par défaut, 20 au plus). Tâche planifiée `awscostexplorer` facultative,
+  désactivée à l'installation, pour les comptes cochés. Signature AWS SigV4 écrite en PHP, sans SDK,
+  vérifiée sur les vecteurs officiels de la suite de tests d'AWS ; faux Cost Explorer de test bâti
+  sur la référence de l'API GetCostAndUsage.
+
+### Changed
+
+- **CI : contrôles de sécurité communs v1.15.5** (parime/glpi-plugin-security#80). Le badge Weblate
+  sort du jeu commun de badges du README et donne un avertissement s'il revient.
+
+- **CI : une PR de documentation seule ne lance plus les jobs lourds** (glpi-plugin-security
+  v1.15.6). README et autres `.md` de la racine, `.md` et captures de `docs/`, fragments de
+  CHANGELOG, formulaires d'issue et fiche du catalogue (`finops.xml`) : installations dans un vrai
+  GLPI, PHPUnit, parcours des pages, mise à jour et tests d'intégration sont sautés (« skipped »,
+  accepté pour un contrôle exigé). Tout autre fichier, même inconnu, lance tout ; push, nuit et
+  lancement manuel aussi. Les contrôles légers (fragments, fiche du catalogue par xmllint, charte,
+  archive, secrets, CodeQL) et l'analyse SonarQube Cloud tournent toujours. « Quality Gate »
+  échoue désormais si un job attendu échoue ou est annulé : avant, il était sauté, ce que GitHub
+  compte comme réussi.
+
+### Fixed
+
+- **Boutons qui se chevauchaient** (issue #137) : sur l'onglet Budgets, « + Nouveau budget »
+  passait sous « Vérifier maintenant » (1440 px), et « Vérifier maintenant » sortait de l'écran à
+  1024 px. Les deux boutons passent à la ligne au lieu de se comprimer, et descendent sous les
+  chiffres clés quand la place manque. Même défaut corrigé sur l'onglet Répartition (« Afficher » et
+  « Exporter en CSV » tronqués à 1024 px). Les autres groupes de boutons (en-têtes de cartes des
+  onglets Budgets, Répartition, Anomalies, Import, Ressources et Sangfor) peuvent aussi passer à la
+  ligne. Classes Bootstrap de GLPI, sans CSS propre au plugin.
+
+### Documentation
+
+- **Captures d'écran pour le catalogue des plugins GLPI** (`docs/screenshots/`), prises sur la version publiée avec des données fictives (société « Démo SA ») :
+  coûts par fournisseur et par mois, ressources rattachées aux actifs avec l'étiquetage
+  obligatoire, coût d'un serveur, répartition par entité, budgets, anomalies, prévisions, showback
+  par centre de coût.
+
+- **Présentation du plugin revue** (issue #133, catalogue des plugins GLPI et README) : la
+  description ne parlait que de l'import CSV et présentait comme à venir ce qui est livré. Elle cite
+  désormais les imports AWS CUR, Azure et FOCUS, les connexions OVHcloud et Sangfor SCP, les
+  budgets, anomalies, prévisions, showback et chargeback, l'export comptable, les ressources
+  sous-utilisées et l'étiquetage obligatoire. Listes Markdown lisibles par le catalogue, 7 langues
+  (et non 18, qui était le nombre de fichiers de traduction), 15 mots-clés par langue alignés FR/EN.
+
+- **Fiche du catalogue : section « Avec nos autres plugins »** (PR #139, `finops.xml`) : une ligne
+  par plugin de la famille (Configuration GLPI Auto, Inventaire Docker, AssetSign, GRC Manager) dit
+  à quoi il sert en complément ; FinOps n'a pas d'intégration de code avec eux, aucune n'est
+  annoncée. La phrase « Logiciel libre (GPL), auto-hébergé. Interface en 7 langues. » est retirée :
+  elle n'apprenait rien.
+
 ## [0.11.1] - 2026-12-23
 
 ### Changed

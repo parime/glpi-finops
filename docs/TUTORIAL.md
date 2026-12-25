@@ -84,7 +84,29 @@ suivi des coûts. Toutes les données citées sont fictives.
 4. Si la lecture échoue (clés refusées, réseau, OVHcloud indisponible), rien n'est écrit : les coûts
    déjà lus restent, la carte affiche le motif et la date de la dernière réussite.
 
-### Étape 4 : Lire une plateforme Sangfor HCI (SCP)
+### Étape 4 : Lire les coûts AWS par Cost Explorer
+
+1. Dans la console AWS IAM, créer un utilisateur réservé à GLPI, lui attacher une stratégie qui
+   n'autorise que l'action `ce:GetCostAndUsage` (le modèle est affiché dans la carte), puis lui créer
+   une clé d'accès. Le plugin ne modifie jamais rien chez AWS. Avec le compte de gestion d'une
+   organisation AWS, les coûts de tous les comptes membres sont lus.
+2. **Configuration > Plugins > FinOps**, onglet **Sources de coûts**, carte **Comptes AWS (Cost
+   Explorer)** : **Ajouter un compte AWS**, donner un nom, l'entité, l'identifiant de clé d'accès, la
+   clé d'accès secrète, le nombre de mois lus et le nombre d'appels payants permis par lecture. Les
+   clés sont chiffrées par GLPI et ne sont plus jamais affichées ; un champ vide garde la clé.
+   **Tester la connexion** vérifie la clé et son droit en un seul appel.
+3. **Gestion > FinOps > Import**, carte **Lire depuis AWS Cost Explorer** : cliquer sur **Lire
+   maintenant**. Les coûts quotidiens non mixés par compte AWS et par service arrivent dans les
+   coûts du fournisseur `aws`, comme le fichier CUR. Seuls les jours qu'AWS donne définitifs sont
+   importés ; la lecture suivante ne redemande que les jours pas encore lus.
+4. Chaque appel à Cost Explorer est facturé 0,01 USD par AWS, page de résultats comprise : le
+   message de lecture donne le nombre d'appels faits. Un mois déjà importé d'un fichier CUR pour le
+   même compte AWS est écarté, pour ne pas compter deux fois les mêmes coûts.
+5. Facultatif : cocher **Lu par la tâche planifiée**, puis activer la tâche `awscostexplorer` dans
+   **Configuration > Actions automatiques** (désactivée à l'installation). Elle n'appelle AWS que
+   lorsqu'un nouveau mois peut être définitif.
+
+### Étape 5 : Lire une plateforme Sangfor HCI (SCP)
 
 1. Sur Sangfor SCP (6.3.0 ou plus, la console qui voit tous les nœuds), créer un compte
    d'opérateur avec seulement la **lecture** des machines virtuelles et des hôtes. Le plugin ne
@@ -105,7 +127,7 @@ suivi des coûts. Toutes les données citées sont fictives.
 6. Si la lecture échoue (connexion refusée, certificat, réseau), rien n'est écrit : l'inventaire et
    les coûts déjà lus restent, la carte affiche le motif et la date de la dernière réussite.
 
-### Étape 5 : Vérifier l'étiquetage obligatoire et les propriétaires
+### Étape 6 : Vérifier l'étiquetage obligatoire et les propriétaires
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : saisir les **étiquettes obligatoires**
    séparées par des virgules (par défaut `owner, cost-center, env`) et l'**étiquette du
@@ -125,7 +147,7 @@ suivi des coûts. Toutes les données citées sont fictives.
 4. Activer **Étiquetage à corriger seulement** pour lister les ressources à reprendre. Les étiquettes
    se corrigent chez le fournisseur : elles sont relues au prochain import.
 
-### Étape 6 : Valider les rattachements proposés aux actifs de GLPI
+### Étape 7 : Valider les rattachements proposés aux actifs de GLPI
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : le champ **Règles de correspondance
    des actifs** donne l'ordre des règles (par défaut
@@ -148,7 +170,7 @@ suivi des coûts. Toutes les données citées sont fictives.
    vérifier l'actif avec **Ouvrir l'actif proposé**, puis **Confirmer la proposition**.
 5. La carte **Ressources non rattachées** de la page Coûts donne ce qui reste à traiter.
 
-### Étape 7 : Suivre un budget et être prévenu avant le dépassement
+### Étape 8 : Suivre un budget et être prévenu avant le dépassement
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : les champs **Seuil d'alerte par défaut**
    (80 %) et **Seuil de dépassement par défaut** (100 %) sont proposés à chaque nouveau budget ;
@@ -184,7 +206,7 @@ suivi des coûts. Toutes les données citées sont fictives.
    ticket reçoit un onglet **FinOps** qui ramène au budget. Un ticket encore ouvert pour la même
    période est réutilisé au lieu d'en créer un second.
 
-### Étape 8 : Répartir les coûts et préparer les relevés de refacturation
+### Étape 9 : Répartir les coûts et préparer les relevés de refacturation
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : la **Clé de répartition par défaut**
    (au prorata des coûts directs) est proposée à chaque nouvelle règle de refacturation ;
@@ -215,7 +237,7 @@ suivi des coûts. Toutes les données citées sont fictives.
    25 EUR à CC-COM. Ce qui n'est pas réparti reste affiché en **Non affecté**. Le relevé s'exporte
    en CSV pour être transmis : rien n'est comptabilisé dans GLPI.
 
-### Étape 9 : Repérer les ressources sous-utilisées (VM zombies)
+### Étape 10 : Repérer les ressources sous-utilisées (VM zombies)
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : **Seuil de CPU faible** (5 %),
    **Fenêtre d'observation** (14 jours) et **Économie estimée d'une taille plus petite** (50 % du
@@ -251,7 +273,7 @@ suivi des coûts. Toutes les données citées sont fictives.
    cette date, puis revient dans la liste avec le badge **À revoir**. **Retirer la justification**
    le remet aussitôt à traiter.
 
-### Étape 10 : Repérer les hausses brutales de coût (anomalies)
+### Étape 11 : Repérer les hausses brutales de coût (anomalies)
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : **Seuil d'anomalie** (3 écarts
    habituels), **Fenêtre de référence des anomalies** (28 jours), **Hausse minimale d'une anomalie**
@@ -280,7 +302,7 @@ suivi des coûts. Toutes les données citées sont fictives.
 5. Sur le tableau de bord de GLPI, la carte **FinOps : anomalies de coût des 30 derniers jours**
    donne leur nombre et ouvre cette page.
 
-### Étape 11 : Prévoir les coûts et suivre leurs tendances
+### Étape 12 : Prévoir les coûts et suivre leurs tendances
 
 1. **Gestion > FinOps > Coûts**, bouton **Prévisions et tendances** : une section par devise. La carte de gauche projette la fin du
    mois en cours (coût consommé, nombre de jours connus et fourchette probable) ; les suivantes
@@ -303,7 +325,7 @@ suivi des coûts. Toutes les données citées sont fictives.
 5. Sur le tableau de bord de GLPI, les cartes **FinOps : coût projeté en fin de mois** et **FinOps :
    coûts des derniers mois et prévision** reprennent ces chiffres dans la devise principale.
 
-### Étape 12 : Exporter les coûts d'un mois pour la comptabilité
+### Étape 13 : Exporter les coûts d'un mois pour la comptabilité
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : choisir le format que votre logiciel
    de comptabilité importe. **Export comptable : séparateur de colonnes** (point-virgule par
@@ -408,7 +430,29 @@ then cost tracking. All the data quoted is fictitious.
 4. If the read fails (keys refused, network, OVHcloud unavailable), nothing is written: the costs
    already read stay, the card shows the reason and the date of the last success.
 
-### Step 4: Read a Sangfor HCI platform (SCP)
+### Step 4: Read the AWS costs through Cost Explorer
+
+1. In the AWS IAM console, create a user for GLPI only, attach to it a policy that allows only the
+   `ce:GetCostAndUsage` action (the template is shown in the card), then create an access key for it.
+   The plugin never changes anything at AWS. With the management account of an AWS organisation, the
+   costs of all member accounts are read.
+2. **Setup > Plugins > FinOps**, **Cost sources** tab, **AWS accounts (Cost Explorer)** card: **Add
+   an AWS account**, give a name, the entity, the access key ID, the secret access key, the number of
+   months read and the number of paid calls allowed per read. The keys are encrypted by GLPI and
+   never shown again; an empty field keeps the key. **Test the connection** checks the key and its
+   right with a single call.
+3. **Management > FinOps > Import**, **Read from AWS Cost Explorer** card: click **Read now**. The
+   daily unblended costs per AWS account and service come into the costs of the `aws` provider, like
+   the CUR file. Only the days that AWS marks final are imported; the next read asks only for the
+   days not read yet.
+4. AWS bills each call to Cost Explorer 0.01 USD, page of results included: the read message gives
+   the number of calls made. A month already imported from a CUR file for the same AWS account is
+   left out, so that the same costs are not counted twice.
+5. Optional: tick **Read by the scheduled task**, then enable the `awscostexplorer` task in **Setup >
+   Automatic actions** (disabled when the plugin is installed). It calls AWS only when a new month
+   may be final.
+
+### Step 5: Read a Sangfor HCI platform (SCP)
 
 1. On Sangfor SCP (6.3.0 or later, the console that sees all the nodes), create an operator
    account with only **read** rights on the virtual machines and the hosts. The plugin never
@@ -429,7 +473,7 @@ then cost tracking. All the data quoted is fictitious.
 6. If the read fails (login refused, certificate, network), nothing is written: the inventory and
    the costs already read stay, the card shows the reason and the date of the last success.
 
-### Step 5: Check mandatory tags and owners
+### Step 6: Check mandatory tags and owners
 
 1. **Setup > Plugins > FinOps**, **General** tab: enter the **mandatory tags** separated by commas
    (by default `owner, cost-center, env`) and the **owner tag** (by default `owner`), then
@@ -448,7 +492,7 @@ then cost tracking. All the data quoted is fictitious.
 4. Turn on **Tagging to fix only** to list the resources to rework. Tags are fixed on the provider
    side: they are read again at the next import.
 
-### Step 6: Confirm the proposed links to GLPI assets
+### Step 7: Confirm the proposed links to GLPI assets
 
 1. **Setup > Plugins > FinOps**, **General** tab: the **Matching rules for assets** field gives the
    order of the rules (by default `instance_id, vm_uuid, serial, name, glpi_id_tag`). Removing a rule
@@ -470,7 +514,7 @@ then cost tracking. All the data quoted is fictitious.
    asset with **Open the proposed asset**, then **Confirm the proposal**.
 5. The **Resources not linked to an asset** card of the Costs page shows what is left to do.
 
-### Step 7: Follow a budget and be warned before it is exceeded
+### Step 8: Follow a budget and be warned before it is exceeded
 
 1. **Setup > Plugins > FinOps**, **General** tab: the **Default warning threshold** (80 %) and
    **Default exceeded threshold** (100 %) fields are proposed for every new budget; the **Cost center
@@ -504,7 +548,7 @@ then cost tracking. All the data quoted is fictitious.
    them and the ticket gets a **FinOps** tab that leads back to the budget. A ticket still open for
    the same period is reused instead of creating a second one.
 
-### Step 8: Allocate the costs and prepare the chargeback statements
+### Step 9: Allocate the costs and prepare the chargeback statements
 
 1. **Setup > Plugins > FinOps**, **General** tab: the **Default allocation key** (pro rata of the
    direct costs) is proposed for every new chargeback rule; the **Cost center tag** (`cost-center`)
@@ -534,7 +578,7 @@ then cost tracking. All the data quoted is fictitious.
    Whatever is not spread stays shown as **Unallocated**. The statement is exported in CSV to be
    sent: nothing is booked in GLPI.
 
-### Step 9: Find the under-used resources (zombie VMs)
+### Step 10: Find the under-used resources (zombie VMs)
 
 1. **Setup > Plugins > FinOps**, **General** tab: **Low CPU threshold** (5 %), **Observation
    window** (14 days) and **Estimated saving of a smaller size** (50 % of the monthly cost) tune the
@@ -570,7 +614,7 @@ then cost tracking. All the data quoted is fictitious.
    in the list with the **Review due** badge. **Remove the justification** puts it back to review at
    once.
 
-### Step 10: Spot sudden cost increases (anomalies)
+### Step 11: Spot sudden cost increases (anomalies)
 
 1. **Setup > Plugins > FinOps**, **General** tab: **Anomaly threshold** (3 times the usual spread),
    **Anomaly reference window** (28 days), **Minimum increase of an anomaly** (10, in the currency of
@@ -596,7 +640,7 @@ then cost tracking. All the data quoted is fictitious.
 5. On the GLPI dashboard, the **FinOps: cost anomalies of the last 30 days** card gives their number
    and opens this page.
 
-### Step 11: Forecast the costs and follow their trends
+### Step 12: Forecast the costs and follow their trends
 
 1. **Management > FinOps > Costs**, **Forecast and trends** button: one section per currency. The left card projects the end of
    the current month (cost consumed, number of days known and likely range); the next ones forecast
@@ -619,7 +663,7 @@ then cost tracking. All the data quoted is fictitious.
 5. On the GLPI dashboard, the **FinOps: projected cost at the end of the month** and **FinOps: costs
    of the last months and forecast** cards show these figures in the main currency.
 
-### Step 12: Export the costs of a month for accounting
+### Step 13: Export the costs of a month for accounting
 
 1. **Setup > Plugins > FinOps**, **General** tab: choose the format your accounting software
    imports. **Accounting export: column separator** (semicolon by default), **decimal separator**
