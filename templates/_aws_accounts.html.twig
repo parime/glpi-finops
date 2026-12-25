@@ -1,0 +1,179 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+
+{# Comptes AWS lus par Cost Explorer (issue #3), onglet « Sources de coûts » de la configuration :
+   liste, ajout, modification, test de connexion, suppression. Les clés ne sont jamais réaffichées :
+   un champ vide garde la clé enregistrée. #}
+
+{% macro account_form(account, aws_action, entity, aws_limits) %}
+   {% import 'components/form/fields_macros.html.twig' as fields %}
+   {% set creation = account is null %}
+   {% set suffix = creation ? 'new' : account.id %}
+   <form method="post" action="{{ aws_action }}" autocomplete="off">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+      {% if not creation %}<input type="hidden" name="id" value="{{ account.id }}" />{% endif %}
+      {{ fields.textField('name', creation ? '' : account.name, __('Name'), {
+         'required': true,
+         'add_field_html': '<div class="form-hint">' ~ __('Shown in the import journal, for example the customer account or the department.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.dropdownField('Entity', 'entities_id', creation ? entity : account.entities_id, __('Entity'), {
+         'add_field_html': '<div class="form-hint">' ~ __('The cost lines read belong to this entity.', 'finops')|e ~ '</div>',
+      }) }}
+      {% for field, label in {
+         'access_key_id': __('Access key ID', 'finops'),
+         'secret_access_key': __('Secret access key', 'finops'),
+      } %}
+         <div class="form-field row col-12 mb-2">
+            <label class="col-form-label col-xxl-5 text-xxl-end" for="finops-aws-{{ field }}-{{ suffix }}">{{ label }}</label>
+            <div class="col-xxl-7 field-container">
+               <input type="password" class="form-control" name="{{ field }}" value="" autocomplete="new-password"
+                      id="finops-aws-{{ field }}-{{ suffix }}" {{ creation ? 'required' : '' }}
+                      placeholder="{{ creation ? '' : __('Saved, unchanged if left empty', 'finops') }}" />
+            </div>
+         </div>
+      {% endfor %}
+      {{ fields.numberField('months', creation ? 3 : account.months, __('Months read', 'finops'), {
+         'min': aws_limits.min_months,
+         'max': aws_limits.max_months,
+         'step': 1,
+         'add_field_html': '<div class="form-hint">' ~ __('The current month and the previous ones. Days already read are never asked for again, so they cost nothing more.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.numberField('max_calls', creation ? aws_limits.default_calls : account.max_calls, __('Paid calls per read, at most', 'finops'), {
+         'min': aws_limits.min_calls,
+         'max': aws_limits.max_calls,
+         'step': 1,
+         'add_field_html': '<div class="form-hint">' ~ __('AWS bills each call (one call per page of results) 0.01 USD. A read that would need more calls stops without importing anything.', 'finops')|e ~ '</div>',
+      }) }}
+      <div class="form-field row col-12 mb-2">
+         <div class="col-xxl-5"></div>
+         <div class="col-xxl-7 field-container">
+            <input type="hidden" name="is_scheduled" value="0" />
+            <label class="form-check">
+               <input type="checkbox" class="form-check-input" name="is_scheduled" value="1" {{ not creation and account.is_scheduled ? 'checked' : '' }} />
+               <span class="form-check-label">{{ __('Read by the scheduled task', 'finops') }}</span>
+            </label>
+            <div class="form-hint">
+               {{ __('Optional. The scheduled task "%s" is disabled when the plugin is installed: enable it in Setup > Automatic actions. It calls AWS only when a new month may be final.', 'finops')|format('awscostexplorer') }}
+            </div>
+         </div>
+      </div>
+      <button type="submit" name="{{ creation ? 'add' : 'update' }}" value="1" class="btn btn-primary">
+         <i class="ti ti-device-floppy me-1"></i>{{ creation ? __('Add') : __('Save') }}
+      </button>
+   </form>
+{% endmacro %}
+
+<div class="card mt-3" style="max-width: 1100px;">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-brand-aws me-2"></i>{{ __('AWS accounts (Cost Explorer)', 'finops') }}</h3>
+   </div>
+   <div class="card-body">
+      <div class="alert alert-info">
+         <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which access key?', 'finops') }}</h4>
+         <p>{{ __('In the AWS IAM console, create a user for GLPI only, attach to it a policy that allows nothing but reading the costs, then create an access key for it. The plugin never changes anything at AWS. The keys are encrypted by GLPI and never shown again.', 'finops') }}</p>
+         <pre class="mb-2" tabindex="0"><code>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "ce:GetCostAndUsage",
+      "Resource": "*"
+    }
+  ]
+}</code></pre>
+         <p class="mb-0">{{ __('With the management account of an AWS organisation, the costs of all member accounts are read.', 'finops') }}</p>
+      </div>
+      <div class="alert alert-warning">
+         <h4 class="alert-title"><i class="ti ti-coin me-1"></i>{{ __('Each call is billed by AWS', 'finops') }}</h4>
+         {{ __('AWS bills 0.01 USD for each call to the Cost Explorer API, page of results included. A read asks only for the days not read yet, and stops at the number of calls set for the account. "Test the connection" makes one call.', 'finops') }}
+      </div>
+      {% if aws_accounts is not empty %}
+         <div class="table-responsive mb-3">
+            <table class="table table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Name') }}</th>
+                     <th>{{ __('Entity') }}</th>
+                     <th>{{ __('Keys', 'finops') }}</th>
+                     <th>{{ __('Scheduled read', 'finops') }}</th>
+                     <th>{{ __('Last read', 'finops') }}</th>
+                     <th></th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for account in aws_accounts %}
+                     <tr>
+                        <td><strong>{{ account.name }}</strong>
+                           <div class="small text-muted">
+                              {{ _n('%d month', '%d months', account.months, 'finops')|format(account.months) }},
+                              {{ _n('%d paid call at most', '%d paid calls at most', account.max_calls, 'finops')|format(account.max_calls) }}
+                              ({{ account.max_cost }} USD)
+                           </div>
+                        </td>
+                        <td>{{ account.entity }}</td>
+                        <td>
+                           {% if account.keys_set %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Saved, encrypted', 'finops')} %}
+                           {% else %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Incomplete', 'finops')} %}
+                           {% endif %}
+                        </td>
+                        <td>
+                           {% if account.is_scheduled %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Yes')} %}
+                           {% else %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('No')} %}
+                           {% endif %}
+                        </td>
+                        <td>{% include '@finops/_ovh_status.html.twig' with {account: account} %}</td>
+                        <td class="text-end text-nowrap">
+                           <form method="post" action="{{ aws_action }}" class="d-inline">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                              <input type="hidden" name="id" value="{{ account.id }}" />
+                              <button type="submit" name="test" value="1" class="btn btn-sm btn-outline-secondary" {{ account.keys_set ? '' : 'disabled' }}
+                                      title="{{ __('One paid call (0.01 USD)', 'finops') }}">
+                                 <i class="ti ti-plug-connected me-1"></i>{{ __('Test the connection', 'finops') }}
+                              </button>
+                           </form>
+                           <form method="post" action="{{ aws_action }}" class="d-inline"
+                                 onsubmit="return confirm('{{ __('Delete this AWS account? The costs already read are kept.', 'finops')|e('js') }}');">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                              <input type="hidden" name="id" value="{{ account.id }}" />
+                              <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger">
+                                 <i class="ti ti-trash me-1"></i>{{ __('Delete') }}
+                              </button>
+                           </form>
+                        </td>
+                     </tr>
+                     <tr>
+                        <td colspan="6" class="border-top-0 pt-0">
+                           <details>
+                              <summary class="small"><i class="ti ti-pencil me-1"></i>{{ __('Edit') }}</summary>
+                              <div class="mt-2">{{ _self.account_form(account, aws_action, entity, aws_limits) }}</div>
+                           </details>
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+      <details {{ aws_accounts is empty ? 'open' : '' }}>
+         <summary><i class="ti ti-plus me-1"></i>{{ __('Add an AWS account', 'finops') }}</summary>
+         <div class="mt-2">{{ _self.account_form(null, aws_action, entity, aws_limits) }}</div>
+      </details>
+   </div>
+</div>

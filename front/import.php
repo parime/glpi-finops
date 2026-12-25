@@ -16,6 +16,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Finops\AwsAccount;
 use GlpiPlugin\Finops\ClosedMonth;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
@@ -168,6 +169,10 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'required'   => CsvCostParser::REQUIRED,
     'imports'    => CostImport::recent(),
     'can_purge'  => CostImport::canPurge(),
+    // Lecture des comptes AWS par Cost Explorer (issue #3).
+    'aws_accounts'  => AwsAccount::listing(),
+    'aws_url'       => Menu::url('aws'),
+    'aws_config'    => AwsAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
     // Lecture des comptes OVHcloud (issue #26).
     'ovh_accounts'  => OvhAccount::listing(),
     'ovh_url'       => Menu::url('ovh'),
