@@ -72,6 +72,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [0.11.1] - 2026-12-23
 
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
+
 ### Changed
 
 - **CI : contrôles de sécurité communs v1.15.4** (parime/glpi-plugin-security#78). Le contrôle de
@@ -85,6 +87,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
   (`export-ignore`). Aucun changement du plugin.
 
 ## [0.11.0] - 2026-12-23
+
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
 
 ### Added
 

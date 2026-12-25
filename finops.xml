@@ -90,6 +90,18 @@ Lecture seule vers les fournisseurs, rien ne change tout seul dans GLPI, entité
     </authors>
     <versions>
         <version>
+            <num>0.11.1</num>
+            <compatibility>~11.0</compatibility>
+            <compatibility>~12.0</compatibility>
+            <download_url>https://github.com/parime/glpi-finops/releases/download/v0.11.1/glpi-finops-0.11.1.zip</download_url>
+      </version>
+      <version>
+            <num>0.11.0</num>
+            <compatibility>~11.0</compatibility>
+            <compatibility>~12.0</compatibility>
+            <download_url>https://github.com/parime/glpi-finops/releases/download/v0.11.0/glpi-finops-0.11.0.zip</download_url>
+        </version>
+        <version>
             <num>0.10.0</num>
             <compatibility>~11.0</compatibility>
             <compatibility>~12.0</compatibility>
