@@ -84,7 +84,7 @@
       <div class="alert alert-info">
          <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which access key?', 'finops') }}</h4>
          <p>{{ __('In the AWS IAM console, create a user for GLPI only, attach to it a policy that allows nothing but reading the costs, then create an access key for it. The plugin never changes anything at AWS. The keys are encrypted by GLPI and never shown again.', 'finops') }}</p>
-         <pre class="mb-2"><code>{
+         <pre class="mb-2" tabindex="0"><code>{
   "Version": "2012-10-17",
   "Statement": [
     {

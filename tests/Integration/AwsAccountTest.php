@@ -236,5 +236,65 @@ final class AwsAccountTest extends TestCase
         $task = new CronTask();
         $this->assertTrue($task->getFromDBbyName(AwsAccount::class, AwsAccount::CRON_NAME));
         $this->assertSame(CronTask::STATE_DISABLE, (int) $task->fields['state']);
+        $this->assertArrayHasKey('description', AwsAccount::cronInfo(AwsAccount::CRON_NAME));
+        $this->assertSame([], AwsAccount::cronInfo('finops-unknown-task'));
+    }
+
+    public function testScheduledTaskSkipsAccountsAlreadyReadUpToThisMonth(): void
+    {
+        global $DB;
+
+        // Compte coché mais déjà lu jusqu'au mois en cours : aucun appel payant (ni réseau).
+        $account = $this->account();
+        $DB->update(AwsTables::ACCOUNTS, [
+            'is_scheduled' => 1,
+            'read_until'   => gmdate('Y-m-01'),
+        ], ['id' => $account->getID()]);
+        $task = new CronTask();
+        $this->assertTrue($task->getFromDBbyName(AwsAccount::class, AwsAccount::CRON_NAME));
+        $this->assertSame(0, AwsAccount::cronAwscostexplorer($task));
+        $this->assertTrue($account->getFromDB($account->getID()));
+        $this->assertSame('', (string) $account->fields['last_read']);
+        $this->assertSame(0, $this->lines());
+    }
+
+    public function testSettingsBoundsAndReadSummaryNumbers(): void
+    {
+        $limits = AwsAccount::limits();
+        $this->assertSame(AwsAccount::DEFAULT_CALLS, $limits['default_calls']);
+        $this->assertLessThan($limits['max_calls'], $limits['min_calls']);
+        $this->assertLessThan($limits['max_months'], $limits['min_months']);
+        $this->assertNotSame('', AwsAccount::getTypeName(2));
+        $this->assertNotSame('', AwsAccount::getIcon());
+
+        $result = ['created' => 7, 'known' => 8, 'skipped' => 0, 'estimated' => 0, 'calls' => 1];
+        $plain = AwsAccount::readSummary($result);
+        $full = AwsAccount::readSummary(['skipped' => 31, 'estimated' => 42, 'calls' => 2] + $result);
+        foreach (['7', '8'] as $number) {
+            $this->assertStringContainsString($number, $plain);
+        }
+        foreach (['31', '42'] as $number) {
+            $this->assertStringNotContainsString($number, $plain);
+            $this->assertStringContainsString($number, $full);
+        }
+    }
+
+    public function testListingShowsAFailureWithoutItsTechnicalDetail(): void
+    {
+        global $DB;
+
+        $account = $this->account();
+        $DB->update(AwsTables::ACCOUNTS, [
+            'last_status'  => AwsAccount::STATUS_ERROR,
+            'last_message' => 'auth: finops-detail-7f3a',
+        ], ['id' => $account->getID()]);
+        $listed = array_values(array_filter(
+            AwsAccount::listing(),
+            static fn (array $row): bool => $row['id'] === $account->getID()
+        ));
+        $this->assertCount(1, $listed);
+        $this->assertTrue($listed[0]['keys_set']);
+        $this->assertNotSame('', $listed[0]['failure']);
+        $this->assertStringNotContainsString('finops-detail-7f3a', $listed[0]['failure']);
     }
 }
