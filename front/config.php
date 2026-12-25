@@ -18,6 +18,7 @@
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\AccountingExport;
 use GlpiPlugin\Finops\AssetMatcher;
+use GlpiPlugin\Finops\AwsAccount;
 use GlpiPlugin\Finops\ChargebackRule;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
@@ -62,6 +63,10 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'version'   => PLUGIN_FINOPS_VERSION,
     // Encadré « Version du plugin » (issue #38), null hors de l'onglet Général.
     'plugin_version' => $pluginVersion,
+    // Comptes AWS lus par Cost Explorer (issue #3), sans leurs clés.
+    'aws_accounts' => $tab === ConfigPage::TAB_SOURCES ? AwsAccount::listing() : [],
+    'aws_action'   => Menu::url('aws'),
+    'aws_limits'   => AwsAccount::limits(),
     // Comptes OVHcloud (issue #26), sans leurs clés.
     'ovh_accounts' => $tab === ConfigPage::TAB_SOURCES ? OvhAccount::listing() : [],
     'ovh_action'   => Menu::url('ovh'),
