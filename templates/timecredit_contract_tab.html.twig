@@ -1,0 +1,74 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Onglet « Forfaits de temps » d'un contrat GLPI (issue #138) : périodes de crédit du contrat avec
+   leur solde, et ajout d'une période. #}
+{% import '@finops/_timecredit.html.twig' as tc %}
+<div class="card mb-3">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-hourglass me-2"></i>{{ __('Time credits of this contract', 'finops') }}</h3>
+      <div class="card-actions">
+         <a href="{{ page_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-report-money me-1"></i>{{ __('All the time credits', 'finops') }}</a>
+      </div>
+   </div>
+   <div class="card-body pb-0">
+      <p class="text-muted small mb-2">
+         <i class="ti ti-info-circle me-1"></i>{{ __('A time credit counts the duration of the tasks of the tickets linked to this contract (Contracts tab of the ticket), dated in its period. Nothing is copied: changing a task duration changes the balance.', 'finops') }}
+      </p>
+   </div>
+   {% if rows is empty %}
+      <div class="card-body pt-0">
+         <p class="text-muted mb-0">{{ __('No time credit on this contract yet.', 'finops') }}</p>
+      </div>
+   {% else %}
+      <div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('Name') }}</th>
+                  <th>{{ __('Period', 'finops') }}</th>
+                  <th>{{ __('Balance', 'finops') }}</th>
+                  <th>{{ __('Status', 'finops') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for row in rows %}
+                  <tr>
+                     <td><a href="{{ row.url }}"><i class="ti ti-hourglass me-1"></i>{{ row.name }}</a></td>
+                     <td>{{ row.begin_date }} - {{ row.end_date }}</td>
+                     <td>{{ tc.progress(row) }}</td>
+                     <td>{{ tc.badges(row, statuses, period_states) }}</td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+</div>
+
+{% if can_create %}
+   <div class="card">
+      <div class="card-header">
+         <a class="card-title text-decoration-none" data-bs-toggle="collapse" href="#finops-timecredit-new" role="button" aria-expanded="{{ rows is empty ? 'true' : 'false' }}" aria-controls="finops-timecredit-new">
+            <i class="ti ti-plus me-2"></i>{{ __('Add a credit period', 'finops') }}
+         </a>
+      </div>
+      <div class="collapse {{ rows is empty ? 'show' : '' }}" id="finops-timecredit-new">
+         <div class="card-body">
+            {{ tc.form(null, page_url, contract, units, roundings, defaults) }}
+         </div>
+      </div>
+   </div>
+{% endif %}

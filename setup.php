@@ -25,6 +25,7 @@ use GlpiPlugin\Finops\DashboardCards;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\Profile;
 use GlpiPlugin\Finops\Resource;
+use GlpiPlugin\Finops\TimeCredit;
 use GlpiPlugin\Finops\UnderusedTicket;
 
 define('PLUGIN_FINOPS_VERSION', '0.12.0');
@@ -62,6 +63,12 @@ function plugin_init_finops(): void
     // Anomalies de coût (issue #18) : modèle de notification réglable dans Configuration >
     // Notifications (notification envoyée seulement si activée dans la configuration du plugin).
     Plugin::registerClass(CostAnomaly::class, ['notificationtemplates_types' => true]);
+    // Forfaits de temps (issue #138) : onglet des contrats (périodes de crédit) et des tickets liés
+    // à un contrat qui a un forfait (solde, tâches décomptées), modèle de notification réglable.
+    Plugin::registerClass(TimeCredit::class, [
+        'addtabon'                    => ['Contract', 'Ticket'],
+        'notificationtemplates_types' => true,
+    ]);
 
     // Charte commune, section 9 : une seule entrée de menu d'usage (Gestion > FinOps, écrans en
     // onglets) et tous les réglages dans la page de configuration du plugin (Configuration > Plugins).
