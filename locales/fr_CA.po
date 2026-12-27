@@ -2729,3 +2729,288 @@ msgstr "API Azure Cost Management"
 
 msgid "Cost details of an Azure subscription (Enterprise Agreement or Microsoft Customer Agreement), read month by month from the Cost Details API with a read-only service principal."
 msgstr "Détail des coûts d'un abonnement Azure (Enterprise Agreement ou Microsoft Customer Agreement), lu mois par mois par l'API Cost Details avec un principal de service en lecture seule."
+
+msgid "Time credits"
+msgstr "Forfaits de temps"
+
+#, php-format
+msgid "Remaining: %s"
+msgstr "Reste : %s"
+
+msgid "No task with a duration in this period yet. The time entered in the tasks of the tickets linked to the contract is counted here."
+msgstr "Aucune tâche avec une durée dans cette période pour l'instant. Le temps saisi dans les tâches des tickets liés au contrat est décompté ici."
+
+msgid "Task category"
+msgstr "Catégorie de tâche"
+
+msgid "Duration (hours)"
+msgstr "Durée (heures)"
+
+msgid "Counted (hours)"
+msgstr "Décompté (heures)"
+
+msgid "Counting"
+msgstr "Décompte"
+
+msgid "Not counted"
+msgstr "Non décomptée"
+
+msgid "Count it again"
+msgstr "Décompter de nouveau"
+
+msgid "Reason (warranty, goodwill...)"
+msgstr "Motif (garantie, geste commercial...)"
+
+msgid "Do not count"
+msgstr "Ne pas décompter"
+
+msgid "Counted"
+msgstr "Décomptée"
+
+msgid "The GLPI contract of the customer (Management > Contracts). Link the tickets to this contract to count their tasks."
+msgstr "Le contrat GLPI du client (Gestion > Contrats). Liez les tickets à ce contrat pour décompter leurs tâches."
+
+msgid "For example \"Support 2027\". Empty: the name of the contract."
+msgstr "Par exemple « Support 2027 ». Vide : le nom du contrat."
+
+msgid "First day"
+msgstr "Premier jour"
+
+msgid "Last day"
+msgstr "Dernier jour"
+
+msgid "Only the tasks dated in this period are counted."
+msgstr "Seules les tâches datées dans cette période sont décomptées."
+
+msgid "Unit"
+msgstr "Unité"
+
+msgid "Quantity bought"
+msgstr "Quantité achetée"
+
+msgid "Hours or days bought for the period; half days are written 0.5."
+msgstr "Heures ou jours achetés pour la période ; une demi-journée s'écrit 0,5."
+
+msgid "Hours in a day"
+msgstr "Heures dans une journée"
+
+msgid "For a credit in days: number of task hours that make one day."
+msgstr "Pour un forfait en jours : nombre d'heures de tâches qui font une journée."
+
+msgid "Rounding"
+msgstr "Arrondi"
+
+msgid "Applied to the duration of each task, never to the total."
+msgstr "Appliqué à la durée de chaque tâche, jamais au total."
+
+msgid "Carry over the remaining time of the previous period"
+msgstr "Reporter le reliquat de la période précédente"
+
+msgid "The unused time of the previous credit of the same contract is added to this one."
+msgstr "Le temps non utilisé du forfait précédent du même contrat s'ajoute à celui-ci."
+
+#, php-format
+msgid "Used up threshold (%)"
+msgstr "Seuil d'épuisement (%)"
+
+#, php-format
+msgid "The credit is reported as used up from this share (by default 100 %)."
+msgstr "Le forfait est signalé épuisé à partir de cette part (par défaut 100 %)."
+
+msgid "Send the GLPI notification"
+msgstr "Envoyer la notification GLPI"
+
+msgid "When a threshold is reached; recipients in Setup > Notifications."
+msgstr "Quand un seuil est atteint ; destinataires dans Configuration > Notifications."
+
+msgid "Time credit manager"
+msgstr "Responsable du forfait"
+
+msgid "Receives the alerts (target \"Time credit manager\" of the GLPI notification)."
+msgstr "Reçoit les alertes (cible « Responsable du forfait » de la notification GLPI)."
+
+msgid "Hourly rate (optional)"
+msgstr "Taux horaire (facultatif)"
+
+msgid "Values the consumed time and the overrun. Leave empty to show only times."
+msgstr "Valorise le temps consommé et le dépassement. Laisser vide pour n'afficher que des durées."
+
+msgid "Hours or days bought by a customer for a period, on a GLPI contract, and counted from the duration of the tasks of the tickets linked to that contract: balance, alerts and monthly statement."
+msgstr "Heures ou jours achetés par un client pour une période, sur un contrat GLPI, et décomptés à partir de la durée des tâches des tickets liés à ce contrat : solde, alertes et relevé mensuel."
+
+msgid "Add a credit period from the Time credits tab of the contract, link the tickets of the customer to the contract, then watch the credits nearly or fully used up."
+msgstr "Ajoutez une période de crédit depuis l'onglet Forfaits de temps du contrat, liez les tickets du client au contrat, puis surveillez les forfaits presque ou totalement épuisés."
+
+msgid "All"
+msgstr "Tous"
+
+msgid "To watch"
+msgstr "À surveiller"
+
+msgid "Overrun"
+msgstr "En dépassement"
+
+msgid "New time credit"
+msgstr "Nouveau forfait de temps"
+
+msgid "Compares every time credit with the duration of the tasks and sends the alerts not sent yet."
+msgstr "Compare chaque forfait de temps à la durée des tâches et envoie les alertes pas encore envoyées."
+
+#, php-format
+msgid "%s hours a day"
+msgstr "%s heures par jour"
+
+msgid "Carried over"
+msgstr "Reporté"
+
+msgid "Value of the consumed time"
+msgstr "Valeur du temps consommé"
+
+msgid "Value of the overrun"
+msgstr "Valeur du dépassement"
+
+msgid "Statement"
+msgstr "Relevé"
+
+msgid "Whole period"
+msgstr "Toute la période"
+
+#, php-format
+msgid "Total counted: %s hours"
+msgstr "Total décompté : %s heures"
+
+msgid "No alert sent yet for this time credit."
+msgstr "Aucune alerte envoyée pour ce forfait pour l'instant."
+
+msgid "Edit the time credit"
+msgstr "Modifier le forfait"
+
+msgid "Delete this time credit? The contract, tickets and tasks are kept."
+msgstr "Supprimer ce forfait ? Le contrat, les tickets et les tâches sont conservés."
+
+msgid "Delete the time credit"
+msgstr "Supprimer le forfait"
+
+msgid "No time credit in this state"
+msgstr "Aucun forfait dans cet état"
+
+msgid "No time credit yet"
+msgstr "Aucun forfait de temps pour l'instant"
+
+msgid "Open a contract in Management > Contracts, then its Time credits tab, to add the hours or days bought by the customer."
+msgstr "Ouvrez un contrat dans Gestion > Contrats, puis son onglet Forfaits de temps, pour ajouter les heures ou jours achetés par le client."
+
+msgid "Balance"
+msgstr "Solde"
+
+msgid "Time credits of this contract"
+msgstr "Forfaits de temps de ce contrat"
+
+msgid "All the time credits"
+msgstr "Tous les forfaits de temps"
+
+msgid "A time credit counts the duration of the tasks of the tickets linked to this contract (Contracts tab of the ticket), dated in its period. Nothing is copied: changing a task duration changes the balance."
+msgstr "Un forfait de temps décompte la durée des tâches des tickets liés à ce contrat (onglet Contrats du ticket), datées dans sa période. Rien n'est recopié : modifier la durée d'une tâche modifie le solde."
+
+msgid "No time credit on this contract yet."
+msgstr "Aucun forfait de temps sur ce contrat pour l'instant."
+
+msgid "Add a credit period"
+msgstr "Ajouter une période de crédit"
+
+msgid "The time credits of the contracts of this ticket are ended or in an entity you cannot see."
+msgstr "Les forfaits des contrats de ce ticket sont terminés ou dans une entité que vous ne voyez pas."
+
+msgid "Counted on this ticket"
+msgstr "Décompté sur ce ticket"
+
+msgid "This time credit is used up: tell the manager before adding time, or plan a new credit period."
+msgstr "Ce forfait est épuisé : prévenez le responsable avant d'ajouter du temps, ou prévoyez une nouvelle période de crédit."
+
+msgid "This time credit is nearly used up."
+msgstr "Ce forfait est presque épuisé."
+
+msgid "Time credit saved."
+msgstr "Forfait de temps enregistré."
+
+msgid "Time credit deleted. The contract, tickets and tasks are kept."
+msgstr "Forfait de temps supprimé. Le contrat, les tickets et les tâches sont conservés."
+
+#, php-format
+msgid "%1$d time credits checked, %2$d new alerts"
+msgstr "%1$d forfaits de temps vérifiés, %2$d nouvelles alertes"
+
+msgid "The task is no longer counted in the time credits."
+msgstr "La tâche n'est plus décomptée dans les forfaits de temps."
+
+msgid "The task is counted again in the time credits."
+msgstr "La tâche est de nouveau décomptée dans les forfaits de temps."
+
+msgid "Hours"
+msgstr "Heures"
+
+msgid "Days"
+msgstr "Jours"
+
+msgid "hours"
+msgstr "heures"
+
+msgid "days"
+msgstr "jours"
+
+msgid "Exact duration of each task"
+msgstr "Durée exacte de chaque tâche"
+
+#, php-format
+msgid "Each task rounded up to %d minutes"
+msgstr "Chaque tâche arrondie aux %d minutes supérieures"
+
+msgid "Used up"
+msgstr "Épuisé"
+
+msgid "Within the credit"
+msgstr "Dans le forfait"
+
+msgid "Nothing consumed yet"
+msgstr "Rien de consommé"
+
+msgid "Upcoming"
+msgstr "À venir"
+
+msgid "In progress"
+msgstr "En cours"
+
+msgid "Ended"
+msgstr "Terminé"
+
+msgid "Time credit used up"
+msgstr "Forfait de temps épuisé"
+
+msgid "Choose the contract of the time credit."
+msgstr "Choisissez le contrat du forfait de temps."
+
+msgid "Give the time credit a name."
+msgstr "Donnez un nom au forfait de temps."
+
+msgid "Give the number of hours or days bought, above zero."
+msgstr "Indiquez le nombre d'heures ou de jours achetés, supérieur à zéro."
+
+msgid "Give the first and last day of the period, the last day after the first."
+msgstr "Indiquez le premier et le dernier jour de la période, le dernier après le premier."
+
+msgid "Ticket ID"
+msgstr "N° du ticket"
+
+msgid "Not counted because"
+msgstr "Non décomptée car"
+
+msgid "Compares each time credit with the duration of the tasks and sends the alerts"
+msgstr "Compare chaque forfait de temps à la durée des tâches et envoie les alertes"
+
+msgid "Time credit warning threshold reached"
+msgstr "Seuil d'alerte du forfait de temps atteint"
+
+msgid "Time credit"
+msgid_plural "Time credits"
+msgstr[0] "Forfait de temps"
+msgstr[1] "Forfaits de temps"

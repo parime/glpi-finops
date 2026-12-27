@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 10:21+0000\n"
+"POT-Creation-Date: 2026-12-27 12:19+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -52,6 +52,10 @@ msgstr ""
 msgid "Budgets at risk"
 msgstr ""
 
+#: templates/budgets.html.twig templates/timecredits.html.twig
+msgid "Time credits"
+msgstr ""
+
 #: templates/budgets.html.twig
 msgid "New budget"
 msgstr ""
@@ -62,11 +66,12 @@ msgid ""
 "yet for this period."
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/timecredits.html.twig
 msgid "Check now"
 msgstr ""
 
 #: templates/budgets.html.twig templates/allocation.html.twig
+#: templates/_timecredit.html.twig
 msgid "Inactive"
 msgstr ""
 
@@ -116,7 +121,7 @@ msgstr ""
 msgid "GLPI budget"
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig src/NotificationTargetTimeCredit.php:123
 msgid "Remaining"
 msgstr ""
 
@@ -146,7 +151,7 @@ msgstr ""
 msgid "Never"
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/timecredits.html.twig
 msgid "Alert history"
 msgstr ""
 
@@ -155,17 +160,20 @@ msgid "No alert sent yet for this budget."
 msgstr ""
 
 #: templates/budgets.html.twig templates/ticket_budget.html.twig
-#: front/allocation.php:98 src/NotificationTargetCostBudget.php:118
+#: templates/timecredits.html.twig templates/timecredit_contract_tab.html.twig
+#: templates/timecredit_ticket_tab.html.twig front/allocation.php:98
+#: src/NotificationTargetCostBudget.php:118
 msgid "Period"
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/timecredits.html.twig
 msgid "Alert"
 msgstr ""
 
 #: templates/budgets.html.twig templates/budget_core_tab.html.twig
 #: templates/budget_ticket_tab.html.twig templates/ticket_budget.html.twig
-#: src/NotificationTargetCostBudget.php:123
+#: templates/timecredits.html.twig src/NotificationTargetCostBudget.php:123
+#: src/NotificationTargetTimeCredit.php:122
 msgid "Consumed"
 msgstr ""
 
@@ -204,7 +212,8 @@ msgstr ""
 msgid "Delete the budget"
 msgstr ""
 
-#: templates/budgets.html.twig templates/forecast.html.twig
+#: templates/budgets.html.twig templates/timecredits.html.twig
+#: templates/forecast.html.twig
 msgid "Budgets"
 msgstr ""
 
@@ -234,6 +243,7 @@ msgstr ""
 
 #: templates/budgets.html.twig templates/optimization.html.twig
 #: templates/budget_core_tab.html.twig templates/budget_ticket_tab.html.twig
+#: templates/timecredits.html.twig templates/timecredit_contract_tab.html.twig
 #: templates/config.html.twig
 msgid "Status"
 msgstr ""
@@ -255,7 +265,9 @@ msgstr ""
 msgid "Import a cost file"
 msgstr ""
 
-#: templates/budgets.html.twig src/NotificationTargetCostBudget.php:124
+#: templates/budgets.html.twig templates/_timecredit.html.twig
+#: src/NotificationTargetCostBudget.php:124
+#: src/NotificationTargetTimeCredit.php:124
 msgid "Consumed (%)"
 msgstr ""
 
@@ -295,7 +307,8 @@ msgid "The amount applies to each calendar month, quarter or year."
 msgstr ""
 
 #: templates/budgets.html.twig templates/_sangfor_accounts.html.twig
-#: src/AccountingExport.php:240 src/Allocation.php:234 src/Allocation.php:246
+#: templates/_timecredit.html.twig src/AccountingExport.php:240
+#: src/Allocation.php:234 src/Allocation.php:246
 #: src/NotificationTargetCostAnomaly.php:81
 #: src/NotificationTargetCostBudget.php:122
 msgid "Currency"
@@ -307,7 +320,7 @@ msgid ""
 "never converted."
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/_timecredit.html.twig
 msgid "Warning threshold (%)"
 msgstr ""
 
@@ -418,10 +431,12 @@ msgid "Never measurable with the current sources"
 msgstr ""
 
 #: templates/optimization.html.twig templates/allocation.html.twig
+#: templates/timecredits.html.twig
 msgid "Show"
 msgstr ""
 
-#: templates/optimization.html.twig templates/anomalies.html.twig
+#: templates/optimization.html.twig templates/timecredits.html.twig
+#: templates/anomalies.html.twig
 msgid "Filter"
 msgstr ""
 
@@ -682,7 +697,8 @@ msgid "Change the format"
 msgstr ""
 
 #: templates/_accounting_export.html.twig templates/overview.html.twig
-#: templates/forecast.html.twig src/AccountingExport.php:239
+#: templates/timecredits.html.twig templates/forecast.html.twig
+#: src/AccountingExport.php:239
 msgid "Month"
 msgstr ""
 
@@ -1019,7 +1035,7 @@ msgstr ""
 msgid "Tag key"
 msgstr ""
 
-#: templates/allocation.html.twig
+#: templates/allocation.html.twig templates/timecredits.html.twig
 msgid "Export CSV"
 msgstr ""
 
@@ -1058,6 +1074,7 @@ msgstr ""
 
 #: templates/allocation.html.twig templates/overview.html.twig
 #: src/Allocation.php:234 src/Allocation.php:254 src/Allocation.php:255
+#: src/TimeCredit.php:567
 msgid "Total"
 msgstr ""
 
@@ -1211,8 +1228,8 @@ msgstr ""
 
 #: templates/resource_tab.html.twig templates/ticket_underused.html.twig
 #: templates/import.html.twig templates/underused_ticket_tab.html.twig
-#: templates/resources.html.twig src/ChargebackRule.php:92
-#: src/ChargebackRule.php:121 src/CostBudget.php:105
+#: templates/resources.html.twig src/ChargebackRule.php:79
+#: src/ChargebackRule.php:108 src/CostBudget.php:92
 #: src/NotificationTargetCostAnomaly.php:75
 msgid "Provider"
 msgstr ""
@@ -1232,8 +1249,8 @@ msgid "Cost by month"
 msgstr ""
 
 #: templates/ticket_underused.html.twig templates/import.html.twig
-#: templates/resources.html.twig src/ChargebackRule.php:93
-#: src/ChargebackRule.php:122 src/CostBudget.php:106
+#: templates/resources.html.twig src/ChargebackRule.php:80
+#: src/ChargebackRule.php:109 src/CostBudget.php:93
 msgid "Account"
 msgstr ""
 
@@ -1540,7 +1557,7 @@ msgstr ""
 msgid "Last checked: %s (checked again every 12 hours)."
 msgstr ""
 
-#: templates/ticket_budget.html.twig src/CostBudget.php:60
+#: templates/ticket_budget.html.twig src/CostBudget.php:62
 msgid "Budget"
 msgid_plural "Budgets"
 msgstr[0] ""
@@ -1557,6 +1574,149 @@ msgid ""
 "the resources)."
 msgstr ""
 
+#: templates/_timecredit.html.twig
+#, php-format
+msgid "Remaining: %s"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid ""
+"No task with a duration in this period yet. The time entered in the tasks of "
+"the tickets linked to the contract is counted here."
+msgstr ""
+
+#: templates/_timecredit.html.twig src/TimeCredit.php:573
+msgid "Task category"
+msgstr ""
+
+#: templates/_timecredit.html.twig src/TimeCredit.php:573
+msgid "Duration (hours)"
+msgstr ""
+
+#: templates/_timecredit.html.twig src/TimeCredit.php:573
+msgid "Counted (hours)"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Counting"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Not counted"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Count it again"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Reason (warranty, goodwill...)"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Do not count"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Counted"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid ""
+"The GLPI contract of the customer (Management > Contracts). Link the tickets "
+"to this contract to count their tasks."
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "For example \"Support 2027\". Empty: the name of the contract."
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "First day"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Last day"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Only the tasks dated in this period are counted."
+msgstr ""
+
+#: templates/_timecredit.html.twig src/NotificationTargetTimeCredit.php:120
+msgid "Unit"
+msgstr ""
+
+#: templates/_timecredit.html.twig templates/timecredits.html.twig
+msgid "Quantity bought"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Hours or days bought for the period; half days are written 0.5."
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Hours in a day"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "For a credit in days: number of task hours that make one day."
+msgstr ""
+
+#: templates/_timecredit.html.twig templates/timecredits.html.twig
+msgid "Rounding"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Applied to the duration of each task, never to the total."
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Carry over the remaining time of the previous period"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid ""
+"The unused time of the previous credit of the same contract is added to this "
+"one."
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Used up threshold (%)"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "The credit is reported as used up from this share (by default 100 %)."
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Send the GLPI notification"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "When a threshold is reached; recipients in Setup > Notifications."
+msgstr ""
+
+#: templates/_timecredit.html.twig templates/timecredits.html.twig
+#: src/NotificationTargetTimeCredit.php:56
+msgid "Time credit manager"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid ""
+"Receives the alerts (target \"Time credit manager\" of the GLPI "
+"notification)."
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Hourly rate (optional)"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid ""
+"Values the consumed time and the overrun. Leave empty to show only times."
+msgstr ""
+
 #: templates/_azure_status.html.twig
 msgid "Report being prepared by Azure"
 msgstr ""
@@ -1564,6 +1724,111 @@ msgstr ""
 #: templates/_azure_status.html.twig
 #, php-format
 msgid "Read again after %s"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid ""
+"Hours or days bought by a customer for a period, on a GLPI contract, and "
+"counted from the duration of the tasks of the tickets linked to that "
+"contract: balance, alerts and monthly statement."
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid ""
+"Add a credit period from the Time credits tab of the contract, link the "
+"tickets of the customer to the contract, then watch the credits nearly or "
+"fully used up."
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "All"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "To watch"
+msgstr ""
+
+#: templates/timecredits.html.twig src/TimeCredit.php:119
+msgid "Overrun"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "New time credit"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid ""
+"Compares every time credit with the duration of the tasks and sends the "
+"alerts not sent yet."
+msgstr ""
+
+#: templates/timecredits.html.twig
+#, php-format
+msgid "%s hours a day"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "Carried over"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "Value of the consumed time"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "Value of the overrun"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "Statement"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "Whole period"
+msgstr ""
+
+#: templates/timecredits.html.twig
+#, php-format
+msgid "Total counted: %s hours"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "No alert sent yet for this time credit."
+msgstr ""
+
+#: templates/timecredits.html.twig templates/config.html.twig
+#: src/NotificationTargetTimeCredit.php:121
+msgid "Available"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "Edit the time credit"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "Delete this time credit? The contract, tickets and tasks are kept."
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "Delete the time credit"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "No time credit in this state"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "No time credit yet"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid ""
+"Open a contract in Management > Contracts, then its Time credits tab, to add "
+"the hours or days bought by the customer."
+msgstr ""
+
+#: templates/timecredits.html.twig templates/timecredit_contract_tab.html.twig
+msgid "Balance"
 msgstr ""
 
 #: templates/_azure_subscriptions.html.twig
@@ -1915,6 +2180,29 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
+#: templates/timecredit_contract_tab.html.twig
+msgid "Time credits of this contract"
+msgstr ""
+
+#: templates/timecredit_contract_tab.html.twig
+msgid "All the time credits"
+msgstr ""
+
+#: templates/timecredit_contract_tab.html.twig
+msgid ""
+"A time credit counts the duration of the tasks of the tickets linked to this "
+"contract (Contracts tab of the ticket), dated in its period. Nothing is "
+"copied: changing a task duration changes the balance."
+msgstr ""
+
+#: templates/timecredit_contract_tab.html.twig
+msgid "No time credit on this contract yet."
+msgstr ""
+
+#: templates/timecredit_contract_tab.html.twig
+msgid "Add a credit period"
+msgstr ""
+
 #: templates/forecast.html.twig
 msgid ""
 "Where the costs are heading: projection of the current month, forecast of "
@@ -2029,7 +2317,7 @@ msgstr ""
 msgid "Trend"
 msgstr ""
 
-#: templates/forecast.html.twig src/DashboardCards.php:408
+#: templates/forecast.html.twig src/DashboardCards.php:409
 msgid "Not specified"
 msgstr ""
 
@@ -2311,10 +2599,6 @@ msgid "Read-only API"
 msgstr ""
 
 #: templates/config.html.twig
-msgid "Available"
-msgstr ""
-
-#: templates/config.html.twig
 msgid "Planned"
 msgstr ""
 
@@ -2378,6 +2662,26 @@ msgstr ""
 
 #: templates/underused_ticket_tab.html.twig
 msgid "The resource of this ticket is in an entity you cannot see."
+msgstr ""
+
+#: templates/timecredit_ticket_tab.html.twig
+msgid ""
+"The time credits of the contracts of this ticket are ended or in an entity "
+"you cannot see."
+msgstr ""
+
+#: templates/timecredit_ticket_tab.html.twig
+msgid "Counted on this ticket"
+msgstr ""
+
+#: templates/timecredit_ticket_tab.html.twig
+msgid ""
+"This time credit is used up: tell the manager before adding time, or plan a "
+"new credit period."
+msgstr ""
+
+#: templates/timecredit_ticket_tab.html.twig
+msgid "This time credit is nearly used up."
 msgstr ""
 
 #: templates/anomalies.html.twig
@@ -2866,7 +3170,7 @@ msgstr ""
 msgid "Showback"
 msgstr ""
 
-#: front/allocation.php:105 src/ChargebackRule.php:42
+#: front/allocation.php:105 src/ChargebackRule.php:44
 msgid "Chargeback rule"
 msgid_plural "Chargeback rules"
 msgstr[0] ""
@@ -2915,30 +3219,30 @@ msgstr ""
 msgid "Azure subscription deleted; the costs already read are kept."
 msgstr ""
 
-#: front/azure.php:66
+#: front/azure.php:67
 msgid ""
 "Connection to Azure Cost Management works: the service principal may read "
 "the costs of the subscription."
 msgstr ""
 
-#: front/azure.php:69
+#: front/azure.php:73
 #, php-format
 msgid "Connection to Azure Cost Management failed: %s"
 msgstr ""
 
-#: front/azure.php:80
+#: front/azure.php:84
 #, php-format
 msgid "Azure is preparing the cost report: read again after %s. No call made."
 msgstr ""
 
-#: front/azure.php:84
+#: front/azure.php:89
 #, php-format
 msgid ""
 "Azure read: nothing new to ask for, no call made. A month is read once it "
 "has been over for %d days."
 msgstr ""
 
-#: front/azure.php:95
+#: front/azure.php:103
 #, php-format
 msgid "Azure read failed, the costs already read are kept: %s"
 msgstr ""
@@ -2955,7 +3259,7 @@ msgstr ""
 msgid "An open ticket already exists for this budget and this period."
 msgstr ""
 
-#: front/budget.php:94 src/CostBudget.php:450
+#: front/budget.php:94 src/CostBudget.php:437
 #, php-format
 msgid "%1$d budgets checked, %2$d new alerts"
 msgstr ""
@@ -3082,12 +3386,33 @@ msgid ""
 "%s"
 msgstr ""
 
+#: front/timecredit.php:55 front/timecredit.php:66
+msgid "Time credit saved."
+msgstr ""
+
+#: front/timecredit.php:73
+msgid "Time credit deleted. The contract, tickets and tasks are kept."
+msgstr ""
+
+#: front/timecredit.php:81 src/TimeCredit.php:615
+#, php-format
+msgid "%1$d time credits checked, %2$d new alerts"
+msgstr ""
+
+#: front/timecredit.php:97
+msgid "The task is no longer counted in the time credits."
+msgstr ""
+
+#: front/timecredit.php:98
+msgid "The task is counted again in the time credits."
+msgstr ""
+
 #: src/AccountingExport.php:239
 msgid "Entity ID"
 msgstr ""
 
-#: src/AccountingExport.php:240 src/ChargebackRule.php:89
-#: src/ChargebackRule.php:124 src/CostBudget.php:107
+#: src/AccountingExport.php:240 src/ChargebackRule.php:76
+#: src/ChargebackRule.php:111 src/CostBudget.php:94
 msgid "Cost center"
 msgstr ""
 
@@ -3199,46 +3524,46 @@ msgstr ""
 msgid "AWS sent an unexpected answer."
 msgstr ""
 
-#: src/AwsAccount.php:90
+#: src/AwsAccount.php:91
 msgid "AWS account"
 msgid_plural "AWS accounts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AwsAccount.php:160 src/OvhAccount.php:132
+#: src/AwsAccount.php:123 src/OvhAccount.php:119
 msgid "Give the account a name."
 msgstr ""
 
-#: src/AwsAccount.php:184
+#: src/AwsAccount.php:136
 msgid "The access key ID and the secret access key are required."
 msgstr ""
 
-#: src/AwsAccount.php:190
+#: src/AwsAccount.php:142
 msgid "An access key ID has 16 to 128 letters, digits or underscores."
 msgstr ""
 
-#: src/AwsAccount.php:191
+#: src/AwsAccount.php:143
 msgid "A secret access key has at least 16 characters, without spaces."
 msgstr ""
 
-#: src/AwsAccount.php:390
+#: src/AwsAccount.php:342
 msgid ""
 "Reads the AWS costs (Cost Explorer, paid calls) of the accounts marked for it"
 msgstr ""
 
-#: src/AwsAccount.php:441
+#: src/AwsAccount.php:393
 #, php-format
 msgid "AWS read: %1$d new lines, %2$d already known."
 msgstr ""
 
-#: src/AwsAccount.php:445
+#: src/AwsAccount.php:397
 #, php-format
 msgid "%d paid call made."
 msgid_plural "%d paid calls made."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AwsAccount.php:449
+#: src/AwsAccount.php:401
 #, php-format
 msgid ""
 "%d line left out: its month is already imported from a cost file for the "
@@ -3249,7 +3574,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AwsAccount.php:457
+#: src/AwsAccount.php:409
 #, php-format
 msgid "%d day still estimated by AWS will be read later."
 msgid_plural "%d days still estimated by AWS will be read later."
@@ -3317,49 +3642,49 @@ msgid_plural "Azure subscriptions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AzureSubscription.php:176
+#: src/AzureSubscription.php:139
 msgid "Give the subscription a name."
 msgstr ""
 
-#: src/AzureSubscription.php:180
+#: src/AzureSubscription.php:146
 msgid ""
 "The tenant ID is a GUID or a domain name, for example "
 "contoso.onmicrosoft.com."
 msgstr ""
 
-#: src/AzureSubscription.php:181
+#: src/AzureSubscription.php:151
 msgid ""
 "The application (client) ID is a GUID, for example "
 "00000000-0000-0000-0000-000000000000."
 msgstr ""
 
-#: src/AzureSubscription.php:182
+#: src/AzureSubscription.php:157
 msgid ""
 "The subscription ID is a GUID, for example "
 "00000000-0000-0000-0000-000000000000."
 msgstr ""
 
-#: src/AzureSubscription.php:214
+#: src/AzureSubscription.php:180
 msgid "The client secret is required."
 msgstr ""
 
-#: src/AzureSubscription.php:217
+#: src/AzureSubscription.php:183
 msgid "A client secret has at least 8 characters, without spaces."
 msgstr ""
 
-#: src/AzureSubscription.php:487
+#: src/AzureSubscription.php:454
 msgid ""
 "Reads the Azure costs (Cost Details API) of the subscriptions marked for it"
 msgstr ""
 
-#: src/AzureSubscription.php:539
+#: src/AzureSubscription.php:512
 #, php-format
 msgid "Azure read: %1$d month, %2$d new lines, %3$d already known."
 msgid_plural "Azure read: %1$d months, %2$d new lines, %3$d already known."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AzureSubscription.php:551
+#: src/AzureSubscription.php:524
 #, php-format
 msgid ""
 "%d line left out: its month is already imported from a cost file for the "
@@ -3370,12 +3695,12 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AzureSubscription.php:559
+#: src/AzureSubscription.php:532
 #, php-format
 msgid "Azure is preparing the cost report: read again after %s."
 msgstr ""
 
-#: src/AzureSubscription.php:564
+#: src/AzureSubscription.php:537
 #, php-format
 msgid ""
 "The number of calls allowed is reached: %d month remains, read again to "
@@ -3386,7 +3711,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AzureSubscription.php:570
+#: src/AzureSubscription.php:543
 #, php-format
 msgid "%d call made."
 msgid_plural "%d calls made."
@@ -3403,7 +3728,7 @@ msgstr[1] ""
 msgid "Budget warning threshold reached"
 msgstr ""
 
-#: src/BudgetMonitor.php:50 src/CostBudget.php:150
+#: src/BudgetMonitor.php:50 src/CostBudget.php:137
 msgid "Budget exceeded"
 msgstr ""
 
@@ -3448,66 +3773,66 @@ msgstr ""
 msgid "The ticket could not be created."
 msgstr ""
 
-#: src/ChargebackRule.php:88
+#: src/ChargebackRule.php:75
 msgid "GLPI entity"
 msgstr ""
 
-#: src/ChargebackRule.php:90
+#: src/ChargebackRule.php:77
 msgid "Tag (application, team...)"
 msgstr ""
 
-#: src/ChargebackRule.php:91 src/ChargebackRule.php:123
+#: src/ChargebackRule.php:78 src/ChargebackRule.php:110
 msgid "Provider service"
 msgstr ""
 
-#: src/ChargebackRule.php:105
+#: src/ChargebackRule.php:92
 msgid "Direct only: shared costs stay unallocated"
 msgstr ""
 
-#: src/ChargebackRule.php:106
+#: src/ChargebackRule.php:93
 msgid "Pro rata of the direct costs"
 msgstr ""
 
-#: src/ChargebackRule.php:107
+#: src/ChargebackRule.php:94
 msgid "Equal parts"
 msgstr ""
 
-#: src/ChargebackRule.php:108
+#: src/ChargebackRule.php:95
 msgid "Manual key (percentages)"
 msgstr ""
 
-#: src/ChargebackRule.php:120
+#: src/ChargebackRule.php:107
 msgid "Only the unallocated costs"
 msgstr ""
 
-#: src/ChargebackRule.php:125 src/CostBudget.php:108
+#: src/ChargebackRule.php:112 src/CostBudget.php:95
 msgid "Tag (key=value)"
 msgstr ""
 
-#: src/ChargebackRule.php:164
+#: src/ChargebackRule.php:151
 msgid "Give the rule a name."
 msgstr ""
 
-#: src/ChargebackRule.php:180
+#: src/ChargebackRule.php:167
 msgid "Give the tag key that names the recipient (for example app or team)."
 msgstr ""
 
-#: src/ChargebackRule.php:193
+#: src/ChargebackRule.php:180
 msgid ""
 "Give the provider, account, service, cost center or tag of the shared costs."
 msgstr ""
 
-#: src/ChargebackRule.php:196 src/CostBudget.php:208
+#: src/ChargebackRule.php:183 src/CostBudget.php:195
 msgid "A tag scope is written key=value."
 msgstr ""
 
-#: src/ChargebackRule.php:214
+#: src/ChargebackRule.php:201
 msgid ""
 "Write the manual key as one recipient=percentage per line, 100 % in total at "
 "most."
 msgstr ""
 
-#: src/ChargebackRule.php:218
+#: src/ChargebackRule.php:205
 msgid "A manual key needs at least one recipient=percentage line."
 msgstr ""
 
@@ -3536,59 +3861,60 @@ msgstr ""
 msgid "%1$d cost series checked, %2$d new anomalies"
 msgstr ""
 
-#: src/CostBudget.php:104
+#: src/CostBudget.php:91
 msgid "Whole entity"
 msgstr ""
 
-#: src/CostBudget.php:118
+#: src/CostBudget.php:105
 msgid "Monthly"
 msgstr ""
 
-#: src/CostBudget.php:119
+#: src/CostBudget.php:106
 msgid "Quarterly"
 msgstr ""
 
-#: src/CostBudget.php:120
+#: src/CostBudget.php:107
 msgid "Yearly"
 msgstr ""
 
-#: src/CostBudget.php:132
+#: src/CostBudget.php:119
 msgid "Exceeded"
 msgstr ""
 
-#: src/CostBudget.php:133 src/CostBudget.php:149
+#: src/CostBudget.php:120 src/CostBudget.php:136 src/TimeCredit.php:122
+#: src/TimeCredit.php:148
 msgid "Warning threshold reached"
 msgstr ""
 
-#: src/CostBudget.php:135
+#: src/CostBudget.php:122
 msgid "At risk: projection above budget"
 msgstr ""
 
-#: src/CostBudget.php:138
+#: src/CostBudget.php:125
 msgid "Within budget"
 msgstr ""
 
-#: src/CostBudget.php:139
+#: src/CostBudget.php:126
 msgid "No cost in this period"
 msgstr ""
 
-#: src/CostBudget.php:151
+#: src/CostBudget.php:138
 msgid "Projection above budget"
 msgstr ""
 
-#: src/CostBudget.php:191
+#: src/CostBudget.php:178
 msgid "Give the budget a name."
 msgstr ""
 
-#: src/CostBudget.php:205
+#: src/CostBudget.php:192
 msgid "Give the provider, account, cost center or tag the budget applies to."
 msgstr ""
 
-#: src/CostBudget.php:219
+#: src/CostBudget.php:206
 msgid "Give a budget amount above zero."
 msgstr ""
 
-#: src/CostBudget.php:438
+#: src/CostBudget.php:425
 msgid "Compares each budget with the imported costs and sends the alerts"
 msgstr ""
 
@@ -3677,7 +4003,7 @@ msgstr ""
 msgid "Threshold reached or projection above budget"
 msgstr ""
 
-#: src/DashboardCards.php:369
+#: src/DashboardCards.php:370
 msgid "Cost sources whose last reading failed"
 msgstr ""
 
@@ -3790,29 +4116,29 @@ msgstr ""
 msgid "OVHcloud sent an unexpected answer."
 msgstr ""
 
-#: src/OvhAccount.php:60
+#: src/OvhAccount.php:62
 msgid "OVHcloud account"
 msgid_plural "OVHcloud accounts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/OvhAccount.php:93
+#: src/OvhAccount.php:80
 msgid "Europe"
 msgstr ""
 
-#: src/OvhAccount.php:93
+#: src/OvhAccount.php:80
 msgid "Canada"
 msgstr ""
 
-#: src/OvhAccount.php:146
+#: src/OvhAccount.php:133
 msgid "Each Public Cloud project identifier has 32 hexadecimal characters."
 msgstr ""
 
-#: src/OvhAccount.php:155
+#: src/OvhAccount.php:142
 msgid "The three OVHcloud keys are required."
 msgstr ""
 
-#: src/OvhAccount.php:160
+#: src/OvhAccount.php:147
 msgid "An OVHcloud key only contains letters and digits."
 msgstr ""
 
@@ -3876,31 +4202,31 @@ msgstr ""
 msgid "Sangfor SCP sent an unexpected answer."
 msgstr ""
 
-#: src/SangforAccount.php:59
+#: src/SangforAccount.php:61
 msgid "Sangfor SCP platform"
 msgid_plural "Sangfor SCP platforms"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/SangforAccount.php:118
+#: src/SangforAccount.php:105
 msgid "Give the platform a name."
 msgstr ""
 
-#: src/SangforAccount.php:130
+#: src/SangforAccount.php:117
 msgid ""
 "The address of Sangfor SCP is https:// followed by its name or IP address, "
 "and an optional port, without path."
 msgstr ""
 
-#: src/SangforAccount.php:146
+#: src/SangforAccount.php:133
 msgid "Each price is a positive number, or 0."
 msgstr ""
 
-#: src/SangforAccount.php:159
+#: src/SangforAccount.php:146
 msgid "The user name and the password are required."
 msgstr ""
 
-#: src/SangforAccount.php:164
+#: src/SangforAccount.php:151
 msgid "The user name or the password is too long or not printable."
 msgstr ""
 
@@ -3924,11 +4250,11 @@ msgid ""
 "recognised from its columns: the unblended cost of each line is imported."
 msgstr ""
 
-#: src/Source/AzureCostApiSource.php:41
+#: src/Source/AzureCostApiSource.php:40
 msgid "Azure Cost Management API"
 msgstr ""
 
-#: src/Source/AzureCostApiSource.php:47
+#: src/Source/AzureCostApiSource.php:46
 msgid ""
 "Cost details of an Azure subscription (Enterprise Agreement or Microsoft "
 "Customer Agreement), read month by month from the Cost Details API with a "
@@ -3984,6 +4310,99 @@ msgstr ""
 msgid ""
 "Virtual machines, nodes and allocations read on request from the Sangfor "
 "Cloud Platform OpenAPI, with a monthly cost from your own price grid."
+msgstr ""
+
+#: src/TimeCredit.php:53
+msgid "Time credit"
+msgid_plural "Time credits"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/TimeCredit.php:80
+msgid "Hours"
+msgstr ""
+
+#: src/TimeCredit.php:81
+msgid "Days"
+msgstr ""
+
+#: src/TimeCredit.php:93
+msgid "hours"
+msgstr ""
+
+#: src/TimeCredit.php:94
+msgid "days"
+msgstr ""
+
+#: src/TimeCredit.php:103
+msgid "Exact duration of each task"
+msgstr ""
+
+#: src/TimeCredit.php:105
+#, php-format
+msgid "Each task rounded up to %d minutes"
+msgstr ""
+
+#: src/TimeCredit.php:120
+msgid "Used up"
+msgstr ""
+
+#: src/TimeCredit.php:125
+msgid "Within the credit"
+msgstr ""
+
+#: src/TimeCredit.php:126
+msgid "Nothing consumed yet"
+msgstr ""
+
+#: src/TimeCredit.php:136
+msgid "Upcoming"
+msgstr ""
+
+#: src/TimeCredit.php:137
+msgid "In progress"
+msgstr ""
+
+#: src/TimeCredit.php:138
+msgid "Ended"
+msgstr ""
+
+#: src/TimeCredit.php:149 src/TimeCreditMonitor.php:51
+msgid "Time credit used up"
+msgstr ""
+
+#: src/TimeCredit.php:176
+msgid "Choose the contract of the time credit."
+msgstr ""
+
+#: src/TimeCredit.php:188
+msgid "Give the time credit a name."
+msgstr ""
+
+#: src/TimeCredit.php:203
+msgid "Give the number of hours or days bought, above zero."
+msgstr ""
+
+#: src/TimeCredit.php:263
+msgid ""
+"Give the first and last day of the period, the last day after the first."
+msgstr ""
+
+#: src/TimeCredit.php:572
+msgid "Ticket ID"
+msgstr ""
+
+#: src/TimeCredit.php:574
+msgid "Not counted because"
+msgstr ""
+
+#: src/TimeCredit.php:601
+msgid ""
+"Compares each time credit with the duration of the tasks and sends the alerts"
+msgstr ""
+
+#: src/TimeCreditMonitor.php:50
+msgid "Time credit warning threshold reached"
 msgstr ""
 
 #: src/Underused.php:51
@@ -4133,4 +4552,46 @@ msgstr ""
 
 #: src/UnderusedTicket.php:270
 msgid "FinOps optimization"
+msgstr ""
+
+msgid "No task with a duration in this period yet. The time entered in the tasks of the tickets linked to the contract is counted here."
+msgstr ""
+
+msgid "The GLPI contract of the customer (Management > Contracts). Link the tickets to this contract to count their tasks."
+msgstr ""
+
+msgid "The unused time of the previous credit of the same contract is added to this one."
+msgstr ""
+
+msgid "Receives the alerts (target \"Time credit manager\" of the GLPI notification)."
+msgstr ""
+
+msgid "Values the consumed time and the overrun. Leave empty to show only times."
+msgstr ""
+
+msgid "Hours or days bought by a customer for a period, on a GLPI contract, and counted from the duration of the tasks of the tickets linked to that contract: balance, alerts and monthly statement."
+msgstr ""
+
+msgid "Add a credit period from the Time credits tab of the contract, link the tickets of the customer to the contract, then watch the credits nearly or fully used up."
+msgstr ""
+
+msgid "Compares every time credit with the duration of the tasks and sends the alerts not sent yet."
+msgstr ""
+
+msgid "Open a contract in Management > Contracts, then its Time credits tab, to add the hours or days bought by the customer."
+msgstr ""
+
+msgid "A time credit counts the duration of the tasks of the tickets linked to this contract (Contracts tab of the ticket), dated in its period. Nothing is copied: changing a task duration changes the balance."
+msgstr ""
+
+msgid "The time credits of the contracts of this ticket are ended or in an entity you cannot see."
+msgstr ""
+
+msgid "This time credit is used up: tell the manager before adding time, or plan a new credit period."
+msgstr ""
+
+msgid "Give the first and last day of the period, the last day after the first."
+msgstr ""
+
+msgid "Compares each time credit with the duration of the tasks and sends the alerts"
 msgstr ""

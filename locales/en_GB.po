@@ -2729,3 +2729,288 @@ msgstr "Azure Cost Management API"
 
 msgid "Cost details of an Azure subscription (Enterprise Agreement or Microsoft Customer Agreement), read month by month from the Cost Details API with a read-only service principal."
 msgstr "Cost details of an Azure subscription (Enterprise Agreement or Microsoft Customer Agreement), read month by month from the Cost Details API with a read-only service principal."
+
+msgid "Time credits"
+msgstr "Time credits"
+
+#, php-format
+msgid "Remaining: %s"
+msgstr "Remaining: %s"
+
+msgid "No task with a duration in this period yet. The time entered in the tasks of the tickets linked to the contract is counted here."
+msgstr "No task with a duration in this period yet. The time entered in the tasks of the tickets linked to the contract is counted here."
+
+msgid "Task category"
+msgstr "Task category"
+
+msgid "Duration (hours)"
+msgstr "Duration (hours)"
+
+msgid "Counted (hours)"
+msgstr "Counted (hours)"
+
+msgid "Counting"
+msgstr "Counting"
+
+msgid "Not counted"
+msgstr "Not counted"
+
+msgid "Count it again"
+msgstr "Count it again"
+
+msgid "Reason (warranty, goodwill...)"
+msgstr "Reason (warranty, goodwill...)"
+
+msgid "Do not count"
+msgstr "Do not count"
+
+msgid "Counted"
+msgstr "Counted"
+
+msgid "The GLPI contract of the customer (Management > Contracts). Link the tickets to this contract to count their tasks."
+msgstr "The GLPI contract of the customer (Management > Contracts). Link the tickets to this contract to count their tasks."
+
+msgid "For example \"Support 2027\". Empty: the name of the contract."
+msgstr "For example \"Support 2027\". Empty: the name of the contract."
+
+msgid "First day"
+msgstr "First day"
+
+msgid "Last day"
+msgstr "Last day"
+
+msgid "Only the tasks dated in this period are counted."
+msgstr "Only the tasks dated in this period are counted."
+
+msgid "Unit"
+msgstr "Unit"
+
+msgid "Quantity bought"
+msgstr "Quantity bought"
+
+msgid "Hours or days bought for the period; half days are written 0.5."
+msgstr "Hours or days bought for the period; half days are written 0.5."
+
+msgid "Hours in a day"
+msgstr "Hours in a day"
+
+msgid "For a credit in days: number of task hours that make one day."
+msgstr "For a credit in days: number of task hours that make one day."
+
+msgid "Rounding"
+msgstr "Rounding"
+
+msgid "Applied to the duration of each task, never to the total."
+msgstr "Applied to the duration of each task, never to the total."
+
+msgid "Carry over the remaining time of the previous period"
+msgstr "Carry over the remaining time of the previous period"
+
+msgid "The unused time of the previous credit of the same contract is added to this one."
+msgstr "The unused time of the previous credit of the same contract is added to this one."
+
+#, php-format
+msgid "Used up threshold (%)"
+msgstr "Used up threshold (%)"
+
+#, php-format
+msgid "The credit is reported as used up from this share (by default 100 %)."
+msgstr "The credit is reported as used up from this share (by default 100 %)."
+
+msgid "Send the GLPI notification"
+msgstr "Send the GLPI notification"
+
+msgid "When a threshold is reached; recipients in Setup > Notifications."
+msgstr "When a threshold is reached; recipients in Setup > Notifications."
+
+msgid "Time credit manager"
+msgstr "Time credit manager"
+
+msgid "Receives the alerts (target \"Time credit manager\" of the GLPI notification)."
+msgstr "Receives the alerts (target \"Time credit manager\" of the GLPI notification)."
+
+msgid "Hourly rate (optional)"
+msgstr "Hourly rate (optional)"
+
+msgid "Values the consumed time and the overrun. Leave empty to show only times."
+msgstr "Values the consumed time and the overrun. Leave empty to show only times."
+
+msgid "Hours or days bought by a customer for a period, on a GLPI contract, and counted from the duration of the tasks of the tickets linked to that contract: balance, alerts and monthly statement."
+msgstr "Hours or days bought by a customer for a period, on a GLPI contract, and counted from the duration of the tasks of the tickets linked to that contract: balance, alerts and monthly statement."
+
+msgid "Add a credit period from the Time credits tab of the contract, link the tickets of the customer to the contract, then watch the credits nearly or fully used up."
+msgstr "Add a credit period from the Time credits tab of the contract, link the tickets of the customer to the contract, then watch the credits nearly or fully used up."
+
+msgid "All"
+msgstr "All"
+
+msgid "To watch"
+msgstr "To watch"
+
+msgid "Overrun"
+msgstr "Overrun"
+
+msgid "New time credit"
+msgstr "New time credit"
+
+msgid "Compares every time credit with the duration of the tasks and sends the alerts not sent yet."
+msgstr "Compares every time credit with the duration of the tasks and sends the alerts not sent yet."
+
+#, php-format
+msgid "%s hours a day"
+msgstr "%s hours a day"
+
+msgid "Carried over"
+msgstr "Carried over"
+
+msgid "Value of the consumed time"
+msgstr "Value of the consumed time"
+
+msgid "Value of the overrun"
+msgstr "Value of the overrun"
+
+msgid "Statement"
+msgstr "Statement"
+
+msgid "Whole period"
+msgstr "Whole period"
+
+#, php-format
+msgid "Total counted: %s hours"
+msgstr "Total counted: %s hours"
+
+msgid "No alert sent yet for this time credit."
+msgstr "No alert sent yet for this time credit."
+
+msgid "Edit the time credit"
+msgstr "Edit the time credit"
+
+msgid "Delete this time credit? The contract, tickets and tasks are kept."
+msgstr "Delete this time credit? The contract, tickets and tasks are kept."
+
+msgid "Delete the time credit"
+msgstr "Delete the time credit"
+
+msgid "No time credit in this state"
+msgstr "No time credit in this state"
+
+msgid "No time credit yet"
+msgstr "No time credit yet"
+
+msgid "Open a contract in Management > Contracts, then its Time credits tab, to add the hours or days bought by the customer."
+msgstr "Open a contract in Management > Contracts, then its Time credits tab, to add the hours or days bought by the customer."
+
+msgid "Balance"
+msgstr "Balance"
+
+msgid "Time credits of this contract"
+msgstr "Time credits of this contract"
+
+msgid "All the time credits"
+msgstr "All the time credits"
+
+msgid "A time credit counts the duration of the tasks of the tickets linked to this contract (Contracts tab of the ticket), dated in its period. Nothing is copied: changing a task duration changes the balance."
+msgstr "A time credit counts the duration of the tasks of the tickets linked to this contract (Contracts tab of the ticket), dated in its period. Nothing is copied: changing a task duration changes the balance."
+
+msgid "No time credit on this contract yet."
+msgstr "No time credit on this contract yet."
+
+msgid "Add a credit period"
+msgstr "Add a credit period"
+
+msgid "The time credits of the contracts of this ticket are ended or in an entity you cannot see."
+msgstr "The time credits of the contracts of this ticket are ended or in an entity you cannot see."
+
+msgid "Counted on this ticket"
+msgstr "Counted on this ticket"
+
+msgid "This time credit is used up: tell the manager before adding time, or plan a new credit period."
+msgstr "This time credit is used up: tell the manager before adding time, or plan a new credit period."
+
+msgid "This time credit is nearly used up."
+msgstr "This time credit is nearly used up."
+
+msgid "Time credit saved."
+msgstr "Time credit saved."
+
+msgid "Time credit deleted. The contract, tickets and tasks are kept."
+msgstr "Time credit deleted. The contract, tickets and tasks are kept."
+
+#, php-format
+msgid "%1$d time credits checked, %2$d new alerts"
+msgstr "%1$d time credits checked, %2$d new alerts"
+
+msgid "The task is no longer counted in the time credits."
+msgstr "The task is no longer counted in the time credits."
+
+msgid "The task is counted again in the time credits."
+msgstr "The task is counted again in the time credits."
+
+msgid "Hours"
+msgstr "Hours"
+
+msgid "Days"
+msgstr "Days"
+
+msgid "hours"
+msgstr "hours"
+
+msgid "days"
+msgstr "days"
+
+msgid "Exact duration of each task"
+msgstr "Exact duration of each task"
+
+#, php-format
+msgid "Each task rounded up to %d minutes"
+msgstr "Each task rounded up to %d minutes"
+
+msgid "Used up"
+msgstr "Used up"
+
+msgid "Within the credit"
+msgstr "Within the credit"
+
+msgid "Nothing consumed yet"
+msgstr "Nothing consumed yet"
+
+msgid "Upcoming"
+msgstr "Upcoming"
+
+msgid "In progress"
+msgstr "In progress"
+
+msgid "Ended"
+msgstr "Ended"
+
+msgid "Time credit used up"
+msgstr "Time credit used up"
+
+msgid "Choose the contract of the time credit."
+msgstr "Choose the contract of the time credit."
+
+msgid "Give the time credit a name."
+msgstr "Give the time credit a name."
+
+msgid "Give the number of hours or days bought, above zero."
+msgstr "Give the number of hours or days bought, above zero."
+
+msgid "Give the first and last day of the period, the last day after the first."
+msgstr "Give the first and last day of the period, the last day after the first."
+
+msgid "Ticket ID"
+msgstr "Ticket ID"
+
+msgid "Not counted because"
+msgstr "Not counted because"
+
+msgid "Compares each time credit with the duration of the tasks and sends the alerts"
+msgstr "Compares each time credit with the duration of the tasks and sends the alerts"
+
+msgid "Time credit warning threshold reached"
+msgstr "Time credit warning threshold reached"
+
+msgid "Time credit"
+msgid_plural "Time credits"
+msgstr[0] "Time credit"
+msgstr[1] "Time credits"

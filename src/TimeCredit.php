@@ -118,7 +118,10 @@ class TimeCredit extends RecordBase
         return [
             TimeCreditMath::STATUS_OVERRUN   => ['label' => __('Overrun', 'finops'), 'kind' => 'danger'],
             TimeCreditMath::STATUS_EXHAUSTED => ['label' => __('Used up', 'finops'), 'kind' => 'danger'],
-            TimeCreditMath::STATUS_WARNING   => ['label' => __('Warning threshold reached', 'finops'), 'kind' => 'warning'],
+            TimeCreditMath::STATUS_WARNING   => [
+                'label' => __('Warning threshold reached', 'finops'),
+                'kind'  => 'warning',
+            ],
             TimeCreditMath::STATUS_OK        => ['label' => __('Within the credit', 'finops'), 'kind' => 'ok'],
             TimeCreditMath::STATUS_UNUSED    => ['label' => __('Nothing consumed yet', 'finops'), 'kind' => 'neutral'],
         ];
@@ -209,7 +212,9 @@ class TimeCredit extends RecordBase
         }
         if ($creation || isset($input['hourly_rate'])) {
             $rate = str_replace([' ', ','], ['', '.'], (string) ($input['hourly_rate'] ?? ''));
-            $clean['hourly_rate'] = is_numeric($rate) ? max(0.0, min(CsvCostParser::MAX_AMOUNT, round((float) $rate, 4))) : 0.0;
+            $clean['hourly_rate'] = is_numeric($rate)
+                ? max(0.0, min(CsvCostParser::MAX_AMOUNT, round((float) $rate, 4)))
+                : 0.0;
         }
         if ($creation || isset($input['currency'])) {
             $currency = strtoupper(trim((string) ($input['currency'] ?? '')));
@@ -254,7 +259,9 @@ class TimeCredit extends RecordBase
         $begin = TimeCreditMath::date($input['begin_date'] ?? ($this->fields['begin_date'] ?? ''));
         $end = TimeCreditMath::date($input['end_date'] ?? ($this->fields['end_date'] ?? ''));
         if ($begin === null || $end === null || $end < $begin) {
-            return $this->refuse(__('Give the first and last day of the period, the last day after the first.', 'finops'));
+            return $this->refuse(
+                __('Give the first and last day of the period, the last day after the first.', 'finops')
+            );
         }
 
         return ['begin_date' => $begin, 'end_date' => $end];
@@ -289,11 +296,14 @@ class TimeCredit extends RecordBase
             $where['contracts_id'] = $contractId;
         }
         $rows = [];
-        foreach ($DB->request(['FROM' => self::getTable(), 'WHERE' => $where, 'ORDER' => ['begin_date DESC', 'id']]) as $row) {
+        $iterator = $DB->request(['FROM' => self::getTable(), 'WHERE' => $where, 'ORDER' => ['begin_date DESC', 'id']]);
+        foreach ($iterator as $row) {
             $rows[] = self::present($row, $today);
         }
         $rank = array_flip(TimeCreditMath::STATUSES);
-        $period = [TimeCreditMath::PERIOD_CURRENT => 0, TimeCreditMath::PERIOD_UPCOMING => 1, TimeCreditMath::PERIOD_ENDED => 2];
+        $period = array_flip([
+            TimeCreditMath::PERIOD_CURRENT, TimeCreditMath::PERIOD_UPCOMING, TimeCreditMath::PERIOD_ENDED,
+        ]);
         usort($rows, static fn (array $a, array $b): int => [
             $a['is_active'] ? 0 : 1, $period[$a['period_state']], $rank[$a['status']], $a['name'],
         ] <=> [
@@ -324,7 +334,8 @@ class TimeCredit extends RecordBase
         global $DB;
 
         $contracts = [];
-        foreach ($DB->request(['FROM' => Ticket_Contract::getTable(), 'WHERE' => ['tickets_id' => $ticketId]]) as $link) {
+        $links = $DB->request(['FROM' => Ticket_Contract::getTable(), 'WHERE' => ['tickets_id' => $ticketId]]);
+        foreach ($links as $link) {
             $contracts[] = (int) $link['contracts_id'];
         }
         if ($contracts === []) {
@@ -373,7 +384,10 @@ class TimeCredit extends RecordBase
                     self::getTable()            => 'contracts_id',
                 ]],
             ],
-            'WHERE'      => [Ticket_Contract::getTable() . '.tickets_id' => $ticketId, self::getTable() . '.is_active' => 1]
+            'WHERE'      => [
+                Ticket_Contract::getTable() . '.tickets_id' => $ticketId,
+                self::getTable() . '.is_active'             => 1,
+            ]
                 + TimeCreditMonitor::sessionWhere(),
         ])->current();
 
@@ -424,7 +438,10 @@ class TimeCredit extends RecordBase
         if ((int) $row['users_id'] > 0) {
             $user = new User();
             if ($user->getFromDB((int) $row['users_id'])) {
-                $manager = ['name' => $user->getFriendlyName(), 'url' => $user->canViewItem() ? $user->getLinkURL() : ''];
+                $manager = [
+                    'name' => $user->getFriendlyName(),
+                    'url'  => $user->canViewItem() ? $user->getLinkURL() : '',
+                ];
             }
         }
         $contract = null;
@@ -473,15 +490,22 @@ class TimeCredit extends RecordBase
         }
         if ($item instanceof Contract) {
             $count = $_SESSION['glpishow_count_on_tabs']
-                ? countElementsInTable(self::getTable(), ['contracts_id' => $item->getID()] + TimeCreditMonitor::sessionWhere())
+                ? countElementsInTable(
+                    self::getTable(),
+                    ['contracts_id' => $item->getID()] + TimeCreditMonitor::sessionWhere()
+                )
                 : 0;
 
-            return self::createTabEntry(self::getTypeName(Session::getPluralNumber()), $count, static::class, self::getIcon());
+            $name = self::getTypeName(Session::getPluralNumber());
+
+            return self::createTabEntry($name, $count, static::class, self::getIcon());
         }
         if ($item instanceof Ticket) {
             $count = self::countForTicket($item->getID());
 
-            return $count > 0 ? self::createTabEntry(self::getTypeName($count), $count, static::class, self::getIcon()) : '';
+            return $count > 0
+                ? self::createTabEntry(self::getTypeName($count), $count, static::class, self::getIcon())
+                : '';
         }
 
         return '';
@@ -491,7 +515,8 @@ class TimeCredit extends RecordBase
     {
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droit du
         // plugin et droit de lire le contrat ou le ticket vérifiés ici.
-        if (!Menu::canView() || !($item instanceof Contract || $item instanceof Ticket) || !$item->can($item->getID(), READ)) {
+        $supported = $item instanceof Contract || $item instanceof Ticket;
+        if (!Menu::canView() || !$supported || !$item->can($item->getID(), READ)) {
             return false;
         }
         $common = [
@@ -572,7 +597,10 @@ class TimeCredit extends RecordBase
     public static function cronInfo(string $name): array
     {
         return $name === TimeCreditMonitor::CRON_NAME
-            ? ['description' => __('Compares each time credit with the duration of the tasks and sends the alerts', 'finops')]
+            ? ['description' => __(
+                'Compares each time credit with the duration of the tasks and sends the alerts',
+                'finops'
+            )]
             : [];
     }
 

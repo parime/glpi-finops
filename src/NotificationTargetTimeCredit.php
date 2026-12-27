@@ -85,7 +85,10 @@ class NotificationTargetTimeCredit extends NotificationTarget
         $number = static fn (mixed $value): string => number_format((float) $value, 2, '.', ' ');
         $this->data['##timecredit.action##'] = TimeCreditMonitor::eventName($event);
         $this->data['##timecredit.name##'] = (string) $fields['name'];
-        $this->data['##timecredit.contract##'] = Dropdown::getDropdownName('glpi_contracts', (int) $fields['contracts_id']);
+        $this->data['##timecredit.contract##'] = Dropdown::getDropdownName(
+            'glpi_contracts',
+            (int) $fields['contracts_id']
+        );
         $this->data['##timecredit.entity##'] = Dropdown::getDropdownName('glpi_entities', (int) $fields['entities_id']);
         $this->data['##timecredit.begin##'] = (string) $fields['begin_date'];
         $this->data['##timecredit.end##'] = (string) $fields['end_date'];

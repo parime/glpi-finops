@@ -59,8 +59,11 @@ if (isset($_POST['add'])) {
 } elseif (isset($_POST['update'])) {
     Session::checkRight(Menu::RIGHTNAME, UPDATE);
     $credit->check($id, UPDATE);
-    if (isset($input['contracts_id'])) {
+    // Contrat changé seulement : le nouveau contrat doit être lisible.
+    if (isset($input['contracts_id']) && (int) $input['contracts_id'] !== (int) $credit->fields['contracts_id']) {
         $checkContract((int) $input['contracts_id']);
+    } else {
+        unset($input['contracts_id']);
     }
     if ($credit->update(['id' => $id] + $input)) {
         Session::addMessageAfterRedirect(htmlescape(__('Time credit saved.', 'finops')), false, INFO);
@@ -70,7 +73,8 @@ if (isset($_POST['add'])) {
     Session::checkRight(Menu::RIGHTNAME, PURGE);
     $credit->check($id, PURGE);
     $credit->delete(['id' => $id], true);
-    Session::addMessageAfterRedirect(htmlescape(__('Time credit deleted. The contract, tickets and tasks are kept.', 'finops')), false, INFO);
+    $message = __('Time credit deleted. The contract, tickets and tasks are kept.', 'finops');
+    Session::addMessageAfterRedirect(htmlescape($message), false, INFO);
     Html::redirect($pageUrl);
 } elseif (isset($_POST['check'])) {
     // Mêmes alertes et notifications que la tâche automatique, jamais deux fois pour un niveau.

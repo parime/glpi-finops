@@ -2729,3 +2729,288 @@ msgstr "Azure Cost Management API"
 
 msgid "Cost details of an Azure subscription (Enterprise Agreement or Microsoft Customer Agreement), read month by month from the Cost Details API with a read-only service principal."
 msgstr "Kostendetails eines Azure-Abonnements (Enterprise Agreement oder Microsoft Customer Agreement), Monat für Monat über die Cost Details API mit einem schreibgeschützten Dienstprinzipal gelesen."
+
+msgid "Time credits"
+msgstr "Zeitkontingente"
+
+#, php-format
+msgid "Remaining: %s"
+msgstr "Verbleibend: %s"
+
+msgid "No task with a duration in this period yet. The time entered in the tasks of the tickets linked to the contract is counted here."
+msgstr "Noch keine Aufgabe mit Dauer in diesem Zeitraum. Hier wird die in den Aufgaben der mit dem Vertrag verknüpften Tickets erfasste Zeit gezählt."
+
+msgid "Task category"
+msgstr "Aufgabenkategorie"
+
+msgid "Duration (hours)"
+msgstr "Dauer (Stunden)"
+
+msgid "Counted (hours)"
+msgstr "Gezählt (Stunden)"
+
+msgid "Counting"
+msgstr "Zählung"
+
+msgid "Not counted"
+msgstr "Nicht gezählt"
+
+msgid "Count it again"
+msgstr "Wieder zählen"
+
+msgid "Reason (warranty, goodwill...)"
+msgstr "Grund (Garantie, Kulanz...)"
+
+msgid "Do not count"
+msgstr "Nicht zählen"
+
+msgid "Counted"
+msgstr "Gezählt"
+
+msgid "The GLPI contract of the customer (Management > Contracts). Link the tickets to this contract to count their tasks."
+msgstr "Der GLPI-Vertrag des Kunden (Verwaltung > Verträge). Verknüpfen Sie die Tickets mit diesem Vertrag, um ihre Aufgaben zu zählen."
+
+msgid "For example \"Support 2027\". Empty: the name of the contract."
+msgstr "Zum Beispiel „Support 2027“. Leer: der Name des Vertrags."
+
+msgid "First day"
+msgstr "Erster Tag"
+
+msgid "Last day"
+msgstr "Letzter Tag"
+
+msgid "Only the tasks dated in this period are counted."
+msgstr "Nur die in diesem Zeitraum datierten Aufgaben werden gezählt."
+
+msgid "Unit"
+msgstr "Einheit"
+
+msgid "Quantity bought"
+msgstr "Gekaufte Menge"
+
+msgid "Hours or days bought for the period; half days are written 0.5."
+msgstr "Für den Zeitraum gekaufte Stunden oder Tage; ein halber Tag wird als 0.5 geschrieben."
+
+msgid "Hours in a day"
+msgstr "Stunden pro Tag"
+
+msgid "For a credit in days: number of task hours that make one day."
+msgstr "Bei einem Kontingent in Tagen: Anzahl der Aufgabenstunden, die einen Tag ergeben."
+
+msgid "Rounding"
+msgstr "Rundung"
+
+msgid "Applied to the duration of each task, never to the total."
+msgstr "Wird auf die Dauer jeder Aufgabe angewendet, nie auf die Summe."
+
+msgid "Carry over the remaining time of the previous period"
+msgstr "Restzeit des vorherigen Zeitraums übertragen"
+
+msgid "The unused time of the previous credit of the same contract is added to this one."
+msgstr "Die ungenutzte Zeit des vorherigen Kontingents desselben Vertrags wird hinzugefügt."
+
+#, php-format
+msgid "Used up threshold (%)"
+msgstr "Schwelle „aufgebraucht“ (%)"
+
+#, php-format
+msgid "The credit is reported as used up from this share (by default 100 %)."
+msgstr "Das Kontingent gilt ab diesem Anteil als aufgebraucht (standardmäßig 100 %)."
+
+msgid "Send the GLPI notification"
+msgstr "GLPI-Benachrichtigung senden"
+
+msgid "When a threshold is reached; recipients in Setup > Notifications."
+msgstr "Wenn eine Schwelle erreicht ist; Empfänger unter Einrichtung > Benachrichtigungen."
+
+msgid "Time credit manager"
+msgstr "Verantwortlicher des Kontingents"
+
+msgid "Receives the alerts (target \"Time credit manager\" of the GLPI notification)."
+msgstr "Erhält die Warnungen (Ziel „Verantwortlicher des Kontingents“ der GLPI-Benachrichtigung)."
+
+msgid "Hourly rate (optional)"
+msgstr "Stundensatz (optional)"
+
+msgid "Values the consumed time and the overrun. Leave empty to show only times."
+msgstr "Bewertet die verbrauchte Zeit und die Überschreitung. Leer lassen, um nur Zeiten anzuzeigen."
+
+msgid "Hours or days bought by a customer for a period, on a GLPI contract, and counted from the duration of the tasks of the tickets linked to that contract: balance, alerts and monthly statement."
+msgstr "Von einem Kunden für einen Zeitraum gekaufte Stunden oder Tage auf einem GLPI-Vertrag, gezählt aus der Dauer der Aufgaben der mit diesem Vertrag verknüpften Tickets: Saldo, Warnungen und Monatsauszug."
+
+msgid "Add a credit period from the Time credits tab of the contract, link the tickets of the customer to the contract, then watch the credits nearly or fully used up."
+msgstr "Fügen Sie im Reiter Zeitkontingente des Vertrags einen Zeitraum hinzu, verknüpfen Sie die Tickets des Kunden mit dem Vertrag und beobachten Sie fast oder ganz aufgebrauchte Kontingente."
+
+msgid "All"
+msgstr "Alle"
+
+msgid "To watch"
+msgstr "Zu beobachten"
+
+msgid "Overrun"
+msgstr "Überschritten"
+
+msgid "New time credit"
+msgstr "Neues Zeitkontingent"
+
+msgid "Compares every time credit with the duration of the tasks and sends the alerts not sent yet."
+msgstr "Vergleicht jedes Zeitkontingent mit der Dauer der Aufgaben und sendet die noch nicht gesendeten Warnungen."
+
+#, php-format
+msgid "%s hours a day"
+msgstr "%s Stunden pro Tag"
+
+msgid "Carried over"
+msgstr "Übertragen"
+
+msgid "Value of the consumed time"
+msgstr "Wert der verbrauchten Zeit"
+
+msgid "Value of the overrun"
+msgstr "Wert der Überschreitung"
+
+msgid "Statement"
+msgstr "Auszug"
+
+msgid "Whole period"
+msgstr "Gesamter Zeitraum"
+
+#, php-format
+msgid "Total counted: %s hours"
+msgstr "Insgesamt gezählt: %s Stunden"
+
+msgid "No alert sent yet for this time credit."
+msgstr "Für dieses Kontingent wurde noch keine Warnung gesendet."
+
+msgid "Edit the time credit"
+msgstr "Kontingent bearbeiten"
+
+msgid "Delete this time credit? The contract, tickets and tasks are kept."
+msgstr "Dieses Kontingent löschen? Vertrag, Tickets und Aufgaben bleiben erhalten."
+
+msgid "Delete the time credit"
+msgstr "Kontingent löschen"
+
+msgid "No time credit in this state"
+msgstr "Kein Kontingent in diesem Zustand"
+
+msgid "No time credit yet"
+msgstr "Noch kein Zeitkontingent"
+
+msgid "Open a contract in Management > Contracts, then its Time credits tab, to add the hours or days bought by the customer."
+msgstr "Öffnen Sie einen Vertrag unter Verwaltung > Verträge und dann den Reiter Zeitkontingente, um die vom Kunden gekauften Stunden oder Tage hinzuzufügen."
+
+msgid "Balance"
+msgstr "Saldo"
+
+msgid "Time credits of this contract"
+msgstr "Zeitkontingente dieses Vertrags"
+
+msgid "All the time credits"
+msgstr "Alle Zeitkontingente"
+
+msgid "A time credit counts the duration of the tasks of the tickets linked to this contract (Contracts tab of the ticket), dated in its period. Nothing is copied: changing a task duration changes the balance."
+msgstr "Ein Zeitkontingent zählt die Dauer der Aufgaben der mit diesem Vertrag verknüpften Tickets (Reiter Verträge des Tickets), die in seinem Zeitraum datiert sind. Nichts wird kopiert: Eine geänderte Aufgabendauer ändert den Saldo."
+
+msgid "No time credit on this contract yet."
+msgstr "Noch kein Zeitkontingent für diesen Vertrag."
+
+msgid "Add a credit period"
+msgstr "Zeitraum hinzufügen"
+
+msgid "The time credits of the contracts of this ticket are ended or in an entity you cannot see."
+msgstr "Die Kontingente der Verträge dieses Tickets sind beendet oder in einer Entität, die Sie nicht sehen."
+
+msgid "Counted on this ticket"
+msgstr "Für dieses Ticket gezählt"
+
+msgid "This time credit is used up: tell the manager before adding time, or plan a new credit period."
+msgstr "Dieses Kontingent ist aufgebraucht: Informieren Sie den Verantwortlichen, bevor Sie Zeit hinzufügen, oder planen Sie einen neuen Zeitraum."
+
+msgid "This time credit is nearly used up."
+msgstr "Dieses Kontingent ist fast aufgebraucht."
+
+msgid "Time credit saved."
+msgstr "Zeitkontingent gespeichert."
+
+msgid "Time credit deleted. The contract, tickets and tasks are kept."
+msgstr "Zeitkontingent gelöscht. Vertrag, Tickets und Aufgaben bleiben erhalten."
+
+#, php-format
+msgid "%1$d time credits checked, %2$d new alerts"
+msgstr "%1$d Zeitkontingente geprüft, %2$d neue Warnungen"
+
+msgid "The task is no longer counted in the time credits."
+msgstr "Die Aufgabe wird in den Zeitkontingenten nicht mehr gezählt."
+
+msgid "The task is counted again in the time credits."
+msgstr "Die Aufgabe wird in den Zeitkontingenten wieder gezählt."
+
+msgid "Hours"
+msgstr "Stunden"
+
+msgid "Days"
+msgstr "Tage"
+
+msgid "hours"
+msgstr "Stunden"
+
+msgid "days"
+msgstr "Tage"
+
+msgid "Exact duration of each task"
+msgstr "Genaue Dauer jeder Aufgabe"
+
+#, php-format
+msgid "Each task rounded up to %d minutes"
+msgstr "Jede Aufgabe auf %d Minuten aufgerundet"
+
+msgid "Used up"
+msgstr "Aufgebraucht"
+
+msgid "Within the credit"
+msgstr "Im Kontingent"
+
+msgid "Nothing consumed yet"
+msgstr "Noch nichts verbraucht"
+
+msgid "Upcoming"
+msgstr "Bevorstehend"
+
+msgid "In progress"
+msgstr "Laufend"
+
+msgid "Ended"
+msgstr "Beendet"
+
+msgid "Time credit used up"
+msgstr "Zeitkontingent aufgebraucht"
+
+msgid "Choose the contract of the time credit."
+msgstr "Wählen Sie den Vertrag des Zeitkontingents."
+
+msgid "Give the time credit a name."
+msgstr "Geben Sie dem Zeitkontingent einen Namen."
+
+msgid "Give the number of hours or days bought, above zero."
+msgstr "Geben Sie die Anzahl der gekauften Stunden oder Tage an, größer als null."
+
+msgid "Give the first and last day of the period, the last day after the first."
+msgstr "Geben Sie den ersten und letzten Tag des Zeitraums an, den letzten nach dem ersten."
+
+msgid "Ticket ID"
+msgstr "Ticket-ID"
+
+msgid "Not counted because"
+msgstr "Nicht gezählt, weil"
+
+msgid "Compares each time credit with the duration of the tasks and sends the alerts"
+msgstr "Vergleicht jedes Zeitkontingent mit der Dauer der Aufgaben und sendet die Warnungen"
+
+msgid "Time credit warning threshold reached"
+msgstr "Warnschwelle des Zeitkontingents erreicht"
+
+msgid "Time credit"
+msgid_plural "Time credits"
+msgstr[0] "Zeitkontingent"
+msgstr[1] "Zeitkontingente"

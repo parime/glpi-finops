@@ -247,10 +247,11 @@ final class TimeCreditMonitor
                 'plugin_finops_timecredits_id' => $id,
             ] + ($evaluation['levels'] === [] ? [] : ['NOT' => ['level' => $evaluation['levels']]]));
             foreach ($evaluation['levels'] as $level) {
-                if (countElementsInTable(TimeCreditTables::ALERTS, [
+                $known = countElementsInTable(TimeCreditTables::ALERTS, [
                     'plugin_finops_timecredits_id' => $id,
                     'level'                        => $level,
-                ]) > 0) {
+                ]);
+                if ($known > 0) {
                     continue;
                 }
                 $DB->insert(TimeCreditTables::ALERTS, [
