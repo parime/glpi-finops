@@ -44,6 +44,8 @@ final class Installer
             $migration
         );
         $migration->executeMigration();
+        // Tâches automatiques (src/Install/CronTasks.php ; une tâche présente garde ses réglages).
+        CronTasks::register();
 
         // Une seule fois : addProfileRights() insère sans vérifier, et chaque mise à jour repasse ici.
         if (countElementsInTable('glpi_profilerights', ['name' => Menu::RIGHTNAME]) === 0) {

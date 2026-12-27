@@ -58,12 +58,9 @@ final class AnomalyTables implements FeatureTables
             ) {$options}");
         }
 
-        // Tâche automatique quotidienne, et notification créée une seule fois : l'administrateur règle
-        // ensuite le modèle et les destinataires dans Configuration > Notifications.
-        CronTask::register(CostAnomaly::class, CostAnomaly::CRON_NAME, DAY_TIMESTAMP, [
-            'comment' => 'Detects the sudden cost increases in the imported daily costs',
-            'mode'    => CronTask::MODE_INTERNAL,
-        ]);
+        // Notification créée une seule fois : l'administrateur règle ensuite le modèle et les
+        // destinataires dans Configuration > Notifications. Tâche automatique quotidienne : déclarée
+        // dans CronTasks, enregistrée par hook.php après l'installation.
         self::seedNotification();
     }
 
