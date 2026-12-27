@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Tests\Unit;
@@ -82,10 +81,12 @@ final class CostDetailsReaderTest extends TestCase
             fn () => $this->client(new Fake(), 'wrong~Secret-0000000001')->token()
         ));
         $this->assertSame(AzureException::R_DENIED, $this->reason(
-            fn () => $this->client(new Fake(), Fake::SECRET, Fake::DENIED_SUBSCRIPTION)->generate('2026-09-01', '2026-09-30', 'ActualCost')
+            fn () => $this->client(new Fake(), Fake::SECRET, Fake::DENIED_SUBSCRIPTION)
+                ->generate('2026-09-01', '2026-09-30', 'ActualCost')
         ));
         $this->assertSame(AzureException::R_SCOPE, $this->reason(
-            fn () => $this->client(new Fake(), Fake::SECRET, 'cccc2c2c-dd3d-ee4e-ff5f-000000000000')->generate('2026-09-01', '2026-09-30', 'ActualCost')
+            fn () => $this->client(new Fake(), Fake::SECRET, 'cccc2c2c-dd3d-ee4e-ff5f-000000000000')
+                ->generate('2026-09-01', '2026-09-30', 'ActualCost')
         ));
         $this->assertSame(AzureException::R_KEYS, $this->reason(
             fn () => new CostDetailsClient(new Fake(), Fake::TENANT, 'not-a-guid', Fake::SECRET, Fake::SUBSCRIPTION, 5)
@@ -171,7 +172,8 @@ final class CostDetailsReaderTest extends TestCase
         $this->assertSame('2026-10', $second['pending']['month'] ?? '');
         $posts = array_filter(
             array_slice($fake->requests, $before),
-            static fn (array $r): bool => $r['method'] === 'POST' && str_contains($r['url'], 'generateCostDetailsReport')
+            static fn (array $r): bool => $r['method'] === 'POST'
+                && str_contains($r['url'], 'generateCostDetailsReport')
         );
         $this->assertCount(1, $posts);
     }
@@ -206,8 +208,12 @@ final class CostDetailsReaderTest extends TestCase
         ));
         $this->assertFalse(CostDetailsClient::isBlobUrl('https://evil.example/x.csv'));
         $this->assertFalse(CostDetailsClient::isBlobUrl('http://ccmreportstorageeastus.blob.core.windows.net/a'));
-        $this->assertFalse(CostDetailsClient::isOperationUrl('https://management.azure.com:8443/providers/Microsoft.CostManagement/x'));
-        $this->assertTrue(CostDetailsClient::isBlobUrl('https://ccmreportstorageeastus.blob.core.windows.net/armreports/a?sig=b'));
+        $this->assertFalse(
+            CostDetailsClient::isOperationUrl('https://management.azure.com:8443/providers/Microsoft.CostManagement/x')
+        );
+        $this->assertTrue(
+            CostDetailsClient::isBlobUrl('https://ccmreportstorageeastus.blob.core.windows.net/armreports/a?sig=b')
+        );
         foreach ($fake->requests as $request) {
             $this->assertStringNotContainsString('evil.example', $request['url']);
         }
@@ -226,7 +232,10 @@ final class CostDetailsReaderTest extends TestCase
         $dates = ['09/01/2026', '09/12/2026'];
         $this->assertNull(AzureCostFormat::dateOrder($dates));
         $this->assertSame(AzureCostFormat::ORDER_MDY, AzureCostFormat::dateOrder($dates, '2026-09'));
-        $this->assertSame(AzureCostFormat::ORDER_DMY, AzureCostFormat::dateOrder(['01/09/2026', '12/09/2026'], '2026-09'));
+        $this->assertSame(
+            AzureCostFormat::ORDER_DMY,
+            AzureCostFormat::dateOrder(['01/09/2026', '12/09/2026'], '2026-09')
+        );
         $this->assertNull(AzureCostFormat::dateOrder($dates, '2026-11'));
         $this->assertSame(AzureCostFormat::ORDER_DMY, AzureCostFormat::dateOrder(['13/09/2026'], '2026-09'));
     }

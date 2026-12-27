@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Tests\Fake;
@@ -104,7 +103,8 @@ final class FakeAzureCostManagement implements AzureTransport
         if (($query['api-version'] ?? '') === '') {
             return self::error(400, 'MissingApiVersionParameter');
         }
-        if (preg_match('#^/subscriptions/([0-9a-f-]{36})/providers/Microsoft\.CostManagement/(.+)$#', $path, $m) !== 1) {
+        $pattern = '#^/subscriptions/([0-9a-f-]{36})/providers/Microsoft\.CostManagement/(.+)$#';
+        if (preg_match($pattern, $path, $m) !== 1) {
             return self::error(404, 'NotFound');
         }
         if ($m[1] === self::DENIED_SUBSCRIPTION) {
@@ -136,7 +136,10 @@ final class FakeAzureCostManagement implements AzureTransport
         if ($path !== '/' . self::TENANT . '/oauth2/v2.0/token') {
             return self::tokenError('invalid_request', 90002);
         }
-        if (($form['grant_type'] ?? '') !== 'client_credentials' || ($form['scope'] ?? '') !== 'https://management.azure.com//.default') {
+        if (
+            ($form['grant_type'] ?? '') !== 'client_credentials'
+            || ($form['scope'] ?? '') !== 'https://management.azure.com//.default'
+        ) {
             return self::tokenError('invalid_scope', 70011);
         }
         if (($form['client_id'] ?? '') !== self::CLIENT_ID) {
@@ -195,7 +198,8 @@ final class FakeAzureCostManagement implements AzureTransport
         $month = $this->operations[$id]['month'];
         $status = $month === self::EMPTY_MONTH ? 'NoDataFound' : $this->status;
         $answer = [
-            'id'     => '/subscriptions/' . self::SUBSCRIPTION . '/providers/Microsoft.CostManagement/costDetailsOperationResults/' . $id,
+            'id'     => '/subscriptions/' . self::SUBSCRIPTION
+                . '/providers/Microsoft.CostManagement/costDetailsOperationResults/' . $id,
             'name'   => $id,
             'status' => $status,
         ];
@@ -203,7 +207,8 @@ final class FakeAzureCostManagement implements AzureTransport
             $blobs = [];
             foreach ([1, 2] as $part) {
                 $blobs[] = [
-                    'blobLink'  => 'https://ccmreportstorageeastus.blob.core.windows.net/armreports/00000/' . $id . '-' . $part . '?sv=2020-05-31&sr=b&sig=abcd',
+                    'blobLink'  => 'https://ccmreportstorageeastus.blob.core.windows.net/armreports/00000/'
+                        . $id . '-' . $part . '?sv=2020-05-31&sr=b&sig=abcd',
                     'byteCount' => strlen($this->csv($month, $part)),
                 ];
             }
@@ -235,7 +240,9 @@ final class FakeAzureCostManagement implements AzureTransport
             return [404, [], 'BlobNotFound'];
         }
 
-        return [200, ['content-type' => 'text/csv'], substr($this->csv($this->operations[$m[1]]['month'], (int) $m[2]), 0, $maxBytes + 1)];
+        $csv = $this->csv($this->operations[$m[1]]['month'], (int) $m[2]);
+
+        return [200, ['content-type' => 'text/csv'], substr($csv, 0, $maxBytes + 1)];
     }
 
     /** Partie de rapport (colonnes Microsoft Customer Agreement de la documentation). */
@@ -252,7 +259,9 @@ final class FakeAzureCostManagement implements AzureTransport
                 : sprintf('%s-%02d', $month, $day);
             foreach (self::SERVICES as $service => $cost) {
                 $resource = '/subscriptions/' . self::SUBSCRIPTION . '/resourceGroups/rg-finops/providers/'
-                    . ($service === 'Storage' ? 'Microsoft.Storage/storageAccounts/stfinops' : 'Microsoft.Compute/virtualMachines/vm-finops');
+                    . ($service === 'Storage'
+                        ? 'Microsoft.Storage/storageAccounts/stfinops'
+                        : 'Microsoft.Compute/virtualMachines/vm-finops');
                 $lines[] = implode(',', [
                     '12345678', 'AAAA-BBBB-CCC-DDD', 'EEEE-FFFF-GGG-HHH', self::SUBSCRIPTION, 'finops-test-azure',
                     $date, $service, $service . ' product', $resource, 'Usage', 'OnDemand', $cost, 'EUR',

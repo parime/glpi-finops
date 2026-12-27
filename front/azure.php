@@ -63,7 +63,11 @@ if (isset($_POST['add'])) {
     $subscription->check($id, UPDATE);
     $result = $subscription->testConnection();
     if ($result['ok']) {
-        $message = __('Connection to Azure Cost Management works: the service principal may read the costs of the subscription.', 'finops');
+        $message = __(
+            'Connection to Azure Cost Management works: the service principal may read the costs of the '
+            . 'subscription.',
+            'finops'
+        );
         Session::addMessageAfterRedirect(htmlescape($message), false, INFO);
     } else {
         $message = sprintf(__('Connection to Azure Cost Management failed: %s', 'finops'), $result['message']);
@@ -81,7 +85,11 @@ if (isset($_POST['add'])) {
                 Html::convDateTime($result['pending_after'])
             )
             : sprintf(
-                __('Azure read: nothing new to ask for, no call made. A month is read once it has been over for %d days.', 'finops'),
+                __(
+                    'Azure read: nothing new to ask for, no call made. A month is read once it has been over '
+                    . 'for %d days.',
+                    'finops'
+                ),
                 AzureSubscription::SETTLE_DAYS
             );
         Session::addMessageAfterRedirect(htmlescape($message), false, INFO);

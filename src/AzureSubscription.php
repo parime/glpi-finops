@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 declare(strict_types=1);
 
 namespace GlpiPlugin\Finops;
@@ -147,7 +146,8 @@ class AzureSubscription extends RecordBase
         // repart du début de la période, et un rapport en préparation est abandonné.
         $changed = false;
         foreach (['months', 'subscription_id', 'tenant_id', 'client_id'] as $field) {
-            $changed = $changed || (isset($input[$field]) && (string) $input[$field] !== (string) ($this->fields[$field] ?? ''));
+            $changed = $changed
+                || (isset($input[$field]) && (string) $input[$field] !== (string) ($this->fields[$field] ?? ''));
         }
         if ($changed || isset($input['client_secret'])) {
             $input['read_until'] = null;
@@ -177,9 +177,21 @@ class AzureSubscription extends RecordBase
             }
         }
         $identifiers = [
-            'tenant_id'       => [CostDetailsClient::TENANT_PATTERN, __('The tenant ID is a GUID or a domain name, for example contoso.onmicrosoft.com.', 'finops')],
-            'client_id'       => [CostDetailsClient::GUID_PATTERN, __('The application (client) ID is a GUID, for example 00000000-0000-0000-0000-000000000000.', 'finops')],
-            'subscription_id' => [CostDetailsClient::GUID_PATTERN, __('The subscription ID is a GUID, for example 00000000-0000-0000-0000-000000000000.', 'finops')],
+            'tenant_id'       => [
+                CostDetailsClient::TENANT_PATTERN,
+                __('The tenant ID is a GUID or a domain name, for example contoso.onmicrosoft.com.', 'finops'),
+            ],
+            'client_id'       => [
+                CostDetailsClient::GUID_PATTERN,
+                __(
+                    'The application (client) ID is a GUID, for example 00000000-0000-0000-0000-000000000000.',
+                    'finops'
+                ),
+            ],
+            'subscription_id' => [
+                CostDetailsClient::GUID_PATTERN,
+                __('The subscription ID is a GUID, for example 00000000-0000-0000-0000-000000000000.', 'finops'),
+            ],
         ];
         foreach ($identifiers as $field => [$pattern, $message]) {
             if (!$creation && !isset($input[$field])) {
@@ -193,7 +205,9 @@ class AzureSubscription extends RecordBase
         }
         if ($creation || isset($input['metric'])) {
             $metric = (string) ($input['metric'] ?? CostDetailsClient::METRIC_ACTUAL);
-            $clean['metric'] = in_array($metric, CostDetailsClient::METRICS, true) ? $metric : CostDetailsClient::METRIC_ACTUAL;
+            $clean['metric'] = in_array($metric, CostDetailsClient::METRICS, true)
+                ? $metric
+                : CostDetailsClient::METRIC_ACTUAL;
         }
         if ($creation || isset($input['months'])) {
             $clean['months'] = max(self::MIN_MONTHS, min(self::MAX_MONTHS, (int) ($input['months'] ?? 3)));
@@ -484,7 +498,10 @@ class AzureSubscription extends RecordBase
     public static function cronInfo(string $name): array
     {
         return $name === self::CRON_NAME
-            ? ['description' => __('Reads the Azure costs (Cost Details API) of the subscriptions marked for it', 'finops')]
+            ? ['description' => __(
+                'Reads the Azure costs (Cost Details API) of the subscriptions marked for it',
+                'finops'
+            )]
             : [];
     }
 
@@ -500,7 +517,11 @@ class AzureSubscription extends RecordBase
         $today = gmdate('Y-m-d');
         $read = 0;
         $created = 0;
-        $iterator = $DB->request(['FROM' => AzureTables::SUBSCRIPTIONS, 'WHERE' => ['is_scheduled' => 1], 'ORDER' => 'id']);
+        $iterator = $DB->request([
+            'FROM'  => AzureTables::SUBSCRIPTIONS,
+            'WHERE' => ['is_scheduled' => 1],
+            'ORDER' => 'id',
+        ]);
         foreach ($iterator as $row) {
             $subscription = new self();
             if (!$subscription->getFromDB((int) $row['id'])) {

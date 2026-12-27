@@ -345,8 +345,8 @@ final class DashboardCards
     }
 
     /**
-     * Comptes AWS, abonnements Azure, comptes OVHcloud et Sangfor des entités de la session dont la dernière lecture a échoué. Le
-     * lien vers leur réglage n'est donné qu'à qui peut les modifier.
+     * Comptes AWS, abonnements Azure, comptes OVHcloud et Sangfor des entités de la session dont la
+     * dernière lecture a échoué. Le lien vers leur réglage n'est donné qu'à qui peut les modifier.
      *
      * @param array<string, mixed> $params
      * @return array<string, mixed>
@@ -357,7 +357,8 @@ final class DashboardCards
             return [];
         }
         $count = 0;
-        foreach ([AwsTables::ACCOUNTS, AzureTables::SUBSCRIPTIONS, OvhTables::ACCOUNTS, SangforTables::ACCOUNTS] as $table) {
+        $tables = [AwsTables::ACCOUNTS, AzureTables::SUBSCRIPTIONS, OvhTables::ACCOUNTS, SangforTables::ACCOUNTS];
+        foreach ($tables as $table) {
             $count += countElementsInTable(
                 $table,
                 self::entityWhere($table) + ['last_status' => OvhAccount::STATUS_ERROR]

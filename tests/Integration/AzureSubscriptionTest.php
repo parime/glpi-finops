@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Tests\Integration;
@@ -86,8 +85,12 @@ final class AzureSubscriptionTest extends TestCase
     /**
      * @return array<string, mixed>
      */
-    private function read(AzureSubscription $subscription, Fake $fake, string $today = self::TODAY, int $wait = 600): array
-    {
+    private function read(
+        AzureSubscription $subscription,
+        Fake $fake,
+        string $today = self::TODAY,
+        int $wait = 600
+    ): array {
         return $subscription->readCosts($fake, $today, static function (int $seconds): void {
         }, $wait);
     }
@@ -199,7 +202,8 @@ final class AzureSubscriptionTest extends TestCase
         $subscription->getFromDB($subscription->getID());
         $this->assertSame(AzureSubscription::STATUS_PENDING, $subscription->fields['last_status']);
         $this->assertSame('2026-10', $subscription->fields['pending_month']);
-        $this->assertStringStartsWith('https://management.azure.com/', (string) $subscription->fields['pending_location']);
+        $location = (string) $subscription->fields['pending_location'];
+        $this->assertStringStartsWith('https://management.azure.com/', $location);
 
         // Avant l'heure indiquée par Azure : aucun appel.
         $calls = count($fake->requests);
@@ -210,7 +214,11 @@ final class AzureSubscriptionTest extends TestCase
 
         // Après l'attente : suivi de l'adresse gardée, rapport prêt, sans nouvelle demande.
         global $DB;
-        $DB->update(AzureTables::SUBSCRIPTIONS, ['pending_after' => '2026-01-01 00:00:00'], ['id' => $subscription->getID()]);
+        $DB->update(
+            AzureTables::SUBSCRIPTIONS,
+            ['pending_after' => '2026-01-01 00:00:00'],
+            ['id' => $subscription->getID()]
+        );
         $subscription->getFromDB($subscription->getID());
         $fake->pollsBeforeReady = 0;
         $done = $this->read($subscription, $fake, self::TODAY, 10);
@@ -255,7 +263,10 @@ final class AzureSubscriptionTest extends TestCase
         $body = json_decode($fake->requests[1]['body'], true);
         $this->assertSame(['start' => '2026-11-09', 'end' => '2026-11-09'], $body['timePeriod']);
 
-        $this->assertTrue($subscription->update(['id' => $subscription->getID(), 'client_secret' => 'wrong~Secret-0000000001']));
+        $this->assertTrue($subscription->update([
+            'id'            => $subscription->getID(),
+            'client_secret' => 'wrong~Secret-0000000001',
+        ]));
         $subscription->getFromDB($subscription->getID());
         $result = $subscription->testConnection(new Fake(), self::TODAY);
         $this->assertFalse($result['ok']);

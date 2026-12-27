@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Azure;
@@ -29,7 +28,8 @@ use GlpiPlugin\Finops\Import\CsvCostParser;
  * exportés et pour l'API :
  * https://learn.microsoft.com/en-us/azure/cost-management-billing/automate/understand-usage-details-fields).
  *
- * Déroulé, d'après https://learn.microsoft.com/en-us/azure/cost-management-billing/automate/get-small-usage-datasets-on-demand :
+ * Déroulé, d'après
+ * https://learn.microsoft.com/en-us/azure/cost-management-billing/automate/get-small-usage-datasets-on-demand :
  * - un rapport couvre un mois au plus, et 13 mois d'historique au plus : un appel par mois, du
  *   premier au dernier jour (exemple « 2025-07-01 » à « 2025-07-31 » de la documentation) ;
  * - mode asynchrone : la demande répond 202 avec Location et Retry-After ; le suivi attend la durée
@@ -158,7 +158,10 @@ final class CostDetailsReader
         if ($status !== 'Completed' || !is_array($manifest)) {
             throw new AzureException(AzureException::R_RESPONSE, 'status');
         }
-        if (strcasecmp((string) ($manifest['dataFormat'] ?? 'Csv'), 'Csv') !== 0 || ($manifest['compressData'] ?? false) !== false) {
+        if (
+            strcasecmp((string) ($manifest['dataFormat'] ?? 'Csv'), 'Csv') !== 0
+            || ($manifest['compressData'] ?? false) !== false
+        ) {
             throw new AzureException(AzureException::R_RESPONSE, 'manifest');
         }
         $blobs = $manifest['blobs'] ?? [];
@@ -189,8 +192,9 @@ final class CostDetailsReader
                 continue;
             }
             if ($parsed['fatal'] !== null) {
+                $tooLarge = $parsed['fatal'] === CsvCostParser::E_TOO_LARGE;
                 throw new AzureException(
-                    $parsed['fatal'] === CsvCostParser::E_TOO_LARGE ? AzureException::R_TOO_LARGE : AzureException::R_RESPONSE,
+                    $tooLarge ? AzureException::R_TOO_LARGE : AzureException::R_RESPONSE,
                     'csv ' . $parsed['fatal']
                 );
             }

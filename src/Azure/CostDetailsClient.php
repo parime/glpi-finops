@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Azure;
@@ -177,7 +176,10 @@ final class CostDetailsClient
         }
         [$status, , $content] = $this->call('GET', $blobLink, [], '', $maxBytes);
         if ($status !== 200) {
-            throw new AzureException($status >= 500 ? AzureException::R_SERVER : AzureException::R_RESPONSE, 'blob HTTP ' . $status);
+            throw new AzureException(
+                $status >= 500 ? AzureException::R_SERVER : AzureException::R_RESPONSE,
+                'blob HTTP ' . $status
+            );
         }
         if (strlen($content) > $maxBytes) {
             throw new AzureException(AzureException::R_TOO_LARGE);
@@ -242,7 +244,8 @@ final class CostDetailsClient
         $decoded = self::decode($answer);
         if ($status !== 200) {
             $error = $decoded['error'] ?? null;
-            throw AzureException::fromApi($status, AzureException::code(is_array($error) ? ($error['code'] ?? null) : null));
+            $code = AzureException::code(is_array($error) ? ($error['code'] ?? null) : null);
+            throw AzureException::fromApi($status, $code);
         }
         if ($decoded === []) {
             throw new AzureException(AzureException::R_RESPONSE, 'HTTP 200');

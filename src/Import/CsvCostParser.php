@@ -320,7 +320,10 @@ final class CsvCostParser
         rewind($stream);
         fgetcsv($stream, null, $delimiter, '"', '');
 
-        return [AzureCostFormat::dateOrder($dates, $month), count($variants) === 1 ? (string) array_key_first($variants) : ''];
+        return [
+            AzureCostFormat::dateOrder($dates, $month),
+            count($variants) === 1 ? (string) array_key_first($variants) : '',
+        ];
     }
 
     /**
