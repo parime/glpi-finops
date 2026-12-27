@@ -51,7 +51,11 @@ final class BackupFileTest extends TestCase
     private function sample(string $name = 'manual-20260101-120000.jsonl.gz'): string
     {
         $file = BackupFile::create($this->dir, $name, self::KEY, ['plugin' => 'finops', 'version' => '1.0.0']);
-        $file->write(['type' => 'row', 'table' => 'glpi_plugin_finops_items', 'values' => ['id' => 1, 'name' => 'Ada']]);
+        $file->write([
+            'type'   => 'row',
+            'table'  => 'glpi_plugin_finops_items',
+            'values' => ['id' => 1, 'name' => 'Ada'],
+        ]);
         $file->write(['type' => 'config', 'context' => 'plugin:finops', 'name' => 'label', 'value' => "deux\nlignes"]);
 
         return $file->close();

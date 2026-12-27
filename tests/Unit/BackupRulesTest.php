@@ -61,7 +61,8 @@ final class BackupRulesTest extends TestCase
 
     public function testPathAcceptsOnlyAFileNameOfTheDirectory(): void
     {
-        $this->assertSame('/backups/manual-20260101-120000.jsonl.gz', self::backup()->path('manual-20260101-120000.jsonl.gz'));
+        $name = 'manual-20260101-120000.jsonl.gz';
+        $this->assertSame('/backups/' . $name, self::backup()->path($name));
 
         $this->expectException(BackupException::class);
         self::backup()->path('../config/glpicrypt.key');
@@ -95,9 +96,15 @@ final class BackupRulesTest extends TestCase
     {
         $time = (int) mktime(13, 14, 15, 2, 3, 2026);
 
-        $this->assertSame('pre-update-1.2.0-beta.jsonl.gz', Backup::fileName(Backup::REASON_PRE_UPDATE, '1.2.0-BETA', $time));
+        $this->assertSame(
+            'pre-update-1.2.0-beta.jsonl.gz',
+            Backup::fileName(Backup::REASON_PRE_UPDATE, '1.2.0-BETA', $time),
+        );
         $this->assertSame('pre-update-1.2.0-x.jsonl.gz', Backup::fileName(Backup::REASON_PRE_UPDATE, '1.2.0/x', $time));
-        $this->assertSame('uninstall-20260203-131415.jsonl.gz', Backup::fileName(Backup::REASON_UNINSTALL, '1.2.0', $time));
+        $this->assertSame(
+            'uninstall-20260203-131415.jsonl.gz',
+            Backup::fileName(Backup::REASON_UNINSTALL, '1.2.0', $time),
+        );
         $this->assertSame('manual-20260203-131415.jsonl.gz', Backup::fileName(Backup::REASON_MANUAL, '1.2.0', $time));
     }
 

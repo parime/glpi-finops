@@ -31,7 +31,6 @@ use GlpiPlugin\Finops\Install\Backup;
 use GlpiPlugin\Finops\Install\BackupException;
 use GlpiPlugin\Finops\Install\BackupFile;
 use GlpiPlugin\Finops\Install\BackupRestore;
-use GlpiPlugin\Finops\Install\Installer;
 use GlpiPlugin\Finops\Menu;
 use PHPUnit\Framework\TestCase;
 use Plugin;
@@ -54,6 +53,9 @@ final class BackupTest extends TestCase
     private const TABLE   = 'glpi_plugin_finops_backuptests';
     private const CONTEXT = 'plugin:finops';
     private const KEY     = 'integration-test-signing-key';
+
+    /** Tâches automatiques du plugin (classes de l'espace de noms du plugin). */
+    private const CRON_CRITERIA = ['itemtype' => ['LIKE', 'GlpiPlugin\\\\Finops\\\\%']];
 
     private string $dir;
 
@@ -117,7 +119,12 @@ final class BackupTest extends TestCase
         global $DB;
 
         $glpikey = new GLPIKey();
-        $DB->insert(self::TABLE, ['name' => 'Ada Example', 'password' => $glpikey->encrypt('S3cret-pass'), 'api_token' => 'valeur-en-clair', 'payload' => "\xff\x00bin"]);
+        $DB->insert(self::TABLE, [
+            'name'      => 'Ada Example',
+            'password'  => $glpikey->encrypt('S3cret-pass'),
+            'api_token' => 'valeur-en-clair',
+            'payload'   => "\xff\x00bin",
+        ]);
         $DB->insert(self::TABLE, ['name' => 'Eve Example', 'password' => null, 'api_token' => null, 'payload' => null]);
         Config::setConfigurationValues(self::CONTEXT, [
             'example_label' => 'Atelier fictif',
@@ -266,7 +273,11 @@ final class BackupTest extends TestCase
                 ['type' => 'unknown'],
             ] as $i => $record
         ) {
-            $file = BackupFile::create($this->dir, "manual-forged-$i.jsonl.gz", self::KEY, ['plugin' => 'finops', 'version' => PLUGIN_FINOPS_VERSION, 'reason' => 'manual']);
+            $file = BackupFile::create($this->dir, "manual-forged-$i.jsonl.gz", self::KEY, [
+                'plugin'  => 'finops',
+                'version' => PLUGIN_FINOPS_VERSION,
+                'reason'  => 'manual',
+            ]);
             $file->write($record);
             $file->close();
             $this->assertBackupRefused(fn () => $restore->plan("manual-forged-$i.jsonl.gz"));
@@ -276,7 +287,15 @@ final class BackupTest extends TestCase
         $other->close();
         $this->assertBackupRefused(fn () => $restore->plan('manual-other.jsonl.gz'));
 
-        $signedElsewhere = new Backup('finops', PLUGIN_FINOPS_VERSION, [self::TABLE], [self::CONTEXT], [], $this->dir, 'other-instance-key');
+        $signedElsewhere = new Backup(
+            'finops',
+            PLUGIN_FINOPS_VERSION,
+            [self::TABLE],
+            [self::CONTEXT],
+            [],
+            $this->dir,
+            'other-instance-key',
+        );
         $this->assertBackupRefused(fn () => (new BackupRestore($signedElsewhere))->plan($newer));
         $this->assertBackupRefused(fn () => $restore->plan('../../config/glpicrypt.key'));
         $this->assertSame('Ada Example', self::rows()[0]['name']);
@@ -331,7 +350,11 @@ final class BackupTest extends TestCase
             $this->markTestSkipped('root ignores directory permissions');
         }
         // Réglages réels des tâches automatiques du plugin, remis à la fin tels quels.
-        $crons = iterator_to_array($DB->request(['FROM' => 'glpi_crontasks', 'WHERE' => ['itemtype' => ['LIKE', addcslashes('GlpiPlugin\\Finops\\', '\\') . '%']]]));
+        $crons = iterator_to_array($DB->request([
+            'FROM'  => 'glpi_crontasks',
+            'WHERE' => self::CRON_CRITERIA,
+            'ORDER' => 'name',
+        ]));
         require_once dirname(__DIR__, 2) . '/hook.php';
         Config::setConfigurationValues(self::CONTEXT, ['example_label' => 'Atelier fictif']);
         $backup = Backup::forPlugin();
@@ -364,7 +387,14 @@ final class BackupTest extends TestCase
                 $this->assertSame('Atelier fictif', Config::getConfigurationValues(self::CONTEXT)['example_label']);
                 $this->assertGreaterThan(0, countElementsInTable('glpi_profilerights', ['name' => Menu::RIGHTNAME]));
                 // Tâches automatiques retirées par le cœur avant l'appel : réenregistrées.
-                $this->assertSame(count($crons), countElementsInTable('glpi_crontasks', ['id' => self::cronIds(), 'name' => array_column($crons, 'name')]));
+                $this->assertSame(
+                    array_column($crons, 'name'),
+                    array_column(iterator_to_array($DB->request([
+                        'FROM'  => 'glpi_crontasks',
+                        'WHERE' => self::CRON_CRITERIA,
+                        'ORDER' => 'name',
+                    ])), 'name'),
+                );
             }
         } finally {
             if ($crons !== []) {
@@ -388,7 +418,7 @@ final class BackupTest extends TestCase
         global $DB;
 
         $ids = [0];
-        foreach ($DB->request(['SELECT' => 'id', 'FROM' => 'glpi_crontasks', 'WHERE' => ['itemtype' => ['LIKE', addcslashes('GlpiPlugin\\Finops\\', '\\') . '%']]]) as $row) {
+        foreach ($DB->request(['SELECT' => 'id', 'FROM' => 'glpi_crontasks', 'WHERE' => self::CRON_CRITERIA]) as $row) {
             $ids[] = (int) $row['id'];
         }
 
