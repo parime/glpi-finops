@@ -34,6 +34,9 @@ php bin/console plugins:finops:backup:restore <file> --apply      # restore
 php bin/console plugins:finops:backup:rollback [--apply]          # copy from before the last update
 ```
 
+The list gives, for each file, the **data version** it holds and, for a copy taken before an
+update, the version the update was going to (**Before update to**).
+
 1. After an uninstallation, **first reinstall and enable the plugin** (the commands only exist for
    an enabled plugin), then restore the `uninstall-<date>-<time>.jsonl.gz` file.
 2. The simulation shows, table by table, the number of rows in the backup and the number of current

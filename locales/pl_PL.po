@@ -3243,3 +3243,13 @@ msgstr "Kopia zapasowa danych nie powiodła się, więc nic nie zostało usunię
 
 msgid "Write the restore (without it: simulation only)"
 msgstr "Zapisz przywracanie (bez tej opcji: tylko symulacja)"
+
+msgid "Before update to"
+msgstr "Przed aktualizacją do"
+
+#, php-format
+msgid "Copy of the data taken before the update to version %s."
+msgstr "Kopia danych wykonana przed aktualizacją do wersji %s."
+
+msgid "Data version"
+msgstr "Wersja danych"

@@ -3210,3 +3210,13 @@ msgstr "La copia de seguridad de los datos falló, por lo que no se eliminó nad
 
 msgid "Write the restore (without it: simulation only)"
 msgstr "Escribir la restauración (sin esta opción: solo simulación)"
+
+msgid "Before update to"
+msgstr "Antes de actualizar a"
+
+#, php-format
+msgid "Copy of the data taken before the update to version %s."
+msgstr "Copia de los datos realizada antes de actualizar a la versión %s."
+
+msgid "Data version"
+msgstr "Versión de los datos"

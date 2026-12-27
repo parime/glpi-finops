@@ -3210,3 +3210,13 @@ msgstr "O backup dos dados falhou, portanto nada foi excluído: %s"
 
 msgid "Write the restore (without it: simulation only)"
 msgstr "Gravar a restauração (sem esta opção: apenas simulação)"
+
+msgid "Before update to"
+msgstr "Antes da atualização para"
+
+#, php-format
+msgid "Copy of the data taken before the update to version %s."
+msgstr "Cópia dos dados feita antes da atualização para a versão %s."
+
+msgid "Data version"
+msgstr "Versão dos dados"

@@ -1,0 +1,161 @@
+<?php
+
+/**
+ * -------------------------------------------------------------------------
+ * FinOps plugin for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/glpi-finops
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+declare(strict_types=1);
+
+namespace GlpiPlugin\Finops\Install;
+
+use CronTask;
+use InvalidArgumentException;
+
+/**
+ * Tâches automatiques du plugin, déclarées une seule fois (#46).
+ *
+ * register() les enregistre à chaque installation ou mise à jour : CronTask::register() du cœur
+ * ignore une tâche déjà présente, les réglages de l'administrateur sont donc gardés.
+ *
+ * restoreAfterRefusedUninstall() : le cœur retire les tâches automatiques du plugin AVANT
+ * d'appeler plugin_<clé>_uninstall(). Quand la sauvegarde échoue et que la désinstallation est
+ * refusée, le plugin reste installé : ses tâches sont réenregistrées (réglages par défaut), sans
+ * que ce réenregistrement puisse masquer le refus (aucune exception).
+ *
+ * FinOps : les cinq tâches de ses fonctionnalités (AWS, Azure, budgets, anomalies, forfaits de
+ * temps). Valeurs littérales (fréquences en secondes, états et modes de CronTask) : les tests
+ * unitaires lisent TASKS sans GLPI ; BackupTest vérifie les noms (CRON_NAME des classes) et les
+ * constantes du cœur.
+ */
+final class CronTasks
+{
+    /**
+     * @var list<array{itemtype: string, name: string, frequency: int, options?: array<string, mixed>}>
+     */
+    public const TASKS = [
+        // Lecture planifiée des coûts AWS, facultative et désactivée (appels payants) :
+        // l'administrateur l'active dans Configuration > Actions automatiques et coche les comptes.
+        [
+            'itemtype'  => \GlpiPlugin\Finops\AwsAccount::class,
+            'name'      => 'awscostexplorer',
+            'frequency' => 604800, // WEEK_TIMESTAMP
+            'options'   => [
+                'comment' => 'Reads the AWS costs of the accounts marked for the scheduled read (paid calls)',
+                'mode'    => 1, // CronTask::MODE_INTERNAL
+                'state'   => 0, // CronTask::STATE_DISABLE
+            ],
+        ],
+        // Lecture planifiée des coûts Azure, désactivée : elle n'appelle Azure que pour un mois
+        // terminé pas encore lu ou un rapport en préparation.
+        [
+            'itemtype'  => \GlpiPlugin\Finops\AzureSubscription::class,
+            'name'      => 'azurecostdetails',
+            'frequency' => 3600, // HOUR_TIMESTAMP
+            'options'   => [
+                'comment' => 'Reads the Azure costs of the subscriptions marked for the scheduled read',
+                'mode'    => 1, // CronTask::MODE_INTERNAL
+                'state'   => 0, // CronTask::STATE_DISABLE
+            ],
+        ],
+        // Alertes des budgets, une fois par jour.
+        [
+            'itemtype'  => \GlpiPlugin\Finops\CostBudget::class,
+            'name'      => 'budgetalerts',
+            'frequency' => 86400, // DAY_TIMESTAMP
+            'options'   => [
+                'comment' => 'Compares each FinOps budget with the imported costs and sends the alerts',
+                'mode'    => 1, // CronTask::MODE_INTERNAL
+            ],
+        ],
+        // Anomalies de coût, une fois par jour.
+        [
+            'itemtype'  => \GlpiPlugin\Finops\CostAnomaly::class,
+            'name'      => 'costanomalies',
+            'frequency' => 86400, // DAY_TIMESTAMP
+            'options'   => [
+                'comment' => 'Detects the sudden cost increases in the imported daily costs',
+                'mode'    => 1, // CronTask::MODE_INTERNAL
+            ],
+        ],
+        // Alertes des forfaits de temps, une fois par jour.
+        [
+            'itemtype'  => \GlpiPlugin\Finops\TimeCredit::class,
+            'name'      => 'timecreditalerts',
+            'frequency' => 86400, // DAY_TIMESTAMP
+            'options'   => [
+                'comment' => 'Compares each FinOps time credit with the duration of the tasks and sends the alerts',
+                'mode'    => 1, // CronTask::MODE_INTERNAL
+            ],
+        ],
+    ];
+
+    /**
+     * Enregistre les tâches ; renvoie le nombre de tâches créées (une tâche présente n'est pas
+     * recréée).
+     *
+     * @param list<array{itemtype: string, name: string, frequency: int, options?: array<string, mixed>}> $tasks
+     * @param (callable(string, string, int, array<string, mixed>): mixed)|null $registrar tests :
+     *        CronTask::register() par défaut
+     */
+    public static function register(array $tasks = self::TASKS, ?callable $registrar = null): int
+    {
+        $registrar ??= static fn (string $itemtype, string $name, int $frequency, array $options): mixed
+            => CronTask::register($itemtype, $name, $frequency, $options);
+        $created = 0;
+        foreach ($tasks as $task) {
+            self::check($task);
+            if ($registrar($task['itemtype'], $task['name'], $task['frequency'], $task['options'] ?? []) !== false) {
+                $created++;
+            }
+        }
+
+        return $created;
+    }
+
+    /**
+     * Après une désinstallation refusée : tâches réenregistrées, jamais d'exception (le refus reste
+     * l'erreur affichée ; à défaut, les tâches reviennent à la prochaine mise à jour).
+     *
+     * @param list<array{itemtype: string, name: string, frequency: int, options?: array<string, mixed>}> $tasks
+     * @param (callable(string, string, int, array<string, mixed>): mixed)|null $registrar
+     */
+    public static function restoreAfterRefusedUninstall(array $tasks = self::TASKS, ?callable $registrar = null): int
+    {
+        try {
+            return self::register($tasks, $registrar);
+        } catch (\Throwable) {
+            return 0;
+        }
+    }
+
+    /**
+     * Déclaration valide : classe du plugin, nom de tâche simple, fréquence positive.
+     *
+     * @param array<string, mixed> $task
+     */
+    public static function check(array $task): void
+    {
+        $itemtype = $task['itemtype'] ?? null;
+        $name = $task['name'] ?? null;
+        $frequency = $task['frequency'] ?? null;
+        if (
+            !is_string($itemtype) || !str_starts_with($itemtype, 'GlpiPlugin\\Finops\\')
+            || !is_string($name) || preg_match('/^[A-Za-z0-9_]+$/', $name) !== 1
+            || !is_int($frequency) || $frequency <= 0
+            || !is_array($task['options'] ?? [])
+        ) {
+            throw new InvalidArgumentException('Invalid automatic action declaration.');
+        }
+    }
+}

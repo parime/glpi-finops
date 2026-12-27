@@ -106,13 +106,20 @@ abstract class AbstractBackupCommand extends AbstractCommand
     private function describe(string $name, array $plan): void
     {
         $header = $plan['header'];
+        $versions = Backup::versions($header);
         $this->output->writeln(sprintf(
             __('Backup %1$s: version %2$s, made on %3$s (%4$s).', 'finops'),
             self::escape($name),
-            self::escape((string) ($header['version'] ?? '')),
+            self::escape($versions['version'] !== '' ? $versions['version'] : __('Unknown')),
             self::escape((string) ($header['created'] ?? '')),
             self::escape((string) ($header['reason'] ?? '')),
         ));
+        if ($versions['target'] !== '') {
+            $this->output->writeln(sprintf(
+                __('Copy of the data taken before the update to version %s.', 'finops'),
+                self::escape($versions['target']),
+            ));
+        }
         foreach ($plan['tables'] as $table => $count) {
             $this->output->writeln(sprintf(
                 __('Table %1$s: %2$d row(s) in the backup replace the %3$d current row(s).', 'finops'),

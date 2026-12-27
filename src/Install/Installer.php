@@ -44,6 +44,8 @@ final class Installer
             $migration
         );
         $migration->executeMigration();
+        // Tâches automatiques (src/Install/CronTasks.php ; une tâche présente garde ses réglages).
+        CronTasks::register();
 
         // Une seule fois : addProfileRights() insère sans vérifier, et chaque mise à jour repasse ici.
         if (countElementsInTable('glpi_profilerights', ['name' => Menu::RIGHTNAME]) === 0) {
@@ -65,20 +67,6 @@ final class Installer
         $migration->executeMigration();
 
         return true;
-    }
-
-    /**
-     * Tâches automatiques des fonctionnalités, enregistrées si absentes (une tâche existante garde
-     * ses réglages). Appelée quand la désinstallation est refusée faute de sauvegarde : le cœur a
-     * retiré les tâches du plugin avant d'appeler sa désinstallation (#127).
-     */
-    public static function registerCronTasks(): void
-    {
-        foreach (FeatureTablesRegistry::classes() as $class) {
-            if (method_exists($class, 'registerCronTasks')) {
-                $class::registerCronTasks();
-            }
-        }
     }
 
     /**

@@ -35,6 +35,9 @@ php bin/console plugins:finops:backup:restore <fichier> --apply   # restauration
 php bin/console plugins:finops:backup:rollback [--apply]          # copie d'avant la dernière mise à jour
 ```
 
+La liste donne, pour chaque fichier, la **version des données** qu'il contient et, pour une copie
+d'avant mise à jour, la version vers laquelle la mise à jour allait (**Avant la mise à jour vers**).
+
 1. Après une désinstallation, **réinstaller et activer d'abord le plugin** (les commandes
    n'existent que pour un plugin activé), puis restaurer le fichier
    `uninstall-<date>-<heure>.jsonl.gz`.

@@ -17,6 +17,7 @@
 
 use GlpiPlugin\Finops\Install\Backup;
 use GlpiPlugin\Finops\Install\BackupException;
+use GlpiPlugin\Finops\Install\CronTasks;
 use GlpiPlugin\Finops\Install\Installer;
 
 /*
@@ -29,8 +30,11 @@ function plugin_finops_install(): bool
 {
     // Copie des données avant migration (mise à jour seulement : rien à copier à la première
     // installation). Une copie déjà prise pour cette version, avant une migration en échec, est gardée.
+    // Son en-tête porte la version des données (enregistrée ci-dessous à la fin de l'installation)
+    // et la version cible.
+    $backup = Backup::forPlugin();
     try {
-        Backup::forPlugin()->beforeMigration();
+        $backup->beforeMigration();
     } catch (BackupException $e) {
         Session::addMessageAfterRedirect(htmlescape(sprintf(
             __('The backup before the update failed, so the update was not run: %s', 'finops'),
@@ -40,7 +44,15 @@ function plugin_finops_install(): bool
         return false;
     }
 
-    return (new Installer())->install(new Migration(PLUGIN_FINOPS_VERSION));
+    // Tables, droit et tâches automatiques (src/Install/CronTasks.php) dans Installer::install().
+    if (!(new Installer())->install(new Migration(PLUGIN_FINOPS_VERSION))) {
+        return false;
+    }
+
+    // Données désormais dans la version du code : la prochaine copie d'avant migration la portera.
+    $backup->recordDataVersion();
+
+    return true;
 }
 
 function plugin_finops_uninstall(): bool
@@ -59,7 +71,7 @@ function plugin_finops_uninstall(): bool
         Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
         // Le cœur a déjà retiré les tâches automatiques du plugin avant de l'appeler : elles sont
         // réenregistrées (réglages par défaut), le plugin restant installé.
-        Installer::registerCronTasks();
+        CronTasks::restoreAfterRefusedUninstall();
 
         throw new BackupException($message, 0, $e);
     }
@@ -67,6 +79,8 @@ function plugin_finops_uninstall(): bool
         __('Plugin data saved in %s before uninstallation.', 'finops'),
         $backup->directory . '/' . $name,
     )), false, INFO);
+
+    $backup->forgetDataVersion();
 
     return (new Installer())->uninstall(new Migration(PLUGIN_FINOPS_VERSION));
 }

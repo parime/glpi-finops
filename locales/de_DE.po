@@ -3210,3 +3210,13 @@ msgstr "Die Datensicherung ist fehlgeschlagen, daher wurde nichts gelöscht: %s"
 
 msgid "Write the restore (without it: simulation only)"
 msgstr "Wiederherstellung schreiben (ohne diese Option: nur Simulation)"
+
+msgid "Before update to"
+msgstr "Vor dem Update auf"
+
+#, php-format
+msgid "Copy of the data taken before the update to version %s."
+msgstr "Kopie der Daten vor dem Update auf Version %s."
+
+msgid "Data version"
+msgstr "Datenversion"

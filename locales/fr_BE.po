@@ -3210,3 +3210,13 @@ msgstr "La sauvegarde des données a échoué, rien n'a donc été supprimé : %
 
 msgid "Write the restore (without it: simulation only)"
 msgstr "Écrire la restauration (sans cette option : simulation seulement)"
+
+msgid "Before update to"
+msgstr "Avant la mise à jour vers"
+
+#, php-format
+msgid "Copy of the data taken before the update to version %s."
+msgstr "Copie des données prise avant la mise à jour vers la version %s."
+
+msgid "Data version"
+msgstr "Version des données"

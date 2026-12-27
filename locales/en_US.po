@@ -3210,3 +3210,13 @@ msgstr "The data backup failed, so nothing was deleted: %s"
 
 msgid "Write the restore (without it: simulation only)"
 msgstr "Write the restore (without it: simulation only)"
+
+msgid "Before update to"
+msgstr "Before update to"
+
+#, php-format
+msgid "Copy of the data taken before the update to version %s."
+msgstr "Copy of the data taken before the update to version %s."
+
+msgid "Data version"
+msgstr "Data version"

@@ -4811,3 +4811,13 @@ msgstr ""
 
 msgid "Write the restore (without it: simulation only)"
 msgstr ""
+
+msgid "Before update to"
+msgstr ""
+
+#, php-format
+msgid "Copy of the data taken before the update to version %s."
+msgstr ""
+
+msgid "Data version"
+msgstr ""

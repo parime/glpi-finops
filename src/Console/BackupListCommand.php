@@ -44,11 +44,19 @@ final class BackupListCommand extends AbstractBackupCommand
             return Command::SUCCESS;
         }
         $table = new Table($output);
-        $table->setHeaders([__('File'), __('Version'), __('Date'), __('Size')]);
+        // Version des données contenues, et version cible pour une copie d'avant migration.
+        $table->setHeaders([
+            __('File'),
+            __('Data version', 'finops'),
+            __('Before update to', 'finops'),
+            __('Date'),
+            __('Size'),
+        ]);
         foreach ($backups as $backup) {
             $table->addRow([
                 self::escape($backup['name']),
-                self::escape($backup['version']),
+                self::escape($backup['version'] !== '' ? $backup['version'] : __('Unknown')),
+                self::escape($backup['target']),
                 self::escape($backup['created']),
                 (string) $backup['size'],
             ]);
