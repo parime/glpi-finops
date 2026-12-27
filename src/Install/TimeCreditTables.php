@@ -106,10 +106,7 @@ final class TimeCreditTables implements FeatureTables
             }
         }
 
-        CronTask::register(TimeCredit::class, TimeCreditMonitor::CRON_NAME, DAY_TIMESTAMP, [
-            'comment' => 'Compares each FinOps time credit with the duration of the tasks and sends the alerts',
-            'mode'    => CronTask::MODE_INTERNAL,
-        ]);
+        self::registerCronTasks();
         $events = [];
         foreach (TimeCreditMonitor::EVENTS as $event) {
             $events[$event] = 'FinOps - ' . TimeCreditMonitor::eventName($event);
@@ -128,6 +125,19 @@ final class TimeCreditTables implements FeatureTables
                 . "Remaining: ##timecredit.remaining## ##timecredit.unit##\n\n"
                 . "Open the time credit: ##timecredit.url##",
         ], $events, [Notification::GLOBAL_ADMINISTRATOR, NotificationTargetTimeCredit::TARGET_MANAGER]);
+    }
+
+    /**
+     * Tâche automatique de la fonctionnalité, enregistrée si absente (une tâche existante garde ses
+     * réglages). Appelée aussi quand la désinstallation est refusée faute de sauvegarde : le cœur
+     * retire les tâches du plugin avant d'appeler sa désinstallation (Installer::registerCronTasks()).
+     */
+    public static function registerCronTasks(): void
+    {
+        CronTask::register(TimeCredit::class, TimeCreditMonitor::CRON_NAME, DAY_TIMESTAMP, [
+            'comment' => 'Compares each FinOps time credit with the duration of the tasks and sends the alerts',
+            'mode'    => CronTask::MODE_INTERNAL,
+        ]);
     }
 
     public static function migrate(Migration $migration): void

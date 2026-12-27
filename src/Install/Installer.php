@@ -66,6 +66,20 @@ final class Installer
     }
 
     /**
+     * Tâches automatiques des fonctionnalités, enregistrées si absentes (une tâche existante garde
+     * ses réglages). Appelée quand la désinstallation est refusée faute de sauvegarde : le cœur a
+     * retiré les tâches du plugin avant d'appeler sa désinstallation (#127).
+     */
+    public static function registerCronTasks(): void
+    {
+        foreach (FeatureTablesRegistry::classes() as $class) {
+            if (method_exists($class, 'registerCronTasks')) {
+                $class::registerCronTasks();
+            }
+        }
+    }
+
+    /**
      * Premier accès : tous les droits du plugin pour les profils qui modifient déjà la
      * configuration de GLPI (super-administrateur). Les autres profils se règlent dans l'onglet du
      * plugin sur les profils.

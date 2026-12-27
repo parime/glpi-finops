@@ -71,6 +71,16 @@ final class AzureTables implements FeatureTables
         // Tâche planifiée facultative, désactivée : l'administrateur l'active dans Configuration >
         // Actions automatiques, et coche les abonnements à lire. Elle n'appelle Azure que pour un
         // mois terminé pas encore lu ou un rapport en préparation.
+        self::registerCronTasks();
+    }
+
+    /**
+     * Tâche automatique de la fonctionnalité, enregistrée si absente (une tâche existante garde ses
+     * réglages). Appelée aussi quand la désinstallation est refusée faute de sauvegarde : le cœur
+     * retire les tâches du plugin avant d'appeler sa désinstallation (Installer::registerCronTasks()).
+     */
+    public static function registerCronTasks(): void
+    {
         CronTask::register(AzureSubscription::class, AzureSubscription::CRON_NAME, HOUR_TIMESTAMP, [
             'comment' => 'Reads the Azure costs of the subscriptions marked for the scheduled read',
             'mode'    => CronTask::MODE_INTERNAL,

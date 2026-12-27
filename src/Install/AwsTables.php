@@ -64,6 +64,16 @@ final class AwsTables implements FeatureTables
 
         // Tâche planifiée facultative, désactivée : l'administrateur l'active dans Configuration >
         // Actions automatiques, et coche les comptes à lire.
+        self::registerCronTasks();
+    }
+
+    /**
+     * Tâche automatique de la fonctionnalité, enregistrée si absente (une tâche existante garde ses
+     * réglages). Appelée aussi quand la désinstallation est refusée faute de sauvegarde : le cœur
+     * retire les tâches du plugin avant d'appeler sa désinstallation (Installer::registerCronTasks()).
+     */
+    public static function registerCronTasks(): void
+    {
         CronTask::register(AwsAccount::class, AwsAccount::CRON_NAME, WEEK_TIMESTAMP, [
             'comment' => 'Reads the AWS costs of the accounts marked for the scheduled read (paid calls)',
             'mode'    => CronTask::MODE_INTERNAL,

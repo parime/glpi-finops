@@ -60,10 +60,7 @@ final class AnomalyTables implements FeatureTables
 
         // Tâche automatique quotidienne, et notification créée une seule fois : l'administrateur règle
         // ensuite le modèle et les destinataires dans Configuration > Notifications.
-        CronTask::register(CostAnomaly::class, CostAnomaly::CRON_NAME, DAY_TIMESTAMP, [
-            'comment' => 'Detects the sudden cost increases in the imported daily costs',
-            'mode'    => CronTask::MODE_INTERNAL,
-        ]);
+        self::registerCronTasks();
         self::seedNotification();
     }
 
@@ -88,6 +85,19 @@ final class AnomalyTables implements FeatureTables
                 . "Score: ##anomaly.score##\n\n"
                 . "Open the anomalies: ##anomaly.url##",
         ], [CostAnomaly::EVENT => 'FinOps - Cost anomaly'], [Notification::GLOBAL_ADMINISTRATOR]);
+    }
+
+    /**
+     * Tâche automatique de la fonctionnalité, enregistrée si absente (une tâche existante garde ses
+     * réglages). Appelée aussi quand la désinstallation est refusée faute de sauvegarde : le cœur
+     * retire les tâches du plugin avant d'appeler sa désinstallation (Installer::registerCronTasks()).
+     */
+    public static function registerCronTasks(): void
+    {
+        CronTask::register(CostAnomaly::class, CostAnomaly::CRON_NAME, DAY_TIMESTAMP, [
+            'comment' => 'Detects the sudden cost increases in the imported daily costs',
+            'mode'    => CronTask::MODE_INTERNAL,
+        ]);
     }
 
     public static function migrate(Migration $migration): void

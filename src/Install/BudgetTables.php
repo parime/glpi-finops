@@ -112,10 +112,7 @@ final class BudgetTables implements FeatureTables
         // Tâche automatique (une fois par jour) et notification GLPI, créées une seule fois :
         // l'administrateur règle ensuite le modèle et les destinataires dans Configuration >
         // Notifications, et la fréquence dans Configuration > Actions automatiques.
-        CronTask::register(CostBudget::class, BudgetMonitor::CRON_NAME, DAY_TIMESTAMP, [
-            'comment' => 'Compares each FinOps budget with the imported costs and sends the alerts',
-            'mode'    => CronTask::MODE_INTERNAL,
-        ]);
+        self::registerCronTasks();
         self::seedNotification();
     }
 
@@ -144,6 +141,19 @@ final class BudgetTables implements FeatureTables
                 . "Projection at the end of the period: ##budget.projected## ##budget.currency##\n\n"
                 . "Open the budgets: ##budget.url##",
         ], $events, [Notification::GLOBAL_ADMINISTRATOR, NotificationTargetCostBudget::TARGET_OWNER]);
+    }
+
+    /**
+     * Tâche automatique de la fonctionnalité, enregistrée si absente (une tâche existante garde ses
+     * réglages). Appelée aussi quand la désinstallation est refusée faute de sauvegarde : le cœur
+     * retire les tâches du plugin avant d'appeler sa désinstallation (Installer::registerCronTasks()).
+     */
+    public static function registerCronTasks(): void
+    {
+        CronTask::register(CostBudget::class, BudgetMonitor::CRON_NAME, DAY_TIMESTAMP, [
+            'comment' => 'Compares each FinOps budget with the imported costs and sends the alerts',
+            'mode'    => CronTask::MODE_INTERNAL,
+        ]);
     }
 
     public static function migrate(Migration $migration): void
