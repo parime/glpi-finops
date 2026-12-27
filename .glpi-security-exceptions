@@ -26,3 +26,9 @@ crawl orphan front/aws.php : point d'action POST sans écran propre, renvoie ver
 # clos, depuis Gestion > FinOps > Répartition) ; ouvert sans formulaire, il renvoie vers la Répartition.
 # Ce n'est pas un écran (issue #22).
 crawl orphan front/accountingexport.php : point d'action POST sans écran propre, renvoie vers Gestion > FinOps > Répartition
+
+# front/azure.php ne reçoit que des formulaires POST (enregistrer, tester, supprimer ou lire un
+# abonnement Azure, depuis Configuration > Plugins > FinOps > Sources de coût ou Gestion > FinOps >
+# Import) ; ouvert sans formulaire, il renvoie vers Gestion > FinOps > Import. Ce n'est pas un écran
+# (issue #4).
+crawl orphan front/azure.php : point d'action POST sans écran propre, renvoie vers Gestion > FinOps > Import
