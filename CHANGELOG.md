@@ -8,6 +8,60 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-27
+
+### Added
+
+- **Sauvegarde des données du plugin avant la désinstallation et avant chaque mise à jour, avec
+  restauration** (issue #127). Composant commun du modèle de plugin
+  (parime/glpi-plugin-template#41, version de #46), repris tel quel : export complet sous
+  `files/_plugins/finops/backups/` avant la désinstallation (arrêtée avant toute suppression si
+  l'export échoue, actions automatiques remises), copie `pre-update-<version>` avant chaque
+  migration (jamais écrasée après un échec ; mise à jour non lancée si la copie échoue), version des
+  données dans chaque fichier (la copie d'avant mise à jour porte la version des données et la
+  version cible), commandes console `plugins:finops:backup:list`, `create`, `restore` et
+  `rollback`, simulées sans `--apply`. Fichiers signés avec la clé de GLPI, hors de la racine web,
+  jamais servis par une page ; clés AWS, secret Azure, clés OVHcloud et identifiants Sangfor copiés
+  chiffrés. Procédure SQL documentée pour lancer le retour arrière quand le plugin ne s'active plus
+  (nouvelle étape du tutoriel).
+
+- **Assistant de première configuration** (issue #128), repris du composant commun du modèle de
+  plugin. Nouvel onglet **Assistant de configuration** dans Configuration > Plugins > FinOps : une
+  étape par réglage, avec son état calculé à chaque affichage (badge **Fait** vert, **À faire**
+  orange, **Facultatif** gris, **Passée**), une explication, le chemin complet du menu et un bouton
+  **Ouvrir le réglage** : source de coûts (compte AWS, Azure, OVHcloud, Sangfor ou fichier CSV
+  importé), devise par défaut, premier budget, règles de refacturation, forfaits de temps
+  (facultatif), actions automatiques (alertes de budget et anomalies activées et déjà lancées par le
+  cron, lectures planifiées d'AWS et d'Azure activées dès qu'un compte les demande) et droits des
+  profils. À la première visite de la page de configuration dans la session, l'assistant s'affiche
+  tant qu'une étape reste à faire ; « Passer l'assistant » et « Terminer » l'empêchent de revenir
+  seul, un encadré de l'onglet Général y ramène. L'assistant ne modifie aucun réglage : il ne garde
+  que son propre état, retiré à la désinstallation.
+
+- **Forfaits de temps** (issue #138). Une période de crédit (dates, heures ou jours achetés,
+  demi-journées possibles, report du reliquat) se pose sur un contrat GLPI, depuis son nouvel onglet
+  **Forfaits de temps**. Le décompte lit la durée des tâches des tickets liés au contrat (liaison
+  native contrat et ticket), datées dans la période : rien n'est recopié, modifier une tâche modifie
+  le solde. Arrondi réglable par tâche (5 à 60 minutes), tâche marquable « non décomptée » avec un
+  motif (garantie, geste commercial), taux horaire facultatif pour valoriser la consommation et le
+  dépassement. Seuils d'alerte réglables (80 % et 100 % par défaut), tâche automatique
+  `timecreditalerts` et notification GLPI facultative (cibles administrateur et responsable du
+  forfait). Le ticket lié reçoit un onglet avec le solde, le temps décompté sur ce ticket et un
+  avertissement quand le forfait s'épuise. Page **Gestion > FinOps > Budgets > Forfaits de temps** :
+  forfaits à surveiller ou en dépassement, relevé mensuel des tâches et export CSV.
+
+### Changed
+
+- Droits de gestion (budgets, règles de refacturation) et création des notifications (budgets,
+  anomalies) mis en commun, sans changement visible.
+
+### Fixed
+
+- **Commentaires CSRF** (PR #157). Les pages ne citent plus le hook `csrf_compliant`, que GLPI
+  ignore depuis la version 11.0, et le hook est retiré de `setup.php`. Le contrôle CSRF reste fait
+  par le cœur sur chaque envoi : jeton sous GLPI 11, en-têtes `Origin` et `Sec-Fetch-Site` sous
+  GLPI 12. Aucun changement de comportement.
+
 ## [0.13.0] - 2026-12-27
 
 - Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
