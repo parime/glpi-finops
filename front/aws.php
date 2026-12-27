@@ -22,8 +22,7 @@ use GlpiPlugin\Finops\Menu;
 // Comptes AWS lus par Cost Explorer (issue #3), formulaires seulement : ajout, modification,
 // suppression et test de connexion depuis l'onglet « Sources de coûts » de la configuration (droit
 // de configuration de GLPI et entité du compte) ; lecture des coûts depuis la page d'import (droit
-// d'import du plugin et entité du compte). Jeton CSRF vérifié par GLPI sur chaque POST
-// (csrf_compliant).
+// d'import du plugin et entité du compte). CSRF contrôlé par GLPI sur chaque POST.
 Session::checkLoginUser();
 
 $account = new AwsAccount();

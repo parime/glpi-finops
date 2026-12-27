@@ -21,8 +21,8 @@ use GlpiPlugin\Finops\Menu;
 
 // Export comptable (issue #22), lancé depuis Gestion > FinOps > Répartition. Exporter un mois (et le
 // clore) : droit UPDATE du plugin ; rouvrir un mois clos : droit PURGE. Coûts et mois clos des
-// entités de la session seulement. Chaque action écrit au journal : POST seulement, jeton CSRF
-// vérifié par GLPI (csrf_compliant). Toute autre requête revient à la page Répartition.
+// entités de la session seulement. Chaque action écrit au journal : POST seulement, CSRF
+// contrôlé par GLPI. Toute autre requête revient à la page Répartition.
 Session::checkRight(Menu::RIGHTNAME, READ);
 
 $pageUrl = Menu::url(Menu::TAB_ALLOCATION);

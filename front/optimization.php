@@ -27,8 +27,8 @@ use GlpiPlugin\Finops\UnderusedTicket;
 // Ressources sous-utilisées (issue #8), Gestion > FinOps > Optimisation. Lecture : droit READ du
 // plugin, ressources des entités de la session seulement ; ticket proposé : lecture de la ressource
 // et droit de créer un ticket ; marquage « justifiée » : droit UPDATE du plugin et entité de la
-// ressource. Aucune ressource n'est arrêtée ni supprimée. Jeton CSRF vérifié par GLPI sur chaque
-// POST (csrf_compliant).
+// ressource. Aucune ressource n'est arrêtée ni supprimée. CSRF contrôlé par GLPI sur chaque
+// POST.
 Session::checkRight(Menu::RIGHTNAME, READ);
 
 $pageUrl = Menu::url(Menu::TAB_OPTIMIZATION);
