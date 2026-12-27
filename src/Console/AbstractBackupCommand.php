@@ -129,7 +129,7 @@ abstract class AbstractBackupCommand extends AbstractCommand
         if ($plan['state'] === Backup::STATE_UPDATE) {
             $this->comment(__(
                 'Older data: the plugin is marked as to be updated, run its update to replay the migration.',
-                'finops',
+                'finops'
             ));
         }
     }
