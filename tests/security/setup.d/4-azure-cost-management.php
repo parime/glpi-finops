@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 /**
  * Issue #4 : un abonnement Azure par entité, au secret fictif (jamais utilisé : aucune requête vers
  * Azure pendant les tests). Fragment de tests/security/setup.php ($DB, $ids, $a, $b).

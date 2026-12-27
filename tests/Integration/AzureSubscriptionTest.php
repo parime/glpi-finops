@@ -141,9 +141,10 @@ final class AzureSubscriptionTest extends TestCase
         global $DB;
 
         $this->assertSame(['2026-09', '2026-10'], $this->subscription()->months(self::TODAY));
-        $this->assertSame('2026-09', AzureSubscription::lastSettledMonth('2026-10-05'));
+        // Septembre est lisible à partir du 6 octobre (terminé depuis 5 jours pleins).
+        $this->assertSame('2026-08', AzureSubscription::lastSettledMonth('2026-10-05'));
         $this->assertSame('2026-09', AzureSubscription::lastSettledMonth('2026-10-06'));
-        $this->assertSame('2026-08', AzureSubscription::lastSettledMonth('2026-10-04'));
+        $this->assertSame('2026-09', AzureSubscription::lastSettledMonth('2026-10-31'));
 
         $subscription = $this->subscription();
         $result = $this->read($subscription, new Fake());

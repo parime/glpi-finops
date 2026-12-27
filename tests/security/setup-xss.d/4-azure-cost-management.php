@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 /**
  * Issue #4 : abonnement Azure piégé dans l'entité A (nom, motif d'échec, rapport en préparation).
  * Fragment de tests/security/setup.php xss ($insert, $canary, $ids, $out).
