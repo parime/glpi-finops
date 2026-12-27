@@ -39,6 +39,8 @@ use Session;
  */
 class OvhAccount extends RecordBase
 {
+    use ConfigManagedRights;
+
     public const RIGHTNAME = Menu::RIGHTNAME;
 
     public const SECRETS = ['application_key', 'application_secret', 'consumer_key'];
@@ -66,21 +68,6 @@ class OvhAccount extends RecordBase
     public static function getIcon()
     {
         return 'ti ti-cloud-dollar';
-    }
-
-    public static function canCreate(): bool
-    {
-        return (bool) Session::haveRight('config', UPDATE);
-    }
-
-    public static function canUpdate(): bool
-    {
-        return (bool) Session::haveRight('config', UPDATE);
-    }
-
-    public static function canPurge(): bool
-    {
-        return (bool) Session::haveRight('config', UPDATE);
     }
 
     /**

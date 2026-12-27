@@ -2484,3 +2484,248 @@ msgid "%d paid call"
 msgid_plural "%d paid calls"
 msgstr[0] "%d chamada paga"
 msgstr[1] "%d chamadas pagas"
+
+msgid "Report being prepared by Azure"
+msgstr "Relatório em preparação no Azure"
+
+#, php-format
+msgid "Read again after %s"
+msgstr "Ler novamente após %s"
+
+msgid "Azure subscriptions (Cost Management API)"
+msgstr "Assinaturas do Azure (API Cost Management)"
+
+msgid "Which service principal?"
+msgstr "Qual entidade de serviço?"
+
+msgid "In the Microsoft Entra admin center, App registrations: register an application for GLPI only, then create a client secret for it (Certificates & secrets)."
+msgstr "No centro de administração do Microsoft Entra, Registros de aplicativo: registre um aplicativo só para o GLPI e crie um segredo do cliente para ele (Certificados e segredos)."
+
+msgid "In the Azure portal, on the subscription: Access control (IAM) > Add role assignment > the \"Cost Management Reader\" role > assign it to this application."
+msgstr "No portal do Azure, na assinatura: Controle de acesso (IAM) > Adicionar atribuição de função > a função \"Cost Management Reader\" (leitor do Cost Management) > atribua-a a este aplicativo."
+
+msgid "Copy here the subscription ID, the directory (tenant) ID, the application (client) ID and the secret value."
+msgstr "Copie aqui o ID da assinatura, o ID do diretório (locatário), o ID do aplicativo (cliente) e o valor do segredo."
+
+msgid "This role only allows reading costs: the plugin never changes anything in Azure. The secret is encrypted by GLPI and never shown again. The Cost Details API covers Enterprise Agreement and Microsoft Customer Agreement subscriptions; for the others (pay-as-you-go, Visual Studio), import the export file."
+msgstr "Esta função só permite ler os custos: o plugin nunca altera nada no Azure. O segredo é criptografado pelo GLPI e nunca mais é exibido. A API Cost Details cobre as assinaturas Enterprise Agreement e Microsoft Customer Agreement; para as outras (pagamento conforme o uso, Visual Studio), importe o arquivo de exportação."
+
+msgid "Secret"
+msgstr "Segredo"
+
+msgid "Amortized cost"
+msgstr "Custo amortizado"
+
+msgid "Actual cost"
+msgstr "Custo real"
+
+#, php-format
+msgid "%d call at most"
+msgid_plural "%d calls at most"
+msgstr[0] "no máximo %d chamada"
+msgstr[1] "no máximo %d chamadas"
+
+msgid "Two calls: a token, then the request of a one-day report"
+msgstr "Duas chamadas: um token e depois a solicitação de um relatório de um dia"
+
+msgid "Delete this Azure subscription? The costs already read are kept."
+msgstr "Excluir esta assinatura do Azure? Os custos já lidos são mantidos."
+
+msgid "Add an Azure subscription"
+msgstr "Adicionar uma assinatura do Azure"
+
+msgid "Shown in the import journal, for example the customer or the department."
+msgstr "Exibido no registro de importações, por exemplo o cliente ou o departamento."
+
+msgid "Subscription ID"
+msgstr "ID da assinatura"
+
+msgid "In the Azure portal: Subscriptions, column \"Subscription ID\"."
+msgstr "No portal do Azure: Assinaturas, coluna \"ID da assinatura\"."
+
+msgid "Directory (tenant) ID"
+msgstr "ID do diretório (locatário)"
+
+msgid "In the Microsoft Entra admin center: App registrations, your application, \"Directory (tenant) ID\"."
+msgstr "No centro de administração do Microsoft Entra: Registros de aplicativo, seu aplicativo, \"ID do diretório (locatário)\"."
+
+msgid "Application (client) ID"
+msgstr "ID do aplicativo (cliente)"
+
+msgid "Same page: \"Application (client) ID\"."
+msgstr "Mesma página: \"ID do aplicativo (cliente)\"."
+
+msgid "Client secret"
+msgstr "Segredo do cliente"
+
+msgid "Certificates & secrets, the \"Value\" column (shown only once by Microsoft, not the \"Secret ID\"). Note its expiry date: a new secret will be needed then."
+msgstr "Certificados e segredos, coluna \"Valor\" (exibida só uma vez pela Microsoft, não o \"ID do segredo\"). Anote a data de expiração: será preciso um novo segredo nessa data."
+
+msgid "Actual cost (as invoiced)"
+msgstr "Custo real (como faturado)"
+
+msgid "Amortized cost (reservations spread over their term)"
+msgstr "Custo amortizado (reservas distribuídas ao longo do prazo)"
+
+msgid "Cost read"
+msgstr "Custo lido"
+
+msgid "Applies to the months not read yet. Keep the same choice as for the export files of this subscription, so as not to count commitments twice."
+msgstr "Aplica-se aos meses ainda não lidos. Mantenha a mesma escolha dos arquivos de exportação desta assinatura, para não contar os compromissos duas vezes."
+
+#, php-format
+msgid "The last finished months. A month is read once it has been over for %d days, then never asked for again."
+msgstr "Os últimos meses terminados. Um mês é lido quando terminou há %d dias e depois nunca mais é solicitado."
+
+msgid "Calls per read, at most"
+msgstr "Chamadas por leitura, no máximo"
+
+msgid "Azure does not bill these calls but limits their number. One month needs about 3 to 6 calls (token, report request, follow-up, download). A read that reaches the limit keeps the months already read and continues at the next read."
+msgstr "O Azure não cobra essas chamadas, mas limita a quantidade. Um mês precisa de cerca de 3 a 6 chamadas (token, solicitação do relatório, acompanhamento, download). Uma leitura que atinge o limite mantém os meses já lidos e continua na próxima leitura."
+
+#, php-format
+msgid "Optional. The scheduled task \"%s\" is disabled when the plugin is installed: enable it in Setup > Automatic actions. It calls Azure only for a finished month not read yet, or to follow a report being prepared."
+msgstr "Opcional. A tarefa agendada \"%s\" fica desativada na instalação do plugin: ative-a em Configurar > Ações automáticas. Ela só chama o Azure para um mês terminado ainda não lido ou para acompanhar um relatório em preparação."
+
+msgid "Read from Azure Cost Management"
+msgstr "Ler do Azure Cost Management"
+
+msgid "Reads the cost details of each Azure subscription, in read-only mode, with the same columns as the Azure export file: one report per finished month, never asked for again once read. A month already imported from an export file of the same subscription is left out. A failed read writes nothing: the costs already read stay as they are."
+msgstr "Lê o detalhe dos custos de cada assinatura do Azure, somente leitura, com as mesmas colunas do arquivo de exportação do Azure: um relatório por mês terminado, nunca mais solicitado depois de lido. Um mês já importado de um arquivo de exportação da mesma assinatura é deixado de lado. Uma leitura com falha não grava nada: os custos já lidos ficam como estão."
+
+msgid "Azure prepares each report in the background, often in about a minute. If it is not ready yet, the page says when to click \"Read now\" again: the report is then fetched without being asked for again."
+msgstr "O Azure prepara cada relatório em segundo plano, muitas vezes em cerca de um minuto. Se ainda não estiver pronto, a página indica quando clicar de novo em \"Ler agora\": o relatório é então obtido sem ser solicitado novamente."
+
+msgid "No Azure subscription yet."
+msgstr "Nenhuma assinatura do Azure por enquanto."
+
+#, php-format
+msgid "Months before %s"
+msgstr "Meses anteriores a %s"
+
+#, php-format
+msgid "%d call"
+msgid_plural "%d calls"
+msgstr[0] "%d chamada"
+msgstr[1] "%d chamadas"
+
+msgid "Manage the Azure subscriptions"
+msgstr "Gerenciar as assinaturas do Azure"
+
+msgid "Azure subscription saved."
+msgstr "Assinatura do Azure salva."
+
+msgid "Azure subscription deleted; the costs already read are kept."
+msgstr "Assinatura do Azure excluída; os custos já lidos são mantidos."
+
+msgid "Connection to Azure Cost Management works: the service principal may read the costs of the subscription."
+msgstr "A conexão com o Azure Cost Management funciona: a entidade de serviço pode ler os custos da assinatura."
+
+#, php-format
+msgid "Connection to Azure Cost Management failed: %s"
+msgstr "A conexão com o Azure Cost Management falhou: %s"
+
+#, php-format
+msgid "Azure is preparing the cost report: read again after %s. No call made."
+msgstr "O Azure está preparando o relatório de custos: leia novamente após %s. Nenhuma chamada feita."
+
+#, php-format
+msgid "Azure read: nothing new to ask for, no call made. A month is read once it has been over for %d days."
+msgstr "Leitura do Azure: nada de novo a solicitar, nenhuma chamada feita. Um mês é lido quando terminou há %d dias."
+
+#, php-format
+msgid "Azure read failed, the costs already read are kept: %s"
+msgstr "A leitura do Azure falhou, os custos já lidos são mantidos: %s"
+
+msgid "Azure cannot be reached (network, proxy or firewall)."
+msgstr "O Azure não pode ser acessado (rede, proxy ou firewall)."
+
+msgid "Microsoft Entra ID refused the service principal: check the tenant ID, the application (client) ID and the client secret, and that the secret has not expired."
+msgstr "O Microsoft Entra ID recusou a entidade de serviço: verifique o ID do locatário, o ID do aplicativo (cliente) e o segredo do cliente, e se o segredo não expirou."
+
+msgid "The service principal may not read the costs of this subscription: give it the Cost Management Reader role on the subscription."
+msgstr "A entidade de serviço não pode ler os custos desta assinatura: atribua a ela a função Cost Management Reader na assinatura."
+
+msgid "Azure does not know this subscription, or the Cost Details API does not cover it (only Enterprise Agreement and Microsoft Customer Agreement subscriptions): check the subscription ID, or import the export file."
+msgstr "O Azure não conhece esta assinatura, ou a API Cost Details não a cobre (só assinaturas Enterprise Agreement e Microsoft Customer Agreement): verifique o ID da assinatura ou importe o arquivo de exportação."
+
+msgid "Azure limits the number of calls: try again in a few minutes."
+msgstr "O Azure limita a quantidade de chamadas: tente novamente em alguns minutos."
+
+msgid "Azure Cost Management is unavailable: try again later."
+msgstr "O Azure Cost Management está indisponível: tente mais tarde."
+
+msgid "Azure could not prepare the cost report: try again later."
+msgstr "O Azure não conseguiu preparar o relatório de custos: tente mais tarde."
+
+msgid "The Azure cost report is too large to be read here: use a scheduled export and import its file instead."
+msgstr "O relatório de custos do Azure é grande demais para ser lido aqui: use uma exportação agendada e importe o arquivo dela."
+
+msgid "More calls than allowed for one read: allow more calls, or read again later."
+msgstr "Mais chamadas do que o permitido para uma leitura: permita mais chamadas ou leia novamente mais tarde."
+
+msgid "The identifiers of this Azure subscription are incomplete."
+msgstr "Os identificadores desta assinatura do Azure estão incompletos."
+
+msgid "Azure sent an unexpected answer."
+msgstr "O Azure enviou uma resposta inesperada."
+
+msgid "Azure subscription"
+msgid_plural "Azure subscriptions"
+msgstr[0] "Assinatura do Azure"
+msgstr[1] "Assinaturas do Azure"
+
+msgid "Give the subscription a name."
+msgstr "Dê um nome à assinatura."
+
+msgid "The tenant ID is a GUID or a domain name, for example contoso.onmicrosoft.com."
+msgstr "O ID do locatário é um GUID ou um nome de domínio, por exemplo contoso.onmicrosoft.com."
+
+msgid "The application (client) ID is a GUID, for example 00000000-0000-0000-0000-000000000000."
+msgstr "O ID do aplicativo (cliente) é um GUID, por exemplo 00000000-0000-0000-0000-000000000000."
+
+msgid "The subscription ID is a GUID, for example 00000000-0000-0000-0000-000000000000."
+msgstr "O ID da assinatura é um GUID, por exemplo 00000000-0000-0000-0000-000000000000."
+
+msgid "The client secret is required."
+msgstr "O segredo do cliente é obrigatório."
+
+msgid "A client secret has at least 8 characters, without spaces."
+msgstr "Um segredo do cliente tem pelo menos 8 caracteres, sem espaços."
+
+msgid "Reads the Azure costs (Cost Details API) of the subscriptions marked for it"
+msgstr "Lê os custos do Azure (API Cost Details) das assinaturas marcadas para isso"
+
+#, php-format
+msgid "Azure read: %1$d month, %2$d new lines, %3$d already known."
+msgid_plural "Azure read: %1$d months, %2$d new lines, %3$d already known."
+msgstr[0] "Leitura do Azure: %1$d mês, %2$d linhas novas, %3$d já conhecidas."
+msgstr[1] "Leitura do Azure: %1$d meses, %2$d linhas novas, %3$d já conhecidas."
+
+#, php-format
+msgid "%d line left out: its month is already imported from a cost file for the same subscription."
+msgid_plural "%d lines left out: their month is already imported from a cost file for the same subscription."
+msgstr[0] "%d linha deixada de lado: o mês dela já foi importado de um arquivo de custos da mesma assinatura."
+msgstr[1] "%d linhas deixadas de lado: o mês delas já foi importado de um arquivo de custos da mesma assinatura."
+
+#, php-format
+msgid "Azure is preparing the cost report: read again after %s."
+msgstr "O Azure está preparando o relatório de custos: leia novamente após %s."
+
+#, php-format
+msgid "The number of calls allowed is reached: %d month remains, read again to continue."
+msgid_plural "The number of calls allowed is reached: %d months remain, read again to continue."
+msgstr[0] "O número de chamadas permitido foi atingido: resta %d mês, leia novamente para continuar."
+msgstr[1] "O número de chamadas permitido foi atingido: restam %d meses, leia novamente para continuar."
+
+#, php-format
+msgid "%d call made."
+msgid_plural "%d calls made."
+msgstr[0] "%d chamada feita."
+msgstr[1] "%d chamadas feitas."
+
+msgid "Azure Cost Management API"
+msgstr "API do Azure Cost Management"
+
+msgid "Cost details of an Azure subscription (Enterprise Agreement or Microsoft Customer Agreement), read month by month from the Cost Details API with a read-only service principal."
+msgstr "Detalhe dos custos de uma assinatura do Azure (Enterprise Agreement ou Microsoft Customer Agreement), lido mês a mês pela API Cost Details com uma entidade de serviço somente leitura."

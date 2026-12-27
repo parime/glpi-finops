@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\AccountingExport;
 use GlpiPlugin\Finops\AssetMatcher;
 use GlpiPlugin\Finops\AwsAccount;
+use GlpiPlugin\Finops\AzureSubscription;
 use GlpiPlugin\Finops\ChargebackRule;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
@@ -67,6 +68,10 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'aws_accounts' => $tab === ConfigPage::TAB_SOURCES ? AwsAccount::listing() : [],
     'aws_action'   => Menu::url('aws'),
     'aws_limits'   => AwsAccount::limits(),
+    // Abonnements Azure lus par l'API Cost Details (issue #4), sans leur secret.
+    'azure_subscriptions' => $tab === ConfigPage::TAB_SOURCES ? AzureSubscription::listing() : [],
+    'azure_action'        => Menu::url('azure'),
+    'azure_limits'        => AzureSubscription::limits(),
     // Comptes OVHcloud (issue #26), sans leurs clés.
     'ovh_accounts' => $tab === ConfigPage::TAB_SOURCES ? OvhAccount::listing() : [],
     'ovh_action'   => Menu::url('ovh'),
