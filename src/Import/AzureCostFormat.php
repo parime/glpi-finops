@@ -172,23 +172,38 @@ final class AzureCostFormat
      * en première position désigne le jour (dmy), en deuxième position le jour aussi (mdy). Null si
      * aucune date ne tranche ou si le fichier se contredit.
      *
+     * Mois connu ($month, AAAA-MM : rapport de l'API Cost Details demandé pour un seul mois) : quand
+     * aucune valeur ne dépasse 12, l'ordre est celui où toutes les dates tombent dans ce mois (si
+     * les deux ordres conviennent, chaque date a le même jour et le même mois : dmy est rendu, sans
+     * effet sur la date lue).
+     *
      * @param iterable<string> $dates
      */
-    public static function dateOrder(iterable $dates): ?string
+    public static function dateOrder(iterable $dates, ?string $month = null): ?string
     {
         $dmy = $mdy = false;
+        $inMonthDmy = $inMonthMdy = true;
+        $wanted = $month !== null && preg_match('/^\d{4}-(\d{2})$/', $month, $mm) === 1 ? (int) $mm[1] : 0;
         foreach ($dates as $date) {
             if (preg_match('#^(\d{1,2})/(\d{1,2})/\d{4}\b#', trim($date), $m) !== 1) {
                 continue;
             }
             $dmy = $dmy || (int) $m[1] > 12;
             $mdy = $mdy || (int) $m[2] > 12;
+            $inMonthDmy = $inMonthDmy && (int) $m[2] === $wanted;
+            $inMonthMdy = $inMonthMdy && (int) $m[1] === $wanted;
         }
-        if ($dmy === $mdy) {
+        if ($dmy !== $mdy) {
+            return $dmy ? self::ORDER_DMY : self::ORDER_MDY;
+        }
+        if ($wanted === 0 || $dmy) {
             return null;
         }
+        if ($inMonthDmy) {
+            return self::ORDER_DMY;
+        }
 
-        return $dmy ? self::ORDER_DMY : self::ORDER_MDY;
+        return $inMonthMdy ? self::ORDER_MDY : null;
     }
 
     /** Vrai si la date est de la forme JJ/MM/AAAA ou MM/JJ/AAAA (avec ou sans heure). */

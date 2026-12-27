@@ -45,6 +45,7 @@ parameters:
             identifier: function.alreadyNarrowedType
             paths:
                 - src/Aws/GuzzleCeTransport.php
+                - src/Azure/GuzzleAzureTransport.php
                 - src/Compat/Http.php
                 - src/Ovh/GuzzleTransport.php
                 - src/Sangfor/GuzzleScpTransport.php

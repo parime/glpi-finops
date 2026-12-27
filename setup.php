@@ -25,9 +25,10 @@ use GlpiPlugin\Finops\DashboardCards;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\Profile;
 use GlpiPlugin\Finops\Resource;
+use GlpiPlugin\Finops\TimeCredit;
 use GlpiPlugin\Finops\UnderusedTicket;
 
-define('PLUGIN_FINOPS_VERSION', '0.12.0');
+define('PLUGIN_FINOPS_VERSION', '0.13.0');
 define('PLUGIN_FINOPS_MIN_GLPI', '11.0.0');
 // GLPI 11 et 12 depuis un seul code source (voir src/Compat/).
 define('PLUGIN_FINOPS_MAX_GLPI', '12.99.99');
@@ -62,16 +63,23 @@ function plugin_init_finops(): void
     // Anomalies de coût (issue #18) : modèle de notification réglable dans Configuration >
     // Notifications (notification envoyée seulement si activée dans la configuration du plugin).
     Plugin::registerClass(CostAnomaly::class, ['notificationtemplates_types' => true]);
+    // Forfaits de temps (issue #138) : onglet des contrats (périodes de crédit) et des tickets liés
+    // à un contrat qui a un forfait (solde, tâches décomptées), modèle de notification réglable.
+    Plugin::registerClass(TimeCredit::class, [
+        'addtabon'                    => ['Contract', 'Ticket'],
+        'notificationtemplates_types' => true,
+    ]);
 
     // Charte commune, section 9 : une seule entrée de menu d'usage (Gestion > FinOps, écrans en
     // onglets) et tous les réglages dans la page de configuration du plugin (Configuration > Plugins).
     $PLUGIN_HOOKS[Hooks::MENU_TOADD]['finops'] = ['management' => [Menu::class]];
     $PLUGIN_HOOKS[Hooks::CONFIG_PAGE]['finops'] = 'front/config.php';
 
-    // Clés AWS et OVHcloud et identifiants Sangfor, chiffrés par GLPIKey : déclarés pour que la commande de
-    // changement de clé de GLPI (security:change_key) les rechiffre.
+    // Clés AWS, secret Azure, clés OVHcloud et identifiants Sangfor, chiffrés par GLPIKey : déclarés
+    // pour que la commande de changement de clé de GLPI (security:change_key) les rechiffre.
     $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['finops'] = array_merge(
         \GlpiPlugin\Finops\AwsAccount::SECURED_FIELDS,
+        \GlpiPlugin\Finops\AzureSubscription::SECURED_FIELDS,
         \GlpiPlugin\Finops\OvhAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\SangforAccount::SECURED_FIELDS
     );

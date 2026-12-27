@@ -155,6 +155,8 @@
          </a>
       </div>
       <div class="col-12 col-xl-3 d-flex flex-wrap align-items-center gap-2">
+         {# Forfaits de temps (issue #138) : sous-page des budgets. #}
+         <a href="{{ timecredits_url }}" class="btn btn-outline-primary"><i class="ti ti-hourglass me-1"></i>{{ __('Time credits', 'finops') }}</a>
          {% if can_manage %}
             <a href="{{ page_url }}?new=1" class="btn btn-primary">
                <i class="ti ti-plus me-1"></i>{{ __('New budget', 'finops') }}

@@ -140,5 +140,6 @@ TemplateRenderer::getInstance()->display('@finops/budgets.html.twig', [
     ],
     'entity'     => (int) Session::getActiveEntity(),
     'import_url' => Session::haveRight(Menu::RIGHTNAME, CREATE) ? Menu::url(Menu::TAB_IMPORT) : '',
+    'timecredits_url' => Menu::url(\GlpiPlugin\Finops\TimeCredit::PAGE),
 ]);
 Html::footer();

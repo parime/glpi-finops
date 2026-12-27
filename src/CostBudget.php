@@ -42,6 +42,8 @@ use User;
  */
 class CostBudget extends RecordBase
 {
+    use PluginManagedRights;
+
     public const RIGHTNAME = Menu::RIGHTNAME;
 
     public const SCOPE_ENTITY = 'entity';
@@ -78,21 +80,6 @@ class CostBudget extends RecordBase
     public static function getFormURL($full = true)
     {
         return Menu::url(Menu::TAB_BUDGETS, [], (bool) $full);
-    }
-
-    public static function canCreate(): bool
-    {
-        return (bool) Session::haveRight(self::RIGHTNAME, UPDATE);
-    }
-
-    public static function canUpdate(): bool
-    {
-        return (bool) Session::haveRight(self::RIGHTNAME, UPDATE);
-    }
-
-    public static function canPurge(): bool
-    {
-        return (bool) Session::haveRight(self::RIGHTNAME, PURGE);
     }
 
     /**

@@ -2484,3 +2484,533 @@ msgid "%d paid call"
 msgid_plural "%d paid calls"
 msgstr[0] "%d llamada de pago"
 msgstr[1] "%d llamadas de pago"
+
+msgid "Report being prepared by Azure"
+msgstr "Informe en preparación en Azure"
+
+#, php-format
+msgid "Read again after %s"
+msgstr "Volver a leer después de %s"
+
+msgid "Azure subscriptions (Cost Management API)"
+msgstr "Suscripciones de Azure (API Cost Management)"
+
+msgid "Which service principal?"
+msgstr "¿Qué entidad de servicio?"
+
+msgid "In the Microsoft Entra admin center, App registrations: register an application for GLPI only, then create a client secret for it (Certificates & secrets)."
+msgstr "En el centro de administración de Microsoft Entra, Registros de aplicaciones: registre una aplicación solo para GLPI y cree un secreto de cliente para ella (Certificados y secretos)."
+
+msgid "In the Azure portal, on the subscription: Access control (IAM) > Add role assignment > the \"Cost Management Reader\" role > assign it to this application."
+msgstr "En el portal de Azure, en la suscripción: Control de acceso (IAM) > Agregar asignación de roles > el rol «Cost Management Reader» (lector de Cost Management) > asígnelo a esta aplicación."
+
+msgid "Copy here the subscription ID, the directory (tenant) ID, the application (client) ID and the secret value."
+msgstr "Copie aquí el identificador de suscripción, el identificador de directorio (inquilino), el identificador de aplicación (cliente) y el valor del secreto."
+
+msgid "This role only allows reading costs: the plugin never changes anything in Azure. The secret is encrypted by GLPI and never shown again. The Cost Details API covers Enterprise Agreement and Microsoft Customer Agreement subscriptions; for the others (pay-as-you-go, Visual Studio), import the export file."
+msgstr "Este rol solo permite leer los costes: el plugin nunca cambia nada en Azure. El secreto se cifra en GLPI y nunca se vuelve a mostrar. La API Cost Details cubre las suscripciones Enterprise Agreement y Microsoft Customer Agreement; para las demás (pago por uso, Visual Studio), importe el archivo de exportación."
+
+msgid "Secret"
+msgstr "Secreto"
+
+msgid "Amortized cost"
+msgstr "Coste amortizado"
+
+msgid "Actual cost"
+msgstr "Coste real"
+
+#, php-format
+msgid "%d call at most"
+msgid_plural "%d calls at most"
+msgstr[0] "%d llamada como máximo"
+msgstr[1] "%d llamadas como máximo"
+
+msgid "Two calls: a token, then the request of a one-day report"
+msgstr "Dos llamadas: un token y luego la solicitud de un informe de un día"
+
+msgid "Delete this Azure subscription? The costs already read are kept."
+msgstr "¿Eliminar esta suscripción de Azure? Los costes ya leídos se conservan."
+
+msgid "Add an Azure subscription"
+msgstr "Agregar una suscripción de Azure"
+
+msgid "Shown in the import journal, for example the customer or the department."
+msgstr "Se muestra en el registro de importaciones, por ejemplo el cliente o el departamento."
+
+msgid "Subscription ID"
+msgstr "Identificador de suscripción"
+
+msgid "In the Azure portal: Subscriptions, column \"Subscription ID\"."
+msgstr "En el portal de Azure: Suscripciones, columna «Id. de suscripción»."
+
+msgid "Directory (tenant) ID"
+msgstr "Identificador de directorio (inquilino)"
+
+msgid "In the Microsoft Entra admin center: App registrations, your application, \"Directory (tenant) ID\"."
+msgstr "En el centro de administración de Microsoft Entra: Registros de aplicaciones, su aplicación, «Id. de directorio (inquilino)»."
+
+msgid "Application (client) ID"
+msgstr "Identificador de aplicación (cliente)"
+
+msgid "Same page: \"Application (client) ID\"."
+msgstr "Misma página: «Id. de aplicación (cliente)»."
+
+msgid "Client secret"
+msgstr "Secreto de cliente"
+
+msgid "Certificates & secrets, the \"Value\" column (shown only once by Microsoft, not the \"Secret ID\"). Note its expiry date: a new secret will be needed then."
+msgstr "Certificados y secretos, columna «Valor» (Microsoft la muestra una sola vez; no el «Id. de secreto»). Anote su fecha de expiración: entonces hará falta un nuevo secreto."
+
+msgid "Actual cost (as invoiced)"
+msgstr "Coste real (tal como se factura)"
+
+msgid "Amortized cost (reservations spread over their term)"
+msgstr "Coste amortizado (reservas repartidas en su plazo)"
+
+msgid "Cost read"
+msgstr "Coste leído"
+
+msgid "Applies to the months not read yet. Keep the same choice as for the export files of this subscription, so as not to count commitments twice."
+msgstr "Se aplica a los meses aún no leídos. Mantenga la misma elección que para los archivos de exportación de esta suscripción, para no contar dos veces los compromisos."
+
+#, php-format
+msgid "The last finished months. A month is read once it has been over for %d days, then never asked for again."
+msgstr "Los últimos meses terminados. Un mes se lee cuando lleva %d días terminado y después no se vuelve a solicitar."
+
+msgid "Calls per read, at most"
+msgstr "Llamadas por lectura, como máximo"
+
+msgid "Azure does not bill these calls but limits their number. One month needs about 3 to 6 calls (token, report request, follow-up, download). A read that reaches the limit keeps the months already read and continues at the next read."
+msgstr "Azure no factura estas llamadas, pero limita su número. Un mes necesita unas 3 a 6 llamadas (token, solicitud del informe, seguimiento, descarga). Una lectura que alcanza el límite conserva los meses ya leídos y continúa en la lectura siguiente."
+
+#, php-format
+msgid "Optional. The scheduled task \"%s\" is disabled when the plugin is installed: enable it in Setup > Automatic actions. It calls Azure only for a finished month not read yet, or to follow a report being prepared."
+msgstr "Opcional. La tarea programada «%s» está desactivada al instalar el plugin: actívela en Configuración > Acciones automáticas. Solo llama a Azure para un mes terminado aún no leído o para seguir un informe en preparación."
+
+msgid "Read from Azure Cost Management"
+msgstr "Leer desde Azure Cost Management"
+
+msgid "Reads the cost details of each Azure subscription, in read-only mode, with the same columns as the Azure export file: one report per finished month, never asked for again once read. A month already imported from an export file of the same subscription is left out. A failed read writes nothing: the costs already read stay as they are."
+msgstr "Lee el detalle de costes de cada suscripción de Azure, en solo lectura, con las mismas columnas que el archivo de exportación de Azure: un informe por mes terminado, que no se vuelve a solicitar una vez leído. Un mes ya importado desde un archivo de exportación de la misma suscripción se omite. Una lectura fallida no escribe nada: los costes ya leídos quedan como están."
+
+msgid "Azure prepares each report in the background, often in about a minute. If it is not ready yet, the page says when to click \"Read now\" again: the report is then fetched without being asked for again."
+msgstr "Azure prepara cada informe en segundo plano, a menudo en un minuto aproximadamente. Si aún no está listo, la página indica cuándo volver a hacer clic en «Leer ahora»: el informe se recupera entonces sin volver a solicitarlo."
+
+msgid "No Azure subscription yet."
+msgstr "Aún no hay ninguna suscripción de Azure."
+
+#, php-format
+msgid "Months before %s"
+msgstr "Meses anteriores a %s"
+
+#, php-format
+msgid "%d call"
+msgid_plural "%d calls"
+msgstr[0] "%d llamada"
+msgstr[1] "%d llamadas"
+
+msgid "Manage the Azure subscriptions"
+msgstr "Gestionar las suscripciones de Azure"
+
+msgid "Azure subscription saved."
+msgstr "Suscripción de Azure guardada."
+
+msgid "Azure subscription deleted; the costs already read are kept."
+msgstr "Suscripción de Azure eliminada; los costes ya leídos se conservan."
+
+msgid "Connection to Azure Cost Management works: the service principal may read the costs of the subscription."
+msgstr "La conexión con Azure Cost Management funciona: la entidad de servicio puede leer los costes de la suscripción."
+
+#, php-format
+msgid "Connection to Azure Cost Management failed: %s"
+msgstr "La conexión con Azure Cost Management ha fallado: %s"
+
+#, php-format
+msgid "Azure is preparing the cost report: read again after %s. No call made."
+msgstr "Azure está preparando el informe de costes: vuelva a leer después de %s. No se ha hecho ninguna llamada."
+
+#, php-format
+msgid "Azure read: nothing new to ask for, no call made. A month is read once it has been over for %d days."
+msgstr "Lectura de Azure: nada nuevo que solicitar, no se ha hecho ninguna llamada. Un mes se lee cuando lleva %d días terminado."
+
+#, php-format
+msgid "Azure read failed, the costs already read are kept: %s"
+msgstr "La lectura de Azure ha fallado; los costes ya leídos se conservan: %s"
+
+msgid "Azure cannot be reached (network, proxy or firewall)."
+msgstr "No se puede acceder a Azure (red, proxy o cortafuegos)."
+
+msgid "Microsoft Entra ID refused the service principal: check the tenant ID, the application (client) ID and the client secret, and that the secret has not expired."
+msgstr "Microsoft Entra ID ha rechazado la entidad de servicio: compruebe el identificador de inquilino, el identificador de aplicación (cliente) y el secreto de cliente, y que el secreto no haya expirado."
+
+msgid "The service principal may not read the costs of this subscription: give it the Cost Management Reader role on the subscription."
+msgstr "La entidad de servicio no puede leer los costes de esta suscripción: asígnele el rol Cost Management Reader en la suscripción."
+
+msgid "Azure does not know this subscription, or the Cost Details API does not cover it (only Enterprise Agreement and Microsoft Customer Agreement subscriptions): check the subscription ID, or import the export file."
+msgstr "Azure no conoce esta suscripción o la API Cost Details no la cubre (solo suscripciones Enterprise Agreement y Microsoft Customer Agreement): compruebe el identificador de suscripción o importe el archivo de exportación."
+
+msgid "Azure limits the number of calls: try again in a few minutes."
+msgstr "Azure limita el número de llamadas: inténtelo de nuevo en unos minutos."
+
+msgid "Azure Cost Management is unavailable: try again later."
+msgstr "Azure Cost Management no está disponible: inténtelo más tarde."
+
+msgid "Azure could not prepare the cost report: try again later."
+msgstr "Azure no ha podido preparar el informe de costes: inténtelo más tarde."
+
+msgid "The Azure cost report is too large to be read here: use a scheduled export and import its file instead."
+msgstr "El informe de costes de Azure es demasiado grande para leerlo aquí: use en su lugar una exportación programada e importe su archivo."
+
+msgid "More calls than allowed for one read: allow more calls, or read again later."
+msgstr "Más llamadas de las permitidas para una lectura: permita más llamadas o vuelva a leer más tarde."
+
+msgid "The identifiers of this Azure subscription are incomplete."
+msgstr "Los identificadores de esta suscripción de Azure están incompletos."
+
+msgid "Azure sent an unexpected answer."
+msgstr "Azure ha enviado una respuesta inesperada."
+
+msgid "Azure subscription"
+msgid_plural "Azure subscriptions"
+msgstr[0] "Suscripción de Azure"
+msgstr[1] "Suscripciones de Azure"
+
+msgid "Give the subscription a name."
+msgstr "Dé un nombre a la suscripción."
+
+msgid "The tenant ID is a GUID or a domain name, for example contoso.onmicrosoft.com."
+msgstr "El identificador de inquilino es un GUID o un nombre de dominio, por ejemplo contoso.onmicrosoft.com."
+
+msgid "The application (client) ID is a GUID, for example 00000000-0000-0000-0000-000000000000."
+msgstr "El identificador de aplicación (cliente) es un GUID, por ejemplo 00000000-0000-0000-0000-000000000000."
+
+msgid "The subscription ID is a GUID, for example 00000000-0000-0000-0000-000000000000."
+msgstr "El identificador de suscripción es un GUID, por ejemplo 00000000-0000-0000-0000-000000000000."
+
+msgid "The client secret is required."
+msgstr "El secreto de cliente es obligatorio."
+
+msgid "A client secret has at least 8 characters, without spaces."
+msgstr "Un secreto de cliente tiene al menos 8 caracteres, sin espacios."
+
+msgid "Reads the Azure costs (Cost Details API) of the subscriptions marked for it"
+msgstr "Lee los costes de Azure (API Cost Details) de las suscripciones marcadas para ello"
+
+#, php-format
+msgid "Azure read: %1$d month, %2$d new lines, %3$d already known."
+msgid_plural "Azure read: %1$d months, %2$d new lines, %3$d already known."
+msgstr[0] "Lectura de Azure: %1$d mes, %2$d líneas nuevas, %3$d ya conocidas."
+msgstr[1] "Lectura de Azure: %1$d meses, %2$d líneas nuevas, %3$d ya conocidas."
+
+#, php-format
+msgid "%d line left out: its month is already imported from a cost file for the same subscription."
+msgid_plural "%d lines left out: their month is already imported from a cost file for the same subscription."
+msgstr[0] "%d línea omitida: su mes ya se importó desde un archivo de costes de la misma suscripción."
+msgstr[1] "%d líneas omitidas: su mes ya se importó desde un archivo de costes de la misma suscripción."
+
+#, php-format
+msgid "Azure is preparing the cost report: read again after %s."
+msgstr "Azure está preparando el informe de costes: vuelva a leer después de %s."
+
+#, php-format
+msgid "The number of calls allowed is reached: %d month remains, read again to continue."
+msgid_plural "The number of calls allowed is reached: %d months remain, read again to continue."
+msgstr[0] "Se ha alcanzado el número de llamadas permitido: queda %d mes, vuelva a leer para continuar."
+msgstr[1] "Se ha alcanzado el número de llamadas permitido: quedan %d meses, vuelva a leer para continuar."
+
+#, php-format
+msgid "%d call made."
+msgid_plural "%d calls made."
+msgstr[0] "%d llamada realizada."
+msgstr[1] "%d llamadas realizadas."
+
+msgid "Azure Cost Management API"
+msgstr "API de Azure Cost Management"
+
+msgid "Cost details of an Azure subscription (Enterprise Agreement or Microsoft Customer Agreement), read month by month from the Cost Details API with a read-only service principal."
+msgstr "Detalle de costes de una suscripción de Azure (Enterprise Agreement o Microsoft Customer Agreement), leído mes a mes desde la API Cost Details con una entidad de servicio de solo lectura."
+
+msgid "Time credits"
+msgstr "Bonos de horas"
+
+#, php-format
+msgid "Remaining: %s"
+msgstr "Restante: %s"
+
+msgid "No task with a duration in this period yet. The time entered in the tasks of the tickets linked to the contract is counted here."
+msgstr "Todavía no hay ninguna tarea con duración en este periodo. Aquí se descuenta el tiempo introducido en las tareas de los tickets vinculados al contrato."
+
+msgid "Task category"
+msgstr "Categoría de tarea"
+
+msgid "Duration (hours)"
+msgstr "Duración (horas)"
+
+msgid "Counted (hours)"
+msgstr "Descontado (horas)"
+
+msgid "Counting"
+msgstr "Descuento"
+
+msgid "Not counted"
+msgstr "No descontada"
+
+msgid "Count it again"
+msgstr "Volver a descontar"
+
+msgid "Reason (warranty, goodwill...)"
+msgstr "Motivo (garantía, gesto comercial...)"
+
+msgid "Do not count"
+msgstr "No descontar"
+
+msgid "Counted"
+msgstr "Descontada"
+
+msgid "The GLPI contract of the customer (Management > Contracts). Link the tickets to this contract to count their tasks."
+msgstr "El contrato GLPI del cliente (Gestión > Contratos). Vincule los tickets a este contrato para descontar sus tareas."
+
+msgid "For example \"Support 2027\". Empty: the name of the contract."
+msgstr "Por ejemplo «Soporte 2027». Vacío: el nombre del contrato."
+
+msgid "First day"
+msgstr "Primer día"
+
+msgid "Last day"
+msgstr "Último día"
+
+msgid "Only the tasks dated in this period are counted."
+msgstr "Solo se descuentan las tareas fechadas en este periodo."
+
+msgid "Unit"
+msgstr "Unidad"
+
+msgid "Quantity bought"
+msgstr "Cantidad comprada"
+
+msgid "Hours or days bought for the period; half days are written 0.5."
+msgstr "Horas o días comprados para el periodo; medio día se escribe 0.5."
+
+msgid "Hours in a day"
+msgstr "Horas por día"
+
+msgid "For a credit in days: number of task hours that make one day."
+msgstr "Para un bono en días: número de horas de tareas que forman un día."
+
+msgid "Rounding"
+msgstr "Redondeo"
+
+msgid "Applied to the duration of each task, never to the total."
+msgstr "Se aplica a la duración de cada tarea, nunca al total."
+
+msgid "Carry over the remaining time of the previous period"
+msgstr "Trasladar el tiempo restante del periodo anterior"
+
+msgid "The unused time of the previous credit of the same contract is added to this one."
+msgstr "El tiempo no utilizado del bono anterior del mismo contrato se suma a este."
+
+#, php-format
+msgid "Used up threshold (%)"
+msgstr "Umbral de agotamiento (%)"
+
+#, php-format
+msgid "The credit is reported as used up from this share (by default 100 %)."
+msgstr "El bono se indica como agotado a partir de esta parte (por defecto 100 %)."
+
+msgid "Send the GLPI notification"
+msgstr "Enviar la notificación GLPI"
+
+msgid "When a threshold is reached; recipients in Setup > Notifications."
+msgstr "Cuando se alcanza un umbral; destinatarios en Configuración > Notificaciones."
+
+msgid "Time credit manager"
+msgstr "Responsable del bono"
+
+msgid "Receives the alerts (target \"Time credit manager\" of the GLPI notification)."
+msgstr "Recibe las alertas (destinatario «Responsable del bono» de la notificación GLPI)."
+
+msgid "Hourly rate (optional)"
+msgstr "Tarifa por hora (opcional)"
+
+msgid "Values the consumed time and the overrun. Leave empty to show only times."
+msgstr "Valora el tiempo consumido y el exceso. Déjelo vacío para mostrar solo tiempos."
+
+msgid "Hours or days bought by a customer for a period, on a GLPI contract, and counted from the duration of the tasks of the tickets linked to that contract: balance, alerts and monthly statement."
+msgstr "Horas o días comprados por un cliente para un periodo, en un contrato GLPI, y descontados de la duración de las tareas de los tickets vinculados a ese contrato: saldo, alertas y extracto mensual."
+
+msgid "Add a credit period from the Time credits tab of the contract, link the tickets of the customer to the contract, then watch the credits nearly or fully used up."
+msgstr "Añada un periodo de crédito desde la pestaña Bonos de horas del contrato, vincule los tickets del cliente al contrato y vigile los bonos casi o totalmente agotados."
+
+msgid "All"
+msgstr "Todos"
+
+msgid "To watch"
+msgstr "A vigilar"
+
+msgid "Overrun"
+msgstr "Excedido"
+
+msgid "New time credit"
+msgstr "Nuevo bono de horas"
+
+msgid "Compares every time credit with the duration of the tasks and sends the alerts not sent yet."
+msgstr "Compara cada bono de horas con la duración de las tareas y envía las alertas aún no enviadas."
+
+#, php-format
+msgid "%s hours a day"
+msgstr "%s horas por día"
+
+msgid "Carried over"
+msgstr "Trasladado"
+
+msgid "Value of the consumed time"
+msgstr "Valor del tiempo consumido"
+
+msgid "Value of the overrun"
+msgstr "Valor del exceso"
+
+msgid "Statement"
+msgstr "Extracto"
+
+msgid "Whole period"
+msgstr "Todo el periodo"
+
+#, php-format
+msgid "Total counted: %s hours"
+msgstr "Total descontado: %s horas"
+
+msgid "No alert sent yet for this time credit."
+msgstr "Todavía no se ha enviado ninguna alerta para este bono."
+
+msgid "Edit the time credit"
+msgstr "Modificar el bono"
+
+msgid "Delete this time credit? The contract, tickets and tasks are kept."
+msgstr "¿Eliminar este bono? El contrato, los tickets y las tareas se conservan."
+
+msgid "Delete the time credit"
+msgstr "Eliminar el bono"
+
+msgid "No time credit in this state"
+msgstr "Ningún bono en este estado"
+
+msgid "No time credit yet"
+msgstr "Todavía no hay bonos de horas"
+
+msgid "Open a contract in Management > Contracts, then its Time credits tab, to add the hours or days bought by the customer."
+msgstr "Abra un contrato en Gestión > Contratos y luego su pestaña Bonos de horas para añadir las horas o días comprados por el cliente."
+
+msgid "Balance"
+msgstr "Saldo"
+
+msgid "Time credits of this contract"
+msgstr "Bonos de horas de este contrato"
+
+msgid "All the time credits"
+msgstr "Todos los bonos de horas"
+
+msgid "A time credit counts the duration of the tasks of the tickets linked to this contract (Contracts tab of the ticket), dated in its period. Nothing is copied: changing a task duration changes the balance."
+msgstr "Un bono de horas descuenta la duración de las tareas de los tickets vinculados a este contrato (pestaña Contratos del ticket), fechadas en su periodo. No se copia nada: cambiar la duración de una tarea cambia el saldo."
+
+msgid "No time credit on this contract yet."
+msgstr "Todavía no hay bonos de horas en este contrato."
+
+msgid "Add a credit period"
+msgstr "Añadir un periodo de crédito"
+
+msgid "The time credits of the contracts of this ticket are ended or in an entity you cannot see."
+msgstr "Los bonos de los contratos de este ticket han terminado o están en una entidad que usted no ve."
+
+msgid "Counted on this ticket"
+msgstr "Descontado en este ticket"
+
+msgid "This time credit is used up: tell the manager before adding time, or plan a new credit period."
+msgstr "Este bono está agotado: avise al responsable antes de añadir tiempo o prevea un nuevo periodo de crédito."
+
+msgid "This time credit is nearly used up."
+msgstr "Este bono está casi agotado."
+
+msgid "Time credit saved."
+msgstr "Bono de horas guardado."
+
+msgid "Time credit deleted. The contract, tickets and tasks are kept."
+msgstr "Bono de horas eliminado. El contrato, los tickets y las tareas se conservan."
+
+#, php-format
+msgid "%1$d time credits checked, %2$d new alerts"
+msgstr "%1$d bonos de horas comprobados, %2$d alertas nuevas"
+
+msgid "The task is no longer counted in the time credits."
+msgstr "La tarea ya no se descuenta en los bonos de horas."
+
+msgid "The task is counted again in the time credits."
+msgstr "La tarea vuelve a descontarse en los bonos de horas."
+
+msgid "Hours"
+msgstr "Horas"
+
+msgid "Days"
+msgstr "Días"
+
+msgid "hours"
+msgstr "horas"
+
+msgid "days"
+msgstr "días"
+
+msgid "Exact duration of each task"
+msgstr "Duración exacta de cada tarea"
+
+#, php-format
+msgid "Each task rounded up to %d minutes"
+msgstr "Cada tarea redondeada al alza a %d minutos"
+
+msgid "Used up"
+msgstr "Agotado"
+
+msgid "Within the credit"
+msgstr "Dentro del bono"
+
+msgid "Nothing consumed yet"
+msgstr "Nada consumido aún"
+
+msgid "Upcoming"
+msgstr "Próximo"
+
+msgid "In progress"
+msgstr "En curso"
+
+msgid "Ended"
+msgstr "Terminado"
+
+msgid "Time credit used up"
+msgstr "Bono de horas agotado"
+
+msgid "Choose the contract of the time credit."
+msgstr "Elija el contrato del bono de horas."
+
+msgid "Give the time credit a name."
+msgstr "Dé un nombre al bono de horas."
+
+msgid "Give the number of hours or days bought, above zero."
+msgstr "Indique el número de horas o días comprados, mayor que cero."
+
+msgid "Give the first and last day of the period, the last day after the first."
+msgstr "Indique el primer y el último día del periodo, el último después del primero."
+
+msgid "Ticket ID"
+msgstr "ID del ticket"
+
+msgid "Not counted because"
+msgstr "No descontada porque"
+
+msgid "Compares each time credit with the duration of the tasks and sends the alerts"
+msgstr "Compara cada bono de horas con la duración de las tareas y envía las alertas"
+
+msgid "Time credit warning threshold reached"
+msgstr "Umbral de alerta del bono de horas alcanzado"
+
+msgid "Time credit"
+msgid_plural "Time credits"
+msgstr[0] "Bono de horas"
+msgstr[1] "Bonos de horas"

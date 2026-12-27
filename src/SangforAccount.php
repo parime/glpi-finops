@@ -42,6 +42,8 @@ use Session;
  */
 class SangforAccount extends RecordBase
 {
+    use ConfigManagedRights;
+
     public const RIGHTNAME = Menu::RIGHTNAME;
 
     public const SECRETS = ['username', 'password'];
@@ -65,21 +67,6 @@ class SangforAccount extends RecordBase
     public static function getIcon()
     {
         return 'ti ti-server-2';
-    }
-
-    public static function canCreate(): bool
-    {
-        return (bool) Session::haveRight('config', UPDATE);
-    }
-
-    public static function canUpdate(): bool
-    {
-        return (bool) Session::haveRight('config', UPDATE);
-    }
-
-    public static function canPurge(): bool
-    {
-        return (bool) Session::haveRight('config', UPDATE);
     }
 
     public function prepareInputForAdd($input)

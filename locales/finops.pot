@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 23:56+0000\n"
+"POT-Creation-Date: 2026-12-27 12:27+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -52,6 +52,10 @@ msgstr ""
 msgid "Budgets at risk"
 msgstr ""
 
+#: templates/budgets.html.twig templates/timecredits.html.twig
+msgid "Time credits"
+msgstr ""
+
 #: templates/budgets.html.twig
 msgid "New budget"
 msgstr ""
@@ -62,11 +66,12 @@ msgid ""
 "yet for this period."
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/timecredits.html.twig
 msgid "Check now"
 msgstr ""
 
 #: templates/budgets.html.twig templates/allocation.html.twig
+#: templates/_timecredit.html.twig
 msgid "Inactive"
 msgstr ""
 
@@ -116,7 +121,7 @@ msgstr ""
 msgid "GLPI budget"
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig src/NotificationTargetTimeCredit.php:123
 msgid "Remaining"
 msgstr ""
 
@@ -146,7 +151,7 @@ msgstr ""
 msgid "Never"
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/timecredits.html.twig
 msgid "Alert history"
 msgstr ""
 
@@ -155,17 +160,20 @@ msgid "No alert sent yet for this budget."
 msgstr ""
 
 #: templates/budgets.html.twig templates/ticket_budget.html.twig
-#: front/allocation.php:98 src/NotificationTargetCostBudget.php:118
+#: templates/timecredits.html.twig templates/timecredit_contract_tab.html.twig
+#: templates/timecredit_ticket_tab.html.twig front/allocation.php:98
+#: src/NotificationTargetCostBudget.php:118
 msgid "Period"
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/timecredits.html.twig
 msgid "Alert"
 msgstr ""
 
 #: templates/budgets.html.twig templates/budget_core_tab.html.twig
 #: templates/budget_ticket_tab.html.twig templates/ticket_budget.html.twig
-#: src/NotificationTargetCostBudget.php:123
+#: templates/timecredits.html.twig src/NotificationTargetCostBudget.php:123
+#: src/NotificationTargetTimeCredit.php:122
 msgid "Consumed"
 msgstr ""
 
@@ -204,7 +212,8 @@ msgstr ""
 msgid "Delete the budget"
 msgstr ""
 
-#: templates/budgets.html.twig templates/forecast.html.twig
+#: templates/budgets.html.twig templates/timecredits.html.twig
+#: templates/forecast.html.twig
 msgid "Budgets"
 msgstr ""
 
@@ -234,6 +243,7 @@ msgstr ""
 
 #: templates/budgets.html.twig templates/optimization.html.twig
 #: templates/budget_core_tab.html.twig templates/budget_ticket_tab.html.twig
+#: templates/timecredits.html.twig templates/timecredit_contract_tab.html.twig
 #: templates/config.html.twig
 msgid "Status"
 msgstr ""
@@ -255,7 +265,9 @@ msgstr ""
 msgid "Import a cost file"
 msgstr ""
 
-#: templates/budgets.html.twig src/NotificationTargetCostBudget.php:124
+#: templates/budgets.html.twig templates/_timecredit.html.twig
+#: src/NotificationTargetCostBudget.php:124
+#: src/NotificationTargetTimeCredit.php:124
 msgid "Consumed (%)"
 msgstr ""
 
@@ -295,7 +307,8 @@ msgid "The amount applies to each calendar month, quarter or year."
 msgstr ""
 
 #: templates/budgets.html.twig templates/_sangfor_accounts.html.twig
-#: src/AccountingExport.php:240 src/Allocation.php:234 src/Allocation.php:246
+#: templates/_timecredit.html.twig src/AccountingExport.php:240
+#: src/Allocation.php:234 src/Allocation.php:246
 #: src/NotificationTargetCostAnomaly.php:81
 #: src/NotificationTargetCostBudget.php:122
 msgid "Currency"
@@ -307,7 +320,7 @@ msgid ""
 "never converted."
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/_timecredit.html.twig
 msgid "Warning threshold (%)"
 msgstr ""
 
@@ -418,10 +431,12 @@ msgid "Never measurable with the current sources"
 msgstr ""
 
 #: templates/optimization.html.twig templates/allocation.html.twig
+#: templates/timecredits.html.twig
 msgid "Show"
 msgstr ""
 
-#: templates/optimization.html.twig templates/anomalies.html.twig
+#: templates/optimization.html.twig templates/timecredits.html.twig
+#: templates/anomalies.html.twig
 msgid "Filter"
 msgstr ""
 
@@ -563,7 +578,9 @@ msgstr ""
 msgid "Login"
 msgstr ""
 
-#: templates/_sangfor_accounts.html.twig templates/_sangfor_read.html.twig
+#: templates/_sangfor_accounts.html.twig templates/_aws_accounts.html.twig
+#: templates/_aws_read.html.twig templates/_azure_subscriptions.html.twig
+#: templates/_sangfor_read.html.twig templates/_azure_read.html.twig
 #: templates/_ovh_accounts.html.twig templates/_ovh_read.html.twig
 msgid "Last read"
 msgstr ""
@@ -572,11 +589,13 @@ msgstr ""
 msgid "Self-signed certificate accepted"
 msgstr ""
 
-#: templates/_sangfor_accounts.html.twig templates/_ovh_accounts.html.twig
+#: templates/_sangfor_accounts.html.twig templates/_aws_accounts.html.twig
+#: templates/_azure_subscriptions.html.twig templates/_ovh_accounts.html.twig
 msgid "Saved, encrypted"
 msgstr ""
 
-#: templates/_sangfor_accounts.html.twig templates/_ovh_accounts.html.twig
+#: templates/_sangfor_accounts.html.twig templates/_aws_accounts.html.twig
+#: templates/_azure_subscriptions.html.twig templates/_ovh_accounts.html.twig
 msgid "Incomplete"
 msgstr ""
 
@@ -610,7 +629,8 @@ msgstr ""
 msgid "User name"
 msgstr ""
 
-#: templates/_sangfor_accounts.html.twig templates/_ovh_accounts.html.twig
+#: templates/_sangfor_accounts.html.twig templates/_aws_accounts.html.twig
+#: templates/_azure_subscriptions.html.twig templates/_ovh_accounts.html.twig
 msgid "Saved, unchanged if left empty"
 msgstr ""
 
@@ -677,7 +697,8 @@ msgid "Change the format"
 msgstr ""
 
 #: templates/_accounting_export.html.twig templates/overview.html.twig
-#: templates/forecast.html.twig src/AccountingExport.php:239
+#: templates/timecredits.html.twig templates/forecast.html.twig
+#: src/AccountingExport.php:239
 msgid "Month"
 msgstr ""
 
@@ -771,6 +792,130 @@ msgid_plural "%d rows"
 msgstr[0] ""
 msgstr[1] ""
 
+#: templates/_aws_accounts.html.twig
+msgid "AWS accounts (Cost Explorer)"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Which access key?"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid ""
+"In the AWS IAM console, create a user for GLPI only, attach to it a policy "
+"that allows nothing but reading the costs, then create an access key for it. "
+"The plugin never changes anything at AWS. The keys are encrypted by GLPI and "
+"never shown again."
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid ""
+"With the management account of an AWS organisation, the costs of all member "
+"accounts are read."
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Each call is billed by AWS"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid ""
+"AWS bills 0.01 USD for each call to the Cost Explorer API, page of results "
+"included. A read asks only for the days not read yet, and stops at the "
+"number of calls set for the account. \"Test the connection\" makes one call."
+msgstr ""
+
+#: templates/_aws_accounts.html.twig templates/_ovh_accounts.html.twig
+msgid "Keys"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
+msgid "Scheduled read"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
+#, php-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_aws_accounts.html.twig
+#, php-format
+msgid "%d paid call at most"
+msgid_plural "%d paid calls at most"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_aws_accounts.html.twig
+msgid "One paid call (0.01 USD)"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
+msgid "Test the connection"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Delete this AWS account? The costs already read are kept."
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Add an AWS account"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig templates/_ovh_accounts.html.twig
+msgid ""
+"Shown in the import journal, for example the customer account or the "
+"department."
+msgstr ""
+
+#: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
+#: templates/_ovh_accounts.html.twig
+msgid "The cost lines read belong to this entity."
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Access key ID"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Secret access key"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig templates/_aws_read.html.twig
+#: templates/_azure_subscriptions.html.twig templates/_azure_read.html.twig
+#: templates/_ovh_accounts.html.twig templates/_ovh_read.html.twig
+msgid "Months read"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid ""
+"The current month and the previous ones. Days already read are never asked "
+"for again, so they cost nothing more."
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Paid calls per read, at most"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid ""
+"AWS bills each call (one call per page of results) 0.01 USD. A read that "
+"would need more calls stops without importing anything."
+msgstr ""
+
+#: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
+msgid "Read by the scheduled task"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+#, php-format
+msgid ""
+"Optional. The scheduled task \"%s\" is disabled when the plugin is "
+"installed: enable it in Setup > Automatic actions. It calls AWS only when a "
+"new month may be final."
+msgstr ""
+
 #: templates/_ovh_status.html.twig
 #, php-format
 msgid "Read on %s"
@@ -788,6 +933,76 @@ msgstr ""
 
 #: templates/_ovh_status.html.twig
 msgid "Never read"
+msgstr ""
+
+#: templates/_aws_read.html.twig
+msgid "Read from AWS Cost Explorer"
+msgstr ""
+
+#: templates/_aws_read.html.twig
+msgid ""
+"Reads the daily unblended costs per AWS account and service, in read-only "
+"mode (without the detail per resource of the AWS cost file). Only the days "
+"that AWS marks final are imported; a month already imported from a cost file "
+"of the same AWS account is left out. A failed read writes nothing: the costs "
+"already read stay as they are."
+msgstr ""
+
+#: templates/_aws_read.html.twig
+msgid ""
+"AWS bills 0.01 USD for each call (one call per page of results). \"Read "
+"now\" asks only for the days not read yet."
+msgstr ""
+
+#: templates/_aws_read.html.twig
+msgid "No AWS account yet."
+msgstr ""
+
+#: templates/_aws_read.html.twig templates/_sangfor_read.html.twig
+#: templates/_azure_read.html.twig templates/_ovh_read.html.twig
+msgid "Add one in the settings (Cost sources tab)"
+msgstr ""
+
+#: templates/_aws_read.html.twig templates/_sangfor_read.html.twig
+#: templates/_azure_read.html.twig templates/_ovh_read.html.twig
+msgid "An administrator adds them in the settings of the plugin."
+msgstr ""
+
+#: templates/_aws_read.html.twig templates/_azure_read.html.twig
+msgid "Read up to"
+msgstr ""
+
+#: templates/_aws_read.html.twig
+#, php-format
+msgid "Final days before %s"
+msgstr ""
+
+#: templates/_aws_read.html.twig templates/_azure_read.html.twig
+msgid "Nothing yet"
+msgstr ""
+
+#: templates/_aws_read.html.twig
+#, php-format
+msgid "%d paid call"
+msgid_plural "%d paid calls"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_aws_read.html.twig
+#, php-format
+msgid "%1$d paid call at most (%2$s USD)"
+msgid_plural "%1$d paid calls at most (%2$s USD)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_aws_read.html.twig templates/sangfor_inventory.html.twig
+#: templates/_sangfor_read.html.twig templates/_azure_read.html.twig
+#: templates/_ovh_read.html.twig
+msgid "Read now"
+msgstr ""
+
+#: templates/_aws_read.html.twig
+msgid "Manage the AWS accounts"
 msgstr ""
 
 #: templates/allocation.html.twig
@@ -820,7 +1035,7 @@ msgstr ""
 msgid "Tag key"
 msgstr ""
 
-#: templates/allocation.html.twig
+#: templates/allocation.html.twig templates/timecredits.html.twig
 msgid "Export CSV"
 msgstr ""
 
@@ -845,7 +1060,7 @@ msgstr ""
 
 #: templates/allocation.html.twig templates/import.html.twig
 #: templates/forecast.html.twig src/Allocation.php:245
-#: src/DashboardCards.php:294
+#: src/DashboardCards.php:296
 msgid "Cost"
 msgstr ""
 
@@ -859,6 +1074,7 @@ msgstr ""
 
 #: templates/allocation.html.twig templates/overview.html.twig
 #: src/Allocation.php:234 src/Allocation.php:254 src/Allocation.php:255
+#: src/TimeCredit.php:567
 msgid "Total"
 msgstr ""
 
@@ -1002,7 +1218,7 @@ msgid "Link a resource to this asset from Management > FinOps > Resources."
 msgstr ""
 
 #: templates/resource_tab.html.twig templates/overview.html.twig
-#: src/DashboardCards.php:204
+#: src/DashboardCards.php:206
 msgid "Resources not linked to an asset"
 msgstr ""
 
@@ -1012,8 +1228,8 @@ msgstr ""
 
 #: templates/resource_tab.html.twig templates/ticket_underused.html.twig
 #: templates/import.html.twig templates/underused_ticket_tab.html.twig
-#: templates/resources.html.twig src/ChargebackRule.php:92
-#: src/ChargebackRule.php:121 src/CostBudget.php:105
+#: templates/resources.html.twig src/ChargebackRule.php:79
+#: src/ChargebackRule.php:108 src/CostBudget.php:92
 #: src/NotificationTargetCostAnomaly.php:75
 msgid "Provider"
 msgstr ""
@@ -1033,8 +1249,8 @@ msgid "Cost by month"
 msgstr ""
 
 #: templates/ticket_underused.html.twig templates/import.html.twig
-#: templates/resources.html.twig src/ChargebackRule.php:93
-#: src/ChargebackRule.php:122 src/CostBudget.php:106
+#: templates/resources.html.twig src/ChargebackRule.php:80
+#: src/ChargebackRule.php:109 src/CostBudget.php:93
 msgid "Account"
 msgstr ""
 
@@ -1059,11 +1275,6 @@ msgstr ""
 msgid ""
 "Check the allocations, then confirm the proposed links one by one. Nothing "
 "is linked without your click."
-msgstr ""
-
-#: templates/sangfor_inventory.html.twig templates/_sangfor_read.html.twig
-#: templates/_ovh_read.html.twig
-msgid "Read now"
 msgstr ""
 
 #: templates/sangfor_inventory.html.twig
@@ -1196,8 +1407,8 @@ msgid ""
 "Import a cost file, then review the months and providers that cost the most."
 msgstr ""
 
-#: templates/overview.html.twig src/DashboardCards.php:125
-#: src/DashboardCards.php:245
+#: templates/overview.html.twig src/DashboardCards.php:127
+#: src/DashboardCards.php:247
 msgid "No cost imported yet"
 msgstr ""
 
@@ -1346,7 +1557,7 @@ msgstr ""
 msgid "Last checked: %s (checked again every 12 hours)."
 msgstr ""
 
-#: templates/ticket_budget.html.twig src/CostBudget.php:60
+#: templates/ticket_budget.html.twig src/CostBudget.php:62
 msgid "Budget"
 msgid_plural "Budgets"
 msgstr[0] ""
@@ -1361,6 +1572,418 @@ msgid ""
 "Ticket proposed by the FinOps plugin and created by the requester. Explain "
 "the cause of the overspend and the decision taken (raise the budget, reduce "
 "the resources)."
+msgstr ""
+
+#: templates/_timecredit.html.twig
+#, php-format
+msgid "Remaining: %s"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid ""
+"No task with a duration in this period yet. The time entered in the tasks of "
+"the tickets linked to the contract is counted here."
+msgstr ""
+
+#: templates/_timecredit.html.twig src/TimeCredit.php:573
+msgid "Task category"
+msgstr ""
+
+#: templates/_timecredit.html.twig src/TimeCredit.php:573
+msgid "Duration (hours)"
+msgstr ""
+
+#: templates/_timecredit.html.twig src/TimeCredit.php:573
+msgid "Counted (hours)"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Counting"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Not counted"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Count it again"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Reason (warranty, goodwill...)"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Do not count"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Counted"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid ""
+"The GLPI contract of the customer (Management > Contracts). Link the tickets "
+"to this contract to count their tasks."
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "For example \"Support 2027\". Empty: the name of the contract."
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "First day"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Last day"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Only the tasks dated in this period are counted."
+msgstr ""
+
+#: templates/_timecredit.html.twig src/NotificationTargetTimeCredit.php:120
+msgid "Unit"
+msgstr ""
+
+#: templates/_timecredit.html.twig templates/timecredits.html.twig
+msgid "Quantity bought"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Hours or days bought for the period; half days are written 0.5."
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Hours in a day"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "For a credit in days: number of task hours that make one day."
+msgstr ""
+
+#: templates/_timecredit.html.twig templates/timecredits.html.twig
+msgid "Rounding"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Applied to the duration of each task, never to the total."
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Carry over the remaining time of the previous period"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid ""
+"The unused time of the previous credit of the same contract is added to this "
+"one."
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Used up threshold (%)"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "The credit is reported as used up from this share (by default 100 %)."
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Send the GLPI notification"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "When a threshold is reached; recipients in Setup > Notifications."
+msgstr ""
+
+#: templates/_timecredit.html.twig templates/timecredits.html.twig
+#: src/NotificationTargetTimeCredit.php:56
+msgid "Time credit manager"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid ""
+"Receives the alerts (target \"Time credit manager\" of the GLPI "
+"notification)."
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid "Hourly rate (optional)"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid ""
+"Values the consumed time and the overrun. Leave empty to show only times."
+msgstr ""
+
+#: templates/_azure_status.html.twig
+msgid "Report being prepared by Azure"
+msgstr ""
+
+#: templates/_azure_status.html.twig
+#, php-format
+msgid "Read again after %s"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid ""
+"Hours or days bought by a customer for a period, on a GLPI contract, and "
+"counted from the duration of the tasks of the tickets linked to that "
+"contract: balance, alerts and monthly statement."
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid ""
+"Add a credit period from the Time credits tab of the contract, link the "
+"tickets of the customer to the contract, then watch the credits nearly or "
+"fully used up."
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "All"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "To watch"
+msgstr ""
+
+#: templates/timecredits.html.twig src/TimeCredit.php:119
+msgid "Overrun"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "New time credit"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid ""
+"Compares every time credit with the duration of the tasks and sends the "
+"alerts not sent yet."
+msgstr ""
+
+#: templates/timecredits.html.twig
+#, php-format
+msgid "%s hours a day"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "Carried over"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "Value of the consumed time"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "Value of the overrun"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "Statement"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "Whole period"
+msgstr ""
+
+#: templates/timecredits.html.twig
+#, php-format
+msgid "Total counted: %s hours"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "No alert sent yet for this time credit."
+msgstr ""
+
+#: templates/timecredits.html.twig templates/config.html.twig
+#: src/NotificationTargetTimeCredit.php:121
+msgid "Available"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "Edit the time credit"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "Delete this time credit? The contract, tickets and tasks are kept."
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "Delete the time credit"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "No time credit in this state"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid "No time credit yet"
+msgstr ""
+
+#: templates/timecredits.html.twig
+msgid ""
+"Open a contract in Management > Contracts, then its Time credits tab, to add "
+"the hours or days bought by the customer."
+msgstr ""
+
+#: templates/timecredits.html.twig templates/timecredit_contract_tab.html.twig
+msgid "Balance"
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid "Azure subscriptions (Cost Management API)"
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid "Which service principal?"
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid ""
+"In the Microsoft Entra admin center, App registrations: register an "
+"application for GLPI only, then create a client secret for it (Certificates "
+"& secrets)."
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid ""
+"In the Azure portal, on the subscription: Access control (IAM) > Add role "
+"assignment > the \"Cost Management Reader\" role > assign it to this "
+"application."
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid ""
+"Copy here the subscription ID, the directory (tenant) ID, the application "
+"(client) ID and the secret value."
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid ""
+"This role only allows reading costs: the plugin never changes anything in "
+"Azure. The secret is encrypted by GLPI and never shown again. The Cost "
+"Details API covers Enterprise Agreement and Microsoft Customer Agreement "
+"subscriptions; for the others (pay-as-you-go, Visual Studio), import the "
+"export file."
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid "Secret"
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig templates/_azure_read.html.twig
+msgid "Amortized cost"
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig templates/_azure_read.html.twig
+msgid "Actual cost"
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+#, php-format
+msgid "%d call at most"
+msgid_plural "%d calls at most"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid "Two calls: a token, then the request of a one-day report"
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid "Delete this Azure subscription? The costs already read are kept."
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid "Add an Azure subscription"
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid ""
+"Shown in the import journal, for example the customer or the department."
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid "Subscription ID"
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid "In the Azure portal: Subscriptions, column \"Subscription ID\"."
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid "Directory (tenant) ID"
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid ""
+"In the Microsoft Entra admin center: App registrations, your application, "
+"\"Directory (tenant) ID\"."
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid "Application (client) ID"
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid "Same page: \"Application (client) ID\"."
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid "Client secret"
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid ""
+"Certificates & secrets, the \"Value\" column (shown only once by Microsoft, "
+"not the \"Secret ID\"). Note its expiry date: a new secret will be needed "
+"then."
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid "Actual cost (as invoiced)"
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid "Amortized cost (reservations spread over their term)"
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid "Cost read"
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid ""
+"Applies to the months not read yet. Keep the same choice as for the export "
+"files of this subscription, so as not to count commitments twice."
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+#, php-format
+msgid ""
+"The last finished months. A month is read once it has been over for %d days, "
+"then never asked for again."
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid "Calls per read, at most"
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+msgid ""
+"Azure does not bill these calls but limits their number. One month needs "
+"about 3 to 6 calls (token, report request, follow-up, download). A read that "
+"reaches the limit keeps the months already read and continues at the next "
+"read."
+msgstr ""
+
+#: templates/_azure_subscriptions.html.twig
+#, php-format
+msgid ""
+"Optional. The scheduled task \"%s\" is disabled when the plugin is "
+"installed: enable it in Setup > Automatic actions. It calls Azure only for a "
+"finished month not read yet, or to follow a report being prepared."
 msgstr ""
 
 #: templates/import.html.twig
@@ -1557,6 +2180,29 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
+#: templates/timecredit_contract_tab.html.twig
+msgid "Time credits of this contract"
+msgstr ""
+
+#: templates/timecredit_contract_tab.html.twig
+msgid "All the time credits"
+msgstr ""
+
+#: templates/timecredit_contract_tab.html.twig
+msgid ""
+"A time credit counts the duration of the tasks of the tickets linked to this "
+"contract (Contracts tab of the ticket), dated in its period. Nothing is "
+"copied: changing a task duration changes the balance."
+msgstr ""
+
+#: templates/timecredit_contract_tab.html.twig
+msgid "No time credit on this contract yet."
+msgstr ""
+
+#: templates/timecredit_contract_tab.html.twig
+msgid "Add a credit period"
+msgstr ""
+
 #: templates/forecast.html.twig
 msgid ""
 "Where the costs are heading: projection of the current month, forecast of "
@@ -1643,7 +2289,7 @@ msgid ""
 "At least %d complete months of costs are needed to forecast the next months."
 msgstr ""
 
-#: templates/forecast.html.twig src/DashboardCards.php:295
+#: templates/forecast.html.twig src/DashboardCards.php:297
 msgid "Forecast"
 msgstr ""
 
@@ -1671,7 +2317,7 @@ msgstr ""
 msgid "Trend"
 msgstr ""
 
-#: templates/forecast.html.twig src/DashboardCards.php:406
+#: templates/forecast.html.twig src/DashboardCards.php:409
 msgid "Not specified"
 msgstr ""
 
@@ -1953,11 +2599,13 @@ msgid "Read-only API"
 msgstr ""
 
 #: templates/config.html.twig
-msgid "Available"
+msgid "Planned"
 msgstr ""
 
 #: templates/config.html.twig
-msgid "Planned"
+msgid ""
+"Google Cloud, Proxmox, Hyper-V and VMware are planned: see the roadmap "
+"issues of the project."
 msgstr ""
 
 #: templates/config.html.twig src/ConfigPage.php:53
@@ -1991,14 +2639,6 @@ msgstr ""
 msgid "No Sangfor SCP platform yet."
 msgstr ""
 
-#: templates/_sangfor_read.html.twig templates/_ovh_read.html.twig
-msgid "Add one in the settings (Cost sources tab)"
-msgstr ""
-
-#: templates/_sangfor_read.html.twig templates/_ovh_read.html.twig
-msgid "An administrator adds them in the settings of the plugin."
-msgstr ""
-
 #: templates/_sangfor_read.html.twig
 #, php-format
 msgid "%s machines: see the inventory"
@@ -2022,6 +2662,26 @@ msgstr ""
 
 #: templates/underused_ticket_tab.html.twig
 msgid "The resource of this ticket is in an entity you cannot see."
+msgstr ""
+
+#: templates/timecredit_ticket_tab.html.twig
+msgid ""
+"The time credits of the contracts of this ticket are ended or in an entity "
+"you cannot see."
+msgstr ""
+
+#: templates/timecredit_ticket_tab.html.twig
+msgid "Counted on this ticket"
+msgstr ""
+
+#: templates/timecredit_ticket_tab.html.twig
+msgid ""
+"This time credit is used up: tell the manager before adding time, or plan a "
+"new credit period."
+msgstr ""
+
+#: templates/timecredit_ticket_tab.html.twig
+msgid "This time credit is nearly used up."
 msgstr ""
 
 #: templates/anomalies.html.twig
@@ -2148,6 +2808,46 @@ msgstr ""
 msgid "Score %s"
 msgstr ""
 
+#: templates/_azure_read.html.twig
+msgid "Read from Azure Cost Management"
+msgstr ""
+
+#: templates/_azure_read.html.twig
+msgid ""
+"Reads the cost details of each Azure subscription, in read-only mode, with "
+"the same columns as the Azure export file: one report per finished month, "
+"never asked for again once read. A month already imported from an export "
+"file of the same subscription is left out. A failed read writes nothing: the "
+"costs already read stay as they are."
+msgstr ""
+
+#: templates/_azure_read.html.twig
+msgid ""
+"Azure prepares each report in the background, often in about a minute. If it "
+"is not ready yet, the page says when to click \"Read now\" again: the report "
+"is then fetched without being asked for again."
+msgstr ""
+
+#: templates/_azure_read.html.twig
+msgid "No Azure subscription yet."
+msgstr ""
+
+#: templates/_azure_read.html.twig
+#, php-format
+msgid "Months before %s"
+msgstr ""
+
+#: templates/_azure_read.html.twig
+#, php-format
+msgid "%d call"
+msgid_plural "%d calls"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_azure_read.html.twig
+msgid "Manage the Azure subscriptions"
+msgstr ""
+
 #: templates/_ovh_accounts.html.twig
 msgid "OVHcloud accounts"
 msgstr ""
@@ -2169,25 +2869,11 @@ msgid "API region"
 msgstr ""
 
 #: templates/_ovh_accounts.html.twig
-msgid "Keys"
-msgstr ""
-
-#: templates/_ovh_accounts.html.twig
 msgid "Delete this OVHcloud account? The costs already read are kept."
 msgstr ""
 
 #: templates/_ovh_accounts.html.twig
 msgid "Add an OVHcloud account"
-msgstr ""
-
-#: templates/_ovh_accounts.html.twig
-msgid ""
-"Shown in the import journal, for example the customer account or the "
-"department."
-msgstr ""
-
-#: templates/_ovh_accounts.html.twig
-msgid "The cost lines read belong to this entity."
 msgstr ""
 
 #: templates/_ovh_accounts.html.twig
@@ -2218,10 +2904,6 @@ msgid ""
 "Optional, %s at most: identifiers of 32 characters, separated by commas. "
 "Their consumption is read per resource, and their bill lines are left out to "
 "avoid counting them twice."
-msgstr ""
-
-#: templates/_ovh_accounts.html.twig templates/_ovh_read.html.twig
-msgid "Months read"
 msgstr ""
 
 #: templates/_ovh_accounts.html.twig
@@ -2464,7 +3146,7 @@ msgstr ""
 msgid "Month %s is not closed in your entities."
 msgstr ""
 
-#: front/allocation.php:43 front/budget.php:42 front/import.php:44
+#: front/allocation.php:43 front/budget.php:42 front/import.php:46
 msgid "Choose an entity you have access to."
 msgstr ""
 
@@ -2488,7 +3170,7 @@ msgstr ""
 msgid "Showback"
 msgstr ""
 
-#: front/allocation.php:105 src/ChargebackRule.php:42
+#: front/allocation.php:105 src/ChargebackRule.php:44
 msgid "Chargeback rule"
 msgid_plural "Chargeback rules"
 msgstr[0] ""
@@ -2498,6 +3180,71 @@ msgstr[1] ""
 #, php-format
 msgid ""
 "%1$d cost series checked: %2$d anomalies, %3$d new, %4$d no longer valid."
+msgstr ""
+
+#: front/aws.php:40 front/aws.php:51
+msgid "AWS account saved."
+msgstr ""
+
+#: front/aws.php:58
+msgid "AWS account deleted; the costs already read are kept."
+msgstr ""
+
+#: front/aws.php:66
+msgid ""
+"Connection to AWS Cost Explorer works: the access key may read the costs."
+msgstr ""
+
+#: front/aws.php:69
+#, php-format
+msgid "Connection to AWS Cost Explorer failed: %s"
+msgstr ""
+
+#: front/aws.php:79
+msgid ""
+"AWS read: nothing new to ask for, no call made. The days of the current "
+"month are read once AWS marks them final."
+msgstr ""
+
+#: front/aws.php:92
+#, php-format
+msgid "AWS read failed, the costs already read are kept: %s"
+msgstr ""
+
+#: front/azure.php:40 front/azure.php:51
+msgid "Azure subscription saved."
+msgstr ""
+
+#: front/azure.php:58
+msgid "Azure subscription deleted; the costs already read are kept."
+msgstr ""
+
+#: front/azure.php:67
+msgid ""
+"Connection to Azure Cost Management works: the service principal may read "
+"the costs of the subscription."
+msgstr ""
+
+#: front/azure.php:73
+#, php-format
+msgid "Connection to Azure Cost Management failed: %s"
+msgstr ""
+
+#: front/azure.php:84
+#, php-format
+msgid "Azure is preparing the cost report: read again after %s. No call made."
+msgstr ""
+
+#: front/azure.php:89
+#, php-format
+msgid ""
+"Azure read: nothing new to ask for, no call made. A month is read once it "
+"has been over for %d days."
+msgstr ""
+
+#: front/azure.php:103
+#, php-format
+msgid "Azure read failed, the costs already read are kept: %s"
 msgstr ""
 
 #: front/budget.php:49 front/budget.php:61
@@ -2512,54 +3259,54 @@ msgstr ""
 msgid "An open ticket already exists for this budget and this period."
 msgstr ""
 
-#: front/budget.php:94 src/CostBudget.php:450
+#: front/budget.php:94 src/CostBudget.php:437
 #, php-format
 msgid "%1$d budgets checked, %2$d new alerts"
 msgstr ""
 
-#: front/config.php:37
+#: front/config.php:39
 msgid "Settings saved."
 msgstr ""
 
-#: front/import.php:48
+#: front/import.php:50
 msgid "Choose a CSV file."
 msgstr ""
 
-#: front/import.php:50
+#: front/import.php:52
 msgid "Only .csv, .txt, .csv.gz and .txt.gz files are accepted."
 msgstr ""
 
-#: front/import.php:68
+#: front/import.php:70
 msgid "No valid cost line in the file."
 msgstr ""
 
-#: front/import.php:72 src/Import/CostImporter.php:269
+#: front/import.php:74 src/Import/CostImporter.php:269
 msgid "The file cannot be read."
 msgstr ""
 
-#: front/import.php:102
+#: front/import.php:104
 msgid "The preview has expired: upload the file again."
 msgstr ""
 
-#: front/import.php:115
+#: front/import.php:117
 #, php-format
 msgid "Import done: %1$d new lines, %2$d already known, %3$d rejected."
 msgstr ""
 
-#: front/import.php:124
+#: front/import.php:126
 #, php-format
 msgid "%d line belongs to a closed month and was not imported."
 msgid_plural "%d lines belong to a closed month and were not imported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/import.php:146
+#: front/import.php:148
 msgid ""
 "This import contains costs of a closed month: reopen the month before "
 "deleting it."
 msgstr ""
 
-#: front/import.php:155
+#: front/import.php:157
 msgid "Import deleted with its cost lines."
 msgstr ""
 
@@ -2639,12 +3386,33 @@ msgid ""
 "%s"
 msgstr ""
 
+#: front/timecredit.php:55 front/timecredit.php:69
+msgid "Time credit saved."
+msgstr ""
+
+#: front/timecredit.php:76
+msgid "Time credit deleted. The contract, tickets and tasks are kept."
+msgstr ""
+
+#: front/timecredit.php:84 src/TimeCredit.php:615
+#, php-format
+msgid "%1$d time credits checked, %2$d new alerts"
+msgstr ""
+
+#: front/timecredit.php:100
+msgid "The task is no longer counted in the time credits."
+msgstr ""
+
+#: front/timecredit.php:101
+msgid "The task is counted again in the time credits."
+msgstr ""
+
 #: src/AccountingExport.php:239
 msgid "Entity ID"
 msgstr ""
 
-#: src/AccountingExport.php:240 src/ChargebackRule.php:89
-#: src/ChargebackRule.php:124 src/CostBudget.php:107
+#: src/AccountingExport.php:240 src/ChargebackRule.php:76
+#: src/ChargebackRule.php:111 src/CostBudget.php:94
 msgid "Cost center"
 msgstr ""
 
@@ -2712,6 +3480,244 @@ msgstr ""
 msgid "glpi_id tag"
 msgstr ""
 
+#: src/Aws/AwsException.php:111
+msgid "AWS cannot be reached (network, proxy or firewall)."
+msgstr ""
+
+#: src/Aws/AwsException.php:113
+msgid ""
+"AWS refused the access key: check the access key ID and the secret access "
+"key, and that the key is active."
+msgstr ""
+
+#: src/Aws/AwsException.php:118
+msgid ""
+"AWS recognised the access key, but its IAM user may not read the costs: "
+"allow the ce:GetCostAndUsage action."
+msgstr ""
+
+#: src/Aws/AwsException.php:123
+msgid ""
+"Cost Explorer has no data for this AWS account yet: check that Cost Explorer "
+"is enabled in the AWS Billing and Cost Management console."
+msgstr ""
+
+#: src/Aws/AwsException.php:127
+msgid "AWS limits the number of calls: try again in a few minutes."
+msgstr ""
+
+#: src/Aws/AwsException.php:128
+msgid "AWS Cost Explorer is unavailable: try again later."
+msgstr ""
+
+#: src/Aws/AwsException.php:130
+msgid ""
+"More pages than the number of calls allowed for one read: reduce the number "
+"of months or allow more calls."
+msgstr ""
+
+#: src/Aws/AwsException.php:134
+msgid "The access key of this AWS account is incomplete."
+msgstr ""
+
+#: src/Aws/AwsException.php:136
+msgid "AWS sent an unexpected answer."
+msgstr ""
+
+#: src/AwsAccount.php:91
+msgid "AWS account"
+msgid_plural "AWS accounts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/AwsAccount.php:123 src/OvhAccount.php:119
+msgid "Give the account a name."
+msgstr ""
+
+#: src/AwsAccount.php:136
+msgid "The access key ID and the secret access key are required."
+msgstr ""
+
+#: src/AwsAccount.php:142
+msgid "An access key ID has 16 to 128 letters, digits or underscores."
+msgstr ""
+
+#: src/AwsAccount.php:143
+msgid "A secret access key has at least 16 characters, without spaces."
+msgstr ""
+
+#: src/AwsAccount.php:342
+msgid ""
+"Reads the AWS costs (Cost Explorer, paid calls) of the accounts marked for it"
+msgstr ""
+
+#: src/AwsAccount.php:393
+#, php-format
+msgid "AWS read: %1$d new lines, %2$d already known."
+msgstr ""
+
+#: src/AwsAccount.php:397
+#, php-format
+msgid "%d paid call made."
+msgid_plural "%d paid calls made."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/AwsAccount.php:401
+#, php-format
+msgid ""
+"%d line left out: its month is already imported from a cost file for the "
+"same AWS account."
+msgid_plural ""
+"%d lines left out: their month is already imported from a cost file for the "
+"same AWS account."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/AwsAccount.php:409
+#, php-format
+msgid "%d day still estimated by AWS will be read later."
+msgid_plural "%d days still estimated by AWS will be read later."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Azure/AzureException.php:140
+msgid "Azure cannot be reached (network, proxy or firewall)."
+msgstr ""
+
+#: src/Azure/AzureException.php:142
+msgid ""
+"Microsoft Entra ID refused the service principal: check the tenant ID, the "
+"application (client) ID and the client secret, and that the secret has not "
+"expired."
+msgstr ""
+
+#: src/Azure/AzureException.php:147
+msgid ""
+"The service principal may not read the costs of this subscription: give it "
+"the Cost Management Reader role on the subscription."
+msgstr ""
+
+#: src/Azure/AzureException.php:152
+msgid ""
+"Azure does not know this subscription, or the Cost Details API does not "
+"cover it (only Enterprise Agreement and Microsoft Customer Agreement "
+"subscriptions): check the subscription ID, or import the export file."
+msgstr ""
+
+#: src/Azure/AzureException.php:157
+msgid "Azure limits the number of calls: try again in a few minutes."
+msgstr ""
+
+#: src/Azure/AzureException.php:158
+msgid "Azure Cost Management is unavailable: try again later."
+msgstr ""
+
+#: src/Azure/AzureException.php:159
+msgid "Azure could not prepare the cost report: try again later."
+msgstr ""
+
+#: src/Azure/AzureException.php:161
+msgid ""
+"The Azure cost report is too large to be read here: use a scheduled export "
+"and import its file instead."
+msgstr ""
+
+#: src/Azure/AzureException.php:166
+msgid ""
+"More calls than allowed for one read: allow more calls, or read again later."
+msgstr ""
+
+#: src/Azure/AzureException.php:169
+msgid "The identifiers of this Azure subscription are incomplete."
+msgstr ""
+
+#: src/Azure/AzureException.php:171
+msgid "Azure sent an unexpected answer."
+msgstr ""
+
+#: src/AzureSubscription.php:101
+msgid "Azure subscription"
+msgid_plural "Azure subscriptions"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/AzureSubscription.php:139
+msgid "Give the subscription a name."
+msgstr ""
+
+#: src/AzureSubscription.php:146
+msgid ""
+"The tenant ID is a GUID or a domain name, for example "
+"contoso.onmicrosoft.com."
+msgstr ""
+
+#: src/AzureSubscription.php:151
+msgid ""
+"The application (client) ID is a GUID, for example "
+"00000000-0000-0000-0000-000000000000."
+msgstr ""
+
+#: src/AzureSubscription.php:157
+msgid ""
+"The subscription ID is a GUID, for example "
+"00000000-0000-0000-0000-000000000000."
+msgstr ""
+
+#: src/AzureSubscription.php:180
+msgid "The client secret is required."
+msgstr ""
+
+#: src/AzureSubscription.php:183
+msgid "A client secret has at least 8 characters, without spaces."
+msgstr ""
+
+#: src/AzureSubscription.php:454
+msgid ""
+"Reads the Azure costs (Cost Details API) of the subscriptions marked for it"
+msgstr ""
+
+#: src/AzureSubscription.php:512
+#, php-format
+msgid "Azure read: %1$d month, %2$d new lines, %3$d already known."
+msgid_plural "Azure read: %1$d months, %2$d new lines, %3$d already known."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/AzureSubscription.php:524
+#, php-format
+msgid ""
+"%d line left out: its month is already imported from a cost file for the "
+"same subscription."
+msgid_plural ""
+"%d lines left out: their month is already imported from a cost file for the "
+"same subscription."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/AzureSubscription.php:532
+#, php-format
+msgid "Azure is preparing the cost report: read again after %s."
+msgstr ""
+
+#: src/AzureSubscription.php:537
+#, php-format
+msgid ""
+"The number of calls allowed is reached: %d month remains, read again to "
+"continue."
+msgid_plural ""
+"The number of calls allowed is reached: %d months remain, read again to "
+"continue."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/AzureSubscription.php:543
+#, php-format
+msgid "%d call made."
+msgid_plural "%d calls made."
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/BudgetAlert.php:35
 msgid "Budget alert"
 msgid_plural "Budget alerts"
@@ -2722,7 +3728,7 @@ msgstr[1] ""
 msgid "Budget warning threshold reached"
 msgstr ""
 
-#: src/BudgetMonitor.php:50 src/CostBudget.php:150
+#: src/BudgetMonitor.php:50 src/CostBudget.php:137
 msgid "Budget exceeded"
 msgstr ""
 
@@ -2767,66 +3773,66 @@ msgstr ""
 msgid "The ticket could not be created."
 msgstr ""
 
-#: src/ChargebackRule.php:88
+#: src/ChargebackRule.php:75
 msgid "GLPI entity"
 msgstr ""
 
-#: src/ChargebackRule.php:90
+#: src/ChargebackRule.php:77
 msgid "Tag (application, team...)"
 msgstr ""
 
-#: src/ChargebackRule.php:91 src/ChargebackRule.php:123
+#: src/ChargebackRule.php:78 src/ChargebackRule.php:110
 msgid "Provider service"
 msgstr ""
 
-#: src/ChargebackRule.php:105
+#: src/ChargebackRule.php:92
 msgid "Direct only: shared costs stay unallocated"
 msgstr ""
 
-#: src/ChargebackRule.php:106
+#: src/ChargebackRule.php:93
 msgid "Pro rata of the direct costs"
 msgstr ""
 
-#: src/ChargebackRule.php:107
+#: src/ChargebackRule.php:94
 msgid "Equal parts"
 msgstr ""
 
-#: src/ChargebackRule.php:108
+#: src/ChargebackRule.php:95
 msgid "Manual key (percentages)"
 msgstr ""
 
-#: src/ChargebackRule.php:120
+#: src/ChargebackRule.php:107
 msgid "Only the unallocated costs"
 msgstr ""
 
-#: src/ChargebackRule.php:125 src/CostBudget.php:108
+#: src/ChargebackRule.php:112 src/CostBudget.php:95
 msgid "Tag (key=value)"
 msgstr ""
 
-#: src/ChargebackRule.php:164
+#: src/ChargebackRule.php:151
 msgid "Give the rule a name."
 msgstr ""
 
-#: src/ChargebackRule.php:180
+#: src/ChargebackRule.php:167
 msgid "Give the tag key that names the recipient (for example app or team)."
 msgstr ""
 
-#: src/ChargebackRule.php:193
+#: src/ChargebackRule.php:180
 msgid ""
 "Give the provider, account, service, cost center or tag of the shared costs."
 msgstr ""
 
-#: src/ChargebackRule.php:196 src/CostBudget.php:208
+#: src/ChargebackRule.php:183 src/CostBudget.php:195
 msgid "A tag scope is written key=value."
 msgstr ""
 
-#: src/ChargebackRule.php:214
+#: src/ChargebackRule.php:201
 msgid ""
 "Write the manual key as one recipient=percentage per line, 100 % in total at "
 "most."
 msgstr ""
 
-#: src/ChargebackRule.php:218
+#: src/ChargebackRule.php:205
 msgid "A manual key needs at least one recipient=percentage line."
 msgstr ""
 
@@ -2855,59 +3861,60 @@ msgstr ""
 msgid "%1$d cost series checked, %2$d new anomalies"
 msgstr ""
 
-#: src/CostBudget.php:104
+#: src/CostBudget.php:91
 msgid "Whole entity"
 msgstr ""
 
-#: src/CostBudget.php:118
+#: src/CostBudget.php:105
 msgid "Monthly"
 msgstr ""
 
-#: src/CostBudget.php:119
+#: src/CostBudget.php:106
 msgid "Quarterly"
 msgstr ""
 
-#: src/CostBudget.php:120
+#: src/CostBudget.php:107
 msgid "Yearly"
 msgstr ""
 
-#: src/CostBudget.php:132
+#: src/CostBudget.php:119
 msgid "Exceeded"
 msgstr ""
 
-#: src/CostBudget.php:133 src/CostBudget.php:149
+#: src/CostBudget.php:120 src/CostBudget.php:136 src/TimeCredit.php:122
+#: src/TimeCredit.php:148
 msgid "Warning threshold reached"
 msgstr ""
 
-#: src/CostBudget.php:135
+#: src/CostBudget.php:122
 msgid "At risk: projection above budget"
 msgstr ""
 
-#: src/CostBudget.php:138
+#: src/CostBudget.php:125
 msgid "Within budget"
 msgstr ""
 
-#: src/CostBudget.php:139
+#: src/CostBudget.php:126
 msgid "No cost in this period"
 msgstr ""
 
-#: src/CostBudget.php:151
+#: src/CostBudget.php:138
 msgid "Projection above budget"
 msgstr ""
 
-#: src/CostBudget.php:191
+#: src/CostBudget.php:178
 msgid "Give the budget a name."
 msgstr ""
 
-#: src/CostBudget.php:205
+#: src/CostBudget.php:192
 msgid "Give the provider, account, cost center or tag the budget applies to."
 msgstr ""
 
-#: src/CostBudget.php:219
+#: src/CostBudget.php:206
 msgid "Give a budget amount above zero."
 msgstr ""
 
-#: src/CostBudget.php:438
+#: src/CostBudget.php:425
 msgid "Compares each budget with the imported costs and sends the alerts"
 msgstr ""
 
@@ -2923,80 +3930,80 @@ msgid_plural "Cost lines"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/DashboardCards.php:61 src/Menu.php:54
+#: src/DashboardCards.php:63 src/Menu.php:54
 msgid "FinOps"
 msgstr ""
 
-#: src/DashboardCards.php:64
+#: src/DashboardCards.php:66
 msgid "FinOps: cost of the last imported month"
 msgstr ""
 
-#: src/DashboardCards.php:65
+#: src/DashboardCards.php:67
 msgid "FinOps: change from the previous month (%)"
 msgstr ""
 
-#: src/DashboardCards.php:66
+#: src/DashboardCards.php:68
 msgid "FinOps: main providers of the month"
 msgstr ""
 
-#: src/DashboardCards.php:67
+#: src/DashboardCards.php:69
 msgid "FinOps: main services of the month"
 msgstr ""
 
-#: src/DashboardCards.php:68
+#: src/DashboardCards.php:70
 msgid "FinOps: resources not linked to an asset"
 msgstr ""
 
-#: src/DashboardCards.php:69
+#: src/DashboardCards.php:71
 msgid "FinOps: budgets compared with costs"
 msgstr ""
 
-#: src/DashboardCards.php:70
+#: src/DashboardCards.php:72
 msgid "FinOps: cost sources in error"
 msgstr ""
 
-#: src/DashboardCards.php:72
+#: src/DashboardCards.php:74
 #, php-format
 msgid "FinOps: cost anomalies of the last %d days"
 msgstr ""
 
-#: src/DashboardCards.php:75
+#: src/DashboardCards.php:77
 msgid "FinOps: projected cost at the end of the month"
 msgstr ""
 
-#: src/DashboardCards.php:78
+#: src/DashboardCards.php:80
 msgid "FinOps: costs of the last months and forecast"
 msgstr ""
 
-#: src/DashboardCards.php:130 src/DashboardCards.php:251
+#: src/DashboardCards.php:132 src/DashboardCards.php:253
 #, php-format
 msgid "Cost of %1$s (%2$s)"
 msgstr ""
 
-#: src/DashboardCards.php:149
+#: src/DashboardCards.php:151
 msgid "No previous month to compare with"
 msgstr ""
 
-#: src/DashboardCards.php:155
+#: src/DashboardCards.php:157
 #, php-format
 msgid "Change from %1$s to %2$s, in %% (%3$s)"
 msgstr ""
 
-#: src/DashboardCards.php:225
+#: src/DashboardCards.php:227
 #, php-format
 msgid "Sudden cost increases in the last %d days"
 msgstr ""
 
-#: src/DashboardCards.php:260
+#: src/DashboardCards.php:262
 #, php-format
 msgid "Projected end of %1$s (%2$s), range %3$s to %4$s"
 msgstr ""
 
-#: src/DashboardCards.php:331
+#: src/DashboardCards.php:333
 msgid "Threshold reached or projection above budget"
 msgstr ""
 
-#: src/DashboardCards.php:367
+#: src/DashboardCards.php:370
 msgid "Cost sources whose last reading failed"
 msgstr ""
 
@@ -3109,33 +4116,29 @@ msgstr ""
 msgid "OVHcloud sent an unexpected answer."
 msgstr ""
 
-#: src/OvhAccount.php:54
+#: src/OvhAccount.php:62
 msgid "OVHcloud account"
 msgid_plural "OVHcloud accounts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/OvhAccount.php:87
+#: src/OvhAccount.php:80
 msgid "Europe"
 msgstr ""
 
-#: src/OvhAccount.php:87
+#: src/OvhAccount.php:80
 msgid "Canada"
 msgstr ""
 
-#: src/OvhAccount.php:126
-msgid "Give the account a name."
-msgstr ""
-
-#: src/OvhAccount.php:140
+#: src/OvhAccount.php:133
 msgid "Each Public Cloud project identifier has 32 hexadecimal characters."
 msgstr ""
 
-#: src/OvhAccount.php:149
+#: src/OvhAccount.php:142
 msgid "The three OVHcloud keys are required."
 msgstr ""
 
-#: src/OvhAccount.php:154
+#: src/OvhAccount.php:147
 msgid "An OVHcloud key only contains letters and digits."
 msgstr ""
 
@@ -3199,32 +4202,42 @@ msgstr ""
 msgid "Sangfor SCP sent an unexpected answer."
 msgstr ""
 
-#: src/SangforAccount.php:57
+#: src/SangforAccount.php:61
 msgid "Sangfor SCP platform"
 msgid_plural "Sangfor SCP platforms"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/SangforAccount.php:116
+#: src/SangforAccount.php:105
 msgid "Give the platform a name."
 msgstr ""
 
-#: src/SangforAccount.php:128
+#: src/SangforAccount.php:117
 msgid ""
 "The address of Sangfor SCP is https:// followed by its name or IP address, "
 "and an optional port, without path."
 msgstr ""
 
-#: src/SangforAccount.php:144
+#: src/SangforAccount.php:133
 msgid "Each price is a positive number, or 0."
 msgstr ""
 
-#: src/SangforAccount.php:157
+#: src/SangforAccount.php:146
 msgid "The user name and the password are required."
 msgstr ""
 
-#: src/SangforAccount.php:162
+#: src/SangforAccount.php:151
 msgid "The user name or the password is too long or not printable."
+msgstr ""
+
+#: src/Source/AwsCostExplorerSource.php:39
+msgid "AWS Cost Explorer"
+msgstr ""
+
+#: src/Source/AwsCostExplorerSource.php:45
+msgid ""
+"Daily unblended costs per AWS account and service, read from the Cost "
+"Explorer API (each call is billed 0.01 USD by AWS)."
 msgstr ""
 
 #: src/Source/AwsCurSource.php:38
@@ -3235,6 +4248,17 @@ msgstr ""
 msgid ""
 "AWS Cost and Usage Report (legacy CUR or CUR 2.0) in CSV, compressed or not, "
 "recognised from its columns: the unblended cost of each line is imported."
+msgstr ""
+
+#: src/Source/AzureCostApiSource.php:40
+msgid "Azure Cost Management API"
+msgstr ""
+
+#: src/Source/AzureCostApiSource.php:46
+msgid ""
+"Cost details of an Azure subscription (Enterprise Agreement or Microsoft "
+"Customer Agreement), read month by month from the Cost Details API with a "
+"read-only service principal."
 msgstr ""
 
 #: src/Source/AzureCostSource.php:38
@@ -3286,6 +4310,99 @@ msgstr ""
 msgid ""
 "Virtual machines, nodes and allocations read on request from the Sangfor "
 "Cloud Platform OpenAPI, with a monthly cost from your own price grid."
+msgstr ""
+
+#: src/TimeCredit.php:53
+msgid "Time credit"
+msgid_plural "Time credits"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/TimeCredit.php:80
+msgid "Hours"
+msgstr ""
+
+#: src/TimeCredit.php:81
+msgid "Days"
+msgstr ""
+
+#: src/TimeCredit.php:93
+msgid "hours"
+msgstr ""
+
+#: src/TimeCredit.php:94
+msgid "days"
+msgstr ""
+
+#: src/TimeCredit.php:103
+msgid "Exact duration of each task"
+msgstr ""
+
+#: src/TimeCredit.php:105
+#, php-format
+msgid "Each task rounded up to %d minutes"
+msgstr ""
+
+#: src/TimeCredit.php:120
+msgid "Used up"
+msgstr ""
+
+#: src/TimeCredit.php:125
+msgid "Within the credit"
+msgstr ""
+
+#: src/TimeCredit.php:126
+msgid "Nothing consumed yet"
+msgstr ""
+
+#: src/TimeCredit.php:136
+msgid "Upcoming"
+msgstr ""
+
+#: src/TimeCredit.php:137
+msgid "In progress"
+msgstr ""
+
+#: src/TimeCredit.php:138
+msgid "Ended"
+msgstr ""
+
+#: src/TimeCredit.php:149 src/TimeCreditMonitor.php:51
+msgid "Time credit used up"
+msgstr ""
+
+#: src/TimeCredit.php:176
+msgid "Choose the contract of the time credit."
+msgstr ""
+
+#: src/TimeCredit.php:188
+msgid "Give the time credit a name."
+msgstr ""
+
+#: src/TimeCredit.php:203
+msgid "Give the number of hours or days bought, above zero."
+msgstr ""
+
+#: src/TimeCredit.php:263
+msgid ""
+"Give the first and last day of the period, the last day after the first."
+msgstr ""
+
+#: src/TimeCredit.php:572
+msgid "Ticket ID"
+msgstr ""
+
+#: src/TimeCredit.php:574
+msgid "Not counted because"
+msgstr ""
+
+#: src/TimeCredit.php:601
+msgid ""
+"Compares each time credit with the duration of the tasks and sends the alerts"
+msgstr ""
+
+#: src/TimeCreditMonitor.php:50
+msgid "Time credit warning threshold reached"
 msgstr ""
 
 #: src/Underused.php:51
@@ -3436,302 +4553,3 @@ msgstr ""
 #: src/UnderusedTicket.php:270
 msgid "FinOps optimization"
 msgstr ""
-
-#: front/aws.php front/aws.php
-msgid "AWS account saved."
-msgstr ""
-
-#: front/aws.php
-msgid "AWS account deleted; the costs already read are kept."
-msgstr ""
-
-#: front/aws.php
-msgid ""
-"Connection to AWS Cost Explorer works: the access key may read the costs."
-msgstr ""
-
-#: front/aws.php
-#, php-format
-msgid "Connection to AWS Cost Explorer failed: %s"
-msgstr ""
-
-#: front/aws.php
-msgid ""
-"AWS read: nothing new to ask for, no call made. The days of the current "
-"month are read once AWS marks them final."
-msgstr ""
-
-#: front/aws.php
-#, php-format
-msgid "AWS read failed, the costs already read are kept: %s"
-msgstr ""
-
-#: src/Aws/AwsException.php
-msgid "AWS cannot be reached (network, proxy or firewall)."
-msgstr ""
-
-#: src/Aws/AwsException.php
-msgid ""
-"AWS refused the access key: check the access key ID and the secret access "
-"key, and that the key is active."
-msgstr ""
-
-#: src/Aws/AwsException.php
-msgid ""
-"AWS recognised the access key, but its IAM user may not read the costs: "
-"allow the ce:GetCostAndUsage action."
-msgstr ""
-
-#: src/Aws/AwsException.php
-msgid ""
-"Cost Explorer has no data for this AWS account yet: check that Cost Explorer "
-"is enabled in the AWS Billing and Cost Management console."
-msgstr ""
-
-#: src/Aws/AwsException.php
-msgid "AWS limits the number of calls: try again in a few minutes."
-msgstr ""
-
-#: src/Aws/AwsException.php
-msgid "AWS Cost Explorer is unavailable: try again later."
-msgstr ""
-
-#: src/Aws/AwsException.php
-msgid ""
-"More pages than the number of calls allowed for one read: reduce the number "
-"of months or allow more calls."
-msgstr ""
-
-#: src/Aws/AwsException.php
-msgid "The access key of this AWS account is incomplete."
-msgstr ""
-
-#: src/Aws/AwsException.php
-msgid "AWS sent an unexpected answer."
-msgstr ""
-
-#: src/AwsAccount.php
-msgid "AWS account"
-msgid_plural "AWS accounts"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/AwsAccount.php
-msgid "The access key ID and the secret access key are required."
-msgstr ""
-
-#: src/AwsAccount.php
-msgid "An access key ID has 16 to 128 letters, digits or underscores."
-msgstr ""
-
-#: src/AwsAccount.php
-msgid "A secret access key has at least 16 characters, without spaces."
-msgstr ""
-
-#: src/AwsAccount.php
-msgid ""
-"Reads the AWS costs (Cost Explorer, paid calls) of the accounts marked for it"
-msgstr ""
-
-#: src/Source/AwsCostExplorerSource.php
-msgid "AWS Cost Explorer"
-msgstr ""
-
-#: src/Source/AwsCostExplorerSource.php
-msgid ""
-"Daily unblended costs per AWS account and service, read from the Cost "
-"Explorer API (each call is billed 0.01 USD by AWS)."
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid "AWS accounts (Cost Explorer)"
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid ""
-"AWS bills 0.01 USD for each call to the Cost Explorer API, page of results "
-"included. A read asks only for the days not read yet, and stops at the "
-"number of calls set for the account. \"Test the connection\" makes one call."
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid ""
-"AWS bills each call (one call per page of results) 0.01 USD. A read that "
-"would need more calls stops without importing anything."
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid "Access key ID"
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid "Add an AWS account"
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid "Delete this AWS account? The costs already read are kept."
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid "Each call is billed by AWS"
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid ""
-"In the AWS IAM console, create a user for GLPI only, attach to it a policy "
-"that allows nothing but reading the costs, then create an access key for it. "
-"The plugin never changes anything at AWS. The keys are encrypted by GLPI and "
-"never shown again."
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid "One paid call (0.01 USD)"
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-#, php-format
-msgid ""
-"Optional. The scheduled task \"%s\" is disabled when the plugin is "
-"installed: enable it in Setup > Automatic actions. It calls AWS only when a "
-"new month may be final."
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid "Paid calls per read, at most"
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid "Read by the scheduled task"
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid "Scheduled read"
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid "Secret access key"
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid "Test the connection"
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid ""
-"The current month and the previous ones. Days already read are never asked "
-"for again, so they cost nothing more."
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid "Which access key?"
-msgstr ""
-
-#: templates/_aws_accounts.html.twig
-msgid ""
-"With the management account of an AWS organisation, the costs of all member "
-"accounts are read."
-msgstr ""
-
-#: templates/_aws_read.html.twig
-msgid ""
-"AWS bills 0.01 USD for each call (one call per page of results). \"Read "
-"now\" asks only for the days not read yet."
-msgstr ""
-
-#: templates/_aws_read.html.twig
-#, php-format
-msgid "Final days before %s"
-msgstr ""
-
-#: templates/_aws_read.html.twig
-msgid "Manage the AWS accounts"
-msgstr ""
-
-#: templates/_aws_read.html.twig
-msgid "No AWS account yet."
-msgstr ""
-
-#: templates/_aws_read.html.twig
-msgid "Nothing yet"
-msgstr ""
-
-#: templates/_aws_read.html.twig
-msgid "Read from AWS Cost Explorer"
-msgstr ""
-
-#: templates/_aws_read.html.twig
-msgid "Read up to"
-msgstr ""
-
-#: templates/_aws_read.html.twig
-msgid ""
-"Reads the daily unblended costs per AWS account and service, in read-only "
-"mode (without the detail per resource of the AWS cost file). Only the days "
-"that AWS marks final are imported; a month already imported from a cost file "
-"of the same AWS account is left out. A failed read writes nothing: the costs "
-"already read stay as they are."
-msgstr ""
-
-#: templates/config.html.twig
-msgid ""
-"Google Cloud, Proxmox, Hyper-V and VMware are planned: see the roadmap "
-"issues of the project."
-msgstr ""
-
-#: src/AwsAccount.php
-#, php-format
-msgid "AWS read: %1$d new lines, %2$d already known."
-msgstr ""
-
-#: src/AwsAccount.php
-#, php-format
-msgid "%d paid call made."
-msgid_plural "%d paid calls made."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/AwsAccount.php
-#, php-format
-msgid ""
-"%d line left out: its month is already imported from a cost file for the "
-"same AWS account."
-msgid_plural ""
-"%d lines left out: their month is already imported from a cost file for the "
-"same AWS account."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/AwsAccount.php
-#, php-format
-msgid "%d day still estimated by AWS will be read later."
-msgid_plural "%d days still estimated by AWS will be read later."
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/_aws_accounts.html.twig
-#, php-format
-msgid "%d month"
-msgid_plural "%d months"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/_aws_accounts.html.twig
-#, php-format
-msgid "%d paid call at most"
-msgid_plural "%d paid calls at most"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/_aws_read.html.twig
-#, php-format
-msgid "%1$d paid call at most (%2$s USD)"
-msgid_plural "%1$d paid calls at most (%2$s USD)"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/_aws_read.html.twig
-#, php-format
-msgid "%d paid call"
-msgid_plural "%d paid calls"
-msgstr[0] ""
-msgstr[1] ""

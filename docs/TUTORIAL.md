@@ -106,7 +106,35 @@ suivi des coûts. Toutes les données citées sont fictives.
    **Configuration > Actions automatiques** (désactivée à l'installation). Elle n'appelle AWS que
    lorsqu'un nouveau mois peut être définitif.
 
-### Étape 5 : Lire une plateforme Sangfor HCI (SCP)
+### Étape 5 : Lire les coûts Azure par l'API Cost Management
+
+1. Dans le centre d'administration Microsoft Entra, **Inscriptions d'applications** : inscrire une
+   application réservée à GLPI, puis lui créer un secret client (**Certificats et secrets**, colonne
+   **Valeur**, affichée une seule fois). Noter la date d'expiration du secret.
+2. Dans le portail Azure, sur l'abonnement : **Contrôle d'accès (IAM) > Ajouter une attribution de
+   rôle**, rôle **Cost Management Reader**, attribué à cette application. Ce rôle permet seulement de
+   lire les coûts : le plugin ne modifie jamais rien dans Azure. L'API Cost Details couvre les
+   abonnements Enterprise Agreement et Microsoft Customer Agreement ; pour les autres, importer le
+   fichier d'export.
+3. **Configuration > Plugins > FinOps**, onglet **Sources de coûts**, carte **Abonnements Azure (API
+   Cost Management)** : **Ajouter un abonnement Azure**, donner un nom, l'entité, l'ID d'abonnement,
+   l'ID de l'annuaire (locataire), l'ID d'application (client), le secret, le coût lu (réel ou
+   amorti, le même que pour les fichiers d'export), le nombre de mois et le nombre d'appels permis
+   par lecture. Le secret est chiffré par GLPI et n'est plus jamais affiché ; un champ vide le garde.
+   **Tester la connexion** vérifie le principal de service et son rôle.
+4. **Gestion > FinOps > Import**, carte **Lire depuis Azure Cost Management** : cliquer sur **Lire
+   maintenant**. Azure prépare un rapport par mois terminé (souvent en une minute environ) ; s'il
+   n'est pas encore prêt, le message indique quand cliquer de nouveau, et le rapport est alors
+   récupéré sans être redemandé. Les lignes arrivent avec les mêmes colonnes que le fichier d'export
+   Azure.
+5. Un mois est lu une fois terminé depuis 5 jours, puis n'est plus jamais redemandé. Un mois déjà
+   importé d'un fichier d'export pour le même abonnement est écarté, pour ne pas compter deux fois
+   les mêmes coûts.
+6. Facultatif : cocher **Lu par la tâche planifiée**, puis activer la tâche `azurecostdetails` dans
+   **Configuration > Actions automatiques** (désactivée à l'installation). Elle n'appelle Azure que
+   pour un mois terminé pas encore lu, ou pour suivre un rapport en préparation.
+
+### Étape 6 : Lire une plateforme Sangfor HCI (SCP)
 
 1. Sur Sangfor SCP (6.3.0 ou plus, la console qui voit tous les nœuds), créer un compte
    d'opérateur avec seulement la **lecture** des machines virtuelles et des hôtes. Le plugin ne
@@ -127,7 +155,7 @@ suivi des coûts. Toutes les données citées sont fictives.
 6. Si la lecture échoue (connexion refusée, certificat, réseau), rien n'est écrit : l'inventaire et
    les coûts déjà lus restent, la carte affiche le motif et la date de la dernière réussite.
 
-### Étape 6 : Vérifier l'étiquetage obligatoire et les propriétaires
+### Étape 7 : Vérifier l'étiquetage obligatoire et les propriétaires
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : saisir les **étiquettes obligatoires**
    séparées par des virgules (par défaut `owner, cost-center, env`) et l'**étiquette du
@@ -147,7 +175,7 @@ suivi des coûts. Toutes les données citées sont fictives.
 4. Activer **Étiquetage à corriger seulement** pour lister les ressources à reprendre. Les étiquettes
    se corrigent chez le fournisseur : elles sont relues au prochain import.
 
-### Étape 7 : Valider les rattachements proposés aux actifs de GLPI
+### Étape 8 : Valider les rattachements proposés aux actifs de GLPI
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : le champ **Règles de correspondance
    des actifs** donne l'ordre des règles (par défaut
@@ -170,7 +198,7 @@ suivi des coûts. Toutes les données citées sont fictives.
    vérifier l'actif avec **Ouvrir l'actif proposé**, puis **Confirmer la proposition**.
 5. La carte **Ressources non rattachées** de la page Coûts donne ce qui reste à traiter.
 
-### Étape 8 : Suivre un budget et être prévenu avant le dépassement
+### Étape 9 : Suivre un budget et être prévenu avant le dépassement
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : les champs **Seuil d'alerte par défaut**
    (80 %) et **Seuil de dépassement par défaut** (100 %) sont proposés à chaque nouveau budget ;
@@ -206,7 +234,7 @@ suivi des coûts. Toutes les données citées sont fictives.
    ticket reçoit un onglet **FinOps** qui ramène au budget. Un ticket encore ouvert pour la même
    période est réutilisé au lieu d'en créer un second.
 
-### Étape 9 : Répartir les coûts et préparer les relevés de refacturation
+### Étape 10 : Répartir les coûts et préparer les relevés de refacturation
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : la **Clé de répartition par défaut**
    (au prorata des coûts directs) est proposée à chaque nouvelle règle de refacturation ;
@@ -237,7 +265,7 @@ suivi des coûts. Toutes les données citées sont fictives.
    25 EUR à CC-COM. Ce qui n'est pas réparti reste affiché en **Non affecté**. Le relevé s'exporte
    en CSV pour être transmis : rien n'est comptabilisé dans GLPI.
 
-### Étape 10 : Repérer les ressources sous-utilisées (VM zombies)
+### Étape 11 : Repérer les ressources sous-utilisées (VM zombies)
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : **Seuil de CPU faible** (5 %),
    **Fenêtre d'observation** (14 jours) et **Économie estimée d'une taille plus petite** (50 % du
@@ -273,7 +301,7 @@ suivi des coûts. Toutes les données citées sont fictives.
    cette date, puis revient dans la liste avec le badge **À revoir**. **Retirer la justification**
    le remet aussitôt à traiter.
 
-### Étape 11 : Repérer les hausses brutales de coût (anomalies)
+### Étape 12 : Repérer les hausses brutales de coût (anomalies)
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : **Seuil d'anomalie** (3 écarts
    habituels), **Fenêtre de référence des anomalies** (28 jours), **Hausse minimale d'une anomalie**
@@ -302,7 +330,7 @@ suivi des coûts. Toutes les données citées sont fictives.
 5. Sur le tableau de bord de GLPI, la carte **FinOps : anomalies de coût des 30 derniers jours**
    donne leur nombre et ouvre cette page.
 
-### Étape 12 : Prévoir les coûts et suivre leurs tendances
+### Étape 13 : Prévoir les coûts et suivre leurs tendances
 
 1. **Gestion > FinOps > Coûts**, bouton **Prévisions et tendances** : une section par devise. La carte de gauche projette la fin du
    mois en cours (coût consommé, nombre de jours connus et fourchette probable) ; les suivantes
@@ -325,7 +353,7 @@ suivi des coûts. Toutes les données citées sont fictives.
 5. Sur le tableau de bord de GLPI, les cartes **FinOps : coût projeté en fin de mois** et **FinOps :
    coûts des derniers mois et prévision** reprennent ces chiffres dans la devise principale.
 
-### Étape 13 : Exporter les coûts d'un mois pour la comptabilité
+### Étape 14 : Exporter les coûts d'un mois pour la comptabilité
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : choisir le format que votre logiciel
    de comptabilité importe. **Export comptable : séparateur de colonnes** (point-virgule par
@@ -452,7 +480,33 @@ then cost tracking. All the data quoted is fictitious.
    Automatic actions** (disabled when the plugin is installed). It calls AWS only when a new month
    may be final.
 
-### Step 5: Read a Sangfor HCI platform (SCP)
+### Step 5: Read the Azure costs through the Cost Management API
+
+1. In the Microsoft Entra admin center, **App registrations**: register an application for GLPI
+   only, then create a client secret for it (**Certificates & secrets**, **Value** column, shown
+   only once). Note the expiry date of the secret.
+2. In the Azure portal, on the subscription: **Access control (IAM) > Add role assignment**, role
+   **Cost Management Reader**, assigned to this application. This role only allows reading costs:
+   the plugin never changes anything in Azure. The Cost Details API covers Enterprise Agreement and
+   Microsoft Customer Agreement subscriptions; for the others, import the export file.
+3. **Setup > Plugins > FinOps**, **Cost sources** tab, **Azure subscriptions (Cost Management API)**
+   card: **Add an Azure subscription**, give a name, the entity, the subscription ID, the directory
+   (tenant) ID, the application (client) ID, the secret, the cost read (actual or amortized, the
+   same as for the export files), the number of months and the number of calls allowed per read.
+   The secret is encrypted by GLPI and never shown again; an empty field keeps it. **Test the
+   connection** checks the service principal and its role.
+4. **Management > FinOps > Import**, **Read from Azure Cost Management** card: click **Read now**.
+   Azure prepares one report per finished month (often in about a minute); if it is not ready yet,
+   the message says when to click again, and the report is then fetched without being asked for
+   again. The lines arrive with the same columns as the Azure export file.
+5. A month is read once it has been over for 5 days, then never asked for again. A month already
+   imported from an export file of the same subscription is left out, so as not to count the same
+   costs twice.
+6. Optional: tick **Read by the scheduled task**, then enable the `azurecostdetails` task in
+   **Setup > Automatic actions** (disabled when installed). It calls Azure only for a finished month
+   not read yet, or to follow a report being prepared.
+
+### Step 6: Read a Sangfor HCI platform (SCP)
 
 1. On Sangfor SCP (6.3.0 or later, the console that sees all the nodes), create an operator
    account with only **read** rights on the virtual machines and the hosts. The plugin never
@@ -473,7 +527,7 @@ then cost tracking. All the data quoted is fictitious.
 6. If the read fails (login refused, certificate, network), nothing is written: the inventory and
    the costs already read stay, the card shows the reason and the date of the last success.
 
-### Step 6: Check mandatory tags and owners
+### Step 7: Check mandatory tags and owners
 
 1. **Setup > Plugins > FinOps**, **General** tab: enter the **mandatory tags** separated by commas
    (by default `owner, cost-center, env`) and the **owner tag** (by default `owner`), then
@@ -492,7 +546,7 @@ then cost tracking. All the data quoted is fictitious.
 4. Turn on **Tagging to fix only** to list the resources to rework. Tags are fixed on the provider
    side: they are read again at the next import.
 
-### Step 7: Confirm the proposed links to GLPI assets
+### Step 8: Confirm the proposed links to GLPI assets
 
 1. **Setup > Plugins > FinOps**, **General** tab: the **Matching rules for assets** field gives the
    order of the rules (by default `instance_id, vm_uuid, serial, name, glpi_id_tag`). Removing a rule
@@ -514,7 +568,7 @@ then cost tracking. All the data quoted is fictitious.
    asset with **Open the proposed asset**, then **Confirm the proposal**.
 5. The **Resources not linked to an asset** card of the Costs page shows what is left to do.
 
-### Step 8: Follow a budget and be warned before it is exceeded
+### Step 9: Follow a budget and be warned before it is exceeded
 
 1. **Setup > Plugins > FinOps**, **General** tab: the **Default warning threshold** (80 %) and
    **Default exceeded threshold** (100 %) fields are proposed for every new budget; the **Cost center
@@ -548,7 +602,7 @@ then cost tracking. All the data quoted is fictitious.
    them and the ticket gets a **FinOps** tab that leads back to the budget. A ticket still open for
    the same period is reused instead of creating a second one.
 
-### Step 9: Allocate the costs and prepare the chargeback statements
+### Step 10: Allocate the costs and prepare the chargeback statements
 
 1. **Setup > Plugins > FinOps**, **General** tab: the **Default allocation key** (pro rata of the
    direct costs) is proposed for every new chargeback rule; the **Cost center tag** (`cost-center`)
@@ -578,7 +632,7 @@ then cost tracking. All the data quoted is fictitious.
    Whatever is not spread stays shown as **Unallocated**. The statement is exported in CSV to be
    sent: nothing is booked in GLPI.
 
-### Step 10: Find the under-used resources (zombie VMs)
+### Step 11: Find the under-used resources (zombie VMs)
 
 1. **Setup > Plugins > FinOps**, **General** tab: **Low CPU threshold** (5 %), **Observation
    window** (14 days) and **Estimated saving of a smaller size** (50 % of the monthly cost) tune the
@@ -614,7 +668,7 @@ then cost tracking. All the data quoted is fictitious.
    in the list with the **Review due** badge. **Remove the justification** puts it back to review at
    once.
 
-### Step 11: Spot sudden cost increases (anomalies)
+### Step 12: Spot sudden cost increases (anomalies)
 
 1. **Setup > Plugins > FinOps**, **General** tab: **Anomaly threshold** (3 times the usual spread),
    **Anomaly reference window** (28 days), **Minimum increase of an anomaly** (10, in the currency of
@@ -640,7 +694,7 @@ then cost tracking. All the data quoted is fictitious.
 5. On the GLPI dashboard, the **FinOps: cost anomalies of the last 30 days** card gives their number
    and opens this page.
 
-### Step 12: Forecast the costs and follow their trends
+### Step 13: Forecast the costs and follow their trends
 
 1. **Management > FinOps > Costs**, **Forecast and trends** button: one section per currency. The left card projects the end of
    the current month (cost consumed, number of days known and likely range); the next ones forecast
@@ -663,7 +717,7 @@ then cost tracking. All the data quoted is fictitious.
 5. On the GLPI dashboard, the **FinOps: projected cost at the end of the month** and **FinOps: costs
    of the last months and forecast** cards show these figures in the main currency.
 
-### Step 13: Export the costs of a month for accounting
+### Step 14: Export the costs of a month for accounting
 
 1. **Setup > Plugins > FinOps**, **General** tab: choose the format your accounting software
    imports. **Accounting export: column separator** (semicolon by default), **decimal separator**
