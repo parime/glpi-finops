@@ -29,7 +29,6 @@ use GlpiPlugin\Finops\Aws\CostExplorerReader;
 use GlpiPlugin\Finops\Aws\GuzzleCeTransport;
 use GlpiPlugin\Finops\Compat\Base\RecordBase;
 use GlpiPlugin\Finops\Import\CostImporter;
-use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Install\AwsTables;
 use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Source\AwsCostExplorerSource;
@@ -47,6 +46,8 @@ use Session;
  */
 class AwsAccount extends RecordBase
 {
+    use MonthlyApiSettings;
+
     public const RIGHTNAME = Menu::RIGHTNAME;
 
     public const SECRETS = ['access_key_id', 'secret_access_key'];
@@ -98,34 +99,6 @@ class AwsAccount extends RecordBase
         return 'ti ti-brand-aws';
     }
 
-    public static function canCreate(): bool
-    {
-        return (bool) Session::haveRight('config', UPDATE);
-    }
-
-    public static function canUpdate(): bool
-    {
-        return (bool) Session::haveRight('config', UPDATE);
-    }
-
-    public static function canPurge(): bool
-    {
-        return (bool) Session::haveRight('config', UPDATE);
-    }
-
-    /** Lancer une lecture : droit d'import du plugin. */
-    public static function canLaunchRead(): bool
-    {
-        return (bool) Session::haveRight(self::RIGHTNAME, CREATE);
-    }
-
-    public function prepareInputForAdd($input)
-    {
-        $input = $this->validate($input, true);
-
-        return $input === false ? false : $input;
-    }
-
     public function prepareInputForUpdate($input)
     {
         $input = $this->validate($input, false);
@@ -147,32 +120,11 @@ class AwsAccount extends RecordBase
      */
     private function validate(array $input, bool $creation): array|false
     {
-        $clean = [];
-        if (isset($input['id'])) {
-            $clean['id'] = (int) $input['id'];
+        $clean = $this->validateIdentity($input, $creation, __('Give the account a name.', 'finops'));
+        if ($clean === false) {
+            return false;
         }
-        if ($creation || isset($input['entities_id'])) {
-            $clean['entities_id'] = (int) ($input['entities_id'] ?? 0);
-        }
-        if ($creation || isset($input['name'])) {
-            $clean['name'] = CsvCostParser::clean((string) ($input['name'] ?? ''));
-            if ($clean['name'] === '') {
-                return $this->refuse(__('Give the account a name.', 'finops'));
-            }
-        }
-        if ($creation || isset($input['months'])) {
-            $clean['months'] = max(self::MIN_MONTHS, min(self::MAX_MONTHS, (int) ($input['months'] ?? 3)));
-        }
-        if ($creation || isset($input['max_calls'])) {
-            $clean['max_calls'] = max(
-                self::MIN_CALLS,
-                min(self::MAX_CALLS, (int) ($input['max_calls'] ?? self::DEFAULT_CALLS))
-            );
-        }
-        // Case à cocher : absente du formulaire quand elle n'est pas cochée (champ caché à 0).
-        if ($creation || isset($input['is_scheduled'])) {
-            $clean['is_scheduled'] = (int) (bool) ($input['is_scheduled'] ?? 0);
-        }
+        $clean += self::readSettings($input, $creation);
         $patterns = [
             'access_key_id'     => CostExplorerClient::ACCESS_KEY_PATTERN,
             'secret_access_key' => CostExplorerClient::SECRET_PATTERN,
