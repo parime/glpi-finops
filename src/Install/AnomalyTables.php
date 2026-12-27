@@ -23,10 +23,6 @@ use CronTask;
 use GlpiPlugin\Finops\CostAnomaly;
 use Migration;
 use Notification;
-use Notification_NotificationTemplate;
-use NotificationTarget;
-use NotificationTemplate;
-use NotificationTemplateTranslation;
 
 /**
  * Anomalies de coût (issue #18) : hausses brutales détectées par série quotidienne (entité,
@@ -77,55 +73,21 @@ final class AnomalyTables implements FeatureTables
      */
     private static function seedNotification(): void
     {
-        if (countElementsInTable(Notification::getTable(), ['itemtype' => CostAnomaly::class]) > 0) {
-            return;
-        }
-        $templateId = (int) (new NotificationTemplate())->add([
-            'name'     => 'FinOps - Cost anomaly',
-            'itemtype' => CostAnomaly::class,
-            'comment'  => 'Sent by the FinOps anomaly detection task for each new sudden cost increase,'
+        NotificationSeeder::seed(CostAnomaly::class, [
+            'name'    => 'FinOps - Cost anomaly',
+            'comment' => 'Sent by the FinOps anomaly detection task for each new sudden cost increase,'
                 . ' when the notification is turned on in the plugin configuration.',
-        ]);
-        if ($templateId <= 0) {
-            return;
-        }
-        $content = "##anomaly.action##\n\n"
-            . "Provider: ##anomaly.provider##\n"
-            . "Service: ##anomaly.service##\n"
-            . "Entity: ##anomaly.entity##\n"
-            . "Day: ##anomaly.date##\n"
-            . "Cost of the day: ##anomaly.amount## ##anomaly.currency##\n"
-            . "Usual daily cost (median): ##anomaly.baseline## ##anomaly.currency##\n"
-            . "Score: ##anomaly.score##\n\n"
-            . "Open the anomalies: ##anomaly.url##";
-        (new NotificationTemplateTranslation())->add([
-            'notificationtemplates_id' => $templateId,
-            'language'                 => '',
-            'subject'                  => '##anomaly.action## : ##anomaly.provider## ##anomaly.service##',
-            'content_text'             => $content,
-            'content_html'             => '',
-        ]);
-        $notificationId = (int) (new Notification())->add([
-            'name'         => 'FinOps - Cost anomaly',
-            'entities_id'  => 0,
-            'is_recursive' => 1,
-            'itemtype'     => CostAnomaly::class,
-            'event'        => CostAnomaly::EVENT,
-            'is_active'    => 1,
-        ]);
-        if ($notificationId <= 0) {
-            return;
-        }
-        (new Notification_NotificationTemplate())->add([
-            'notifications_id'         => $notificationId,
-            'mode'                     => Notification_NotificationTemplate::MODE_MAIL,
-            'notificationtemplates_id' => $templateId,
-        ]);
-        (new NotificationTarget())->add([
-            'items_id'         => Notification::GLOBAL_ADMINISTRATOR,
-            'type'             => Notification::USER_TYPE,
-            'notifications_id' => $notificationId,
-        ]);
+            'subject' => '##anomaly.action## : ##anomaly.provider## ##anomaly.service##',
+            'content' => "##anomaly.action##\n\n"
+                . "Provider: ##anomaly.provider##\n"
+                . "Service: ##anomaly.service##\n"
+                . "Entity: ##anomaly.entity##\n"
+                . "Day: ##anomaly.date##\n"
+                . "Cost of the day: ##anomaly.amount## ##anomaly.currency##\n"
+                . "Usual daily cost (median): ##anomaly.baseline## ##anomaly.currency##\n"
+                . "Score: ##anomaly.score##\n\n"
+                . "Open the anomalies: ##anomaly.url##",
+        ], [CostAnomaly::EVENT => 'FinOps - Cost anomaly'], [Notification::GLOBAL_ADMINISTRATOR]);
     }
 
     public static function migrate(Migration $migration): void
@@ -134,35 +96,8 @@ final class AnomalyTables implements FeatureTables
 
     public static function uninstall(Migration $migration): void
     {
-        global $DB;
-
         CronTask::unregister('finops');
-        $templates = array_map(
-            'intval',
-            array_column(iterator_to_array($DB->request([
-                'SELECT' => ['id'],
-                'FROM'   => NotificationTemplate::getTable(),
-                'WHERE'  => ['itemtype' => CostAnomaly::class],
-            ])), 'id')
-        );
-        if ($templates !== []) {
-            $DB->delete(NotificationTemplateTranslation::getTable(), ['notificationtemplates_id' => $templates]);
-            $DB->delete(Notification_NotificationTemplate::getTable(), ['notificationtemplates_id' => $templates]);
-            $DB->delete(NotificationTemplate::getTable(), ['id' => $templates]);
-        }
-        $notifications = array_map(
-            'intval',
-            array_column(iterator_to_array($DB->request([
-                'SELECT' => ['id'],
-                'FROM'   => Notification::getTable(),
-                'WHERE'  => ['itemtype' => CostAnomaly::class],
-            ])), 'id')
-        );
-        if ($notifications !== []) {
-            $DB->delete(NotificationTarget::getTable(), ['notifications_id' => $notifications]);
-            $DB->delete(Notification_NotificationTemplate::getTable(), ['notifications_id' => $notifications]);
-            $DB->delete(Notification::getTable(), ['id' => $notifications]);
-        }
+        NotificationSeeder::remove(CostAnomaly::class);
         $migration->dropTable(self::ANOMALIES);
     }
 

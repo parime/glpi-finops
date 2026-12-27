@@ -2761,3 +2761,289 @@ msgstr "API Azure Cost Management"
 
 msgid "Cost details of an Azure subscription (Enterprise Agreement or Microsoft Customer Agreement), read month by month from the Cost Details API with a read-only service principal."
 msgstr "Szczegóły kosztów subskrypcji Azure (Enterprise Agreement lub Microsoft Customer Agreement), odczytywane miesiąc po miesiącu z API Cost Details za pomocą jednostki usługi tylko do odczytu."
+
+msgid "Time credits"
+msgstr "Pakiety godzin"
+
+#, php-format
+msgid "Remaining: %s"
+msgstr "Pozostało: %s"
+
+msgid "No task with a duration in this period yet. The time entered in the tasks of the tickets linked to the contract is counted here."
+msgstr "Brak jeszcze zadań z czasem trwania w tym okresie. Tutaj liczony jest czas wpisany w zadaniach zgłoszeń powiązanych z umową."
+
+msgid "Task category"
+msgstr "Kategoria zadania"
+
+msgid "Duration (hours)"
+msgstr "Czas trwania (godziny)"
+
+msgid "Counted (hours)"
+msgstr "Policzone (godziny)"
+
+msgid "Counting"
+msgstr "Rozliczenie"
+
+msgid "Not counted"
+msgstr "Nie liczone"
+
+msgid "Count it again"
+msgstr "Licz ponownie"
+
+msgid "Reason (warranty, goodwill...)"
+msgstr "Powód (gwarancja, gest handlowy...)"
+
+msgid "Do not count"
+msgstr "Nie licz"
+
+msgid "Counted"
+msgstr "Liczone"
+
+msgid "The GLPI contract of the customer (Management > Contracts). Link the tickets to this contract to count their tasks."
+msgstr "Umowa GLPI klienta (Zarządzanie > Umowy). Powiąż zgłoszenia z tą umową, aby liczyć ich zadania."
+
+msgid "For example \"Support 2027\". Empty: the name of the contract."
+msgstr "Na przykład „Wsparcie 2027”. Puste: nazwa umowy."
+
+msgid "First day"
+msgstr "Pierwszy dzień"
+
+msgid "Last day"
+msgstr "Ostatni dzień"
+
+msgid "Only the tasks dated in this period are counted."
+msgstr "Liczone są tylko zadania z datą w tym okresie."
+
+msgid "Unit"
+msgstr "Jednostka"
+
+msgid "Quantity bought"
+msgstr "Kupiona ilość"
+
+msgid "Hours or days bought for the period; half days are written 0.5."
+msgstr "Godziny lub dni kupione na okres; pół dnia zapisuje się jako 0.5."
+
+msgid "Hours in a day"
+msgstr "Godzin w dniu"
+
+msgid "For a credit in days: number of task hours that make one day."
+msgstr "Dla pakietu w dniach: liczba godzin zadań składających się na jeden dzień."
+
+msgid "Rounding"
+msgstr "Zaokrąglenie"
+
+msgid "Applied to the duration of each task, never to the total."
+msgstr "Stosowane do czasu każdego zadania, nigdy do sumy."
+
+msgid "Carry over the remaining time of the previous period"
+msgstr "Przenieś pozostały czas z poprzedniego okresu"
+
+msgid "The unused time of the previous credit of the same contract is added to this one."
+msgstr "Niewykorzystany czas poprzedniego pakietu tej samej umowy jest dodawany do tego."
+
+#, php-format
+msgid "Used up threshold (%)"
+msgstr "Próg wyczerpania (%)"
+
+#, php-format
+msgid "The credit is reported as used up from this share (by default 100 %)."
+msgstr "Pakiet jest oznaczany jako wyczerpany od tego udziału (domyślnie 100 %)."
+
+msgid "Send the GLPI notification"
+msgstr "Wyślij powiadomienie GLPI"
+
+msgid "When a threshold is reached; recipients in Setup > Notifications."
+msgstr "Po osiągnięciu progu; odbiorcy w Ustawienia > Powiadomienia."
+
+msgid "Time credit manager"
+msgstr "Opiekun pakietu"
+
+msgid "Receives the alerts (target \"Time credit manager\" of the GLPI notification)."
+msgstr "Otrzymuje alerty (odbiorca „Opiekun pakietu” powiadomienia GLPI)."
+
+msgid "Hourly rate (optional)"
+msgstr "Stawka godzinowa (opcjonalnie)"
+
+msgid "Values the consumed time and the overrun. Leave empty to show only times."
+msgstr "Wycenia zużyty czas i przekroczenie. Pozostaw puste, aby pokazać tylko czasy."
+
+msgid "Hours or days bought by a customer for a period, on a GLPI contract, and counted from the duration of the tasks of the tickets linked to that contract: balance, alerts and monthly statement."
+msgstr "Godziny lub dni kupione przez klienta na okres, na umowie GLPI, liczone z czasu zadań zgłoszeń powiązanych z tą umową: saldo, alerty i zestawienie miesięczne."
+
+msgid "Add a credit period from the Time credits tab of the contract, link the tickets of the customer to the contract, then watch the credits nearly or fully used up."
+msgstr "Dodaj okres kredytu w zakładce Pakiety godzin umowy, powiąż zgłoszenia klienta z umową, a następnie obserwuj pakiety prawie lub całkowicie wyczerpane."
+
+msgid "All"
+msgstr "Wszystkie"
+
+msgid "To watch"
+msgstr "Do obserwacji"
+
+msgid "Overrun"
+msgstr "Przekroczony"
+
+msgid "New time credit"
+msgstr "Nowy pakiet godzin"
+
+msgid "Compares every time credit with the duration of the tasks and sends the alerts not sent yet."
+msgstr "Porównuje każdy pakiet godzin z czasem zadań i wysyła jeszcze niewysłane alerty."
+
+#, php-format
+msgid "%s hours a day"
+msgstr "%s godzin dziennie"
+
+msgid "Carried over"
+msgstr "Przeniesione"
+
+msgid "Value of the consumed time"
+msgstr "Wartość zużytego czasu"
+
+msgid "Value of the overrun"
+msgstr "Wartość przekroczenia"
+
+msgid "Statement"
+msgstr "Zestawienie"
+
+msgid "Whole period"
+msgstr "Cały okres"
+
+#, php-format
+msgid "Total counted: %s hours"
+msgstr "Łącznie policzono: %s godzin"
+
+msgid "No alert sent yet for this time credit."
+msgstr "Nie wysłano jeszcze żadnego alertu dla tego pakietu."
+
+msgid "Edit the time credit"
+msgstr "Edytuj pakiet"
+
+msgid "Delete this time credit? The contract, tickets and tasks are kept."
+msgstr "Usunąć ten pakiet? Umowa, zgłoszenia i zadania zostaną zachowane."
+
+msgid "Delete the time credit"
+msgstr "Usuń pakiet"
+
+msgid "No time credit in this state"
+msgstr "Brak pakietów w tym stanie"
+
+msgid "No time credit yet"
+msgstr "Brak jeszcze pakietów godzin"
+
+msgid "Open a contract in Management > Contracts, then its Time credits tab, to add the hours or days bought by the customer."
+msgstr "Otwórz umowę w Zarządzanie > Umowy, a następnie zakładkę Pakiety godzin, aby dodać godziny lub dni kupione przez klienta."
+
+msgid "Balance"
+msgstr "Saldo"
+
+msgid "Time credits of this contract"
+msgstr "Pakiety godzin tej umowy"
+
+msgid "All the time credits"
+msgstr "Wszystkie pakiety godzin"
+
+msgid "A time credit counts the duration of the tasks of the tickets linked to this contract (Contracts tab of the ticket), dated in its period. Nothing is copied: changing a task duration changes the balance."
+msgstr "Pakiet godzin liczy czas zadań zgłoszeń powiązanych z tą umową (zakładka Umowy zgłoszenia), z datą w jego okresie. Nic nie jest kopiowane: zmiana czasu zadania zmienia saldo."
+
+msgid "No time credit on this contract yet."
+msgstr "Brak jeszcze pakietów godzin dla tej umowy."
+
+msgid "Add a credit period"
+msgstr "Dodaj okres kredytu"
+
+msgid "The time credits of the contracts of this ticket are ended or in an entity you cannot see."
+msgstr "Pakiety umów tego zgłoszenia zakończyły się lub są w jednostce, której nie widzisz."
+
+msgid "Counted on this ticket"
+msgstr "Policzone dla tego zgłoszenia"
+
+msgid "This time credit is used up: tell the manager before adding time, or plan a new credit period."
+msgstr "Ten pakiet jest wyczerpany: powiadom opiekuna przed dodaniem czasu lub zaplanuj nowy okres kredytu."
+
+msgid "This time credit is nearly used up."
+msgstr "Ten pakiet jest prawie wyczerpany."
+
+msgid "Time credit saved."
+msgstr "Pakiet godzin zapisany."
+
+msgid "Time credit deleted. The contract, tickets and tasks are kept."
+msgstr "Pakiet godzin usunięty. Umowa, zgłoszenia i zadania zostały zachowane."
+
+#, php-format
+msgid "%1$d time credits checked, %2$d new alerts"
+msgstr "Sprawdzone pakiety godzin: %1$d, nowe alerty: %2$d"
+
+msgid "The task is no longer counted in the time credits."
+msgstr "Zadanie nie jest już liczone w pakietach godzin."
+
+msgid "The task is counted again in the time credits."
+msgstr "Zadanie jest ponownie liczone w pakietach godzin."
+
+msgid "Hours"
+msgstr "Godziny"
+
+msgid "Days"
+msgstr "Dni"
+
+msgid "hours"
+msgstr "godz."
+
+msgid "days"
+msgstr "dni"
+
+msgid "Exact duration of each task"
+msgstr "Dokładny czas każdego zadania"
+
+#, php-format
+msgid "Each task rounded up to %d minutes"
+msgstr "Każde zadanie zaokrąglane w górę do %d minut"
+
+msgid "Used up"
+msgstr "Wyczerpany"
+
+msgid "Within the credit"
+msgstr "W ramach pakietu"
+
+msgid "Nothing consumed yet"
+msgstr "Nic jeszcze nie zużyto"
+
+msgid "Upcoming"
+msgstr "Nadchodzący"
+
+msgid "In progress"
+msgstr "W toku"
+
+msgid "Ended"
+msgstr "Zakończony"
+
+msgid "Time credit used up"
+msgstr "Pakiet godzin wyczerpany"
+
+msgid "Choose the contract of the time credit."
+msgstr "Wybierz umowę pakietu godzin."
+
+msgid "Give the time credit a name."
+msgstr "Nadaj nazwę pakietowi godzin."
+
+msgid "Give the number of hours or days bought, above zero."
+msgstr "Podaj liczbę kupionych godzin lub dni, większą od zera."
+
+msgid "Give the first and last day of the period, the last day after the first."
+msgstr "Podaj pierwszy i ostatni dzień okresu, ostatni po pierwszym."
+
+msgid "Ticket ID"
+msgstr "ID zgłoszenia"
+
+msgid "Not counted because"
+msgstr "Nie liczone, ponieważ"
+
+msgid "Compares each time credit with the duration of the tasks and sends the alerts"
+msgstr "Porównuje każdy pakiet godzin z czasem zadań i wysyła alerty"
+
+msgid "Time credit warning threshold reached"
+msgstr "Osiągnięto próg ostrzegawczy pakietu godzin"
+
+msgid "Time credit"
+msgid_plural "Time credits"
+msgstr[0] "Pakiet godzin"
+msgstr[1] "Pakiety godzin"
+msgstr[2] "Pakiety godzin"
