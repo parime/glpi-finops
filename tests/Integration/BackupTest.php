@@ -223,16 +223,19 @@ final class BackupTest extends TestCase
         $backup = $this->backup('9.9.9');
         $DB->doQuery('TRUNCATE TABLE `' . self::TABLE . '`');
         $this->assertFalse($backup->hasData());
-        $this->assertNull($backup->beforeMigration());
+        $copy = $backup->beforeMigration();
+        $this->assertNull($copy);
 
         $this->seed();
-        $name = $backup->beforeMigration();
-        $this->assertSame('pre-update-9.9.9.jsonl.gz', $name);
+        $name = 'pre-update-9.9.9.jsonl.gz';
+        $copy = $backup->beforeMigration();
+        $this->assertSame($name, $copy);
         $first = $this->content($name);
 
         // Failed migration, data changed, installation run again: the first copy stays.
         $DB->update(self::TABLE, ['name' => 'Half migrated'], ['name' => 'Ada Example']);
-        $this->assertSame($name, $backup->beforeMigration());
+        $again = $backup->beforeMigration();
+        $this->assertSame($name, $again);
         $this->assertSame($first, $this->content($name));
         $this->assertSame($name, $backup->latestPreUpdate());
     }

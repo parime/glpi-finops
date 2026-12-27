@@ -30,6 +30,10 @@ use PHPUnit\Framework\TestCase;
  */
 final class BackupRulesTest extends TestCase
 {
+    /**
+     * @param list<string> $tables
+     * @param list<string> $contexts
+     */
     private static function backup(array $tables = [], array $contexts = ['plugin:finops']): Backup
     {
         return new Backup('finops', '1.2.0', $tables, $contexts, ['plugin_finops'], '/backups', 'key');
