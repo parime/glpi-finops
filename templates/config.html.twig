@@ -13,8 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
-{# Page de configuration du plugin, en onglets (charte section 9) : réglages généraux, sources de
-   coûts, à propos. Un formulaire par onglet qui en a besoin, aide visible sous chaque champ. #}
+{# Page de configuration du plugin, en onglets (charte section 9) : réglages généraux, assistant de
+   première configuration, sources de coûts, à propos. Un formulaire par onglet qui en a besoin, aide visible sous chaque champ. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 
 <div class="container-fluid mt-2">
@@ -31,6 +31,8 @@
       <div style="max-width: 1100px;">
          {% include '@finops/_plugin_version.html.twig' with {plugin_version: plugin_version} %}
       </div>
+      {# Assistant de première configuration (issue #128) : juste après l'encadré de version. #}
+      {% include '@finops/_setup_wizard_summary.html.twig' %}
       <form method="post" action="">
          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
          <div class="card" style="max-width: 1100px;">
@@ -143,7 +145,12 @@
             </div>
          </div>
       </form>
+   {% elseif tab == 'setup' %}
+      {% include '@finops/_setup_wizard.html.twig' %}
    {% elseif tab == 'sources' %}
+      {% if wizard.from_wizard %}
+         {% include '@finops/_setup_wizard_summary.html.twig' %}
+      {% endif %}
       <div class="card" style="max-width: 1100px;">
          <div class="card-header">
             <h3 class="card-title"><i class="ti ti-plug-connected me-2"></i>{{ __('Cost sources', 'finops') }}</h3>

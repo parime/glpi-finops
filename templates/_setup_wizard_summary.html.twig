@@ -1,0 +1,38 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #128 : encadré de l'assistant de configuration, juste après l'encadré « Version du plugin »
+   (onglet Général) ou en tête d'un onglet ouvert depuis une étape : avancement, et bouton vers
+   l'assistant (« Retour à l'assistant » quand la page vient d'une de ses étapes). #}
+<div class="d-flex align-items-center flex-wrap gap-2 border rounded p-2 mb-3" style="max-width: 1100px;" id="finops-setup-wizard-summary">
+   <i class="ti ti-list-check text-primary fs-2"></i>
+   <span>
+      {% if wizard.finished %}
+         {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Setup assistant finished', 'finops')} %}
+      {% elseif wizard.progress.remaining > 0 %}
+         {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Setup assistant: %1$d step(s) to do', 'finops')|format(wizard.progress.remaining)} %}
+      {% else %}
+         {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Setup assistant: nothing essential left to do', 'finops')} %}
+      {% endif %}
+      <span class="text-muted ms-1">{{ __('%1$d of %2$d steps done', 'finops')|format(wizard.progress.done, wizard.progress.total) }}</span>
+   </span>
+   <a href="{{ wizard.url }}" class="btn btn-sm {{ wizard.from_wizard ? 'btn-primary' : 'btn-outline-primary' }} ms-auto">
+      {% if wizard.from_wizard %}
+         <i class="ti ti-arrow-left me-1"></i>{{ __('Back to the setup assistant', 'finops') }}
+      {% else %}
+         <i class="ti ti-arrow-right me-1"></i>{{ __('Open the setup assistant', 'finops') }}
+      {% endif %}
+   </a>
+</div>
