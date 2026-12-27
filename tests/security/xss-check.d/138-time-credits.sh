@@ -11,6 +11,7 @@
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version. See LICENSE for the full text.
 # -------------------------------------------------------------------------
+#
 
 # Issue #138 : forfait de temps piégé et ticket piégé lié à son contrat (setup-xss.d/138-time-credits.php).
 check "forfaits : liste" "$P/timecredit.php"

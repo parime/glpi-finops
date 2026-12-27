@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Finops\Tests\Integration;
 
 use Contract;
+use CronTask;
 use Entity;
 use GlpiPlugin\Finops\Install\TimeCreditTables;
 use GlpiPlugin\Finops\NotificationTargetTimeCredit;
@@ -272,6 +273,88 @@ final class TimeCreditTest extends TestCase
         );
         $target = new NotificationTargetTimeCredit(0, TimeCreditMonitor::EVENT_WARNING, new TimeCredit());
         $this->assertSame(TimeCreditMonitor::EVENTS, array_keys($target->getEvents()));
+    }
+
+    public function testLabelsRightsAndDefaults(): void
+    {
+        $this->assertNotSame('', TimeCredit::getTypeName(2));
+        $this->assertStringStartsWith('ti ', TimeCredit::getIcon());
+        $this->assertStringContainsString('/front/timecredit.php', TimeCredit::getFormURL());
+        $this->assertSame(TimeCreditMath::UNITS, array_keys(TimeCredit::units()));
+        $this->assertSame(TimeCreditMath::UNITS, array_keys(TimeCredit::unitSuffixes()));
+        $this->assertSame(TimeCreditMath::ROUNDINGS, array_keys(TimeCredit::roundings()));
+        $this->assertSame(TimeCreditMath::STATUSES, array_keys(TimeCredit::statuses()));
+        $this->assertCount(3, TimeCredit::periodStates());
+        $this->assertCount(2, TimeCredit::levels());
+        $this->assertTrue(TimeCredit::canCreate());
+        $this->assertTrue(TimeCredit::canUpdate());
+        $this->assertTrue(TimeCredit::canPurge());
+        $defaults = TimeCredit::defaults();
+        $this->assertLessThan($defaults['end_date'], $defaults['begin_date']);
+        $this->assertMatchesRegularExpression('/^[A-Z]{3}$/', $defaults['currency']);
+        $this->assertArrayHasKey('description', TimeCredit::cronInfo(TimeCreditMonitor::CRON_NAME));
+        $this->assertSame([], TimeCredit::cronInfo('other'));
+    }
+
+    public function testTabsOfTheContractAndOfTheTicket(): void
+    {
+        $id = $this->credit(['name' => 'Forfait onglet fictif', 'begin_date' => date('Y-01-01'),
+            'end_date' => date('Y-12-31'), 'rounding' => 0]);
+        $linked = $this->ticket();
+        $other = $this->ticket(false);
+        $this->task($linked, 30, date('Y-m-d 08:00:00'));
+        $contract = new Contract();
+        $this->assertTrue($contract->getFromDB($this->contract));
+        $ticket = new Ticket();
+        $this->assertTrue($ticket->getFromDB($linked));
+        $unlinked = new Ticket();
+        $this->assertTrue($unlinked->getFromDB($other));
+
+        $tab = new TimeCredit();
+        $this->assertNotSame('', $tab->getTabNameForItem($contract));
+        $this->assertNotSame('', $tab->getTabNameForItem($ticket));
+        $this->assertSame('', $tab->getTabNameForItem($unlinked));
+        $this->assertSame('', $tab->getTabNameForItem(new Entity()));
+
+        foreach ([$contract, $ticket] as $item) {
+            ob_start();
+            $shown = TimeCredit::displayTabContentForItem($item);
+            $html = (string) ob_get_clean();
+            $this->assertTrue($shown);
+            $this->assertStringContainsString('Forfait onglet fictif', $html);
+            $this->assertStringContainsString('_glpi_csrf_token', $html);
+        }
+        $entity = new Entity();
+        $this->assertTrue($entity->getFromDB($this->entity));
+        $this->assertFalse(TimeCredit::displayTabContentForItem($entity));
+        $this->assertContains($id, array_column(TimeCredit::listing('', $this->contract), 'id'));
+    }
+
+    public function testAutomaticActionAndNotificationData(): void
+    {
+        $id = $this->credit(['quantity' => '1', 'rounding' => 0, 'begin_date' => date('Y-01-01'),
+            'end_date' => date('Y-12-31'), 'users_id' => (int) Session::getLoginUserID()]);
+        $ticket = $this->ticket();
+        $this->task($ticket, 55, date('Y-m-d 08:00:00'));
+        $this->assertContains($id, array_column(TimeCredit::listing('alert'), 'id'));
+
+        $task = new CronTask();
+        $this->assertTrue((bool) $task->getFromDBbyName(TimeCredit::class, TimeCreditMonitor::CRON_NAME));
+        $this->assertSame(1, TimeCredit::cronTimecreditalerts($task));
+        $this->assertCount(1, TimeCreditMonitor::history($id));
+
+        $credit = new TimeCredit();
+        $this->assertTrue($credit->getFromDB($id));
+        $target = new NotificationTargetTimeCredit($this->entity, TimeCreditMonitor::EVENT_WARNING, $credit);
+        $target->addAdditionalTargets();
+        $this->assertArrayHasKey(
+            Notification::USER_TYPE . '_' . NotificationTargetTimeCredit::TARGET_MANAGER,
+            $target->notification_targets
+        );
+        $target->addDataForTemplate(TimeCreditMonitor::EVENT_WARNING);
+        $this->assertSame((string) $credit->fields['name'], $target->data['##timecredit.name##']);
+        $this->assertSame('91', $target->data['##timecredit.ratio##']);
+        $this->assertStringContainsString('timecredit.php?id=' . $id, $target->data['##timecredit.url##']);
     }
 
     public function testCsvStatementNeutralizesFormulas(): void
