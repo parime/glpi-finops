@@ -35,6 +35,8 @@ use Session;
  */
 class ChargebackRule extends RecordBase
 {
+    use PluginManagedRights;
+
     public const RIGHTNAME = Menu::RIGHTNAME;
 
     public static function getTypeName($nb = 0)
@@ -60,21 +62,6 @@ class ChargebackRule extends RecordBase
     public static function getFormURL($full = true)
     {
         return Menu::url(Menu::TAB_ALLOCATION, [], (bool) $full);
-    }
-
-    public static function canCreate(): bool
-    {
-        return (bool) Session::haveRight(self::RIGHTNAME, UPDATE);
-    }
-
-    public static function canUpdate(): bool
-    {
-        return (bool) Session::haveRight(self::RIGHTNAME, UPDATE);
-    }
-
-    public static function canPurge(): bool
-    {
-        return (bool) Session::haveRight(self::RIGHTNAME, PURGE);
     }
 
     /**

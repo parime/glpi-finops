@@ -27,10 +27,6 @@ use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\NotificationTargetCostBudget;
 use Migration;
 use Notification;
-use Notification_NotificationTemplate;
-use NotificationTarget;
-use NotificationTemplate;
-use NotificationTemplateTranslation;
 
 /**
  * Budgets et alertes de surcoût (issue #9) : budgets par période et par portée, historique des
@@ -131,57 +127,23 @@ final class BudgetTables implements FeatureTables
      */
     private static function seedNotification(): void
     {
-        if (countElementsInTable(Notification::getTable(), ['itemtype' => CostBudget::class]) > 0) {
-            return;
-        }
-        $templateId = (int) (new NotificationTemplate())->add([
-            'name'     => 'FinOps - Budget alert',
-            'itemtype' => CostBudget::class,
-            'comment'  => 'Sent by the FinOps budget monitoring task when a budget reaches its warning threshold,'
-                . ' is exceeded, or when the projection at the end of the period is above the budget.',
-        ]);
-        if ($templateId <= 0) {
-            return;
-        }
-        $content = "##budget.action##\n\n"
-            . "Budget: ##budget.name## (##budget.scope##, ##budget.periodlabel## ##budget.period##)\n"
-            . "Entity: ##budget.entity##\n"
-            . "Amount: ##budget.amount## ##budget.currency##\n"
-            . "Consumed: ##budget.consumed## ##budget.currency## (##budget.ratio## %)\n"
-            . "Projection at the end of the period: ##budget.projected## ##budget.currency##\n\n"
-            . "Open the budgets: ##budget.url##";
-        (new NotificationTemplateTranslation())->add([
-            'notificationtemplates_id' => $templateId,
-            'language'                 => '',
-            'subject'                  => '##budget.action## : ##budget.name##',
-            'content_text'             => $content,
-            'content_html'             => '',
-        ]);
+        $events = [];
         foreach (BudgetMonitor::EVENTS as $event) {
-            $notificationId = (int) (new Notification())->add([
-                'name'         => 'FinOps - ' . BudgetMonitor::eventName($event),
-                'entities_id'  => 0,
-                'is_recursive' => 1,
-                'itemtype'     => CostBudget::class,
-                'event'        => $event,
-                'is_active'    => 1,
-            ]);
-            if ($notificationId <= 0) {
-                continue;
-            }
-            (new Notification_NotificationTemplate())->add([
-                'notifications_id'         => $notificationId,
-                'mode'                     => Notification_NotificationTemplate::MODE_MAIL,
-                'notificationtemplates_id' => $templateId,
-            ]);
-            foreach ([Notification::GLOBAL_ADMINISTRATOR, NotificationTargetCostBudget::TARGET_OWNER] as $target) {
-                (new NotificationTarget())->add([
-                    'items_id'         => $target,
-                    'type'             => Notification::USER_TYPE,
-                    'notifications_id' => $notificationId,
-                ]);
-            }
+            $events[$event] = 'FinOps - ' . BudgetMonitor::eventName($event);
         }
+        NotificationSeeder::seed(CostBudget::class, [
+            'name'    => 'FinOps - Budget alert',
+            'comment' => 'Sent by the FinOps budget monitoring task when a budget reaches its warning threshold,'
+                . ' is exceeded, or when the projection at the end of the period is above the budget.',
+            'subject' => '##budget.action## : ##budget.name##',
+            'content' => "##budget.action##\n\n"
+                . "Budget: ##budget.name## (##budget.scope##, ##budget.periodlabel## ##budget.period##)\n"
+                . "Entity: ##budget.entity##\n"
+                . "Amount: ##budget.amount## ##budget.currency##\n"
+                . "Consumed: ##budget.consumed## ##budget.currency## (##budget.ratio## %)\n"
+                . "Projection at the end of the period: ##budget.projected## ##budget.currency##\n\n"
+                . "Open the budgets: ##budget.url##",
+        ], $events, [Notification::GLOBAL_ADMINISTRATOR, NotificationTargetCostBudget::TARGET_OWNER]);
     }
 
     public static function migrate(Migration $migration): void
@@ -190,33 +152,9 @@ final class BudgetTables implements FeatureTables
 
     public static function uninstall(Migration $migration): void
     {
-        global $DB;
-
         CronTask::unregister('finops');
         // Notifications, modèles, cibles et traductions du plugin.
-        $templates = [];
-        $iterator = $DB->request([
-            'FROM'  => NotificationTemplate::getTable(),
-            'WHERE' => ['itemtype' => CostBudget::class],
-        ]);
-        foreach ($iterator as $row) {
-            $templates[] = (int) $row['id'];
-        }
-        if ($templates !== []) {
-            $DB->delete(NotificationTemplateTranslation::getTable(), ['notificationtemplates_id' => $templates]);
-            $DB->delete(Notification_NotificationTemplate::getTable(), ['notificationtemplates_id' => $templates]);
-            $DB->delete(NotificationTemplate::getTable(), ['id' => $templates]);
-        }
-        $notifications = [];
-        $iterator = $DB->request(['FROM' => Notification::getTable(), 'WHERE' => ['itemtype' => CostBudget::class]]);
-        foreach ($iterator as $row) {
-            $notifications[] = (int) $row['id'];
-        }
-        if ($notifications !== []) {
-            $DB->delete(NotificationTarget::getTable(), ['notifications_id' => $notifications]);
-            $DB->delete(Notification_NotificationTemplate::getTable(), ['notifications_id' => $notifications]);
-            $DB->delete(Notification::getTable(), ['id' => $notifications]);
-        }
+        NotificationSeeder::remove(CostBudget::class);
         foreach ([self::TICKETS, self::ALERTS, self::BUDGETS] as $table) {
             $migration->dropTable($table);
         }
