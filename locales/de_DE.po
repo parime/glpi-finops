@@ -2729,3 +2729,494 @@ msgstr "Azure Cost Management API"
 
 msgid "Cost details of an Azure subscription (Enterprise Agreement or Microsoft Customer Agreement), read month by month from the Cost Details API with a read-only service principal."
 msgstr "Kostendetails eines Azure-Abonnements (Enterprise Agreement oder Microsoft Customer Agreement), Monat für Monat über die Cost Details API mit einem schreibgeschützten Dienstprinzipal gelesen."
+
+msgid "Time credits"
+msgstr "Zeitkontingente"
+
+#, php-format
+msgid "Remaining: %s"
+msgstr "Verbleibend: %s"
+
+msgid "No task with a duration in this period yet. The time entered in the tasks of the tickets linked to the contract is counted here."
+msgstr "Noch keine Aufgabe mit Dauer in diesem Zeitraum. Hier wird die in den Aufgaben der mit dem Vertrag verknüpften Tickets erfasste Zeit gezählt."
+
+msgid "Task category"
+msgstr "Aufgabenkategorie"
+
+msgid "Duration (hours)"
+msgstr "Dauer (Stunden)"
+
+msgid "Counted (hours)"
+msgstr "Gezählt (Stunden)"
+
+msgid "Counting"
+msgstr "Zählung"
+
+msgid "Not counted"
+msgstr "Nicht gezählt"
+
+msgid "Count it again"
+msgstr "Wieder zählen"
+
+msgid "Reason (warranty, goodwill...)"
+msgstr "Grund (Garantie, Kulanz...)"
+
+msgid "Do not count"
+msgstr "Nicht zählen"
+
+msgid "Counted"
+msgstr "Gezählt"
+
+msgid "The GLPI contract of the customer (Management > Contracts). Link the tickets to this contract to count their tasks."
+msgstr "Der GLPI-Vertrag des Kunden (Verwaltung > Verträge). Verknüpfen Sie die Tickets mit diesem Vertrag, um ihre Aufgaben zu zählen."
+
+msgid "For example \"Support 2027\". Empty: the name of the contract."
+msgstr "Zum Beispiel „Support 2027“. Leer: der Name des Vertrags."
+
+msgid "First day"
+msgstr "Erster Tag"
+
+msgid "Last day"
+msgstr "Letzter Tag"
+
+msgid "Only the tasks dated in this period are counted."
+msgstr "Nur die in diesem Zeitraum datierten Aufgaben werden gezählt."
+
+msgid "Unit"
+msgstr "Einheit"
+
+msgid "Quantity bought"
+msgstr "Gekaufte Menge"
+
+msgid "Hours or days bought for the period; half days are written 0.5."
+msgstr "Für den Zeitraum gekaufte Stunden oder Tage; ein halber Tag wird als 0.5 geschrieben."
+
+msgid "Hours in a day"
+msgstr "Stunden pro Tag"
+
+msgid "For a credit in days: number of task hours that make one day."
+msgstr "Bei einem Kontingent in Tagen: Anzahl der Aufgabenstunden, die einen Tag ergeben."
+
+msgid "Rounding"
+msgstr "Rundung"
+
+msgid "Applied to the duration of each task, never to the total."
+msgstr "Wird auf die Dauer jeder Aufgabe angewendet, nie auf die Summe."
+
+msgid "Carry over the remaining time of the previous period"
+msgstr "Restzeit des vorherigen Zeitraums übertragen"
+
+msgid "The unused time of the previous credit of the same contract is added to this one."
+msgstr "Die ungenutzte Zeit des vorherigen Kontingents desselben Vertrags wird hinzugefügt."
+
+#, php-format
+msgid "Used up threshold (%)"
+msgstr "Schwelle „aufgebraucht“ (%)"
+
+#, php-format
+msgid "The credit is reported as used up from this share (by default 100 %)."
+msgstr "Das Kontingent gilt ab diesem Anteil als aufgebraucht (standardmäßig 100 %)."
+
+msgid "Send the GLPI notification"
+msgstr "GLPI-Benachrichtigung senden"
+
+msgid "When a threshold is reached; recipients in Setup > Notifications."
+msgstr "Wenn eine Schwelle erreicht ist; Empfänger unter Einrichtung > Benachrichtigungen."
+
+msgid "Time credit manager"
+msgstr "Verantwortlicher des Kontingents"
+
+msgid "Receives the alerts (target \"Time credit manager\" of the GLPI notification)."
+msgstr "Erhält die Warnungen (Ziel „Verantwortlicher des Kontingents“ der GLPI-Benachrichtigung)."
+
+msgid "Hourly rate (optional)"
+msgstr "Stundensatz (optional)"
+
+msgid "Values the consumed time and the overrun. Leave empty to show only times."
+msgstr "Bewertet die verbrauchte Zeit und die Überschreitung. Leer lassen, um nur Zeiten anzuzeigen."
+
+msgid "Hours or days bought by a customer for a period, on a GLPI contract, and counted from the duration of the tasks of the tickets linked to that contract: balance, alerts and monthly statement."
+msgstr "Von einem Kunden für einen Zeitraum gekaufte Stunden oder Tage auf einem GLPI-Vertrag, gezählt aus der Dauer der Aufgaben der mit diesem Vertrag verknüpften Tickets: Saldo, Warnungen und Monatsauszug."
+
+msgid "Add a credit period from the Time credits tab of the contract, link the tickets of the customer to the contract, then watch the credits nearly or fully used up."
+msgstr "Fügen Sie im Reiter Zeitkontingente des Vertrags einen Zeitraum hinzu, verknüpfen Sie die Tickets des Kunden mit dem Vertrag und beobachten Sie fast oder ganz aufgebrauchte Kontingente."
+
+msgid "All"
+msgstr "Alle"
+
+msgid "To watch"
+msgstr "Zu beobachten"
+
+msgid "Overrun"
+msgstr "Überschritten"
+
+msgid "New time credit"
+msgstr "Neues Zeitkontingent"
+
+msgid "Compares every time credit with the duration of the tasks and sends the alerts not sent yet."
+msgstr "Vergleicht jedes Zeitkontingent mit der Dauer der Aufgaben und sendet die noch nicht gesendeten Warnungen."
+
+#, php-format
+msgid "%s hours a day"
+msgstr "%s Stunden pro Tag"
+
+msgid "Carried over"
+msgstr "Übertragen"
+
+msgid "Value of the consumed time"
+msgstr "Wert der verbrauchten Zeit"
+
+msgid "Value of the overrun"
+msgstr "Wert der Überschreitung"
+
+msgid "Statement"
+msgstr "Auszug"
+
+msgid "Whole period"
+msgstr "Gesamter Zeitraum"
+
+#, php-format
+msgid "Total counted: %s hours"
+msgstr "Insgesamt gezählt: %s Stunden"
+
+msgid "No alert sent yet for this time credit."
+msgstr "Für dieses Kontingent wurde noch keine Warnung gesendet."
+
+msgid "Edit the time credit"
+msgstr "Kontingent bearbeiten"
+
+msgid "Delete this time credit? The contract, tickets and tasks are kept."
+msgstr "Dieses Kontingent löschen? Vertrag, Tickets und Aufgaben bleiben erhalten."
+
+msgid "Delete the time credit"
+msgstr "Kontingent löschen"
+
+msgid "No time credit in this state"
+msgstr "Kein Kontingent in diesem Zustand"
+
+msgid "No time credit yet"
+msgstr "Noch kein Zeitkontingent"
+
+msgid "Open a contract in Management > Contracts, then its Time credits tab, to add the hours or days bought by the customer."
+msgstr "Öffnen Sie einen Vertrag unter Verwaltung > Verträge und dann den Reiter Zeitkontingente, um die vom Kunden gekauften Stunden oder Tage hinzuzufügen."
+
+msgid "Balance"
+msgstr "Saldo"
+
+msgid "Time credits of this contract"
+msgstr "Zeitkontingente dieses Vertrags"
+
+msgid "All the time credits"
+msgstr "Alle Zeitkontingente"
+
+msgid "A time credit counts the duration of the tasks of the tickets linked to this contract (Contracts tab of the ticket), dated in its period. Nothing is copied: changing a task duration changes the balance."
+msgstr "Ein Zeitkontingent zählt die Dauer der Aufgaben der mit diesem Vertrag verknüpften Tickets (Reiter Verträge des Tickets), die in seinem Zeitraum datiert sind. Nichts wird kopiert: Eine geänderte Aufgabendauer ändert den Saldo."
+
+msgid "No time credit on this contract yet."
+msgstr "Noch kein Zeitkontingent für diesen Vertrag."
+
+msgid "Add a credit period"
+msgstr "Zeitraum hinzufügen"
+
+msgid "The time credits of the contracts of this ticket are ended or in an entity you cannot see."
+msgstr "Die Kontingente der Verträge dieses Tickets sind beendet oder in einer Entität, die Sie nicht sehen."
+
+msgid "Counted on this ticket"
+msgstr "Für dieses Ticket gezählt"
+
+msgid "This time credit is used up: tell the manager before adding time, or plan a new credit period."
+msgstr "Dieses Kontingent ist aufgebraucht: Informieren Sie den Verantwortlichen, bevor Sie Zeit hinzufügen, oder planen Sie einen neuen Zeitraum."
+
+msgid "This time credit is nearly used up."
+msgstr "Dieses Kontingent ist fast aufgebraucht."
+
+msgid "Time credit saved."
+msgstr "Zeitkontingent gespeichert."
+
+msgid "Time credit deleted. The contract, tickets and tasks are kept."
+msgstr "Zeitkontingent gelöscht. Vertrag, Tickets und Aufgaben bleiben erhalten."
+
+#, php-format
+msgid "%1$d time credits checked, %2$d new alerts"
+msgstr "%1$d Zeitkontingente geprüft, %2$d neue Warnungen"
+
+msgid "The task is no longer counted in the time credits."
+msgstr "Die Aufgabe wird in den Zeitkontingenten nicht mehr gezählt."
+
+msgid "The task is counted again in the time credits."
+msgstr "Die Aufgabe wird in den Zeitkontingenten wieder gezählt."
+
+msgid "Hours"
+msgstr "Stunden"
+
+msgid "Days"
+msgstr "Tage"
+
+msgid "hours"
+msgstr "Stunden"
+
+msgid "days"
+msgstr "Tage"
+
+msgid "Exact duration of each task"
+msgstr "Genaue Dauer jeder Aufgabe"
+
+#, php-format
+msgid "Each task rounded up to %d minutes"
+msgstr "Jede Aufgabe auf %d Minuten aufgerundet"
+
+msgid "Used up"
+msgstr "Aufgebraucht"
+
+msgid "Within the credit"
+msgstr "Im Kontingent"
+
+msgid "Nothing consumed yet"
+msgstr "Noch nichts verbraucht"
+
+msgid "Upcoming"
+msgstr "Bevorstehend"
+
+msgid "In progress"
+msgstr "Laufend"
+
+msgid "Ended"
+msgstr "Beendet"
+
+msgid "Time credit used up"
+msgstr "Zeitkontingent aufgebraucht"
+
+msgid "Choose the contract of the time credit."
+msgstr "Wählen Sie den Vertrag des Zeitkontingents."
+
+msgid "Give the time credit a name."
+msgstr "Geben Sie dem Zeitkontingent einen Namen."
+
+msgid "Give the number of hours or days bought, above zero."
+msgstr "Geben Sie die Anzahl der gekauften Stunden oder Tage an, größer als null."
+
+msgid "Give the first and last day of the period, the last day after the first."
+msgstr "Geben Sie den ersten und letzten Tag des Zeitraums an, den letzten nach dem ersten."
+
+msgid "Ticket ID"
+msgstr "Ticket-ID"
+
+msgid "Not counted because"
+msgstr "Nicht gezählt, weil"
+
+msgid "Compares each time credit with the duration of the tasks and sends the alerts"
+msgstr "Vergleicht jedes Zeitkontingent mit der Dauer der Aufgaben und sendet die Warnungen"
+
+msgid "Time credit warning threshold reached"
+msgstr "Warnschwelle des Zeitkontingents erreicht"
+
+msgid "Time credit"
+msgid_plural "Time credits"
+msgstr[0] "Zeitkontingent"
+msgstr[1] "Zeitkontingente"
+
+msgid "Unknown action."
+msgstr "Unbekannte Aktion."
+
+msgid "Setup assistant"
+msgstr "Einrichtungsassistent"
+
+msgid "Setup > Plugins > FinOps"
+msgstr "Einrichtung > Plugins > FinOps"
+
+msgid "Management > FinOps"
+msgstr "Verwaltung > FinOps"
+
+msgid "Connect at least one cost source"
+msgstr "Mindestens eine Kostenquelle anbinden"
+
+msgid "Without a cost source, every FinOps page stays empty. Add an AWS account, an Azure subscription, an OVHcloud account or a Sangfor platform (read only), or import a CSV cost file from Management > FinOps > Import."
+msgstr "Ohne Kostenquelle bleiben alle FinOps-Seiten leer. Fügen Sie ein AWS-Konto, ein Azure-Abonnement, ein OVHcloud-Konto oder eine Sangfor-Plattform hinzu (nur Lesezugriff) oder importieren Sie eine CSV-Kostendatei unter Verwaltung > FinOps > Import."
+
+msgid "Check the default currency"
+msgstr "Standardwährung prüfen"
+
+msgid "Used when a cost line gives no currency, and for the budgets. The euro is used until the settings are saved once: check it, change it if needed, then save."
+msgstr "Wird verwendet, wenn eine Kostenzeile keine Währung angibt, und für die Budgets. Der Euro gilt, bis die Einstellungen einmal gespeichert wurden: prüfen Sie sie, ändern Sie sie bei Bedarf und speichern Sie."
+
+msgid "Create a first budget"
+msgstr "Ein erstes Budget anlegen"
+
+msgid "A budget follows the costs of an entity, a provider, an account or a cost center over a month, a quarter or a year, and raises an alert at its thresholds."
+msgstr "Ein Budget verfolgt die Kosten einer Entität, eines Anbieters, eines Kontos oder einer Kostenstelle über einen Monat, ein Quartal oder ein Jahr und löst an seinen Schwellenwerten eine Warnung aus."
+
+msgid "Define the chargeback rules"
+msgstr "Verrechnungsregeln festlegen"
+
+msgid "A chargeback rule sends the costs of a tag, an account or a provider to an entity or a cost center, and spreads the shared costs. It feeds the showback and the accounting export."
+msgstr "Eine Verrechnungsregel ordnet die Kosten eines Tags, eines Kontos oder eines Anbieters einer Entität oder einer Kostenstelle zu und verteilt die gemeinsamen Kosten. Sie speist das Showback und den Buchhaltungsexport."
+
+msgid "Follow the time credits of the contracts"
+msgstr "Zeitkontingente der Verträge verfolgen"
+
+msgid "Optional: a time credit counts the hours spent on the tickets of a GLPI contract against the hours bought, and warns before they run out."
+msgstr "Optional: Ein Zeitkontingent zählt die für die Tickets eines GLPI-Vertrags aufgewendeten Stunden gegen die gekauften Stunden und warnt, bevor sie aufgebraucht sind."
+
+msgid "Check the automatic actions"
+msgstr "Automatische Aktionen prüfen"
+
+msgid "The budget alerts and the cost anomalies are computed by GLPI automatic actions: they must be enabled and GLPI must run them (cron). The scheduled reads of AWS and Azure stay disabled until you turn them on."
+msgstr "Budgetwarnungen und Kostenanomalien werden von automatischen Aktionen von GLPI berechnet: Sie müssen aktiviert sein und GLPI muss sie ausführen (Cron). Die geplanten Abrufe von AWS und Azure bleiben deaktiviert, bis Sie sie einschalten."
+
+msgid "Setup > Automatic actions"
+msgstr "Einrichtung > Automatische Aktionen"
+
+msgid "Give the FinOps rights to the profiles"
+msgstr "Den Profilen die FinOps-Rechte geben"
+
+msgid "At installation, only the profiles that can change the GLPI configuration get the FinOps rights. Open the FinOps tab of each profile that reads the costs or manages the budgets."
+msgstr "Bei der Installation erhalten nur die Profile, die die GLPI-Konfiguration ändern dürfen, die FinOps-Rechte. Öffnen Sie die Registerkarte FinOps jedes Profils, das die Kosten liest oder die Budgets verwaltet."
+
+msgid "Administration > Profiles > (profile) > FinOps"
+msgstr "Verwaltung > Profile > (Profil) > FinOps"
+
+#, php-format
+msgid "%1$d of %2$d steps done"
+msgstr "%1$d von %2$d Schritten erledigt"
+
+msgid "Assistant finished"
+msgstr "Assistent abgeschlossen"
+
+msgid "Do not skip"
+msgstr "Nicht mehr überspringen"
+
+msgid "Done"
+msgstr "Erledigt"
+
+msgid "Each step shows whether a setting needed by the plugin is done. Open the steps marked \"To do\", set them, then come back here. Skip what does not apply to you, then finish. The assistant changes no setting by itself."
+msgstr "Jeder Schritt zeigt, ob eine für das Plugin nötige Einstellung erledigt ist. Öffnen Sie die als „Zu erledigen“ markierten Schritte, stellen Sie sie ein und kehren Sie hierher zurück. Überspringen Sie, was Sie nicht betrifft, und schließen Sie dann ab. Der Assistent ändert selbst keine Einstellung."
+
+msgid "Finish"
+msgstr "Abschließen"
+
+msgid "No step to show with your profile."
+msgstr "Mit Ihrem Profil ist kein Schritt anzuzeigen."
+
+msgid "Open the setting"
+msgstr "Einstellung öffnen"
+
+msgid "Optional"
+msgstr "Optional"
+
+msgid "Reopen the assistant"
+msgstr "Assistent erneut öffnen"
+
+msgid "Skip"
+msgstr "Überspringen"
+
+msgid "Skip the assistant"
+msgstr "Assistenten überspringen"
+
+msgid "Skipped"
+msgstr "Übersprungen"
+
+msgid "To do"
+msgstr "Zu erledigen"
+
+msgid "Back to the setup assistant"
+msgstr "Zurück zum Einrichtungsassistenten"
+
+msgid "Open the setup assistant"
+msgstr "Einrichtungsassistenten öffnen"
+
+msgid "Setup assistant finished"
+msgstr "Einrichtungsassistent abgeschlossen"
+
+#, php-format
+msgid "Setup assistant: %1$d step(s) to do"
+msgstr "Einrichtungsassistent: %1$d Schritt(e) zu erledigen"
+
+msgid "Setup assistant: nothing essential left to do"
+msgstr "Einrichtungsassistent: nichts Unverzichtbares mehr zu tun"
+
+msgid "Back up the plugin data"
+msgstr "Daten des Plugins sichern"
+
+#, php-format
+msgid "Backup %1$s: version %2$s, made on %3$s (%4$s)."
+msgstr "Sicherung %1$s: Version %2$s, erstellt am %3$s (%4$s)."
+
+#, php-format
+msgid "Backup directory: %s"
+msgstr "Sicherungsverzeichnis: %s"
+
+#, php-format
+msgid "Backup failed: %s"
+msgstr "Sicherung fehlgeschlagen: %s"
+
+msgid "Backup file name, as shown by the list command"
+msgstr "Name der Sicherungsdatei, wie vom Listenbefehl angezeigt"
+
+#, php-format
+msgid "Backup written: %s"
+msgstr "Sicherung geschrieben: %s"
+
+#, php-format
+msgid "Data replaced by the restore saved first in %s."
+msgstr "Die durch die Wiederherstellung ersetzten Daten wurden zuvor in %s gesichert."
+
+msgid "List the plugin data backups"
+msgstr "Sicherungen der Plugin-Daten auflisten"
+
+msgid "No backup yet."
+msgstr "Noch keine Sicherung."
+
+msgid "No copy taken before an update."
+msgstr "Keine vor einer Aktualisierung erstellte Kopie."
+
+msgid "Older data: the plugin is marked as to be updated, run its update to replay the migration."
+msgstr "Ältere Daten: Das Plugin wird als zu aktualisieren markiert, starten Sie seine Aktualisierung, um die Migration erneut auszuführen."
+
+#, php-format
+msgid "Plugin data saved in %s before uninstallation."
+msgstr "Plugin-Daten vor der Deinstallation in %s gesichert."
+
+msgid "Restore a plugin data backup (simulation without --apply)"
+msgstr "Eine Sicherung der Plugin-Daten wiederherstellen (Simulation ohne --apply)"
+
+msgid "Restore done."
+msgstr "Wiederherstellung abgeschlossen."
+
+#, php-format
+msgid "Restore refused: %s"
+msgstr "Wiederherstellung abgelehnt: %s"
+
+msgid "Restore the copy taken before the last update (simulation without --apply)"
+msgstr "Die vor der letzten Aktualisierung erstellte Kopie wiederherstellen (Simulation ohne --apply)"
+
+#, php-format
+msgid "Settings: %1$d value(s). Rights: %2$d profile right(s)."
+msgstr "Einstellungen: %1$d Wert(e). Rechte: %2$d Profilrecht(e)."
+
+msgid "Simulation only, nothing was written. Run again with --apply to restore."
+msgstr "Nur Simulation, nichts wurde geschrieben. Mit --apply erneut ausführen, um wiederherzustellen."
+
+#, php-format
+msgid "Table %1$s: %2$d row(s) in the backup replace the %3$d current row(s)."
+msgstr "Tabelle %1$s: %2$d Zeile(n) der Sicherung ersetzen die %3$d aktuelle(n) Zeile(n)."
+
+#, php-format
+msgid "The backup before the update failed, so the update was not run: %s"
+msgstr "Die Sicherung vor der Aktualisierung ist fehlgeschlagen, daher wurde die Aktualisierung nicht ausgeführt: %s"
+
+#, php-format
+msgid "The data backup failed, so nothing was deleted: %s"
+msgstr "Die Datensicherung ist fehlgeschlagen, daher wurde nichts gelöscht: %s"
+
+msgid "Write the restore (without it: simulation only)"
+msgstr "Wiederherstellung schreiben (ohne diese Option: nur Simulation)"
+
+msgid "Before update to"
+msgstr "Vor dem Update auf"
+
+#, php-format
+msgid "Copy of the data taken before the update to version %s."
+msgstr "Kopie der Daten vor dem Update auf Version %s."
+
+msgid "Data version"
+msgstr "Datenversion"

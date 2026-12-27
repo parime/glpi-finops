@@ -378,6 +378,103 @@ suivi des coûts. Toutes les données citées sont fictives.
 L'export comptable demande le droit de modification sur FinOps : il est journalisé et peut clore
 le mois. Avec le seul droit de lecture, le relevé de showback reste exportable en CSV.
 
+### Étape 15 : Suivre un forfait de temps sur un contrat
+
+1. **Gestion > Contrats**, ouvrir le contrat du client (par exemple « Support Démo SA 2027 »), onglet
+   **Forfaits de temps**, **Ajouter une période de crédit** : premier et dernier jour, unité (heures
+   ou jours, avec le nombre d'heures d'une journée), quantité achetée (`0,5` pour une demi-journée),
+   arrondi de chaque tâche, report du reliquat de la période précédente, seuils d'alerte (80 % et
+   100 % par défaut), responsable du forfait et taux horaire facultatif.
+2. Lier les tickets du client au contrat (onglet **Contrats** du ticket). Le technicien saisit ses
+   tâches avec leur durée, comme d'habitude : rien d'autre à faire.
+3. Le ticket reçoit un onglet **Forfaits de temps** : solde du forfait, temps décompté sur ce ticket,
+   liste des tâches. Un forfait presque ou totalement épuisé y est signalé. **Ne pas décompter**
+   retire une tâche du décompte (garantie, geste commercial) avec un motif ; la tâche reste dans GLPI.
+4. **Gestion > FinOps > Budgets**, bouton **Forfaits de temps** : tous les forfaits, filtres **À
+   surveiller** et **En dépassement**. La fiche d'un forfait donne le **relevé** de la période ou d'un
+   mois et l'**export CSV** à transmettre au client.
+5. Les alertes partent par les notifications GLPI (modèle « FinOps - Time credit alert », cibles
+   **Administrateur** et **Responsable du forfait**) pour les forfaits dont la case **Envoyer la
+   notification GLPI** est cochée. La tâche automatique **timecreditalerts** vérifie chaque jour ;
+   **Vérifier maintenant** fait de même tout de suite.
+
+### Étape 16 : Sauvegarder et restaurer les données du plugin
+
+Le plugin sauvegarde ses données avant de les modifier ou de les supprimer : une désinstallation
+faite par erreur ou une mise à jour qui échoue à mi-chemin ne coûte pas les données. Composant
+commun à tous nos plugins (modèle `glpi-plugin-template`).
+
+**Ce qui est sauvegardé** : toutes les tables du plugin (structure et lignes : imports et lignes
+de coût, ressources, comptes AWS, abonnements Azure, comptes OVHcloud et Sangfor, budgets, règles
+de refacturation, anomalies, forfaits de temps, exports comptables...), ses réglages
+(**Configuration > Plugins > FinOps**) et son droit dans chaque profil. Ne sont pas sauvegardés :
+les objets de GLPI (budgets, contrats, tickets, actifs), que la désinstallation ne supprime pas ;
+les réglages des actions automatiques, des notifications et des préférences d'affichage du plugin,
+que la réinstallation recrée avec leurs valeurs par défaut.
+
+**Quand** :
+
+- **avant la désinstallation** : export complet. Si l'export échoue (disque plein, dossier non
+  inscriptible), la désinstallation s'arrête avec un message, **rien n'est supprimé** et le plugin
+  reste installé, avec ses actions automatiques ;
+- **avant chaque mise à jour** : copie `pre-update-<version>.jsonl.gz`. Elle n'est **jamais
+  écrasée** : si la mise à jour échoue puis est relancée, la copie garde l'état d'avant la première
+  tentative. Si la copie échoue, la mise à jour n'est pas lancée ;
+- **à la demande** : `php bin/console plugins:finops:backup:create`.
+
+**Où** : `files/_plugins/finops/backups/` (sous le dossier des fichiers de GLPI, hors de la racine
+web), dossier lisible par le seul compte du serveur web. Aucune page de GLPI ne liste ni ne
+télécharge ces fichiers : tout passe par la console du serveur.
+
+**Restaurer** (console, dans le dossier de GLPI, avec le compte du serveur web) :
+
+```sh
+php bin/console plugins:finops:backup:list                        # sauvegardes présentes
+php bin/console plugins:finops:backup:restore <fichier>           # simulation : rien n'est écrit
+php bin/console plugins:finops:backup:restore <fichier> --apply   # restauration
+php bin/console plugins:finops:backup:rollback [--apply]          # copie d'avant la dernière mise à jour
+```
+
+La liste donne, pour chaque fichier, la **version des données** qu'il contient et, pour une copie
+d'avant mise à jour, la version vers laquelle la mise à jour allait (**Avant la mise à jour vers**).
+
+1. Après une désinstallation, **réinstaller et activer d'abord le plugin** (les commandes
+   n'existent que pour un plugin activé), puis restaurer le fichier
+   `uninstall-<date>-<heure>.jsonl.gz`.
+2. La simulation affiche, table par table, le nombre de lignes de la sauvegarde et le nombre de
+   lignes actuelles qu'elles remplaceraient. Avec `--apply`, l'état remplacé est d'abord sauvegardé
+   (`pre-restore-<date>-<heure>.jsonl.gz`).
+3. Des données plus anciennes que le plugin installé (ou une copie d'avant mise à jour) repassent
+   le plugin **à mettre à jour** : lancer sa mise à jour (**Configuration > Plugins**) pour rejouer
+   la migration, puis l'activer. Des données d'une version plus récente sont refusées.
+4. Les fichiers sont signés avec la clé de chiffrement de GLPI (`config/glpicrypt.key`) : un
+   fichier modifié, tronqué ou venu d'une autre instance de GLPI est refusé avant toute écriture.
+   Pour restaurer sur un autre serveur, il faut la même clé.
+
+**Si le plugin ne s'active plus après une mise à jour ratée** : GLPI ne charge les commandes que
+d'un plugin activé. Pour lancer le retour arrière, remettre le plugin à l'état « activé » pour la
+version de ses fichiers (version affichée dans **Configuration > Plugins**), sur une base
+sauvegardée :
+
+```sql
+UPDATE glpi_plugins SET state = 1, version = '<version des fichiers>' WHERE directory = 'finops';
+```
+
+puis `php bin/console plugins:finops:backup:rollback` (simulation) et
+`php bin/console plugins:finops:backup:rollback --apply`. Le plugin repasse « à mettre à jour » :
+corriger la cause de l'échec, puis relancer la mise à jour.
+
+**Secrets** : les clés AWS, le secret Azure, les clés OVHcloud et les identifiants Sangfor,
+chiffrés par la clé de GLPI, restent chiffrés dans la sauvegarde ; à la restauration, ils sont
+relus avec cette même clé. Une valeur dont le nom évoque un secret sans être chiffrée n'est jamais
+copiée.
+
+**Données personnelles, conservation** : une sauvegarde contient les données du plugin, dont des
+noms de comptes et d'utilisateurs de GLPI (auteurs d'imports, responsables de budgets et de
+forfaits). Traiter ces fichiers comme la base de GLPI : accès limité, mention dans le registre des
+traitements, durée de conservation de votre politique. Le plugin ne supprime jamais une
+sauvegarde : retirer à la main celles qui ne servent plus.
+
 ## 🇬🇧 English
 
 This tutorial follows, step by step, an administrator discovering FinOps: installation, settings,
@@ -740,3 +837,95 @@ then cost tracking. All the data quoted is fictitious.
 
 The accounting export needs the update right on FinOps: it is recorded and can close the month.
 With the read right only, the showback statement can still be exported in CSV.
+
+### Step 15: Follow a time credit on a contract
+
+1. **Management > Contracts**, open the contract of the customer (for example "Support Demo SA
+   2027"), tab **Time credits**, **Add a credit period**: first and last day, unit (hours or days,
+   with the number of hours in a day), quantity bought (`0.5` for half a day), rounding of each task,
+   carry over of the previous period, warning thresholds (80 % and 100 % by default), time credit
+   manager and optional hourly rate.
+2. Link the tickets of the customer to the contract (**Contracts** tab of the ticket). Technicians
+   enter their tasks with their duration as usual: nothing else to do.
+3. The ticket gets a **Time credits** tab: balance of the credit, time counted on this ticket, list of
+   the tasks. A credit nearly or fully used up is flagged there. **Do not count** removes a task from
+   the count (warranty, goodwill) with a reason; the task stays in GLPI.
+4. **Management > FinOps > Budgets**, button **Time credits**: every credit, filters **To watch** and
+   **Overrun**. The page of a credit gives the **statement** of the period or of one month and the
+   **CSV export** to send to the customer.
+5. Alerts go through the GLPI notifications (template "FinOps - Time credit alert", targets
+   **Administrator** and **Time credit manager**) for the credits whose **Send the GLPI
+   notification** box is ticked. The automatic action **timecreditalerts** checks every day; **Check
+   now** does the same at once.
+
+### Step 16: Back up and restore the plugin data
+
+The plugin backs up its data before changing or deleting it: an uninstallation made by mistake or
+an update that fails halfway does not lose the data. Common component of all our plugins
+(`glpi-plugin-template`).
+
+**What is saved**: all the plugin tables (structure and rows: cost imports and lines, resources,
+AWS accounts, Azure subscriptions, OVHcloud and Sangfor accounts, budgets, chargeback rules,
+anomalies, time credits, accounting exports...), its settings (**Setup > Plugins > FinOps**) and
+its right in each profile. Not saved: the GLPI objects (budgets, contracts, tickets, assets), which
+the uninstallation does not delete; the settings of the plugin automatic actions, notifications
+and display preferences, which the reinstallation creates again with their default values.
+
+**When**:
+
+- **before the uninstallation**: full export. If the export fails (full disk, directory not
+  writable), the uninstallation stops with a message, **nothing is deleted** and the plugin stays
+  installed, with its automatic actions;
+- **before each update**: copy `pre-update-<version>.jsonl.gz`. It is **never overwritten**: if the
+  update fails and is run again, the copy keeps the state from before the first attempt. If the
+  copy fails, the update is not run;
+- **on demand**: `php bin/console plugins:finops:backup:create`.
+
+**Where**: `files/_plugins/finops/backups/` (in the GLPI files directory, outside the web root),
+readable by the web server account only. No GLPI page lists or downloads these files: everything
+goes through the server console.
+
+**Restore** (console, in the GLPI directory, with the web server account):
+
+```sh
+php bin/console plugins:finops:backup:list                        # existing backups
+php bin/console plugins:finops:backup:restore <file>              # simulation: nothing is written
+php bin/console plugins:finops:backup:restore <file> --apply      # restore
+php bin/console plugins:finops:backup:rollback [--apply]          # copy from before the last update
+```
+
+The list gives, for each file, the **data version** it holds and, for a copy taken before an
+update, the version the update was going to (**Before update to**).
+
+1. After an uninstallation, **first reinstall and enable the plugin** (the commands only exist for
+   an enabled plugin), then restore the `uninstall-<date>-<time>.jsonl.gz` file.
+2. The simulation shows, table by table, the number of rows in the backup and the number of current
+   rows they would replace. With `--apply`, the replaced state is saved first
+   (`pre-restore-<date>-<time>.jsonl.gz`).
+3. Data older than the installed plugin (or a copy from before an update) set the plugin back to
+   **to be updated**: run its update (**Setup > Plugins**) to replay the migration, then enable it.
+   Data from a newer version are refused.
+4. The files are signed with the GLPI encryption key (`config/glpicrypt.key`): a file that was
+   changed, truncated or comes from another GLPI instance is refused before anything is written. To
+   restore on another server, the same key is needed.
+
+**If the plugin no longer enables after a failed update**: GLPI only loads the commands of an
+enabled plugin. To run the rollback, set the plugin back to "enabled" for the version of its files
+(version shown in **Setup > Plugins**), on a backed-up database:
+
+```sql
+UPDATE glpi_plugins SET state = 1, version = '<files version>' WHERE directory = 'finops';
+```
+
+then `php bin/console plugins:finops:backup:rollback` (simulation) and
+`php bin/console plugins:finops:backup:rollback --apply`. The plugin is back to "to be updated":
+fix the cause of the failure, then run the update again.
+
+**Secrets**: the AWS keys, the Azure secret, the OVHcloud keys and the Sangfor credentials,
+encrypted with the GLPI key, stay encrypted in the backup; on restore, they are read with that same
+key. A value whose name suggests a secret without being encrypted is never copied.
+
+**Personal data, retention**: a backup holds the plugin data, including GLPI account and user names
+(import authors, budget and time credit owners). Handle these files like the GLPI database: limited
+access, entry in the record of processing activities, retention period of your policy. The plugin
+never deletes a backup: remove the ones no longer needed by hand.

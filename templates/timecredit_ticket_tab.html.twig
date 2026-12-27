@@ -1,0 +1,58 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Onglet « Forfaits de temps » d'un ticket lié à un contrat qui a un forfait (issue #138) : solde du
+   forfait, temps décompté sur ce ticket et ses tâches. #}
+{% import '@finops/_timecredit.html.twig' as tc %}
+{% if rows is empty %}
+   <div class="card">
+      <div class="card-body">
+         <p class="text-muted mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('The time credits of the contracts of this ticket are ended or in an entity you cannot see.', 'finops') }}</p>
+      </div>
+   </div>
+{% endif %}
+{% for row in rows %}
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-hourglass me-2"></i><a href="{{ row.url }}">{{ row.name }}</a></h3>
+         <div class="card-actions">{{ tc.badges(row, statuses, period_states) }}</div>
+      </div>
+      <div class="card-body">
+         <div class="row g-3 align-items-center">
+            <div class="col-md-5">{{ tc.progress(row) }}</div>
+            <div class="col-md-7">
+               <dl class="row mb-0 small">
+                  <dt class="col-6">{{ _n('Contract', 'Contracts', 1) }}</dt>
+                  <dd class="col-6">{% if row.contract and row.contract.url %}<a href="{{ row.contract.url }}">{{ row.contract.name }}</a>{% elseif row.contract %}{{ row.contract.name }}{% endif %}</dd>
+                  <dt class="col-6">{{ __('Period', 'finops') }}</dt>
+                  <dd class="col-6">{{ row.begin_date }} - {{ row.end_date }}</dd>
+                  <dt class="col-6">{{ __('Counted on this ticket', 'finops') }}</dt>
+                  <dd class="col-6 fw-bold">{{ tc.qty(row.ticket_consumed, row) }}</dd>
+               </dl>
+            </div>
+         </div>
+         {% if row.status in ['overrun', 'exhausted'] %}
+            <div class="alert alert-danger mt-3 mb-0" role="alert">
+               <i class="ti ti-alert-octagon me-1"></i>{{ __('This time credit is used up: tell the manager before adding time, or plan a new credit period.', 'finops') }}
+            </div>
+         {% elseif row.status == 'warning' %}
+            <div class="alert alert-warning mt-3 mb-0" role="alert">
+               <i class="ti ti-alert-triangle me-1"></i>{{ __('This time credit is nearly used up.', 'finops') }}
+            </div>
+         {% endif %}
+      </div>
+      {{ tc.tasks(row.ticket_tasks, page_url, can_manage, false) }}
+   </div>
+{% endfor %}

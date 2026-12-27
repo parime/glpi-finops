@@ -28,7 +28,7 @@ use GlpiPlugin\Finops\Menu;
 // Showback et chargeback (issue #7), Gestion > FinOps > Répartition. Lecture et export CSV : droit
 // READ du plugin, coûts des entités de la session seulement ; créer et modifier une règle de
 // refacturation : droit UPDATE et entité de la règle ; supprimer : droit PURGE. Rien n'est écrit en
-// comptabilité. Jeton CSRF vérifié par GLPI sur chaque POST (csrf_compliant).
+// comptabilité. CSRF contrôlé par GLPI sur chaque POST.
 Session::checkRight(Menu::RIGHTNAME, READ);
 
 $pageUrl = Menu::url(Menu::TAB_ALLOCATION);

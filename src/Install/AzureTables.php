@@ -68,14 +68,7 @@ final class AzureTables implements FeatureTables
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation} ROW_FORMAT=DYNAMIC");
         }
 
-        // Tâche planifiée facultative, désactivée : l'administrateur l'active dans Configuration >
-        // Actions automatiques, et coche les abonnements à lire. Elle n'appelle Azure que pour un
-        // mois terminé pas encore lu ou un rapport en préparation.
-        CronTask::register(AzureSubscription::class, AzureSubscription::CRON_NAME, HOUR_TIMESTAMP, [
-            'comment' => 'Reads the Azure costs of the subscriptions marked for the scheduled read',
-            'mode'    => CronTask::MODE_INTERNAL,
-            'state'   => CronTask::STATE_DISABLE,
-        ]);
+        // Tâche automatique : déclarée dans CronTasks, enregistrée par hook.php après l'installation.
     }
 
     public static function migrate(Migration $migration): void

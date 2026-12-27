@@ -2729,3 +2729,494 @@ msgstr "Azure Cost Management API"
 
 msgid "Cost details of an Azure subscription (Enterprise Agreement or Microsoft Customer Agreement), read month by month from the Cost Details API with a read-only service principal."
 msgstr "Cost details of an Azure subscription (Enterprise Agreement or Microsoft Customer Agreement), read month by month from the Cost Details API with a read-only service principal."
+
+msgid "Time credits"
+msgstr "Time credits"
+
+#, php-format
+msgid "Remaining: %s"
+msgstr "Remaining: %s"
+
+msgid "No task with a duration in this period yet. The time entered in the tasks of the tickets linked to the contract is counted here."
+msgstr "No task with a duration in this period yet. The time entered in the tasks of the tickets linked to the contract is counted here."
+
+msgid "Task category"
+msgstr "Task category"
+
+msgid "Duration (hours)"
+msgstr "Duration (hours)"
+
+msgid "Counted (hours)"
+msgstr "Counted (hours)"
+
+msgid "Counting"
+msgstr "Counting"
+
+msgid "Not counted"
+msgstr "Not counted"
+
+msgid "Count it again"
+msgstr "Count it again"
+
+msgid "Reason (warranty, goodwill...)"
+msgstr "Reason (warranty, goodwill...)"
+
+msgid "Do not count"
+msgstr "Do not count"
+
+msgid "Counted"
+msgstr "Counted"
+
+msgid "The GLPI contract of the customer (Management > Contracts). Link the tickets to this contract to count their tasks."
+msgstr "The GLPI contract of the customer (Management > Contracts). Link the tickets to this contract to count their tasks."
+
+msgid "For example \"Support 2027\". Empty: the name of the contract."
+msgstr "For example \"Support 2027\". Empty: the name of the contract."
+
+msgid "First day"
+msgstr "First day"
+
+msgid "Last day"
+msgstr "Last day"
+
+msgid "Only the tasks dated in this period are counted."
+msgstr "Only the tasks dated in this period are counted."
+
+msgid "Unit"
+msgstr "Unit"
+
+msgid "Quantity bought"
+msgstr "Quantity bought"
+
+msgid "Hours or days bought for the period; half days are written 0.5."
+msgstr "Hours or days bought for the period; half days are written 0.5."
+
+msgid "Hours in a day"
+msgstr "Hours in a day"
+
+msgid "For a credit in days: number of task hours that make one day."
+msgstr "For a credit in days: number of task hours that make one day."
+
+msgid "Rounding"
+msgstr "Rounding"
+
+msgid "Applied to the duration of each task, never to the total."
+msgstr "Applied to the duration of each task, never to the total."
+
+msgid "Carry over the remaining time of the previous period"
+msgstr "Carry over the remaining time of the previous period"
+
+msgid "The unused time of the previous credit of the same contract is added to this one."
+msgstr "The unused time of the previous credit of the same contract is added to this one."
+
+#, php-format
+msgid "Used up threshold (%)"
+msgstr "Used up threshold (%)"
+
+#, php-format
+msgid "The credit is reported as used up from this share (by default 100 %)."
+msgstr "The credit is reported as used up from this share (by default 100 %)."
+
+msgid "Send the GLPI notification"
+msgstr "Send the GLPI notification"
+
+msgid "When a threshold is reached; recipients in Setup > Notifications."
+msgstr "When a threshold is reached; recipients in Setup > Notifications."
+
+msgid "Time credit manager"
+msgstr "Time credit manager"
+
+msgid "Receives the alerts (target \"Time credit manager\" of the GLPI notification)."
+msgstr "Receives the alerts (target \"Time credit manager\" of the GLPI notification)."
+
+msgid "Hourly rate (optional)"
+msgstr "Hourly rate (optional)"
+
+msgid "Values the consumed time and the overrun. Leave empty to show only times."
+msgstr "Values the consumed time and the overrun. Leave empty to show only times."
+
+msgid "Hours or days bought by a customer for a period, on a GLPI contract, and counted from the duration of the tasks of the tickets linked to that contract: balance, alerts and monthly statement."
+msgstr "Hours or days bought by a customer for a period, on a GLPI contract, and counted from the duration of the tasks of the tickets linked to that contract: balance, alerts and monthly statement."
+
+msgid "Add a credit period from the Time credits tab of the contract, link the tickets of the customer to the contract, then watch the credits nearly or fully used up."
+msgstr "Add a credit period from the Time credits tab of the contract, link the tickets of the customer to the contract, then watch the credits nearly or fully used up."
+
+msgid "All"
+msgstr "All"
+
+msgid "To watch"
+msgstr "To watch"
+
+msgid "Overrun"
+msgstr "Overrun"
+
+msgid "New time credit"
+msgstr "New time credit"
+
+msgid "Compares every time credit with the duration of the tasks and sends the alerts not sent yet."
+msgstr "Compares every time credit with the duration of the tasks and sends the alerts not sent yet."
+
+#, php-format
+msgid "%s hours a day"
+msgstr "%s hours a day"
+
+msgid "Carried over"
+msgstr "Carried over"
+
+msgid "Value of the consumed time"
+msgstr "Value of the consumed time"
+
+msgid "Value of the overrun"
+msgstr "Value of the overrun"
+
+msgid "Statement"
+msgstr "Statement"
+
+msgid "Whole period"
+msgstr "Whole period"
+
+#, php-format
+msgid "Total counted: %s hours"
+msgstr "Total counted: %s hours"
+
+msgid "No alert sent yet for this time credit."
+msgstr "No alert sent yet for this time credit."
+
+msgid "Edit the time credit"
+msgstr "Edit the time credit"
+
+msgid "Delete this time credit? The contract, tickets and tasks are kept."
+msgstr "Delete this time credit? The contract, tickets and tasks are kept."
+
+msgid "Delete the time credit"
+msgstr "Delete the time credit"
+
+msgid "No time credit in this state"
+msgstr "No time credit in this state"
+
+msgid "No time credit yet"
+msgstr "No time credit yet"
+
+msgid "Open a contract in Management > Contracts, then its Time credits tab, to add the hours or days bought by the customer."
+msgstr "Open a contract in Management > Contracts, then its Time credits tab, to add the hours or days bought by the customer."
+
+msgid "Balance"
+msgstr "Balance"
+
+msgid "Time credits of this contract"
+msgstr "Time credits of this contract"
+
+msgid "All the time credits"
+msgstr "All the time credits"
+
+msgid "A time credit counts the duration of the tasks of the tickets linked to this contract (Contracts tab of the ticket), dated in its period. Nothing is copied: changing a task duration changes the balance."
+msgstr "A time credit counts the duration of the tasks of the tickets linked to this contract (Contracts tab of the ticket), dated in its period. Nothing is copied: changing a task duration changes the balance."
+
+msgid "No time credit on this contract yet."
+msgstr "No time credit on this contract yet."
+
+msgid "Add a credit period"
+msgstr "Add a credit period"
+
+msgid "The time credits of the contracts of this ticket are ended or in an entity you cannot see."
+msgstr "The time credits of the contracts of this ticket are ended or in an entity you cannot see."
+
+msgid "Counted on this ticket"
+msgstr "Counted on this ticket"
+
+msgid "This time credit is used up: tell the manager before adding time, or plan a new credit period."
+msgstr "This time credit is used up: tell the manager before adding time, or plan a new credit period."
+
+msgid "This time credit is nearly used up."
+msgstr "This time credit is nearly used up."
+
+msgid "Time credit saved."
+msgstr "Time credit saved."
+
+msgid "Time credit deleted. The contract, tickets and tasks are kept."
+msgstr "Time credit deleted. The contract, tickets and tasks are kept."
+
+#, php-format
+msgid "%1$d time credits checked, %2$d new alerts"
+msgstr "%1$d time credits checked, %2$d new alerts"
+
+msgid "The task is no longer counted in the time credits."
+msgstr "The task is no longer counted in the time credits."
+
+msgid "The task is counted again in the time credits."
+msgstr "The task is counted again in the time credits."
+
+msgid "Hours"
+msgstr "Hours"
+
+msgid "Days"
+msgstr "Days"
+
+msgid "hours"
+msgstr "hours"
+
+msgid "days"
+msgstr "days"
+
+msgid "Exact duration of each task"
+msgstr "Exact duration of each task"
+
+#, php-format
+msgid "Each task rounded up to %d minutes"
+msgstr "Each task rounded up to %d minutes"
+
+msgid "Used up"
+msgstr "Used up"
+
+msgid "Within the credit"
+msgstr "Within the credit"
+
+msgid "Nothing consumed yet"
+msgstr "Nothing consumed yet"
+
+msgid "Upcoming"
+msgstr "Upcoming"
+
+msgid "In progress"
+msgstr "In progress"
+
+msgid "Ended"
+msgstr "Ended"
+
+msgid "Time credit used up"
+msgstr "Time credit used up"
+
+msgid "Choose the contract of the time credit."
+msgstr "Choose the contract of the time credit."
+
+msgid "Give the time credit a name."
+msgstr "Give the time credit a name."
+
+msgid "Give the number of hours or days bought, above zero."
+msgstr "Give the number of hours or days bought, above zero."
+
+msgid "Give the first and last day of the period, the last day after the first."
+msgstr "Give the first and last day of the period, the last day after the first."
+
+msgid "Ticket ID"
+msgstr "Ticket ID"
+
+msgid "Not counted because"
+msgstr "Not counted because"
+
+msgid "Compares each time credit with the duration of the tasks and sends the alerts"
+msgstr "Compares each time credit with the duration of the tasks and sends the alerts"
+
+msgid "Time credit warning threshold reached"
+msgstr "Time credit warning threshold reached"
+
+msgid "Time credit"
+msgid_plural "Time credits"
+msgstr[0] "Time credit"
+msgstr[1] "Time credits"
+
+msgid "Unknown action."
+msgstr "Unknown action."
+
+msgid "Setup assistant"
+msgstr "Setup assistant"
+
+msgid "Setup > Plugins > FinOps"
+msgstr "Setup > Plugins > FinOps"
+
+msgid "Management > FinOps"
+msgstr "Management > FinOps"
+
+msgid "Connect at least one cost source"
+msgstr "Connect at least one cost source"
+
+msgid "Without a cost source, every FinOps page stays empty. Add an AWS account, an Azure subscription, an OVHcloud account or a Sangfor platform (read only), or import a CSV cost file from Management > FinOps > Import."
+msgstr "Without a cost source, every FinOps page stays empty. Add an AWS account, an Azure subscription, an OVHcloud account or a Sangfor platform (read only), or import a CSV cost file from Management > FinOps > Import."
+
+msgid "Check the default currency"
+msgstr "Check the default currency"
+
+msgid "Used when a cost line gives no currency, and for the budgets. The euro is used until the settings are saved once: check it, change it if needed, then save."
+msgstr "Used when a cost line gives no currency, and for the budgets. The euro is used until the settings are saved once: check it, change it if needed, then save."
+
+msgid "Create a first budget"
+msgstr "Create a first budget"
+
+msgid "A budget follows the costs of an entity, a provider, an account or a cost center over a month, a quarter or a year, and raises an alert at its thresholds."
+msgstr "A budget follows the costs of an entity, a provider, an account or a cost center over a month, a quarter or a year, and raises an alert at its thresholds."
+
+msgid "Define the chargeback rules"
+msgstr "Define the chargeback rules"
+
+msgid "A chargeback rule sends the costs of a tag, an account or a provider to an entity or a cost center, and spreads the shared costs. It feeds the showback and the accounting export."
+msgstr "A chargeback rule sends the costs of a tag, an account or a provider to an entity or a cost center, and spreads the shared costs. It feeds the showback and the accounting export."
+
+msgid "Follow the time credits of the contracts"
+msgstr "Follow the time credits of the contracts"
+
+msgid "Optional: a time credit counts the hours spent on the tickets of a GLPI contract against the hours bought, and warns before they run out."
+msgstr "Optional: a time credit counts the hours spent on the tickets of a GLPI contract against the hours bought, and warns before they run out."
+
+msgid "Check the automatic actions"
+msgstr "Check the automatic actions"
+
+msgid "The budget alerts and the cost anomalies are computed by GLPI automatic actions: they must be enabled and GLPI must run them (cron). The scheduled reads of AWS and Azure stay disabled until you turn them on."
+msgstr "The budget alerts and the cost anomalies are computed by GLPI automatic actions: they must be enabled and GLPI must run them (cron). The scheduled reads of AWS and Azure stay disabled until you turn them on."
+
+msgid "Setup > Automatic actions"
+msgstr "Setup > Automatic actions"
+
+msgid "Give the FinOps rights to the profiles"
+msgstr "Give the FinOps rights to the profiles"
+
+msgid "At installation, only the profiles that can change the GLPI configuration get the FinOps rights. Open the FinOps tab of each profile that reads the costs or manages the budgets."
+msgstr "At installation, only the profiles that can change the GLPI configuration get the FinOps rights. Open the FinOps tab of each profile that reads the costs or manages the budgets."
+
+msgid "Administration > Profiles > (profile) > FinOps"
+msgstr "Administration > Profiles > (profile) > FinOps"
+
+#, php-format
+msgid "%1$d of %2$d steps done"
+msgstr "%1$d of %2$d steps done"
+
+msgid "Assistant finished"
+msgstr "Assistant finished"
+
+msgid "Do not skip"
+msgstr "Do not skip"
+
+msgid "Done"
+msgstr "Done"
+
+msgid "Each step shows whether a setting needed by the plugin is done. Open the steps marked \"To do\", set them, then come back here. Skip what does not apply to you, then finish. The assistant changes no setting by itself."
+msgstr "Each step shows whether a setting needed by the plugin is done. Open the steps marked \"To do\", set them, then come back here. Skip what does not apply to you, then finish. The assistant changes no setting by itself."
+
+msgid "Finish"
+msgstr "Finish"
+
+msgid "No step to show with your profile."
+msgstr "No step to show with your profile."
+
+msgid "Open the setting"
+msgstr "Open the setting"
+
+msgid "Optional"
+msgstr "Optional"
+
+msgid "Reopen the assistant"
+msgstr "Reopen the assistant"
+
+msgid "Skip"
+msgstr "Skip"
+
+msgid "Skip the assistant"
+msgstr "Skip the assistant"
+
+msgid "Skipped"
+msgstr "Skipped"
+
+msgid "To do"
+msgstr "To do"
+
+msgid "Back to the setup assistant"
+msgstr "Back to the setup assistant"
+
+msgid "Open the setup assistant"
+msgstr "Open the setup assistant"
+
+msgid "Setup assistant finished"
+msgstr "Setup assistant finished"
+
+#, php-format
+msgid "Setup assistant: %1$d step(s) to do"
+msgstr "Setup assistant: %1$d step(s) to do"
+
+msgid "Setup assistant: nothing essential left to do"
+msgstr "Setup assistant: nothing essential left to do"
+
+msgid "Back up the plugin data"
+msgstr "Back up the plugin data"
+
+#, php-format
+msgid "Backup %1$s: version %2$s, made on %3$s (%4$s)."
+msgstr "Backup %1$s: version %2$s, made on %3$s (%4$s)."
+
+#, php-format
+msgid "Backup directory: %s"
+msgstr "Backup directory: %s"
+
+#, php-format
+msgid "Backup failed: %s"
+msgstr "Backup failed: %s"
+
+msgid "Backup file name, as shown by the list command"
+msgstr "Backup file name, as shown by the list command"
+
+#, php-format
+msgid "Backup written: %s"
+msgstr "Backup written: %s"
+
+#, php-format
+msgid "Data replaced by the restore saved first in %s."
+msgstr "Data replaced by the restore saved first in %s."
+
+msgid "List the plugin data backups"
+msgstr "List the plugin data backups"
+
+msgid "No backup yet."
+msgstr "No backup yet."
+
+msgid "No copy taken before an update."
+msgstr "No copy taken before an update."
+
+msgid "Older data: the plugin is marked as to be updated, run its update to replay the migration."
+msgstr "Older data: the plugin is marked as to be updated, run its update to replay the migration."
+
+#, php-format
+msgid "Plugin data saved in %s before uninstallation."
+msgstr "Plugin data saved in %s before uninstallation."
+
+msgid "Restore a plugin data backup (simulation without --apply)"
+msgstr "Restore a plugin data backup (simulation without --apply)"
+
+msgid "Restore done."
+msgstr "Restore done."
+
+#, php-format
+msgid "Restore refused: %s"
+msgstr "Restore refused: %s"
+
+msgid "Restore the copy taken before the last update (simulation without --apply)"
+msgstr "Restore the copy taken before the last update (simulation without --apply)"
+
+#, php-format
+msgid "Settings: %1$d value(s). Rights: %2$d profile right(s)."
+msgstr "Settings: %1$d value(s). Rights: %2$d profile right(s)."
+
+msgid "Simulation only, nothing was written. Run again with --apply to restore."
+msgstr "Simulation only, nothing was written. Run again with --apply to restore."
+
+#, php-format
+msgid "Table %1$s: %2$d row(s) in the backup replace the %3$d current row(s)."
+msgstr "Table %1$s: %2$d row(s) in the backup replace the %3$d current row(s)."
+
+#, php-format
+msgid "The backup before the update failed, so the update was not run: %s"
+msgstr "The backup before the update failed, so the update was not run: %s"
+
+#, php-format
+msgid "The data backup failed, so nothing was deleted: %s"
+msgstr "The data backup failed, so nothing was deleted: %s"
+
+msgid "Write the restore (without it: simulation only)"
+msgstr "Write the restore (without it: simulation only)"
+
+msgid "Before update to"
+msgstr "Before update to"
+
+#, php-format
+msgid "Copy of the data taken before the update to version %s."
+msgstr "Copy of the data taken before the update to version %s."
+
+msgid "Data version"
+msgstr "Data version"

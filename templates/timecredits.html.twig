@@ -1,0 +1,210 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Forfaits de temps (issue #138), sous-page de Gestion > FinOps > Budgets : liste des forfaits des
+   entités de la session (filtre des forfaits en alerte, épuisés ou en dépassement), fiche d'un
+   forfait (solde, relevé mensuel des tâches, export CSV, alertes, modification). #}
+{% import '@finops/_timecredit.html.twig' as tc %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'timecredits',
+      purpose: __('Hours or days bought by a customer for a period, on a GLPI contract, and counted from the duration of the tasks of the tickets linked to that contract: balance, alerts and monthly statement.', 'finops'),
+      expected: __('Add a credit period from the Time credits tab of the contract, link the tickets of the customer to the contract, then watch the credits nearly or fully used up.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+      <a href="{{ budgets_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-arrow-left me-1"></i>{{ __('Budgets', 'finops') }}</a>
+      <div class="btn-group" role="group" aria-label="{{ __('Filter', 'finops') }}">
+         <a href="{{ page_url }}" class="btn btn-sm {{ status == '' ? 'btn-primary' : 'btn-outline-primary' }}">{{ __('All', 'finops') }}</a>
+         <a href="{{ page_url }}?status=alert" class="btn btn-sm {{ status == 'alert' ? 'btn-primary' : 'btn-outline-primary' }}"><i class="ti ti-alert-triangle me-1"></i>{{ __('To watch', 'finops') }}</a>
+         <a href="{{ page_url }}?status=overrun" class="btn btn-sm {{ status == 'overrun' ? 'btn-primary' : 'btn-outline-primary' }}"><i class="ti ti-alert-octagon me-1"></i>{{ __('Overrun', 'finops') }}</a>
+      </div>
+      {% if can_manage %}
+         <a href="{{ page_url }}?new=1" class="btn btn-sm btn-primary ms-auto"><i class="ti ti-plus me-1"></i>{{ __('New time credit', 'finops') }}</a>
+         <form method="post" action="{{ page_url }}" class="d-inline">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit" name="check" value="1" class="btn btn-sm btn-outline-secondary" title="{{ __('Compares every time credit with the duration of the tasks and sends the alerts not sent yet.', 'finops') }}">
+               <i class="ti ti-bell-ringing me-1"></i>{{ __('Check now', 'finops') }}
+            </button>
+         </form>
+      {% endif %}
+   </div>
+
+   {% if creating %}
+      <div class="card mb-3" style="max-width: 1100px;">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-plus me-2"></i>{{ __('New time credit', 'finops') }}</h3>
+            <div class="card-actions"><a href="{{ page_url }}" class="btn btn-sm btn-ghost-secondary">{{ __('Cancel') }}</a></div>
+         </div>
+         <div class="card-body">{{ tc.form(null, page_url, null, units, roundings, defaults) }}</div>
+      </div>
+   {% endif %}
+
+   {% if selected %}
+      <div class="card mb-3" style="max-width: 1200px;">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-hourglass me-2"></i>{{ selected.name }}<span class="ms-2">{{ tc.badges(selected, statuses, period_states) }}</span></h3>
+         </div>
+         <div class="card-body">
+            <div class="row g-3">
+               <div class="col-md-4">{{ tc.progress(selected) }}</div>
+               <div class="col-md-8">
+                  <dl class="row mb-0">
+                     <dt class="col-5">{{ _n('Contract', 'Contracts', 1) }}</dt>
+                     <dd class="col-7">{% if selected.contract and selected.contract.url %}<a href="{{ selected.contract.url }}"><i class="ti ti-writing-sign me-1"></i>{{ selected.contract.name }}</a>{% elseif selected.contract %}{{ selected.contract.name }}{% endif %}</dd>
+                     <dt class="col-5">{{ __('Entity') }}</dt>
+                     <dd class="col-7">{{ selected.entity }}</dd>
+                     <dt class="col-5">{{ __('Period', 'finops') }}</dt>
+                     <dd class="col-7">{{ selected.begin_date }} - {{ selected.end_date }}</dd>
+                     <dt class="col-5">{{ __('Quantity bought', 'finops') }}</dt>
+                     <dd class="col-7">{{ tc.qty(selected.quantity, selected) }}{% if selected.unit == 'day' %} <span class="text-muted small">({{ __('%s hours a day', 'finops')|format(selected.hours_per_day) }})</span>{% endif %}</dd>
+                     {% if selected.carry_over %}
+                        <dt class="col-5">{{ __('Carried over', 'finops') }}</dt>
+                        <dd class="col-7">{{ tc.qty(selected.carried, selected) }}</dd>
+                     {% endif %}
+                     <dt class="col-5">{{ __('Rounding', 'finops') }}</dt>
+                     <dd class="col-7">{{ roundings[selected.rounding] ?? selected.rounding }}</dd>
+                     {% if selected.consumed_value is not null %}
+                        <dt class="col-5">{{ __('Value of the consumed time', 'finops') }}</dt>
+                        <dd class="col-7">{{ selected.consumed_value|number_format(2, '.', ' ') }} {{ selected.currency }}</dd>
+                        <dt class="col-5">{{ __('Value of the overrun', 'finops') }}</dt>
+                        <dd class="col-7 {{ selected.overrun_value > 0 ? 'text-danger fw-bold' : '' }}">{{ selected.overrun_value|number_format(2, '.', ' ') }} {{ selected.currency }}</dd>
+                     {% endif %}
+                     <dt class="col-5">{{ __('Time credit manager', 'finops') }}</dt>
+                     <dd class="col-7">{% if selected.manager %}{{ selected.manager.name }}{% else %}<span class="text-muted">-</span>{% endif %}</dd>
+                  </dl>
+               </div>
+            </div>
+            {% if selected.comment %}<p class="text-muted mt-2 mb-0">{{ selected.comment|nl2br }}</p>{% endif %}
+         </div>
+      </div>
+
+      {# Relevé : tâches de la période ou d'un mois, export CSV. #}
+      <div class="card mb-3" style="max-width: 1200px;">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Statement', 'finops') }}</h3>
+            <div class="card-actions d-flex flex-wrap gap-2">
+               <form method="get" action="{{ page_url }}" class="d-flex gap-1">
+                  <input type="hidden" name="id" value="{{ selected.id }}" />
+                  <select name="month" class="form-select form-select-sm" aria-label="{{ __('Month', 'finops') }}" onchange="this.form.submit()">
+                     <option value="">{{ __('Whole period', 'finops') }}</option>
+                     {% for m in months %}<option value="{{ m }}" {{ m == month ? 'selected' : '' }}>{{ m }}</option>{% endfor %}
+                  </select>
+                  <noscript><button type="submit" class="btn btn-sm btn-outline-secondary">{{ __('Show', 'finops') }}</button></noscript>
+               </form>
+               <a href="{{ page_url }}?{{ {'id': selected.id, 'month': month, 'export': 'csv'}|url_encode }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export CSV', 'finops') }}</a>
+            </div>
+         </div>
+         {{ tc.tasks(tasks, page_url, can_manage, true) }}
+         {% if tasks is not empty %}
+            <div class="card-footer small">
+               <strong>{{ __('Total counted: %s hours', 'finops')|format(tasks|reduce((sum, t) => sum + t.counted, 0)|number_format(2, '.', ' ')) }}</strong>
+            </div>
+         {% endif %}
+      </div>
+
+      <div class="card mb-3" style="max-width: 1200px;">
+         <div class="card-body">
+            <h4><i class="ti ti-history me-1"></i>{{ __('Alert history', 'finops') }}</h4>
+            {% if history is empty %}
+               <p class="text-muted">{{ __('No alert sent yet for this time credit.', 'finops') }}</p>
+            {% else %}
+               <div class="table-responsive">
+                  <table class="table table-sm table-vcenter">
+                     <thead>
+                        <tr>
+                           <th>{{ __('Date') }}</th>
+                           <th>{{ __('Alert', 'finops') }}</th>
+                           <th class="text-end">{{ __('Consumed', 'finops') }}</th>
+                           <th class="text-end">{{ __('Available', 'finops') }}</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        {% for alert in history %}
+                           <tr>
+                              <td>{{ alert.date }}</td>
+                              <td>{{ levels[alert.level] ?? alert.level }}</td>
+                              <td class="text-end">{{ tc.qty(alert.consumed, selected) }} ({{ alert.ratio }} %)</td>
+                              <td class="text-end">{{ tc.qty(alert.available, selected) }}</td>
+                           </tr>
+                        {% endfor %}
+                     </tbody>
+                  </table>
+               </div>
+            {% endif %}
+
+            {% if can_manage %}
+               <h4 class="mt-3"><i class="ti ti-edit me-1"></i>{{ __('Edit the time credit', 'finops') }}</h4>
+               {{ tc.form(selected, page_url, {'id': selected.contracts_id}, units, roundings, defaults) }}
+            {% endif %}
+         </div>
+         {% if can_purge %}
+            <div class="card-footer">
+               <form method="post" action="{{ page_url }}" onsubmit="return confirm('{{ __('Delete this time credit? The contract, tickets and tasks are kept.', 'finops')|e('js') }}');">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                  <input type="hidden" name="id" value="{{ selected.id }}" />
+                  <button type="submit" name="purge" value="1" class="btn btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Delete the time credit', 'finops') }}</button>
+               </form>
+            </div>
+         {% endif %}
+      </div>
+   {% endif %}
+
+   <div class="card">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-list me-2"></i>{{ __('Time credits', 'finops') }}</h3>
+      </div>
+      {% if rows is empty %}
+         <div class="card-body">
+            <div class="empty">
+               <div class="empty-icon"><i class="ti ti-hourglass"></i></div>
+               <p class="empty-title">{{ status ? __('No time credit in this state', 'finops') : __('No time credit yet', 'finops') }}</p>
+               <p class="empty-subtitle text-muted">{{ __('Open a contract in Management > Contracts, then its Time credits tab, to add the hours or days bought by the customer.', 'finops') }}</p>
+            </div>
+         </div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table table-striped">
+               <thead>
+                  <tr>
+                     <th>{{ __('Name') }}</th>
+                     <th>{{ _n('Contract', 'Contracts', 1) }}</th>
+                     <th>{{ __('Period', 'finops') }}</th>
+                     <th>{{ __('Balance', 'finops') }}</th>
+                     <th>{{ __('Status', 'finops') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in rows %}
+                     <tr class="{{ not row.is_active ? 'text-muted' : '' }}">
+                        <td>
+                           <a href="{{ row.url }}" class="text-decoration-underline"><i class="ti ti-hourglass me-1"></i>{{ row.name }}</a>
+                           <div class="small text-muted">{{ row.entity }}</div>
+                        </td>
+                        <td>{% if row.contract and row.contract.url %}<a href="{{ row.contract.url }}">{{ row.contract.name }}</a>{% elseif row.contract %}{{ row.contract.name }}{% endif %}</td>
+                        <td>{{ row.begin_date }} - {{ row.end_date }}</td>
+                        <td>{{ tc.progress(row) }}</td>
+                        <td>{{ tc.badges(row, statuses, period_states) }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>

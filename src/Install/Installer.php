@@ -23,6 +23,7 @@ use DBConnection;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\PluginVersion;
+use GlpiPlugin\Finops\SetupWizard;
 use Migration;
 use ProfileRight;
 
@@ -43,6 +44,8 @@ final class Installer
             $migration
         );
         $migration->executeMigration();
+        // Tâches automatiques (src/Install/CronTasks.php ; une tâche présente garde ses réglages).
+        CronTasks::register();
 
         // Une seule fois : addProfileRights() insère sans vérifier, et chaque mise à jour repasse ici.
         if (countElementsInTable('glpi_profilerights', ['name' => Menu::RIGHTNAME]) === 0) {
@@ -58,6 +61,7 @@ final class Installer
         ProfileRight::deleteProfileRights([Menu::RIGHTNAME]);
         Config::uninstall();
         PluginVersion::uninstall('finops');
+        SetupWizard::uninstall();
         $this->deleteCoreRowsOfPluginItemtypes();
         FeatureTablesRegistry::uninstall($migration);
         $migration->executeMigration();

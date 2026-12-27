@@ -22,8 +22,8 @@ use GlpiPlugin\Finops\Menu;
 // Abonnements Azure lus par l'API Cost Details (issue #4), formulaires seulement : ajout,
 // modification, suppression et test de connexion depuis l'onglet « Sources de coûts » de la
 // configuration (droit de configuration de GLPI et entité de l'abonnement) ; lecture des coûts
-// depuis la page d'import (droit d'import du plugin et entité de l'abonnement). Jeton CSRF vérifié
-// par GLPI sur chaque POST (csrf_compliant).
+// depuis la page d'import (droit d'import du plugin et entité de l'abonnement). CSRF contrôlé
+// par GLPI sur chaque POST.
 Session::checkLoginUser();
 
 $subscription = new AzureSubscription();
