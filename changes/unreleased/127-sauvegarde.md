@@ -10,4 +10,5 @@
   version cible), commandes console `plugins:finops:backup:list`, `create`, `restore` et
   `rollback`, simulées sans `--apply`. Fichiers signés avec la clé de GLPI, hors de la racine web,
   jamais servis par une page ; clés AWS, secret Azure, clés OVHcloud et identifiants Sangfor copiés
-  chiffrés. Procédure SQL documentée pour lancer le retour arrière quand le plugin ne s'active plus (nouvelle étape du tutoriel).
+  chiffrés. Procédure SQL documentée pour lancer le retour arrière quand le plugin ne s'active plus
+  (nouvelle étape du tutoriel).

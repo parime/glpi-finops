@@ -209,8 +209,7 @@ final class Backup
         string $codeVersion,
         ?string $dataVersion,
         string $created,
-    ): array
-    {
+    ): array {
         $header = [
             'plugin'  => $pluginKey,
             'version' => $dataVersion ?? $codeVersion,
