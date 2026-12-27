@@ -62,7 +62,10 @@ done
 
 P=$BASE/plugins/finops/front
 check "page d'accueil" "$P/overview.php"
-check "configuration, onglet general" "$P/config.php"
+# Onglet demandé explicitement : à la première visite, l'assistant de configuration (issue #128)
+# remplacerait l'onglet Général.
+check "configuration, onglet general" "$P/config.php?tab=general"
+check "configuration, assistant de configuration" "$P/config.php?tab=setup"
 
 # Fragments : une fonctionnalite ajoute ses pages dans un NOUVEAU fichier
 # tests/security/xss-check.d/<issue>-<sujet>.sh (fonctions et variables : P, id, xid, check, tab).

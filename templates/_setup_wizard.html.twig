@@ -1,0 +1,108 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #128 : onglet « Assistant de configuration » (composant commun parime/glpi-plugin-template#37).
+   Une ligne par étape, avec son état en badge de couleur, son explication, le chemin complet du menu
+   et un bouton direct vers le réglage (charte, section 9). « Passer », « Passer l'assistant » et
+   « Terminer » ne changent que l'état de l'assistant, jamais un réglage. #}
+{% set badges = {
+   'done':     ['ok', __('Done', 'finops')],
+   'todo':     ['warning', __('To do', 'finops')],
+   'optional': ['neutral', __('Optional', 'finops')],
+} %}
+
+<div class="card" style="max-width: 1100px;" id="finops-setup-wizard">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-list-check me-2"></i>{{ __('Setup assistant', 'finops') }}</h3>
+      <span class="ms-auto text-muted">{{ __('%1$d of %2$d steps done', 'finops')|format(wizard.progress.done, wizard.progress.total) }}</span>
+   </div>
+
+   <div class="card-body border-bottom">
+      <p class="mb-0 text-muted">
+         {{ __('Each step shows whether a setting needed by the plugin is done. Open the steps marked "To do", set them, then come back here. Skip what does not apply to you, then finish. The assistant changes no setting by itself.', 'finops') }}
+      </p>
+   </div>
+
+   {% if wizard.finished %}
+      <div class="card-body border-bottom d-flex align-items-center">
+         {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Assistant finished', 'finops')} %}
+         <form method="post" action="" class="ms-auto">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit" name="wizard_action" value="reopen" class="btn btn-sm btn-outline-secondary">
+               <i class="ti ti-refresh me-1"></i>{{ __('Reopen the assistant', 'finops') }}
+            </button>
+         </form>
+      </div>
+   {% endif %}
+
+   {% if wizard.steps is empty %}
+      <div class="card-body text-muted">{{ __('No step to show with your profile.', 'finops') }}</div>
+   {% else %}
+      <div class="list-group list-group-flush">
+         {% for step in wizard.steps %}
+            <div class="list-group-item" id="finops-setup-step-{{ step.key }}">
+               <div class="d-flex align-items-start gap-3">
+                  <div class="pt-1 text-nowrap">
+                     {% if step.skipped %}
+                        {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Skipped', 'finops')} %}
+                     {% else %}
+                        {% include '@finops/_badge.html.twig' with {kind: badges[step.state][0], label: badges[step.state][1]} %}
+                     {% endif %}
+                  </div>
+                  <div class="flex-fill">
+                     <div class="fw-bold">{{ loop.index }}. {{ step.title }}</div>
+                     <div class="text-muted">{{ step.description }}</div>
+                     <div class="small text-muted mt-1"><i class="ti ti-route me-1"></i>{{ step.path }}</div>
+                  </div>
+                  <div class="d-flex gap-2">
+                     <a href="{{ step.url }}" class="btn btn-sm btn-primary text-nowrap">
+                        <i class="ti ti-arrow-right me-1"></i>{{ __('Open the setting', 'finops') }}
+                     </a>
+                     {% if step.skipped or step.state == 'todo' %}
+                        <form method="post" action="">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                           <input type="hidden" name="step" value="{{ step.key }}" />
+                           {% if step.skipped %}
+                              <button type="submit" name="wizard_action" value="unskip" class="btn btn-sm btn-outline-secondary text-nowrap">
+                                 <i class="ti ti-arrow-back-up me-1"></i>{{ __('Do not skip', 'finops') }}
+                              </button>
+                           {% else %}
+                              <button type="submit" name="wizard_action" value="skip" class="btn btn-sm btn-outline-secondary text-nowrap">
+                                 <i class="ti ti-player-skip-forward me-1"></i>{{ __('Skip', 'finops') }}
+                              </button>
+                           {% endif %}
+                        </form>
+                     {% endif %}
+                  </div>
+               </div>
+            </div>
+         {% endfor %}
+      </div>
+   {% endif %}
+
+   {% if not wizard.finished %}
+      <div class="card-footer d-flex align-items-center gap-2">
+         <form method="post" action="" class="ms-auto d-flex gap-2">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit" name="wizard_action" value="finish" class="btn btn-outline-secondary">
+               <i class="ti ti-player-track-next me-1"></i>{{ __('Skip the assistant', 'finops') }}
+            </button>
+            <button type="submit" name="wizard_action" value="finish" class="btn btn-success">
+               <i class="ti ti-check me-1"></i>{{ __('Finish', 'finops') }}
+            </button>
+         </form>
+      </div>
+   {% endif %}
+</div>

@@ -23,6 +23,7 @@ use DBConnection;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\PluginVersion;
+use GlpiPlugin\Finops\SetupWizard;
 use Migration;
 use ProfileRight;
 
@@ -58,6 +59,7 @@ final class Installer
         ProfileRight::deleteProfileRights([Menu::RIGHTNAME]);
         Config::uninstall();
         PluginVersion::uninstall('finops');
+        SetupWizard::uninstall();
         $this->deleteCoreRowsOfPluginItemtypes();
         FeatureTablesRegistry::uninstall($migration);
         $migration->executeMigration();

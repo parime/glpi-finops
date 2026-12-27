@@ -3015,6 +3015,125 @@ msgid_plural "Time credits"
 msgstr[0] "Zeitkontingent"
 msgstr[1] "Zeitkontingente"
 
+msgid "Unknown action."
+msgstr "Unbekannte Aktion."
+
+msgid "Setup assistant"
+msgstr "Einrichtungsassistent"
+
+msgid "Setup > Plugins > FinOps"
+msgstr "Einrichtung > Plugins > FinOps"
+
+msgid "Management > FinOps"
+msgstr "Verwaltung > FinOps"
+
+msgid "Connect at least one cost source"
+msgstr "Mindestens eine Kostenquelle anbinden"
+
+msgid "Without a cost source, every FinOps page stays empty. Add an AWS account, an Azure subscription, an OVHcloud account or a Sangfor platform (read only), or import a CSV cost file from Management > FinOps > Import."
+msgstr "Ohne Kostenquelle bleiben alle FinOps-Seiten leer. Fügen Sie ein AWS-Konto, ein Azure-Abonnement, ein OVHcloud-Konto oder eine Sangfor-Plattform hinzu (nur Lesezugriff) oder importieren Sie eine CSV-Kostendatei unter Verwaltung > FinOps > Import."
+
+msgid "Check the default currency"
+msgstr "Standardwährung prüfen"
+
+msgid "Used when a cost line gives no currency, and for the budgets. The euro is used until the settings are saved once: check it, change it if needed, then save."
+msgstr "Wird verwendet, wenn eine Kostenzeile keine Währung angibt, und für die Budgets. Der Euro gilt, bis die Einstellungen einmal gespeichert wurden: prüfen Sie sie, ändern Sie sie bei Bedarf und speichern Sie."
+
+msgid "Create a first budget"
+msgstr "Ein erstes Budget anlegen"
+
+msgid "A budget follows the costs of an entity, a provider, an account or a cost center over a month, a quarter or a year, and raises an alert at its thresholds."
+msgstr "Ein Budget verfolgt die Kosten einer Entität, eines Anbieters, eines Kontos oder einer Kostenstelle über einen Monat, ein Quartal oder ein Jahr und löst an seinen Schwellenwerten eine Warnung aus."
+
+msgid "Define the chargeback rules"
+msgstr "Verrechnungsregeln festlegen"
+
+msgid "A chargeback rule sends the costs of a tag, an account or a provider to an entity or a cost center, and spreads the shared costs. It feeds the showback and the accounting export."
+msgstr "Eine Verrechnungsregel ordnet die Kosten eines Tags, eines Kontos oder eines Anbieters einer Entität oder einer Kostenstelle zu und verteilt die gemeinsamen Kosten. Sie speist das Showback und den Buchhaltungsexport."
+
+msgid "Follow the time credits of the contracts"
+msgstr "Zeitkontingente der Verträge verfolgen"
+
+msgid "Optional: a time credit counts the hours spent on the tickets of a GLPI contract against the hours bought, and warns before they run out."
+msgstr "Optional: Ein Zeitkontingent zählt die für die Tickets eines GLPI-Vertrags aufgewendeten Stunden gegen die gekauften Stunden und warnt, bevor sie aufgebraucht sind."
+
+msgid "Check the automatic actions"
+msgstr "Automatische Aktionen prüfen"
+
+msgid "The budget alerts and the cost anomalies are computed by GLPI automatic actions: they must be enabled and GLPI must run them (cron). The scheduled reads of AWS and Azure stay disabled until you turn them on."
+msgstr "Budgetwarnungen und Kostenanomalien werden von automatischen Aktionen von GLPI berechnet: Sie müssen aktiviert sein und GLPI muss sie ausführen (Cron). Die geplanten Abrufe von AWS und Azure bleiben deaktiviert, bis Sie sie einschalten."
+
+msgid "Setup > Automatic actions"
+msgstr "Einrichtung > Automatische Aktionen"
+
+msgid "Give the FinOps rights to the profiles"
+msgstr "Den Profilen die FinOps-Rechte geben"
+
+msgid "At installation, only the profiles that can change the GLPI configuration get the FinOps rights. Open the FinOps tab of each profile that reads the costs or manages the budgets."
+msgstr "Bei der Installation erhalten nur die Profile, die die GLPI-Konfiguration ändern dürfen, die FinOps-Rechte. Öffnen Sie die Registerkarte FinOps jedes Profils, das die Kosten liest oder die Budgets verwaltet."
+
+msgid "Administration > Profiles > (profile) > FinOps"
+msgstr "Verwaltung > Profile > (Profil) > FinOps"
+
+#, php-format
+msgid "%1$d of %2$d steps done"
+msgstr "%1$d von %2$d Schritten erledigt"
+
+msgid "Assistant finished"
+msgstr "Assistent abgeschlossen"
+
+msgid "Do not skip"
+msgstr "Nicht mehr überspringen"
+
+msgid "Done"
+msgstr "Erledigt"
+
+msgid "Each step shows whether a setting needed by the plugin is done. Open the steps marked \"To do\", set them, then come back here. Skip what does not apply to you, then finish. The assistant changes no setting by itself."
+msgstr "Jeder Schritt zeigt, ob eine für das Plugin nötige Einstellung erledigt ist. Öffnen Sie die als „Zu erledigen“ markierten Schritte, stellen Sie sie ein und kehren Sie hierher zurück. Überspringen Sie, was Sie nicht betrifft, und schließen Sie dann ab. Der Assistent ändert selbst keine Einstellung."
+
+msgid "Finish"
+msgstr "Abschließen"
+
+msgid "No step to show with your profile."
+msgstr "Mit Ihrem Profil ist kein Schritt anzuzeigen."
+
+msgid "Open the setting"
+msgstr "Einstellung öffnen"
+
+msgid "Optional"
+msgstr "Optional"
+
+msgid "Reopen the assistant"
+msgstr "Assistent erneut öffnen"
+
+msgid "Skip"
+msgstr "Überspringen"
+
+msgid "Skip the assistant"
+msgstr "Assistenten überspringen"
+
+msgid "Skipped"
+msgstr "Übersprungen"
+
+msgid "To do"
+msgstr "Zu erledigen"
+
+msgid "Back to the setup assistant"
+msgstr "Zurück zum Einrichtungsassistenten"
+
+msgid "Open the setup assistant"
+msgstr "Einrichtungsassistenten öffnen"
+
+msgid "Setup assistant finished"
+msgstr "Einrichtungsassistent abgeschlossen"
+
+#, php-format
+msgid "Setup assistant: %1$d step(s) to do"
+msgstr "Einrichtungsassistent: %1$d Schritt(e) zu erledigen"
+
+msgid "Setup assistant: nothing essential left to do"
+msgstr "Einrichtungsassistent: nichts Unverzichtbares mehr zu tun"
+
 msgid "Back up the plugin data"
 msgstr "Daten des Plugins sichern"
 
