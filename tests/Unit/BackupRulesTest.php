@@ -256,11 +256,15 @@ final class BackupRulesTest extends TestCase
 
     public function testDeclaredNotSecretColumnsHaveTheExpectedForm(): void
     {
-        foreach (Backup::NOT_SECRET_COLUMNS as $column) {
+        // FinOps : liste vide, toutes ses colonnes au nom de secret sont chiffrées (secured_fields).
+        // Variable typée : PHPStan connaît la constante vide et refuserait la boucle.
+        /** @var list<string> $columns */
+        $columns = Backup::NOT_SECRET_COLUMNS;
+        foreach ($columns as $column) {
             $this->assertMatchesRegularExpression('/^glpi_plugin_finops_[a-z0-9_]+\.[a-z0-9_]+$/', $column);
             $this->assertContains(strstr($column, '.', true), Backup::TABLES);
         }
-        $this->assertIsArray(Backup::NOT_SECRET_COLUMNS);
+        $this->assertSame(count($columns), count(array_unique($columns)));
     }
 
     public function testOnlyTheExpectedTableCanBeCreated(): void

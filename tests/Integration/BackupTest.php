@@ -519,8 +519,8 @@ final class BackupTest extends TestCase
         $this->assertSame(WEEK_TIMESTAMP, $tasks['awscostexplorer']['frequency']);
         $this->assertSame(HOUR_TIMESTAMP, $tasks['azurecostdetails']['frequency']);
         $this->assertSame(DAY_TIMESTAMP, $tasks['budgetalerts']['frequency']);
-        $this->assertSame(CronTask::STATE_DISABLE, $tasks['awscostexplorer']['options']['state'] ?? null);
-        $this->assertSame(CronTask::MODE_INTERNAL, $tasks['costanomalies']['options']['mode'] ?? null);
+        $this->assertSame(CronTask::STATE_DISABLE, $tasks['awscostexplorer']['options']['state']);
+        $this->assertSame(CronTask::MODE_INTERNAL, $tasks['costanomalies']['options']['mode']);
         // Toutes présentes sur l'instance (installation du plugin).
         $this->assertSame(array_keys($tasks), array_column(self::realCrons(), 'name'));
     }
