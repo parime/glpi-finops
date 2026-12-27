@@ -17,6 +17,7 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\AwsAccount;
+use GlpiPlugin\Finops\AzureSubscription;
 use GlpiPlugin\Finops\ClosedMonth;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
@@ -173,6 +174,10 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'aws_accounts'  => AwsAccount::listing(),
     'aws_url'       => Menu::url('aws'),
     'aws_config'    => AwsAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    // Lecture des abonnements Azure par l'API Cost Details (issue #4).
+    'azure_subscriptions' => AzureSubscription::listing(),
+    'azure_url'           => Menu::url('azure'),
+    'azure_config'        => AzureSubscription::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
     // Lecture des comptes OVHcloud (issue #26).
     'ovh_accounts'  => OvhAccount::listing(),
     'ovh_url'       => Menu::url('ovh'),

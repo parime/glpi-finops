@@ -174,8 +174,10 @@ final class CsvCostParser
      * @return array{rows: list<array<string, string>>, errors: list<array{line: int, code: string}>,
      *     rejected: int, fatal: ?string, missing: list<string>, format: string,
      *     variant: string}
+     * @param ?string $month Mois connu du contenu (AAAA-MM), pour l'ordre des dates d'un rapport
+     *     Azure demandé par l'API (AzureCostFormat::dateOrder()).
      */
-    public function parseString(string $content): array
+    public function parseString(string $content, ?string $month = null): array
     {
         if (strlen($content) > $this->maxBytes) {
             return self::fatal(self::E_TOO_LARGE);
@@ -236,7 +238,7 @@ final class CsvCostParser
         $dateOrder = null;
         $variant = '';
         if ($format === self::FORMAT_AZURE) {
-            [$dateOrder, $variant] = self::scanAzure($stream, $delimiter, $header, $map);
+            [$dateOrder, $variant] = self::scanAzure($stream, $delimiter, $header, $map, $month);
         }
 
         $rows = $errors = [];
@@ -290,7 +292,7 @@ final class CsvCostParser
      * @param array<string, list<int>> $map
      * @return array{0: ?string, 1: string}
      */
-    private static function scanAzure($stream, string $delimiter, array $header, array $map): array
+    private static function scanAzure($stream, string $delimiter, array $header, array $map, ?string $month): array
     {
         $chargeType = AzureCostFormat::position($header, 'chargetype');
         $pricingModel = AzureCostFormat::position($header, 'pricingmodel');
@@ -318,7 +320,7 @@ final class CsvCostParser
         rewind($stream);
         fgetcsv($stream, null, $delimiter, '"', '');
 
-        return [AzureCostFormat::dateOrder($dates), count($variants) === 1 ? (string) array_key_first($variants) : ''];
+        return [AzureCostFormat::dateOrder($dates, $month), count($variants) === 1 ? (string) array_key_first($variants) : ''];
     }
 
     /**

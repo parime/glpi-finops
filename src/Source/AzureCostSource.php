@@ -24,7 +24,7 @@ use GlpiPlugin\Finops\Import\CsvCostParser;
 /**
  * Export Azure Cost Management « Cost and usage details » (coût réel ou amorti) déposé en CSV,
  * éventuellement compressé en gzip : reconnu à ses colonnes par CsvCostParser et lu d'après la
- * documentation de Microsoft (voir Import\AzureCostFormat). Issue #4 ; l'API viendra plus tard.
+ * documentation de Microsoft (voir Import\AzureCostFormat). Issue #4 ; l'API Cost Details : AzureCostApiSource.
  */
 final class AzureCostSource implements CostSource
 {
