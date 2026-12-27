@@ -62,13 +62,7 @@ final class AwsTables implements FeatureTables
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation} ROW_FORMAT=DYNAMIC");
         }
 
-        // Tâche planifiée facultative, désactivée : l'administrateur l'active dans Configuration >
-        // Actions automatiques, et coche les comptes à lire.
-        CronTask::register(AwsAccount::class, AwsAccount::CRON_NAME, WEEK_TIMESTAMP, [
-            'comment' => 'Reads the AWS costs of the accounts marked for the scheduled read (paid calls)',
-            'mode'    => CronTask::MODE_INTERNAL,
-            'state'   => CronTask::STATE_DISABLE,
-        ]);
+        // Tâche automatique : déclarée dans CronTasks, enregistrée par hook.php après l'installation.
     }
 
     public static function migrate(Migration $migration): void

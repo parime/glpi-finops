@@ -79,6 +79,13 @@ Le plugin suit la [charte commune des plugins](https://github.com/parime/glpi-pl
 Le tutoriel pas à pas est assemblé dans `docs/TUTORIAL.md` à chaque version, à partir de
 `docs/tutorial/`.
 
+**Sauvegarde des données** : avant une désinstallation et avant chaque mise à jour, le plugin
+sauvegarde ses données sous `files/_plugins/finops/backups/` (si la sauvegarde échoue, rien n'est
+supprimé ni migré ; les clés des fournisseurs restent chiffrées). Restauration en console, toujours
+simulée d'abord : `php bin/console plugins:finops:backup:restore <fichier> [--apply]`. Détails,
+retour arrière après une mise à jour ratée et conservation : étape « Sauvegarder et restaurer les
+données du plugin » du tutoriel (`docs/tutorial/fr/0110-backup-restore.md`).
+
 ## Documentation
 
 - [CHANGELOG.md](CHANGELOG.md) : évolutions par version.

@@ -106,10 +106,7 @@ final class TimeCreditTables implements FeatureTables
             }
         }
 
-        CronTask::register(TimeCredit::class, TimeCreditMonitor::CRON_NAME, DAY_TIMESTAMP, [
-            'comment' => 'Compares each FinOps time credit with the duration of the tasks and sends the alerts',
-            'mode'    => CronTask::MODE_INTERNAL,
-        ]);
+        // Tâche automatique : déclarée dans CronTasks, enregistrée par hook.php après l'installation.
         $events = [];
         foreach (TimeCreditMonitor::EVENTS as $event) {
             $events[$event] = 'FinOps - ' . TimeCreditMonitor::eventName($event);

@@ -3133,3 +3133,90 @@ msgstr "Assistente de configuração: %1$d etapa(s) a fazer"
 
 msgid "Setup assistant: nothing essential left to do"
 msgstr "Assistente de configuração: nada indispensável a fazer"
+
+msgid "Back up the plugin data"
+msgstr "Fazer backup dos dados do plugin"
+
+#, php-format
+msgid "Backup %1$s: version %2$s, made on %3$s (%4$s)."
+msgstr "Backup %1$s: versão %2$s, feito em %3$s (%4$s)."
+
+#, php-format
+msgid "Backup directory: %s"
+msgstr "Pasta de backups: %s"
+
+#, php-format
+msgid "Backup failed: %s"
+msgstr "Falha no backup: %s"
+
+msgid "Backup file name, as shown by the list command"
+msgstr "Nome do arquivo de backup, como mostrado pelo comando de lista"
+
+#, php-format
+msgid "Backup written: %s"
+msgstr "Backup gravado: %s"
+
+#, php-format
+msgid "Data replaced by the restore saved first in %s."
+msgstr "Os dados substituídos pela restauração foram salvos antes em %s."
+
+msgid "List the plugin data backups"
+msgstr "Listar os backups dos dados do plugin"
+
+msgid "No backup yet."
+msgstr "Nenhum backup ainda."
+
+msgid "No copy taken before an update."
+msgstr "Nenhuma cópia feita antes de uma atualização."
+
+msgid "Older data: the plugin is marked as to be updated, run its update to replay the migration."
+msgstr "Dados mais antigos: o plugin é marcado como a atualizar, execute a atualização dele para refazer a migração."
+
+#, php-format
+msgid "Plugin data saved in %s before uninstallation."
+msgstr "Dados do plugin salvos em %s antes da desinstalação."
+
+msgid "Restore a plugin data backup (simulation without --apply)"
+msgstr "Restaurar um backup dos dados do plugin (simulação sem --apply)"
+
+msgid "Restore done."
+msgstr "Restauração concluída."
+
+#, php-format
+msgid "Restore refused: %s"
+msgstr "Restauração recusada: %s"
+
+msgid "Restore the copy taken before the last update (simulation without --apply)"
+msgstr "Restaurar a cópia feita antes da última atualização (simulação sem --apply)"
+
+#, php-format
+msgid "Settings: %1$d value(s). Rights: %2$d profile right(s)."
+msgstr "Configurações: %1$d valor(es). Direitos: %2$d direito(s) de perfil."
+
+msgid "Simulation only, nothing was written. Run again with --apply to restore."
+msgstr "Apenas simulação, nada foi gravado. Execute novamente com --apply para restaurar."
+
+#, php-format
+msgid "Table %1$s: %2$d row(s) in the backup replace the %3$d current row(s)."
+msgstr "Tabela %1$s: %2$d linha(s) do backup substituem as %3$d linha(s) atual(is)."
+
+#, php-format
+msgid "The backup before the update failed, so the update was not run: %s"
+msgstr "O backup antes da atualização falhou, portanto a atualização não foi executada: %s"
+
+#, php-format
+msgid "The data backup failed, so nothing was deleted: %s"
+msgstr "O backup dos dados falhou, portanto nada foi excluído: %s"
+
+msgid "Write the restore (without it: simulation only)"
+msgstr "Gravar a restauração (sem esta opção: apenas simulação)"
+
+msgid "Before update to"
+msgstr "Antes da atualização para"
+
+#, php-format
+msgid "Copy of the data taken before the update to version %s."
+msgstr "Cópia dos dados feita antes da atualização para a versão %s."
+
+msgid "Data version"
+msgstr "Versão dos dados"

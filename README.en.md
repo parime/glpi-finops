@@ -76,6 +76,13 @@ The plugin follows the [common charter of the plugins](https://github.com/parime
 
 The step-by-step tutorial is assembled in `docs/TUTORIAL.md` at each release, from `docs/tutorial/`.
 
+**Data backup**: before an uninstallation and before each update, the plugin saves its data in
+`files/_plugins/finops/backups/` (if the backup fails, nothing is deleted or migrated; the provider
+keys stay encrypted). Restore from the console, always simulated first:
+`php bin/console plugins:finops:backup:restore <file> [--apply]`. Details, rollback after a failed
+update and retention: tutorial step "Back up and restore the plugin data"
+(`docs/tutorial/en/0110-backup-restore.md`).
+
 ## Documentation
 
 - [CHANGELOG.md](CHANGELOG.md): changes by version.
