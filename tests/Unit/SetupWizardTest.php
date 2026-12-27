@@ -195,7 +195,8 @@ final class SetupWizardTest extends TestCase
         // Tâche indispensable désactivée, absente ou jamais lancée (cron de GLPI absent).
         $disabled = [CostAnomaly::CRON_NAME => ['state' => CronTask::STATE_DISABLE] + $ran] + $tasks;
         $this->assertSame(SetupWizard::STATE_TODO, SetupWizard::cronState($disabled, false, false));
-        $this->assertSame(SetupWizard::STATE_TODO, SetupWizard::cronState([BudgetMonitor::CRON_NAME => $ran], false, false));
+        $budgetOnly = [BudgetMonitor::CRON_NAME => $ran];
+        $this->assertSame(SetupWizard::STATE_TODO, SetupWizard::cronState($budgetOnly, false, false));
         $never = [BudgetMonitor::CRON_NAME => ['lastrun' => null] + $ran] + $tasks;
         $this->assertSame(SetupWizard::STATE_TODO, SetupWizard::cronState($never, false, false));
 

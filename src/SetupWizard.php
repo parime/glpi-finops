@@ -96,7 +96,12 @@ final class SetupWizard
             ->addStep(
                 'sources',
                 __('Connect at least one cost source', 'finops'),
-                __('Without a cost source, every FinOps page stays empty. Add an AWS account, an Azure subscription, an OVHcloud account or a Sangfor platform (read only), or import a CSV cost file from Management > FinOps > Import.', 'finops'),
+                __(
+                    'Without a cost source, every FinOps page stays empty. Add an AWS account, an Azure '
+                    . 'subscription, an OVHcloud account or a Sangfor platform (read only), or import a CSV cost '
+                    . 'file from Management > FinOps > Import.',
+                    'finops'
+                ),
                 static fn (): string => self::hasCostSource() ? self::STATE_DONE : self::STATE_TODO,
                 self::configUrl(ConfigPage::TAB_SOURCES),
                 $settings . ' > ' . __('Cost sources', 'finops'),
@@ -104,7 +109,11 @@ final class SetupWizard
             ->addStep(
                 'currency',
                 __('Check the default currency', 'finops'),
-                __('Used when a cost line gives no currency, and for the budgets. The euro is used until the settings are saved once: check it, change it if needed, then save.', 'finops'),
+                __(
+                    'Used when a cost line gives no currency, and for the budgets. The euro is used until the '
+                    . 'settings are saved once: check it, change it if needed, then save.',
+                    'finops'
+                ),
                 static fn (): string => self::currencySaved() ? self::STATE_DONE : self::STATE_TODO,
                 self::configUrl(ConfigPage::TAB_GENERAL),
                 $settings . ' > ' . __('General', 'finops'),
@@ -112,7 +121,11 @@ final class SetupWizard
             ->addStep(
                 'budgets',
                 __('Create a first budget', 'finops'),
-                __('A budget follows the costs of an entity, a provider, an account or a cost center over a month, a quarter or a year, and raises an alert at its thresholds.', 'finops'),
+                __(
+                    'A budget follows the costs of an entity, a provider, an account or a cost center over a '
+                    . 'month, a quarter or a year, and raises an alert at its thresholds.',
+                    'finops'
+                ),
                 static fn (): string => countElementsInTable(CostBudget::getTable()) > 0
                     ? self::STATE_DONE
                     : self::STATE_TODO,
@@ -123,7 +136,11 @@ final class SetupWizard
             ->addStep(
                 'chargeback',
                 __('Define the chargeback rules', 'finops'),
-                __('A chargeback rule sends the costs of a tag, an account or a provider to an entity or a cost center, and spreads the shared costs. It feeds the showback and the accounting export.', 'finops'),
+                __(
+                    'A chargeback rule sends the costs of a tag, an account or a provider to an entity or a cost '
+                    . 'center, and spreads the shared costs. It feeds the showback and the accounting export.',
+                    'finops'
+                ),
                 static fn (): string => countElementsInTable(ChargebackRule::getTable()) > 0
                     ? self::STATE_DONE
                     : self::STATE_TODO,
@@ -134,7 +151,11 @@ final class SetupWizard
             ->addStep(
                 'timecredits',
                 __('Follow the time credits of the contracts', 'finops'),
-                __('Optional: a time credit counts the hours spent on the tickets of a GLPI contract against the hours bought, and warns before they run out.', 'finops'),
+                __(
+                    'Optional: a time credit counts the hours spent on the tickets of a GLPI contract against the '
+                    . 'hours bought, and warns before they run out.',
+                    'finops'
+                ),
                 static fn (): string => countElementsInTable(TimeCredit::getTable()) > 0
                     ? self::STATE_DONE
                     : self::STATE_OPTIONAL,
@@ -145,7 +166,12 @@ final class SetupWizard
             ->addStep(
                 'crontasks',
                 __('Check the automatic actions', 'finops'),
-                __('The budget alerts and the cost anomalies are computed by GLPI automatic actions: they must be enabled and GLPI must run them (cron). The scheduled reads of AWS and Azure stay disabled until you turn them on.', 'finops'),
+                __(
+                    'The budget alerts and the cost anomalies are computed by GLPI automatic actions: they must be '
+                    . 'enabled and GLPI must run them (cron). The scheduled reads of AWS and Azure stay disabled '
+                    . 'until you turn them on.',
+                    'finops'
+                ),
                 static fn (): string => self::cronState(
                     self::pluginTasks(),
                     countElementsInTable(AwsAccount::getTable(), ['is_scheduled' => 1]) > 0,
@@ -158,7 +184,11 @@ final class SetupWizard
             ->addStep(
                 'rights',
                 __('Give the FinOps rights to the profiles', 'finops'),
-                __('At installation, only the profiles that can change the GLPI configuration get the FinOps rights. Open the FinOps tab of each profile that reads the costs or manages the budgets.', 'finops'),
+                __(
+                    'At installation, only the profiles that can change the GLPI configuration get the FinOps '
+                    . 'rights. Open the FinOps tab of each profile that reads the costs or manages the budgets.',
+                    'finops'
+                ),
                 static fn (): string => self::otherProfilesHaveRights() ? self::STATE_DONE : self::STATE_TODO,
                 \Profile::getSearchURL(),
                 __('Administration > Profiles > (profile) > FinOps', 'finops'),
@@ -375,7 +405,10 @@ final class SetupWizard
     /** Au moins un compte de fournisseur (AWS, Azure, OVHcloud, Sangfor) ou un fichier importé. */
     private static function hasCostSource(): bool
     {
-        foreach ([AwsAccount::class, AzureSubscription::class, OvhAccount::class, SangforAccount::class, CostImport::class] as $class) {
+        $classes = [
+            AwsAccount::class, AzureSubscription::class, OvhAccount::class, SangforAccount::class, CostImport::class,
+        ];
+        foreach ($classes as $class) {
             if (countElementsInTable($class::getTable()) > 0) {
                 return true;
             }
