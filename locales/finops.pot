@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 12:19+0000\n"
+"POT-Creation-Date: 2026-12-27 12:27+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3386,24 +3386,24 @@ msgid ""
 "%s"
 msgstr ""
 
-#: front/timecredit.php:55 front/timecredit.php:66
+#: front/timecredit.php:55 front/timecredit.php:69
 msgid "Time credit saved."
 msgstr ""
 
-#: front/timecredit.php:73
+#: front/timecredit.php:76
 msgid "Time credit deleted. The contract, tickets and tasks are kept."
 msgstr ""
 
-#: front/timecredit.php:81 src/TimeCredit.php:615
+#: front/timecredit.php:84 src/TimeCredit.php:615
 #, php-format
 msgid "%1$d time credits checked, %2$d new alerts"
 msgstr ""
 
-#: front/timecredit.php:97
+#: front/timecredit.php:100
 msgid "The task is no longer counted in the time credits."
 msgstr ""
 
-#: front/timecredit.php:98
+#: front/timecredit.php:101
 msgid "The task is counted again in the time credits."
 msgstr ""
 
@@ -4552,46 +4552,4 @@ msgstr ""
 
 #: src/UnderusedTicket.php:270
 msgid "FinOps optimization"
-msgstr ""
-
-msgid "No task with a duration in this period yet. The time entered in the tasks of the tickets linked to the contract is counted here."
-msgstr ""
-
-msgid "The GLPI contract of the customer (Management > Contracts). Link the tickets to this contract to count their tasks."
-msgstr ""
-
-msgid "The unused time of the previous credit of the same contract is added to this one."
-msgstr ""
-
-msgid "Receives the alerts (target \"Time credit manager\" of the GLPI notification)."
-msgstr ""
-
-msgid "Values the consumed time and the overrun. Leave empty to show only times."
-msgstr ""
-
-msgid "Hours or days bought by a customer for a period, on a GLPI contract, and counted from the duration of the tasks of the tickets linked to that contract: balance, alerts and monthly statement."
-msgstr ""
-
-msgid "Add a credit period from the Time credits tab of the contract, link the tickets of the customer to the contract, then watch the credits nearly or fully used up."
-msgstr ""
-
-msgid "Compares every time credit with the duration of the tasks and sends the alerts not sent yet."
-msgstr ""
-
-msgid "Open a contract in Management > Contracts, then its Time credits tab, to add the hours or days bought by the customer."
-msgstr ""
-
-msgid "A time credit counts the duration of the tasks of the tickets linked to this contract (Contracts tab of the ticket), dated in its period. Nothing is copied: changing a task duration changes the balance."
-msgstr ""
-
-msgid "The time credits of the contracts of this ticket are ended or in an entity you cannot see."
-msgstr ""
-
-msgid "This time credit is used up: tell the manager before adding time, or plan a new credit period."
-msgstr ""
-
-msgid "Give the first and last day of the period, the last day after the first."
-msgstr ""
-
-msgid "Compares each time credit with the duration of the tasks and sends the alerts"
 msgstr ""
