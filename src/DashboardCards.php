@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Finops;
 
 use DbUtils;
+use GlpiPlugin\Finops\Install\AwsTables;
 use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Install\OvhTables;
 use GlpiPlugin\Finops\Install\SangforTables;
@@ -343,7 +344,7 @@ final class DashboardCards
     }
 
     /**
-     * Comptes OVHcloud et Sangfor des entités de la session dont la dernière lecture a échoué. Le
+     * Comptes AWS, OVHcloud et Sangfor des entités de la session dont la dernière lecture a échoué. Le
      * lien vers leur réglage n'est donné qu'à qui peut les modifier.
      *
      * @param array<string, mixed> $params
@@ -355,7 +356,7 @@ final class DashboardCards
             return [];
         }
         $count = 0;
-        foreach ([OvhTables::ACCOUNTS, SangforTables::ACCOUNTS] as $table) {
+        foreach ([AwsTables::ACCOUNTS, OvhTables::ACCOUNTS, SangforTables::ACCOUNTS] as $table) {
             $count += countElementsInTable(
                 $table,
                 self::entityWhere($table) + ['last_status' => OvhAccount::STATUS_ERROR]

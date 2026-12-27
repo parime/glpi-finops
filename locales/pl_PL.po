@@ -142,8 +142,8 @@ msgstr "Czego się oczekuje:"
 msgid "What is this page for?"
 msgstr "Do czego służy ta strona?"
 
-msgid "AWS, Azure, Google Cloud, Proxmox, Hyper-V and VMware are planned: see the roadmap issues of the project."
-msgstr "AWS, Azure, Google Cloud, Proxmox, Hyper-V i VMware są planowane: zobacz zgłoszenia planu rozwoju projektu."
+msgid "Google Cloud, Proxmox, Hyper-V and VMware are planned: see the roadmap issues of the project."
+msgstr "Google Cloud, Proxmox, Hyper-V i VMware są planowane: zobacz zgłoszenia planu rozwoju projektu."
 
 msgid "All the settings of the FinOps plugin, and only here."
 msgstr "Wszystkie ustawienia wtyczki FinOps, i tylko tutaj."
@@ -2317,3 +2317,195 @@ msgstr "Prognoza na koniec %1$s (%2$s), zakres %3$s do %4$s"
 
 msgid "Forecast and trends"
 msgstr "Prognoza i trendy"
+
+msgid "AWS account saved."
+msgstr "Konto AWS zapisane."
+
+msgid "AWS account deleted; the costs already read are kept."
+msgstr "Konto AWS usunięte; już odczytane koszty zostają zachowane."
+
+msgid "Connection to AWS Cost Explorer works: the access key may read the costs."
+msgstr "Połączenie z AWS Cost Explorer działa: klucz dostępu może odczytywać koszty."
+
+msgid "Connection to AWS Cost Explorer failed: %s"
+msgstr "Połączenie z AWS Cost Explorer nie powiodło się: %s"
+
+msgid "AWS read: nothing new to ask for, no call made. The days of the current month are read once AWS marks them final."
+msgstr "Odczyt AWS: nic nowego do pobrania, nie wykonano żadnego wywołania. Dni bieżącego miesiąca są odczytywane, gdy AWS oznaczy je jako ostateczne."
+
+msgid "AWS read failed, the costs already read are kept: %s"
+msgstr "Odczyt AWS nie powiódł się, już odczytane koszty zostają zachowane: %s"
+
+msgid "AWS cannot be reached (network, proxy or firewall)."
+msgstr "AWS jest nieosiągalne (sieć, proxy lub zapora)."
+
+msgid "AWS refused the access key: check the access key ID and the secret access key, and that the key is active."
+msgstr "AWS odrzuciło klucz dostępu: sprawdź identyfikator klucza dostępu i tajny klucz dostępu oraz czy klucz jest aktywny."
+
+msgid "AWS recognised the access key, but its IAM user may not read the costs: allow the ce:GetCostAndUsage action."
+msgstr "AWS rozpoznało klucz dostępu, ale jego użytkownik IAM nie może odczytywać kosztów: zezwól na akcję ce:GetCostAndUsage."
+
+msgid "Cost Explorer has no data for this AWS account yet: check that Cost Explorer is enabled in the AWS Billing and Cost Management console."
+msgstr "Cost Explorer nie ma jeszcze danych dla tego konta AWS: sprawdź, czy Cost Explorer jest włączony w konsoli AWS Billing and Cost Management."
+
+msgid "AWS limits the number of calls: try again in a few minutes."
+msgstr "AWS ogranicza liczbę wywołań: spróbuj ponownie za kilka minut."
+
+msgid "AWS Cost Explorer is unavailable: try again later."
+msgstr "AWS Cost Explorer jest niedostępny: spróbuj ponownie później."
+
+msgid "More pages than the number of calls allowed for one read: reduce the number of months or allow more calls."
+msgstr "Więcej stron niż liczba wywołań dozwolona dla jednego odczytu: zmniejsz liczbę miesięcy lub zezwól na więcej wywołań."
+
+msgid "The access key of this AWS account is incomplete."
+msgstr "Klucz dostępu tego konta AWS jest niekompletny."
+
+msgid "AWS sent an unexpected answer."
+msgstr "AWS wysłało nieoczekiwaną odpowiedź."
+
+msgid "AWS account"
+msgid_plural "AWS accounts"
+msgstr[0] "Konto AWS"
+msgstr[1] "Konta AWS"
+msgstr[2] "Kont AWS"
+
+msgid "The access key ID and the secret access key are required."
+msgstr "Identyfikator klucza dostępu i tajny klucz dostępu są wymagane."
+
+msgid "An access key ID has 16 to 128 letters, digits or underscores."
+msgstr "Identyfikator klucza dostępu ma od 16 do 128 liter, cyfr lub podkreśleń."
+
+msgid "A secret access key has at least 16 characters, without spaces."
+msgstr "Tajny klucz dostępu ma co najmniej 16 znaków, bez spacji."
+
+msgid "Reads the AWS costs (Cost Explorer, paid calls) of the accounts marked for it"
+msgstr "Odczytuje koszty AWS (Cost Explorer, płatne wywołania) zaznaczonych do tego kont"
+
+msgid "AWS Cost Explorer"
+msgstr "AWS Cost Explorer"
+
+msgid "Daily unblended costs per AWS account and service, read from the Cost Explorer API (each call is billed 0.01 USD by AWS)."
+msgstr "Dzienne koszty niemieszane według konta AWS i usługi, odczytywane z API Cost Explorer (AWS nalicza 0,01 USD za każde wywołanie)."
+
+msgid "AWS accounts (Cost Explorer)"
+msgstr "Konta AWS (Cost Explorer)"
+
+msgid "AWS bills 0.01 USD for each call to the Cost Explorer API, page of results included. A read asks only for the days not read yet, and stops at the number of calls set for the account. \"Test the connection\" makes one call."
+msgstr "AWS nalicza 0,01 USD za każde wywołanie API Cost Explorer, łącznie ze stronami wyników. Odczyt pobiera tylko dni jeszcze nieodczytane i zatrzymuje się na liczbie wywołań ustawionej dla konta. „Testuj połączenie” wykonuje jedno wywołanie."
+
+msgid "AWS bills each call (one call per page of results) 0.01 USD. A read that would need more calls stops without importing anything."
+msgstr "AWS nalicza 0,01 USD za każde wywołanie (jedno wywołanie na stronę wyników). Odczyt, który wymagałby więcej wywołań, zatrzymuje się bez importu."
+
+msgid "Access key ID"
+msgstr "Identyfikator klucza dostępu"
+
+msgid "Add an AWS account"
+msgstr "Dodaj konto AWS"
+
+msgid "Delete this AWS account? The costs already read are kept."
+msgstr "Usunąć to konto AWS? Już odczytane koszty zostają zachowane."
+
+msgid "Each call is billed by AWS"
+msgstr "Każde wywołanie jest płatne w AWS"
+
+msgid "In the AWS IAM console, create a user for GLPI only, attach to it a policy that allows nothing but reading the costs, then create an access key for it. The plugin never changes anything at AWS. The keys are encrypted by GLPI and never shown again."
+msgstr "W konsoli AWS IAM utwórz użytkownika tylko dla GLPI, dołącz do niego zasady pozwalające wyłącznie na odczyt kosztów, a następnie utwórz dla niego klucz dostępu. Wtyczka nigdy niczego nie zmienia w AWS. Klucze są szyfrowane przez GLPI i nigdy więcej nie są wyświetlane."
+
+msgid "One paid call (0.01 USD)"
+msgstr "Jedno płatne wywołanie (0,01 USD)"
+
+msgid "Optional. The scheduled task \"%s\" is disabled when the plugin is installed: enable it in Setup > Automatic actions. It calls AWS only when a new month may be final."
+msgstr "Opcjonalne. Zadanie zaplanowane „%s” jest wyłączone po instalacji wtyczki: włącz je w Konfiguracja > Akcje automatyczne. Wywołuje AWS tylko wtedy, gdy nowy miesiąc może być ostateczny."
+
+msgid "Paid calls per read, at most"
+msgstr "Płatne wywołania na odczyt, najwyżej"
+
+msgid "Read by the scheduled task"
+msgstr "Odczytywane przez zadanie zaplanowane"
+
+msgid "Scheduled read"
+msgstr "Odczyt zaplanowany"
+
+msgid "Secret access key"
+msgstr "Tajny klucz dostępu"
+
+msgid "Test the connection"
+msgstr "Testuj połączenie"
+
+msgid "The current month and the previous ones. Days already read are never asked for again, so they cost nothing more."
+msgstr "Bieżący miesiąc i poprzednie. Już odczytane dni nigdy nie są pobierane ponownie, więc nic więcej nie kosztują."
+
+msgid "Which access key?"
+msgstr "Jaki klucz dostępu?"
+
+msgid "With the management account of an AWS organisation, the costs of all member accounts are read."
+msgstr "Przy koncie zarządzającym organizacji AWS odczytywane są koszty wszystkich kont członkowskich."
+
+msgid "AWS bills 0.01 USD for each call (one call per page of results). \"Read now\" asks only for the days not read yet."
+msgstr "AWS nalicza 0,01 USD za wywołanie (jedno wywołanie na stronę wyników). „Odczytaj teraz” pobiera tylko dni jeszcze nieodczytane."
+
+msgid "Final days before %s"
+msgstr "Dni ostateczne przed %s"
+
+msgid "Manage the AWS accounts"
+msgstr "Zarządzaj kontami AWS"
+
+msgid "No AWS account yet."
+msgstr "Brak kont AWS."
+
+msgid "Nothing yet"
+msgstr "Jeszcze nic"
+
+msgid "Read from AWS Cost Explorer"
+msgstr "Odczytaj z AWS Cost Explorer"
+
+msgid "Read up to"
+msgstr "Odczytano do"
+
+msgid "Reads the daily unblended costs per AWS account and service, in read-only mode (without the detail per resource of the AWS cost file). Only the days that AWS marks final are imported; a month already imported from a cost file of the same AWS account is left out. A failed read writes nothing: the costs already read stay as they are."
+msgstr "Odczytuje dzienne koszty niemieszane według konta AWS i usługi, tylko do odczytu (bez szczegółów według zasobu z pliku kosztów AWS). Importowane są tylko dni oznaczone przez AWS jako ostateczne; miesiąc już zaimportowany z pliku kosztów tego samego konta AWS jest pomijany. Nieudany odczyt niczego nie zapisuje: już odczytane koszty pozostają bez zmian."
+
+msgid "AWS read: %1$d new lines, %2$d already known."
+msgstr "Odczyt AWS: %1$d nowych wierszy, %2$d już znanych."
+
+msgid "%d paid call made."
+msgid_plural "%d paid calls made."
+msgstr[0] "Wykonano %d płatne wywołanie."
+msgstr[1] "Wykonano %d płatne wywołania."
+msgstr[2] "Wykonano %d płatnych wywołań."
+
+msgid "%d line left out: its month is already imported from a cost file for the same AWS account."
+msgid_plural "%d lines left out: their month is already imported from a cost file for the same AWS account."
+msgstr[0] "%d wiersz pominięty: jego miesiąc jest już zaimportowany z pliku kosztów tego samego konta AWS."
+msgstr[1] "%d wiersze pominięte: ich miesiąc jest już zaimportowany z pliku kosztów tego samego konta AWS."
+msgstr[2] "%d wierszy pominiętych: ich miesiąc jest już zaimportowany z pliku kosztów tego samego konta AWS."
+
+msgid "%d day still estimated by AWS will be read later."
+msgid_plural "%d days still estimated by AWS will be read later."
+msgstr[0] "%d dzień wciąż szacowany przez AWS zostanie odczytany później."
+msgstr[1] "%d dni wciąż szacowane przez AWS zostaną odczytane później."
+msgstr[2] "%d dni wciąż szacowanych przez AWS zostanie odczytanych później."
+
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] "%d miesiąc"
+msgstr[1] "%d miesiące"
+msgstr[2] "%d miesięcy"
+
+msgid "%d paid call at most"
+msgid_plural "%d paid calls at most"
+msgstr[0] "najwyżej %d płatne wywołanie"
+msgstr[1] "najwyżej %d płatne wywołania"
+msgstr[2] "najwyżej %d płatnych wywołań"
+
+msgid "%1$d paid call at most (%2$s USD)"
+msgid_plural "%1$d paid calls at most (%2$s USD)"
+msgstr[0] "Najwyżej %1$d płatne wywołanie (%2$s USD)"
+msgstr[1] "Najwyżej %1$d płatne wywołania (%2$s USD)"
+msgstr[2] "Najwyżej %1$d płatnych wywołań (%2$s USD)"
+
+msgid "%d paid call"
+msgid_plural "%d paid calls"
+msgstr[0] "%d płatne wywołanie"
+msgstr[1] "%d płatne wywołania"
+msgstr[2] "%d płatnych wywołań"

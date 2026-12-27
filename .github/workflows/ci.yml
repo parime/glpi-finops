@@ -22,6 +22,13 @@ permissions:
   contents: read
 
 jobs:
+  # PR de documentation seule (liste blanche commune @documentation de glpi-plugin-security : README
+  # et .md de la racine, docs/, captures, fragments de CHANGELOG, fiche du catalogue) : les jobs
+  # lourds ne tournent pas ; un job à matrice exigé sous son nom développé passe en vert sans rien
+  # lancer. Push, nuit, lancement manuel, publication, tout autre fichier : tout tourne.
+  changes:
+    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.15.6
+
   generate-ci-matrix:
     name: "Matrice de la CI officielle GLPI"
     uses: "glpi-project/plugin-ci-workflows/.github/workflows/generate-ci-matrix.yml@v1"
@@ -32,7 +39,8 @@ jobs:
   # en-têtes de licence, installation, PHPUnit (phpunit.xml), propreté de la désinstallation.
   ci:
     name: "GLPI ${{ matrix.glpi-version }} - php:${{ matrix.php-version }} - ${{ matrix.db-image }}"
-    needs: "generate-ci-matrix"
+    needs: [generate-ci-matrix, changes]
+    if: ${{ !cancelled() && needs.generate-ci-matrix.result == 'success' && needs.changes.outputs.heavy != 'false' }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.generate-ci-matrix.outputs.matrix) }}
@@ -53,6 +61,10 @@ jobs:
   glpi12:
     name: "${{ matrix.glpi == '12' && 'GLPI 12 : installation, PHPUnit et PHPStan' || 'GLPI 11 : couverture' }}"
     runs-on: ubuntu-latest
+    # Nom développé exigé par la protection de branche : pas de saut au niveau du job (le contrôle
+    # sauté garderait le nom « ${{ matrix... }} »), chaque étape porte la condition.
+    needs: changes
+    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
@@ -62,13 +74,16 @@ jobs:
           - glpi: "11"
             image: glpi/glpi:11.0.12
     env:
+      HEAVY: ${{ needs.changes.outputs.heavy }}
       GLPI_MAJOR: ${{ matrix.glpi }}
       GLPI_IMAGE: ${{ matrix.image }}
     steps:
       - name: "Checkout"
+        if: env.HEAVY != 'false'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
 
       - name: "Dépendances de développement (sur le runner)"
+        if: env.HEAVY != 'false'
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2 (SHA pinned)
         with:
           php-version: "8.3"
@@ -76,9 +91,11 @@ jobs:
           tools: composer
 
       - name: "Installe les dépendances"
+        if: env.HEAVY != 'false'
         run: composer install --no-interaction --no-progress --prefer-dist
 
       - name: "Démarre MariaDB et GLPI ${{ matrix.glpi }}"
+        if: env.HEAVY != 'false'
         run: |
           docker network create finops-glpi
           docker run -d --name mariadb --network finops-glpi \
@@ -98,6 +115,7 @@ jobs:
           exit 1
 
       - name: "Installe, active, désinstalle puis réinstalle le plugin (sans dépendances de dev)"
+        if: env.HEAVY != 'false'
         run: |
           docker exec glpi mkdir -p /var/www/glpi/plugins/finops
           tar cf - setup.php hook.php src front templates locales | \
@@ -115,11 +133,13 @@ jobs:
       # secondes, chaîne de compilation présente dans l'image). Root : www-data ne peut pas écrire
       # dans le dossier des extensions PHP. Activé seulement pour PHPUnit (php -d extension=pcov.so).
       - name: "Installe pcov (couverture de code)"
+        if: env.HEAVY != 'false'
         run: docker exec -u root glpi sh -c 'pecl install pcov </dev/null'
 
       # Dépendances de dev APRÈS les commandes console : leur symfony/console entrerait en conflit
       # avec celui de GLPI 12.
       - name: "PHPUnit (avec couverture) et PHPStan (GLPI 12 seulement)"
+        if: env.HEAVY != 'false'
         run: |
           tar cf - vendor tests phpunit.xml phpstan.neon phpstan.glpi12.neon .phpstan-bootstrap.php composer.json | \
             docker cp - glpi:/var/www/glpi/plugins/finops
@@ -137,7 +157,7 @@ jobs:
       # Matrice d'accès et test XSS de bout en bout (vraies requêtes HTTP, vraie session) :
       # tests/security/ (fragments par fonctionnalité dans tests/security/*.d/).
       - name: "Matrice de contrôle d'accès (profils limités à une entité, puis super-admin)"
-        if: matrix.glpi == '12'
+        if: ${{ matrix.glpi == '12' && env.HEAVY != 'false' }}
         run: |
           docker exec -u root glpi sh -c 'chown -R www-data:www-data /var/glpi/files 2>/dev/null || true'
           setup() { docker exec -u www-data glpi php /var/www/glpi/plugins/finops/tests/security/setup.php "$@" | tail -1; }
@@ -152,7 +172,7 @@ jobs:
           bash tests/security/access-matrix.sh http://localhost:8080 admin glpi glpi "$ids"
 
       - name: "Test XSS (charge piégée dans chaque champ texte libre)"
-        if: matrix.glpi == '12'
+        if: ${{ matrix.glpi == '12' && env.HEAVY != 'false' }}
         run: |
           setup() { docker exec -u www-data glpi php /var/www/glpi/plugins/finops/tests/security/setup.php "$@" | tail -1; }
           ids=$(setup)
@@ -160,11 +180,11 @@ jobs:
           bash tests/security/xss-check.sh http://localhost:8080 "$ids" "$xss"
 
       - name: "Récupère le rapport de couverture (clover)"
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && env.HEAVY != 'false' }}
         run: docker cp glpi:/tmp/finops-clover.xml coverage-clover.xml || echo "::warning::rapport de couverture absent"
 
       - name: "Publie le rapport de couverture pour SonarQube Cloud"
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && env.HEAVY != 'false' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 (SHA pinned)
         with:
           name: coverage-integration-glpi${{ matrix.glpi }}
@@ -178,6 +198,8 @@ jobs:
 
   php-compat:
     name: "Chargement des classes : PHP 8.2-8.5 x GLPI 11/12"
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.heavy != 'false' }}
     # Les installations réelles tournent sur le seul PHP de l'image GLPI : ce job charge chaque classe
     # héritant d'une classe Compat/Base sous chaque PHP supporté par chaque version de GLPI.
     runs-on: ubuntu-latest
@@ -207,6 +229,8 @@ jobs:
 
   locales:
     name: "Traductions complètes"
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.heavy != 'false' }}
     runs-on: ubuntu-latest
     steps:
       - name: "Checkout"
@@ -304,8 +328,17 @@ jobs:
   quality-gate:
     name: "Quality Gate"
     runs-on: ubuntu-latest
-    needs: [ci, glpi12, php-compat, locales, repo-hygiene]
+    # always() : sans lui, un job attendu en échec fait sauter ce job exigé, et GitHub compte ce
+    # « skipped » comme réussi. Un job sauté parce que la PR ne touche que la documentation est accepté.
+    needs: [changes, generate-ci-matrix, ci, glpi12, php-compat, locales, repo-hygiene]
+    if: ${{ always() }}
     steps:
+      - name: "Aucun job attendu en échec ou annulé (sautés : documentation seule)"
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Résultats : $RESULTS"
+          case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1 ;; esac
       - name: "Tous les contrôles sont passés"
         run: echo "OK"
 
@@ -319,7 +352,7 @@ jobs:
     if: ${{ !cancelled() && github.event_name != 'schedule' }}
     # Commit de fusion de parime/glpi-plugin-security#63, à remplacer par l'étiquette v1.14.0 une
     # fois publiée.
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.4
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.6
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:

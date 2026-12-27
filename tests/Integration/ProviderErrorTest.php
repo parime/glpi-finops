@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Tests\Integration;
 
+use GlpiPlugin\Finops\Aws\AwsException;
 use GlpiPlugin\Finops\Compat\Http;
 use GlpiPlugin\Finops\Ovh\OvhException;
 use GlpiPlugin\Finops\Sangfor\ScpException;
@@ -38,11 +39,15 @@ final class ProviderErrorTest extends TestCase
      */
     public static function exceptions(): array
     {
-        return ['Sangfor SCP' => [ScpException::class], 'OVHcloud' => [OvhException::class]];
+        return [
+            'Sangfor SCP' => [ScpException::class],
+            'OVHcloud'    => [OvhException::class],
+            'AWS'         => [AwsException::class],
+        ];
     }
 
     /**
-     * @param class-string<ScpException|OvhException> $class
+     * @param class-string<ScpException|OvhException|AwsException> $class
      * @return list<string>
      */
     private static function reasons(string $class): array
@@ -58,12 +63,12 @@ final class ProviderErrorTest extends TestCase
     }
 
     /**
-     * @param class-string<ScpException|OvhException> $class
+     * @param class-string<ScpException|OvhException|AwsException> $class
      */
     #[DataProvider('exceptions')]
     public function testEachReasonHasItsOwnLabelWithoutTheDetail(string $class): void
     {
-        $detail = 'user=finops-demo password=Demo#2026 body=<b>secret</b>';
+        $detail = 'user=finops-demo password=Demo#2026 body=<b>secret-7f3a</b>';
         $labels = [];
         foreach (self::reasons($class) as $reason) {
             $error = new $class($reason, $detail);
@@ -71,7 +76,7 @@ final class ProviderErrorTest extends TestCase
             $this->assertSame($reason . ': ' . $detail, $error->getMessage());
             $label = $error->label();
             $this->assertNotSame('', trim($label), $reason);
-            foreach (['finops-demo', 'Demo#2026', 'secret', $reason . ':'] as $leak) {
+            foreach (['finops-demo', 'Demo#2026', 'secret-7f3a', $reason . ':'] as $leak) {
                 $this->assertStringNotContainsString($leak, $label, $reason);
             }
             $labels[$reason] = $label;

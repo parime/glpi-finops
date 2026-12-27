@@ -44,6 +44,7 @@ parameters:
             # seulement après method_exists(), toujours vrai face au cœur GLPI 11 de l'analyse.
             identifier: function.alreadyNarrowedType
             paths:
+                - src/Aws/GuzzleCeTransport.php
                 - src/Compat/Http.php
                 - src/Ovh/GuzzleTransport.php
                 - src/Sangfor/GuzzleScpTransport.php

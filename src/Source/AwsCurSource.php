@@ -24,7 +24,7 @@ use GlpiPlugin\Finops\Import\CsvCostParser;
 /**
  * Export AWS Cost and Usage Report (CUR historique ou CUR 2.0) déposé en CSV, éventuellement
  * compressé en gzip : reconnu à ses colonnes par CsvCostParser et lu d'après la documentation
- * d'AWS (voir Import\AwsCurFormat). Issue #3 ; l'API Cost Explorer viendra plus tard.
+ * d'AWS (voir Import\AwsCurFormat). Issue #3 ; l'API Cost Explorer : AwsCostExplorerSource.
  */
 final class AwsCurSource implements CostSource
 {

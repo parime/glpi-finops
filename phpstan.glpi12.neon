@@ -12,6 +12,7 @@ parameters:
           path: src/Compat/Http.php
         - message: '#Toolbox::isUrlSafe\(\)#'
           paths:
+              - src/Aws/GuzzleCeTransport.php
               - src/Compat/Http.php
               - src/Ovh/GuzzleTransport.php
               - src/Sangfor/GuzzleScpTransport.php

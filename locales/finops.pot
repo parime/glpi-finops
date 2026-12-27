@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 18:36+0000\n"
+"POT-Creation-Date: 2026-12-24 23:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1960,12 +1960,6 @@ msgstr ""
 msgid "Planned"
 msgstr ""
 
-#: templates/config.html.twig
-msgid ""
-"AWS, Azure, Google Cloud, Proxmox, Hyper-V and VMware are planned: see the "
-"roadmap issues of the project."
-msgstr ""
-
 #: templates/config.html.twig src/ConfigPage.php:53
 msgid "About"
 msgstr ""
@@ -3442,3 +3436,302 @@ msgstr ""
 #: src/UnderusedTicket.php:270
 msgid "FinOps optimization"
 msgstr ""
+
+#: front/aws.php front/aws.php
+msgid "AWS account saved."
+msgstr ""
+
+#: front/aws.php
+msgid "AWS account deleted; the costs already read are kept."
+msgstr ""
+
+#: front/aws.php
+msgid ""
+"Connection to AWS Cost Explorer works: the access key may read the costs."
+msgstr ""
+
+#: front/aws.php
+#, php-format
+msgid "Connection to AWS Cost Explorer failed: %s"
+msgstr ""
+
+#: front/aws.php
+msgid ""
+"AWS read: nothing new to ask for, no call made. The days of the current "
+"month are read once AWS marks them final."
+msgstr ""
+
+#: front/aws.php
+#, php-format
+msgid "AWS read failed, the costs already read are kept: %s"
+msgstr ""
+
+#: src/Aws/AwsException.php
+msgid "AWS cannot be reached (network, proxy or firewall)."
+msgstr ""
+
+#: src/Aws/AwsException.php
+msgid ""
+"AWS refused the access key: check the access key ID and the secret access "
+"key, and that the key is active."
+msgstr ""
+
+#: src/Aws/AwsException.php
+msgid ""
+"AWS recognised the access key, but its IAM user may not read the costs: "
+"allow the ce:GetCostAndUsage action."
+msgstr ""
+
+#: src/Aws/AwsException.php
+msgid ""
+"Cost Explorer has no data for this AWS account yet: check that Cost Explorer "
+"is enabled in the AWS Billing and Cost Management console."
+msgstr ""
+
+#: src/Aws/AwsException.php
+msgid "AWS limits the number of calls: try again in a few minutes."
+msgstr ""
+
+#: src/Aws/AwsException.php
+msgid "AWS Cost Explorer is unavailable: try again later."
+msgstr ""
+
+#: src/Aws/AwsException.php
+msgid ""
+"More pages than the number of calls allowed for one read: reduce the number "
+"of months or allow more calls."
+msgstr ""
+
+#: src/Aws/AwsException.php
+msgid "The access key of this AWS account is incomplete."
+msgstr ""
+
+#: src/Aws/AwsException.php
+msgid "AWS sent an unexpected answer."
+msgstr ""
+
+#: src/AwsAccount.php
+msgid "AWS account"
+msgid_plural "AWS accounts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/AwsAccount.php
+msgid "The access key ID and the secret access key are required."
+msgstr ""
+
+#: src/AwsAccount.php
+msgid "An access key ID has 16 to 128 letters, digits or underscores."
+msgstr ""
+
+#: src/AwsAccount.php
+msgid "A secret access key has at least 16 characters, without spaces."
+msgstr ""
+
+#: src/AwsAccount.php
+msgid ""
+"Reads the AWS costs (Cost Explorer, paid calls) of the accounts marked for it"
+msgstr ""
+
+#: src/Source/AwsCostExplorerSource.php
+msgid "AWS Cost Explorer"
+msgstr ""
+
+#: src/Source/AwsCostExplorerSource.php
+msgid ""
+"Daily unblended costs per AWS account and service, read from the Cost "
+"Explorer API (each call is billed 0.01 USD by AWS)."
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "AWS accounts (Cost Explorer)"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid ""
+"AWS bills 0.01 USD for each call to the Cost Explorer API, page of results "
+"included. A read asks only for the days not read yet, and stops at the "
+"number of calls set for the account. \"Test the connection\" makes one call."
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid ""
+"AWS bills each call (one call per page of results) 0.01 USD. A read that "
+"would need more calls stops without importing anything."
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Access key ID"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Add an AWS account"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Delete this AWS account? The costs already read are kept."
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Each call is billed by AWS"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid ""
+"In the AWS IAM console, create a user for GLPI only, attach to it a policy "
+"that allows nothing but reading the costs, then create an access key for it. "
+"The plugin never changes anything at AWS. The keys are encrypted by GLPI and "
+"never shown again."
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "One paid call (0.01 USD)"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+#, php-format
+msgid ""
+"Optional. The scheduled task \"%s\" is disabled when the plugin is "
+"installed: enable it in Setup > Automatic actions. It calls AWS only when a "
+"new month may be final."
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Paid calls per read, at most"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Read by the scheduled task"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Scheduled read"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Secret access key"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Test the connection"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid ""
+"The current month and the previous ones. Days already read are never asked "
+"for again, so they cost nothing more."
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid "Which access key?"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+msgid ""
+"With the management account of an AWS organisation, the costs of all member "
+"accounts are read."
+msgstr ""
+
+#: templates/_aws_read.html.twig
+msgid ""
+"AWS bills 0.01 USD for each call (one call per page of results). \"Read "
+"now\" asks only for the days not read yet."
+msgstr ""
+
+#: templates/_aws_read.html.twig
+#, php-format
+msgid "Final days before %s"
+msgstr ""
+
+#: templates/_aws_read.html.twig
+msgid "Manage the AWS accounts"
+msgstr ""
+
+#: templates/_aws_read.html.twig
+msgid "No AWS account yet."
+msgstr ""
+
+#: templates/_aws_read.html.twig
+msgid "Nothing yet"
+msgstr ""
+
+#: templates/_aws_read.html.twig
+msgid "Read from AWS Cost Explorer"
+msgstr ""
+
+#: templates/_aws_read.html.twig
+msgid "Read up to"
+msgstr ""
+
+#: templates/_aws_read.html.twig
+msgid ""
+"Reads the daily unblended costs per AWS account and service, in read-only "
+"mode (without the detail per resource of the AWS cost file). Only the days "
+"that AWS marks final are imported; a month already imported from a cost file "
+"of the same AWS account is left out. A failed read writes nothing: the costs "
+"already read stay as they are."
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Google Cloud, Proxmox, Hyper-V and VMware are planned: see the roadmap "
+"issues of the project."
+msgstr ""
+
+#: src/AwsAccount.php
+#, php-format
+msgid "AWS read: %1$d new lines, %2$d already known."
+msgstr ""
+
+#: src/AwsAccount.php
+#, php-format
+msgid "%d paid call made."
+msgid_plural "%d paid calls made."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/AwsAccount.php
+#, php-format
+msgid ""
+"%d line left out: its month is already imported from a cost file for the "
+"same AWS account."
+msgid_plural ""
+"%d lines left out: their month is already imported from a cost file for the "
+"same AWS account."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/AwsAccount.php
+#, php-format
+msgid "%d day still estimated by AWS will be read later."
+msgid_plural "%d days still estimated by AWS will be read later."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_aws_accounts.html.twig
+#, php-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_aws_accounts.html.twig
+#, php-format
+msgid "%d paid call at most"
+msgid_plural "%d paid calls at most"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_aws_read.html.twig
+#, php-format
+msgid "%1$d paid call at most (%2$s USD)"
+msgid_plural "%1$d paid calls at most (%2$s USD)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_aws_read.html.twig
+#, php-format
+msgid "%d paid call"
+msgid_plural "%d paid calls"
+msgstr[0] ""
+msgstr[1] ""
