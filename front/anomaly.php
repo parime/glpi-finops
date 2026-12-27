@@ -23,8 +23,7 @@ use GlpiPlugin\Finops\Menu;
 
 // Anomalies de coût (issue #18), Gestion > FinOps > Anomalies. Lecture : droit READ du plugin,
 // anomalies des entités de la session seulement ; « Détecter maintenant » : droit UPDATE du plugin,
-// recalcul limité aux entités de la session. Jeton CSRF vérifié par GLPI sur chaque POST
-// (csrf_compliant).
+// recalcul limité aux entités de la session. CSRF contrôlé par GLPI sur chaque POST.
 Session::checkRight(Menu::RIGHTNAME, READ);
 
 $pageUrl = Menu::url(Menu::TAB_ANOMALIES);

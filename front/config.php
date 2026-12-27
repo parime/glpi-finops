@@ -34,7 +34,8 @@ use GlpiPlugin\Finops\Source\SourceRegistry;
 Session::checkRight('config', UPDATE);
 
 if (isset($_POST['update'])) {
-    // Jeton CSRF vérifié par GLPI (csrf_compliant) ; valeurs validées et bornées par Config::save().
+    // CSRF contrôlé par GLPI avant cette page : jeton _glpi_csrf_token sous GLPI 11, en-têtes
+    // Origin et Sec-Fetch-Site sous GLPI 12. Valeurs validées et bornées par Config::save().
     Config::save($_POST);
     Session::addMessageAfterRedirect(htmlescape(__('Settings saved.', 'finops')), false, INFO);
     Html::redirect(ConfigPage::url());

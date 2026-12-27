@@ -26,7 +26,7 @@ use GlpiPlugin\Finops\Menu;
 // Budgets et alertes de surcoût (issue #9), Gestion > FinOps > Budgets. Lecture : droit READ du
 // plugin ; créer et modifier un budget : droit UPDATE et entité du budget ; supprimer : droit PURGE ;
 // créer le ticket proposé pour un budget en dépassement : lecture du budget et droit de créer un ticket.
-// Jeton CSRF vérifié par GLPI sur chaque POST (csrf_compliant).
+// CSRF contrôlé par GLPI sur chaque POST (jeton sous GLPI 11, en-têtes Origin et Sec-Fetch-Site sous GLPI 12).
 Session::checkRight(Menu::RIGHTNAME, READ);
 
 $pageUrl = Menu::url(Menu::TAB_BUDGETS);

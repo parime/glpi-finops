@@ -38,9 +38,6 @@ function plugin_init_finops(): void
 {
     global $PLUGIN_HOOKS;
 
-    // Clé littérale : GLPI 12 a supprimé la constante Hooks::CSRF_COMPLIANT (la clé reste la même).
-    $PLUGIN_HOOKS['csrf_compliant']['finops'] = true;
-
     // Version majeure de GLPI non vérifiée : rien n'est déclaré (les classes pourraient ne pas
     // se charger). Comparaison de version et non isPluginActive() : cette fonction sert aussi
     // pendant l'installation, avant l'activation.

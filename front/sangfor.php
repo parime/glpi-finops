@@ -27,7 +27,7 @@ use GlpiPlugin\Finops\SangforAccount;
 // - lecture sur clic depuis la page d'import (droit d'import du plugin et entité) ;
 // - inventaire (GET ?id=) : droit de lecture du plugin et entité ; rattacher une VM à un ordinateur :
 //   droit de modifier les ressources et de lire l'ordinateur (Resource::link).
-// Jeton CSRF vérifié par GLPI sur chaque POST (csrf_compliant).
+// CSRF contrôlé par GLPI sur chaque POST (jeton sous GLPI 11, en-têtes Origin et Sec-Fetch-Site sous GLPI 12).
 Session::checkLoginUser();
 
 $account = new SangforAccount();

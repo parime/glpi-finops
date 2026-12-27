@@ -30,8 +30,8 @@ use GlpiPlugin\Finops\OvhAccount;
 use GlpiPlugin\Finops\SangforAccount;
 
 // Import d'un fichier de coûts (Gestion > FinOps > Import) : dépôt, aperçu, confirmation, journal.
-// Droit d'import du plugin (CREATE) ; supprimer un import exige PURGE. Jeton CSRF vérifié par GLPI
-// sur chaque POST (csrf_compliant).
+// Droit d'import du plugin (CREATE) ; supprimer un import exige PURGE. CSRF contrôlé par GLPI
+// sur chaque POST (jeton sous GLPI 11, en-têtes Origin et Sec-Fetch-Site sous GLPI 12).
 Session::checkRight(Menu::RIGHTNAME, CREATE);
 
 $pageUrl = Menu::url(Menu::TAB_IMPORT);

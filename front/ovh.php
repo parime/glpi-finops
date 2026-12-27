@@ -22,7 +22,7 @@ use GlpiPlugin\Finops\OvhAccount;
 // Comptes OVHcloud (issue #26), formulaires seulement : ajout, modification et suppression depuis
 // l'onglet « Sources de coûts » de la configuration (droit de configuration de GLPI et entité du
 // compte) ; lecture des coûts depuis la page d'import (droit d'import du plugin et entité du compte).
-// Jeton CSRF vérifié par GLPI sur chaque POST (csrf_compliant).
+// CSRF contrôlé par GLPI sur chaque POST (jeton sous GLPI 11, en-têtes Origin et Sec-Fetch-Site sous GLPI 12).
 Session::checkLoginUser();
 
 $account = new OvhAccount();
