@@ -141,7 +141,10 @@ final class MenuAndProfileTest extends TestCase
             array_map(static fn (string $tab): string => ConfigPage::url($tab), ConfigPage::TABS),
             array_column($tabs, 'url')
         );
-        $this->assertSame([false, true, false], array_column($tabs, 'active'));
+        $this->assertSame(
+            array_map(static fn (string $tab): bool => $tab === ConfigPage::TAB_SOURCES, ConfigPage::TABS),
+            array_column($tabs, 'active')
+        );
     }
 
     public function testProfileTabNeedsTheProfileAndPluginRights(): void

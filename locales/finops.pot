@@ -4553,3 +4553,184 @@ msgstr ""
 #: src/UnderusedTicket.php:270
 msgid "FinOps optimization"
 msgstr ""
+
+#: front/config.php
+msgid "Unknown action."
+msgstr ""
+
+#: src/ConfigPage.php templates/_setup_wizard.html.twig
+msgid "Setup assistant"
+msgstr ""
+
+#: src/SetupWizard.php
+msgid "Setup > Plugins > FinOps"
+msgstr ""
+
+#: src/SetupWizard.php
+msgid "Management > FinOps"
+msgstr ""
+
+#: src/SetupWizard.php
+msgid "Connect at least one cost source"
+msgstr ""
+
+#: src/SetupWizard.php
+msgid ""
+"Without a cost source, every FinOps page stays empty. Add an AWS account, an "
+"Azure subscription, an OVHcloud account or a Sangfor platform (read only), "
+"or import a CSV cost file from Management > FinOps > Import."
+msgstr ""
+
+#: src/SetupWizard.php
+msgid "Check the default currency"
+msgstr ""
+
+#: src/SetupWizard.php
+msgid ""
+"Used when a cost line gives no currency, and for the budgets. The euro is "
+"used until the settings are saved once: check it, change it if needed, then "
+"save."
+msgstr ""
+
+#: src/SetupWizard.php
+msgid "Create a first budget"
+msgstr ""
+
+#: src/SetupWizard.php
+msgid ""
+"A budget follows the costs of an entity, a provider, an account or a cost "
+"center over a month, a quarter or a year, and raises an alert at its "
+"thresholds."
+msgstr ""
+
+#: src/SetupWizard.php
+msgid "Define the chargeback rules"
+msgstr ""
+
+#: src/SetupWizard.php
+msgid ""
+"A chargeback rule sends the costs of a tag, an account or a provider to an "
+"entity or a cost center, and spreads the shared costs. It feeds the showback "
+"and the accounting export."
+msgstr ""
+
+#: src/SetupWizard.php
+msgid "Follow the time credits of the contracts"
+msgstr ""
+
+#: src/SetupWizard.php
+msgid ""
+"Optional: a time credit counts the hours spent on the tickets of a GLPI "
+"contract against the hours bought, and warns before they run out."
+msgstr ""
+
+#: src/SetupWizard.php
+msgid "Check the automatic actions"
+msgstr ""
+
+#: src/SetupWizard.php
+msgid ""
+"The budget alerts and the cost anomalies are computed by GLPI automatic "
+"actions: they must be enabled and GLPI must run them (cron). The scheduled "
+"reads of AWS and Azure stay disabled until you turn them on."
+msgstr ""
+
+#: src/SetupWizard.php
+msgid "Setup > Automatic actions"
+msgstr ""
+
+#: src/SetupWizard.php
+msgid "Give the FinOps rights to the profiles"
+msgstr ""
+
+#: src/SetupWizard.php
+msgid ""
+"At installation, only the profiles that can change the GLPI configuration "
+"get the FinOps rights. Open the FinOps tab of each profile that reads the "
+"costs or manages the budgets."
+msgstr ""
+
+#: src/SetupWizard.php
+msgid "Administration > Profiles > (profile) > FinOps"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig templates/_setup_wizard_summary.html.twig
+#, php-format
+msgid "%1$d of %2$d steps done"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Assistant finished"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Do not skip"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Done"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid ""
+"Each step shows whether a setting needed by the plugin is done. Open the "
+"steps marked \"To do\", set them, then come back here. Skip what does not "
+"apply to you, then finish. The assistant changes no setting by itself."
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Finish"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "No step to show with your profile."
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Open the setting"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Optional"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Reopen the assistant"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Skip"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Skip the assistant"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Skipped"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "To do"
+msgstr ""
+
+#: templates/_setup_wizard_summary.html.twig
+msgid "Back to the setup assistant"
+msgstr ""
+
+#: templates/_setup_wizard_summary.html.twig
+msgid "Open the setup assistant"
+msgstr ""
+
+#: templates/_setup_wizard_summary.html.twig
+msgid "Setup assistant finished"
+msgstr ""
+
+#: templates/_setup_wizard_summary.html.twig
+#, php-format
+msgid "Setup assistant: %1$d step(s) to do"
+msgstr ""
+
+#: templates/_setup_wizard_summary.html.twig
+msgid "Setup assistant: nothing essential left to do"
+msgstr ""

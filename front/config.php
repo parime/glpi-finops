@@ -27,6 +27,7 @@ use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OvhAccount;
 use GlpiPlugin\Finops\PluginVersion;
 use GlpiPlugin\Finops\SangforAccount;
+use GlpiPlugin\Finops\SetupWizard;
 use GlpiPlugin\Finops\Source\SourceRegistry;
 
 // Page de configuration du plugin (Configuration > Plugins > FinOps) : le seul endroit où le plugin
@@ -41,7 +42,33 @@ if (isset($_POST['update'])) {
     Html::redirect(ConfigPage::url());
 }
 
+// Assistant de première configuration (issue #128) : il ne garde que son propre état (étapes
+// passées, assistant terminé), jamais un réglage du plugin.
+$wizard = SetupWizard::forPlugin();
+if (isset($_POST['wizard_action'])) {
+    // Jeton CSRF vérifié par GLPI (csrf_compliant) ; action et étape validées par handle().
+    $action = (string) $_POST['wizard_action'];
+    try {
+        $wizard->handle($action, (string) ($_POST['step'] ?? ''));
+    } catch (InvalidArgumentException) {
+        Session::addMessageAfterRedirect(htmlescape(__('Unknown action.', 'finops')), false, ERROR);
+        Html::redirect(ConfigPage::url(ConfigPage::TAB_SETUP));
+    }
+    // « Passer l'assistant » et « Terminer » ramènent aux réglages, qui gardent un bouton pour le
+    // rouvrir ; les autres actions restent dans l'assistant.
+    Html::redirect(ConfigPage::url($action === 'finish' ? ConfigPage::TAB_GENERAL : ConfigPage::TAB_SETUP));
+}
+
 $tab = ConfigPage::tab((string) ($_GET['tab'] ?? ''));
+// À la première visite de la page dans la session, l'assistant s'affiche à la place de l'onglet
+// Général tant qu'une étape reste à faire (jamais après « Passer l'assistant » ou « Terminer »).
+// Un onglet demandé explicitement (lien, retour depuis l'assistant) n'est jamais remplacé.
+if ($tab === ConfigPage::TAB_SETUP) {
+    $_SESSION[SetupWizard::SESSION_OPENED] = true;
+} elseif (!isset($_GET['tab']) && $wizard->shouldOpenAutomatically($_SESSION)) {
+    $tab = ConfigPage::TAB_SETUP;
+}
+$wizardSteps = $wizard->steps();
 $values = Config::load();
 // Encadré « Version du plugin » (charte section 9 bis), onglet Général seulement : pas d'appel à
 // GitHub depuis les autres onglets.
@@ -83,5 +110,14 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'sangfor_accounts' => $tab === ConfigPage::TAB_SOURCES ? SangforAccount::listing() : [],
     'sangfor_action'   => Menu::url('sangfor'),
     'currency'         => Config::defaultCurrency(),
+    // Assistant de première configuration (issue #128) : étapes dans son onglet, avancement en tête
+    // de l'onglet Général, bouton de retour quand l'onglet a été ouvert depuis une étape.
+    'wizard' => [
+        'steps'       => $tab === ConfigPage::TAB_SETUP ? $wizardSteps : [],
+        'progress'    => $wizard->progress($wizardSteps),
+        'finished'    => $wizard->isFinished(),
+        'from_wizard' => isset($_GET['wizard']),
+        'url'         => ConfigPage::url(ConfigPage::TAB_SETUP),
+    ],
 ]);
 Html::footer();

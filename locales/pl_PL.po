@@ -3047,3 +3047,122 @@ msgid_plural "Time credits"
 msgstr[0] "Pakiet godzin"
 msgstr[1] "Pakiety godzin"
 msgstr[2] "Pakiety godzin"
+
+msgid "Unknown action."
+msgstr "Nieznana akcja."
+
+msgid "Setup assistant"
+msgstr "Kreator konfiguracji"
+
+msgid "Setup > Plugins > FinOps"
+msgstr "Konfiguracja > Wtyczki > FinOps"
+
+msgid "Management > FinOps"
+msgstr "Zarządzanie > FinOps"
+
+msgid "Connect at least one cost source"
+msgstr "Podłącz co najmniej jedno źródło kosztów"
+
+msgid "Without a cost source, every FinOps page stays empty. Add an AWS account, an Azure subscription, an OVHcloud account or a Sangfor platform (read only), or import a CSV cost file from Management > FinOps > Import."
+msgstr "Bez źródła kosztów wszystkie strony FinOps pozostają puste. Dodaj konto AWS, subskrypcję Azure, konto OVHcloud lub platformę Sangfor (tylko odczyt) albo zaimportuj plik kosztów CSV w Zarządzanie > FinOps > Import."
+
+msgid "Check the default currency"
+msgstr "Sprawdź walutę domyślną"
+
+msgid "Used when a cost line gives no currency, and for the budgets. The euro is used until the settings are saved once: check it, change it if needed, then save."
+msgstr "Używana, gdy wiersz kosztu nie podaje waluty, oraz dla budżetów. Do pierwszego zapisania ustawień używane jest euro: sprawdź ją, zmień w razie potrzeby i zapisz."
+
+msgid "Create a first budget"
+msgstr "Utwórz pierwszy budżet"
+
+msgid "A budget follows the costs of an entity, a provider, an account or a cost center over a month, a quarter or a year, and raises an alert at its thresholds."
+msgstr "Budżet śledzi koszty jednostki, dostawcy, konta lub centrum kosztów w miesiącu, kwartale lub roku i zgłasza alert po osiągnięciu progów."
+
+msgid "Define the chargeback rules"
+msgstr "Zdefiniuj reguły refakturowania"
+
+msgid "A chargeback rule sends the costs of a tag, an account or a provider to an entity or a cost center, and spreads the shared costs. It feeds the showback and the accounting export."
+msgstr "Reguła refakturowania przypisuje koszty tagu, konta lub dostawcy do jednostki lub centrum kosztów i rozdziela koszty wspólne. Zasila showback i eksport księgowy."
+
+msgid "Follow the time credits of the contracts"
+msgstr "Śledź pakiety godzin umów"
+
+msgid "Optional: a time credit counts the hours spent on the tickets of a GLPI contract against the hours bought, and warns before they run out."
+msgstr "Opcjonalnie: pakiet godzin odlicza godziny poświęcone na zgłoszenia umowy GLPI od godzin zakupionych i ostrzega, zanim się wyczerpią."
+
+msgid "Check the automatic actions"
+msgstr "Sprawdź akcje automatyczne"
+
+msgid "The budget alerts and the cost anomalies are computed by GLPI automatic actions: they must be enabled and GLPI must run them (cron). The scheduled reads of AWS and Azure stay disabled until you turn them on."
+msgstr "Alerty budżetowe i anomalie kosztów są obliczane przez akcje automatyczne GLPI: muszą być włączone, a GLPI musi je uruchamiać (cron). Zaplanowane odczyty AWS i Azure pozostają wyłączone, dopóki ich nie włączysz."
+
+msgid "Setup > Automatic actions"
+msgstr "Konfiguracja > Akcje automatyczne"
+
+msgid "Give the FinOps rights to the profiles"
+msgstr "Nadaj profilom uprawnienia FinOps"
+
+msgid "At installation, only the profiles that can change the GLPI configuration get the FinOps rights. Open the FinOps tab of each profile that reads the costs or manages the budgets."
+msgstr "Podczas instalacji uprawnienia FinOps otrzymują tylko profile, które mogą zmieniać konfigurację GLPI. Otwórz kartę FinOps każdego profilu, który przegląda koszty lub zarządza budżetami."
+
+msgid "Administration > Profiles > (profile) > FinOps"
+msgstr "Administracja > Profile > (profil) > FinOps"
+
+#, php-format
+msgid "%1$d of %2$d steps done"
+msgstr "Wykonano kroków: %1$d z %2$d"
+
+msgid "Assistant finished"
+msgstr "Kreator zakończony"
+
+msgid "Do not skip"
+msgstr "Nie pomijaj"
+
+msgid "Done"
+msgstr "Zrobione"
+
+msgid "Each step shows whether a setting needed by the plugin is done. Open the steps marked \"To do\", set them, then come back here. Skip what does not apply to you, then finish. The assistant changes no setting by itself."
+msgstr "Każdy krok pokazuje, czy ustawienie potrzebne wtyczce jest zrobione. Otwórz kroki oznaczone „Do zrobienia”, ustaw je i wróć tutaj. Pomiń to, co Cię nie dotyczy, a potem zakończ. Kreator sam niczego nie zmienia."
+
+msgid "Finish"
+msgstr "Zakończ"
+
+msgid "No step to show with your profile."
+msgstr "Brak kroków do wyświetlenia dla Twojego profilu."
+
+msgid "Open the setting"
+msgstr "Otwórz ustawienie"
+
+msgid "Optional"
+msgstr "Opcjonalne"
+
+msgid "Reopen the assistant"
+msgstr "Otwórz ponownie kreator"
+
+msgid "Skip"
+msgstr "Pomiń"
+
+msgid "Skip the assistant"
+msgstr "Pomiń kreator"
+
+msgid "Skipped"
+msgstr "Pominięty"
+
+msgid "To do"
+msgstr "Do zrobienia"
+
+msgid "Back to the setup assistant"
+msgstr "Wróć do kreatora konfiguracji"
+
+msgid "Open the setup assistant"
+msgstr "Otwórz kreator konfiguracji"
+
+msgid "Setup assistant finished"
+msgstr "Kreator konfiguracji zakończony"
+
+#, php-format
+msgid "Setup assistant: %1$d step(s) to do"
+msgstr "Kreator konfiguracji: kroki do zrobienia: %1$d"
+
+msgid "Setup assistant: nothing essential left to do"
+msgstr "Kreator konfiguracji: nic niezbędnego do zrobienia"

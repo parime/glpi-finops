@@ -3014,3 +3014,122 @@ msgid "Time credit"
 msgid_plural "Time credits"
 msgstr[0] "Time credit"
 msgstr[1] "Time credits"
+
+msgid "Unknown action."
+msgstr "Unknown action."
+
+msgid "Setup assistant"
+msgstr "Setup assistant"
+
+msgid "Setup > Plugins > FinOps"
+msgstr "Setup > Plugins > FinOps"
+
+msgid "Management > FinOps"
+msgstr "Management > FinOps"
+
+msgid "Connect at least one cost source"
+msgstr "Connect at least one cost source"
+
+msgid "Without a cost source, every FinOps page stays empty. Add an AWS account, an Azure subscription, an OVHcloud account or a Sangfor platform (read only), or import a CSV cost file from Management > FinOps > Import."
+msgstr "Without a cost source, every FinOps page stays empty. Add an AWS account, an Azure subscription, an OVHcloud account or a Sangfor platform (read only), or import a CSV cost file from Management > FinOps > Import."
+
+msgid "Check the default currency"
+msgstr "Check the default currency"
+
+msgid "Used when a cost line gives no currency, and for the budgets. The euro is used until the settings are saved once: check it, change it if needed, then save."
+msgstr "Used when a cost line gives no currency, and for the budgets. The euro is used until the settings are saved once: check it, change it if needed, then save."
+
+msgid "Create a first budget"
+msgstr "Create a first budget"
+
+msgid "A budget follows the costs of an entity, a provider, an account or a cost center over a month, a quarter or a year, and raises an alert at its thresholds."
+msgstr "A budget follows the costs of an entity, a provider, an account or a cost center over a month, a quarter or a year, and raises an alert at its thresholds."
+
+msgid "Define the chargeback rules"
+msgstr "Define the chargeback rules"
+
+msgid "A chargeback rule sends the costs of a tag, an account or a provider to an entity or a cost center, and spreads the shared costs. It feeds the showback and the accounting export."
+msgstr "A chargeback rule sends the costs of a tag, an account or a provider to an entity or a cost center, and spreads the shared costs. It feeds the showback and the accounting export."
+
+msgid "Follow the time credits of the contracts"
+msgstr "Follow the time credits of the contracts"
+
+msgid "Optional: a time credit counts the hours spent on the tickets of a GLPI contract against the hours bought, and warns before they run out."
+msgstr "Optional: a time credit counts the hours spent on the tickets of a GLPI contract against the hours bought, and warns before they run out."
+
+msgid "Check the automatic actions"
+msgstr "Check the automatic actions"
+
+msgid "The budget alerts and the cost anomalies are computed by GLPI automatic actions: they must be enabled and GLPI must run them (cron). The scheduled reads of AWS and Azure stay disabled until you turn them on."
+msgstr "The budget alerts and the cost anomalies are computed by GLPI automatic actions: they must be enabled and GLPI must run them (cron). The scheduled reads of AWS and Azure stay disabled until you turn them on."
+
+msgid "Setup > Automatic actions"
+msgstr "Setup > Automatic actions"
+
+msgid "Give the FinOps rights to the profiles"
+msgstr "Give the FinOps rights to the profiles"
+
+msgid "At installation, only the profiles that can change the GLPI configuration get the FinOps rights. Open the FinOps tab of each profile that reads the costs or manages the budgets."
+msgstr "At installation, only the profiles that can change the GLPI configuration get the FinOps rights. Open the FinOps tab of each profile that reads the costs or manages the budgets."
+
+msgid "Administration > Profiles > (profile) > FinOps"
+msgstr "Administration > Profiles > (profile) > FinOps"
+
+#, php-format
+msgid "%1$d of %2$d steps done"
+msgstr "%1$d of %2$d steps done"
+
+msgid "Assistant finished"
+msgstr "Assistant finished"
+
+msgid "Do not skip"
+msgstr "Do not skip"
+
+msgid "Done"
+msgstr "Done"
+
+msgid "Each step shows whether a setting needed by the plugin is done. Open the steps marked \"To do\", set them, then come back here. Skip what does not apply to you, then finish. The assistant changes no setting by itself."
+msgstr "Each step shows whether a setting needed by the plugin is done. Open the steps marked \"To do\", set them, then come back here. Skip what does not apply to you, then finish. The assistant changes no setting by itself."
+
+msgid "Finish"
+msgstr "Finish"
+
+msgid "No step to show with your profile."
+msgstr "No step to show with your profile."
+
+msgid "Open the setting"
+msgstr "Open the setting"
+
+msgid "Optional"
+msgstr "Optional"
+
+msgid "Reopen the assistant"
+msgstr "Reopen the assistant"
+
+msgid "Skip"
+msgstr "Skip"
+
+msgid "Skip the assistant"
+msgstr "Skip the assistant"
+
+msgid "Skipped"
+msgstr "Skipped"
+
+msgid "To do"
+msgstr "To do"
+
+msgid "Back to the setup assistant"
+msgstr "Back to the setup assistant"
+
+msgid "Open the setup assistant"
+msgstr "Open the setup assistant"
+
+msgid "Setup assistant finished"
+msgstr "Setup assistant finished"
+
+#, php-format
+msgid "Setup assistant: %1$d step(s) to do"
+msgstr "Setup assistant: %1$d step(s) to do"
+
+msgid "Setup assistant: nothing essential left to do"
+msgstr "Setup assistant: nothing essential left to do"
