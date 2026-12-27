@@ -16,6 +16,8 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use Glpi\Exception\Http\AccessDeniedHttpException;
+use Glpi\Exception\Http\NotFoundHttpException;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\TimeCredit;
 use GlpiPlugin\Finops\TimeCreditMath;
@@ -43,7 +45,7 @@ $checkContract = static function (int $contractId): void {
     $contract = new Contract();
     $contract->check($contractId, READ);
     if (!Session::haveAccessToEntity((int) $contract->fields['entities_id'])) {
-        Html::displayRightError();
+        throw new AccessDeniedHttpException();
     }
 };
 
@@ -92,7 +94,7 @@ if (isset($_POST['add'])) {
     Session::checkRight(Menu::RIGHTNAME, UPDATE);
     $task = new TicketTask();
     if (!$task->getFromDB((int) ($_POST['tickettasks_id'] ?? 0))) {
-        Html::displayNotFoundError();
+        throw new NotFoundHttpException();
     }
     (new Ticket())->check((int) $task->fields['tickets_id'], READ);
     TimeCreditMonitor::setExcluded($task->getID(), isset($_POST['exclude_task']), (string) ($_POST['reason'] ?? ''));
