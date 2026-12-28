@@ -122,10 +122,11 @@ final class CohRecommendationReaderTest extends TestCase
         $this->assertSame(AwsException::R_RESPONSE, $this->reason(
             fn () => (new CohRecommendationReader($this->client($fake)))->read()
         ));
+        // Un nextToken déjà reçu (boucle) est refusé.
         $fake->forced = [200, '{"items": [], "nextToken": "again"}'];
-        $this->assertSame(AwsException::R_RESPONSE, $this->reason(
-            fn () => (new CohRecommendationReader($this->client($fake)))->read()
-        ));
+        $client = $this->client($fake);
+        $loop = $this->reason(fn () => (new CohRecommendationReader($client))->read());
+        $this->assertSame(AwsException::R_RESPONSE, $loop);
     }
 
     public function testCallsAreBoundedAndKeysChecked(): void
