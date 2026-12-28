@@ -488,6 +488,7 @@ class ProviderRecommendation extends RecordBase
             }
         }
         $resourceId = (int) $row['plugin_finops_resources_id'];
+        $refreshed = (string) ($row['refreshed'] ?? '');
 
         return [
             'id'              => (int) $row['id'],
@@ -500,11 +501,16 @@ class ProviderRecommendation extends RecordBase
             'resource_type'   => (string) $row['resource_type'],
             'action'          => (string) $row['action'],
             'summary'         => (string) $row['summary'],
-            'target'          => (string) $row['target'],
+            'action_label'    => self::actionLabel((string) $row['provider'], (string) $row['action']),
+            'target'          => RecommendationMath::distinctTarget((string) $row['summary'], (string) $row['target']),
             'effort'          => (string) $row['effort'],
+            'effort_label'    => self::levelLabel((string) $row['provider'], (string) $row['effort']),
+            'effort_kind'     => RecommendationMath::levelKind((string) $row['provider'], (string) $row['effort']),
+            'refreshed_label' => $refreshed === '' ? '' : (string) \Html::convDateTime($refreshed),
             'monthly_savings' => $row['monthly_savings'] === null ? '' : (string) $row['monthly_savings'],
             'currency'        => (string) $row['currency'],
             'provider_status' => (string) $row['provider_status'],
+            'provider_status_label' => self::providerStatusLabel((string) $row['provider_status']),
             'refreshed'       => (string) ($row['refreshed'] ?? ''),
             'state'           => $state,
             'status'          => (string) $row['status'],
@@ -515,6 +521,63 @@ class ProviderRecommendation extends RecordBase
             'asset'           => $asset,
             'ticket'          => $ticket,
         ];
+    }
+
+    /**
+     * Libellé de l'action : les valeurs actionType d'AWS sont traduites (liste de la documentation
+     * ListRecommendations) ; l'identifiant recommendationTypeId d'Azure est un GUID sans intérêt
+     * pour l'utilisateur, il n'est pas affiché.
+     */
+    private static function actionLabel(string $provider, string $action): string
+    {
+        if ($provider !== 'aws') {
+            return '';
+        }
+        $labels = [
+            'Rightsize'                 => __('Resize', 'finops'),
+            'Stop'                      => __('Stop', 'finops'),
+            'Upgrade'                   => __('Upgrade to a newer generation', 'finops'),
+            'PurchaseSavingsPlans'      => __('Purchase a Savings Plan', 'finops'),
+            'PurchaseReservedInstances' => __('Purchase reserved instances', 'finops'),
+            'MigrateToGraviton'         => __('Migrate to Graviton', 'finops'),
+            'Delete'                    => __('Delete', 'finops'),
+            'ScaleIn'                   => __('Scale in', 'finops'),
+        ];
+
+        return $labels[$action] ?? $action;
+    }
+
+    /** Statut recommendationStatus d'Azure Advisor (New, Postponed, Dismissed, Completed), traduit. */
+    private static function providerStatusLabel(string $status): string
+    {
+        $labels = [
+            'New'       => __('New', 'finops'),
+            'Postponed' => __('Postponed', 'finops'),
+            'Dismissed' => __('Dismissed', 'finops'),
+            'Completed' => __('Completed', 'finops'),
+        ];
+
+        return $labels[$status] ?? $status;
+    }
+
+    /** Libellé de l'effort (AWS) ou de l'impact (Azure), traduit ; valeur inconnue telle quelle. */
+    private static function levelLabel(string $provider, string $level): string
+    {
+        if ($level === '') {
+            return '';
+        }
+        $labels = [
+            'VeryLow'  => __('Very low', 'finops'),
+            'Low'      => __('Low', 'finops'),
+            'Medium'   => __('Medium', 'finops'),
+            'High'     => __('High', 'finops'),
+            'VeryHigh' => __('Very high', 'finops'),
+        ];
+        $label = $labels[$level] ?? $level;
+
+        return $provider === 'aws'
+            ? sprintf(__('Effort: %s', 'finops'), $label)
+            : sprintf(__('Impact: %s', 'finops'), $label);
     }
 
     /**

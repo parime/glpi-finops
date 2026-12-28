@@ -3420,3 +3420,48 @@ msgid "%d recommendation left out: incomplete answer."
 msgid_plural "%d recommendations left out: incomplete answer."
 msgstr[0] "%d recomendação omitida: resposta incompleta."
 msgstr[1] "%d recomendações omitidas: resposta incompleta."
+
+msgid "Resize"
+msgstr "Redimensionar"
+
+msgid "Stop"
+msgstr "Parar"
+
+msgid "Upgrade to a newer generation"
+msgstr "Migrar para uma geração mais recente"
+
+msgid "Purchase a Savings Plan"
+msgstr "Comprar um Savings Plan"
+
+msgid "Purchase reserved instances"
+msgstr "Comprar instâncias reservadas"
+
+msgid "Migrate to Graviton"
+msgstr "Migrar para Graviton"
+
+msgid "Scale in"
+msgstr "Reduzir o número de instâncias"
+
+msgid "New"
+msgstr "Nova"
+
+msgid "Postponed"
+msgstr "Adiada"
+
+msgid "Completed"
+msgstr "Concluída"
+
+msgid "Very low"
+msgstr "Muito baixo"
+
+msgid "Low"
+msgstr "Baixo"
+
+msgid "Medium"
+msgstr "Médio"
+
+msgid "High"
+msgstr "Alto"
+
+msgid "Very high"
+msgstr "Muito alto"

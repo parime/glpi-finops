@@ -89,4 +89,23 @@ final class RecommendationMathTest extends TestCase
         $this->assertSame(RecommendationMath::key('x'), RecommendationMath::key('x'));
         $this->assertNotSame(RecommendationMath::key('x'), RecommendationMath::key('y'));
     }
+    public function testLevelKindReadsEffortForAwsAndImpactForAzure(): void
+    {
+        // AWS implementationEffort : un effort faible est une bonne nouvelle.
+        $this->assertSame('ok', RecommendationMath::levelKind('aws', 'VeryLow'));
+        $this->assertSame('warning', RecommendationMath::levelKind('aws', 'Medium'));
+        $this->assertSame('danger', RecommendationMath::levelKind('aws', 'VeryHigh'));
+        // Azure impact : un impact fort est une bonne nouvelle.
+        $this->assertSame('ok', RecommendationMath::levelKind('azure', 'High'));
+        $this->assertSame('neutral', RecommendationMath::levelKind('azure', 'Low'));
+        $this->assertSame('neutral', RecommendationMath::levelKind('aws', 'Unknown'));
+    }
+
+    public function testDistinctTargetHidesARepeatedSummary(): void
+    {
+        $summary = 'Right-size underutilized VMs';
+        $this->assertSame('', RecommendationMath::distinctTarget($summary, 'right-size underutilized VMs.'));
+        $this->assertSame('t4g.small', RecommendationMath::distinctTarget('t3.large', 't4g.small'));
+        $this->assertSame('', RecommendationMath::distinctTarget('', ''));
+    }
 }

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 06:19+0000\n"
+"POT-Creation-Date: 2026-12-28 06:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2327,7 +2327,7 @@ msgstr ""
 msgid "Delete this import and its cost lines?"
 msgstr ""
 
-#: templates/import.html.twig
+#: templates/import.html.twig src/ProviderRecommendation.php:542
 msgid "Delete"
 msgstr ""
 
@@ -2892,16 +2892,6 @@ msgstr ""
 
 #: templates/recommendations.html.twig
 msgid "Resource not imported in FinOps yet"
-msgstr ""
-
-#: templates/recommendations.html.twig
-#, php-format
-msgid "Effort: %s"
-msgstr ""
-
-#: templates/recommendations.html.twig
-#, php-format
-msgid "Impact: %s"
 msgstr ""
 
 #: templates/recommendations.html.twig
@@ -3638,11 +3628,11 @@ msgstr ""
 msgid "Reading the recommendations failed: %s"
 msgstr ""
 
-#: front/recommendation.php:71
+#: front/recommendation.php:75
 msgid "Recommendation status saved."
 msgstr ""
 
-#: front/recommendation.php:84
+#: front/recommendation.php:88
 msgid "A ticket already exists for this recommendation."
 msgstr ""
 
@@ -4039,7 +4029,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AzureSubscription.php:543 src/ProviderRecommendation.php:709
+#: src/AzureSubscription.php:543 src/ProviderRecommendation.php:773
 #, php-format
 msgid "%d call made."
 msgid_plural "%d calls made."
@@ -4097,7 +4087,7 @@ msgstr ""
 msgid "Budget at risk, projection above the budget: %s"
 msgstr ""
 
-#: src/BudgetTicket.php:176 src/ProviderRecommendation.php:632
+#: src/BudgetTicket.php:176 src/ProviderRecommendation.php:696
 #: src/UnderusedTicket.php:141
 msgid "The ticket could not be created."
 msgstr ""
@@ -4616,7 +4606,7 @@ msgstr ""
 msgid "Achieved"
 msgstr ""
 
-#: src/ProviderRecommendation.php:144
+#: src/ProviderRecommendation.php:144 src/ProviderRecommendation.php:555
 msgid "Dismissed"
 msgstr ""
 
@@ -4624,43 +4614,113 @@ msgstr ""
 msgid "No longer proposed"
 msgstr ""
 
-#: src/ProviderRecommendation.php:562
-msgid "You are not allowed to change this recommendation."
+#: src/ProviderRecommendation.php:536
+msgid "Resize"
 msgstr ""
 
-#: src/ProviderRecommendation.php:565
-msgid "Unknown status."
+#: src/ProviderRecommendation.php:537
+msgid "Stop"
+msgstr ""
+
+#: src/ProviderRecommendation.php:538
+msgid "Upgrade to a newer generation"
+msgstr ""
+
+#: src/ProviderRecommendation.php:539
+msgid "Purchase a Savings Plan"
+msgstr ""
+
+#: src/ProviderRecommendation.php:540
+msgid "Purchase reserved instances"
+msgstr ""
+
+#: src/ProviderRecommendation.php:541
+msgid "Migrate to Graviton"
+msgstr ""
+
+#: src/ProviderRecommendation.php:543
+msgid "Scale in"
+msgstr ""
+
+#: src/ProviderRecommendation.php:553
+msgid "New"
+msgstr ""
+
+#: src/ProviderRecommendation.php:554
+msgid "Postponed"
+msgstr ""
+
+#: src/ProviderRecommendation.php:556
+msgid "Completed"
 msgstr ""
 
 #: src/ProviderRecommendation.php:569
-msgid "Explain why the recommendation is dismissed."
+msgid "Very low"
+msgstr ""
+
+#: src/ProviderRecommendation.php:570
+msgid "Low"
+msgstr ""
+
+#: src/ProviderRecommendation.php:571
+msgid "Medium"
+msgstr ""
+
+#: src/ProviderRecommendation.php:572
+msgid "High"
+msgstr ""
+
+#: src/ProviderRecommendation.php:573
+msgid "Very high"
+msgstr ""
+
+#: src/ProviderRecommendation.php:578
+#, php-format
+msgid "Effort: %s"
 msgstr ""
 
 #: src/ProviderRecommendation.php:579
+#, php-format
+msgid "Impact: %s"
+msgstr ""
+
+#: src/ProviderRecommendation.php:626
+msgid "You are not allowed to change this recommendation."
+msgstr ""
+
+#: src/ProviderRecommendation.php:629
+msgid "Unknown status."
+msgstr ""
+
+#: src/ProviderRecommendation.php:633
+msgid "Explain why the recommendation is dismissed."
+msgstr ""
+
+#: src/ProviderRecommendation.php:643
 msgid "The status could not be saved."
 msgstr ""
 
-#: src/ProviderRecommendation.php:605
+#: src/ProviderRecommendation.php:669
 msgid "You are not allowed to create a ticket for this recommendation."
 msgstr ""
 
-#: src/ProviderRecommendation.php:619
+#: src/ProviderRecommendation.php:683
 #, php-format
 msgid "Savings recommendation: %1$s (%2$s)"
 msgstr ""
 
-#: src/ProviderRecommendation.php:646
+#: src/ProviderRecommendation.php:710
 msgid ""
 "Reads the savings recommendations of the AWS accounts and Azure "
 "subscriptions marked for it"
 msgstr ""
 
-#: src/ProviderRecommendation.php:696
+#: src/ProviderRecommendation.php:760
 #, php-format
 msgid "Recommendations read: %1$d new, %2$d updated, %3$d no longer proposed."
 msgstr ""
 
-#: src/ProviderRecommendation.php:703
+#: src/ProviderRecommendation.php:767
 #, php-format
 msgid "%d recommendation left out: incomplete answer."
 msgid_plural "%d recommendations left out: incomplete answer."

@@ -116,6 +116,31 @@ final class RecommendationMath
     }
 
     /**
+     * Couleur du badge d'un niveau : pour AWS c'est l'effort de mise en oeuvre (implementationEffort :
+     * VeryLow, Low, Medium, High, VeryHigh), faible = vert ; pour Azure c'est l'impact (impact : High,
+     * Medium, Low), fort = vert. Valeur inconnue : gris.
+     */
+    public static function levelKind(string $provider, string $level): string
+    {
+        $kinds = $provider === 'aws'
+            ? ['VeryLow' => 'ok', 'Low' => 'ok', 'Medium' => 'warning', 'High' => 'danger', 'VeryHigh' => 'danger']
+            : ['High' => 'ok', 'Medium' => 'info', 'Low' => 'neutral'];
+
+        return $kinds[$level] ?? 'neutral';
+    }
+
+    /**
+     * Cible utile à afficher : vide quand elle répète le résumé (Azure donne souvent la même phrase
+     * en problem et en solution).
+     */
+    public static function distinctTarget(string $summary, string $target): string
+    {
+        $normalize = static fn (string $text): string => mb_strtolower(trim($text, " \t.;:"));
+
+        return $normalize($target) === $normalize($summary) ? '' : $target;
+    }
+
+    /**
      * État affiché : une recommandation retenue est « réalisée » quand le fournisseur ne la propose
      * plus ou la dit terminée ; une recommandation non retenue que le fournisseur ne propose plus
      * est « plus proposée ».

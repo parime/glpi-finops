@@ -233,12 +233,14 @@
                         <td style="max-width: 28rem;">
                            {% if row.summary %}<div>{{ row.summary }}</div>{% endif %}
                            {% if row.target %}<div class="text-success"><i class="ti ti-arrow-right me-1" aria-hidden="true"></i>{{ row.target }}</div>{% endif %}
-                           <div class="small text-muted mt-1">
-                              {% if row.action %}<code>{{ row.action }}</code>{% endif %}
-                              {% if row.effort %}
-                                 <span class="ms-1">{{ (row.provider == 'aws' ? __('Effort: %s', 'finops') : __('Impact: %s', 'finops'))|format(row.effort) }}</span>
+                           <div class="small mt-1 d-flex flex-wrap gap-1 align-items-center">
+                              {% if row.action_label %}
+                                 <span class="badge bg-primary-subtle text-primary-emphasis"><i class="ti ti-bulb me-1" aria-hidden="true"></i>{{ row.action_label }}</span>
                               {% endif %}
-                              {% if row.refreshed %}<span class="ms-1">· {{ __('Computed on %s', 'finops')|format(row.refreshed) }}</span>{% endif %}
+                              {% if row.effort_label %}
+                                 {% include '@finops/_badge.html.twig' with {kind: row.effort_kind, label: row.effort_label} %}
+                              {% endif %}
+                              {% if row.refreshed_label %}<span class="text-muted">{{ __('Computed on %s', 'finops')|format(row.refreshed_label) }}</span>{% endif %}
                            </div>
                         </td>
                         <td class="text-end text-nowrap fw-bold">
@@ -251,7 +253,7 @@
                         <td>
                            {% include '@finops/_badge.html.twig' with {kind: s.kind, label: s.label} %}
                            {% if row.provider_status %}
-                              <div class="small text-muted mt-1">{{ __('At the provider: %s', 'finops')|format(row.provider_status) }}</div>
+                              <div class="small text-muted mt-1">{{ __('At the provider: %s', 'finops')|format(row.provider_status_label) }}</div>
                            {% endif %}
                            {% if row.reason %}
                               <div class="small mt-1"><i class="ti ti-message me-1 text-muted"></i>{{ row.reason }}</div>
