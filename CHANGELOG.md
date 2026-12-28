@@ -8,6 +8,23 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-28
+
+### Security
+
+- **Contrôles de sécurité communs v1.16.1** (PR #161, depuis v1.15.6) : règle Semgrep bloquante
+  contre un secret déchiffré par `GLPIKey::decrypt()` écrit dans un fichier ou un journal, essai
+  CSRF de la matrice d'accès commune valable sous GLPI 12 (en-têtes `Origin` et `Sec-Fetch-Site`
+  d'un autre site), téléchargement d'axe-core fiable pour le parcours des pages (registre npm,
+  jsDelivr puis unpkg, empreinte vérifiée).
+
+- **Contrôles de sécurité communs v1.17.0** (depuis v1.16.1, parime/glpi-plugin-security#62) :
+  cliquet de couverture des tests (la couverture globale, tests unitaires et d'intégration, ne peut
+  plus passer de plus de 0,5 point sous le seuil `.github/coverage-baseline.txt`, qui ne fait que
+  monter), OpenSSF Scorecard (`.github/workflows/scorecard.yml`), rapport qualité joint à chaque
+  version publiée (couverture, notes SonarQube Cloud, PHPStan, tests, Scorecard, contrôles du
+  commit), badges OpenSSF Scorecard et niveau PHPStan dans les README.
+
 ## [0.14.0] - 2026-12-27
 
 - Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
