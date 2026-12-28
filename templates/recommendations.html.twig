@@ -155,29 +155,31 @@
       </div>
    </div>
 
-   {# États et filtre par fournisseur. #}
-   <ul class="nav nav-pills mb-3" aria-label="{{ __('Show', 'finops') }}">
-      {% for key, s in states %}
-         <li class="nav-item">
-            <a class="nav-link{{ view == key ? ' active' : '' }}" href="{{ page_url }}?{{ {view: key, provider: provider}|url_encode }}"{% if view == key %} aria-current="page"{% endif %}>
-               <i class="{{ s.icon }} me-1" aria-hidden="true"></i>{{ s.label }}
-               <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ summary.counts[key] }}</span>
-            </a>
-         </li>
-      {% endfor %}
-      <li class="nav-item ms-auto">
-         <form method="get" action="{{ page_url }}" class="d-flex gap-2 align-items-center">
-            <input type="hidden" name="view" value="{{ view }}" />
-            <label class="form-label mb-0" for="finops-reco-provider">{{ __('Provider', 'finops') }}</label>
-            <select class="form-select form-select-sm" id="finops-reco-provider" name="provider" onchange="this.form.submit()">
-               <option value="">{{ __('All') }}</option>
-               <option value="aws"{{ provider == 'aws' ? ' selected' : '' }}>AWS</option>
-               <option value="azure"{{ provider == 'azure' ? ' selected' : '' }}>Azure</option>
-            </select>
-            <noscript><button type="submit" class="btn btn-sm btn-outline-primary">{{ __('Filter', 'finops') }}</button></noscript>
-         </form>
-      </li>
-   </ul>
+   {# États et filtre par fournisseur : mêmes onglets que templates/_section_nav.html.twig. Le
+      formulaire reste hors de la barre, qui ne doit contenir que des onglets (rôle tablist). #}
+   <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+      <ul class="nav nav-tabs flex-grow-1" role="tablist" aria-label="{{ __('Show', 'finops') }}">
+         {% for key, s in states %}
+            <li class="nav-item" role="presentation">
+               <a class="nav-link text-body{{ view == key ? ' active' : '' }}" href="{{ page_url }}?{{ {view: key, provider: provider}|url_encode }}" role="tab"
+                  aria-selected="{{ view == key ? 'true' : 'false' }}"{% if view == key %} aria-current="page"{% endif %}>
+                  <i class="{{ s.icon }} me-1" aria-hidden="true"></i>{{ s.label }}
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ summary.counts[key] }}</span>
+               </a>
+            </li>
+         {% endfor %}
+      </ul>
+      <form method="get" action="{{ page_url }}" class="d-flex gap-2 align-items-center">
+         <input type="hidden" name="view" value="{{ view }}" />
+         <label class="form-label mb-0" for="finops-reco-provider">{{ __('Provider', 'finops') }}</label>
+         <select class="form-select form-select-sm" id="finops-reco-provider" name="provider" onchange="this.form.submit()">
+            <option value="">{{ __('All') }}</option>
+            <option value="aws"{{ provider == 'aws' ? ' selected' : '' }}>AWS</option>
+            <option value="azure"{{ provider == 'azure' ? ' selected' : '' }}>Azure</option>
+         </select>
+         <noscript><button type="submit" class="btn btn-sm btn-outline-primary">{{ __('Filter', 'finops') }}</button></noscript>
+      </form>
+   </div>
 
    <div class="card">
       <div class="card-header">
