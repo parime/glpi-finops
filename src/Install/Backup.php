@@ -76,6 +76,7 @@ final class Backup
         CostTables::LINES,
         CostTables::RESOURCES,
         OvhTables::ACCOUNTS,
+        RecommendationTables::RECOMMENDATIONS,
         SangforTables::ACCOUNTS,
         SangforTables::VMS,
         TimeCreditTables::CREDITS,

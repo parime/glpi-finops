@@ -53,6 +53,11 @@ final class AwsException extends \RuntimeException
     /** Plus de pages que le nombre d'appels permis pour une lecture. */
     public const R_TOO_MUCH = 'too_much';
     public const R_KEYS = 'keys';
+    /**
+     * Cost Optimization Hub (issue #132) : clé reconnue, mais sans le droit
+     * cost-optimization-hub:ListRecommendations, ou service pas encore activé (opt-in).
+     */
+    public const R_COH_DENIED = 'coh_denied';
 
     /** Types d'erreur AWS => motif ; les autres sont lus d'après le code HTTP. */
     public const TYPES = [
@@ -132,6 +137,12 @@ final class AwsException extends \RuntimeException
                 'finops'
             ),
             self::R_KEYS        => __('The access key of this AWS account is incomplete.', 'finops'),
+            self::R_COH_DENIED  => __(
+                'AWS refused to give the savings recommendations: enable Cost Optimization Hub in the AWS '
+                . 'Billing and Cost Management console, and allow the cost-optimization-hub:ListRecommendations '
+                . 'action to the IAM user of the key.',
+                'finops'
+            ),
             self::R_URL_NOT_ALLOWED => Http::urlNotAllowedMessage(),
             default             => __('AWS sent an unexpected answer.', 'finops'),
         };

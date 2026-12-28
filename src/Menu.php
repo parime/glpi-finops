@@ -48,6 +48,11 @@ class Menu extends MenuBase
      * coûts et les cartes du tableau de bord (la barre d'onglets est limitée à 7 écrans).
      */
     public const TAB_FORECAST = 'forecast';
+    /**
+     * Recommandations d'économies des fournisseurs (issue #132) : sous-page de l'onglet
+     * Optimisation, ouverte depuis la page d'optimisation et la carte du tableau de bord.
+     */
+    public const TAB_RECOMMENDATIONS = 'recommendation';
 
     public static function getTypeName($nb = 0)
     {
