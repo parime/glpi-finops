@@ -1,2 +1,2 @@
 # Seuil du cliquet de couverture, en % (glpi-plugin-security, parime/glpi-plugin-security#62).
-90.1
+90.2
