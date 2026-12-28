@@ -88,6 +88,19 @@ final class CronTasks
                 'mode'    => 1, // CronTask::MODE_INTERNAL
             ],
         ],
+        // Recommandations d'économies d'AWS Cost Optimization Hub et d'Azure Advisor (issue #132),
+        // une fois par jour, désactivée : l'administrateur l'active et coche les comptes.
+        [
+            'itemtype'  => \GlpiPlugin\Finops\ProviderRecommendation::class,
+            'name'      => 'providerrecommendations',
+            'frequency' => 86400, // DAY_TIMESTAMP
+            'options'   => [
+                'comment' => 'Reads the savings recommendations of the AWS accounts and Azure subscriptions marked '
+                    . 'for it',
+                'mode'    => 1, // CronTask::MODE_INTERNAL
+                'state'   => 0, // CronTask::STATE_DISABLE
+            ],
+        ],
         // Alertes des forfaits de temps, une fois par jour.
         [
             'itemtype'  => \GlpiPlugin\Finops\TimeCredit::class,

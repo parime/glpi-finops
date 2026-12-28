@@ -301,7 +301,35 @@ suivi des coûts. Toutes les données citées sont fictives.
    cette date, puis revient dans la liste avec le badge **À revoir**. **Retirer la justification**
    le remet aussitôt à traiter.
 
-### Étape 12 : Repérer les hausses brutales de coût (anomalies)
+### Étape 12 : Lire les recommandations d'économies d'Azure Advisor et d'AWS Cost Optimization Hub
+
+1. Prérequis : un compte AWS (chapitre « Lire les coûts AWS par Cost Explorer ») ou un abonnement
+   Azure (chapitre « Lire les coûts Azure par l'API Cost Management ») déjà réglé. Côté AWS,
+   activer **Cost Optimization Hub** dans la console AWS Billing and Cost Management (service sans
+   frais supplémentaires) et ajouter l'action `cost-optimization-hub:ListRecommendations` à la
+   politique IAM de la clé. Côté Azure, le rôle **Cost Management Reader** déjà donné suffit.
+2. **Configuration > Plugins > FinOps**, onglet **Sources de coûts** : modifier le compte ou
+   l'abonnement et cocher **Lire aussi les recommandations d'économies**, puis **Enregistrer**.
+3. **Gestion > FinOps > Optimisation**, bouton **Recommandations des fournisseurs**. Le bloc
+   **D'où viennent les recommandations** liste les comptes cochés ; **Lire les recommandations**
+   interroge le fournisseur, en lecture seule, et affiche le bilan (nouvelles, mises à jour, plus
+   proposées). Pour une lecture chaque jour, activer la tâche `providerrecommendations` dans
+   **Configuration > Actions automatiques**.
+4. Les cartes donnent les **Économies mensuelles identifiées** et **réalisées**, une ligne par
+   devise, et le nombre de recommandations à étudier. Chaque ligne indique la ressource (lien vers
+   sa fiche FinOps et vers l'actif GLPI rattaché quand ils sont connus), la recommandation (état
+   actuel, puis cible), l'économie mensuelle estimée et le statut chez le fournisseur.
+5. **Changer le statut** : **Retenue** quand l'équipe fera la modification, **Écartée** avec un motif
+   obligatoire (exemple fictif : « engagement d'un an refusé »). Une recommandation retenue que le
+   fournisseur ne propose plus après une lecture passe en **Réalisée** et compte dans les économies
+   réalisées ; une recommandation non retenue qui disparaît passe en **Plus proposée**.
+6. **Créer un ticket** crée, sur ce clic seulement, un ticket prérempli (ressource, recommandation,
+   économie) et l'ouvre pour le compléter ; la ligne propose ensuite **Ouvrir le ticket**.
+7. Tableau de bord de GLPI : ajouter la carte **FinOps : économies identifiées et réalisées
+   (recommandations des fournisseurs)**. Le plugin n'applique, ne reporte et n'écarte jamais rien
+   chez le fournisseur.
+
+### Étape 13 : Repérer les hausses brutales de coût (anomalies)
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : **Seuil d'anomalie** (3 écarts
    habituels), **Fenêtre de référence des anomalies** (28 jours), **Hausse minimale d'une anomalie**
@@ -330,7 +358,7 @@ suivi des coûts. Toutes les données citées sont fictives.
 5. Sur le tableau de bord de GLPI, la carte **FinOps : anomalies de coût des 30 derniers jours**
    donne leur nombre et ouvre cette page.
 
-### Étape 13 : Prévoir les coûts et suivre leurs tendances
+### Étape 14 : Prévoir les coûts et suivre leurs tendances
 
 1. **Gestion > FinOps > Coûts**, bouton **Prévisions et tendances** : une section par devise. La carte de gauche projette la fin du
    mois en cours (coût consommé, nombre de jours connus et fourchette probable) ; les suivantes
@@ -353,7 +381,7 @@ suivi des coûts. Toutes les données citées sont fictives.
 5. Sur le tableau de bord de GLPI, les cartes **FinOps : coût projeté en fin de mois** et **FinOps :
    coûts des derniers mois et prévision** reprennent ces chiffres dans la devise principale.
 
-### Étape 14 : Exporter les coûts d'un mois pour la comptabilité
+### Étape 15 : Exporter les coûts d'un mois pour la comptabilité
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : choisir le format que votre logiciel
    de comptabilité importe. **Export comptable : séparateur de colonnes** (point-virgule par
@@ -378,7 +406,7 @@ suivi des coûts. Toutes les données citées sont fictives.
 L'export comptable demande le droit de modification sur FinOps : il est journalisé et peut clore
 le mois. Avec le seul droit de lecture, le relevé de showback reste exportable en CSV.
 
-### Étape 15 : Suivre un forfait de temps sur un contrat
+### Étape 16 : Suivre un forfait de temps sur un contrat
 
 1. **Gestion > Contrats**, ouvrir le contrat du client (par exemple « Support Démo SA 2027 »), onglet
    **Forfaits de temps**, **Ajouter une période de crédit** : premier et dernier jour, unité (heures
@@ -398,7 +426,7 @@ le mois. Avec le seul droit de lecture, le relevé de showback reste exportable 
    notification GLPI** est cochée. La tâche automatique **timecreditalerts** vérifie chaque jour ;
    **Vérifier maintenant** fait de même tout de suite.
 
-### Étape 16 : Sauvegarder et restaurer les données du plugin
+### Étape 17 : Sauvegarder et restaurer les données du plugin
 
 Le plugin sauvegarde ses données avant de les modifier ou de les supprimer : une désinstallation
 faite par erreur ou une mise à jour qui échoue à mi-chemin ne coûte pas les données. Composant
@@ -765,7 +793,33 @@ then cost tracking. All the data quoted is fictitious.
    in the list with the **Review due** badge. **Remove the justification** puts it back to review at
    once.
 
-### Step 12: Spot sudden cost increases (anomalies)
+### Step 12: Read the savings recommendations of Azure Advisor and AWS Cost Optimization Hub
+
+1. Prerequisite: an AWS account (chapter "Read the AWS costs through Cost Explorer") or an Azure
+   subscription (chapter "Read the Azure costs through the Cost Management API") already set. On
+   AWS, enable **Cost Optimization Hub** in the AWS Billing and Cost Management console (no extra
+   charge) and add the `cost-optimization-hub:ListRecommendations` action to the IAM policy of the
+   key. On Azure, the **Cost Management Reader** role already given is enough.
+2. **Setup > Plugins > FinOps**, tab **Cost sources**: edit the account or the subscription, tick
+   **Also read the savings recommendations**, then **Save**.
+3. **Management > FinOps > Optimization**, button **Provider recommendations**. The block **Where
+   the recommendations come from** lists the ticked accounts; **Read the recommendations** queries
+   the provider, read only, and shows the result (new, updated, no longer proposed). For a daily
+   read, enable the `providerrecommendations` task in **Setup > Automatic actions**.
+4. The cards give the **Identified** and **Achieved monthly savings**, one line per currency, and
+   the number of recommendations to review. Each line shows the resource (link to its FinOps record
+   and to the linked GLPI asset when they are known), the recommendation (current state, then
+   target), the estimated monthly saving and the status at the provider.
+5. **Change the status**: **Accepted** when the team will make the change, **Dismissed** with a
+   required reason (fictitious example: "one-year commitment refused"). An accepted recommendation
+   that the provider no longer proposes after a read becomes **Achieved** and counts in the achieved
+   savings; a recommendation not accepted that disappears becomes **No longer proposed**.
+6. **Create a ticket** creates, on this click only, a prefilled ticket (resource, recommendation,
+   saving) and opens it to be completed; the line then offers **Open the ticket**.
+7. GLPI dashboard: add the card **FinOps: identified and achieved savings (provider
+   recommendations)**. The plugin never applies, postpones or dismisses anything at the provider.
+
+### Step 13: Spot sudden cost increases (anomalies)
 
 1. **Setup > Plugins > FinOps**, **General** tab: **Anomaly threshold** (3 times the usual spread),
    **Anomaly reference window** (28 days), **Minimum increase of an anomaly** (10, in the currency of
@@ -791,7 +845,7 @@ then cost tracking. All the data quoted is fictitious.
 5. On the GLPI dashboard, the **FinOps: cost anomalies of the last 30 days** card gives their number
    and opens this page.
 
-### Step 13: Forecast the costs and follow their trends
+### Step 14: Forecast the costs and follow their trends
 
 1. **Management > FinOps > Costs**, **Forecast and trends** button: one section per currency. The left card projects the end of
    the current month (cost consumed, number of days known and likely range); the next ones forecast
@@ -814,7 +868,7 @@ then cost tracking. All the data quoted is fictitious.
 5. On the GLPI dashboard, the **FinOps: projected cost at the end of the month** and **FinOps: costs
    of the last months and forecast** cards show these figures in the main currency.
 
-### Step 14: Export the costs of a month for accounting
+### Step 15: Export the costs of a month for accounting
 
 1. **Setup > Plugins > FinOps**, **General** tab: choose the format your accounting software
    imports. **Accounting export: column separator** (semicolon by default), **decimal separator**
@@ -838,7 +892,7 @@ then cost tracking. All the data quoted is fictitious.
 The accounting export needs the update right on FinOps: it is recorded and can close the month.
 With the read right only, the showback statement can still be exported in CSV.
 
-### Step 15: Follow a time credit on a contract
+### Step 16: Follow a time credit on a contract
 
 1. **Management > Contracts**, open the contract of the customer (for example "Support Demo SA
    2027"), tab **Time credits**, **Add a credit period**: first and last day, unit (hours or days,
@@ -858,7 +912,7 @@ With the read right only, the showback statement can still be exported in CSV.
    notification** box is ticked. The automatic action **timecreditalerts** checks every day; **Check
    now** does the same at once.
 
-### Step 16: Back up and restore the plugin data
+### Step 17: Back up and restore the plugin data
 
 The plugin backs up its data before changing or deleting it: an uninstallation made by mistake or
 an update that fails halfway does not lose the data. Common component of all our plugins

@@ -78,6 +78,11 @@ final class DashboardCards
             // Barres seulement : une série sans valeur un mois donné vaut 0, ce qu'une ligne
             // montrerait comme une chute.
             'cost_forecast'      => [['bars'], __('FinOps: costs of the last months and forecast', 'finops')],
+            // Recommandations des fournisseurs (issue #132), dans la devise principale.
+            'provider_savings'   => [
+                ['multipleNumber', 'summaryNumbers'],
+                __('FinOps: identified and achieved savings (provider recommendations)', 'finops'),
+            ],
         ];
         $providers = [
             'month_cost'         => 'monthCost',
@@ -90,6 +95,7 @@ final class DashboardCards
             'cost_anomalies'     => 'costAnomalies',
             'month_end_forecast' => 'monthEndForecast',
             'cost_forecast'      => 'costForecast',
+            'provider_savings'   => 'providerSavings',
         ];
         foreach ($own as $key => [$types, $label]) {
             $cards[self::PREFIX . $key] = [
@@ -341,6 +347,44 @@ final class DashboardCards
             ],
             'label' => (string) ($params['label'] ?? ''),
             'icon'  => CostBudget::getIcon(),
+        ];
+    }
+
+    /**
+     * Économies mensuelles identifiées (à étudier ou retenues) et réalisées des recommandations des
+     * fournisseurs (issue #132), dans la devise principale : jamais additionnées entre devises, la
+     * devise figure dans chaque libellé.
+     *
+     * @param array<string, mixed> $params
+     * @return array<string, mixed>
+     */
+    public static function providerSavings(array $params = []): array
+    {
+        if (!self::canView()) {
+            return [];
+        }
+        $summary = ProviderRecommendation::summary();
+        $currency = RecommendationMath::mainCurrency($summary);
+        $label = (string) ($params['label'] ?? '');
+        if ($currency === '') {
+            return ['data' => ['nodata' => true], 'label' => $label, 'icon' => ProviderRecommendation::getIcon()];
+        }
+
+        return [
+            'data'  => [
+                [
+                    'number' => round($summary['identified'][$currency] ?? 0.0, 2),
+                    'label'  => sprintf(__('Identified per month (%s)', 'finops'), $currency),
+                    'url'    => Menu::url(Menu::TAB_RECOMMENDATIONS),
+                ],
+                [
+                    'number' => round($summary['achieved'][$currency] ?? 0.0, 2),
+                    'label'  => sprintf(__('Achieved per month (%s)', 'finops'), $currency),
+                    'url'    => Menu::url(Menu::TAB_RECOMMENDATIONS, ['view' => RecommendationMath::STATE_ACHIEVED]),
+                ],
+            ],
+            'label' => $label,
+            'icon'  => ProviderRecommendation::getIcon(),
         ];
     }
 

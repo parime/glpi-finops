@@ -445,6 +445,7 @@ class AwsAccount extends RecordBase
                 'max_calls'    => (int) $row['max_calls'],
                 'max_cost'     => \Html::formatNumber((int) $row['max_calls'] * self::CALL_PRICE_USD, false, 2),
                 'is_scheduled' => (bool) $row['is_scheduled'],
+                'read_recommendations' => (bool) ($row['read_recommendations'] ?? false),
                 'read_until'   => (string) ($row['read_until'] ?? ''),
                 'last_calls'   => (int) $row['last_calls'],
                 'keys_set'     => $keys === count(self::SECRETS),

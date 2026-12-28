@@ -66,6 +66,16 @@ final class CostDetailsClient
     /** Hôte du lien de téléchargement d'un rapport. */
     public const BLOB_HOST_PATTERN = '/^[a-z0-9]{3,24}\.blob\.core\.windows\.net$/';
 
+    /**
+     * Recommandations d'Azure Advisor (issue #132) : même jeton et même principal de service que
+     * Cost Details (le rôle Cost Management Reader comprend Microsoft.Advisor/recommendations/read,
+     * https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/management-and-governance#cost-management-reader).
+     * Opération « Recommendations - List », en lecture seule (generateRecommendations n'est jamais
+     * appelé) : https://learn.microsoft.com/en-us/rest/api/advisor/recommendations/list
+     */
+    public const ADVISOR_API_VERSION = '2026-10-01';
+    public const ADVISOR_FILTER = "Category eq 'Cost'";
+
     /** Taille maximale des réponses JSON (jeton, suivi). */
     private const JSON_MAX_BYTES = 1048576;
 
@@ -101,6 +111,60 @@ final class CostDetailsClient
     {
         return self::MANAGEMENT . '/subscriptions/' . strtolower($this->subscriptionId)
             . '/providers/Microsoft.CostManagement/generateCostDetailsReport?api-version=' . self::API_VERSION;
+    }
+
+    /** Première page des recommandations de coût d'Azure Advisor de l'abonnement réglé. */
+    public function advisorUrl(): string
+    {
+        return self::MANAGEMENT . '/subscriptions/' . strtolower($this->subscriptionId)
+            . '/providers/Microsoft.Advisor/recommendations?' . http_build_query([
+                'api-version' => self::ADVISOR_API_VERSION,
+                '$filter'     => self::ADVISOR_FILTER,
+            ], '', '&', PHP_QUERY_RFC3986);
+    }
+
+    /**
+     * Une page de recommandations d'Azure Advisor (première page ou lien « nextLink » reçu) ; seules
+     * les adresses de cette opération pour l'abonnement réglé sont appelées.
+     *
+     * @return array<string, mixed>
+     */
+    public function advisorPage(string $url): array
+    {
+        if (!$this->isAdvisorUrl($url)) {
+            throw new AzureException(AzureException::R_RESPONSE, 'nextLink');
+        }
+        $headers = ['Authorization' => 'Bearer ' . $this->token(), 'Accept' => 'application/json'];
+        [$status, , $answer] = $this->call('GET', $url, $headers, '', self::JSON_MAX_BYTES);
+        $decoded = self::decode($answer);
+        if ($status !== 200) {
+            $error = $decoded['error'] ?? null;
+            $code = AzureException::code(is_array($error) ? ($error['code'] ?? null) : null);
+            throw AzureException::fromApi($status, $code);
+        }
+        if ($decoded === []) {
+            throw new AzureException(AzureException::R_RESPONSE, 'HTTP 200');
+        }
+
+        return $decoded;
+    }
+
+    /**
+     * Adresse de l'opération Recommendations - List de l'abonnement réglé : HTTPS, hôte
+     * management.azure.com, sans port ni identifiants.
+     */
+    public function isAdvisorUrl(string $url): bool
+    {
+        $parts = parse_url($url);
+        $path = '/subscriptions/' . strtolower($this->subscriptionId) . '/providers/Microsoft.Advisor/recommendations';
+
+        return is_array($parts)
+            && ($parts['scheme'] ?? '') === 'https'
+            && strtolower($parts['host'] ?? '') === 'management.azure.com'
+            && !isset($parts['port'])
+            && !isset($parts['user'])
+            && strcasecmp($parts['path'] ?? '', $path) === 0
+            && strlen($url) <= 4096;
     }
 
     /** Jeton d'accès d'Azure Resource Manager (un appel, puis gardé pour la lecture). */

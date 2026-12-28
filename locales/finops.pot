@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 12:27+0000\n"
+"POT-Creation-Date: 2026-12-28 06:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -76,6 +76,7 @@ msgid "Inactive"
 msgstr ""
 
 #: templates/budgets.html.twig templates/optimization.html.twig
+#: templates/recommendations.html.twig
 #, php-format
 msgid "Open the ticket #%d"
 msgstr ""
@@ -91,6 +92,7 @@ msgid ""
 msgstr ""
 
 #: templates/budgets.html.twig templates/optimization.html.twig
+#: templates/recommendations.html.twig
 msgid "Create a ticket"
 msgstr ""
 
@@ -244,7 +246,7 @@ msgstr ""
 #: templates/budgets.html.twig templates/optimization.html.twig
 #: templates/budget_core_tab.html.twig templates/budget_ticket_tab.html.twig
 #: templates/timecredits.html.twig templates/timecredit_contract_tab.html.twig
-#: templates/config.html.twig
+#: templates/config.html.twig templates/recommendations.html.twig
 msgid "Status"
 msgstr ""
 
@@ -370,10 +372,21 @@ msgid ""
 msgstr ""
 
 #: templates/optimization.html.twig
-msgid "Findings to review"
+msgid ""
+"Azure Advisor and AWS Cost Optimization Hub also compute their own savings "
+"recommendations, with your discounts."
 msgstr ""
 
 #: templates/optimization.html.twig
+msgid "Provider recommendations"
+msgstr ""
+
+#: templates/optimization.html.twig
+msgid "Findings to review"
+msgstr ""
+
+#: templates/optimization.html.twig templates/ticket_recommendation.html.twig
+#: templates/recommendations.html.twig
 msgid "Estimated monthly saving"
 msgstr ""
 
@@ -431,12 +444,12 @@ msgid "Never measurable with the current sources"
 msgstr ""
 
 #: templates/optimization.html.twig templates/allocation.html.twig
-#: templates/timecredits.html.twig
+#: templates/timecredits.html.twig templates/recommendations.html.twig
 msgid "Show"
 msgstr ""
 
 #: templates/optimization.html.twig templates/timecredits.html.twig
-#: templates/anomalies.html.twig
+#: templates/recommendations.html.twig templates/anomalies.html.twig
 msgid "Filter"
 msgstr ""
 
@@ -467,8 +480,9 @@ msgid ""
 "see the others."
 msgstr ""
 
-#: templates/optimization.html.twig templates/resource_tab.html.twig
-#: templates/ticket_underused.html.twig templates/import.html.twig
+#: templates/optimization.html.twig templates/ticket_recommendation.html.twig
+#: templates/resource_tab.html.twig templates/ticket_underused.html.twig
+#: templates/import.html.twig templates/recommendations.html.twig
 #: templates/underused_ticket_tab.html.twig templates/resources.html.twig
 #: src/Resource.php:48
 msgid "Resource"
@@ -488,7 +502,7 @@ msgstr ""
 msgid "Proposed action"
 msgstr ""
 
-#: templates/optimization.html.twig
+#: templates/optimization.html.twig templates/recommendations.html.twig
 msgid "Decision"
 msgstr ""
 
@@ -580,8 +594,9 @@ msgstr ""
 
 #: templates/_sangfor_accounts.html.twig templates/_aws_accounts.html.twig
 #: templates/_aws_read.html.twig templates/_azure_subscriptions.html.twig
-#: templates/_sangfor_read.html.twig templates/_azure_read.html.twig
-#: templates/_ovh_accounts.html.twig templates/_ovh_read.html.twig
+#: templates/_sangfor_read.html.twig templates/recommendations.html.twig
+#: templates/_azure_read.html.twig templates/_ovh_accounts.html.twig
+#: templates/_ovh_read.html.twig
 msgid "Last read"
 msgstr ""
 
@@ -815,6 +830,12 @@ msgid ""
 msgstr ""
 
 #: templates/_aws_accounts.html.twig
+msgid ""
+"The cost-optimization-hub:ListRecommendations action is needed only to read "
+"the savings recommendations; it changes nothing at AWS."
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
 msgid "Each call is billed by AWS"
 msgstr ""
 
@@ -916,6 +937,20 @@ msgid ""
 "new month may be final."
 msgstr ""
 
+#: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
+msgid "Also read the savings recommendations"
+msgstr ""
+
+#: templates/_aws_accounts.html.twig
+#, php-format
+msgid ""
+"Read only, from AWS Cost Optimization Hub (no extra charge), shown in FinOps "
+"> Optimization > Provider recommendations. Cost Optimization Hub must be "
+"enabled in the AWS console, and the key needs the cost-optimization-"
+"hub:ListRecommendations action (see the policy below). Daily scheduled task: "
+"\"%s\"."
+msgstr ""
+
 #: templates/_ovh_status.html.twig
 #, php-format
 msgid "Read on %s"
@@ -931,8 +966,108 @@ msgstr ""
 msgid "Last success: %s"
 msgstr ""
 
-#: templates/_ovh_status.html.twig
+#: templates/_ovh_status.html.twig templates/recommendations.html.twig
 msgid "Never read"
+msgstr ""
+
+#: templates/ticket_recommendation.html.twig templates/resource_tab.html.twig
+#: templates/ticket_underused.html.twig templates/import.html.twig
+#: templates/recommendations.html.twig templates/underused_ticket_tab.html.twig
+#: templates/resources.html.twig src/ChargebackRule.php:79
+#: src/ChargebackRule.php:108 src/CostBudget.php:92
+#: src/NotificationTargetCostAnomaly.php:75
+msgid "Provider"
+msgstr ""
+
+#: templates/ticket_recommendation.html.twig
+#: templates/ticket_underused.html.twig templates/import.html.twig
+#: templates/resources.html.twig src/ChargebackRule.php:80
+#: src/ChargebackRule.php:109 src/CostBudget.php:93
+msgid "Account"
+msgstr ""
+
+#: templates/ticket_recommendation.html.twig
+msgid "Region"
+msgstr ""
+
+#: templates/ticket_recommendation.html.twig
+#: templates/recommendations.html.twig
+msgid "Recommendation"
+msgstr ""
+
+#: templates/ticket_recommendation.html.twig
+msgid "Open the recommendations"
+msgstr ""
+
+#: templates/ticket_recommendation.html.twig
+msgid ""
+"Ticket proposed by the FinOps plugin and created by the requester. The "
+"plugin changes nothing at the provider: make the change, then write the "
+"decision taken in this ticket."
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Done"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "To do"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Optional"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig src/ConfigPage.php:54
+msgid "Setup assistant"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig templates/_setup_wizard_summary.html.twig
+#, php-format
+msgid "%1$d of %2$d steps done"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid ""
+"Each step shows whether a setting needed by the plugin is done. Open the "
+"steps marked \"To do\", set them, then come back here. Skip what does not "
+"apply to you, then finish. The assistant changes no setting by itself."
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Assistant finished"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Reopen the assistant"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "No step to show with your profile."
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Skipped"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Open the setting"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Do not skip"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Skip"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Skip the assistant"
+msgstr ""
+
+#: templates/_setup_wizard.html.twig
+msgid "Finish"
 msgstr ""
 
 #: templates/_aws_read.html.twig
@@ -1060,7 +1195,7 @@ msgstr ""
 
 #: templates/allocation.html.twig templates/import.html.twig
 #: templates/forecast.html.twig src/Allocation.php:245
-#: src/DashboardCards.php:296
+#: src/DashboardCards.php:302
 msgid "Cost"
 msgstr ""
 
@@ -1218,7 +1353,7 @@ msgid "Link a resource to this asset from Management > FinOps > Resources."
 msgstr ""
 
 #: templates/resource_tab.html.twig templates/overview.html.twig
-#: src/DashboardCards.php:206
+#: src/DashboardCards.php:212
 msgid "Resources not linked to an asset"
 msgstr ""
 
@@ -1227,16 +1362,9 @@ msgid "Linked resources"
 msgstr ""
 
 #: templates/resource_tab.html.twig templates/ticket_underused.html.twig
-#: templates/import.html.twig templates/underused_ticket_tab.html.twig
-#: templates/resources.html.twig src/ChargebackRule.php:79
-#: src/ChargebackRule.php:108 src/CostBudget.php:92
-#: src/NotificationTargetCostAnomaly.php:75
-msgid "Provider"
-msgstr ""
-
-#: templates/resource_tab.html.twig templates/ticket_underused.html.twig
-#: templates/import.html.twig templates/underused_ticket_tab.html.twig
-#: templates/resources.html.twig src/NotificationTargetCostAnomaly.php:76
+#: templates/import.html.twig templates/recommendations.html.twig
+#: templates/underused_ticket_tab.html.twig templates/resources.html.twig
+#: src/NotificationTargetCostAnomaly.php:76
 msgid "Service"
 msgstr ""
 
@@ -1246,12 +1374,6 @@ msgstr ""
 
 #: templates/resource_tab.html.twig
 msgid "Cost by month"
-msgstr ""
-
-#: templates/ticket_underused.html.twig templates/import.html.twig
-#: templates/resources.html.twig src/ChargebackRule.php:80
-#: src/ChargebackRule.php:109 src/CostBudget.php:93
-msgid "Account"
 msgstr ""
 
 #: templates/ticket_underused.html.twig
@@ -1407,8 +1529,8 @@ msgid ""
 "Import a cost file, then review the months and providers that cost the most."
 msgstr ""
 
-#: templates/overview.html.twig src/DashboardCards.php:127
-#: src/DashboardCards.php:247
+#: templates/overview.html.twig src/DashboardCards.php:133
+#: src/DashboardCards.php:253
 msgid "No cost imported yet"
 msgstr ""
 
@@ -1717,6 +1839,27 @@ msgid ""
 "Values the consumed time and the overrun. Leave empty to show only times."
 msgstr ""
 
+#: templates/_setup_wizard_summary.html.twig
+msgid "Setup assistant finished"
+msgstr ""
+
+#: templates/_setup_wizard_summary.html.twig
+#, php-format
+msgid "Setup assistant: %1$d step(s) to do"
+msgstr ""
+
+#: templates/_setup_wizard_summary.html.twig
+msgid "Setup assistant: nothing essential left to do"
+msgstr ""
+
+#: templates/_setup_wizard_summary.html.twig
+msgid "Back to the setup assistant"
+msgstr ""
+
+#: templates/_setup_wizard_summary.html.twig
+msgid "Open the setup assistant"
+msgstr ""
+
 #: templates/_azure_status.html.twig
 msgid "Report being prepared by Azure"
 msgstr ""
@@ -1986,6 +2129,14 @@ msgid ""
 "finished month not read yet, or to follow a report being prepared."
 msgstr ""
 
+#: templates/_azure_subscriptions.html.twig
+#, php-format
+msgid ""
+"Read only, the Cost category of Azure Advisor, shown in FinOps > "
+"Optimization > Provider recommendations. The Cost Management Reader role "
+"already allows it. Daily scheduled task: \"%s\"."
+msgstr ""
+
 #: templates/import.html.twig
 msgid ""
 "Bring the costs of a provider into GLPI from a CSV file, whatever the "
@@ -2176,7 +2327,7 @@ msgstr ""
 msgid "Delete this import and its cost lines?"
 msgstr ""
 
-#: templates/import.html.twig
+#: templates/import.html.twig src/ProviderRecommendation.php:542
 msgid "Delete"
 msgstr ""
 
@@ -2216,7 +2367,7 @@ msgid ""
 "the owners of rising services whether the increase is expected."
 msgstr ""
 
-#: templates/forecast.html.twig src/Menu.php:121
+#: templates/forecast.html.twig src/Menu.php:126
 msgid "Costs"
 msgstr ""
 
@@ -2289,7 +2440,7 @@ msgid ""
 "At least %d complete months of costs are needed to forecast the next months."
 msgstr ""
 
-#: templates/forecast.html.twig src/DashboardCards.php:297
+#: templates/forecast.html.twig src/DashboardCards.php:303
 msgid "Forecast"
 msgstr ""
 
@@ -2317,7 +2468,7 @@ msgstr ""
 msgid "Trend"
 msgstr ""
 
-#: templates/forecast.html.twig src/DashboardCards.php:409
+#: templates/forecast.html.twig src/DashboardCards.php:453
 msgid "Not specified"
 msgstr ""
 
@@ -2356,7 +2507,7 @@ msgid ""
 "cost sources are available."
 msgstr ""
 
-#: templates/config.html.twig src/ConfigPage.php:51
+#: templates/config.html.twig src/ConfigPage.php:53 src/SetupWizard.php:119
 msgid "General"
 msgstr ""
 
@@ -2572,7 +2723,8 @@ msgid ""
 "Internet access."
 msgstr ""
 
-#: templates/config.html.twig src/ConfigPage.php:52
+#: templates/config.html.twig templates/recommendations.html.twig
+#: src/ConfigPage.php:55 src/SetupWizard.php:107
 msgid "Cost sources"
 msgstr ""
 
@@ -2608,7 +2760,7 @@ msgid ""
 "issues of the project."
 msgstr ""
 
-#: templates/config.html.twig src/ConfigPage.php:53
+#: templates/config.html.twig src/ConfigPage.php:56
 msgid "About"
 msgstr ""
 
@@ -2650,6 +2802,129 @@ msgstr ""
 
 #: templates/_sangfor_read.html.twig
 msgid "Manage the Sangfor SCP platforms"
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid ""
+"The savings recommendations computed by the cloud providers themselves "
+"(Azure Advisor, AWS Cost Optimization Hub): resizing, idle resources, "
+"reservations and savings plans, with the estimated monthly saving that takes "
+"your discounts into account. Each one is linked to the FinOps resource and "
+"to the GLPI asset when they are known."
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid ""
+"Review each recommendation: accept it, or dismiss it with a reason, and "
+"create the proposed ticket to follow the change. Nothing is applied at the "
+"provider: the change is made by your team, then the recommendation "
+"disappears from the provider and is counted as achieved."
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid "Back to the under-used resources"
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid "Identified monthly savings"
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid "Achieved monthly savings"
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid "Recommendations to review"
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid "Accepted, waiting for the change"
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid "Where the recommendations come from"
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid "No account reads the recommendations yet"
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid ""
+"In the plugin configuration, tab \"Cost sources\", edit an AWS account or an "
+"Azure subscription and tick \"Also read the savings recommendations\". The "
+"same keys as for the costs are used."
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid "Open the cost sources"
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid "Failed"
+msgstr ""
+
+#: templates/recommendations.html.twig
+#, php-format
+msgid "%d recommendation"
+msgid_plural "%d recommendations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/recommendations.html.twig
+msgid "Read the recommendations"
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid ""
+"Read only: the plugin never applies, postpones or dismisses anything at the "
+"provider."
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid "No recommendation in this list."
+msgstr ""
+
+#: templates/recommendations.html.twig
+#, php-format
+msgid "Only the %d recommendations with the highest saving are shown."
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid "Resource not imported in FinOps yet"
+msgstr ""
+
+#: templates/recommendations.html.twig
+#, php-format
+msgid "Computed on %s"
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid "Not given"
+msgstr ""
+
+#: templates/recommendations.html.twig
+#, php-format
+msgid "At the provider: %s"
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid ""
+"Create a ticket prefilled with this recommendation and its estimated saving?"
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid ""
+"Proposed ticket: it is created only when you click, prefilled with the "
+"recommendation, then opened so that you can complete it."
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid "Change the status"
+msgstr ""
+
+#: templates/recommendations.html.twig
+msgid "Reason (required to dismiss)"
 msgstr ""
 
 #: templates/underused_ticket_tab.html.twig
@@ -3176,37 +3451,37 @@ msgid_plural "Chargeback rules"
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/anomaly.php:36
+#: front/anomaly.php:35
 #, php-format
 msgid ""
 "%1$d cost series checked: %2$d anomalies, %3$d new, %4$d no longer valid."
 msgstr ""
 
-#: front/aws.php:40 front/aws.php:51
+#: front/aws.php:39 front/aws.php:50
 msgid "AWS account saved."
 msgstr ""
 
-#: front/aws.php:58
+#: front/aws.php:57
 msgid "AWS account deleted; the costs already read are kept."
 msgstr ""
 
-#: front/aws.php:66
+#: front/aws.php:65
 msgid ""
 "Connection to AWS Cost Explorer works: the access key may read the costs."
 msgstr ""
 
-#: front/aws.php:69
+#: front/aws.php:68
 #, php-format
 msgid "Connection to AWS Cost Explorer failed: %s"
 msgstr ""
 
-#: front/aws.php:79
+#: front/aws.php:78
 msgid ""
 "AWS read: nothing new to ask for, no call made. The days of the current "
 "month are read once AWS marks them final."
 msgstr ""
 
-#: front/aws.php:92
+#: front/aws.php:91
 #, php-format
 msgid "AWS read failed, the costs already read are kept: %s"
 msgstr ""
@@ -3264,8 +3539,12 @@ msgstr ""
 msgid "%1$d budgets checked, %2$d new alerts"
 msgstr ""
 
-#: front/config.php:39
+#: front/config.php:41
 msgid "Settings saved."
+msgstr ""
+
+#: front/config.php:54
+msgid "Unknown action."
 msgstr ""
 
 #: front/import.php:50
@@ -3340,6 +3619,23 @@ msgstr ""
 msgid "OVHcloud read failed, the costs already read are kept: %s"
 msgstr ""
 
+#: front/recommendation.php:49
+msgid "Reading the recommendations is not enabled for this account."
+msgstr ""
+
+#: front/recommendation.php:61
+#, php-format
+msgid "Reading the recommendations failed: %s"
+msgstr ""
+
+#: front/recommendation.php:75
+msgid "Recommendation status saved."
+msgstr ""
+
+#: front/recommendation.php:88
+msgid "A ticket already exists for this recommendation."
+msgstr ""
+
 #: front/resource.php:39
 msgid "Link removed."
 msgstr ""
@@ -3386,25 +3682,40 @@ msgid ""
 "%s"
 msgstr ""
 
-#: front/timecredit.php:55 front/timecredit.php:69
+#: front/timecredit.php:57 front/timecredit.php:71
 msgid "Time credit saved."
 msgstr ""
 
-#: front/timecredit.php:76
+#: front/timecredit.php:78
 msgid "Time credit deleted. The contract, tickets and tasks are kept."
 msgstr ""
 
-#: front/timecredit.php:84 src/TimeCredit.php:615
+#: front/timecredit.php:86 src/TimeCredit.php:615
 #, php-format
 msgid "%1$d time credits checked, %2$d new alerts"
 msgstr ""
 
-#: front/timecredit.php:100
+#: front/timecredit.php:102
 msgid "The task is no longer counted in the time credits."
 msgstr ""
 
-#: front/timecredit.php:101
+#: front/timecredit.php:103
 msgid "The task is counted again in the time credits."
+msgstr ""
+
+#: hook.php:40
+#, php-format
+msgid "The backup before the update failed, so the update was not run: %s"
+msgstr ""
+
+#: hook.php:68
+#, php-format
+msgid "The data backup failed, so nothing was deleted: %s"
+msgstr ""
+
+#: hook.php:79
+#, php-format
+msgid "Plugin data saved in %s before uninstallation."
 msgstr ""
 
 #: src/AccountingExport.php:239
@@ -3480,47 +3791,54 @@ msgstr ""
 msgid "glpi_id tag"
 msgstr ""
 
-#: src/Aws/AwsException.php:111
+#: src/Aws/AwsException.php:116
 msgid "AWS cannot be reached (network, proxy or firewall)."
 msgstr ""
 
-#: src/Aws/AwsException.php:113
+#: src/Aws/AwsException.php:118
 msgid ""
 "AWS refused the access key: check the access key ID and the secret access "
 "key, and that the key is active."
 msgstr ""
 
-#: src/Aws/AwsException.php:118
+#: src/Aws/AwsException.php:123
 msgid ""
 "AWS recognised the access key, but its IAM user may not read the costs: "
 "allow the ce:GetCostAndUsage action."
 msgstr ""
 
-#: src/Aws/AwsException.php:123
+#: src/Aws/AwsException.php:128
 msgid ""
 "Cost Explorer has no data for this AWS account yet: check that Cost Explorer "
 "is enabled in the AWS Billing and Cost Management console."
 msgstr ""
 
-#: src/Aws/AwsException.php:127
+#: src/Aws/AwsException.php:132
 msgid "AWS limits the number of calls: try again in a few minutes."
 msgstr ""
 
-#: src/Aws/AwsException.php:128
+#: src/Aws/AwsException.php:133
 msgid "AWS Cost Explorer is unavailable: try again later."
 msgstr ""
 
-#: src/Aws/AwsException.php:130
+#: src/Aws/AwsException.php:135
 msgid ""
 "More pages than the number of calls allowed for one read: reduce the number "
 "of months or allow more calls."
 msgstr ""
 
-#: src/Aws/AwsException.php:134
+#: src/Aws/AwsException.php:139
 msgid "The access key of this AWS account is incomplete."
 msgstr ""
 
-#: src/Aws/AwsException.php:136
+#: src/Aws/AwsException.php:141
+msgid ""
+"AWS refused to give the savings recommendations: enable Cost Optimization "
+"Hub in the AWS Billing and Cost Management console, and allow the cost-"
+"optimization-hub:ListRecommendations action to the IAM user of the key."
+msgstr ""
+
+#: src/Aws/AwsException.php:147
 msgid "AWS sent an unexpected answer."
 msgstr ""
 
@@ -3711,7 +4029,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AzureSubscription.php:543
+#: src/AzureSubscription.php:543 src/ProviderRecommendation.php:773
 #, php-format
 msgid "%d call made."
 msgid_plural "%d calls made."
@@ -3769,7 +4087,8 @@ msgstr ""
 msgid "Budget at risk, projection above the budget: %s"
 msgstr ""
 
-#: src/BudgetTicket.php:176 src/UnderusedTicket.php:141
+#: src/BudgetTicket.php:176 src/ProviderRecommendation.php:696
+#: src/UnderusedTicket.php:141
 msgid "The ticket could not be created."
 msgstr ""
 
@@ -3840,6 +4159,107 @@ msgstr ""
 msgid ""
 "GLPI refuses this address: its protocol or host does not match the server-"
 "side URL allowlist (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:50
+msgid "Write the restore (without it: simulation only)"
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:66
+msgid ""
+"Simulation only, nothing was written. Run again with --apply to restore."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:73
+#, php-format
+msgid "Restore refused: %s"
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:79
+#, php-format
+msgid "Data replaced by the restore saved first in %s."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:83
+msgid "Restore done."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:111
+#, php-format
+msgid "Backup %1$s: version %2$s, made on %3$s (%4$s)."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:119
+#, php-format
+msgid "Copy of the data taken before the update to version %s."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:125
+#, php-format
+msgid "Table %1$s: %2$d row(s) in the backup replace the %3$d current row(s)."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:132
+#, php-format
+msgid "Settings: %1$d value(s). Rights: %2$d profile right(s)."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:138
+msgid ""
+"Older data: the plugin is marked as to be updated, run its update to replay "
+"the migration."
+msgstr ""
+
+#: src/Console/BackupCreateCommand.php:35
+msgid "Back up the plugin data"
+msgstr ""
+
+#: src/Console/BackupCreateCommand.php:43
+#, php-format
+msgid "Backup failed: %s"
+msgstr ""
+
+#: src/Console/BackupCreateCommand.php:48
+#, php-format
+msgid "Backup written: %s"
+msgstr ""
+
+#: src/Console/BackupListCommand.php:34
+msgid "List the plugin data backups"
+msgstr ""
+
+#: src/Console/BackupListCommand.php:40
+#, php-format
+msgid "Backup directory: %s"
+msgstr ""
+
+#: src/Console/BackupListCommand.php:42
+msgid "No backup yet."
+msgstr ""
+
+#: src/Console/BackupListCommand.php:50
+msgid "Data version"
+msgstr ""
+
+#: src/Console/BackupListCommand.php:51
+msgid "Before update to"
+msgstr ""
+
+#: src/Console/BackupRestoreCommand.php:36
+msgid "Restore a plugin data backup (simulation without --apply)"
+msgstr ""
+
+#: src/Console/BackupRestoreCommand.php:37
+msgid "Backup file name, as shown by the list command"
+msgstr ""
+
+#: src/Console/BackupRollbackCommand.php:37
+msgid ""
+"Restore the copy taken before the last update (simulation without --apply)"
+msgstr ""
+
+#: src/Console/BackupRollbackCommand.php:46
+msgid "No copy taken before an update."
 msgstr ""
 
 #: src/CostAnomaly.php:57
@@ -3930,7 +4350,7 @@ msgid_plural "Cost lines"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/DashboardCards.php:63 src/Menu.php:54
+#: src/DashboardCards.php:63 src/Menu.php:59
 msgid "FinOps"
 msgstr ""
 
@@ -3975,35 +4395,49 @@ msgstr ""
 msgid "FinOps: costs of the last months and forecast"
 msgstr ""
 
-#: src/DashboardCards.php:132 src/DashboardCards.php:253
+#: src/DashboardCards.php:84
+msgid "FinOps: identified and achieved savings (provider recommendations)"
+msgstr ""
+
+#: src/DashboardCards.php:138 src/DashboardCards.php:259
 #, php-format
 msgid "Cost of %1$s (%2$s)"
 msgstr ""
 
-#: src/DashboardCards.php:151
+#: src/DashboardCards.php:157
 msgid "No previous month to compare with"
 msgstr ""
 
-#: src/DashboardCards.php:157
+#: src/DashboardCards.php:163
 #, php-format
 msgid "Change from %1$s to %2$s, in %% (%3$s)"
 msgstr ""
 
-#: src/DashboardCards.php:227
+#: src/DashboardCards.php:233
 #, php-format
 msgid "Sudden cost increases in the last %d days"
 msgstr ""
 
-#: src/DashboardCards.php:262
+#: src/DashboardCards.php:268
 #, php-format
 msgid "Projected end of %1$s (%2$s), range %3$s to %4$s"
 msgstr ""
 
-#: src/DashboardCards.php:333
+#: src/DashboardCards.php:339
 msgid "Threshold reached or projection above budget"
 msgstr ""
 
-#: src/DashboardCards.php:370
+#: src/DashboardCards.php:377
+#, php-format
+msgid "Identified per month (%s)"
+msgstr ""
+
+#: src/DashboardCards.php:382
+#, php-format
+msgid "Achieved per month (%s)"
+msgstr ""
+
+#: src/DashboardCards.php:414
 msgid "Cost sources whose last reading failed"
 msgstr ""
 
@@ -4062,19 +4496,19 @@ msgid ""
 "first."
 msgstr ""
 
-#: src/Menu.php:137
+#: src/Menu.php:142
 msgid "Anomalies"
 msgstr ""
 
-#: src/Menu.php:143
+#: src/Menu.php:148 src/SetupWizard.php:148
 msgid "Allocation"
 msgstr ""
 
-#: src/Menu.php:149
+#: src/Menu.php:154
 msgid "Optimization"
 msgstr ""
 
-#: src/Menu.php:156
+#: src/Menu.php:161
 msgid "Import"
 msgstr ""
 
@@ -4154,6 +4588,145 @@ msgstr ""
 msgid "Delete an import or a budget"
 msgstr ""
 
+#: src/ProviderRecommendation.php:83
+msgid "Provider recommendation"
+msgid_plural "Provider recommendations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ProviderRecommendation.php:135
+msgid "To review"
+msgstr ""
+
+#: src/ProviderRecommendation.php:138
+msgid "Accepted"
+msgstr ""
+
+#: src/ProviderRecommendation.php:141
+msgid "Achieved"
+msgstr ""
+
+#: src/ProviderRecommendation.php:144 src/ProviderRecommendation.php:555
+msgid "Dismissed"
+msgstr ""
+
+#: src/ProviderRecommendation.php:147
+msgid "No longer proposed"
+msgstr ""
+
+#: src/ProviderRecommendation.php:536
+msgid "Resize"
+msgstr ""
+
+#: src/ProviderRecommendation.php:537
+msgid "Stop"
+msgstr ""
+
+#: src/ProviderRecommendation.php:538
+msgid "Upgrade to a newer generation"
+msgstr ""
+
+#: src/ProviderRecommendation.php:539
+msgid "Purchase a Savings Plan"
+msgstr ""
+
+#: src/ProviderRecommendation.php:540
+msgid "Purchase reserved instances"
+msgstr ""
+
+#: src/ProviderRecommendation.php:541
+msgid "Migrate to Graviton"
+msgstr ""
+
+#: src/ProviderRecommendation.php:543
+msgid "Scale in"
+msgstr ""
+
+#: src/ProviderRecommendation.php:553
+msgid "New"
+msgstr ""
+
+#: src/ProviderRecommendation.php:554
+msgid "Postponed"
+msgstr ""
+
+#: src/ProviderRecommendation.php:556
+msgid "Completed"
+msgstr ""
+
+#: src/ProviderRecommendation.php:569
+msgid "Very low"
+msgstr ""
+
+#: src/ProviderRecommendation.php:570
+msgid "Low"
+msgstr ""
+
+#: src/ProviderRecommendation.php:571
+msgid "Medium"
+msgstr ""
+
+#: src/ProviderRecommendation.php:572
+msgid "High"
+msgstr ""
+
+#: src/ProviderRecommendation.php:573
+msgid "Very high"
+msgstr ""
+
+#: src/ProviderRecommendation.php:578
+#, php-format
+msgid "Effort: %s"
+msgstr ""
+
+#: src/ProviderRecommendation.php:579
+#, php-format
+msgid "Impact: %s"
+msgstr ""
+
+#: src/ProviderRecommendation.php:626
+msgid "You are not allowed to change this recommendation."
+msgstr ""
+
+#: src/ProviderRecommendation.php:629
+msgid "Unknown status."
+msgstr ""
+
+#: src/ProviderRecommendation.php:633
+msgid "Explain why the recommendation is dismissed."
+msgstr ""
+
+#: src/ProviderRecommendation.php:643
+msgid "The status could not be saved."
+msgstr ""
+
+#: src/ProviderRecommendation.php:669
+msgid "You are not allowed to create a ticket for this recommendation."
+msgstr ""
+
+#: src/ProviderRecommendation.php:683
+#, php-format
+msgid "Savings recommendation: %1$s (%2$s)"
+msgstr ""
+
+#: src/ProviderRecommendation.php:710
+msgid ""
+"Reads the savings recommendations of the AWS accounts and Azure "
+"subscriptions marked for it"
+msgstr ""
+
+#: src/ProviderRecommendation.php:760
+#, php-format
+msgid "Recommendations read: %1$d new, %2$d updated, %3$d no longer proposed."
+msgstr ""
+
+#: src/ProviderRecommendation.php:767
+#, php-format
+msgid "%d recommendation left out: incomplete answer."
+msgid_plural "%d recommendations left out: incomplete answer."
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/Sangfor/ScpException.php:52
 msgid "Sangfor SCP cannot be reached (address, network, proxy or firewall)."
 msgstr ""
@@ -4228,6 +4801,98 @@ msgstr ""
 
 #: src/SangforAccount.php:151
 msgid "The user name or the password is too long or not printable."
+msgstr ""
+
+#: src/SetupWizard.php:92
+msgid "Setup > Plugins > FinOps"
+msgstr ""
+
+#: src/SetupWizard.php:93
+msgid "Management > FinOps"
+msgstr ""
+
+#: src/SetupWizard.php:98
+msgid "Connect at least one cost source"
+msgstr ""
+
+#: src/SetupWizard.php:100
+msgid ""
+"Without a cost source, every FinOps page stays empty. Add an AWS account, an "
+"Azure subscription, an OVHcloud account or a Sangfor platform (read only), "
+"or import a CSV cost file from Management > FinOps > Import."
+msgstr ""
+
+#: src/SetupWizard.php:111
+msgid "Check the default currency"
+msgstr ""
+
+#: src/SetupWizard.php:113
+msgid ""
+"Used when a cost line gives no currency, and for the budgets. The euro is "
+"used until the settings are saved once: check it, change it if needed, then "
+"save."
+msgstr ""
+
+#: src/SetupWizard.php:123
+msgid "Create a first budget"
+msgstr ""
+
+#: src/SetupWizard.php:125
+msgid ""
+"A budget follows the costs of an entity, a provider, an account or a cost "
+"center over a month, a quarter or a year, and raises an alert at its "
+"thresholds."
+msgstr ""
+
+#: src/SetupWizard.php:138
+msgid "Define the chargeback rules"
+msgstr ""
+
+#: src/SetupWizard.php:140
+msgid ""
+"A chargeback rule sends the costs of a tag, an account or a provider to an "
+"entity or a cost center, and spreads the shared costs. It feeds the showback "
+"and the accounting export."
+msgstr ""
+
+#: src/SetupWizard.php:153
+msgid "Follow the time credits of the contracts"
+msgstr ""
+
+#: src/SetupWizard.php:155
+msgid ""
+"Optional: a time credit counts the hours spent on the tickets of a GLPI "
+"contract against the hours bought, and warns before they run out."
+msgstr ""
+
+#: src/SetupWizard.php:168
+msgid "Check the automatic actions"
+msgstr ""
+
+#: src/SetupWizard.php:170
+msgid ""
+"The budget alerts and the cost anomalies are computed by GLPI automatic "
+"actions: they must be enabled and GLPI must run them (cron). The scheduled "
+"reads of AWS and Azure stay disabled until you turn them on."
+msgstr ""
+
+#: src/SetupWizard.php:181
+msgid "Setup > Automatic actions"
+msgstr ""
+
+#: src/SetupWizard.php:186
+msgid "Give the FinOps rights to the profiles"
+msgstr ""
+
+#: src/SetupWizard.php:188
+msgid ""
+"At installation, only the profiles that can change the GLPI configuration "
+"get the FinOps rights. Open the FinOps tab of each profile that reads the "
+"costs or manages the budgets."
+msgstr ""
+
+#: src/SetupWizard.php:194
+msgid "Administration > Profiles > (profile) > FinOps"
 msgstr ""
 
 #: src/Source/AwsCostExplorerSource.php:39
@@ -4552,272 +5217,4 @@ msgstr ""
 
 #: src/UnderusedTicket.php:270
 msgid "FinOps optimization"
-msgstr ""
-
-#: front/config.php
-msgid "Unknown action."
-msgstr ""
-
-#: src/ConfigPage.php templates/_setup_wizard.html.twig
-msgid "Setup assistant"
-msgstr ""
-
-#: src/SetupWizard.php
-msgid "Setup > Plugins > FinOps"
-msgstr ""
-
-#: src/SetupWizard.php
-msgid "Management > FinOps"
-msgstr ""
-
-#: src/SetupWizard.php
-msgid "Connect at least one cost source"
-msgstr ""
-
-#: src/SetupWizard.php
-msgid ""
-"Without a cost source, every FinOps page stays empty. Add an AWS account, an "
-"Azure subscription, an OVHcloud account or a Sangfor platform (read only), "
-"or import a CSV cost file from Management > FinOps > Import."
-msgstr ""
-
-#: src/SetupWizard.php
-msgid "Check the default currency"
-msgstr ""
-
-#: src/SetupWizard.php
-msgid ""
-"Used when a cost line gives no currency, and for the budgets. The euro is "
-"used until the settings are saved once: check it, change it if needed, then "
-"save."
-msgstr ""
-
-#: src/SetupWizard.php
-msgid "Create a first budget"
-msgstr ""
-
-#: src/SetupWizard.php
-msgid ""
-"A budget follows the costs of an entity, a provider, an account or a cost "
-"center over a month, a quarter or a year, and raises an alert at its "
-"thresholds."
-msgstr ""
-
-#: src/SetupWizard.php
-msgid "Define the chargeback rules"
-msgstr ""
-
-#: src/SetupWizard.php
-msgid ""
-"A chargeback rule sends the costs of a tag, an account or a provider to an "
-"entity or a cost center, and spreads the shared costs. It feeds the showback "
-"and the accounting export."
-msgstr ""
-
-#: src/SetupWizard.php
-msgid "Follow the time credits of the contracts"
-msgstr ""
-
-#: src/SetupWizard.php
-msgid ""
-"Optional: a time credit counts the hours spent on the tickets of a GLPI "
-"contract against the hours bought, and warns before they run out."
-msgstr ""
-
-#: src/SetupWizard.php
-msgid "Check the automatic actions"
-msgstr ""
-
-#: src/SetupWizard.php
-msgid ""
-"The budget alerts and the cost anomalies are computed by GLPI automatic "
-"actions: they must be enabled and GLPI must run them (cron). The scheduled "
-"reads of AWS and Azure stay disabled until you turn them on."
-msgstr ""
-
-#: src/SetupWizard.php
-msgid "Setup > Automatic actions"
-msgstr ""
-
-#: src/SetupWizard.php
-msgid "Give the FinOps rights to the profiles"
-msgstr ""
-
-#: src/SetupWizard.php
-msgid ""
-"At installation, only the profiles that can change the GLPI configuration "
-"get the FinOps rights. Open the FinOps tab of each profile that reads the "
-"costs or manages the budgets."
-msgstr ""
-
-#: src/SetupWizard.php
-msgid "Administration > Profiles > (profile) > FinOps"
-msgstr ""
-
-#: templates/_setup_wizard.html.twig templates/_setup_wizard_summary.html.twig
-#, php-format
-msgid "%1$d of %2$d steps done"
-msgstr ""
-
-#: templates/_setup_wizard.html.twig
-msgid "Assistant finished"
-msgstr ""
-
-#: templates/_setup_wizard.html.twig
-msgid "Do not skip"
-msgstr ""
-
-#: templates/_setup_wizard.html.twig
-msgid "Done"
-msgstr ""
-
-#: templates/_setup_wizard.html.twig
-msgid ""
-"Each step shows whether a setting needed by the plugin is done. Open the "
-"steps marked \"To do\", set them, then come back here. Skip what does not "
-"apply to you, then finish. The assistant changes no setting by itself."
-msgstr ""
-
-#: templates/_setup_wizard.html.twig
-msgid "Finish"
-msgstr ""
-
-#: templates/_setup_wizard.html.twig
-msgid "No step to show with your profile."
-msgstr ""
-
-#: templates/_setup_wizard.html.twig
-msgid "Open the setting"
-msgstr ""
-
-#: templates/_setup_wizard.html.twig
-msgid "Optional"
-msgstr ""
-
-#: templates/_setup_wizard.html.twig
-msgid "Reopen the assistant"
-msgstr ""
-
-#: templates/_setup_wizard.html.twig
-msgid "Skip"
-msgstr ""
-
-#: templates/_setup_wizard.html.twig
-msgid "Skip the assistant"
-msgstr ""
-
-#: templates/_setup_wizard.html.twig
-msgid "Skipped"
-msgstr ""
-
-#: templates/_setup_wizard.html.twig
-msgid "To do"
-msgstr ""
-
-#: templates/_setup_wizard_summary.html.twig
-msgid "Back to the setup assistant"
-msgstr ""
-
-#: templates/_setup_wizard_summary.html.twig
-msgid "Open the setup assistant"
-msgstr ""
-
-#: templates/_setup_wizard_summary.html.twig
-msgid "Setup assistant finished"
-msgstr ""
-
-#: templates/_setup_wizard_summary.html.twig
-#, php-format
-msgid "Setup assistant: %1$d step(s) to do"
-msgstr ""
-
-#: templates/_setup_wizard_summary.html.twig
-msgid "Setup assistant: nothing essential left to do"
-msgstr ""
-
-msgid "Back up the plugin data"
-msgstr ""
-
-#, php-format
-msgid "Backup %1$s: version %2$s, made on %3$s (%4$s)."
-msgstr ""
-
-#, php-format
-msgid "Backup directory: %s"
-msgstr ""
-
-#, php-format
-msgid "Backup failed: %s"
-msgstr ""
-
-msgid "Backup file name, as shown by the list command"
-msgstr ""
-
-#, php-format
-msgid "Backup written: %s"
-msgstr ""
-
-#, php-format
-msgid "Data replaced by the restore saved first in %s."
-msgstr ""
-
-msgid "List the plugin data backups"
-msgstr ""
-
-msgid "No backup yet."
-msgstr ""
-
-msgid "No copy taken before an update."
-msgstr ""
-
-msgid "Older data: the plugin is marked as to be updated, run its update to replay the migration."
-msgstr ""
-
-#, php-format
-msgid "Plugin data saved in %s before uninstallation."
-msgstr ""
-
-msgid "Restore a plugin data backup (simulation without --apply)"
-msgstr ""
-
-msgid "Restore done."
-msgstr ""
-
-#, php-format
-msgid "Restore refused: %s"
-msgstr ""
-
-msgid "Restore the copy taken before the last update (simulation without --apply)"
-msgstr ""
-
-#, php-format
-msgid "Settings: %1$d value(s). Rights: %2$d profile right(s)."
-msgstr ""
-
-msgid "Simulation only, nothing was written. Run again with --apply to restore."
-msgstr ""
-
-#, php-format
-msgid "Table %1$s: %2$d row(s) in the backup replace the %3$d current row(s)."
-msgstr ""
-
-#, php-format
-msgid "The backup before the update failed, so the update was not run: %s"
-msgstr ""
-
-#, php-format
-msgid "The data backup failed, so nothing was deleted: %s"
-msgstr ""
-
-msgid "Write the restore (without it: simulation only)"
-msgstr ""
-
-msgid "Before update to"
-msgstr ""
-
-#, php-format
-msgid "Copy of the data taken before the update to version %s."
-msgstr ""
-
-msgid "Data version"
 msgstr ""

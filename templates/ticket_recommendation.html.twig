@@ -1,0 +1,29 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Contenu du ticket proposé pour une recommandation d'économies d'un fournisseur (issue #132),
+   créé sur le clic de l'utilisateur : ressource, recommandation, économie estimée et lien vers la
+   page des recommandations. Rien n'est appliqué chez le fournisseur par le plugin. #}
+<p><strong>{{ row.summary ?: row.action }}</strong></p>
+<ul>
+   <li>{{ _n('Resource', 'Resources', 1, 'finops') }} : {{ row.resource }}</li>
+   <li>{{ __('Provider', 'finops') }} : {{ row.provider }}</li>
+   {% if row.account %}<li>{{ __('Account', 'finops') }} : {{ row.account }}</li>{% endif %}
+   {% if row.region %}<li>{{ __('Region', 'finops') }} : {{ row.region }}</li>{% endif %}
+   <li>{{ __('Entity') }} : {{ row.entity }}</li>
+   {% if row.target %}<li>{{ __('Recommendation', 'finops') }} : {{ row.target }}</li>{% endif %}
+   {% if row.monthly_savings != '' and row.currency %}<li>{{ __('Estimated monthly saving', 'finops') }} : {{ row.monthly_savings|number_format(2, '.', ' ') }} {{ row.currency }}</li>{% endif %}
+</ul>
+<p>{{ __('Open the recommendations', 'finops') }} : <a href="{{ url }}">{{ url }}</a></p>
+<p><em>{{ __('Ticket proposed by the FinOps plugin and created by the requester. The plugin changes nothing at the provider: make the change, then write the decision taken in this ticket.', 'finops') }}</em></p>

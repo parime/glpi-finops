@@ -70,6 +70,19 @@
             </div>
          </div>
       </div>
+      <div class="form-field row col-12 mb-2">
+         <div class="col-xxl-5"></div>
+         <div class="col-xxl-7 field-container">
+            <input type="hidden" name="read_recommendations" value="0" />
+            <label class="form-check">
+               <input type="checkbox" class="form-check-input" name="read_recommendations" value="1" {{ not creation and account.read_recommendations ? 'checked' : '' }} />
+               <span class="form-check-label"><i class="ti ti-pig-money me-1" aria-hidden="true"></i>{{ __('Also read the savings recommendations', 'finops') }}</span>
+            </label>
+            <div class="form-hint">
+               {{ __('Read only, from AWS Cost Optimization Hub (no extra charge), shown in FinOps > Optimization > Provider recommendations. Cost Optimization Hub must be enabled in the AWS console, and the key needs the cost-optimization-hub:ListRecommendations action (see the policy below). Daily scheduled task: "%s".', 'finops')|format('providerrecommendations') }}
+            </div>
+         </div>
+      </div>
       <button type="submit" name="{{ creation ? 'add' : 'update' }}" value="1" class="btn btn-primary">
          <i class="ti ti-device-floppy me-1"></i>{{ creation ? __('Add') : __('Save') }}
       </button>
@@ -89,12 +102,16 @@
   "Statement": [
     {
       "Effect": "Allow",
-      "Action": "ce:GetCostAndUsage",
+      "Action": [
+        "ce:GetCostAndUsage",
+        "cost-optimization-hub:ListRecommendations"
+      ],
       "Resource": "*"
     }
   ]
 }</code></pre>
          <p class="mb-0">{{ __('With the management account of an AWS organisation, the costs of all member accounts are read.', 'finops') }}</p>
+         <p class="mb-0 mt-2 small">{{ __('The cost-optimization-hub:ListRecommendations action is needed only to read the savings recommendations; it changes nothing at AWS.', 'finops') }}</p>
       </div>
       <div class="alert alert-warning">
          <h4 class="alert-title"><i class="ti ti-coin me-1"></i>{{ __('Each call is billed by AWS', 'finops') }}</h4>
