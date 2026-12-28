@@ -104,7 +104,8 @@ final class FakeAzureAdvisor implements AzureTransport
                 ],
             ],
             [
-                'id'         => $base . 'Microsoft.Compute/disks/disk-orphan/providers/Microsoft.Advisor/recommendations/bbbb1111',
+                'id'         => $base . 'Microsoft.Compute/disks/disk-orphan'
+                    . '/providers/Microsoft.Advisor/recommendations/bbbb1111',
                 'name'       => 'bbbb1111',
                 'type'       => 'Microsoft.Advisor/recommendations',
                 'properties' => [
@@ -123,7 +124,8 @@ final class FakeAzureAdvisor implements AzureTransport
                 ],
             ],
             [
-                'id'         => $base . 'Microsoft.Storage/storageAccounts/stfinops/providers/Microsoft.Advisor/recommendations/cccc2222',
+                'id'         => $base . 'Microsoft.Storage/storageAccounts/stfinops'
+                    . '/providers/Microsoft.Advisor/recommendations/cccc2222',
                 'name'       => 'cccc2222',
                 'type'       => 'Microsoft.Advisor/recommendations',
                 'properties' => [

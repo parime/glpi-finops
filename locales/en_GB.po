@@ -3220,3 +3220,203 @@ msgstr "Copy of the data taken before the update to version %s."
 
 msgid "Data version"
 msgstr "Data version"
+
+msgid "Azure Advisor and AWS Cost Optimization Hub also compute their own savings recommendations, with your discounts."
+msgstr "Azure Advisor and AWS Cost Optimization Hub also compute their own savings recommendations, with your discounts."
+
+msgid "Provider recommendations"
+msgstr "Provider recommendations"
+
+msgid "The cost-optimization-hub:ListRecommendations action is needed only to read the savings recommendations; it changes nothing at AWS."
+msgstr "The cost-optimization-hub:ListRecommendations action is needed only to read the savings recommendations; it changes nothing at AWS."
+
+msgid "Also read the savings recommendations"
+msgstr "Also read the savings recommendations"
+
+#, php-format
+msgid "Read only, from AWS Cost Optimization Hub (no extra charge), shown in FinOps > Optimization > Provider recommendations. Cost Optimization Hub must be enabled in the AWS console, and the key needs the cost-optimization-hub:ListRecommendations action (see the policy below). Daily scheduled task: \"%s\"."
+msgstr "Read only, from AWS Cost Optimization Hub (no extra charge), shown in FinOps > Optimization > Provider recommendations. Cost Optimization Hub must be enabled in the AWS console, and the key needs the cost-optimization-hub:ListRecommendations action (see the policy below). Daily scheduled task: \"%s\"."
+
+msgid "Region"
+msgstr "Region"
+
+msgid "Recommendation"
+msgstr "Recommendation"
+
+msgid "Open the recommendations"
+msgstr "Open the recommendations"
+
+msgid "Ticket proposed by the FinOps plugin and created by the requester. The plugin changes nothing at the provider: make the change, then write the decision taken in this ticket."
+msgstr "Ticket proposed by the FinOps plugin and created by the requester. The plugin changes nothing at the provider: make the change, then write the decision taken in this ticket."
+
+#, php-format
+msgid "Read only, the Cost category of Azure Advisor, shown in FinOps > Optimization > Provider recommendations. The Cost Management Reader role already allows it. Daily scheduled task: \"%s\"."
+msgstr "Read only, the Cost category of Azure Advisor, shown in FinOps > Optimization > Provider recommendations. The Cost Management Reader role already allows it. Daily scheduled task: \"%s\"."
+
+msgid "The savings recommendations computed by the cloud providers themselves (Azure Advisor, AWS Cost Optimization Hub): resizing, idle resources, reservations and savings plans, with the estimated monthly saving that takes your discounts into account. Each one is linked to the FinOps resource and to the GLPI asset when they are known."
+msgstr "The savings recommendations computed by the cloud providers themselves (Azure Advisor, AWS Cost Optimization Hub): resizing, idle resources, reservations and savings plans, with the estimated monthly saving that takes your discounts into account. Each one is linked to the FinOps resource and to the GLPI asset when they are known."
+
+msgid "Review each recommendation: accept it, or dismiss it with a reason, and create the proposed ticket to follow the change. Nothing is applied at the provider: the change is made by your team, then the recommendation disappears from the provider and is counted as achieved."
+msgstr "Review each recommendation: accept it, or dismiss it with a reason, and create the proposed ticket to follow the change. Nothing is applied at the provider: the change is made by your team, then the recommendation disappears from the provider and is counted as achieved."
+
+msgid "Back to the under-used resources"
+msgstr "Back to the under-used resources"
+
+msgid "Identified monthly savings"
+msgstr "Identified monthly savings"
+
+msgid "Achieved monthly savings"
+msgstr "Achieved monthly savings"
+
+msgid "Recommendations to review"
+msgstr "Recommendations to review"
+
+msgid "Accepted, waiting for the change"
+msgstr "Accepted, waiting for the change"
+
+msgid "Where the recommendations come from"
+msgstr "Where the recommendations come from"
+
+msgid "No account reads the recommendations yet"
+msgstr "No account reads the recommendations yet"
+
+msgid "In the plugin configuration, tab \"Cost sources\", edit an AWS account or an Azure subscription and tick \"Also read the savings recommendations\". The same keys as for the costs are used."
+msgstr "In the plugin configuration, tab \"Cost sources\", edit an AWS account or an Azure subscription and tick \"Also read the savings recommendations\". The same keys as for the costs are used."
+
+msgid "Open the cost sources"
+msgstr "Open the cost sources"
+
+msgid "Failed"
+msgstr "Failed"
+
+#, php-format
+msgid "%d recommendation"
+msgid_plural "%d recommendations"
+msgstr[0] "%d recommendation"
+msgstr[1] "%d recommendations"
+
+msgid "Read the recommendations"
+msgstr "Read the recommendations"
+
+msgid "Read only: the plugin never applies, postpones or dismisses anything at the provider."
+msgstr "Read only: the plugin never applies, postpones or dismisses anything at the provider."
+
+msgid "No recommendation in this list."
+msgstr "No recommendation in this list."
+
+#, php-format
+msgid "Only the %d recommendations with the highest saving are shown."
+msgstr "Only the %d recommendations with the highest saving are shown."
+
+msgid "Resource not imported in FinOps yet"
+msgstr "Resource not imported in FinOps yet"
+
+#, php-format
+msgid "Effort: %s"
+msgstr "Effort: %s"
+
+#, php-format
+msgid "Impact: %s"
+msgstr "Impact: %s"
+
+#, php-format
+msgid "Computed on %s"
+msgstr "Computed on %s"
+
+msgid "Not given"
+msgstr "Not given"
+
+#, php-format
+msgid "At the provider: %s"
+msgstr "At the provider: %s"
+
+msgid "Create a ticket prefilled with this recommendation and its estimated saving?"
+msgstr "Create a ticket prefilled with this recommendation and its estimated saving?"
+
+msgid "Proposed ticket: it is created only when you click, prefilled with the recommendation, then opened so that you can complete it."
+msgstr "Proposed ticket: it is created only when you click, prefilled with the recommendation, then opened so that you can complete it."
+
+msgid "Change the status"
+msgstr "Change the status"
+
+msgid "Reason (required to dismiss)"
+msgstr "Reason (required to dismiss)"
+
+msgid "Reading the recommendations is not enabled for this account."
+msgstr "Reading the recommendations is not enabled for this account."
+
+#, php-format
+msgid "Reading the recommendations failed: %s"
+msgstr "Reading the recommendations failed: %s"
+
+msgid "Recommendation status saved."
+msgstr "Recommendation status saved."
+
+msgid "A ticket already exists for this recommendation."
+msgstr "A ticket already exists for this recommendation."
+
+msgid "AWS refused to give the savings recommendations: enable Cost Optimization Hub in the AWS Billing and Cost Management console, and allow the cost-optimization-hub:ListRecommendations action to the IAM user of the key."
+msgstr "AWS refused to give the savings recommendations: enable Cost Optimization Hub in the AWS Billing and Cost Management console, and allow the cost-optimization-hub:ListRecommendations action to the IAM user of the key."
+
+msgid "FinOps: identified and achieved savings (provider recommendations)"
+msgstr "FinOps: identified and achieved savings (provider recommendations)"
+
+#, php-format
+msgid "Identified per month (%s)"
+msgstr "Identified per month (%s)"
+
+#, php-format
+msgid "Achieved per month (%s)"
+msgstr "Achieved per month (%s)"
+
+msgid "Provider recommendation"
+msgid_plural "Provider recommendations"
+msgstr[0] "Provider recommendation"
+msgstr[1] "Provider recommendations"
+
+msgid "To review"
+msgstr "To review"
+
+msgid "Accepted"
+msgstr "Accepted"
+
+msgid "Achieved"
+msgstr "Achieved"
+
+msgid "Dismissed"
+msgstr "Dismissed"
+
+msgid "No longer proposed"
+msgstr "No longer proposed"
+
+msgid "You are not allowed to change this recommendation."
+msgstr "You are not allowed to change this recommendation."
+
+msgid "Unknown status."
+msgstr "Unknown status."
+
+msgid "Explain why the recommendation is dismissed."
+msgstr "Explain why the recommendation is dismissed."
+
+msgid "The status could not be saved."
+msgstr "The status could not be saved."
+
+msgid "You are not allowed to create a ticket for this recommendation."
+msgstr "You are not allowed to create a ticket for this recommendation."
+
+#, php-format
+msgid "Savings recommendation: %1$s (%2$s)"
+msgstr "Savings recommendation: %1$s (%2$s)"
+
+msgid "Reads the savings recommendations of the AWS accounts and Azure subscriptions marked for it"
+msgstr "Reads the savings recommendations of the AWS accounts and Azure subscriptions marked for it"
+
+#, php-format
+msgid "Recommendations read: %1$d new, %2$d updated, %3$d no longer proposed."
+msgstr "Recommendations read: %1$d new, %2$d updated, %3$d no longer proposed."
+
+#, php-format
+msgid "%d recommendation left out: incomplete answer."
+msgid_plural "%d recommendations left out: incomplete answer."
+msgstr[0] "%d recommendation left out: incomplete answer."
+msgstr[1] "%d recommendations left out: incomplete answer."

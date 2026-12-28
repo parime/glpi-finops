@@ -123,7 +123,10 @@ final class AdvisorReaderTest extends TestCase
         ));
         $fake = new FakeAzureAdvisor();
         $this->assertSame(AzureException::R_TOO_MUCH, $this->reason(
-            fn () => (new AdvisorReader($this->client($fake, FakeAzureAdvisor::SUBSCRIPTION, 2), FakeAzureAdvisor::SUBSCRIPTION))->read()
+            fn () => (new AdvisorReader(
+                $this->client($fake, FakeAzureAdvisor::SUBSCRIPTION, 2),
+                FakeAzureAdvisor::SUBSCRIPTION
+            ))->read()
         ));
     }
 
@@ -132,9 +135,13 @@ final class AdvisorReaderTest extends TestCase
         $client = $this->client(new FakeAzureAdvisor());
         $this->assertTrue($client->isAdvisorUrl($client->advisorUrl()));
         $base = 'https://management.azure.com/subscriptions/';
-        $this->assertFalse($client->isAdvisorUrl($base . FakeAzureCostManagement::DENIED_SUBSCRIPTION . '/providers/Microsoft.Advisor/recommendations'));
-        $this->assertFalse($client->isAdvisorUrl('http://management.azure.com/subscriptions/' . FakeAzureAdvisor::SUBSCRIPTION . '/providers/Microsoft.Advisor/recommendations'));
-        $this->assertFalse($client->isAdvisorUrl($base . FakeAzureAdvisor::SUBSCRIPTION . '/providers/Microsoft.Advisor/generateRecommendations'));
-        $this->assertFalse($client->isAdvisorUrl('https://user@management.azure.com/subscriptions/' . FakeAzureAdvisor::SUBSCRIPTION . '/providers/Microsoft.Advisor/recommendations'));
+        $path = '/providers/Microsoft.Advisor/recommendations';
+        $own = FakeAzureAdvisor::SUBSCRIPTION;
+        $this->assertFalse($client->isAdvisorUrl($base . FakeAzureCostManagement::DENIED_SUBSCRIPTION . $path));
+        $this->assertFalse($client->isAdvisorUrl('http://management.azure.com/subscriptions/' . $own . $path));
+        $this->assertFalse($client->isAdvisorUrl(
+            $base . $own . '/providers/Microsoft.Advisor/generateRecommendations'
+        ));
+        $this->assertFalse($client->isAdvisorUrl('https://user@management.azure.com/subscriptions/' . $own . $path));
     }
 }

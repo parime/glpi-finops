@@ -66,7 +66,11 @@ if (isset($_POST['read'])) {
 } elseif (isset($_POST['set_status'])) {
     Session::checkRight(Menu::RIGHTNAME, UPDATE);
     (new ProviderRecommendation())->check($id, UPDATE);
-    $error = ProviderRecommendation::setStatus($id, (string) ($_POST['status'] ?? ''), (string) ($_POST['reason'] ?? ''));
+    $error = ProviderRecommendation::setStatus(
+        $id,
+        (string) ($_POST['status'] ?? ''),
+        (string) ($_POST['reason'] ?? '')
+    );
     Session::addMessageAfterRedirect(
         htmlescape($error === '' ? __('Recommendation status saved.', 'finops') : $error),
         false,

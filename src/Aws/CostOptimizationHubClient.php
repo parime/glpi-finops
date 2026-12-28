@@ -31,7 +31,8 @@ namespace GlpiPlugin\Finops\Aws;
  * - requête et réponse de ListRecommendations (filter, includeAllRecommendations, maxResults de 0 à
  *   1000, nextToken ; items[], nextToken) et erreurs (AccessDeniedException, ThrottlingException et
  *   ValidationException en HTTP 400, InternalServerException en HTTP 500) :
- *   https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostOptimizationHub_ListRecommendations.html ;
+ *   https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/
+ *   API_CostOptimizationHub_ListRecommendations.html ;
  * - protocole awsJson1_0 (Content-Type application/x-amz-json-1.0, X-Amz-Target
  *   CostOptimizationHubService.ListRecommendations, nom de signature « cost-optimization-hub ») :
  *   métadonnées du modèle publié par AWS (jsonVersion, targetPrefix, signingName),

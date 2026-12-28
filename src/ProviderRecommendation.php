@@ -337,7 +337,9 @@ class ProviderRecommendation extends RecordBase
                 'summary'                    => (string) $row['summary'],
                 'target'                     => (string) $row['target'],
                 'effort'                     => (string) $row['effort'],
-                'monthly_savings'            => $row['monthly_savings'] === '' ? null : (string) $row['monthly_savings'],
+                'monthly_savings'            => $row['monthly_savings'] === ''
+                    ? null
+                    : (string) $row['monthly_savings'],
                 'currency'                   => (string) $row['currency'],
                 'provider_status'            => (string) $row['provider_status'],
                 'refreshed'                  => $row['refreshed'] === '' ? null : (string) $row['refreshed'],

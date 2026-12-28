@@ -37,7 +37,13 @@ final class CohRecommendationReaderTest extends TestCase
         string $key = FakeCostOptimizationHub::ACCESS_KEY,
         int $maxCalls = 10
     ): CostOptimizationHubClient {
-        return new CostOptimizationHubClient($fake, $key, FakeCostOptimizationHub::SECRET, $maxCalls, static fn (): int => 1797724800);
+        return new CostOptimizationHubClient(
+            $fake,
+            $key,
+            FakeCostOptimizationHub::SECRET,
+            $maxCalls,
+            static fn (): int => 1797724800
+        );
     }
 
     private function reason(callable $call): string
@@ -79,7 +85,10 @@ final class CohRecommendationReaderTest extends TestCase
         $this->assertSame('Medium', $ec2['effort']);
         $this->assertSame('2026-12-20 00:00:00', $ec2['refreshed']);
         $this->assertSame('8.0000', $result['rows'][1]['monthly_savings']);
-        $this->assertSame([FakeCostOptimizationHub::VOLUME, FakeCostOptimizationHub::VOLUME_ARN], $result['rows'][1]['resources']);
+        $this->assertSame(
+            [FakeCostOptimizationHub::VOLUME, FakeCostOptimizationHub::VOLUME_ARN],
+            $result['rows'][1]['resources']
+        );
     }
 
     public function testRecommendationWithoutIdentifierIsLeftOut(): void

@@ -75,7 +75,8 @@ final class CronTasks
             'name'      => 'providerrecommendations',
             'frequency' => 86400, // DAY_TIMESTAMP
             'options'   => [
-                'comment' => 'Reads the savings recommendations of the AWS accounts and Azure subscriptions marked for it',
+                'comment' => 'Reads the savings recommendations of the AWS accounts and Azure subscriptions marked '
+                    . 'for it',
                 'mode'    => 1, // CronTask::MODE_INTERNAL
                 'state'   => 0, // CronTask::STATE_DISABLE
             ],
