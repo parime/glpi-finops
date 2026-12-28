@@ -92,6 +92,7 @@ $rows = Underused::filter($scan['findings'], $view, $filter);
 Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_OPTIMIZATION);
 TemplateRenderer::getInstance()->display('@finops/optimization.html.twig', [
     'tabs'            => Menu::tabs(Menu::TAB_OPTIMIZATION),
+    'recommendations_url' => Menu::url(Menu::TAB_RECOMMENDATIONS),
     'page_url'        => $pageUrl,
     'view'            => $view,
     'filter'          => $filter,

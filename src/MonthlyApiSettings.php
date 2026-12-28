@@ -92,6 +92,10 @@ trait MonthlyApiSettings
         if ($creation || isset($input['is_scheduled'])) {
             $clean['is_scheduled'] = (int) (bool) ($input['is_scheduled'] ?? 0);
         }
+        // Recommandations d'économies du fournisseur (issue #132), avec les mêmes identifiants.
+        if ($creation || isset($input['read_recommendations'])) {
+            $clean['read_recommendations'] = (int) (bool) ($input['read_recommendations'] ?? 0);
+        }
 
         return $clean;
     }

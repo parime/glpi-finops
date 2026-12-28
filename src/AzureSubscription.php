@@ -574,6 +574,7 @@ class AzureSubscription extends RecordBase
                 'months'          => (int) $row['months'],
                 'max_calls'       => (int) $row['max_calls'],
                 'is_scheduled'    => (bool) $row['is_scheduled'],
+                'read_recommendations' => (bool) ($row['read_recommendations'] ?? false),
                 'read_until'      => (string) ($row['read_until'] ?? ''),
                 'read_until_month' => substr((string) ($row['read_until'] ?? ''), 0, 7),
                 'pending_month'   => (string) $row['pending_month'],

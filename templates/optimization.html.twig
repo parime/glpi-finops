@@ -43,6 +43,13 @@
 
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
 
+   {# Recommandations calculées par les fournisseurs eux-mêmes (issue #132). #}
+   <div class="alert alert-info d-flex align-items-center" style="max-width: 1100px;">
+      <i class="ti ti-pig-money me-2 fs-2" aria-hidden="true"></i>
+      <div class="flex-fill">{{ __('Azure Advisor and AWS Cost Optimization Hub also compute their own savings recommendations, with your discounts.', 'finops') }}</div>
+      <a href="{{ recommendations_url }}" class="btn btn-sm btn-primary ms-2"><i class="ti ti-arrow-right me-1"></i>{{ __('Provider recommendations', 'finops') }}</a>
+   </div>
+
    {# Chiffres clés. #}
    <div class="row row-cards mb-3">
       <div class="col-sm-6 col-lg-3">
