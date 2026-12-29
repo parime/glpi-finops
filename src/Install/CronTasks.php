@@ -33,7 +33,7 @@ use InvalidArgumentException;
  * refusée, le plugin reste installé : ses tâches sont réenregistrées (réglages par défaut), sans
  * que ce réenregistrement puisse masquer le refus (aucune exception).
  *
- * FinOps : les cinq tâches de ses fonctionnalités (AWS, Azure, budgets, anomalies, forfaits de
+ * FinOps : les tâches de ses fonctionnalités (AWS, Azure, budgets, anomalies, forfaits de
  * temps). Valeurs littérales (fréquences en secondes, états et modes de CronTask) : les tests
  * unitaires lisent TASKS sans GLPI ; BackupTest vérifie les noms (CRON_NAME des classes) et les
  * constantes du cœur.
@@ -99,6 +99,16 @@ final class CronTasks
                     . 'for it',
                 'mode'    => 1, // CronTask::MODE_INTERNAL
                 'state'   => 0, // CronTask::STATE_DISABLE
+            ],
+        ],
+        // Coûts unitaires : comptage des métriques et alertes, une fois par jour.
+        [
+            'itemtype'  => \GlpiPlugin\Finops\BusinessMetric::class,
+            'name'      => 'unitcostalerts',
+            'frequency' => 86400, // DAY_TIMESTAMP
+            'options'   => [
+                'comment' => 'Counts the FinOps business metrics taken from GLPI and sends the unit cost alerts',
+                'mode'    => 1, // CronTask::MODE_INTERNAL
             ],
         ],
         // Alertes des forfaits de temps, une fois par jour.

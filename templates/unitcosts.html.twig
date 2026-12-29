@@ -1,0 +1,286 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Coûts unitaires (issue #167), Gestion > FinOps > Coûts > Coût unitaire : liste des métriques
+   métier, fiche d'une métrique (mois, valeurs, réglages, alertes), création. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import _self as ui %}
+
+{# Formulaire d'une métrique (création : metric null). #}
+{% macro form(metric, page_url, entity, sources, scopes, defaults) %}
+   {% import 'components/form/fields_macros.html.twig' as fields %}
+   {% set creation = metric is null %}
+   <form method="post" action="{{ page_url }}" autocomplete="off">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+      {% if not creation %}<input type="hidden" name="id" value="{{ metric.id }}" />{% endif %}
+      {{ fields.textField('name', creation ? '' : metric.name, __('Name'), {
+         'required': true,
+         'maxlength': 255,
+         'add_field_html': '<div class="form-hint">' ~ __('For example "Cloud cost per user" or "Cost per customer order".', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.textField('unit', creation ? '' : metric.unit, __('Unit', 'finops'), {
+         'required': true,
+         'maxlength': 64,
+         'add_field_html': '<div class="form-hint">' ~ __('What one unit is: user, workstation, ticket, customer, transaction...', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.dropdownArrayField('source', creation ? 'manual' : metric.source, sources, __('Monthly values', 'finops'), {
+         'add_field_html': '<div class="form-hint">' ~ __('Where the number of units comes from. GLPI counts only the entities of the metric. Users, computers and saved searches are counted as they are today, for the current month: past months stay empty. Solved tickets can be counted for past months. A saved search is only counted with the button of this page. Changing this setting or the entities erases the values counted in GLPI.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.dropdownField('SavedSearch', 'savedsearches_id', creation ? 0 : metric.savedsearches_id, __('Saved search', 'finops'), {
+         'add_field_html': '<div class="form-hint">' ~ __('Only used with the values from a saved search.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.dropdownField('Entity', 'entities_id', creation ? entity : metric.entities_id, __('Entity'), {
+         'add_field_html': '<div class="form-hint">' ~ __('The costs and the counts of this entity only.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.sliderField('is_recursive', creation ? 0 : (metric.is_recursive ? 1 : 0), __('Child entities'), {
+         'add_field_html': '<div class="form-hint">' ~ __('Also include the child entities. The unit cost is only shown to people who see all of them.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.dropdownArrayField('scope_type', creation ? 'entity' : metric.scope_type, scopes, __('Costs to divide', 'finops'), {
+         'add_field_html': '<div class="form-hint">' ~ __('Every cost of the entity, one provider, one account, one cost center (tag %s) or any tag written key=value (for example application=crm).', 'finops')|format(defaults.cost_center_tag)|e ~ '</div>',
+      }) }}
+      {{ fields.textField('scope_value', creation ? '' : metric.scope_value, __('Scope value', 'finops'), {
+         'maxlength': 255,
+         'add_field_html': '<div class="form-hint">' ~ __('Exactly as written in the cost lines. Leave empty for the whole entity.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.textField('currency', creation ? defaults.currency : metric.currency, __('Currency', 'finops'), {
+         'maxlength': 3,
+         'add_field_html': '<div class="form-hint">' ~ __('ISO 4217 code. Only the cost lines in this currency are counted: amounts are never converted.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.numberField('threshold', creation or metric.threshold == 0 ? '' : metric.threshold, __('Alert above this unit cost', 'finops'), {
+         'min': 0,
+         'step': 'any',
+         'add_field_html': '<div class="form-hint">' ~ __('Checked on the last complete month. Empty: no alert.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.numberField('increase_threshold', creation ? defaults.increase : metric.increase_threshold, __('Alert above this increase (%)', 'finops'), {
+         'min': 0,
+         'max': 10000,
+         'step': 1,
+         'add_field_html': '<div class="form-hint">' ~ __('Increase from one month to the next. 0: no alert.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.sliderField('is_active', creation ? 1 : (metric.is_active ? 1 : 0), __('Active')) }}
+      {{ fields.textareaField('comment', creation ? '' : metric.comment, __('Comments'), {'rows': 2}) }}
+      <button type="submit" name="{{ creation ? 'add' : 'update' }}" value="1" class="btn btn-primary">
+         <i class="ti ti-device-floppy me-1"></i>{{ creation ? __('Add') : __('Save') }}
+      </button>
+   </form>
+{% endmacro %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'unitcost',
+      purpose: __('What one unit costs each month: imported costs divided by a business metric (users, computers, solved tickets, customers, transactions...).', 'finops'),
+      expected: __('Create a metric, give or count its monthly values, then watch how the unit cost changes. A month without a value or without costs is shown as not computable, never as zero.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   {% if can_manage %}
+      <div class="d-flex flex-wrap gap-2 mb-3">
+         <a href="{{ page_url }}?new=1" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('New metric', 'finops') }}</a>
+         <form method="post" action="{{ page_url }}" class="d-inline">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit" name="check" value="1" class="btn btn-outline-secondary" title="{{ __('Counts the metrics taken from GLPI and sends the alerts not sent yet.', 'finops') }}">
+               <i class="ti ti-bell-ringing me-1"></i>{{ __('Check now', 'finops') }}
+            </button>
+         </form>
+      </div>
+   {% endif %}
+
+   {% if creating %}
+      <div class="card mb-3" style="max-width: 1100px;">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-plus me-2"></i>{{ __('New metric', 'finops') }}</h3>
+            <div class="card-actions"><a href="{{ page_url }}" class="btn btn-sm btn-ghost-secondary">{{ __('Cancel') }}</a></div>
+         </div>
+         <div class="card-body">
+            {{ ui.form(null, page_url, entity, sources, scopes, defaults) }}
+         </div>
+      </div>
+   {% endif %}
+
+   {% if selected %}
+      {% set editable = can_manage and not selected.restricted %}
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-divide me-2"></i>{{ selected.name }}</h3>
+            <div class="card-actions"><a href="{{ page_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-x me-1"></i>{{ __('Close') }}</a></div>
+         </div>
+         <div class="card-body">
+            <dl class="row mb-0">
+               <dt class="col-sm-3">{{ __('Costs to divide', 'finops') }}</dt>
+               <dd class="col-sm-9">{{ selected.scope_label }}{% if selected.scope_value %} <code>{{ selected.scope_value }}</code>{% endif %}, {{ selected.currency }}</dd>
+               <dt class="col-sm-3">{{ __('Monthly values', 'finops') }}</dt>
+               <dd class="col-sm-9">{{ selected.source_label }}{% if selected.savedsearch %} <code>{{ selected.savedsearch }}</code>{% endif %}</dd>
+               <dt class="col-sm-3">{{ __('Entity') }}</dt>
+               <dd class="col-sm-9">{{ selected.entity }}{% if selected.is_recursive %} <span class="text-muted small">({{ __('Child entities') }})</span>{% endif %}</dd>
+               <dt class="col-sm-3">{{ __('Last check', 'finops') }}</dt>
+               <dd class="col-sm-9">{{ selected.last_check ? selected.last_check|date('Y-m-d H:i') : __('Never', 'finops') }}</dd>
+            </dl>
+            {% if selected.comment %}<p class="text-muted">{{ selected.comment|nl2br }}</p>{% endif %}
+         </div>
+
+         {% if selected.restricted %}
+            <div class="card-body">
+               <div class="alert alert-warning" role="status">
+                  <i class="ti ti-lock me-1"></i>{{ __('Your session does not see all the entities of this metric: its costs, values and unit costs are not shown. Switch to an entity that includes them.', 'finops') }}
+               </div>
+            </div>
+         {% else %}
+            <div class="table-responsive">
+               <table class="table table-sm table-vcenter card-table">
+                  <thead>
+                     <tr>
+                        <th>{{ __('Month', 'finops') }}</th>
+                        <th class="text-end">{{ __('Cost', 'finops') }} ({{ selected.currency }})</th>
+                        <th class="text-end">{{ __('Metric value', 'finops') }} ({{ selected.unit }})</th>
+                        <th class="text-end">{{ __('Unit cost', 'finops') }} ({{ selected.currency }})</th>
+                        <th class="text-end">{{ __('Change from the previous month', 'finops') }}</th>
+                        {% if editable and selected.source == 'manual' %}<th></th>{% endif %}
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for month in selected.months|reverse %}
+                        <tr>
+                           <td>
+                              {{ month.month }}
+                              {% if not month.complete %}
+                                 {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('In progress', 'finops')} %}
+                              {% endif %}
+                           </td>
+                           <td class="text-end">{{ month.cost is null ? '-' : month.cost|number_format(2, '.', ' ') }}</td>
+                           <td class="text-end">{{ month.quantity is null ? '-' : month.quantity|number_format(month.quantity == month.quantity|round(0, 'floor') ? 0 : 2, '.', ' ') }}</td>
+                           <td class="text-end">
+                              {% if month.value is null %}
+                                 <span class="text-muted small">{{ __('Not computable', 'finops') }} : {{ selected.reasons[month.reason] }}</span>
+                              {% else %}
+                                 <span class="fw-bold">{{ month.value|number_format(2, '.', ' ') }}</span>
+                              {% endif %}
+                           </td>
+                           <td class="text-end">{{ month.change is null ? '-' : (month.change > 0 ? '+' : '') ~ month.change ~ ' %' }}</td>
+                           {% if editable and selected.source == 'manual' %}
+                              <td class="text-end">
+                                 {% if month.quantity is not null %}
+                                    <form method="post" action="{{ page_url }}" class="d-inline">
+                                       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                                       <input type="hidden" name="id" value="{{ selected.id }}" />
+                                       <input type="hidden" name="month" value="{{ month.month }}" />
+                                       <button type="submit" name="delete_value" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete this value', 'finops') }}" aria-label="{{ __('Delete this value', 'finops') }}"><i class="ti ti-trash"></i></button>
+                                    </form>
+                                 {% endif %}
+                              </td>
+                           {% endif %}
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         {% endif %}
+
+         {% if editable and selected.source == 'manual' %}
+            <div class="card-body">
+               <div class="row g-4">
+                  <div class="col-md-6">
+                     <h4><i class="ti ti-pencil me-1"></i>{{ __('Enter a monthly value', 'finops') }}</h4>
+                     <form method="post" action="{{ page_url }}" class="row g-2 align-items-end">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                        <input type="hidden" name="id" value="{{ selected.id }}" />
+                        <div class="col-auto">
+                           <label class="form-label" for="finops-month">{{ __('Month', 'finops') }}</label>
+                           <input type="month" class="form-control" id="finops-month" name="month" required value="{{ selected.latest.month }}" />
+                        </div>
+                        <div class="col-auto">
+                           <label class="form-label" for="finops-value">{{ __('Metric value', 'finops') }}</label>
+                           <input type="number" class="form-control" id="finops-value" name="value" required min="0" step="any" />
+                        </div>
+                        <div class="col-auto">
+                           <button type="submit" name="save_value" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+                        </div>
+                     </form>
+                  </div>
+                  <div class="col-md-6">
+                     <h4><i class="ti ti-file-import me-1"></i>{{ __('Import monthly values', 'finops') }}</h4>
+                     <form method="post" action="{{ page_url }}" enctype="multipart/form-data" class="row g-2 align-items-end">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                        <input type="hidden" name="id" value="{{ selected.id }}" />
+                        <div class="col-auto">
+                           <label class="form-label" for="finops-file">{{ __('CSV file', 'finops') }}</label>
+                           <input type="file" class="form-control" id="finops-file" name="file" accept=".csv,text/csv" required />
+                        </div>
+                        <div class="col-auto">
+                           <button type="submit" name="import" value="1" class="btn btn-outline-primary"><i class="ti ti-upload me-1"></i>{{ __('Import') }}</button>
+                        </div>
+                     </form>
+                     <div class="form-hint">{{ __('Two columns, month (YYYY-MM) and value, separated by a semicolon, for example 2026-01;250. A month already known is replaced; if a line is wrong, nothing is imported.', 'finops') }}</div>
+                  </div>
+               </div>
+            </div>
+         {% elseif editable %}
+            <div class="card-body">
+               <form method="post" action="{{ page_url }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                  <input type="hidden" name="id" value="{{ selected.id }}" />
+                  <button type="submit" name="compute" value="1" class="btn btn-outline-primary">
+                     <i class="ti ti-calculator me-1"></i>{{ selected.source == 'tickets' ? __('Count the last 12 months in GLPI', 'finops') : __('Count the current month in GLPI', 'finops') }}
+                  </button>
+               </form>
+            </div>
+         {% endif %}
+
+         {% if not selected.restricted %}
+            <div class="card-body">
+               <h4><i class="ti ti-history me-1"></i>{{ __('Alert history', 'finops') }}</h4>
+               {% if history is empty %}
+                  <p class="text-muted mb-0">{{ __('No alert sent yet for this metric.', 'finops') }}</p>
+               {% else %}
+                  <ul class="list-unstyled mb-0">
+                     {% for alert in history %}
+                        <li>{{ alert.month }} : {{ levels[alert.level] ?? alert.level }} ({{ alert.unit_cost|number_format(2, '.', ' ') }} {{ alert.currency }} = {{ alert.cost|number_format(2, '.', ' ') }} / {{ alert.quantity|number_format(2, '.', ' ') }})</li>
+                     {% endfor %}
+                  </ul>
+               {% endif %}
+            </div>
+         {% endif %}
+
+         {% if editable %}
+            <div class="card-body">
+               <h4><i class="ti ti-settings me-1"></i>{{ __('Edit the metric', 'finops') }}</h4>
+               <div style="max-width: 1100px;">{{ ui.form(selected, page_url, entity, sources, scopes, defaults) }}</div>
+            </div>
+         {% endif %}
+         {% if can_purge and not selected.restricted %}
+            <div class="card-footer">
+               <form method="post" action="{{ page_url }}" onsubmit="return confirm('{{ __('Delete this metric, its values and its alert history?', 'finops')|e('js') }}');">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                  <input type="hidden" name="id" value="{{ selected.id }}" />
+                  <button type="submit" name="purge" value="1" class="btn btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Delete permanently') }}</button>
+               </form>
+            </div>
+         {% endif %}
+      </div>
+   {% endif %}
+
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-list me-2"></i>{{ __('Unit costs of the last complete month', 'finops') }}</h3>
+      </div>
+      {% if rows is empty %}
+         <div class="card-body">
+            <p class="text-muted mb-0">{{ __('No business metric yet. Create one to see what a user, a computer, a ticket or a customer costs.', 'finops') }}</p>
+         </div>
+      {% else %}
+         {% include '@finops/_unitcost_table.html.twig' with {metrics: rows} %}
+      {% endif %}
+   </div>
+</div>

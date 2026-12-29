@@ -80,6 +80,13 @@
                   'maxlength': 100,
                   'add_field_html': '<div class="form-hint">' ~ __('Tag whose value is the cost center of a resource, used by the budgets with a cost center scope.', 'finops')|e ~ '</div>',
                }) }}
+               {# Coûts unitaires (issue #167) : réglage par défaut d'une nouvelle métrique. #}
+               {{ fields.numberField('unitcost_increase', values.unitcost_increase, __('Unit cost: default increase alert (%)', 'finops'), {
+                  'min': 0,
+                  'max': 10000,
+                  'step': 1,
+                  'add_field_html': '<div class="form-hint">' ~ __('Proposed when a business metric is created: alert when the unit cost rises by more than this share from one month to the next. 0: no alert. The metrics are managed in Management > FinOps > Costs > Unit cost.', 'finops')|e ~ '</div>',
+               }) }}
                {# Répartition (issue #7) : règle proposée pour les coûts partagés d'une nouvelle règle de refacturation. #}
                {{ fields.dropdownArrayField('allocation_method', values.allocation_method, allocation_methods, __('Default allocation key', 'finops'), {
                   'add_field_html': '<div class="form-hint">' ~ __('Proposed when a chargeback rule is created: how the shared and unallocated costs are spread between the recipients. The rules themselves are managed in Management > FinOps > Allocation.', 'finops')|e ~ '</div>',

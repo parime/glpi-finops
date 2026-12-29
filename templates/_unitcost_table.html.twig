@@ -1,0 +1,62 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Coût unitaire du dernier mois terminé de chaque métrique (issue #167) : mois, devise, coût et
+   valeur toujours montrés ; sans dénominateur, la raison à la place du ratio. #}
+<div class="table-responsive">
+   <table class="table table-vcenter card-table">
+      <thead>
+         <tr>
+            <th>{{ __('Business metric', 'finops') }}</th>
+            <th>{{ __('Month', 'finops') }}</th>
+            <th class="text-end">{{ __('Cost', 'finops') }}</th>
+            <th class="text-end">{{ __('Metric value', 'finops') }}</th>
+            <th class="text-end">{{ __('Unit cost', 'finops') }}</th>
+            <th class="text-end">{{ __('Change from the previous month', 'finops') }}</th>
+         </tr>
+      </thead>
+      <tbody>
+         {% for metric in metrics %}
+            {% set month = metric.latest %}
+            <tr>
+               <td>
+                  <a href="{{ metric.url }}" class="text-decoration-underline">{{ metric.name }}</a>
+                  {% if not metric.is_active %}
+                     {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Inactive', 'finops')} %}
+                  {% endif %}
+                  <div class="small text-muted">{{ metric.scope_label }}{% if metric.scope_value %} <code>{{ metric.scope_value }}</code>{% endif %} · {{ metric.entity }}</div>
+               </td>
+               <td>{{ month.month }}</td>
+               <td class="text-end">{{ month.cost is null ? '-' : month.cost|number_format(2, '.', ' ') ~ ' ' ~ metric.currency }}</td>
+               <td class="text-end">{{ month.quantity is null ? '-' : month.quantity|number_format(month.quantity == month.quantity|round(0, 'floor') ? 0 : 2, '.', ' ') }} {{ metric.unit }}</td>
+               <td class="text-end">
+                  {% if month.value is null %}
+                     {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Not computable', 'finops')} %}
+                     <div class="small text-muted">{{ metric.reasons[month.reason] }}</div>
+                  {% else %}
+                     <span class="fw-bold">{{ month.value|number_format(2, '.', ' ') }} {{ metric.currency }}</span>
+                     <div class="small text-muted">{{ __('per %s', 'finops')|format(metric.unit) }}</div>
+                  {% endif %}
+               </td>
+               <td class="text-end">
+                  {% if month.change is null %}-{% else %}
+                     <i class="ti {{ month.change > 0 ? 'ti-trending-up text-warning' : (month.change < 0 ? 'ti-trending-down text-success' : 'ti-arrow-right') }} me-1"></i>{{ month.change > 0 ? '+' : '' }}{{ month.change }} %
+                  {% endif %}
+               </td>
+            </tr>
+         {% endfor %}
+      </tbody>
+   </table>
+</div>
