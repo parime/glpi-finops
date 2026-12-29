@@ -33,6 +33,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
 
 **Piloter et répartir** (Gestion > FinOps)
 
+- **Coûts unitaires** : coût par utilisateur, poste, ticket résolu ou métrique métier, mois par
+  mois, avec alertes facultatives.
 - **Budgets** par entité, fournisseur, compte, centre de coût ou étiquette : seuils d'alerte,
   projection de fin de période, notifications, ticket proposé en cas de dépassement.
 - **Anomalies de coût** par fournisseur et par service, méthode expliquée à l'écran.

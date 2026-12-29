@@ -50,6 +50,8 @@ final class Config
         // Répartition (issue #7) : règle proposée pour les coûts partagés d'une nouvelle règle de
         // refacturation (AllocationMath::METHODS).
         'allocation_method' => 'proportional',
+        // Coûts unitaires (issue #167) : hausse signalée par défaut, en % du mois précédent (0 : aucune).
+        'unitcost_increase' => '0',
         // Ressources sous-utilisées (issue #8) : seuil CPU (%), fenêtre d'observation (jours) et
         // économie estimée d'un redimensionnement (% du coût mensuel).
         'underused_cpu'         => '5',
@@ -119,6 +121,10 @@ final class Config
         $values['cost_center_tag'] = array_key_exists('cost_center_tag', $input)
             ? (TagPolicy::parseList((string) $input['cost_center_tag'])[0] ?? self::DEFAULTS['cost_center_tag'])
             : $current['cost_center_tag'];
+        // Coûts unitaires (issue #167).
+        $values['unitcost_increase'] = array_key_exists('unitcost_increase', $input)
+            ? (string) max(0, min(10000, (int) $input['unitcost_increase']))
+            : $current['unitcost_increase'];
         // Répartition (issue #7) : règle connue seulement.
         $method = (string) ($input['allocation_method'] ?? $current['allocation_method']);
         $values['allocation_method'] = in_array($method, AllocationMath::METHODS, true)

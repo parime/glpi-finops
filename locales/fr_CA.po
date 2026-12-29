@@ -3465,3 +3465,224 @@ msgstr "Élevé"
 
 msgid "Very high"
 msgstr "Très élevé"
+
+msgid "Typed in or imported from a CSV file"
+msgstr "Saisies ou importées d'un fichier CSV"
+
+msgid "GLPI: active users"
+msgstr "GLPI : utilisateurs actifs"
+
+msgid "GLPI: computers"
+msgstr "GLPI : ordinateurs"
+
+msgid "GLPI: tickets solved in the month"
+msgstr "GLPI : tickets résolus dans le mois"
+
+msgid "GLPI: results of a saved search"
+msgstr "GLPI : résultats d'une recherche enregistrée"
+
+msgid "No value of the metric for this month"
+msgstr "Aucune valeur de la métrique pour ce mois"
+
+msgid "The metric is zero for this month"
+msgstr "La métrique vaut zéro pour ce mois"
+
+msgid "No cost in %s imported for this month"
+msgstr "Aucun coût en %s importé pour ce mois"
+
+msgid "Your session does not see all the entities of this metric"
+msgstr "Votre session ne voit pas toutes les entités de cette métrique"
+
+msgid "Unit cost above the threshold"
+msgstr "Coût unitaire au-dessus du seuil"
+
+msgid "Unit cost increase"
+msgstr "Hausse du coût unitaire"
+
+msgid "Give the metric a name."
+msgstr "Donnez un nom à la métrique."
+
+msgid "Give the unit the cost is divided by (for example user or ticket)."
+msgstr "Indiquez l'unité qui divise le coût (par exemple utilisateur ou ticket)."
+
+msgid "Choose a saved search you can read, on items that belong to entities."
+msgstr "Choisissez une recherche enregistrée que vous pouvez lire, sur des objets rattachés à des entités."
+
+msgid "Give the provider, account, cost center or tag whose costs are divided."
+msgstr "Indiquez le fournisseur, le compte, le centre de coût ou l'étiquette dont les coûts sont divisés."
+
+msgid "The threshold is a positive number, or empty."
+msgstr "Le seuil est un nombre positif, ou vide."
+
+msgid "Counts the business metrics taken from GLPI and sends the unit cost alerts"
+msgstr "Compte les métriques métier tirées de GLPI et envoie les alertes de coût unitaire"
+
+msgid "%1$d metrics checked, %2$d new alerts"
+msgstr "%1$d métriques vérifiées, %2$d nouvelles alertes"
+
+msgid "Unit cost"
+msgstr "Coût unitaire"
+
+msgid "Metric value"
+msgstr "Valeur de la métrique"
+
+msgid "Change from the previous month"
+msgstr "Évolution sur le mois précédent"
+
+msgid "FinOps: unit costs of the last complete month"
+msgstr "FinOps : coûts unitaires du dernier mois terminé"
+
+msgid "%1$s: %2$s per %3$s, %4$s (%5$s / %6$s)"
+msgstr "%1$s : %2$s par %3$s, %4$s (%5$s / %6$s)"
+
+msgid "%1$s (%2$d not computable)"
+msgstr "%1$s (%2$d non calculables)"
+
+msgid "Metric saved."
+msgstr "Métrique enregistrée."
+
+msgid "Metric deleted with its values and alert history."
+msgstr "Métrique supprimée avec ses valeurs et son historique d'alertes."
+
+msgid "The values of this metric are counted in GLPI."
+msgstr "Les valeurs de cette métrique sont comptées dans GLPI."
+
+msgid "The file could not be read, or it is too large."
+msgstr "Le fichier n'a pas pu être lu, ou il est trop volumineux."
+
+msgid "Nothing imported. Wrong lines: %s"
+msgstr "Rien n'a été importé. Lignes en erreur : %s"
+
+msgid "%d monthly values imported."
+msgstr "%d valeurs mensuelles importées."
+
+msgid "Give the month as YYYY-MM."
+msgstr "Indiquez le mois au format AAAA-MM."
+
+msgid "Value deleted."
+msgstr "Valeur supprimée."
+
+msgid "Give a value of zero or more."
+msgstr "Indiquez une valeur positive ou nulle."
+
+msgid "Value saved."
+msgstr "Valeur enregistrée."
+
+msgid "%d monthly values counted in GLPI."
+msgstr "%d valeurs mensuelles comptées dans GLPI."
+
+msgid "Nothing could be counted: check the saved search and your rights."
+msgstr "Rien n'a pu être compté : vérifiez la recherche enregistrée et vos droits."
+
+msgid "For example \"Cloud cost per user\" or \"Cost per customer order\"."
+msgstr "Par exemple « Cloud par utilisateur » ou « Coût par commande client »."
+
+msgid "What one unit is: user, workstation, ticket, customer, transaction..."
+msgstr "Ce qu'est une unité : utilisateur, poste, ticket, client, transaction..."
+
+msgid "Monthly values"
+msgstr "Valeurs mensuelles"
+
+msgid "Where the number of units comes from. GLPI counts only the entities of the metric. Users, computers and saved searches are counted as they are today, for the current month: past months stay empty. Solved tickets can be counted for past months. A saved search is only counted with the button of this page. Changing this setting or the entities erases the values counted in GLPI."
+msgstr "D'où vient le nombre d'unités. GLPI ne compte que les entités de la métrique. Les utilisateurs, ordinateurs et recherches enregistrées sont comptés tels qu'ils sont aujourd'hui, pour le mois en cours : les mois passés restent vides. Les tickets résolus peuvent être comptés pour les mois passés. Une recherche enregistrée n'est comptée qu'avec le bouton de cette page. Changer ce réglage ou les entités efface les valeurs comptées dans GLPI."
+
+msgid "Saved search"
+msgstr "Recherche enregistrée"
+
+msgid "Only used with the values from a saved search."
+msgstr "Utilisée seulement avec les valeurs tirées d'une recherche enregistrée."
+
+msgid "The costs and the counts of this entity only."
+msgstr "Les coûts et les comptages de cette entité seulement."
+
+msgid "Also include the child entities. The unit cost is only shown to people who see all of them."
+msgstr "Inclure aussi les sous-entités. Le coût unitaire n'est montré qu'aux personnes qui les voient toutes."
+
+msgid "Costs to divide"
+msgstr "Coûts à diviser"
+
+msgid "Every cost of the entity, one provider, one account, one cost center (tag %s) or any tag written key=value (for example application=crm)."
+msgstr "Tous les coûts de l'entité, un fournisseur, un compte, un centre de coût (étiquette %s) ou une étiquette écrite clé=valeur (par exemple application=crm)."
+
+msgid "Exactly as written in the cost lines. Leave empty for the whole entity."
+msgstr "Exactement comme écrit dans les lignes de coût. Laisser vide pour toute l'entité."
+
+msgid "Alert above this unit cost"
+msgstr "Alerte au-dessus de ce coût unitaire"
+
+msgid "Checked on the last complete month. Empty: no alert."
+msgstr "Vérifié sur le dernier mois terminé. Vide : aucune alerte."
+
+msgid "Alert above this increase (%)"
+msgstr "Alerte au-dessus de cette hausse (%)"
+
+msgid "Increase from one month to the next. 0: no alert."
+msgstr "Hausse d'un mois sur l'autre. 0 : aucune alerte."
+
+msgid "What one unit costs each month: imported costs divided by a business metric (users, computers, solved tickets, customers, transactions...)."
+msgstr "Ce que coûte une unité chaque mois : les coûts importés divisés par une métrique métier (utilisateurs, ordinateurs, tickets résolus, clients, transactions...)."
+
+msgid "Create a metric, give or count its monthly values, then watch how the unit cost changes. A month without a value or without costs is shown as not computable, never as zero."
+msgstr "Créez une métrique, saisissez ou comptez ses valeurs mensuelles, puis suivez l'évolution du coût unitaire. Un mois sans valeur ou sans coût est affiché comme non calculable, jamais comme zéro."
+
+msgid "New metric"
+msgstr "Nouvelle métrique"
+
+msgid "Counts the metrics taken from GLPI and sends the alerts not sent yet."
+msgstr "Compte les métriques tirées de GLPI et envoie les alertes pas encore envoyées."
+
+msgid "Your session does not see all the entities of this metric: its costs, values and unit costs are not shown. Switch to an entity that includes them."
+msgstr "Votre session ne voit pas toutes les entités de cette métrique : ses coûts, valeurs et coûts unitaires ne sont pas affichés. Choisissez une entité qui les inclut."
+
+msgid "Not computable"
+msgstr "Non calculable"
+
+msgid "Delete this value"
+msgstr "Supprimer cette valeur"
+
+msgid "Enter a monthly value"
+msgstr "Saisir une valeur mensuelle"
+
+msgid "Import monthly values"
+msgstr "Importer des valeurs mensuelles"
+
+msgid "Two columns, month (YYYY-MM) and value, separated by a semicolon, for example 2026-01;250. A month already known is replaced; if a line is wrong, nothing is imported."
+msgstr "Deux colonnes, mois (AAAA-MM) et valeur, séparées par un point-virgule, par exemple 2026-01;250. Un mois déjà connu est remplacé ; si une ligne est fausse, rien n'est importé."
+
+msgid "Count the last 12 months in GLPI"
+msgstr "Compter les 12 derniers mois dans GLPI"
+
+msgid "Count the current month in GLPI"
+msgstr "Compter le mois en cours dans GLPI"
+
+msgid "No alert sent yet for this metric."
+msgstr "Aucune alerte envoyée pour cette métrique."
+
+msgid "Edit the metric"
+msgstr "Modifier la métrique"
+
+msgid "Delete this metric, its values and its alert history?"
+msgstr "Supprimer cette métrique, ses valeurs et son historique d'alertes ?"
+
+msgid "Unit costs of the last complete month"
+msgstr "Coûts unitaires du dernier mois terminé"
+
+msgid "No business metric yet. Create one to see what a user, a computer, a ticket or a customer costs."
+msgstr "Aucune métrique métier. Créez-en une pour voir ce que coûte un utilisateur, un ordinateur, un ticket ou un client."
+
+msgid "per %s"
+msgstr "par %s"
+
+msgid "Unit costs"
+msgstr "Coûts unitaires"
+
+msgid "Unit cost: default increase alert (%)"
+msgstr "Coût unitaire : alerte de hausse par défaut (%)"
+
+msgid "Proposed when a business metric is created: alert when the unit cost rises by more than this share from one month to the next. 0: no alert. The metrics are managed in Management > FinOps > Costs > Unit cost."
+msgstr "Proposé à la création d'une métrique métier : alerte quand le coût unitaire monte de plus de cette part d'un mois sur l'autre. 0 : aucune alerte. Les métriques se gèrent dans Gestion > FinOps > Coûts > Coûts unitaires."
+
+msgid "Business metric"
+msgid_plural "Business metrics"
+msgstr[0] "Métrique métier"
+msgstr[1] "Métriques métier"

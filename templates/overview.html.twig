@@ -24,6 +24,19 @@
 
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
 
+   {# Coûts unitaires (issue #167), sous-page des coûts : une métrique par ligne, dernier mois terminé. #}
+   <div class="mb-3">
+      <a href="{{ unitcost_url }}" class="btn btn-outline-primary"><i class="ti ti-divide me-1"></i>{{ __('Unit costs', 'finops') }}</a>
+   </div>
+   {% if unit_costs is not empty %}
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-divide me-2"></i>{{ __('Unit costs of the last complete month', 'finops') }}</h3>
+         </div>
+         {% include '@finops/_unitcost_table.html.twig' with {metrics: unit_costs} %}
+      </div>
+   {% endif %}
+
    {% if tables is empty %}
       <div class="card">
          <div class="card-body">

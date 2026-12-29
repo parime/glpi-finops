@@ -69,6 +69,7 @@ final class DashboardCards
             'top_services'       => [$charts, __('FinOps: main services of the month', 'finops')],
             'unlinked_resources' => [['bigNumber'], __('FinOps: resources not linked to an asset', 'finops')],
             'budget_status'      => [$charts, __('FinOps: budgets compared with costs', 'finops')],
+            'unit_costs'         => [$charts, __('FinOps: unit costs of the last complete month', 'finops')],
             'sources_in_error'   => [['bigNumber'], __('FinOps: cost sources in error', 'finops')],
             'cost_anomalies'     => [['bigNumber'], sprintf(
                 __('FinOps: cost anomalies of the last %d days', 'finops'),
@@ -91,6 +92,7 @@ final class DashboardCards
             'top_services'       => 'topServices',
             'unlinked_resources' => 'unlinkedResources',
             'budget_status'      => 'budgetStatus',
+            'unit_costs'         => 'unitCosts',
             'sources_in_error'   => 'sourcesInError',
             'cost_anomalies'     => 'costAnomalies',
             'month_end_forecast' => 'monthEndForecast',
@@ -306,6 +308,53 @@ final class DashboardCards
             'label' => sprintf('%1$s (%2$s)', $label, $report['currency']),
             'icon'  => 'ti ti-chart-line',
         ];
+    }
+
+    /**
+     * Coût unitaire du dernier mois terminé de chaque métrique active (issue #167), avec devise,
+     * numérateur et dénominateur dans le libellé. Une métrique non calculable n'est jamais montrée
+     * à 0 : elle est comptée dans le titre.
+     *
+     * @param array<string, mixed> $params
+     * @return array<string, mixed>
+     */
+    public static function unitCosts(array $params = []): array
+    {
+        if (!self::canView()) {
+            return [];
+        }
+        $data = [];
+        $missing = 0;
+        foreach (BusinessMetric::listing() as $metric) {
+            if (!$metric['is_active']) {
+                continue;
+            }
+            $month = $metric['latest'];
+            if ($month['value'] === null) {
+                $missing++;
+                continue;
+            }
+            $data[] = [
+                'number' => round($month['value'], 2),
+                'label'  => sprintf(
+                    __('%1$s: %2$s per %3$s, %4$s (%5$s / %6$s)', 'finops'),
+                    $metric['name'],
+                    $metric['currency'],
+                    $metric['unit'],
+                    $month['month'],
+                    number_format((float) $month['cost'], 2, '.', ' '),
+                    (float) $month['quantity']
+                ),
+                'url'    => $metric['url'],
+            ];
+        }
+        $label = (string) ($params['label'] ?? '');
+        if ($missing > 0) {
+            $label = sprintf(__('%1$s (%2$d not computable)', 'finops'), $label, $missing);
+        }
+
+        return ['data' => $data === [] ? ['nodata' => true] : $data, 'label' => $label,
+            'icon' => BusinessMetric::getIcon()];
     }
 
     /**
