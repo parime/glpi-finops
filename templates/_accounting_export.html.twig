@@ -174,7 +174,7 @@
                         <td>{{ entry.entity }}{% if entry.recursive %} <span class="text-muted small">({{ __('Child entities') }})</span>{% endif %}</td>
                         <td>{{ entry.user }}</td>
                         <td>
-                           {% if entry.action == 'reopen' %}
+                           {% if entry.action in ['reopen', 'support_reopen'] %}
                               {{ _n('%d entity', '%d entities', entry.rows, 'finops')|format(entry.rows) }}
                            {% else %}
                               {{ _n('%d row', '%d rows', entry.rows, 'finops')|format(entry.rows) }}{% if entry.totals %} ; {{ entry.totals }}{% endif %}

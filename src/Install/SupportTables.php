@@ -1,0 +1,105 @@
+<?php
+
+/**
+ * -------------------------------------------------------------------------
+ * FinOps plugin for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/glpi-finops
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+declare(strict_types=1);
+
+namespace GlpiPlugin\Finops\Install;
+
+use Migration;
+
+/**
+ * Tables des coûts du support (issue #166) : tarifs horaires des techniciens, relevés mensuels clos
+ * par entité et leurs lignes figées. Les coûts et les tâches restent dans GLPI, lus et jamais
+ * modifiés. Découvertes par FeatureTablesRegistry.
+ */
+final class SupportTables implements FeatureTables
+{
+    public const RATES = 'glpi_plugin_finops_supportrates';
+    public const STATEMENTS = 'glpi_plugin_finops_supportstatements';
+    public const LINES = 'glpi_plugin_finops_supportstatementlines';
+
+    public static function install(string $keySign, string $charset, string $collation): void
+    {
+        global $DB;
+
+        $options = "ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation} ROW_FORMAT=DYNAMIC";
+        $tables = [
+            self::RATES => "
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `users_id` int {$keySign} NOT NULL DEFAULT '0',
+                `hourly_rate` decimal(20,4) NOT NULL DEFAULT '0.0000',
+                `currency` char(3) NOT NULL DEFAULT 'EUR',
+                `date_mod` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                UNIQUE KEY `users_id` (`users_id`)",
+            self::STATEMENTS => "
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `entities_id` int {$keySign} NOT NULL DEFAULT '0',
+                `month` char(7) NOT NULL DEFAULT '',
+                `users_id` int {$keySign} NOT NULL DEFAULT '0',
+                `date_creation` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                UNIQUE KEY `unicity` (`entities_id`, `month`),
+                KEY `month` (`month`),
+                KEY `users_id` (`users_id`)",
+            self::LINES => "
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `plugin_finops_supportstatements_id` int {$keySign} NOT NULL DEFAULT '0',
+                `tickettasks_id` int {$keySign} NOT NULL DEFAULT '0',
+                `tickets_id` int {$keySign} NOT NULL DEFAULT '0',
+                `ticket` varchar(255) NOT NULL DEFAULT '',
+                `task_date` timestamp NULL DEFAULT NULL,
+                `users_id_tech` int {$keySign} NOT NULL DEFAULT '0',
+                `technician` varchar(255) NOT NULL DEFAULT '',
+                `taskcategories_id` int {$keySign} NOT NULL DEFAULT '0',
+                `category` text,
+                `seconds` int NOT NULL DEFAULT '0',
+                `status` varchar(16) NOT NULL DEFAULT '',
+                `cost_center` varchar(255) NOT NULL DEFAULT '',
+                `hourly_rate` decimal(20,4) DEFAULT NULL,
+                `currency` char(3) NOT NULL DEFAULT '',
+                `amount` decimal(20,4) DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                KEY `plugin_finops_supportstatements_id` (`plugin_finops_supportstatements_id`),
+                KEY `tickettasks_id` (`tickettasks_id`),
+                KEY `tickets_id` (`tickets_id`),
+                KEY `users_id_tech` (`users_id_tech`),
+                KEY `taskcategories_id` (`taskcategories_id`)",
+        ];
+        foreach ($tables as $table => $columns) {
+            if (!$DB->tableExists($table)) {
+                $DB->doQuery("CREATE TABLE `{$table}` ({$columns}) {$options}");
+            }
+        }
+    }
+
+    public static function migrate(Migration $migration): void
+    {
+    }
+
+    public static function uninstall(Migration $migration): void
+    {
+        foreach ([self::LINES, self::STATEMENTS, self::RATES] as $table) {
+            $migration->dropTable($table);
+        }
+    }
+
+    public static function pluginClasses(): array
+    {
+        return [];
+    }
+}

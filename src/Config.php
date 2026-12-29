@@ -52,6 +52,10 @@ final class Config
         'allocation_method' => 'proportional',
         // Coûts unitaires (issue #167) : hausse signalée par défaut, en % du mois précédent (0 : aucune).
         'unitcost_increase' => '0',
+        // Relevé du temps passé (issue #166) : tarif horaire par défaut dans la devise par défaut (vide :
+        // aucun, à ne pas confondre avec 0, gratuit) et catégories de tâches non facturables.
+        'support_rate'            => '',
+        'support_free_categories' => '',
         // Ressources sous-utilisées (issue #8) : seuil CPU (%), fenêtre d'observation (jours) et
         // économie estimée d'un redimensionnement (% du coût mensuel).
         'underused_cpu'         => '5',
@@ -155,6 +159,29 @@ final class Config
         $values['csv_separator'] = $csv['separator'];
         $values['csv_decimal'] = $csv['decimal'];
         $values['csv_encoding'] = $csv['encoding'];
+        \Config::setConfigurationValues(self::CONTEXT, $values);
+
+        return $values;
+    }
+
+    /**
+     * Réglages du relevé du temps passé (issue #166), onglet Support : tarif illisible ou vide : aucun ;
+     * catégories de tâches existantes seulement.
+     *
+     * @param array<string, mixed> $input
+     * @return array<string, string> Valeurs enregistrées.
+     */
+    public static function saveSupport(array $input): array
+    {
+        $rate = SupportMath::rate($input['support_rate'] ?? '');
+        $categories = SupportRates::ids($input['support_free_categories'] ?? []);
+        $values = [
+            'support_rate'            => $rate === null ? '' : (string) $rate,
+            'support_free_categories' => implode(',', array_filter(
+                $categories,
+                static fn (int $id): bool => countElementsInTable('glpi_taskcategories', ['id' => $id]) > 0
+            )),
+        ];
         \Config::setConfigurationValues(self::CONTEXT, $values);
 
         return $values;
