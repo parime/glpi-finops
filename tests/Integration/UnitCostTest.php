@@ -23,6 +23,7 @@ use Computer;
 use Entity;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\BusinessMetric;
+use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\DashboardCards;
 use GlpiPlugin\Finops\Import\CostImporter;
@@ -184,7 +185,9 @@ final class UnitCostTest extends TestCase
         }
         $ticket = $this->add(Ticket::class, ['name' => "unit-$suffix", 'content' => 'x',
             'entities_id' => $this->child]);
-        (new Ticket())->update(['id' => $ticket, 'solvedate' => '2026-02-15 10:00:00', 'status' => Ticket::SOLVED]);
+        // Date de résolution passée : écrite directement, GLPI poserait l'heure courante.
+        global $DB;
+        $DB->update('glpi_tickets', ['solvedate' => '2026-02-15 10:00:00'], ['id' => $ticket]);
         $search = $this->add(SavedSearch::class, ['name' => "unit-search-$suffix", 'type' => SavedSearch::SEARCH,
             'itemtype' => 'Computer', 'entities_id' => 0, 'is_recursive' => 1, 'is_private' => 1,
             'users_id' => (int) Session::getLoginUserID(), 'url' => '/front/computer.php?is_deleted=0']);
@@ -221,6 +224,19 @@ final class UnitCostTest extends TestCase
         $html = TemplateRenderer::getInstance()->render('@finops/_unitcost_table.html.twig', ['metrics' => [$metric]]);
         foreach (['Cost per widget', '2026-02', '300.00 EUR', '100 widget', '3.00 EUR'] as $text) {
             $this->assertStringContainsString($text, $html);
+        }
+
+        // Page complète : fiche d'une métrique saisie (formulaires de valeurs), puis comptée dans GLPI.
+        foreach (['manual' => 'name="save_value"', 'tickets' => 'name="compute"'] as $source => $form) {
+            $page = TemplateRenderer::getInstance()->render('@finops/unitcosts.html.twig', [
+                'tabs' => [], 'page_url' => '/unitcost.php', 'rows' => [$metric], 'history' => [],
+                'selected' => ['source' => $source] + $metric, 'creating' => true, 'can_manage' => true,
+                'can_purge' => true, 'sources' => BusinessMetric::sources(), 'scopes' => CostBudget::scopes(),
+                'levels' => BusinessMetric::levels(), 'entity' => 0,
+                'defaults' => ['currency' => 'EUR', 'increase' => 0, 'cost_center_tag' => 'cost-center'],
+            ]);
+            $this->assertStringContainsString($form, $page, $source);
+            $this->assertStringContainsString('name="purge"', $page, $source);
         }
 
         // Carte : jamais de 0 pour une métrique non calculable (les mois réels n'ont pas de valeur).

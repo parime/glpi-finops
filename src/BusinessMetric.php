@@ -173,7 +173,9 @@ class BusinessMetric extends RecordBase
             $id = (int) ($all['savedsearches_id'] ?? 0);
             $known = !$creation && $id === (int) $this->fields['savedsearches_id'];
             if ($id <= 0 || (!$known && UnitCostValues::searchableItemtype($id) === null)) {
-                return $this->refuse(__('Choose a saved search you can read, on items that belong to entities.', 'finops'));
+                    $message = __('Choose a saved search you can read, on items that belong to entities.', 'finops');
+
+                return $this->refuse($message);
             }
             $clean['savedsearches_id'] = $id;
         }
@@ -183,7 +185,9 @@ class BusinessMetric extends RecordBase
         if ($clean['scope_type'] === CostBudget::SCOPE_ENTITY) {
             $value = '';
         } elseif ($value === '') {
-            return $this->refuse(__('Give the provider, account, cost center or tag whose costs are divided.', 'finops'));
+            return $this->refuse(
+                __('Give the provider, account, cost center or tag whose costs are divided.', 'finops')
+            );
         } elseif ($clean['scope_type'] === CostBudget::SCOPE_TAG && !str_contains(trim($value, '='), '=')) {
             return $this->refuse(__('A tag scope is written key=value.', 'finops'));
         }
@@ -215,8 +219,10 @@ class BusinessMetric extends RecordBase
      * Des valeurs comptées dans GLPI ne valent que pour leur source et leur périmètre : elles sont
      * effacées quand l'un d'eux change (les valeurs saisies ou importées d'une métrique manuelle
      * restent).
+     *
+     * @param bool $history
      */
-    public function post_updateItem($history = true)
+    public function post_updateItem($history = true) // phpcs:ignore PSR1.Methods.CamelCapsMethodName
     {
         global $DB;
 
@@ -317,7 +323,10 @@ class BusinessMetric extends RecordBase
     public static function cronInfo(string $name): array
     {
         return $name === UnitCostMonitor::CRON_NAME
-            ? ['description' => __('Counts the business metrics taken from GLPI and sends the unit cost alerts', 'finops')]
+            ? ['description' => __(
+                'Counts the business metrics taken from GLPI and sends the unit cost alerts',
+                'finops'
+            )]
             : [];
     }
 
@@ -328,7 +337,11 @@ class BusinessMetric extends RecordBase
         if ($result['checked'] === 0) {
             return 0;
         }
-        $task->log(sprintf(__('%1$d metrics checked, %2$d new alerts', 'finops'), $result['checked'], $result['alerts']));
+        $task->log(sprintf(
+            __('%1$d metrics checked, %2$d new alerts', 'finops'),
+            $result['checked'],
+            $result['alerts']
+        ));
 
         return 1;
     }
