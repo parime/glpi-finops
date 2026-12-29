@@ -143,8 +143,10 @@ final class SupportAccessTest extends TestCase
                         $task = new TicketTask();
                         $ticket = new Ticket();
 
-                        return $task->can($id, READ) && $ticket->getFromDB((int) $task->fields['tickets_id'])
-                            && $live($ticket);
+                        // can() montre toujours à l'auteur sa tâche privée, même sans droit sur les tâches
+                        // ni sur le ticket : le relevé demande en plus ces deux droits.
+                        return TicketTask::canView() && $task->can($id, READ)
+                            && $ticket->can((int) $task->fields['tickets_id'], READ) && $live($ticket);
                     }));
                     $this->assertSame(
                         $expected,
@@ -168,6 +170,8 @@ final class SupportAccessTest extends TestCase
                 }
             }
         }
+        // Validation écrite sans étape : retirée ici, GLPI échouerait à la supprimer avec le ticket.
+        $DB->delete('glpi_ticketvalidations', ['tickets_id' => $tickets['valid']]);
         $this->assertSame(42, $checked);
         // Le jeu de données distingue bien les cas.
         $this->assertGreaterThan(8, count($seen));

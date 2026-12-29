@@ -368,8 +368,9 @@ final class SupportCost
     {
         $key = $by === 'type' ? $itemtype : (string) ($row['dimension_key'] ?? '');
         $month = (string) $row['support_month'];
-        $cell = &$cells[$month . ' ' . $key];
-        $cell ??= ['month' => $month, 'key' => $key] + self::EMPTY;
+        $index = $month . ' ' . $key;
+        $cells[$index] ??= ['month' => $month, 'key' => $key] + self::EMPTY;
+        $cell = &$cells[$index];
         if ($kind === 'cost') {
             $cell['time'] += (int) $row['seconds'] * (float) $row['cost_time'] / 3600;
             $cell['fixed'] += (float) $row['fixed'];

@@ -313,6 +313,9 @@ final class SupportStatement
     {
         global $DB;
 
+        if ($scope === []) {
+            return [];
+        }
         $closed = [];
         $rows = $DB->request([
             'FROM' => SupportTables::STATEMENTS, 'WHERE' => ['entities_id' => $scope, 'month' => $month],

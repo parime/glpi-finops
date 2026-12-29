@@ -48,9 +48,10 @@ use TicketValidation;
 /**
  * Droits de GLPI sur les tickets, les problèmes et les changements, leurs coûts et leurs tâches, sous
  * forme de critères de requête (issue #166) : les coûts du support s'agrègent en base, sans lire
- * chaque élément. Chaque critère reprend la règle du cœur pour un élément (canViewItem() du ticket,
+ * chaque élément. Chaque critère reprend la règle du cœur pour un élément (droit de lecture du ticket,
  * du coût, de la tâche, tâches privées comprises) ; SupportAccessTest compare les deux, élément par
- * élément. En plus : entités actives de la session seulement, éléments à la corbeille ignorés,
+ * élément. Seul écart, plus strict : l'auteur d'une tâche privée ne la lit ici que s'il lit aussi le
+ * ticket. En plus : entités actives de la session seulement, éléments à la corbeille ignorés,
  * interface centrale seulement.
  */
 final class SupportAccess
@@ -133,7 +134,7 @@ final class SupportAccess
             (new DbUtils())->getEntitiesRestrictCriteria($table, '', '', false),
         ];
         if (Session::haveRight($itemtype::$rightname, $itemtype::READALL)) {
-            return array_values(array_filter($where));
+            return array_filter($where);
         }
         $visible = $itemtype === Ticket::class ? self::ownTickets() : self::ownItems($itemtype);
         if ($visible === []) {
@@ -141,7 +142,7 @@ final class SupportAccess
         }
         $where[] = ['OR' => $visible];
 
-        return array_values(array_filter($where));
+        return array_filter($where);
     }
 
     /**
