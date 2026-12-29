@@ -141,9 +141,8 @@ class AccountingExport extends RecordBase
     }
 
     /**
-     * Action sur le relevé du temps passé d'un client (issue #166), dans le même journal.
-     *
-     * @param array<string, float> $totals Montants par devise.
+     * Action sur le relevé du temps passé d'un client (issue #166), dans le même journal. Sans
+     * montant : le journal se lit avec le seul droit du plugin, le relevé demande ceux des tâches.
      */
     public static function record(
         string $action,
@@ -151,7 +150,6 @@ class AccountingExport extends RecordBase
         bool $recursive,
         string $month,
         int $rows,
-        array $totals = [],
         string $format = ''
     ): void {
         (new self())->add([
@@ -161,7 +159,6 @@ class AccountingExport extends RecordBase
             'action'       => $action,
             'usage_month'  => $month,
             'rows_count'   => $rows,
-            'totals'       => $totals === [] ? '' : (string) json_encode($totals),
             'format'       => $format,
         ]);
     }

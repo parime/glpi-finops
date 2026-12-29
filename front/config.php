@@ -29,6 +29,7 @@ use GlpiPlugin\Finops\PluginVersion;
 use GlpiPlugin\Finops\SangforAccount;
 use GlpiPlugin\Finops\SetupWizard;
 use GlpiPlugin\Finops\Source\SourceRegistry;
+use GlpiPlugin\Finops\SupportRates;
 
 // Page de configuration du plugin (Configuration > Plugins > FinOps) : le seul endroit où le plugin
 // se règle (charte commune, section 9), en onglets. Droit de configuration de GLPI.
@@ -40,6 +41,28 @@ if (isset($_POST['update'])) {
     Config::save($_POST);
     Session::addMessageAfterRedirect(htmlescape(__('Settings saved.', 'finops')), false, INFO);
     Html::redirect(ConfigPage::url());
+}
+
+// Relevé du temps passé (issue #166), onglet Support : tarif par défaut et catégories non facturables,
+// tarif propre à un technicien. Valeurs validées par Config::saveSupport() et SupportRates::save().
+if (isset($_POST['update_support'])) {
+    Config::saveSupport($_POST);
+    Session::addMessageAfterRedirect(htmlescape(__('Settings saved.', 'finops')), false, INFO);
+    Html::redirect(ConfigPage::url(ConfigPage::TAB_SUPPORT));
+} elseif (isset($_POST['save_rate'])) {
+    $saved = SupportRates::save(
+        (int) ($_POST['users_id'] ?? 0),
+        $_POST['hourly_rate'] ?? '',
+        (string) ($_POST['currency'] ?? '')
+    );
+    Session::addMessageAfterRedirect(htmlescape($saved
+        ? __('Rate saved.', 'finops')
+        : __('Choose a technician and give an hourly rate of zero or more.', 'finops')), false, $saved ? INFO : ERROR);
+    Html::redirect(ConfigPage::url(ConfigPage::TAB_SUPPORT));
+} elseif (isset($_POST['delete_rate'])) {
+    SupportRates::delete((int) ($_POST['users_id'] ?? 0));
+    Session::addMessageAfterRedirect(htmlescape(__('Rate deleted.', 'finops')), false, INFO);
+    Html::redirect(ConfigPage::url(ConfigPage::TAB_SUPPORT));
 }
 
 // Assistant de première configuration (issue #128) : il ne garde que son propre état (étapes
@@ -110,6 +133,9 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'sangfor_accounts' => $tab === ConfigPage::TAB_SOURCES ? SangforAccount::listing() : [],
     'sangfor_action'   => Menu::url('sangfor'),
     'currency'         => Config::defaultCurrency(),
+    // Relevé du temps passé (issue #166).
+    'support_rates'      => $tab === ConfigPage::TAB_SUPPORT ? SupportRates::listing() : [],
+    'support_categories' => SupportRates::freeCategories(),
     // Assistant de première configuration (issue #128) : étapes dans son onglet, avancement en tête
     // de l'onglet Général, bouton de retour quand l'onglet a été ouvert depuis une étape.
     'wizard' => [

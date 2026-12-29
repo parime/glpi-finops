@@ -137,6 +137,27 @@ final class SupportCost
     }
 
     /**
+     * Ce que l'utilisateur ne lit pas, ou en partie seulement, en clair pour l'écran.
+     *
+     * @param array<string, array{cost: string, task: string}> $levels
+     * @return array{hidden: list<string>, partial: list<string>}
+     */
+    public static function missing(array $levels): array
+    {
+        $missing = [SupportAccess::NONE => [], SupportAccess::PARTIAL => [], SupportAccess::FULL => []];
+        foreach ($levels as $itemtype => $byKind) {
+            foreach ($byKind as $kind => $level) {
+                $missing[$level][] = sprintf(
+                    $kind === 'cost' ? __('costs (%s)', 'finops') : __('tasks (%s)', 'finops'),
+                    $itemtype::getTypeName(2)
+                );
+            }
+        }
+
+        return ['hidden' => $missing[SupportAccess::NONE], 'partial' => $missing[SupportAccess::PARTIAL]];
+    }
+
+    /**
      * Critères communs : droits, entités du client et filtres.
      *
      * @param class-string<CommonITILObject> $itemtype

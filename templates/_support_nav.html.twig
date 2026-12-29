@@ -1,0 +1,20 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Sous-pages des coûts du support (issue #166) : rapport des coûts, relevé du temps passé. #}
+<div class="mb-3 d-flex flex-wrap gap-2">
+   <a href="{{ costs_url|default('') }}" class="btn {{ current|default('') == 'costs' ? 'btn-primary' : 'btn-outline-primary' }}"{% if current|default('') == 'costs' %} aria-current="page"{% endif %}><i class="ti ti-headset me-1"></i>{{ __('Support costs', 'finops') }}</a>
+   <a href="{{ time_url|default('') }}" class="btn {{ current|default('') == 'time' ? 'btn-primary' : 'btn-outline-primary' }}"{% if current|default('') == 'time' %} aria-current="page"{% endif %}><i class="ti ti-clock-hour-4 me-1"></i>{{ __('Time spent by customer', 'finops') }}</a>
+</div>

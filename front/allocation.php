@@ -24,6 +24,7 @@ use GlpiPlugin\Finops\ClosedMonth;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\SupportCost;
 
 // Showback et chargeback (issue #7), Gestion > FinOps > Répartition. Lecture et export CSV : droit
 // READ du plugin, coûts des entités de la session seulement ; créer et modifier une règle de
@@ -87,7 +88,15 @@ if (isset($_GET['rule'])) {
     $selected = ChargebackRule::present($rule->fields);
     $chargeback = Allocation::chargeback($rule->fields, $period['from'], $period['to']);
 }
-$showback = Allocation::showback($period['from'], $period['to'], $dimension, $tagKey);
+// Coûts du support (issue #166) : ajoutés au showback sur demande, par entité ou centre de coût.
+$support = !empty($_GET['support']) && in_array($dimension, SupportCost::SHOWBACK_DIMENSIONS, true);
+$showback = Allocation::showback(
+    $period['from'],
+    $period['to'],
+    $dimension,
+    $tagKey,
+    $support ? SupportCost::showbackLines($period['from'], $period['to']) : []
+);
 
 // Export CSV du relevé affiché : showback, ou chargeback de la règle choisie.
 $export = (string) ($_GET['export'] ?? '');
@@ -101,6 +110,9 @@ if ($export === 'showback' || ($export === 'chargeback' && $selected !== null)) 
             : ChargebackRule::dimensions()[$dimension]
                 . ($dimension === AllocationMath::DIMENSION_TAG ? ' (' . $tagKey . ')' : ''),
     ];
+    if ($support && !$isChargeback) {
+        $context[__('Support costs', 'finops')] = __('Included', 'finops');
+    }
     if ($isChargeback) {
         $context[__('Chargeback rule', 'finops')] = $selected['name'];
         $context[__('Shared costs', 'finops')] = $selected['shared_label']
@@ -117,6 +129,9 @@ if ($export === 'showback' || ($export === 'chargeback' && $selected !== null)) 
 }
 
 $query = ['from' => $period['from'], 'to' => $period['to'], 'dimension' => $dimension, 'tag_key' => $tagKey];
+if ($support) {
+    $query['support'] = 1;
+}
 Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_ALLOCATION);
 TemplateRenderer::getInstance()->display('@finops/allocation.html.twig', [
     'tabs'        => Menu::tabs(Menu::TAB_ALLOCATION),
@@ -125,6 +140,7 @@ TemplateRenderer::getInstance()->display('@finops/allocation.html.twig', [
     'dimension'   => $dimension,
     'tag_key'     => $tagKey,
     'query'       => $query,
+    'support'     => $support,
     'showback'    => $showback,
     'rules'       => ChargebackRule::listing(),
     'selected'    => $selected,

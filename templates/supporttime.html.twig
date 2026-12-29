@@ -1,0 +1,255 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Relevé mensuel du temps passé par client (issue #166), Gestion > FinOps > Coûts > Temps passé par
+   client : client et mois, totaux, une ligne par client puis une par tâche, export, clôture. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import _self as ui %}
+
+{% macro amounts(amounts) %}{% if amounts is empty %}<span class="text-muted">-</span>{% else %}{% for currency, amount in amounts %}<div class="text-nowrap">{{ amount|number_format(2, '.', ' ') }} {{ currency }}</div>{% endfor %}{% endif %}{% endmacro %}
+
+{% macro hours(value) %}{{ value > 0 ? value|number_format(2, '.', ' ') : '-' }}{% endmacro %}
+
+{% macro hidden(filters) %}
+   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+   <input type="hidden" name="entity" value="{{ filters.entity }}" />
+   <input type="hidden" name="recursive" value="{{ filters.recursive ? 1 : 0 }}" />
+   <input type="hidden" name="month" value="{{ filters.month }}" />
+{% endmacro %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'supporttime',
+      purpose: __('The time your technicians spent for a customer during a month, one line per ticket task, with what is to be billed.', 'finops'),
+      expected: __('Pick the customer (a GLPI entity) and the month, check the lines without duration or rate, export the statement, then close the month so that it no longer changes.', 'finops'),
+   } %}
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+   {% include '@finops/_support_nav.html.twig' with {current: 'time'} %}
+
+   <form method="get" action="{{ page_url }}" class="card mb-3">
+      <div class="card-body row g-2 align-items-end">
+         {{ fields.dropdownField('Entity', 'entity', filters.entity, __('Customer (entity)', 'finops')) }}
+         <div class="col-sm-6 col-lg-2">
+            <label class="form-label" for="finops-time-month">{{ __('Month', 'finops') }}</label>
+            <input type="month" class="form-control" id="finops-time-month" name="month" value="{{ filters.month }}" />
+         </div>
+         <div class="col-sm-6 col-lg-3">
+            <input type="hidden" name="recursive" value="0" />
+            <label class="form-check mb-2">
+               <input type="checkbox" class="form-check-input" name="recursive" value="1"{{ filters.recursive ? ' checked' : '' }} />
+               <span class="form-check-label">{{ __('With the child entities', 'finops') }}</span>
+            </label>
+         </div>
+         <div class="col-12 col-lg-auto d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Show', 'finops') }}</button>
+            {% if statement.lines is not empty %}
+               <a class="btn btn-outline-secondary" href="{{ export_url }}?{{ {'entity': filters.entity, 'recursive': filters.recursive ? 1 : 0, 'month': filters.month}|url_encode }}">
+                  <i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export the statement (CSV)', 'finops') }}
+               </a>
+            {% endif %}
+         </div>
+      </div>
+   </form>
+
+   {% if statement.level == 'none' %}
+      <div class="alert alert-warning" role="status">
+         <i class="ti ti-eye-off me-2"></i>{{ __('Your GLPI rights do not let you read the tasks of the tickets: ask your administrator for the rights on tickets and tasks.', 'finops') }}
+      </div>
+   {% else %}
+      {% if statement.level == 'partial' %}
+         <div class="alert alert-info" role="status">
+            <i class="ti ti-info-circle me-2"></i>{{ __('Partial statement: it contains only the tasks you can read in GLPI. Do not bill from this page.', 'finops') }}
+         </div>
+      {% endif %}
+      {% set total = statement.total %}
+      {% if total.untimed > 0 %}
+         <div class="alert alert-warning" role="status">
+            <i class="ti ti-clock-question me-2"></i>{{ __('Tasks without duration: %d. Their time is unknown and is not billed.', 'finops')|format(total.untimed) }}
+         </div>
+      {% endif %}
+      {% if total.unrated > 0 %}
+         <div class="alert alert-warning" role="status">
+            <i class="ti ti-coin-off me-2"></i>{{ __('Tasks to bill without hourly rate: %d. They are missing from the amount.', 'finops')|format(total.unrated) }}
+            {% if config_url %}<a href="{{ config_url }}" class="text-decoration-underline">{{ __('Set the rates', 'finops') }}</a>{% endif %}
+         </div>
+      {% endif %}
+      {% if statement.undated > 0 %}
+         <div class="alert alert-warning" role="status">
+            <i class="ti ti-calendar-off me-2"></i>{{ __('Tasks without date, so in no month: %d.', 'finops')|format(statement.undated) }}
+         </div>
+      {% endif %}
+
+      {% if statement.clients is empty %}
+         <div class="card mb-3">
+            <div class="card-body">
+               <div class="empty">
+                  <div class="empty-icon"><i class="ti ti-clock-off"></i></div>
+                  <p class="empty-title">{{ __('No task for this customer and this month', 'finops') }}</p>
+                  <p class="empty-subtitle text-muted">{{ __('The technicians enter their time in the tasks of the tickets. Try another month or another customer.', 'finops') }}</p>
+               </div>
+            </div>
+         </div>
+      {% else %}
+         <div class="card mb-3">
+            <div class="card-header">
+               <h3 class="card-title"><i class="ti ti-building me-2"></i>{{ __('Summary by customer', 'finops') }}</h3>
+               <div class="card-actions text-muted small">{{ filters.month }}</div>
+            </div>
+            <div class="table-responsive">
+               <table class="table table-sm table-hover card-table mb-0" id="finops-time-clients">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ __('Customer (entity)', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Tasks', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Hours to bill', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Hours covered by a time credit', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Hours not billed', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Amount to bill', 'finops') }}</th>
+                        <th scope="col">{{ __('Statement', 'finops') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for client in statement.clients %}
+                        <tr>
+                           <td>{{ client.entity }}</td>
+                           <td class="text-end">{{ client.tasks }}</td>
+                           <td class="text-end">{{ ui.hours(client.hours.billable) }}</td>
+                           <td class="text-end">{{ ui.hours(client.hours.credit) }}</td>
+                           <td class="text-end">{{ ui.hours(client.hours.not_billable + client.hours.excluded + client.hours.already_billed) }}</td>
+                           <td class="text-end">{{ ui.amounts(client.amounts) }}</td>
+                           <td>
+                              {% if client.closed %}
+                                 {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Closed', 'finops')} %}
+                                 <span class="text-muted small">{{ client.closed.date }}, {{ client.closed.user }}</span>
+                              {% else %}
+                                 {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Open', 'finops')} %}
+                              {% endif %}
+                              {% if client.late > 0 %}
+                                 <div class="text-warning-emphasis small"><i class="ti ti-alert-triangle me-1"></i>{{ __('Tasks added after the closing, not billed: %d. Reopen the month to include them.', 'finops')|format(client.late) }}</div>
+                              {% endif %}
+                           </td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+                  <tfoot>
+                     <tr class="fw-bold">
+                        <td>{{ __('Total', 'finops') }}</td>
+                        <td class="text-end">{{ total.tasks }}</td>
+                        <td class="text-end">{{ ui.hours(total.hours.billable) }}</td>
+                        <td class="text-end">{{ ui.hours(total.hours.credit) }}</td>
+                        <td class="text-end">{{ ui.hours(total.hours.not_billable + total.hours.excluded + total.hours.already_billed) }}</td>
+                        <td class="text-end">{{ ui.amounts(total.amounts) }}</td>
+                        <td></td>
+                     </tr>
+                  </tfoot>
+               </table>
+            </div>
+         </div>
+      {% endif %}
+
+      {% if can_manage or (can_reopen and statement.closed is not empty) %}
+         <div class="card mb-3">
+            <div class="card-header"><h3 class="card-title"><i class="ti ti-lock me-2"></i>{{ __('Bill and close the month', 'finops') }}</h3></div>
+            <div class="card-body">
+               <p class="text-muted">{{ __('Closing copies the lines of the month: later changes in GLPI (duration, rate, deleted ticket) no longer change the statement, and a closed task is never billed twice. Closing here does not close the imported costs of the month (Allocation tab).', 'finops') }}</p>
+               <div class="d-flex flex-wrap gap-2 align-items-center">
+                  {% if can_manage %}
+                     {% if statement.level == 'full' and total.amounts is not empty and total.unrated == 0 %}
+                        <form method="post" action="{{ export_url }}" id="finops-time-accounting">
+                           {{ ui.hidden(filters) }}
+                           <button type="submit" name="accounting" value="1" class="btn btn-outline-primary">
+                              <i class="ti ti-download me-1"></i>{{ __('Export for accounting', 'finops') }}
+                           </button>
+                        </form>
+                        {% include '@finops/_download_form.html.twig' with {form_id: 'finops-time-accounting', action: 'accounting'} only %}
+                     {% endif %}
+                     {% if statement.open is not empty and close_refusal == '' %}
+                        <form method="post" action="{{ form_url }}" onsubmit="return confirm('{{ __('Close this month for this customer?', 'finops')|e('js') }}');">
+                           {{ ui.hidden(filters) }}
+                           <button type="submit" name="close" value="1" class="btn btn-primary"><i class="ti ti-lock me-1"></i>{{ __('Close the month', 'finops') }}</button>
+                        </form>
+                     {% endif %}
+                  {% endif %}
+                  {% if can_reopen and statement.level == 'full' and statement.closed is not empty %}
+                     <form method="post" action="{{ form_url }}" onsubmit="return confirm('{{ __('Reopen this month for this customer? The copied lines are deleted and the statement is read again in GLPI.', 'finops')|e('js') }}');">
+                        {{ ui.hidden(filters) }}
+                        <button type="submit" name="reopen" value="1" class="btn btn-outline-warning"><i class="ti ti-lock-open me-1"></i>{{ __('Reopen', 'finops') }}</button>
+                     </form>
+                  {% endif %}
+               </div>
+               {% if can_manage and statement.open is not empty and close_refusal != '' %}
+                  <p class="small text-muted mt-2 mb-0"><i class="ti ti-info-circle me-1"></i>{{ close_refusal }}</p>
+               {% endif %}
+               {% if can_manage and total.unrated > 0 %}
+                  <p class="small text-muted mt-2 mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('The accounting export is available once every task to bill has a rate.', 'finops') }}</p>
+               {% endif %}
+            </div>
+         </div>
+      {% endif %}
+
+      {% if statement.lines is not empty %}
+         <div class="card mb-3">
+            <div class="card-header"><h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Tasks of the month', 'finops') }}</h3></div>
+            <div class="table-responsive">
+               <table class="table table-sm table-hover card-table mb-0" id="finops-time-lines">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ __('Date') }}</th>
+                        <th scope="col">{{ __('Customer (entity)', 'finops') }}</th>
+                        <th scope="col">{{ _n('Ticket', 'Tickets', 1) }}</th>
+                        <th scope="col">{{ __('Technician') }}</th>
+                        <th scope="col">{{ __('Task category', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Duration (hours)', 'finops') }}</th>
+                        <th scope="col">{{ __('Billing', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Hourly rate', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Amount', 'finops') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for line in statement.lines|slice(0, max_lines) %}
+                        <tr>
+                           <td class="text-nowrap">{{ line.date }}</td>
+                           <td>{{ line.entity }}</td>
+                           <td><a href="{{ path('/front/ticket.form.php') }}?id={{ line.tickets_id }}">#{{ line.tickets_id }}</a> {{ line.ticket }}</td>
+                           <td>{% if line.technician %}{{ line.technician }}{% else %}<span class="text-muted">{{ __('Without technician', 'finops') }}</span>{% endif %}</td>
+                           <td>{% if line.category %}{{ line.category }}{% else %}<span class="text-muted">-</span>{% endif %}</td>
+                           <td class="text-end">{% if line.seconds > 0 %}{{ (line.seconds / 3600)|number_format(2, '.', ' ') }}{% else %}<span class="text-muted">{{ __('Not entered', 'finops') }}</span>{% endif %}</td>
+                           <td>{% include '@finops/_badge.html.twig' with statuses[line.status] ?? {kind: 'neutral', label: line.status} %}</td>
+                           <td class="text-end">{% if line.rate is not null %}{{ line.rate|number_format(2, '.', ' ') }} {{ line.currency }}{% elseif line.status == 'billable' %}<span class="text-muted">{{ __('No rate', 'finops') }}</span>{% else %}<span class="text-muted">-</span>{% endif %}</td>
+                           <td class="text-end">{% if line.amount is not null %}{{ line.amount|number_format(2, '.', ' ') }} {{ line.currency }}{% elseif line.status == 'billable' %}<span class="text-muted">{{ __('Unknown', 'finops') }}</span>{% else %}<span class="text-muted">-</span>{% endif %}</td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+            {% if statement.lines|length > max_lines %}
+               <div class="card-body text-muted">{{ __('Only the first %1$d of %2$d lines are shown. The total and the CSV export contain them all.', 'finops')|format(max_lines, statement.lines|length) }}</div>
+            {% endif %}
+         </div>
+      {% endif %}
+   {% endif %}
+
+   <div class="card mb-3">
+      <div class="card-body small text-muted">
+         <h4><i class="ti ti-math-symbols me-1"></i>{{ __('How the figures are computed', 'finops') }}</h4>
+         <ul class="mb-0">
+            <li>{{ __('A task counts entirely in the month of its date, even if it ends in the next month.', 'finops') }}</li>
+            <li>{{ __('Amount: duration entered in the task, multiplied by the rate of its technician or by the default rate, rounded to the cent on each line. Different currencies are never added up.', 'finops') }}</li>
+            <li>{{ __('A task of a ticket linked to a contract with an active time credit at that date is already paid: it is flagged and not billed. A credit used up is followed in Budgets > Time credits.', 'finops') }}</li>
+            <li>{{ __('Only the tasks of the tickets are listed: problems, changes and deleted tickets are not.', 'finops') }}</li>
+         </ul>
+      </div>
+   </div>
+</div>

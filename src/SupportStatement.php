@@ -609,4 +609,98 @@ final class SupportStatement
 
         return array_values($rows);
     }
+
+    /**
+     * Page du relevé avec son client et son mois.
+     *
+     * @param array{entity: int, recursive: bool, month: string} $filters
+     */
+    public static function url(array $filters): string
+    {
+        return Menu::url(Menu::TAB_SUPPORT_TIME, [
+            'entity' => $filters['entity'], 'recursive' => $filters['recursive'] ? 1 : 0, 'month' => $filters['month'],
+        ]);
+    }
+
+    /**
+     * Fichier du relevé détaillé.
+     *
+     * @param array<string, mixed> $statement Résultat de build().
+     * @param array{entity: int, recursive: bool, month: string} $filters
+     * @return array{filename: string, charset: string, content: string}
+     */
+    public static function file(array $statement, array $filters): array
+    {
+        return [
+            'filename' => sprintf('finops-time-%d-%s.csv', $filters['entity'], $filters['month']),
+            'charset'  => 'UTF-8',
+            'content'  => self::csv($statement),
+        ];
+    }
+
+    /**
+     * Fichier comptable, écrit au journal ; null si le montant serait incomplet (droits partiels ou
+     * tâche à facturer sans tarif).
+     *
+     * @param array<string, mixed> $statement Résultat de build().
+     * @param array{entity: int, recursive: bool, month: string} $filters
+     * @return array{filename: string, charset: string, content: string}|null
+     */
+    public static function accountingFile(array $statement, array $filters): ?array
+    {
+        if ($statement['level'] !== SupportAccess::FULL || $statement['total']['unrated'] > 0) {
+            return null;
+        }
+        $settings = Config::csvSettings();
+        $rows = self::accountingRows($statement);
+        AccountingExport::record(
+            AccountingExport::ACTION_SUPPORT_EXPORT,
+            $filters['entity'],
+            $filters['recursive'],
+            $filters['month'],
+            count($rows),
+            implode('|', $settings)
+        );
+
+        return [
+            'filename' => sprintf('finops-time-accounting-%d-%s.csv', $filters['entity'], $filters['month']),
+            'charset'  => AccountingCsv::ENCODINGS[$settings['encoding']],
+            'content'  => AccountingExport::csv($filters['month'], $rows, $settings),
+        ];
+    }
+
+    /**
+     * Clôture demandée à l'écran, avec le message à afficher.
+     *
+     * @param array{entity: int, recursive: bool, month: string} $filters
+     * @return array{done: bool, message: string}
+     */
+    public static function requestClose(array $filters): array
+    {
+        $month = $filters['month'];
+        $refusal = self::closeRefusal($month);
+        if ($refusal !== '') {
+            return ['done' => false, 'message' => $refusal];
+        }
+        $done = self::close($filters['entity'], $filters['recursive'], $month) > 0;
+
+        return ['done' => $done, 'message' => sprintf($done
+            ? __('Month %s closed for this customer.', 'finops')
+            : __('Month %s is already closed for this customer.', 'finops'), $month)];
+    }
+
+    /**
+     * Réouverture demandée à l'écran, avec le message à afficher.
+     *
+     * @param array{entity: int, recursive: bool, month: string} $filters
+     * @return array{done: bool, message: string}
+     */
+    public static function requestReopen(array $filters): array
+    {
+        $done = self::reopen($filters['entity'], $filters['recursive'], $filters['month']) > 0;
+
+        return ['done' => $done, 'message' => sprintf($done
+            ? __('Month %s reopened for this customer.', 'finops')
+            : __('Month %s is not closed for this customer.', 'finops'), $filters['month'])];
+    }
 }
