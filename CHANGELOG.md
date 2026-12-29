@@ -8,6 +8,27 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-29
+
+### Added
+
+- **Coûts unitaires** (issue #167), Gestion > FinOps > Coûts > Coûts unitaires : coût par
+  utilisateur, poste, ticket résolu ou toute métrique métier, mois par mois, avec tendance.
+  Valeurs saisies, importées en CSV ou comptées dans GLPI (utilisateurs actifs, ordinateurs, tickets
+  résolus, recherche enregistrée) ; coûts filtrés comme les budgets, une seule devise par métrique.
+  Un mois sans valeur, à zéro ou sans coût est « non calculable », avec la raison. Alertes
+  facultatives (seuil, hausse) par les notifications GLPI et la tâche « unitcostalerts », encadré sur
+  la page des coûts et carte de tableau de bord.
+
+### Security
+
+- **Contrôles de sécurité communs v1.18.1** (parime/glpi-plugin-security#62) : images Docker de la
+  CI tirées avec miroir et relances (action `docker-pull`), et seuil du cliquet de couverture
+  (`.github/coverage-baseline.txt`, 90,2 %).
+- **CI : tests unitaires exécutables sans GLPI** : le job SonarQube Cloud les lance avec
+  `tests/bootstrap-unit.php`, qui charge des doublures minimales du cœur GLPI. Ils n'y échouent
+  plus, et le cliquet de couverture devient bloquant au lieu d'indicatif.
+
 ## [0.16.0] - 2026-12-28
 
 - Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).

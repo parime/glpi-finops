@@ -234,7 +234,25 @@ suivi des coûts. Toutes les données citées sont fictives.
    ticket reçoit un onglet **FinOps** qui ramène au budget. Un ticket encore ouvert pour la même
    période est réutilisé au lieu d'en créer un second.
 
-### Étape 10 : Répartir les coûts et préparer les relevés de refacturation
+### Étape 10 : Suivre le coût d'un utilisateur, d'un poste ou d'un ticket
+
+1. Ouvrez **Gestion > FinOps > Coûts**, puis **Coûts unitaires**, et cliquez sur **Nouvelle métrique**.
+2. Donnez un nom (« Cloud par utilisateur »), l'unité, l'entité, les coûts à diviser (toute l'entité,
+   un fournisseur, un compte, un centre de coût ou une étiquette) et la devise.
+3. Choisissez d'où viennent les valeurs mensuelles :
+   - **saisie ou fichier CSV** (`mois;valeur`, par exemple `2026-01;250`) pour vos clients ou transactions ;
+   - **GLPI** : utilisateurs actifs, ordinateurs, tickets résolus dans le mois ou résultats d'une
+     recherche enregistrée. Utilisateurs, ordinateurs et recherches se comptent tels qu'ils sont
+     aujourd'hui : l'historique se construit mois après mois. Les tickets se recomptent sur les
+     12 derniers mois.
+4. Lisez le tableau : coût, valeur, coût unitaire et évolution. Un mois sans valeur, à zéro ou sans
+   coût importé affiche **Non calculable** et la raison.
+5. Facultatif : indiquez un coût unitaire maximal ou une hausse en % pour recevoir une alerte
+   (tâche automatique `unitcostalerts`, modèle dans Configuration > Notifications).
+
+Les chiffres ne sont montrés qu'aux personnes qui voient toutes les entités de la métrique.
+
+### Étape 11 : Répartir les coûts et préparer les relevés de refacturation
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : la **Clé de répartition par défaut**
    (au prorata des coûts directs) est proposée à chaque nouvelle règle de refacturation ;
@@ -265,7 +283,7 @@ suivi des coûts. Toutes les données citées sont fictives.
    25 EUR à CC-COM. Ce qui n'est pas réparti reste affiché en **Non affecté**. Le relevé s'exporte
    en CSV pour être transmis : rien n'est comptabilisé dans GLPI.
 
-### Étape 11 : Repérer les ressources sous-utilisées (VM zombies)
+### Étape 12 : Repérer les ressources sous-utilisées (VM zombies)
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : **Seuil de CPU faible** (5 %),
    **Fenêtre d'observation** (14 jours) et **Économie estimée d'une taille plus petite** (50 % du
@@ -301,7 +319,7 @@ suivi des coûts. Toutes les données citées sont fictives.
    cette date, puis revient dans la liste avec le badge **À revoir**. **Retirer la justification**
    le remet aussitôt à traiter.
 
-### Étape 12 : Lire les recommandations d'économies d'Azure Advisor et d'AWS Cost Optimization Hub
+### Étape 13 : Lire les recommandations d'économies d'Azure Advisor et d'AWS Cost Optimization Hub
 
 1. Prérequis : un compte AWS (chapitre « Lire les coûts AWS par Cost Explorer ») ou un abonnement
    Azure (chapitre « Lire les coûts Azure par l'API Cost Management ») déjà réglé. Côté AWS,
@@ -329,7 +347,7 @@ suivi des coûts. Toutes les données citées sont fictives.
    (recommandations des fournisseurs)**. Le plugin n'applique, ne reporte et n'écarte jamais rien
    chez le fournisseur.
 
-### Étape 13 : Repérer les hausses brutales de coût (anomalies)
+### Étape 14 : Repérer les hausses brutales de coût (anomalies)
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : **Seuil d'anomalie** (3 écarts
    habituels), **Fenêtre de référence des anomalies** (28 jours), **Hausse minimale d'une anomalie**
@@ -358,7 +376,7 @@ suivi des coûts. Toutes les données citées sont fictives.
 5. Sur le tableau de bord de GLPI, la carte **FinOps : anomalies de coût des 30 derniers jours**
    donne leur nombre et ouvre cette page.
 
-### Étape 14 : Prévoir les coûts et suivre leurs tendances
+### Étape 15 : Prévoir les coûts et suivre leurs tendances
 
 1. **Gestion > FinOps > Coûts**, bouton **Prévisions et tendances** : une section par devise. La carte de gauche projette la fin du
    mois en cours (coût consommé, nombre de jours connus et fourchette probable) ; les suivantes
@@ -381,7 +399,7 @@ suivi des coûts. Toutes les données citées sont fictives.
 5. Sur le tableau de bord de GLPI, les cartes **FinOps : coût projeté en fin de mois** et **FinOps :
    coûts des derniers mois et prévision** reprennent ces chiffres dans la devise principale.
 
-### Étape 15 : Exporter les coûts d'un mois pour la comptabilité
+### Étape 16 : Exporter les coûts d'un mois pour la comptabilité
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : choisir le format que votre logiciel
    de comptabilité importe. **Export comptable : séparateur de colonnes** (point-virgule par
@@ -406,7 +424,7 @@ suivi des coûts. Toutes les données citées sont fictives.
 L'export comptable demande le droit de modification sur FinOps : il est journalisé et peut clore
 le mois. Avec le seul droit de lecture, le relevé de showback reste exportable en CSV.
 
-### Étape 16 : Suivre un forfait de temps sur un contrat
+### Étape 17 : Suivre un forfait de temps sur un contrat
 
 1. **Gestion > Contrats**, ouvrir le contrat du client (par exemple « Support Démo SA 2027 »), onglet
    **Forfaits de temps**, **Ajouter une période de crédit** : premier et dernier jour, unité (heures
@@ -426,7 +444,7 @@ le mois. Avec le seul droit de lecture, le relevé de showback reste exportable 
    notification GLPI** est cochée. La tâche automatique **timecreditalerts** vérifie chaque jour ;
    **Vérifier maintenant** fait de même tout de suite.
 
-### Étape 17 : Sauvegarder et restaurer les données du plugin
+### Étape 18 : Sauvegarder et restaurer les données du plugin
 
 Le plugin sauvegarde ses données avant de les modifier ou de les supprimer : une désinstallation
 faite par erreur ou une mise à jour qui échoue à mi-chemin ne coûte pas les données. Composant
@@ -727,7 +745,24 @@ then cost tracking. All the data quoted is fictitious.
    them and the ticket gets a **FinOps** tab that leads back to the budget. A ticket still open for
    the same period is reused instead of creating a second one.
 
-### Step 10: Allocate the costs and prepare the chargeback statements
+### Step 10: Follow the cost of a user, a computer or a ticket
+
+1. Open **Management > FinOps > Costs**, then **Unit costs**, and click **New metric**.
+2. Give a name ("Cloud per user"), the unit, the entity, the costs to divide (whole entity, provider,
+   account, cost center or tag) and the currency.
+3. Choose where the monthly values come from:
+   - **typed in or CSV file** (`month;value`, for example `2026-01;250`) for customers or transactions;
+   - **GLPI**: active users, computers, tickets solved in the month or results of a saved search.
+     Users, computers and searches are counted as they are today: the history builds up month after
+     month. Tickets can be counted again for the last 12 months.
+4. Read the table: cost, value, unit cost and change. A month without a value, at zero or without
+   imported cost shows **Not computable** and the reason.
+5. Optional: give a maximum unit cost or an increase in % to be alerted (automatic action
+   `unitcostalerts`, template in Setup > Notifications).
+
+The figures are only shown to people who see all the entities of the metric.
+
+### Step 11: Allocate the costs and prepare the chargeback statements
 
 1. **Setup > Plugins > FinOps**, **General** tab: the **Default allocation key** (pro rata of the
    direct costs) is proposed for every new chargeback rule; the **Cost center tag** (`cost-center`)
@@ -757,7 +792,7 @@ then cost tracking. All the data quoted is fictitious.
    Whatever is not spread stays shown as **Unallocated**. The statement is exported in CSV to be
    sent: nothing is booked in GLPI.
 
-### Step 11: Find the under-used resources (zombie VMs)
+### Step 12: Find the under-used resources (zombie VMs)
 
 1. **Setup > Plugins > FinOps**, **General** tab: **Low CPU threshold** (5 %), **Observation
    window** (14 days) and **Estimated saving of a smaller size** (50 % of the monthly cost) tune the
@@ -793,7 +828,7 @@ then cost tracking. All the data quoted is fictitious.
    in the list with the **Review due** badge. **Remove the justification** puts it back to review at
    once.
 
-### Step 12: Read the savings recommendations of Azure Advisor and AWS Cost Optimization Hub
+### Step 13: Read the savings recommendations of Azure Advisor and AWS Cost Optimization Hub
 
 1. Prerequisite: an AWS account (chapter "Read the AWS costs through Cost Explorer") or an Azure
    subscription (chapter "Read the Azure costs through the Cost Management API") already set. On
@@ -819,7 +854,7 @@ then cost tracking. All the data quoted is fictitious.
 7. GLPI dashboard: add the card **FinOps: identified and achieved savings (provider
    recommendations)**. The plugin never applies, postpones or dismisses anything at the provider.
 
-### Step 13: Spot sudden cost increases (anomalies)
+### Step 14: Spot sudden cost increases (anomalies)
 
 1. **Setup > Plugins > FinOps**, **General** tab: **Anomaly threshold** (3 times the usual spread),
    **Anomaly reference window** (28 days), **Minimum increase of an anomaly** (10, in the currency of
@@ -845,7 +880,7 @@ then cost tracking. All the data quoted is fictitious.
 5. On the GLPI dashboard, the **FinOps: cost anomalies of the last 30 days** card gives their number
    and opens this page.
 
-### Step 14: Forecast the costs and follow their trends
+### Step 15: Forecast the costs and follow their trends
 
 1. **Management > FinOps > Costs**, **Forecast and trends** button: one section per currency. The left card projects the end of
    the current month (cost consumed, number of days known and likely range); the next ones forecast
@@ -868,7 +903,7 @@ then cost tracking. All the data quoted is fictitious.
 5. On the GLPI dashboard, the **FinOps: projected cost at the end of the month** and **FinOps: costs
    of the last months and forecast** cards show these figures in the main currency.
 
-### Step 15: Export the costs of a month for accounting
+### Step 16: Export the costs of a month for accounting
 
 1. **Setup > Plugins > FinOps**, **General** tab: choose the format your accounting software
    imports. **Accounting export: column separator** (semicolon by default), **decimal separator**
@@ -892,7 +927,7 @@ then cost tracking. All the data quoted is fictitious.
 The accounting export needs the update right on FinOps: it is recorded and can close the month.
 With the read right only, the showback statement can still be exported in CSV.
 
-### Step 16: Follow a time credit on a contract
+### Step 17: Follow a time credit on a contract
 
 1. **Management > Contracts**, open the contract of the customer (for example "Support Demo SA
    2027"), tab **Time credits**, **Add a credit period**: first and last day, unit (hours or days,
@@ -912,7 +947,7 @@ With the read right only, the showback statement can still be exported in CSV.
    notification** box is ticked. The automatic action **timecreditalerts** checks every day; **Check
    now** does the same at once.
 
-### Step 17: Back up and restore the plugin data
+### Step 18: Back up and restore the plugin data
 
 The plugin backs up its data before changing or deleting it: an uninstallation made by mistake or
 an update that fails halfway does not lose the data. Common component of all our plugins
