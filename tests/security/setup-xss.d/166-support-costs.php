@@ -44,7 +44,8 @@ Config::setConfigurationValues('plugin:finops', ['support_free_categories' => (s
 
 $out['support_month'] = date('Y-m', (int) strtotime('first day of -2 months'));
 $statement = $insert('supportstatements', [
-    'entities_id' => $ids['a'], 'month' => $out['support_month'], 'users_id' => 0, 'date_creation' => date('Y-m-d H:i:s'),
+    'entities_id' => $ids['a'], 'month' => $out['support_month'], 'users_id' => 0,
+    'date_creation' => date('Y-m-d H:i:s'),
 ]);
 $insert('supportstatementlines', [
     'plugin_finops_supportstatements_id' => $statement, 'tickettasks_id' => 0, 'tickets_id' => $out['support_ticket'],

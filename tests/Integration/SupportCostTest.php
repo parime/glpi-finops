@@ -120,7 +120,9 @@ final class SupportCostTest extends TestCase
     public function testFilters(): void
     {
         $tech = $this->userId('tech');
-        $parent = $this->make(ITILCategory::class, ['name' => 'Réseau fictif', 'entities_id' => 0, 'is_recursive' => 1]);
+        $parent = $this->make(ITILCategory::class, [
+            'name' => 'Réseau fictif', 'entities_id' => 0, 'is_recursive' => 1,
+        ]);
         $child = $this->make(ITILCategory::class, [
             'name' => 'Wi-Fi fictif', 'entities_id' => 0, 'is_recursive' => 1, 'itilcategories_id' => $parent,
         ]);
@@ -176,8 +178,10 @@ final class SupportCostTest extends TestCase
 
         $ticket = $this->ticket($this->clientA);
         $costs = [];
-        foreach ([1 => ['begin_date' => null, 'end_date' => '2027-02-28'], 2 => ['date_creation' => '2027-03-31 23:59:59'],
-            4 => ['date_creation' => null]] as $amount => $dates) {
+        foreach (
+            [1 => ['begin_date' => null, 'end_date' => '2027-02-28'], 2 => ['date_creation' => '2027-03-31 23:59:59'],
+            4 => ['date_creation' => null]] as $amount => $dates
+        ) {
             $costs[$amount] = $this->cost($ticket, ['cost_fixed' => $amount]);
             $DB->update('glpi_ticketcosts', $dates + ['begin_date' => null, 'end_date' => null], [
                 'id' => $costs[$amount],

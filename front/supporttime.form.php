@@ -34,7 +34,9 @@ if (isset($_POST['close']) || isset($_POST['reopen'])) {
     ) {
         throw new AccessDeniedHttpException();
     }
-    $result = isset($_POST['close']) ? SupportStatement::requestClose($filters) : SupportStatement::requestReopen($filters);
+    $result = isset($_POST['close'])
+        ? SupportStatement::requestClose($filters)
+        : SupportStatement::requestReopen($filters);
     Session::addMessageAfterRedirect(htmlescape($result['message']), false, $result['done'] ? INFO : WARNING);
 }
 Html::redirect(SupportStatement::url($filters));

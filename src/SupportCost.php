@@ -223,7 +223,8 @@ final class SupportCost
         global $DB;
 
         $table = SupportAccess::table($itemtype, $kind);
-        $where[] = self::between($table, $kind, $filters['from'] . '-01', SupportMath::lastDay((string) $filters['to']));
+        $lastDay = SupportMath::lastDay((string) $filters['to']);
+        $where[] = self::between($table, $kind, $filters['from'] . '-01', $lastDay);
         [$column, $join] = self::dimension($itemtype, $kind, (string) $filters['by']);
         $date = $kind === 'cost'
             ? QueryFunction::coalesce([$table . '.begin_date', $table . '.end_date', $table . '.date_creation'])

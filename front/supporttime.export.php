@@ -34,7 +34,9 @@ $statement = SupportStatement::build($filters['entity'], $filters['recursive'], 
 if ($statement === null || $statement['level'] === SupportAccess::NONE) {
     throw new AccessDeniedHttpException();
 }
-$file = $accounting ? SupportStatement::accountingFile($statement, $filters) : SupportStatement::file($statement, $filters);
+$file = $accounting
+    ? SupportStatement::accountingFile($statement, $filters)
+    : SupportStatement::file($statement, $filters);
 if ($file === null) {
     // Un montant incomplet (droits partiels, tâche sans tarif) ne part pas en comptabilité.
     Session::addMessageAfterRedirect(htmlescape(

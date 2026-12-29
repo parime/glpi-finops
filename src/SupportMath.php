@@ -70,7 +70,8 @@ final class SupportMath
      */
     public static function rate(mixed $value): ?float
     {
-        $text = str_replace([' ', "\u{A0}", "\u{202F}", ','], ['', '', '', '.'], is_scalar($value) ? (string) $value : '');
+        $text = is_scalar($value) ? (string) $value : '';
+        $text = str_replace([' ', "\u{A0}", "\u{202F}", ','], ['', '', '', '.'], $text);
         if (!is_numeric($text)) {
             return null;
         }

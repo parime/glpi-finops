@@ -88,8 +88,10 @@ final class SupportAccessTest extends TestCase
         $group = $this->make(Group::class, ['name' => 'Groupe fictif support', 'entities_id' => 0]);
         $assigned = ['status' => CommonITILObject::ASSIGNED];
         $tickets = [];
-        foreach (['none', 'new', 'recipient', 'mine', 'watched', 'assigned', 'groupmine', 'groupassigned', 'valid',
-            'deleted', 'elsewhere'] as $case) {
+        foreach (
+            ['none', 'new', 'recipient', 'mine', 'watched', 'assigned', 'groupmine', 'groupassigned', 'valid',
+            'deleted', 'elsewhere'] as $case
+        ) {
             $tickets[$case] = $this->ticket($case === 'elsewhere' ? $this->clientB : $this->clientA);
             $DB->update(
                 'glpi_tickets',
@@ -116,8 +118,10 @@ final class SupportAccessTest extends TestCase
             $costs[] = $this->cost($ticket, ['begin_date' => '2027-01-10', 'cost_fixed' => 10]);
             $day = '2027-01-10 09:00:00';
             $tasks[] = $this->task($ticket, 10, $day, ['users_id' => $other]);
-            foreach ([['users_id' => $other], ['users_id' => $me], ['users_id_tech' => $me],
-                ['groups_id_tech' => $group]] as $private) {
+            foreach (
+                [['users_id' => $other], ['users_id' => $me], ['users_id_tech' => $me],
+                ['groups_id_tech' => $group]] as $private
+            ) {
                 $tasks[] = $this->task($ticket, 10, $day, ['is_private' => 1] + $private);
             }
         }
@@ -128,10 +132,12 @@ final class SupportAccessTest extends TestCase
         $_SESSION['glpiactiveentities'] = [$this->clientA => $this->clientA];
         $checked = 0;
         $seen = [];
-        foreach ([
+        foreach (
+            [
             0, Ticket::READALL, Ticket::READMY, Ticket::READGROUP, Ticket::READASSIGN, Ticket::READNEWTICKET,
             Ticket::READMY | Ticket::READGROUP | Ticket::READASSIGN,
-        ] as $ticketRight) {
+            ] as $ticketRight
+        ) {
             foreach ([0, CommonITILTask::SEEPUBLIC, CommonITILTask::SEEPRIVATE] as $taskRight) {
                 foreach ([0, TicketValidation::VALIDATEREQUEST] as $validationRight) {
                     $_SESSION['glpiactiveprofile'] = array_merge($_SESSION['glpiactiveprofile'], [

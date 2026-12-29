@@ -286,7 +286,8 @@ final class SupportStatementTest extends TestCase
             ['entity' => 3, 'recursive' => true, 'month' => '2026-12'],
             SupportStatement::filters([], 3, '2027-01-04')
         );
-        $filters = SupportStatement::filters(['entity' => ['x'], 'recursive' => '0', 'month' => '2027-13'], 3, '2027-01-04');
+        $input = ['entity' => ['x'], 'recursive' => '0', 'month' => '2027-13'];
+        $filters = SupportStatement::filters($input, 3, '2027-01-04');
         $this->assertSame(['entity' => 3, 'recursive' => false, 'month' => '2026-12'], $filters);
         $this->assertStringEndsWith(
             '/front/supporttime.php?entity=3&recursive=0&month=2026-12',
