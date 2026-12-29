@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 06:45+0000\n"
+"POT-Creation-Date: 2026-12-29 00:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -66,12 +66,13 @@ msgid ""
 "yet for this period."
 msgstr ""
 
-#: templates/budgets.html.twig templates/timecredits.html.twig
+#: templates/budgets.html.twig templates/unitcosts.html.twig
+#: templates/timecredits.html.twig
 msgid "Check now"
 msgstr ""
 
 #: templates/budgets.html.twig templates/allocation.html.twig
-#: templates/_timecredit.html.twig
+#: templates/_timecredit.html.twig templates/_unitcost_table.html.twig
 msgid "Inactive"
 msgstr ""
 
@@ -145,15 +146,16 @@ msgstr ""
 msgid "projection"
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/unitcosts.html.twig
 msgid "Last check"
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/unitcosts.html.twig
 msgid "Never"
 msgstr ""
 
-#: templates/budgets.html.twig templates/timecredits.html.twig
+#: templates/budgets.html.twig templates/unitcosts.html.twig
+#: templates/timecredits.html.twig
 msgid "Alert history"
 msgstr ""
 
@@ -293,7 +295,7 @@ msgid ""
 "one cost center (tag %s) or any tag written key=value."
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/unitcosts.html.twig
 msgid "Scope value"
 msgstr ""
 
@@ -309,14 +311,15 @@ msgid "The amount applies to each calendar month, quarter or year."
 msgstr ""
 
 #: templates/budgets.html.twig templates/_sangfor_accounts.html.twig
-#: templates/_timecredit.html.twig src/AccountingExport.php:240
-#: src/Allocation.php:234 src/Allocation.php:246
+#: templates/unitcosts.html.twig templates/_timecredit.html.twig
+#: src/AccountingExport.php:240 src/Allocation.php:234 src/Allocation.php:246
+#: src/NotificationTargetBusinessMetric.php:91
 #: src/NotificationTargetCostAnomaly.php:81
 #: src/NotificationTargetCostBudget.php:122
 msgid "Currency"
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/unitcosts.html.twig
 msgid ""
 "ISO 4217 code. Only the cost lines in this currency are counted: amounts are "
 "never converted."
@@ -712,8 +715,9 @@ msgid "Change the format"
 msgstr ""
 
 #: templates/_accounting_export.html.twig templates/overview.html.twig
-#: templates/timecredits.html.twig templates/forecast.html.twig
-#: src/AccountingExport.php:239
+#: templates/unitcosts.html.twig templates/timecredits.html.twig
+#: templates/_unitcost_table.html.twig templates/forecast.html.twig
+#: src/AccountingExport.php:239 src/NotificationTargetBusinessMetric.php:87
 msgid "Month"
 msgstr ""
 
@@ -1193,9 +1197,10 @@ msgstr ""
 msgid "Costs in %s"
 msgstr ""
 
-#: templates/allocation.html.twig templates/import.html.twig
+#: templates/allocation.html.twig templates/unitcosts.html.twig
+#: templates/import.html.twig templates/_unitcost_table.html.twig
 #: templates/forecast.html.twig src/Allocation.php:245
-#: src/DashboardCards.php:302
+#: src/DashboardCards.php:304 src/NotificationTargetBusinessMetric.php:89
 msgid "Cost"
 msgstr ""
 
@@ -1353,7 +1358,7 @@ msgid "Link a resource to this asset from Management > FinOps > Resources."
 msgstr ""
 
 #: templates/resource_tab.html.twig templates/overview.html.twig
-#: src/DashboardCards.php:212
+#: src/DashboardCards.php:214
 msgid "Resources not linked to an asset"
 msgstr ""
 
@@ -1529,8 +1534,16 @@ msgid ""
 "Import a cost file, then review the months and providers that cost the most."
 msgstr ""
 
-#: templates/overview.html.twig src/DashboardCards.php:133
-#: src/DashboardCards.php:253
+#: templates/overview.html.twig
+msgid "Unit costs"
+msgstr ""
+
+#: templates/overview.html.twig templates/unitcosts.html.twig
+msgid "Unit costs of the last complete month"
+msgstr ""
+
+#: templates/overview.html.twig src/DashboardCards.php:135
+#: src/DashboardCards.php:255
 msgid "No cost imported yet"
 msgstr ""
 
@@ -1583,6 +1596,182 @@ msgstr ""
 
 #: templates/budget_ticket_tab.html.twig
 msgid "The budget of this ticket is in an entity you cannot see."
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid ""
+"What one unit costs each month: imported costs divided by a business metric "
+"(users, computers, solved tickets, customers, transactions...)."
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid ""
+"Create a metric, give or count its monthly values, then watch how the unit "
+"cost changes. A month without a value or without costs is shown as not "
+"computable, never as zero."
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "New metric"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Counts the metrics taken from GLPI and sends the alerts not sent yet."
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Costs to divide"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Monthly values"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid ""
+"Your session does not see all the entities of this metric: its costs, values "
+"and unit costs are not shown. Switch to an entity that includes them."
+msgstr ""
+
+#: templates/unitcosts.html.twig templates/_unitcost_table.html.twig
+#: src/NotificationTargetBusinessMetric.php:90
+msgid "Metric value"
+msgstr ""
+
+#: templates/unitcosts.html.twig templates/_unitcost_table.html.twig
+#: src/NotificationTargetBusinessMetric.php:88
+msgid "Unit cost"
+msgstr ""
+
+#: templates/unitcosts.html.twig templates/_unitcost_table.html.twig
+#: src/NotificationTargetBusinessMetric.php:92
+msgid "Change from the previous month"
+msgstr ""
+
+#: templates/unitcosts.html.twig src/TimeCredit.php:137
+msgid "In progress"
+msgstr ""
+
+#: templates/unitcosts.html.twig templates/_unitcost_table.html.twig
+msgid "Not computable"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Delete this value"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Enter a monthly value"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Import monthly values"
+msgstr ""
+
+#: templates/unitcosts.html.twig templates/import.html.twig
+msgid "CSV file"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid ""
+"Two columns, month (YYYY-MM) and value, separated by a semicolon, for "
+"example 2026-01;250. A month already known is replaced; if a line is wrong, "
+"nothing is imported."
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Count the last 12 months in GLPI"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Count the current month in GLPI"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "No alert sent yet for this metric."
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Edit the metric"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Delete this metric, its values and its alert history?"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid ""
+"No business metric yet. Create one to see what a user, a computer, a ticket "
+"or a customer costs."
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "For example \"Cloud cost per user\" or \"Cost per customer order\"."
+msgstr ""
+
+#: templates/unitcosts.html.twig templates/_timecredit.html.twig
+#: src/NotificationTargetBusinessMetric.php:85
+#: src/NotificationTargetTimeCredit.php:120
+msgid "Unit"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "What one unit is: user, workstation, ticket, customer, transaction..."
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid ""
+"Where the number of units comes from. GLPI counts only the entities of the "
+"metric. Users, computers and saved searches are counted as they are today, "
+"for the current month: past months stay empty. Solved tickets can be counted "
+"for past months. A saved search is only counted with the button of this "
+"page. Changing this setting or the entities erases the values counted in "
+"GLPI."
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Saved search"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Only used with the values from a saved search."
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "The costs and the counts of this entity only."
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid ""
+"Also include the child entities. The unit cost is only shown to people who "
+"see all of them."
+msgstr ""
+
+#: templates/unitcosts.html.twig
+#, php-format
+msgid ""
+"Every cost of the entity, one provider, one account, one cost center (tag "
+"%s) or any tag written key=value (for example application=crm)."
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Exactly as written in the cost lines. Leave empty for the whole entity."
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Alert above this unit cost"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Checked on the last complete month. Empty: no alert."
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Alert above this increase (%)"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Increase from one month to the next. 0: no alert."
 msgstr ""
 
 #: templates/_plugin_version.html.twig
@@ -1763,10 +1952,6 @@ msgstr ""
 
 #: templates/_timecredit.html.twig
 msgid "Only the tasks dated in this period are counted."
-msgstr ""
-
-#: templates/_timecredit.html.twig src/NotificationTargetTimeCredit.php:120
-msgid "Unit"
 msgstr ""
 
 #: templates/_timecredit.html.twig templates/timecredits.html.twig
@@ -2250,10 +2435,6 @@ msgid "The cost lines and resources belong to this entity."
 msgstr ""
 
 #: templates/import.html.twig
-msgid "CSV file"
-msgstr ""
-
-#: templates/import.html.twig
 #, php-format
 msgid "CSV or text file, %s MB at most."
 msgstr ""
@@ -2327,7 +2508,7 @@ msgstr ""
 msgid "Delete this import and its cost lines?"
 msgstr ""
 
-#: templates/import.html.twig src/ProviderRecommendation.php:542
+#: templates/import.html.twig src/ProviderRecommendation.php:543
 msgid "Delete"
 msgstr ""
 
@@ -2354,6 +2535,17 @@ msgstr ""
 msgid "Add a credit period"
 msgstr ""
 
+#: templates/_unitcost_table.html.twig src/BusinessMetric.php:53
+msgid "Business metric"
+msgid_plural "Business metrics"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_unitcost_table.html.twig
+#, php-format
+msgid "per %s"
+msgstr ""
+
 #: templates/forecast.html.twig
 msgid ""
 "Where the costs are heading: projection of the current month, forecast of "
@@ -2367,7 +2559,7 @@ msgid ""
 "the owners of rising services whether the increase is expected."
 msgstr ""
 
-#: templates/forecast.html.twig src/Menu.php:126
+#: templates/forecast.html.twig src/Menu.php:128
 msgid "Costs"
 msgstr ""
 
@@ -2440,7 +2632,7 @@ msgid ""
 "At least %d complete months of costs are needed to forecast the next months."
 msgstr ""
 
-#: templates/forecast.html.twig src/DashboardCards.php:303
+#: templates/forecast.html.twig src/DashboardCards.php:305
 msgid "Forecast"
 msgstr ""
 
@@ -2468,7 +2660,7 @@ msgstr ""
 msgid "Trend"
 msgstr ""
 
-#: templates/forecast.html.twig src/DashboardCards.php:453
+#: templates/forecast.html.twig src/DashboardCards.php:502
 msgid "Not specified"
 msgstr ""
 
@@ -2592,6 +2784,17 @@ msgstr ""
 msgid ""
 "Tag whose value is the cost center of a resource, used by the budgets with a "
 "cost center scope."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Unit cost: default increase alert (%)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Proposed when a business metric is created: alert when the unit cost rises "
+"by more than this share from one month to the next. 0: no alert. The metrics "
+"are managed in Management > FinOps > Costs > Unit cost."
 msgstr ""
 
 #: templates/config.html.twig
@@ -3422,6 +3625,7 @@ msgid "Month %s is not closed in your entities."
 msgstr ""
 
 #: front/allocation.php:43 front/budget.php:42 front/import.php:46
+#: front/unitcost.php:58
 msgid "Choose an entity you have access to."
 msgstr ""
 
@@ -3701,6 +3905,62 @@ msgstr ""
 
 #: front/timecredit.php:103
 msgid "The task is counted again in the time credits."
+msgstr ""
+
+#: front/unitcost.php:67 front/unitcost.php:74
+msgid "Metric saved."
+msgstr ""
+
+#: front/unitcost.php:83
+msgid "Metric deleted with its values and alert history."
+msgstr ""
+
+#: front/unitcost.php:87
+msgid "The values of this metric are counted in GLPI."
+msgstr ""
+
+#: front/unitcost.php:95
+msgid "The file could not be read, or it is too large."
+msgstr ""
+
+#: front/unitcost.php:100
+#, php-format
+msgid "Nothing imported. Wrong lines: %s"
+msgstr ""
+
+#: front/unitcost.php:107
+#, php-format
+msgid "%d monthly values imported."
+msgstr ""
+
+#: front/unitcost.php:111
+msgid "Give the month as YYYY-MM."
+msgstr ""
+
+#: front/unitcost.php:115
+msgid "Value deleted."
+msgstr ""
+
+#: front/unitcost.php:119
+msgid "Give a value of zero or more."
+msgstr ""
+
+#: front/unitcost.php:122
+msgid "Value saved."
+msgstr ""
+
+#: front/unitcost.php:127
+#, php-format
+msgid "%d monthly values counted in GLPI."
+msgstr ""
+
+#: front/unitcost.php:128
+msgid "Nothing could be counted: check the saved search and your rights."
+msgstr ""
+
+#: front/unitcost.php:140 src/BusinessMetric.php:331
+#, php-format
+msgid "%1$d metrics checked, %2$d new alerts"
 msgstr ""
 
 #: hook.php:40
@@ -4029,7 +4289,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AzureSubscription.php:543 src/ProviderRecommendation.php:773
+#: src/AzureSubscription.php:543 src/ProviderRecommendation.php:774
 #, php-format
 msgid "%d call made."
 msgid_plural "%d calls made."
@@ -4087,9 +4347,83 @@ msgstr ""
 msgid "Budget at risk, projection above the budget: %s"
 msgstr ""
 
-#: src/BudgetTicket.php:176 src/ProviderRecommendation.php:696
+#: src/BudgetTicket.php:176 src/ProviderRecommendation.php:697
 #: src/UnderusedTicket.php:141
 msgid "The ticket could not be created."
+msgstr ""
+
+#: src/BusinessMetric.php:80
+msgid "Typed in or imported from a CSV file"
+msgstr ""
+
+#: src/BusinessMetric.php:81
+msgid "GLPI: active users"
+msgstr ""
+
+#: src/BusinessMetric.php:82
+msgid "GLPI: computers"
+msgstr ""
+
+#: src/BusinessMetric.php:83
+msgid "GLPI: tickets solved in the month"
+msgstr ""
+
+#: src/BusinessMetric.php:84
+msgid "GLPI: results of a saved search"
+msgstr ""
+
+#: src/BusinessMetric.php:96
+msgid "No value of the metric for this month"
+msgstr ""
+
+#: src/BusinessMetric.php:97
+msgid "The metric is zero for this month"
+msgstr ""
+
+#: src/BusinessMetric.php:98
+#, php-format
+msgid "No cost in %s imported for this month"
+msgstr ""
+
+#: src/BusinessMetric.php:99
+msgid "Your session does not see all the entities of this metric"
+msgstr ""
+
+#: src/BusinessMetric.php:109 src/UnitCostMonitor.php:42
+msgid "Unit cost above the threshold"
+msgstr ""
+
+#: src/BusinessMetric.php:110 src/UnitCostMonitor.php:41
+msgid "Unit cost increase"
+msgstr ""
+
+#: src/BusinessMetric.php:163
+msgid "Give the metric a name."
+msgstr ""
+
+#: src/BusinessMetric.php:167
+msgid "Give the unit the cost is divided by (for example user or ticket)."
+msgstr ""
+
+#: src/BusinessMetric.php:176
+msgid "Choose a saved search you can read, on items that belong to entities."
+msgstr ""
+
+#: src/BusinessMetric.php:186
+msgid "Give the provider, account, cost center or tag whose costs are divided."
+msgstr ""
+
+#: src/BusinessMetric.php:188 src/ChargebackRule.php:183 src/CostBudget.php:195
+msgid "A tag scope is written key=value."
+msgstr ""
+
+#: src/BusinessMetric.php:196
+msgid "The threshold is a positive number, or empty."
+msgstr ""
+
+#: src/BusinessMetric.php:320
+msgid ""
+"Counts the business metrics taken from GLPI and sends the unit cost alerts"
 msgstr ""
 
 #: src/ChargebackRule.php:75
@@ -4139,10 +4473,6 @@ msgstr ""
 #: src/ChargebackRule.php:180
 msgid ""
 "Give the provider, account, service, cost center or tag of the shared costs."
-msgstr ""
-
-#: src/ChargebackRule.php:183 src/CostBudget.php:195
-msgid "A tag scope is written key=value."
 msgstr ""
 
 #: src/ChargebackRule.php:201
@@ -4350,7 +4680,7 @@ msgid_plural "Cost lines"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/DashboardCards.php:63 src/Menu.php:59
+#: src/DashboardCards.php:63 src/Menu.php:61
 msgid "FinOps"
 msgstr ""
 
@@ -4379,65 +4709,79 @@ msgid "FinOps: budgets compared with costs"
 msgstr ""
 
 #: src/DashboardCards.php:72
+msgid "FinOps: unit costs of the last complete month"
+msgstr ""
+
+#: src/DashboardCards.php:73
 msgid "FinOps: cost sources in error"
 msgstr ""
 
-#: src/DashboardCards.php:74
+#: src/DashboardCards.php:75
 #, php-format
 msgid "FinOps: cost anomalies of the last %d days"
 msgstr ""
 
-#: src/DashboardCards.php:77
+#: src/DashboardCards.php:78
 msgid "FinOps: projected cost at the end of the month"
 msgstr ""
 
-#: src/DashboardCards.php:80
+#: src/DashboardCards.php:81
 msgid "FinOps: costs of the last months and forecast"
 msgstr ""
 
-#: src/DashboardCards.php:84
+#: src/DashboardCards.php:85
 msgid "FinOps: identified and achieved savings (provider recommendations)"
 msgstr ""
 
-#: src/DashboardCards.php:138 src/DashboardCards.php:259
+#: src/DashboardCards.php:140 src/DashboardCards.php:261
 #, php-format
 msgid "Cost of %1$s (%2$s)"
 msgstr ""
 
-#: src/DashboardCards.php:157
+#: src/DashboardCards.php:159
 msgid "No previous month to compare with"
 msgstr ""
 
-#: src/DashboardCards.php:163
+#: src/DashboardCards.php:165
 #, php-format
 msgid "Change from %1$s to %2$s, in %% (%3$s)"
 msgstr ""
 
-#: src/DashboardCards.php:233
+#: src/DashboardCards.php:235
 #, php-format
 msgid "Sudden cost increases in the last %d days"
 msgstr ""
 
-#: src/DashboardCards.php:268
+#: src/DashboardCards.php:270
 #, php-format
 msgid "Projected end of %1$s (%2$s), range %3$s to %4$s"
 msgstr ""
 
-#: src/DashboardCards.php:339
+#: src/DashboardCards.php:340
+#, php-format
+msgid "%1$s: %2$s per %3$s, %4$s (%5$s / %6$s)"
+msgstr ""
+
+#: src/DashboardCards.php:353
+#, php-format
+msgid "%1$s (%2$d not computable)"
+msgstr ""
+
+#: src/DashboardCards.php:388
 msgid "Threshold reached or projection above budget"
 msgstr ""
 
-#: src/DashboardCards.php:377
+#: src/DashboardCards.php:426
 #, php-format
 msgid "Identified per month (%s)"
 msgstr ""
 
-#: src/DashboardCards.php:382
+#: src/DashboardCards.php:431
 #, php-format
 msgid "Achieved per month (%s)"
 msgstr ""
 
-#: src/DashboardCards.php:414
+#: src/DashboardCards.php:463
 msgid "Cost sources whose last reading failed"
 msgstr ""
 
@@ -4496,19 +4840,19 @@ msgid ""
 "first."
 msgstr ""
 
-#: src/Menu.php:142
+#: src/Menu.php:144
 msgid "Anomalies"
 msgstr ""
 
-#: src/Menu.php:148 src/SetupWizard.php:148
+#: src/Menu.php:150 src/SetupWizard.php:148
 msgid "Allocation"
 msgstr ""
 
-#: src/Menu.php:154
+#: src/Menu.php:156
 msgid "Optimization"
 msgstr ""
 
-#: src/Menu.php:161
+#: src/Menu.php:163
 msgid "Import"
 msgstr ""
 
@@ -4606,7 +4950,7 @@ msgstr ""
 msgid "Achieved"
 msgstr ""
 
-#: src/ProviderRecommendation.php:144 src/ProviderRecommendation.php:555
+#: src/ProviderRecommendation.php:144 src/ProviderRecommendation.php:556
 msgid "Dismissed"
 msgstr ""
 
@@ -4614,113 +4958,113 @@ msgstr ""
 msgid "No longer proposed"
 msgstr ""
 
-#: src/ProviderRecommendation.php:536
+#: src/ProviderRecommendation.php:537
 msgid "Resize"
 msgstr ""
 
-#: src/ProviderRecommendation.php:537
+#: src/ProviderRecommendation.php:538
 msgid "Stop"
 msgstr ""
 
-#: src/ProviderRecommendation.php:538
+#: src/ProviderRecommendation.php:539
 msgid "Upgrade to a newer generation"
 msgstr ""
 
-#: src/ProviderRecommendation.php:539
+#: src/ProviderRecommendation.php:540
 msgid "Purchase a Savings Plan"
 msgstr ""
 
-#: src/ProviderRecommendation.php:540
+#: src/ProviderRecommendation.php:541
 msgid "Purchase reserved instances"
 msgstr ""
 
-#: src/ProviderRecommendation.php:541
+#: src/ProviderRecommendation.php:542
 msgid "Migrate to Graviton"
 msgstr ""
 
-#: src/ProviderRecommendation.php:543
+#: src/ProviderRecommendation.php:544
 msgid "Scale in"
 msgstr ""
 
-#: src/ProviderRecommendation.php:553
+#: src/ProviderRecommendation.php:554
 msgid "New"
 msgstr ""
 
-#: src/ProviderRecommendation.php:554
+#: src/ProviderRecommendation.php:555
 msgid "Postponed"
 msgstr ""
 
-#: src/ProviderRecommendation.php:556
+#: src/ProviderRecommendation.php:557
 msgid "Completed"
 msgstr ""
 
-#: src/ProviderRecommendation.php:569
+#: src/ProviderRecommendation.php:570
 msgid "Very low"
 msgstr ""
 
-#: src/ProviderRecommendation.php:570
+#: src/ProviderRecommendation.php:571
 msgid "Low"
 msgstr ""
 
-#: src/ProviderRecommendation.php:571
+#: src/ProviderRecommendation.php:572
 msgid "Medium"
 msgstr ""
 
-#: src/ProviderRecommendation.php:572
+#: src/ProviderRecommendation.php:573
 msgid "High"
 msgstr ""
 
-#: src/ProviderRecommendation.php:573
+#: src/ProviderRecommendation.php:574
 msgid "Very high"
-msgstr ""
-
-#: src/ProviderRecommendation.php:578
-#, php-format
-msgid "Effort: %s"
 msgstr ""
 
 #: src/ProviderRecommendation.php:579
 #, php-format
+msgid "Effort: %s"
+msgstr ""
+
+#: src/ProviderRecommendation.php:580
+#, php-format
 msgid "Impact: %s"
 msgstr ""
 
-#: src/ProviderRecommendation.php:626
+#: src/ProviderRecommendation.php:627
 msgid "You are not allowed to change this recommendation."
 msgstr ""
 
-#: src/ProviderRecommendation.php:629
+#: src/ProviderRecommendation.php:630
 msgid "Unknown status."
 msgstr ""
 
-#: src/ProviderRecommendation.php:633
+#: src/ProviderRecommendation.php:634
 msgid "Explain why the recommendation is dismissed."
 msgstr ""
 
-#: src/ProviderRecommendation.php:643
+#: src/ProviderRecommendation.php:644
 msgid "The status could not be saved."
 msgstr ""
 
-#: src/ProviderRecommendation.php:669
+#: src/ProviderRecommendation.php:670
 msgid "You are not allowed to create a ticket for this recommendation."
 msgstr ""
 
-#: src/ProviderRecommendation.php:683
+#: src/ProviderRecommendation.php:684
 #, php-format
 msgid "Savings recommendation: %1$s (%2$s)"
 msgstr ""
 
-#: src/ProviderRecommendation.php:710
+#: src/ProviderRecommendation.php:711
 msgid ""
 "Reads the savings recommendations of the AWS accounts and Azure "
 "subscriptions marked for it"
 msgstr ""
 
-#: src/ProviderRecommendation.php:760
+#: src/ProviderRecommendation.php:761
 #, php-format
 msgid "Recommendations read: %1$d new, %2$d updated, %3$d no longer proposed."
 msgstr ""
 
-#: src/ProviderRecommendation.php:767
+#: src/ProviderRecommendation.php:768
 #, php-format
 msgid "%d recommendation left out: incomplete answer."
 msgid_plural "%d recommendations left out: incomplete answer."
@@ -5022,10 +5366,6 @@ msgstr ""
 
 #: src/TimeCredit.php:136
 msgid "Upcoming"
-msgstr ""
-
-#: src/TimeCredit.php:137
-msgid "In progress"
 msgstr ""
 
 #: src/TimeCredit.php:138

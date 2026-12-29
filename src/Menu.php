@@ -48,6 +48,8 @@ class Menu extends MenuBase
      * coûts et les cartes du tableau de bord (la barre d'onglets est limitée à 7 écrans).
      */
     public const TAB_FORECAST = 'forecast';
+    /** Coûts unitaires (issue #167) : sous-page de l'onglet Coûts, comme les prévisions. */
+    public const TAB_UNITCOSTS = 'unitcost';
     /**
      * Recommandations d'économies des fournisseurs (issue #132) : sous-page de l'onglet
      * Optimisation, ouverte depuis la page d'optimisation et la carte du tableau de bord.

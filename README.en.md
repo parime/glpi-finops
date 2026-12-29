@@ -31,6 +31,8 @@ they pay for.
 
 **Control and allocation** (Management > FinOps)
 
+- **Unit costs**: cost per user, computer, solved ticket or business metric, month by month, with
+  optional alerts.
 - **Budgets** per entity, provider, account, cost centre or tag: alert thresholds, end-of-period
   projection, notifications, proposed ticket when a budget is overrun.
 - **Cost anomalies** per provider and service, method explained on screen.
