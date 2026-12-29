@@ -165,7 +165,7 @@
       <div class="card-body small text-muted">
          <h4><i class="ti ti-math-symbols me-1"></i>{{ __('How the figures are computed', 'finops') }}</h4>
          <ul class="mb-0">
-            <li>{{ __('A cost counts entirely in the month of its start date, even if it ends in another month. Without a start date: its end date, or else the day it was entered.', 'finops') }}</li>
+            <li>{{ __('A cost counts entirely in the month of its start date, even if it ends in another month. Without a start date: its end date, or else the day it was entered (GLPI 12 only: in GLPI 11 it is in no month and is reported above).', 'finops') }}</li>
             <li>{{ __('A task counts entirely in the month of its date, even if it ends in the next month.', 'finops') }}</li>
             <li>{{ __('A ticket with several technicians, groups or requesters is one line with all their names: its cost is neither split nor counted twice. The time of a task goes to the technician of that task.', 'finops') }}</li>
             <li>{{ __('A dash means that nothing was entered, not that the cost is zero.', 'finops') }}</li>

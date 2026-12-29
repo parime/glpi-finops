@@ -227,7 +227,10 @@ final class SupportCost
         $where[] = self::between($table, $kind, $filters['from'] . '-01', $lastDay);
         [$column, $join] = self::dimension($itemtype, $kind, (string) $filters['by']);
         $date = $kind === 'cost'
-            ? QueryFunction::coalesce([$table . '.begin_date', $table . '.end_date', $table . '.date_creation'])
+            ? QueryFunction::coalesce(array_map(
+                static fn (string $field): string => $table . '.' . $field,
+                self::costDates($table)
+            ))
             : $table . '.date';
         $select = [QueryFunction::dateFormat($date, '%Y-%m', 'support_month')];
         $groups = ['support_month'];
@@ -311,6 +314,24 @@ final class SupportCost
     }
 
     /**
+     * Dates d'un coût, par ordre de préférence. Le jour de saisie n'existe pas dans GLPI 11 : un coût
+     * sans date de début ni de fin n'y est dans aucun mois et il est signalé.
+     *
+     * @return list<string>
+     */
+    private static function costDates(string $table): array
+    {
+        global $DB;
+
+        $dates = ['begin_date', 'end_date'];
+        if ($DB->fieldExists($table, 'date_creation')) {
+            $dates[] = 'date_creation';
+        }
+
+        return $dates;
+    }
+
+    /**
      * Coûts ou tâches de la période. Coût : date de début, sinon de fin, sinon de saisie.
      *
      * @return array<mixed>
@@ -325,14 +346,14 @@ final class SupportCost
             return $range($table . '.date', true);
         }
 
-        return ['OR' => [
-            $range($table . '.begin_date', false),
-            [[$table . '.begin_date' => null], ...$range($table . '.end_date', false)],
-            [
-                [$table . '.begin_date' => null], [$table . '.end_date' => null],
-                ...$range($table . '.date_creation', true),
-            ],
-        ]];
+        $or = [];
+        $before = [];
+        foreach (self::costDates($table) as $field) {
+            $or[] = [...$before, ...$range($table . '.' . $field, $field === 'date_creation')];
+            $before[] = [$table . '.' . $field => null];
+        }
+
+        return ['OR' => $or];
     }
 
     /**
@@ -346,7 +367,7 @@ final class SupportCost
         global $DB;
 
         $table = SupportAccess::table($itemtype, $kind);
-        $fields = $kind === 'cost' ? ['begin_date', 'end_date', 'date_creation'] : ['date'];
+        $fields = $kind === 'cost' ? self::costDates($table) : ['date'];
         foreach ($fields as $field) {
             $where[] = [$table . '.' . $field => null];
         }

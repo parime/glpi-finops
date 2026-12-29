@@ -3897,8 +3897,8 @@ msgstr "Koszty wsparcia uwzględnione. W GLPI nie mają waluty: używana jest do
 msgid "%d without duration"
 msgstr "%d bez czasu trwania"
 
-msgid "A cost counts entirely in the month of its start date, even if it ends in another month. Without a start date: its end date, or else the day it was entered."
-msgstr "Koszt liczy się w całości w miesiącu daty rozpoczęcia, nawet jeśli kończy się w innym miesiącu. Bez daty rozpoczęcia: data zakończenia, a w razie jej braku dzień wprowadzenia."
+msgid "A cost counts entirely in the month of its start date, even if it ends in another month. Without a start date: its end date, or else the day it was entered (GLPI 12 only: in GLPI 11 it is in no month and is reported above)."
+msgstr "Koszt liczy się w całości w miesiącu daty rozpoczęcia, nawet jeśli kończy się w innym miesiącu. Bez daty rozpoczęcia: data zakończenia, a w razie jej braku dzień wprowadzenia (tylko GLPI 12: w GLPI 11 nie należy do żadnego miesiąca i jest zgłoszony powyżej)."
 
 msgid "A dash means that nothing was entered, not that the cost is zero."
 msgstr "Kreska oznacza, że nic nie wprowadzono, a nie że koszt wynosi zero."

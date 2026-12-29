@@ -5809,10 +5809,7 @@ msgid "%d without duration"
 msgstr ""
 
 #: templates/supportcost.html.twig
-msgid ""
-"A cost counts entirely in the month of its start date, even if it ends in "
-"another month. Without a start date: its end date, or else the day it was "
-"entered."
+msgid "A cost counts entirely in the month of its start date, even if it ends in another month. Without a start date: its end date, or else the day it was entered (GLPI 12 only: in GLPI 11 it is in no month and is reported above)."
 msgstr ""
 
 #: templates/supportcost.html.twig

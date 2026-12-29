@@ -178,20 +178,25 @@ final class SupportCostTest extends TestCase
 
         $ticket = $this->ticket($this->clientA);
         $costs = [];
+        // Jour de saisie d'un coût : absent de GLPI 11, où le coût sans autre date est signalé.
+        $entryDay = $DB->fieldExists('glpi_ticketcosts', 'date_creation');
         foreach (
             [1 => ['begin_date' => null, 'end_date' => '2027-02-28'], 2 => ['date_creation' => '2027-03-31 23:59:59'],
             4 => ['date_creation' => null]] as $amount => $dates
         ) {
             $costs[$amount] = $this->cost($ticket, ['cost_fixed' => $amount]);
+            if (!$entryDay) {
+                unset($dates['date_creation']);
+            }
             $DB->update('glpi_ticketcosts', $dates + ['begin_date' => null, 'end_date' => null], [
                 'id' => $costs[$amount],
             ]);
         }
         $this->task($ticket, 30, null);
         $report = $this->report([]);
-        $this->assertSame([null, 1.0, 2.0], array_column($report['months'], 'total'));
-        $this->assertSame(100.0, $report['months'][2]['change']);
-        $this->assertSame(['cost' => 1, 'task' => 1], $report['undated']);
+        $this->assertSame([null, 1.0, $entryDay ? 2.0 : null], array_column($report['months'], 'total'));
+        $this->assertSame($entryDay ? 100.0 : null, $report['months'][2]['change']);
+        $this->assertSame(['cost' => $entryDay ? 1 : 2, 'task' => 1], $report['undated']);
     }
 
     public function testProblemsAndChangesAndTypes(): void

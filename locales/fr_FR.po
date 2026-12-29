@@ -3860,8 +3860,8 @@ msgstr "Coûts du support inclus. Ils n'ont pas de devise dans GLPI : la devise 
 msgid "%d without duration"
 msgstr "%d sans durée"
 
-msgid "A cost counts entirely in the month of its start date, even if it ends in another month. Without a start date: its end date, or else the day it was entered."
-msgstr "Un coût compte entièrement dans le mois de sa date de début, même s'il se termine un autre mois. Sans date de début : sa date de fin, ou à défaut le jour de sa saisie."
+msgid "A cost counts entirely in the month of its start date, even if it ends in another month. Without a start date: its end date, or else the day it was entered (GLPI 12 only: in GLPI 11 it is in no month and is reported above)."
+msgstr "Un coût compte entièrement dans le mois de sa date de début, même s'il se termine un autre mois. Sans date de début : sa date de fin, ou à défaut le jour de sa saisie (GLPI 12 seulement : dans GLPI 11, il n'est dans aucun mois et il est signalé plus haut)."
 
 msgid "A dash means that nothing was entered, not that the cost is zero."
 msgstr "Un tiret signifie que rien n'a été saisi, pas que le coût est nul."
