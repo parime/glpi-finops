@@ -62,7 +62,12 @@ final class UnitCostValues
 
         $key = ['plugin_finops_businessmetrics_id' => $metric, 'month' => $month];
         $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
-        $data = ['value' => $value, 'origin' => $origin, 'users_id' => (int) Session::getLoginUserID(), 'date_mod' => $now];
+        $data = [
+            'value'    => $value,
+            'origin'   => $origin,
+            'users_id' => (int) Session::getLoginUserID(),
+            'date_mod' => $now,
+        ];
         if (countElementsInTable(UnitCostTables::VALUES, $key) > 0) {
             $DB->update(UnitCostTables::VALUES, $data, $key);
         } else {
@@ -140,8 +145,14 @@ final class UnitCostValues
                 'glpi_profiles_users.entities_id' => $entities,
                 'glpi_users.is_active'            => 1,
                 'glpi_users.is_deleted'           => 0,
-                ['OR' => [['glpi_users.begin_date' => null], ['glpi_users.begin_date' => ['<=', $today . ' 23:59:59']]]],
-                ['OR' => [['glpi_users.end_date' => null], ['glpi_users.end_date' => ['>=', $today . ' 00:00:00']]]],
+                ['OR' => [
+                    ['glpi_users.begin_date' => null],
+                    ['glpi_users.begin_date' => ['<=', $today . ' 23:59:59']],
+                ]],
+                ['OR' => [
+                    ['glpi_users.end_date' => null],
+                    ['glpi_users.end_date' => ['>=', $today . ' 00:00:00']],
+                ]],
             ],
         ])->current();
 

@@ -55,7 +55,8 @@ if (isset($_POST['add'])) {
     Session::checkRight(Menu::RIGHTNAME, UPDATE);
     $id = 0;
     if (!Session::haveAccessToEntity((int) ($input['entities_id'] ?? -1))) {
-        Session::addMessageAfterRedirect(htmlescape(__('Choose an entity you have access to.', 'finops')), false, ERROR);
+        $message = __('Choose an entity you have access to.', 'finops');
+        Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
         Html::redirect($pageUrl . '?new=1');
     }
     $metric->check(-1, CREATE, $input);

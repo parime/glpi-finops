@@ -35,7 +35,10 @@ TemplateRenderer::getInstance()->display('@finops/overview.html.twig', [
     'budgets'    => BudgetMonitor::summary(),
     'budgets_url' => Menu::url(Menu::TAB_BUDGETS),
     // Coûts unitaires (issue #167) : dernier mois terminé de chaque métrique active.
-    'unit_costs' => array_values(array_filter(BusinessMetric::listing(), static fn (array $m): bool => $m['is_active'])),
+    'unit_costs' => array_values(array_filter(
+        BusinessMetric::listing(),
+        static fn (array $m): bool => $m['is_active']
+    )),
     'unitcost_url' => Menu::url(Menu::TAB_UNITCOSTS),
     // Prévisions et tendances (issue #17).
     'forecast_url' => Menu::url(Menu::TAB_FORECAST),
