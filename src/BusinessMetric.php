@@ -173,7 +173,7 @@ class BusinessMetric extends RecordBase
             $id = (int) ($all['savedsearches_id'] ?? 0);
             $known = !$creation && $id === (int) $this->fields['savedsearches_id'];
             if ($id <= 0 || (!$known && UnitCostValues::searchableItemtype($id) === null)) {
-                    $message = __('Choose a saved search you can read, on items that belong to entities.', 'finops');
+                $message = __('Choose a saved search you can read, on items that belong to entities.', 'finops');
 
                 return $this->refuse($message);
             }

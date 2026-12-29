@@ -72,6 +72,7 @@ final class InstallerTest extends TestCase
                 'budget_warning'   => $before['budget_warning'],
                 'budget_critical'  => $before['budget_critical'],
                 'cost_center_tag'  => $before['cost_center_tag'],
+                'unitcost_increase' => $before['unitcost_increase'],
                 'allocation_method' => $before['allocation_method'],
                 'underused_cpu'     => $before['underused_cpu'],
                 'underused_days'    => $before['underused_days'],

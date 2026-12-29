@@ -30,6 +30,7 @@ use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Install\UnitCostTables;
+use GlpiPlugin\Finops\NotificationTargetBusinessMetric;
 use GlpiPlugin\Finops\UnitCostMath;
 use GlpiPlugin\Finops\UnitCostMonitor;
 use GlpiPlugin\Finops\UnitCostValues;
@@ -124,11 +125,43 @@ final class UnitCostTest extends TestCase
         $base = ['entities_id' => $this->parent, 'name' => 'x', 'unit' => 'u'];
         foreach (
             [['name' => ''], ['unit' => ''], ['scope_type' => 'provider'], ['threshold' => '-3'],
+                ['scope_type' => 'tag', 'scope_value' => 'team'],
                 ['source' => 'savedsearch', 'savedsearches_id' => 0]] as $bad
         ) {
             $this->assertFalse((new BusinessMetric())->add($bad + $base), json_encode($bad));
         }
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
+    }
+
+    public function testNotificationAndScheduledTaskDescribeTheAlert(): void
+    {
+        $row = $this->metric(['threshold' => 1]);
+        UnitCostValues::set((int) $row['id'], '2026-01', 50, UnitCostValues::ORIGIN_MANUAL);
+        UnitCostValues::set((int) $row['id'], '2026-02', 100, UnitCostValues::ORIGIN_MANUAL);
+        $metric = new BusinessMetric();
+        $this->assertTrue($metric->getFromDB((int) $row['id']));
+        $month = BusinessMetric::present($row, self::TODAY)['latest'];
+
+        $target = new NotificationTargetBusinessMetric($this->parent, UnitCostMonitor::EVENT_THRESHOLD, $metric);
+        $this->assertSame(UnitCostMonitor::EVENTS, array_keys($target->getEvents()));
+        // Sans le mois de l'alerte, aucune donnée.
+        $target->addDataForTemplate(UnitCostMonitor::EVENT_THRESHOLD);
+        $this->assertArrayNotHasKey('##unitcost.name##', $target->data);
+
+        $target->addDataForTemplate(UnitCostMonitor::EVENT_THRESHOLD, ['month' => $month]);
+        $expected = ['name' => 'Cost per widget', 'unit' => 'widget', 'month' => '2026-02', 'value' => '3.0000',
+            'cost' => '300.00', 'quantity' => '100', 'currency' => 'EUR', 'change' => '50 %'];
+        foreach ($expected as $tag => $value) {
+            $this->assertSame($value, $target->data["##unitcost.$tag##"], $tag);
+        }
+        $this->assertStringContainsString('id=' . $row['id'], $target->data['##unitcost.url##']);
+        $this->assertArrayHasKey('##lang.unitcost.value##', $target->data);
+
+        $target->addDataForTemplate(UnitCostMonitor::EVENT_THRESHOLD, ['month' => ['change' => null] + $month]);
+        $this->assertSame('-', $target->data['##unitcost.change##']);
+
+        $this->assertArrayHasKey('description', BusinessMetric::cronInfo(UnitCostMonitor::CRON_NAME));
+        $this->assertSame([], BusinessMetric::cronInfo('other'));
     }
 
     public function testUnitCostPerMonthShowsNumeratorDenominatorAndReasons(): void
