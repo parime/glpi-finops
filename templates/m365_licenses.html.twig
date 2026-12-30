@@ -173,7 +173,13 @@
                   'year': __('Per year', 'finops'),
                }, __('This price is', 'finops')) }}
                {{ fields.textField('currency', edited.currency, __('Currency', 'finops'), {'maxlength': 3, 'required': true}) }}
-               {{ fields.dropdownField('Contract', 'contracts_id', edited.contracts_id, _n('Contract', 'Contracts', 1), {'entity': edited.entities_id}) }}
+               {# Tous les contrats de l'entité : GLPI cache sinon ceux sans date ni durée. Les dates qui comptent
+                  ici sont celles des lignes de coût, contrôlées à l'enregistrement. #}
+               {{ fields.dropdownField('Contract', 'contracts_id', edited.contracts_id, _n('Contract', 'Contracts', 1), {
+                  'entity': edited.entities_id,
+                  'expired': true,
+                  'nochecklimit': true,
+               }) }}
             </div>
             <div class="card-footer">
                <button type="submit" name="save_price" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
