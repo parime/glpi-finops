@@ -406,7 +406,7 @@ final class SetupWizard
     private static function hasCostSource(): bool
     {
         $classes = [
-            AiAccount::class, AwsAccount::class, AzureSubscription::class, OvhAccount::class,
+            AiAccount::class, AwsAccount::class, AzureSubscription::class, GcpAccount::class, OvhAccount::class,
             SangforAccount::class, ScalewayAccount::class, OpenCostCluster::class, CostImport::class,
         ];
         foreach ($classes as $class) {

@@ -1,0 +1,121 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Lecture de l'export de facturation Google Cloud sur clic (issue #5), page d'import : volume estimé, puis
+   lecture. #}
+<div class="card mb-3" style="max-width: 1100px;">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-brand-google me-2"></i>{{ __('Read from Google Cloud', 'finops') }}</h3>
+   </div>
+   <div class="card-body">
+      <p class="text-muted">
+         {{ __('Reads whole invoice months in the BigQuery billing export, by day, project and service:', 'finops') }}
+         {{ __('costs, credits, taxes and adjustments.', 'finops') }}
+         {{ __('Late lines correct the amounts already read, without duplicates.', 'finops') }}
+         {{ __('A closed month never changes.', 'finops') }}
+      </p>
+      {% if gcp_accounts is empty %}
+         <p class="mb-0">
+            <i class="ti ti-info-circle me-1"></i>{{ __('No Google Cloud connection yet.', 'finops') }}
+            {% if gcp_config %}
+               <a href="{{ gcp_config }}" class="text-decoration-underline">
+                  {{- __('Add one in the settings (Cost sources tab)', 'finops') -}}
+               </a>
+            {% else %}
+               {{ __('An administrator adds them in the settings of the plugin.', 'finops') }}
+            {% endif %}
+         </p>
+      {% else %}
+         <p class="text-muted">
+            <i class="ti ti-coin me-1"></i>
+            {{ __('BigQuery bills each read by its volume: estimate it first, for free.', 'finops') }}
+         </p>
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Name') }}</th>
+                     <th>{{ __('Entity') }}</th>
+                     <th>{{ __('Months read', 'finops') }}</th>
+                     <th>{{ __('Volume', 'finops') }}</th>
+                     <th>{{ __('Last read', 'finops') }}</th>
+                     <th></th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for account in gcp_accounts %}
+                     {% set readable = account.keys_set and account.estimated and not account.over %}
+                     <tr>
+                        <td>
+                           <strong>{{ account.name }}</strong>
+                           <div class="small text-muted">
+                              {{ account.detailed ? __('Detailed export', 'finops') : __('Standard export', 'finops') }}
+                           </div>
+                        </td>
+                        <td>{{ account.entity }}</td>
+                        <td>{{ account.months }}</td>
+                        <td>
+                           {% if account.estimated %}
+                              {% include '@finops/_badge.html.twig' with {
+                                 kind: account.over ? 'warning' : 'ok',
+                                 label: __('Estimate: %s', 'finops')|format(account.estimate),
+                              } %}
+                              <div class="small text-muted">{{ account.date_estimate|formatted_datetime }}</div>
+                           {% else %}
+                              {% include '@finops/_badge.html.twig' with {
+                                 kind: 'neutral',
+                                 label: __('To be estimated', 'finops'),
+                              } %}
+                           {% endif %}
+                           <div class="small text-muted">
+                              {{ __('Limit: %s GiB', 'finops')|format(account.max_gib) }}
+                           </div>
+                           {% if account.billed %}
+                              <div class="small text-muted">
+                                 {{ __('Last read: %s billed', 'finops')|format(account.billed) }}
+                              </div>
+                           {% endif %}
+                        </td>
+                        <td>{% include '@finops/_ovh_status.html.twig' with {account: account} %}</td>
+                        <td class="text-end text-nowrap">
+                           <form method="post" action="{{ gcp_url }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                              <input type="hidden" name="id" value="{{ account.id }}" />
+                              <button type="submit" name="estimate" value="1"
+                                      class="btn btn-sm btn-outline-secondary"
+                                      {{ account.keys_set ? '' : 'disabled' }}>
+                                 <i class="ti ti-scale me-1"></i>{{ __('Estimate', 'finops') }}
+                              </button>
+                              <button type="submit" name="read" value="1" class="btn btn-sm btn-primary"
+                                      {{ readable ? '' : 'disabled' }}>
+                                 <i class="ti ti-refresh me-1"></i>{{ __('Read now', 'finops') }}
+                              </button>
+                           </form>
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+         {% if gcp_config %}
+            <p class="small mt-2 mb-0">
+               <a href="{{ gcp_config }}">
+                  <i class="ti ti-settings me-1"></i>{{ __('Manage the Google Cloud connections', 'finops') }}
+               </a>
+            </p>
+         {% endif %}
+      {% endif %}
+   </div>
+</div>

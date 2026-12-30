@@ -56,7 +56,7 @@ final class AssetMatcher
     public const GLPI_ID_TAG = 'glpi_id';
 
     /** Étiquettes qui portent le nom de la machine chez le fournisseur. */
-    private const NAME_TAGS = ['name', 'hostname'];
+    private const NAME_TAGS = ['name', 'hostname', 'gcp:resource_name'];
 
     /**
      * Libellés des règles, pour la configuration et les badges.

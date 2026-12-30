@@ -60,14 +60,17 @@
    </div>
    <div class="card-body">
       <div class="alert alert-info">
-         <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which key?', 'finops') }}</h4>
-         <p>{{ __('In the Scaleway console, create an IAM application with a policy that only contains the BillingReadOnly permission set, at Organization level, then an API key for this application. Enter its secret key here; the access key is not needed. The plugin only reads the consumption: it changes nothing at Scaleway. The key is encrypted by GLPI and never shown again.', 'finops') }}</p>
-         <p>{{ __('Nothing is read until someone clicks Read now on the import page.', 'finops') }}</p>
-         <h4 class="alert-title"><i class="ti ti-info-circle me-1"></i>{{ __('What Scaleway does not give', 'finops') }}</h4>
-         <ul class="mb-0">
-            <li>{{ __('A detail per day: the Billing API gives one total per month, project and category. These costs are therefore left out of the anomaly detection.', 'finops') }}</li>
-            <li>{{ __('Discounts per project: only their total is given, so they are not imported. Taxes are not read either: the invoice may differ from the imported costs.', 'finops') }}</li>
-         </ul>
+         {# Un seul bloc : les alertes de GLPI 12 placent leurs enfants côte à côte. #}
+         <div>
+            <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which key?', 'finops') }}</h4>
+            <p>{{ __('In the Scaleway console, create an IAM application with a policy that only contains the BillingReadOnly permission set, at Organization level, then an API key for this application. Enter its secret key here; the access key is not needed. The plugin only reads the consumption: it changes nothing at Scaleway. The key is encrypted by GLPI and never shown again.', 'finops') }}</p>
+            <p>{{ __('Nothing is read until someone clicks Read now on the import page.', 'finops') }}</p>
+            <h4 class="alert-title"><i class="ti ti-info-circle me-1"></i>{{ __('What Scaleway does not give', 'finops') }}</h4>
+            <ul class="mb-0">
+               <li>{{ __('A detail per day: the Billing API gives one total per month, project and category. These costs are therefore left out of the anomaly detection.', 'finops') }}</li>
+               <li>{{ __('Discounts per project: only their total is given, so they are not imported. Taxes are not read either: the invoice may differ from the imported costs.', 'finops') }}</li>
+            </ul>
+         </div>
       </div>
       {% if scaleway_accounts is not empty %}
          <div class="table-responsive mb-3">

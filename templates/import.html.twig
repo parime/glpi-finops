@@ -54,7 +54,23 @@
                      <i class="ti ti-brand-azure me-1"></i>{% if preview.azure_variant == 'actual' %}{{ __('Azure export, actual cost', 'finops') }}{% elseif preview.azure_variant == 'amortized' %}{{ __('Azure export, amortized cost', 'finops') }}{% else %}{{ __('Azure cost export', 'finops') }}{% endif %}
                   </span>
                {% endif %}
+               {# Export de facturation Google Cloud, standard ou détaillé (issue #5). #}
+               {% if preview.gcp %}
+                  <span class="badge bg-info-subtle text-info-emphasis"
+                        title="{{ __('Costs, credits and taxes, in the month of their invoice.', 'finops') }}">
+                     <i class="ti ti-brand-google me-1"></i>
+                     {{ preview.gcp == 'gcp-detailed'
+                        ? __('Google Cloud, detailed export', 'finops')
+                        : __('Google Cloud, standard export', 'finops') }}
+                  </span>
+               {% endif %}
                {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('%s new lines', 'finops')|format(preview.new)} %}
+               {% if preview.revised > 0 %}
+                  {% include '@finops/_badge.html.twig' with {
+                     kind: 'info',
+                     label: __('Amounts to correct: %s', 'finops')|format(preview.revised),
+                  } %}
+               {% endif %}
                {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s already imported', 'finops')|format(preview.known)} %}
                {% include '@finops/_badge.html.twig' with {
                   kind: preview.rejected > 0 ? 'warning' : 'neutral',
@@ -70,7 +86,15 @@
                   <i class="ti ti-lock me-2"></i>{{ __('Months already exported and closed: %s. Their lines will not be imported; the month must be reopened first (Management > FinOps > Allocation).', 'finops')|format(preview.frozen_months|join(', ')) }}
                </div>
             {% endif %}
+            {# Même projet et même mois déjà importés d'une autre source (issue #5). #}
+            {% if preview.skipped_message %}
+               <div class="alert alert-warning" role="status">
+                  <i class="ti ti-copy-off me-2"></i>{{ preview.skipped_message }}
+               </div>
+            {% endif %}
             <div class="row">
+               {# Un fichier qui ne fait que corriger (issue #5) n'a ni fournisseur, ni mois, ni coût nouveau. #}
+               {% if preview.new > 0 or preview.revised == 0 %}
                <div class="col-md-4">
                   <h4 class="subheader">{{ __('Providers', 'finops') }}</h4>
                   <ul class="list-unstyled">
@@ -83,13 +107,27 @@
                   <h4 class="subheader">{{ __('Months', 'finops') }}</h4>
                   <p>{{ preview.months|join(', ') }}</p>
                </div>
+               {% endif %}
                <div class="col-md-4">
+                  {% if preview.new > 0 or preview.revised == 0 %}
                   <h4 class="subheader">{{ __('New costs', 'finops') }}</h4>
                   <ul class="list-unstyled">
                      {% for currency, total in preview.totals %}
                         <li><strong>{{ total|number_format(2, '.', ' ') }}</strong> {{ currency }}</li>
                      {% endfor %}
                   </ul>
+                  {% endif %}
+                  {% if preview.revised_totals is not empty %}
+                     <h4 class="subheader">{{ __('Corrections', 'finops') }}</h4>
+                     <ul class="list-unstyled">
+                        {% for currency, total in preview.revised_totals %}
+                           <li>
+                              <strong>{{ total > 0 ? '+' : '' }}{{ total|number_format(2, '.', ' ') }}</strong>
+                              {{ currency }}
+                           </li>
+                        {% endfor %}
+                     </ul>
+                  {% endif %}
                </div>
             </div>
             {% if preview.sample is not empty %}
@@ -136,8 +174,10 @@
             <form method="post" action="{{ page_url }}">
                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
                <input type="hidden" name="token" value="{{ preview.token }}" />
-               <button type="submit" name="confirm" value="1" class="btn btn-primary"{{ preview.new == 0 ? ' disabled' : '' }}>
-                  <i class="ti ti-check me-1"></i>{{ __('Import the new lines', 'finops') }}
+               <button type="submit" name="confirm" value="1"
+                       class="btn btn-primary"{{ preview.new + preview.revised == 0 ? ' disabled' : '' }}>
+                  <i class="ti ti-check me-1"></i>
+                  {{- preview.revised > 0 ? __('Import and correct', 'finops') : __('Import the new lines', 'finops') }}
                </button>
             </form>
             <form method="post" action="{{ page_url }}">
@@ -192,9 +232,10 @@
                   <p class="small text-muted mb-2">
                      <i class="ti ti-brand-aws me-1"></i>{{ __('AWS Cost and Usage Reports (legacy CUR or CUR 2.0, CSV file, gzip-compressed or not) are recognised from their columns: the unblended cost (UnblendedCost) of each line is imported, with the resource tags of the legacy CUR.', 'finops') }}
                   </p>
-                  <p class="small text-muted mb-0">
+                  <p class="small text-muted mb-2">
                      <i class="ti ti-brand-azure me-1"></i>{{ __('Azure Cost Management exports (cost and usage details, actual or amortized cost, CSV file, gzip-compressed or not) are recognised from their columns: the cost in billing currency (CostInBillingCurrency) of each line is imported. Import either the actual or the amortized export of a period, not both.', 'finops') }}
                   </p>
+                  {% include '@finops/_gcp_queries.html.twig' %}
                </div>
             </div>
             <div class="card-footer">
@@ -206,9 +247,14 @@
       </form>
    {% endif %}
 
+   {% if reference|default('') and not preview %}
+      {% include '@finops/_exchange_rates.html.twig' %}
+   {% endif %}
+
    {% include '@finops/_ai_read.html.twig' %}
    {% include '@finops/_aws_read.html.twig' %}
    {% include '@finops/_azure_read.html.twig' %}
+   {% include '@finops/_gcp_read.html.twig' %}
    {% include '@finops/_ovh_read.html.twig' %}
    {% include '@finops/_scaleway_read.html.twig' %}
    {% include '@finops/_sangfor_read.html.twig' %}

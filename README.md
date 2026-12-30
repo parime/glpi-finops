@@ -13,12 +13,13 @@ dans GLPI et les relie aux actifs qu'ils financent.
 
 **Tous vos fournisseurs au même endroit**
 
-- **Imports** des rapports AWS Cost and Usage (CUR), des exports Azure Cost Management, des fichiers
-  FOCUS et d'un format CSV générique : aperçu avant écriture, réimport sans doublon, journal des
+- **Imports** des rapports AWS Cost and Usage (CUR), des exports Azure Cost Management, de l'export
+  de facturation Google Cloud, des fichiers FOCUS et d'un format CSV générique : aperçu avant écriture, réimport sans doublon, journal des
   imports.
 - **Connexions directes en lecture seule** : AWS Cost Explorer (coûts quotidiens par compte et par
   service, appels payants bornés), API Azure Cost Management (détail des coûts d'un abonnement, un
-  rapport par mois terminé, principal de service en lecture seule), OVHcloud (factures et consommation Public Cloud),
+  rapport par mois terminé, principal de service en lecture seule), Google Cloud
+  (export de facturation lu dans BigQuery, volume estimé puis borné), OVHcloud (factures et consommation Public Cloud),
   Scaleway (consommation mensuelle par projet et catégorie de produit),
   IA générative (coûts OpenAI et Anthropic par projet, modèle et clé d'API) et Sangfor SCP
   (machines virtuelles chiffrées selon votre grille de prix).
@@ -32,8 +33,11 @@ dans GLPI et les relie aux actifs qu'ils financent.
   GRC Manager, criticité, risques et coût des processus métier.
 - **Coût des applications** : serveurs, conteneurs, contrats et licences de chaque application de GLPI, sans
   rien compter deux fois ; ce qui n'a pas de coût connu est signalé.
-- **Coûts par fournisseur et par mois**, une table par devise : le plugin n'additionne jamais deux
-  devises.
+- **Coûts par fournisseur et par mois**, une table par devise. Avec une devise de référence et vos taux
+  mensuels, un total converti s'ajoute à côté des montants d'origine ; sans eux, deux devises ne
+  s'additionnent jamais.
+- **Réservations et plans d'économies** : utilisation, couverture et échéances lues dans les exports AWS,
+  Azure et FOCUS, avec création du contrat GLPI en un clic ; une donnée absente de l'export est dite.
 
 **Des coûts reliés à vos actifs**
 

@@ -96,8 +96,11 @@
    </div>
    <div class="card-body">
       <div class="alert alert-info">
-         <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which account?', 'finops') }}</h4>
-         {{ __('Sangfor Cloud Platform (SCP) 6.3.0 or later, which sees all the nodes. Create on SCP an operator account with read-only rights on the virtual machines and the hosts. The plugin only reads: it never starts, stops or changes a machine. The user name and the password are encrypted by GLPI and never shown again.', 'finops') }}
+         {# Un seul bloc : les alertes de GLPI 12 placent leurs enfants côte à côte. #}
+         <div>
+            <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which account?', 'finops') }}</h4>
+            {{ __('Sangfor Cloud Platform (SCP) 6.3.0 or later, which sees all the nodes. Create on SCP an operator account with read-only rights on the virtual machines and the hosts. The plugin only reads: it never starts, stops or changes a machine. The user name and the password are encrypted by GLPI and never shown again.', 'finops') }}
+         </div>
       </div>
       {% if sangfor_accounts is not empty %}
          <div class="table-responsive mb-3">

@@ -1,0 +1,20 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Sens du taux écrit en clair (issue #25) : 1 USD = 0.92 EUR. #}
+{% macro sentence(currency, rate, reference) %}
+   {%- set text = rate matches '/^[0-9.]+$/' ? rate : rate|number_format(10, '.', '') -%}
+   <bdi>1 {{ currency }} = {{ '.' in text ? text|trim('0', 'right')|trim('.', 'right') : text }} {{ reference }}</bdi>
+{%- endmacro %}

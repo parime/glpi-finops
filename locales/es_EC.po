@@ -145,13 +145,6 @@ msgstr "Lo que se espera:"
 msgid "What is this page for?"
 msgstr "¿Para qué sirve esta página?"
 
-msgid ""
-"Google Cloud, Proxmox, Hyper-V and VMware are planned: see the roadmap "
-"issues of the project."
-msgstr ""
-"Google Cloud, Proxmox, Hyper-V y VMware están previstos: vea las issues de "
-"la hoja de ruta del proyecto."
-
 msgid "All the settings of the FinOps plugin, and only here."
 msgstr "Todos los ajustes del plugin FinOps, y solo aquí."
 
@@ -8248,3 +8241,641 @@ msgstr ""
 
 msgid "To know"
 msgstr "A tener en cuenta"
+
+msgid "Google Cloud connection saved."
+msgstr "Conexión de Google Cloud guardada."
+
+msgid "Google Cloud connection deleted; the costs already read are kept."
+msgstr ""
+"Conexión de Google Cloud eliminada; los costes ya leídos se conservan."
+
+msgid "Connection to Google Cloud works. %s"
+msgstr "La conexión con Google Cloud funciona. %s"
+
+msgid "Connection to Google Cloud failed: %s"
+msgstr "La conexión con Google Cloud ha fallado: %s"
+
+msgid "Google Cloud estimate failed: %s"
+msgstr "La estimación de Google Cloud ha fallado: %s"
+
+msgid ""
+"Estimate the volume first: a BigQuery query is billed by the volume it "
+"reads."
+msgstr ""
+"Estime primero el volumen: una consulta de BigQuery se factura según el "
+"volumen leído."
+
+msgid "Google Cloud read failed, the costs already read are kept: %s"
+msgstr ""
+"La lectura de Google Cloud ha fallado, los costes ya leídos se conservan: %s"
+
+msgid "%d amount corrected."
+msgid_plural "%d amounts corrected."
+msgstr[0] "%d importe corregido."
+msgstr[1] "%d importes corregidos."
+
+msgid "Google Cloud cannot be reached (network, proxy or firewall)."
+msgstr "No se puede acceder a Google Cloud (red, proxy o cortafuegos)."
+
+msgid "The service account key of this connection is missing or unreadable."
+msgstr ""
+"La clave de la cuenta de servicio de esta conexión falta o es ilegible."
+
+msgid ""
+"Google refuses the service account key: it is deleted, disabled or expired, "
+"or the clock of the GLPI server is wrong."
+msgstr ""
+"Google rechaza la clave de la cuenta de servicio: está eliminada, "
+"desactivada o caducada, o el reloj del servidor GLPI es incorrecto."
+
+msgid ""
+"The service account lacks a right: BigQuery Data Viewer on the billing "
+"export dataset and BigQuery Job User on the project that runs the queries."
+msgstr ""
+"A la cuenta de servicio le falta un permiso: BigQuery Data Viewer en el "
+"conjunto de datos de la exportación de facturación y BigQuery Job User en el"
+" proyecto que ejecuta las consultas."
+
+msgid "Google finds no such project, dataset or table: check the table."
+msgstr ""
+"Google no encuentra este proyecto, conjunto de datos o tabla: compruebe la "
+"tabla."
+
+msgid "Billing is not enabled on the project that runs the queries."
+msgstr ""
+"La facturación no está activada en el proyecto que ejecuta las consultas."
+
+msgid "The BigQuery quota of the project is used up: try again later."
+msgstr "La cuota de BigQuery del proyecto está agotada: inténtelo más tarde."
+
+msgid "Google limits the number of calls: try again in a few minutes."
+msgstr ""
+"Google limita el número de llamadas: inténtelo de nuevo en unos minutos."
+
+msgid ""
+"The query would read more than the limit of this connection: it was not run "
+"and nothing is billed. Reduce the number of months or raise the limit."
+msgstr ""
+"La consulta leería más que el límite de esta conexión: no se ha ejecutado y "
+"no se factura nada. Reduzca el número de meses o aumente el límite."
+
+msgid ""
+"This table is not partitioned by arrival date (for example a view or a "
+"copy): each read would scan it entirely. Enter the table that Cloud Billing "
+"exports."
+msgstr ""
+"Esta tabla no está particionada por fecha de llegada (por ejemplo, una vista"
+" o una copia): cada lectura la recorrería entera. Introduzca la tabla que "
+"exporta Cloud Billing."
+
+msgid "The query is not finished yet: try again in a few minutes."
+msgstr "La consulta aún no ha terminado: inténtelo de nuevo en unos minutos."
+
+msgid ""
+"Too many cost lines to read at once: reduce the number of months, or use the"
+" standard export."
+msgstr ""
+"Demasiadas líneas de coste para leerlas de una vez: reduzca el número de "
+"meses o use la exportación estándar."
+
+msgid "Google refused the query: check the table."
+msgstr "Google ha rechazado la consulta: compruebe la tabla."
+
+msgid "Google Cloud is unavailable: try again later."
+msgstr "Google Cloud no está disponible: inténtelo más tarde."
+
+msgid "Google Cloud sent an unexpected answer."
+msgstr "Google Cloud ha enviado una respuesta inesperada."
+
+msgid "Google Cloud connection"
+msgid_plural "Google Cloud connections"
+msgstr[0] "Conexión de Google Cloud"
+msgstr[1] "Conexiones de Google Cloud"
+
+msgid "Give the connection a name."
+msgstr "Dé un nombre a la conexión."
+
+msgid ""
+"Enter the full name of the table that Cloud Billing exports: "
+"project.dataset.gcp_billing_export_v1_... (standard) or "
+"project.dataset.gcp_billing_export_resource_v1_... (detailed)."
+msgstr ""
+"Introduzca el nombre completo de la tabla que exporta Cloud Billing: "
+"proyecto.conjunto.gcp_billing_export_v1_... (estándar) o "
+"proyecto.conjunto.gcp_billing_export_resource_v1_... (detallada)."
+
+msgid ""
+"A project ID has 6 to 30 characters: lowercase letters, digits and hyphens."
+msgstr ""
+"El ID de un proyecto tiene de 6 a 30 caracteres: minúsculas, cifras y "
+"guiones."
+
+msgid ""
+"This is not a service account key: paste the whole content of the JSON file "
+"downloaded from Google Cloud."
+msgstr ""
+"No es una clave de cuenta de servicio: pegue todo el contenido del archivo "
+"JSON descargado de Google Cloud."
+
+msgid "The service account key is required."
+msgstr "La clave de la cuenta de servicio es obligatoria."
+
+msgid ""
+"Not saved: the table or the project changed. Enter the service account key "
+"again."
+msgstr ""
+"No guardado: la tabla o el proyecto ha cambiado. Introduzca de nuevo la "
+"clave de la cuenta de servicio."
+
+msgid ""
+"A read would scan %1$s, more than the limit of %2$s: it will be refused."
+msgstr "Una lectura recorrería %1$s, más que el límite de %2$s: se rechazará."
+
+msgid "A read would scan %1$s (limit: %2$s). Nothing was read or billed."
+msgstr ""
+"Una lectura recorrería %1$s (límite: %2$s). No se ha leído ni facturado "
+"nada."
+
+msgid ""
+"Google Cloud read: %1$d new lines, %2$d already known, %3$d amounts "
+"corrected."
+msgstr ""
+"Google Cloud leído: %1$d líneas nuevas, %2$d ya conocidas, %3$d importes "
+"corregidos."
+
+msgid "Volume billed by BigQuery: %s."
+msgstr "Volumen facturado por BigQuery: %s."
+
+msgid ""
+"%d line left out: its month is already imported from another source for the "
+"same project."
+msgid_plural ""
+"%d lines left out: their month is already imported from another source for "
+"the same project."
+msgstr[0] ""
+"%d línea descartada: su mes ya está importado de otra fuente para el mismo "
+"proyecto."
+msgstr[1] ""
+"%d líneas descartadas: su mes ya está importado de otra fuente para el mismo"
+" proyecto."
+
+msgid ""
+"Daily costs, credits, taxes and adjustments per project, service and "
+"resource, read on request from the BigQuery billing export, within a volume "
+"limit."
+msgstr ""
+"Costes diarios, créditos, impuestos y ajustes por proyecto, servicio y "
+"recurso, leídos a petición en la exportación de facturación de BigQuery, con"
+" un límite de volumen."
+
+msgid "Google Cloud billing export file"
+msgstr "Archivo de exportación de facturación de Google Cloud"
+
+msgid ""
+"Result, in CSV, of the query shown on the import page, run in the BigQuery "
+"console on the standard or detailed billing export: costs, credits, taxes "
+"and adjustments."
+msgstr ""
+"Resultado, en CSV, de la consulta mostrada en la página de importación, "
+"ejecutada en la consola de BigQuery sobre la exportación de facturación "
+"estándar o detallada: costes, créditos, impuestos y ajustes."
+
+msgid ""
+"A query that would read more is refused before it runs and is not billed."
+msgstr ""
+"Una consulta que leyera más se rechaza antes de ejecutarse y no se factura."
+
+msgid "Add a Google Cloud connection"
+msgstr "Añadir una conexión de Google Cloud"
+
+msgid "BigQuery Data Viewer on the export dataset;"
+msgstr "BigQuery Data Viewer en el conjunto de datos de la exportación;"
+
+msgid "BigQuery Job User on the project that runs the queries."
+msgstr "BigQuery Job User en el proyecto que ejecuta las consultas."
+
+msgid ""
+"Create a service account with only these two roles, then a JSON key for it:"
+msgstr ""
+"Cree una cuenta de servicio solo con estos dos roles y después una clave "
+"JSON para ella:"
+
+msgid "Delete this Google Cloud connection? The costs already read are kept."
+msgstr ""
+"¿Eliminar esta conexión de Google Cloud? Los costes ya leídos se conservan."
+
+msgid "Export table"
+msgstr "Tabla de la exportación"
+
+msgid "Full name, copied from the BigQuery console."
+msgstr "Nombre completo, copiado de la consola de BigQuery."
+
+msgid "Google Cloud connections (BigQuery)"
+msgstr "Conexiones de Google Cloud (BigQuery)"
+
+msgid ""
+"Google bills a query by the volume it reads. The volume is estimated first, "
+"for free."
+msgstr ""
+"Google factura una consulta según el volumen leído. Primero se estima el "
+"volumen, de forma gratuita."
+
+msgid ""
+"In Google Cloud, turn on the standard or detailed billing export to "
+"BigQuery."
+msgstr ""
+"En Google Cloud, active la exportación de facturación estándar o detallada a"
+" BigQuery."
+
+msgid "Invoice months: the current one and the previous ones."
+msgstr "Meses de factura: el actual y los anteriores."
+
+msgid ""
+"It runs and pays for the queries. Empty: the one of the service account."
+msgstr "Ejecuta y paga las consultas. Vacío: el de la cuenta de servicio."
+
+msgid "Query project"
+msgstr "Proyecto de las consultas"
+
+msgid "Service account"
+msgstr "Cuenta de servicio"
+
+msgid "Service account key (JSON)"
+msgstr "Clave de la cuenta de servicio (JSON)"
+
+msgid ""
+"The detailed export adds the cost of each resource and reads a larger "
+"volume."
+msgstr ""
+"La exportación detallada añade el coste de cada recurso y lee un volumen "
+"mayor."
+
+msgid ""
+"The plugin only reads. The key is encrypted by GLPI and never shown again."
+msgstr "El plugin solo lee. GLPI cifra la clave y nunca vuelve a mostrarla."
+
+msgid "Volume limit per read (GiB)"
+msgstr "Límite de volumen por lectura (GiB)"
+
+msgid "What does a read cost?"
+msgstr "¿Cuánto cuesta una lectura?"
+
+msgid "Which rights?"
+msgstr "¿Qué permisos?"
+
+msgid ""
+"Google Cloud: run one of these queries in the BigQuery console, then save "
+"its result as CSV."
+msgstr ""
+"Google Cloud: ejecute una de estas consultas en la consola de BigQuery y "
+"guarde el resultado en CSV."
+
+msgid ""
+"Importing whole invoice months again corrects the amounts revised by Google."
+msgstr ""
+"Importar de nuevo meses de factura completos corrige los importes revisados "
+"por Google."
+
+msgid "Query for the detailed export (cost of each resource)"
+msgstr "Consulta para la exportación detallada (coste de cada recurso)"
+
+msgid "Query for the standard export"
+msgstr "Consulta para la exportación estándar"
+
+msgid "Replace the name of the table and, if needed, the two dates."
+msgstr "Sustituya el nombre de la tabla y, si es necesario, las dos fechas."
+
+msgid "A closed month never changes."
+msgstr "Un mes cerrado nunca cambia."
+
+msgid "BigQuery bills each read by its volume: estimate it first, for free."
+msgstr ""
+"BigQuery factura cada lectura según su volumen: estímelo primero, gratis."
+
+msgid "Detailed export"
+msgstr "Exportación detallada"
+
+msgid "Estimate"
+msgstr "Estimar"
+
+msgid "Estimate: %s"
+msgstr "Estimación: %s"
+
+msgid "Last read: %s billed"
+msgstr "Última lectura: %s facturados"
+
+msgid "Late lines correct the amounts already read, without duplicates."
+msgstr "Las líneas tardías corrigen los importes ya leídos, sin duplicados."
+
+msgid "Limit: %s GiB"
+msgstr "Límite: %s GiB"
+
+msgid "Manage the Google Cloud connections"
+msgstr "Gestionar las conexiones de Google Cloud"
+
+msgid "No Google Cloud connection yet."
+msgstr "Aún no hay ninguna conexión de Google Cloud."
+
+msgid "Read from Google Cloud"
+msgstr "Leer desde Google Cloud"
+
+msgid ""
+"Reads whole invoice months in the BigQuery billing export, by day, project "
+"and service:"
+msgstr ""
+"Lee meses de factura completos en la exportación de facturación de BigQuery,"
+" por día, proyecto y servicio:"
+
+msgid "Standard export"
+msgstr "Exportación estándar"
+
+msgid "To be estimated"
+msgstr "Por estimar"
+
+msgid "Volume"
+msgstr "Volumen"
+
+msgid "costs, credits, taxes and adjustments."
+msgstr "costes, créditos, impuestos y ajustes."
+
+msgid ""
+"Proxmox, Hyper-V and VMware are planned: see the roadmap issues of the "
+"project."
+msgstr ""
+"Proxmox, Hyper-V y VMware están previstos: consulte las issues de la hoja de"
+" ruta del proyecto."
+
+msgid "Amounts to correct: %s"
+msgstr "Importes por corregir: %s"
+
+msgid "Corrections"
+msgstr "Correcciones"
+
+msgid "Costs, credits and taxes, in the month of their invoice."
+msgstr "Costes, créditos e impuestos, en el mes de su factura."
+
+msgid "Google Cloud, detailed export"
+msgstr "Google Cloud, exportación detallada"
+
+msgid "Google Cloud, standard export"
+msgstr "Google Cloud, exportación estándar"
+
+msgid "Import and correct"
+msgstr "Importar y corregir"
+
+msgid "No contract created: the end date of this commitment is not known."
+msgstr "Ningún contrato creado: no se conoce la fecha de fin de este compromiso."
+
+msgid "A contract already exists for this commitment."
+msgstr "Ya existe un contrato para este compromiso."
+
+#, php-format
+msgid "Nothing saved: the rates of a closed month cannot change (%s). Reopen the month first."
+msgstr "No se ha guardado nada: los tipos de un mes cerrado no pueden cambiar (%s). Reabra primero el mes."
+
+msgid "You need the rights of the plugin on the root entity: the rates apply to every entity."
+msgstr "Necesita los derechos del plugin en la entidad raíz: los tipos se aplican a todas las entidades."
+
+msgid "Choose a reference currency in the plugin configuration first."
+msgstr "Elija primero una moneda de referencia en la configuración del plugin."
+
+msgid "Exchange rate deleted."
+msgstr "Tipo eliminado."
+
+msgid "The rate of a closed month cannot be deleted. Reopen the month first."
+msgstr "El tipo de un mes cerrado no se puede eliminar. Reabra primero el mes."
+
+msgid "This rate no longer exists."
+msgstr "Este tipo ya no existe."
+
+#, php-format
+msgid "Rate saved for %1$s: 1 %2$s = %3$s %4$s."
+msgstr "Tipo guardado para %1$s: 1 %2$s = %3$s %4$s."
+
+#, php-format
+msgid "Give a month (YYYY-MM), a three-letter currency other than %s and a rate above zero."
+msgstr "Indique un mes (AAAA-MM), una moneda de tres letras distinta de %s y un tipo superior a cero."
+
+msgid "Nothing imported: the first line must name the columns month, currency and rate."
+msgstr "No se ha importado nada: la primera línea debe nombrar las columnas month, currency y rate."
+
+#, php-format
+msgid "%d rate imported."
+msgid_plural "%d rates imported."
+msgstr[0] "%d tipo importado."
+msgstr[1] "%d tipos importados."
+
+#, php-format
+msgid "Cloud commitment read by FinOps. Provider: %1$s. End date given by the export: %2$s."
+msgstr "Compromiso cloud leído por FinOps. Proveedor: %1$s. Fecha de fin indicada por la exportación: %2$s."
+
+#, php-format
+msgid "Converted into %s"
+msgstr "Convertido a %s"
+
+msgid "Enter the monthly rates"
+msgstr "Introducir los tipos mensuales"
+
+msgid "Partial total: a monthly rate is missing, so these amounts are not converted and not in the total."
+msgstr "Total parcial: falta un tipo mensual, por lo que estos importes no se convierten ni entran en el total."
+
+msgid "The rates are entered in Management > FinOps > Import, by a person who may import costs in the root entity."
+msgstr "Los tipos se introducen en Gestión > FinOps > Importación, por una persona que pueda importar costes en la entidad raíz."
+
+msgid "Converted total"
+msgstr "Total convertido"
+
+msgid "Each amount is multiplied by the rate of its own month. Only the totals are rounded: the total can differ from the sum of the months by a few cents."
+msgstr "Cada importe se multiplica por el tipo de su propio mes. Solo se redondean los totales: el total puede diferir en unos céntimos de la suma de los meses."
+
+#, php-format
+msgid "No rate for %s: not converted"
+msgstr "Sin tipo para %s: no convertido"
+
+msgid "Original amounts"
+msgstr "Importes originales"
+
+msgid "Partial"
+msgstr "Parcial"
+
+msgid "Rate of the month"
+msgstr "Tipo del mes"
+
+#, php-format
+msgid "Not converted: %s"
+msgstr "No convertido: %s"
+
+msgid "Rates used, month by month"
+msgstr "Tipos utilizados, mes a mes"
+
+msgid "Delete this rate? The amounts of this month will no longer be converted."
+msgstr "¿Eliminar este tipo? Los importes de este mes dejarán de convertirse."
+
+msgid "Enter a rate"
+msgstr "Introducir un tipo"
+
+#, php-format
+msgid "Example: if 1 USD is worth 0.92 %s, enter 0.92. If your source gives the opposite (1 %s = 1.087 USD), enter 1 divided by that number."
+msgstr "Ejemplo: si 1 USD vale 0,92 %s, introduzca 0.92. Si su fuente da lo contrario (1 %s = 1,087 USD), introduzca 1 dividido por ese número."
+
+#, php-format
+msgid "First line: month, currency, rate. A reference_currency column is optional; when present, it must contain %s. If one line is wrong, nothing is imported."
+msgstr "Primera línea: month, currency, rate. La columna reference_currency es opcional; si está presente, debe contener %s. Si una línea es errónea, no se importa nada."
+
+msgid "Import rates from a CSV file"
+msgstr "Importar tipos desde un archivo CSV"
+
+msgid "Import the rates"
+msgstr "Importar los tipos"
+
+msgid "Monthly exchange rates"
+msgstr "Tipos de cambio mensuales"
+
+#, php-format
+msgid "Only the %d most recent rates are listed; the older ones are still used."
+msgstr "Solo se muestran los %d tipos más recientes; los anteriores se siguen utilizando."
+
+msgid "Rate"
+msgstr "Tipo"
+
+msgid "Rates missing for imported costs of the last 12 months:"
+msgstr "Tipos que faltan para los costes importados de los últimos 12 meses:"
+
+#, php-format
+msgid "Reference currency: %s"
+msgstr "Moneda de referencia: %s"
+
+msgid "Save the exchange rate"
+msgstr "Guardar el tipo"
+
+#, php-format
+msgid "The rate is the value of 1 unit of the other currency, in %s."
+msgstr "El tipo es el valor de 1 unidad de la otra moneda, en %s."
+
+msgid "The rates are the same for all the entities. Nothing is fetched from the Internet. Once a month is closed, its rates can no longer be changed or deleted; a rate still missing can be added."
+msgstr "Los tipos son los mismos para todas las entidades. No se consulta nada en Internet. Una vez cerrado un mes, sus tipos ya no se pueden modificar ni eliminar; se puede añadir un tipo que aún falte."
+
+msgid "To enter rates, make the root entity active: they apply to every entity."
+msgstr "Para introducir tipos, active la entidad raíz: se aplican a todas las entidades."
+
+#, php-format
+msgid "Value of 1 unit, in %s"
+msgstr "Valor de 1 unidad, en %s"
+
+msgid "Converted total, partial: rates are missing"
+msgstr "Total convertido, parcial: faltan tipos"
+
+msgid "Everything converted, at the rate of each month"
+msgstr "Todo convertido, al tipo de cada mes"
+
+#, php-format
+msgid "%d day left"
+msgid_plural "%d days left"
+msgstr[0] "Queda %d día"
+msgstr[1] "Quedan %d días"
+
+#, php-format
+msgid "%d line without a public price, left out"
+msgid_plural "%d lines without a public price, left out"
+msgstr[0] "%d línea sin precio público, no contada"
+msgstr[1] "%d líneas sin precio público, no contadas"
+
+msgid "All the usage of a service is counted, even what no commitment can cover (storage, network...): the exports do not tell them apart. The figure can therefore be lower than in the console of the provider."
+msgstr "Se cuenta todo el uso de un servicio, incluso lo que ningún compromiso puede cubrir (almacenamiento, red...): las exportaciones no lo distinguen. Por eso la cifra puede ser inferior a la de la consola del proveedor."
+
+msgid "Amortized amounts: an upfront payment is spread over its term. \"Not in the export\": for Azure, import the amortized cost export instead of the actual one; AWS leaves these columns empty for some services."
+msgstr "Importes amortizados: un pago inicial se reparte en su plazo. «No está en la exportación»: para Azure, importe la exportación de costes amortizados en lugar de los reales; AWS deja estas columnas vacías en algunos servicios."
+
+msgid "Cannot be calculated"
+msgstr "No se puede calcular"
+
+msgid "Commitment"
+msgstr "Compromiso"
+
+msgid "Commitment without identifier in the export"
+msgstr "Compromiso sin identificador en la exportación"
+
+msgid "Contract already created"
+msgstr "Contrato ya creado"
+
+msgid "Coverage"
+msgstr "Cobertura"
+
+msgid "Coverage: how much of your usage goes through a commitment"
+msgstr "Cobertura: qué parte de su uso pasa por un compromiso"
+
+msgid "Covered"
+msgstr "Cubierto"
+
+msgid "Create the contract in GLPI"
+msgstr "Crear el contrato en GLPI"
+
+msgid "End dates"
+msgstr "Fechas de fin"
+
+msgid "Import a FOCUS export, an AWS Cost and Usage Report or an Azure cost export. Files imported before this version must be deleted from the import log, then imported again."
+msgstr "Importe una exportación FOCUS, un AWS Cost and Usage Report o una exportación de costes de Azure. Los archivos importados antes de esta versión deben eliminarse del registro de importaciones y volver a importarse."
+
+msgid "Look first at the commitments that end soon, then at those with a large unused amount."
+msgstr "Mire primero los compromisos que terminan pronto y luego los que tienen un importe sin usar elevado."
+
+msgid "No commitment data yet"
+msgstr "Todavía no hay datos de compromisos"
+
+msgid "No commitment in the files of this month."
+msgstr "Ningún compromiso en los archivos de este mes."
+
+msgid "No end date known in the imported files."
+msgstr "Ninguna fecha de fin conocida en los archivos importados."
+
+msgid "No usage line in the files of this month."
+msgstr "Ninguna línea de uso en los archivos de este mes."
+
+msgid "Not in the export"
+msgstr "No está en la exportación"
+
+msgid "Only AWS Cost and Usage Reports give the end date of a commitment. Azure and FOCUS exports do not: check it with the provider."
+msgstr "Solo los AWS Cost and Usage Reports dan la fecha de fin de un compromiso. Las exportaciones de Azure y FOCUS no la dan: compruébela con el proveedor."
+
+#, php-format
+msgid "Only the first %1$d of %2$d rows are listed."
+msgstr "Solo se muestran las primeras %1$d filas de %2$d."
+
+msgid "Public price not in the export"
+msgstr "Precio público ausente de la exportación"
+
+msgid "The contract carries the end date, so that GLPI can send its contract alerts if they are on in the entity. It has no amount: the costs are already imported."
+msgstr "El contrato lleva la fecha de fin, para que GLPI pueda enviar sus alertas de contrato si están activadas en la entidad. No tiene importe: los costes ya están importados."
+
+msgid "This page shows whether your cloud commitments (reservations, savings plans) are used, and when they end."
+msgstr "Esta página muestra si sus compromisos cloud (reservas, planes de ahorro) se utilizan y cuándo terminan."
+
+msgid "Unused"
+msgstr "Sin usar"
+
+msgid "Usage at public price"
+msgstr "Uso a precio público"
+
+msgid "Used"
+msgstr "Utilizado"
+
+msgid "Utilization"
+msgstr "Utilización"
+
+msgid "Utilization: how much of what you committed to was used"
+msgstr "Utilización: qué parte de sus compromisos se ha utilizado"
+
+msgid "Leave empty for no conversion. With a code (EUR, USD, GBP...), a converted total is also shown next to the original amounts, using the monthly rates entered in Management > FinOps > Import. The original amounts are never changed."
+msgstr "Déjelo vacío para no convertir nada. Con un código (EUR, USD, GBP...), también se muestra un total convertido junto a los importes originales, con los tipos mensuales introducidos en Gestión > FinOps > Importación. Los importes originales nunca cambian."
+
+msgid "Reference currency"
+msgstr "Moneda de referencia"
+
+msgid "Commitments"
+msgstr "Compromisos"
+
+msgid "Reservations and savings plans: check that they are used, and see when they end."
+msgstr "Reservas y planes de ahorro: compruebe que se utilizan y vea cuándo terminan."
+
+msgid "Amounts in different currencies are added up only once converted into the reference currency, at the rate of their month."
+msgstr "Los importes en monedas distintas solo se suman una vez convertidos a la moneda de referencia, al tipo de su mes."

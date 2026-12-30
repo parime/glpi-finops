@@ -55,8 +55,15 @@ final class NativeCostTest extends TestCase
     /** @var array<string, mixed> */
     private array $profile = [];
 
+    /** @var array<string, string> Réglages des contrats et licences, remis à la fin. */
+    private array $native = [];
+
     protected function setUp(): void
     {
+        $this->native = array_intersect_key(
+            Config::load(),
+            array_flip(['native_contracts', 'native_licenses', 'native_currency'])
+        );
         Session::changeActiveEntities(0, true);
         $this->profile = $_SESSION['glpiactiveprofile'];
         $this->entity = $this->add(new Entity(), ['name' => 'finops native ' . uniqid(), 'entities_id' => 0]);
@@ -79,7 +86,7 @@ final class NativeCostTest extends TestCase
             $DB->delete(NativeCostTables::DECISIONS, ['itemtype' => $item::class, 'items_id' => $item->getID()]);
             $item->delete(['id' => $item->getID()], true);
         }
-        Config::saveNative(['native_currency' => 'EUR']);
+        \Config::setConfigurationValues('plugin:finops', $this->native);
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
     }
 
