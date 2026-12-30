@@ -16,6 +16,7 @@
  */
 
 declare(strict_types=1);
+
 namespace GlpiPlugin\Finops\Tests\Integration;
 
 use Appliance;

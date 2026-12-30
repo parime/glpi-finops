@@ -9501,3 +9501,185 @@ msgstr ""
 
 msgid "Set the prices"
 msgstr "Definir los precios"
+
+msgid "No running instance"
+msgstr "Ninguna instancia en ejecución"
+
+msgid "Reservations not read by the inventory"
+msgstr "Reservas no leídas por el inventario"
+
+msgid "Reserves nothing: no share"
+msgstr "No reserva nada: sin parte"
+
+msgid "Partly reserved: share incomplete"
+msgstr "Reserva parcial: parte incompleta"
+
+msgid "Host unknown to the inventory"
+msgstr "Host desconocido para el inventario"
+
+msgid "Host without a GLPI computer you can see"
+msgstr "Host sin ordenador de GLPI visible para usted"
+
+msgid "Host without a cost this month"
+msgstr "Host sin coste este mes"
+
+msgid "Host billed in an entity you cannot see"
+msgstr "Host facturado en una entidad que usted no ve"
+
+msgid "Host size unknown"
+msgstr "Tamaño del host desconocido"
+
+msgid "Host already divided from another connection"
+msgstr "Host ya repartido según otra conexión"
+
+msgid "A Proxmox VE LXC container is a machine with its own cost: it is not listed here."
+msgstr "Un contenedor LXC de Proxmox VE es una máquina con su propio coste: no aparece aquí."
+
+msgid "A service pays the part of the host that it reserves. This cost is already in the imported costs: it is not added to any total."
+msgstr "Un servicio paga la parte del host que reserva. Este coste ya está en los costes importados: no se suma a ningún total."
+
+msgid "How the cost is divided"
+msgstr "Cómo se reparte el coste"
+
+msgid "On-premises machine: processor, memory and disk are separated with your current prices, and the disk is not divided. Other host, or missing price: half for the processor, half for the memory."
+msgstr "Máquina local: procesador, memoria y disco se separan según sus precios actuales, y el disco no se reparte. Otro host, o precio ausente: mitad para el procesador, mitad para la memoria."
+
+msgid "Oversizing: for the services that the Docker inventory finds oversized, the cost of what they reserve above the highest measured usage. The bill only drops if the host itself is reduced."
+msgstr "Sobredimensionamiento: para los servicios que el inventario Docker considera sobredimensionados, el coste de lo que reservan por encima del mayor consumo medido. La factura solo baja si se reduce el propio host."
+
+msgid "Share of a service = its processor and memory reservations x its running instances / size of the host. Without a reservation, its limit is used, as in the Docker inventory."
+msgstr "Parte de un servicio = sus reservas de procesador y memoria x sus instancias en ejecución / tamaño del host. Sin reserva se usa su límite, como en el inventario Docker."
+
+msgid "The reservations and hosts of the last inventory are applied to the chosen month. Contracts, licenses and the purchase price of the host are not included."
+msgstr "Las reservas y los hosts del último inventario se aplican al mes elegido. No se incluyen los contratos, las licencias ni el precio de compra del host."
+
+msgid "What no service reserves stays apart. If the reservations exceed the size of the host, its cost is divided in proportion to them."
+msgstr "Lo que ningún servicio reserva queda aparte. Si las reservas superan el tamaño del host, su coste se reparte en proporción."
+
+msgid "See how the cost of this host is divided between its containerized services"
+msgstr "Ver cómo se reparte el coste de este host entre sus servicios en contenedores"
+
+#, php-format
+msgid "%d day without a cost"
+msgid_plural "%d days without a cost"
+msgstr[0] "%d día sin coste"
+msgstr[1] "%d días sin coste"
+
+#, php-format
+msgid "%d service cannot be read with your rights and active entities: its share is left in what is not divided."
+msgid_plural "%d services cannot be read with your rights and active entities: their share is left in what is not divided."
+msgstr[0] "%d servicio no se puede leer con sus derechos y entidades activas: su parte queda en lo no repartido."
+msgstr[1] "%d servicios no se pueden leer con sus derechos y entidades activas: su parte queda en lo no repartido."
+
+#, php-format
+msgid "%d service you cannot see"
+msgid_plural "%d services you cannot see"
+msgstr[0] "%d servicio que usted no ve"
+msgstr[1] "%d servicios que usted no ve"
+
+#, php-format
+msgid "%s GiB"
+msgstr "%s GiB"
+
+#, php-format
+msgid "%s core(s)"
+msgstr "%s núcleo(s)"
+
+msgid "A test environment that reserves more than production is a cost risk. Production is the environment named Production, prod or prd in the Docker inventory."
+msgstr "Un entorno de pruebas que reserva más que producción es un riesgo de coste. Producción es el entorno llamado Production, prod o prd en el inventario Docker."
+
+msgid "Also divided by OpenCost: same cost, do not add"
+msgstr "También repartido por OpenCost: mismo coste, no sumar"
+
+msgid "Container hosts"
+msgstr "Hosts de contenedores"
+
+msgid "Containerized services"
+msgstr "Servicios en contenedores"
+
+msgid "Cost of the container hosts"
+msgstr "Coste de los hosts de contenedores"
+
+msgid "Disk"
+msgstr "Disco"
+
+msgid "Divided between the services"
+msgstr "Repartido entre los servicios"
+
+msgid "Environment"
+msgstr "Entorno"
+
+#, php-format
+msgid "Hosts that the Docker inventory did not match with a GLPI computer, so without a cost: %s"
+msgstr "Hosts que el inventario Docker no ha asociado a un ordenador de GLPI, por tanto sin coste: %s"
+
+msgid "Instances"
+msgstr "Instancias"
+
+msgid "Look at the most expensive and the oversized services, then link the hosts that have no cost yet."
+msgstr "Revise los servicios más caros y los sobredimensionados, y vincule después los hosts que aún no tienen coste."
+
+msgid "No service matches this name."
+msgstr "Ningún servicio coincide con este nombre."
+
+msgid "Not divided: free, disk or unknown size"
+msgstr "No repartido: libre, disco o tamaño desconocido"
+
+msgid "Not reserved"
+msgstr "No reservado"
+
+#, php-format
+msgid "Only the first %1$d of %2$d services are listed; the total includes them all. Search by name to find another one."
+msgstr "Solo se muestran los primeros %1$d de %2$d servicios; el total los incluye todos. Busque por nombre para encontrar otro."
+
+msgid "Read by several connections: divided once"
+msgstr "Leído por varias conexiones: repartido una sola vez"
+
+msgid "Reservations above the size of the host"
+msgstr "Reservas superiores al tamaño del host"
+
+msgid "Reserved in total"
+msgstr "Reservado en total"
+
+msgid "Reserved per instance"
+msgstr "Reservado por instancia"
+
+msgid "Reserves more than production"
+msgstr "Reserva más que producción"
+
+msgid "Same application in several environments"
+msgstr "Misma aplicación en varios entornos"
+
+msgid "Services"
+msgstr "Servicios"
+
+msgid "Services without a known cost"
+msgstr "Servicios sin coste conocido"
+
+msgid "Show all hosts"
+msgstr "Ver todos los hosts"
+
+msgid "Size"
+msgstr "Tamaño"
+
+msgid "The Docker inventory has no active service that you can see."
+msgstr "El inventario Docker no tiene ningún servicio activo visible para usted."
+
+msgid "This page needs the Docker Inventory plugin, installed and active: it lists the services and their hosts."
+msgstr "Esta página necesita el plugin Inventario Docker, instalado y activo: es el que recoge los servicios y sus hosts."
+
+msgid "This page shows what each containerized service costs, from the cost of the hosts that run it, and what it reserves without using it."
+msgstr "Esta página muestra lo que cuesta cada servicio en contenedores, según el coste de los hosts que lo ejecutan, y lo que reserva sin usarlo."
+
+msgid "To give a cost to a host, link its billed resource to its computer. Its size is the billed one, or the processors and memory of the computer in GLPI."
+msgstr "Para dar un coste a un host, vincule su recurso facturado a su ordenador. Su tamaño es el facturado o, si no, los procesadores y la memoria del ordenador en GLPI."
+
+#, php-format
+msgid "Update the Docker Inventory plugin to version %s or later: the installed one does not record the reservations of the services."
+msgstr "Actualice el plugin Inventario Docker a la versión %s o posterior: la instalada no registra las reservas de los servicios."
+
+msgid "Your profile cannot read the services of the Docker Inventory plugin."
+msgstr "Su perfil no puede leer los servicios del plugin Inventario Docker."
+
+msgid "of which oversized"
+msgstr "del cual sobredimensionado"

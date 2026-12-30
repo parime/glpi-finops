@@ -16,6 +16,7 @@
  */
 
 declare(strict_types=1);
+
 namespace GlpiPlugin\Finops\Tests\Unit;
 
 use GlpiPlugin\Finops\ContainerCostMath;
@@ -34,8 +35,13 @@ final class ContainerCostMathTest extends TestCase
     /**
      * @return array{tasks: int, cpu: int|null, memory: int|null, cpu_gap: int, memory_gap: int}
      */
-    private static function load(int $tasks, ?float $cpu, ?float $memory, float $cpuGap = 0, float $memoryGap = 0): array
-    {
+    private static function load(
+        int $tasks,
+        ?float $cpu,
+        ?float $memory,
+        float $cpuGap = 0,
+        float $memoryGap = 0
+    ): array {
         return [
             'tasks'      => $tasks,
             'cpu'        => $cpu === null ? null : (int) ($cpu * self::CORE),

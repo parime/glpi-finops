@@ -16,6 +16,7 @@
  */
 
 declare(strict_types=1);
+
 namespace GlpiPlugin\Finops;
 
 use Appliance;
@@ -162,8 +163,8 @@ final class ContainerCost
         foreach ($duplicates as $computer => $count) {
             $hosts[$computer]['duplicates'] = $count;
         }
-        usort($hosts, static fn (array $a, array $b): int => [max([0.0, ...array_column($b['costs'], 'total')]), $a['name']]
-            <=> [max([0.0, ...array_column($a['costs'], 'total')]), $b['name']]);
+        $highest = static fn (array $host): float => max([0.0, ...array_column($host['costs'], 'total')]);
+        usort($hosts, static fn (array $a, array $b): int => [$highest($b), $a['name']] <=> [$highest($a), $b['name']]);
         sort($unlinked, SORT_NATURAL | SORT_FLAG_CASE);
         ksort($this->totals);
 
@@ -434,10 +435,12 @@ final class ContainerCost
     {
         return [
             self::STOPPED       => ['label' => __('No running instance', 'finops'), 'kind' => 'neutral'],
-            self::UNREAD        => ['label' => __('Reservations not read by the inventory', 'finops'), 'kind' => 'neutral'],
+            self::UNREAD        => [
+                'label' => __('Reservations not read by the inventory', 'finops'), 'kind' => 'neutral',
+            ],
             self::UNRESERVED    => ['label' => __('Reserves nothing: no share', 'finops'), 'kind' => 'warning'],
             self::HALF_RESERVED => [
-                'label' => __('Processor or memory not reserved: share incomplete', 'finops'), 'kind' => 'warning',
+                'label' => __('Partly reserved: share incomplete', 'finops'), 'kind' => 'warning',
             ],
             self::NO_HOST       => ['label' => __('Host unknown to the inventory', 'finops'), 'kind' => 'neutral'],
             self::UNLINKED      => [

@@ -16,6 +16,7 @@
  */
 
 declare(strict_types=1);
+
 namespace GlpiPlugin\Finops;
 
 use GlpiPlugin\Finops\Install\CostTables;
@@ -139,7 +140,8 @@ final class HostCost
                 // La dernière du mois l'emporte.
                 $host['size'] = $size;
             }
-            self::add($host, (string) $line['currency'], self::parts((float) $line['cost'], $tags, $pricing['grid'] ?? null));
+            $parts = self::parts((float) $line['cost'], $tags, $pricing['grid'] ?? null);
+            self::add($host, (string) $line['currency'], $parts);
         }
     }
 

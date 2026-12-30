@@ -52,7 +52,7 @@
 {% endmacro %}
 
 {% macro head() %}
-   <th scope="col">{{ __('Service', 'finops') }}</th>
+   <th scope="col" style="min-width: 11rem;">{{ __('Service', 'finops') }}</th>
    <th scope="col">{{ __('Application', 'finops') }}</th>
    <th scope="col" class="text-end">{{ __('Instances', 'finops') }}</th>
    <th scope="col">{{ __('Reserved per instance', 'finops') }}</th>
@@ -262,7 +262,7 @@
                               {% for column in ['total', 'services', 'free', 'disk'] %}
                                  <td class="text-end text-nowrap{{ column == 'total' ? ' fw-bold' }}">
                                     {% for currency, cost in row.costs %}
-                                       <div>{% if cost[column] is null %}-{% else %}{{ cost[column]|number_format(2, '.', ' ') }} {{ currency }}{% endif %}</div>
+                                       <div>{% if cost[column] is null or (column == 'disk' and cost.disk == 0) %}-{% else %}{{ cost[column]|number_format(2, '.', ' ') }} {{ currency }}{% endif %}</div>
                                     {% else %}-{% endfor %}
                                  </td>
                               {% endfor %}
@@ -318,7 +318,7 @@
                      {% for group in environments %}
                         {% for row in group.environments %}
                            <tr>
-                              {% if loop.first %}<th scope="rowgroup" rowspan="{{ group.environments|length }}" class="text-break">{{ group.name }}</th>{% endif %}
+                              <td class="text-break">{{ group.name }}</td>
                               <td>{{ row.name }}</td>
                               <td class="text-end">{{ row.instances }}</td>
                               <td class="text-nowrap">
