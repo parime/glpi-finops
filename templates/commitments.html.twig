@@ -120,7 +120,7 @@
                            <td>{{ row.provider }}</td>
                            <td>
                               {% if row.contract and row.contract.url %}
-                                 <a href="{{ row.contract.url }}">{{ row.contract.name }}</a>
+                                 <a href="{{ row.contract.url }}" class="text-decoration-underline">{{ row.contract.name }}</a>
                               {% elseif row.contract %}
                                  <span class="text-muted">{{ __('Contract already created', 'finops') }}</span>
                               {% elseif row.can_create %}

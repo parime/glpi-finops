@@ -12,7 +12,7 @@
 # (at your option) any later version. See LICENSE for the full text.
 # -------------------------------------------------------------------------
 #
-#
+
 # Issue #25 : taux de change. Écriture réservée au droit d'import sur l'entité racine : le gestionnaire de
 # l'entité A ne change pas les taux communs. Fragment de access-matrix.sh.
 

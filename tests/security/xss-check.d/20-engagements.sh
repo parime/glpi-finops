@@ -12,6 +12,6 @@
 # (at your option) any later version. See LICENSE for the full text.
 # -------------------------------------------------------------------------
 #
-#
+
 # Issue #20 : engagement au nom piégé (setup-xss.d/20-engagements.php).
 check "engagements" "$P/commitment.php"

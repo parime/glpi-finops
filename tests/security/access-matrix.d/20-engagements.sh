@@ -12,7 +12,7 @@
 # (at your option) any later version. See LICENSE for the full text.
 # -------------------------------------------------------------------------
 #
-#
+
 # Issue #20 : engagements. Chacun voit ceux de ses entités ; un contrat se crée seulement avec le droit de
 # créer un contrat dans l'entité. Fragment de access-matrix.sh.
 
