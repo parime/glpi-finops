@@ -70,7 +70,7 @@
    </div>
 
    {% if tenants is empty %}
-      <div class="alert alert-warning" style="max-width: 1100px;">
+      <div class="alert alert-warning d-block" style="max-width: 1100px;">
          <h4 class="alert-title"><i class="ti ti-plug-connected me-1"></i>{{ __('No Microsoft 365 tenant yet', 'finops') }}</h4>
          {% if config_url %}
             {{ __('Add your tenant in the plugin configuration, then come back here to read its licenses.', 'finops') }}
