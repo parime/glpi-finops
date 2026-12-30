@@ -109,6 +109,17 @@ final class TimeCreditCostsTest extends TestCase
     }
 
     /**
+     * @return array{removed: int, denied: int}
+     */
+    private function withdraw(int $credit): array
+    {
+        $done = TimeCreditCosts::withdraw($this->fields($credit));
+        $this->assertNotNull($done);
+
+        return $done;
+    }
+
+    /**
      * @return list<array{0: string, 1: string, 2: int, 3: float}> Début, fin, durée en minutes, coût horaire.
      */
     private function costs(int $ticket): array
@@ -249,9 +260,9 @@ final class TimeCreditCostsTest extends TestCase
         $_SESSION['glpiactiveprofile'] = $rights;
         $this->assertSame(1, $this->apply($credit)['created']);
         $_SESSION['glpiactiveprofile']['ticketcost'] = READ;
-        $this->assertSame(['removed' => 0, 'denied' => 1], TimeCreditCosts::withdraw($this->fields($credit)));
+        $this->assertSame(['removed' => 0, 'denied' => 1], $this->withdraw($credit));
         $_SESSION['glpiactiveprofile'] = ['ticket' => 0] + $rights;
-        $this->assertSame(0, TimeCreditCosts::withdraw($this->fields($credit))['removed'] ?? null);
+        $this->assertSame(0, $this->withdraw($credit)['removed']);
         $_SESSION['glpiactiveprofile'] = $rights;
         $this->assertCount(1, $this->costs($ticket));
     }
