@@ -4457,3 +4457,301 @@ msgstr "prod; PRD; production"
 
 msgid "then assign"
 msgstr "allora assegnare"
+
+msgid "Kubernetes cluster saved."
+msgstr "Cluster Kubernetes salvato."
+
+msgid "This cluster has costs in a closed month: reopen the month before deleting it."
+msgstr "Questo cluster ha costi in un mese chiuso: riaprire il mese prima di eliminarlo."
+
+msgid "Kubernetes cluster deleted; the cost lines already created are kept."
+msgstr "Cluster Kubernetes eliminato; le righe di costo già create sono conservate."
+
+#, php-format
+msgid "%d namespace linked."
+msgid_plural "%d namespaces linked."
+msgstr[0] "%d namespace collegato."
+msgstr[1] "%d namespace collegati."
+
+msgid "OpenCost cannot be reached (address, network, proxy or firewall)."
+msgstr "OpenCost non è raggiungibile (indirizzo, rete, proxy o firewall)."
+
+msgid "The certificate of OpenCost is not trusted: install its authority on the GLPI server, or allow self-signed certificates for this cluster."
+msgstr "Il certificato di OpenCost non è attendibile: installare la sua autorità sul server GLPI o accettare i certificati autofirmati per questo cluster."
+
+msgid "OpenCost refused the access: check the token."
+msgstr "OpenCost ha rifiutato l'accesso: verificare il token."
+
+msgid "This address does not answer like OpenCost (/allocation not found). Give the address of the API, not the one of the web interface."
+msgstr "Questo indirizzo non risponde come OpenCost (/allocation non trovato). Indicare l'indirizzo dell'API, non quello dell'interfaccia web."
+
+msgid "Too many calls to OpenCost: try again in a few minutes."
+msgstr "Troppe chiamate a OpenCost: riprovare tra qualche minuto."
+
+msgid "OpenCost could not compute the costs: check its connection to Prometheus, then try again."
+msgstr "OpenCost non ha potuto calcolare i costi: verificare la sua connessione a Prometheus, poi riprovare."
+
+msgid "Too many workloads to read at once."
+msgstr "Troppi carichi di lavoro da leggere in una volta."
+
+msgid "The address of this cluster is incomplete."
+msgstr "L'indirizzo di questo cluster è incompleto."
+
+msgid "Another read of this cluster is running: try again later."
+msgstr "È in corso un'altra lettura di questo cluster: riprovare più tardi."
+
+msgid "OpenCost sent an unexpected answer."
+msgstr "OpenCost ha inviato una risposta inattesa."
+
+msgid "Kubernetes cluster (OpenCost)"
+msgid_plural "Kubernetes clusters (OpenCost)"
+msgstr[0] "Cluster Kubernetes (OpenCost)"
+msgstr[1] "Cluster Kubernetes (OpenCost)"
+
+msgid "Its nodes are already in the imported costs: only split them"
+msgstr "I suoi nodi sono già nei costi importati: solo ripartirli"
+
+msgid "It is billed nowhere else: add its costs to the totals"
+msgstr "Non è fatturato altrove: aggiungere i suoi costi ai totali"
+
+msgid "Shown separately"
+msgstr "Mostrata a parte"
+
+msgid "Shared between the namespaces, in proportion to their cost"
+msgstr "Ripartita tra i namespace, in proporzione al loro costo"
+
+msgid "Not chosen yet"
+msgstr "Non ancora scelto"
+
+msgid "The entity cannot change once costs have been read: add another cluster instead."
+msgstr "L'entità non può cambiare dopo la lettura dei costi: aggiungere invece un altro cluster."
+
+msgid "Give the cluster a name."
+msgstr "Dare un nome al cluster."
+
+msgid "The address of OpenCost is https:// followed by its name or IP address, and an optional port, without path."
+msgstr "L'indirizzo di OpenCost è https:// seguito dal nome o dall'indirizzo IP e da una porta facoltativa, senza percorso."
+
+msgid "Give the currency of OpenCost as a three-letter code (EUR, USD...)."
+msgstr "Indicare la valuta di OpenCost con il codice di tre lettere (EUR, USD...)."
+
+msgid "The token is too long or contains spaces."
+msgstr "Il token è troppo lungo o contiene spazi."
+
+msgid "Not saved: the server address or the certificate check changed. Enter the token again, or delete it: a saved token is only used with the server it was entered for."
+msgstr "Non salvato: l'indirizzo del server o il controllo del certificato è cambiato. Inserire di nuovo il token o eliminarlo: un token salvato è usato solo con il server per cui è stato inserito."
+
+msgid "Write the provider, account, service or tag that pays for the nodes."
+msgstr "Scrivere il fornitore, l'account, il servizio o l'etichetta che paga i nodi."
+
+msgid "Write the tag as key=value."
+msgstr "Scrivere l'etichetta come chiave=valore."
+
+msgid "Reads the Kubernetes costs of the OpenCost clusters marked for it"
+msgstr "Legge i costi Kubernetes dei cluster OpenCost contrassegnati"
+
+#, php-format
+msgid "OpenCost read failed, the days already read are kept: %s"
+msgstr "Lettura di OpenCost non riuscita, i giorni già letti sono conservati: %s"
+
+#, php-format
+msgid "OpenCost read: %1$d days with costs, %2$d new cost lines."
+msgstr "OpenCost letto: %1$d giorni con costi, %2$d nuove righe di costo."
+
+#, php-format
+msgid "%d unreadable cost left out."
+msgid_plural "%d unreadable costs left out."
+msgstr[0] "%d costo illeggibile scartato."
+msgstr[1] "%d costi illeggibili scartati."
+
+msgid "Idle capacity"
+msgstr "Capacità inutilizzata"
+
+msgid "Volumes and load balancers without a pod"
+msgstr "Volumi e bilanciatori di carico senza pod"
+
+msgid "OpenCost (Kubernetes)"
+msgstr "OpenCost (Kubernetes)"
+
+msgid "Costs of a Kubernetes cluster per namespace and workload: they split the cost of the nodes already imported, or are added if the cluster is billed nowhere else."
+msgstr "Costi di un cluster Kubernetes per namespace e carico di lavoro: ripartiscono il costo dei nodi già importato, o si aggiungono se il cluster non è fatturato altrove."
+
+msgid "Add a Kubernetes cluster"
+msgstr "Aggiungere un cluster Kubernetes"
+
+msgid "Address of the OpenCost API"
+msgstr "Indirizzo dell'API di OpenCost"
+
+msgid "Costs that pay for the nodes"
+msgstr "Costi che pagano i nodi"
+
+msgid "Currency of OpenCost"
+msgstr "Valuta di OpenCost"
+
+msgid "Current month included. OpenCost only knows the days that Prometheus still keeps (15 by default)."
+msgstr "Mese corrente compreso. OpenCost conosce solo i giorni ancora conservati da Prometheus (15 per impostazione predefinita)."
+
+msgid "Delete the saved token"
+msgstr "Eliminare il token salvato"
+
+msgid "Delete this cluster and its split? The cost lines already created are kept."
+msgstr "Eliminare questo cluster e la sua ripartizione? Le righe di costo già create sono conservate."
+
+msgid "Effect on the totals"
+msgstr "Effetto sui totali"
+
+msgid "Exactly as written in the cost lines, or key=value for a tag (for example cluster=production)."
+msgstr "Esattamente come nelle righe di costo, o chiave=valore per un'etichetta (ad esempio cluster=production)."
+
+msgid "First choice only. The imported costs of the same entity to split between the namespaces. Without it, only the estimate of OpenCost is shown."
+msgstr "Solo per la prima scelta. I costi importati della stessa entità da ripartire tra i namespace. Senza questa scelta è mostrata solo la stima di OpenCost."
+
+msgid "How is this cluster billed?"
+msgstr "Come è fatturato questo cluster?"
+
+msgid "Kubernetes clusters (OpenCost)"
+msgstr "Cluster Kubernetes (OpenCost)"
+
+msgid "Months to read the first time"
+msgstr "Mesi da leggere la prima volta"
+
+msgid "Never count the same cost twice"
+msgstr "Non contare mai due volte lo stesso costo"
+
+msgid "Nodes come from AWS, Azure, OVHcloud, Sangfor or a cost file: keep the first choice, no total changes. With the second one, the costs are added once each month is over. You can change your mind: the months that are not closed are computed again."
+msgstr "I nodi provengono da AWS, Azure, OVHcloud, Sangfor o da un file di costi: mantenere la prima scelta, nessun totale cambia. Con la seconda, i costi si aggiungono al termine di ogni mese. È possibile cambiare idea: i mesi non chiusi sono ricalcolati."
+
+msgid "Off by default: the identity of the server is then no longer checked. Installing the authority of the certificate on the GLPI server is safer."
+msgstr "Disattivato per impostazione predefinita: l'identità del server non è più verificata. Installare l'autorità del certificato sul server GLPI è più sicuro."
+
+msgid "Only if your reverse proxy asks for a \"Bearer\" token. It is encrypted by GLPI and never shown again."
+msgstr "Solo se il proxy inverso richiede un token «Bearer». È cifrato da GLPI e mai più mostrato."
+
+msgid "OpenCost does not send it: give the one of its price settings (often USD)."
+msgstr "OpenCost non la invia: indicare quella delle sue impostazioni di prezzo (spesso USD)."
+
+msgid "OpenCost, a free tool installed in the cluster, computes what each namespace and workload costs. The plugin only reads it, once per finished day."
+msgstr "OpenCost, uno strumento gratuito installato nel cluster, calcola quanto costano ogni namespace e ogni carico di lavoro. Il plugin lo legge soltanto, una volta per giorno terminato."
+
+msgid "Reading"
+msgstr "Lettura"
+
+msgid "Recommended, so that no day is lost. Also enable the automatic action opencostallocation in Setup > Automatic actions."
+msgstr "Consigliata, per non perdere nessun giorno. Attivare anche l'azione automatica opencostallocation in Configurazione > Azioni automatiche."
+
+msgid "The entity that already receives the cost of the nodes. It cannot change after the first read."
+msgstr "L'entità che riceve già il costo dei nodi. Non può cambiare dopo la prima lettura."
+
+msgid "The only address called by the plugin. OpenCost has no HTTPS of its own: publish its API (port 9003) behind an ingress or a reverse proxy."
+msgstr "L'unico indirizzo chiamato dal plugin. OpenCost non ha un proprio HTTPS: pubblicare la sua API (porta 9003) dietro un ingress o un proxy inverso."
+
+msgid "Token (optional)"
+msgstr "Token (facoltativo)"
+
+msgid "What the cluster costs without being used by any workload."
+msgstr "Quanto costa il cluster senza essere usato da alcun carico di lavoro."
+
+msgid "Added to the totals"
+msgstr "Aggiunto ai totali"
+
+msgid "Estimate only"
+msgstr "Solo stima"
+
+msgid "Splits costs already imported"
+msgstr "Ripartisce costi già importati"
+
+msgid "No Kubernetes cluster yet."
+msgstr "Ancora nessun cluster Kubernetes."
+
+msgid "Read from OpenCost (Kubernetes)"
+msgstr "Leggere da OpenCost (Kubernetes)"
+
+msgid "Reads the finished days not read yet, per namespace and workload. A failed read keeps the days already read, and the next one continues from there."
+msgstr "Legge i giorni terminati non ancora letti, per namespace e carico di lavoro. Una lettura non riuscita conserva i giorni già letti e la successiva riprende da lì."
+
+msgid "Kubernetes: choose \"Tag\" with the key \"namespace\" to see the cost of the nodes split between the namespaces. Detail per workload:"
+msgstr "Kubernetes: scegliere «Etichetta» con la chiave «namespace» per vedere il costo dei nodi ripartito tra i namespace. Dettaglio per carico di lavoro:"
+
+#, php-format
+msgid "%1$s of %2$s days read"
+msgstr "%1$s giorni letti su %2$s"
+
+#, php-format
+msgid "%d workload"
+msgid_plural "%d workloads"
+msgstr[0] "%d carico di lavoro"
+msgstr[1] "%d carichi di lavoro"
+
+msgid "Application in GLPI"
+msgstr "Applicazione in GLPI"
+
+msgid "Check the split of the month, then link each namespace to its application. Nothing is linked without your click."
+msgstr "Verificare la ripartizione del mese, poi collegare ogni namespace alla sua applicazione. Nulla è collegato senza un clic."
+
+msgid "Cost according to OpenCost"
+msgstr "Costo secondo OpenCost"
+
+#, php-format
+msgid "Cost according to OpenCost: %s"
+msgstr "Costo secondo OpenCost: %s"
+
+#, php-format
+msgid "Idle capacity: %1$s (%2$s %%)"
+msgstr "Capacità inutilizzata: %1$s (%2$s %%)"
+
+#, php-format
+msgid "Link all the proposals (%d)"
+msgstr "Collegare tutte le proposte (%d)"
+
+msgid "Namespace"
+msgstr "Namespace"
+
+msgid "Namespaces and workloads"
+msgstr "Namespace e carichi di lavoro"
+
+msgid "No cost read yet."
+msgstr "Ancora nessun costo letto."
+
+#, php-format
+msgid "No imported cost matches \"%1$s: %2$s\" for this month: there is nothing to split yet."
+msgstr "Nessun costo importato corrisponde a «%1$s: %2$s» per questo mese: non c'è ancora nulla da ripartire."
+
+msgid "OpenCost gave no cost for this month."
+msgstr "OpenCost non ha fornito alcun costo per questo mese."
+
+msgid "Paid but used by no workload."
+msgstr "Pagato, ma non usato da alcun carico di lavoro."
+
+msgid "Pods without a controller"
+msgstr "Pod senza controller"
+
+msgid "See the split in the allocation"
+msgstr "Vedere la ripartizione per namespace"
+
+msgid "See which namespace and workload uses the money of a Kubernetes cluster, and what is paid without being used."
+msgstr "Vedere quale namespace e quale carico di lavoro usano il denaro di un cluster Kubernetes, e ciò che è pagato senza essere usato."
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "Share of the billed cost"
+msgstr "Quota del costo fatturato"
+
+#, php-format
+msgid "The costs already imported for \"%1$s: %2$s\" are split according to OpenCost. No total changes."
+msgstr "I costi già importati per «%1$s: %2$s» sono ripartiti secondo OpenCost. Nessun totale cambia."
+
+msgid "These figures are an estimate, added to no total. To split the real cost, an administrator chooses the costs that pay for the nodes in the settings."
+msgstr "Queste cifre sono una stima, non aggiunta ad alcun totale. Per ripartire il costo reale, un amministratore sceglie nelle impostazioni i costi che pagano i nodi."
+
+msgid "This cluster is billed nowhere else: the costs of this month are added to the totals of FinOps."
+msgstr "Questo cluster non è fatturato altrove: i costi di questo mese sono aggiunti ai totali di FinOps."
+
+msgid "This cluster is billed nowhere else: the costs of this month will be added to the totals once the month is over."
+msgstr "Questo cluster non è fatturato altrove: i costi di questo mese saranno aggiunti ai totali al termine del mese."
+
+msgid "Share of the Kubernetes cluster by month"
+msgstr "Quota del cluster Kubernetes per mese"
+
+msgid "These amounts are already counted with the nodes of the cluster: do not add them to the costs above."
+msgstr "Questi importi sono già contati con i nodi del cluster: non aggiungerli ai costi sopra."

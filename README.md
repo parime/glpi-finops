@@ -20,6 +20,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
   service, appels payants bornés), API Azure Cost Management (détail des coûts d'un abonnement, un
   rapport par mois terminé, principal de service en lecture seule), OVHcloud (factures et consommation Public Cloud) et Sangfor SCP
   (machines virtuelles chiffrées selon votre grille de prix).
+- **Kubernetes** : le coût d'un cluster par namespace et par charge de travail, lu dans OpenCost, avec la
+  capacité inutilisée à part. Il répartit le coût des nœuds déjà importé, sans jamais gonfler un total.
 - **Coûts par fournisseur et par mois**, une table par devise : le plugin n'additionne jamais deux
   devises.
 

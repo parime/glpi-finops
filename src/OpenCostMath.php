@@ -90,7 +90,8 @@ final class OpenCostMath
         foreach ($items as $item) {
             $key = $item['cluster'] . "\x1F" . $item['namespace'];
             $rows[$key] ??= [
-                'kind' => $item['kind'], 'cluster' => $item['cluster'], 'namespace' => $item['namespace'], 'cost' => 0.0,
+                'kind' => $item['kind'], 'cluster' => $item['cluster'], 'namespace' => $item['namespace'],
+                'cost' => 0.0,
             ];
             $rows[$key]['cost'] += $item['cost'];
         }

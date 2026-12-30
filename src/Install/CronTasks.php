@@ -68,18 +68,6 @@ final class CronTasks
                 'state'   => 0, // CronTask::STATE_DISABLE
             ],
         ],
-        // Coûts Kubernetes lus par OpenCost (issue #131), une fois par jour, désactivée : l'administrateur
-        // l'active et coche les clusters.
-        [
-            'itemtype'  => \GlpiPlugin\Finops\OpenCostCluster::class,
-            'name'      => 'opencostallocation',
-            'frequency' => 86400, // DAY_TIMESTAMP
-            'options'   => [
-                'comment' => 'Reads the Kubernetes costs of the OpenCost clusters marked for the scheduled read',
-                'mode'    => 1, // CronTask::MODE_INTERNAL
-                'state'   => 0, // CronTask::STATE_DISABLE
-            ],
-        ],
         // Alertes des budgets, une fois par jour.
         [
             'itemtype'  => \GlpiPlugin\Finops\CostBudget::class,
@@ -108,6 +96,18 @@ final class CronTasks
             'frequency' => 86400, // DAY_TIMESTAMP
             'options'   => [
                 'comment' => 'Sends the saved FinOps cost views to their recipients, each with their own rights',
+                'mode'    => 1, // CronTask::MODE_INTERNAL
+                'state'   => 0, // CronTask::STATE_DISABLE
+            ],
+        ],
+        // Coûts Kubernetes lus par OpenCost (issue #131), une fois par jour, désactivée : l'administrateur
+        // l'active et coche les clusters.
+        [
+            'itemtype'  => \GlpiPlugin\Finops\OpenCostCluster::class,
+            'name'      => 'opencostallocation',
+            'frequency' => 86400, // DAY_TIMESTAMP
+            'options'   => [
+                'comment' => 'Reads the Kubernetes costs of the OpenCost clusters marked for the scheduled read',
                 'mode'    => 1, // CronTask::MODE_INTERNAL
                 'state'   => 0, // CronTask::STATE_DISABLE
             ],

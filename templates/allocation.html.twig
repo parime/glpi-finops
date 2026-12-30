@@ -131,8 +131,8 @@
    {# Clusters Kubernetes lus par OpenCost (issue #131). #}
    {% if clusters|default([]) is not empty %}
       <div class="alert alert-info" role="status" style="max-width: 1100px;">
-         <i class="ti ti-topology-star-3 me-1"></i>{{ __('Kubernetes: choose "Tag" with the key "namespace" to see the cost of the nodes split between the namespaces. Detail per workload:', 'finops') }}
-         {% for cluster in clusters %}<a class="text-decoration-underline ms-1" href="{{ cluster_url }}?id={{ cluster.id }}">{{ cluster.name }}</a>{{ loop.last ? '' : ',' }}{% endfor %}
+         <div><i class="ti ti-topology-star-3 me-1"></i>{{ __('Kubernetes: choose "Tag" with the key "namespace" to see the cost of the nodes split between the namespaces. Detail per workload:', 'finops') }}
+         {% for cluster in clusters %}<a class="text-decoration-underline ms-1" href="{{ cluster_url }}?id={{ cluster.id }}">{{ cluster.name }}</a>{{ loop.last ? '' : ',' }}{% endfor %}</div>
       </div>
    {% endif %}
 

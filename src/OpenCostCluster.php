@@ -98,12 +98,18 @@ class OpenCostCluster extends RecordBase
     {
         return [
             'modes'      => [
-                OpenCostMath::MODE_SPLIT => __('Its nodes are already in the imported costs: only split them', 'finops'),
+                OpenCostMath::MODE_SPLIT => __(
+                    'Its nodes are already in the imported costs: only split them',
+                    'finops'
+                ),
                 OpenCostMath::MODE_COUNT => __('It is billed nowhere else: add its costs to the totals', 'finops'),
             ],
             'idle'       => [
                 OpenCostMath::IDLE_SEPARATE => __('Shown separately', 'finops'),
-                OpenCostMath::IDLE_SHARED   => __('Shared between the namespaces, in proportion to their cost', 'finops'),
+                OpenCostMath::IDLE_SHARED   => __(
+                    'Shared between the namespaces, in proportion to their cost',
+                    'finops'
+                ),
             ],
             'scopes'     => array_intersect_key(
                 [AllocationMath::SHARED_NONE => __('Not chosen yet', 'finops')] + ChargebackRule::sharedScopes(),
@@ -133,7 +139,7 @@ class OpenCostCluster extends RecordBase
     /**
      * Les réglages changés s'appliquent aux mois non clos ; leurs lignes de coût sont refaites.
      */
-    public function post_updateItem($history = true)
+    public function post_updateItem($history = true) // phpcs:ignore PSR1.Methods.CamelCapsMethodName
     {
         parent::post_updateItem($history);
         if (array_intersect(self::MONTH_SETTINGS, $this->updates) !== []) {
@@ -223,7 +229,9 @@ class OpenCostCluster extends RecordBase
         if ($creation || isset($input['currency'])) {
             $clean['currency'] = strtoupper(trim((string) ($input['currency'] ?? '')));
             if (preg_match('/^[A-Z]{3}$/', $clean['currency']) !== 1) {
-                return $this->refuse(__('Give the currency of OpenCost as a three-letter code (EUR, USD...).', 'finops'));
+                return $this->refuse(
+                    __('Give the currency of OpenCost as a three-letter code (EUR, USD...).', 'finops')
+                );
             }
         }
         $token = trim((string) ($input['token'] ?? ''));

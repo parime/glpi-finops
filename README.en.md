@@ -19,6 +19,8 @@ they pay for.
   calls kept within a limit), Azure Cost Management API (cost details of a subscription, one report
   per finished month, read-only service principal), OVHcloud (invoices and Public Cloud usage) and Sangfor SCP (virtual
   machines costed from a price grid you set).
+- **Kubernetes**: the cost of a cluster per namespace and workload, read from OpenCost, with idle capacity
+  shown apart. It splits the cost of the nodes already imported and never inflates a total.
 - **Costs by provider and by month**, one table per currency: the plugin never adds up two
   currencies.
 

@@ -19,6 +19,7 @@ Compatible with GLPI 11 and 12, PHP 8.2 and later.
 
 - Import of AWS Cost and Usage Reports, Azure Cost Management exports, FOCUS files and a generic CSV format: preview before writing, re-import without duplicates, import log.
 - Direct read-only connection to OVHcloud (invoices and Public Cloud usage) and to Sangfor SCP (virtual machines costed from a price grid you set).
+- Kubernetes: cost of a cluster per namespace and workload, read from OpenCost, with idle capacity shown apart. It splits the cost of the nodes already imported and never inflates a total.
 - Costs by provider and by month, one table per currency: two currencies are never added up.
 
 **Costs tied to your assets**
@@ -53,6 +54,7 @@ Compatible GLPI 11 et 12, PHP 8.2 et plus.
 
 - Import des rapports AWS Cost and Usage, des exports Azure Cost Management, des fichiers FOCUS et d’un format CSV générique : aperçu avant écriture, réimport sans doublon, journal des imports.
 - Connexion directe en lecture seule à OVHcloud (factures et consommation Public Cloud) et à Sangfor SCP (machines virtuelles chiffrées selon votre grille de prix).
+- Kubernetes : coût d’un cluster par namespace et par charge de travail, lu dans OpenCost, avec la capacité inutilisée à part. Il répartit le coût des nœuds déjà importé, sans jamais gonfler un total.
 - Coûts par fournisseur et par mois, une table par devise : deux devises ne sont jamais additionnées.
 
 **Des coûts reliés à vos actifs**
@@ -245,6 +247,7 @@ Lecture seule vers les fournisseurs, rien ne change tout seul dans GLPI, entité
             <tag>FOCUS</tag>
             <tag>OVHcloud</tag>
             <tag>Sangfor</tag>
+            <tag>Kubernetes</tag>
             <tag>tagging</tag>
             <tag>asset management</tag>
         </en>
@@ -262,6 +265,7 @@ Lecture seule vers les fournisseurs, rien ne change tout seul dans GLPI, entité
             <tag>FOCUS</tag>
             <tag>OVHcloud</tag>
             <tag>Sangfor</tag>
+            <tag>Kubernetes</tag>
             <tag>étiquetage</tag>
             <tag>gestion de parc</tag>
         </fr>
