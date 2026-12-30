@@ -181,6 +181,11 @@ final class CostViewTest extends TestCase
         $_SESSION['glpigroups'] = $groups;
     }
 
+    private function allowed(int $view, int $right): bool
+    {
+        return (new CostView())->can($view, $right);
+    }
+
     /**
      * @param array<string, mixed> $input
      */
@@ -433,17 +438,18 @@ final class CostViewTest extends TestCase
         $private = (int) $this->view()->getID();
         $shared = (int) $this->view(['groups_id' => $group])->getID();
         $reader = $this->user($this->reader, $this->child);
-        $can = static fn (int $id, int $right): bool => (new CostView())->can($id, $right);
         $listed = static fn (): array => array_column(CostView::listing(), 'id');
-        $this->assertTrue($can($private, READ) && $can($private, UPDATE) && $can($private, PURGE));
+        foreach ([READ, UPDATE, PURGE] as $right) {
+            $this->assertTrue($this->allowed($private, $right));
+        }
         $received = $this->view();
         $this->assertTrue(CostViewRecipients::add($received, User::class, $reader));
 
         $this->actAs($reader, READ, [$this->child]);
-        $this->assertFalse($can($private, READ));
-        $this->assertFalse($can($shared, READ));
-        $this->assertTrue($can((int) $received->getID(), READ));
-        $this->assertFalse($can((int) $received->getID(), UPDATE));
+        $this->assertFalse($this->allowed($private, READ));
+        $this->assertFalse($this->allowed($shared, READ));
+        $this->assertTrue($this->allowed((int) $received->getID(), READ));
+        $this->assertFalse($this->allowed((int) $received->getID(), UPDATE));
         $this->assertSame([(int) $received->getID()], $listed());
         // Seulement les coûts de son entité, à l'écran comme dans le fichier.
         $report = CostViewReport::build(
@@ -457,14 +463,15 @@ final class CostViewTest extends TestCase
         $this->assertStringNotContainsString('Compute', $csv);
 
         $this->actAs($reader, READ, [$this->child], [$group]);
-        $this->assertTrue($can($shared, READ));
-        $this->assertFalse($can($shared, UPDATE));
+        $this->assertTrue($this->allowed($shared, READ));
+        $this->assertFalse($this->allowed($shared, UPDATE));
         $this->actAs($reader, READ | UPDATE, [$this->parent, $this->child], [$group]);
-        $this->assertTrue($can($shared, UPDATE) && $can($shared, PURGE));
-        $this->assertFalse($can($private, UPDATE));
+        $this->assertTrue($this->allowed($shared, UPDATE));
+        $this->assertTrue($this->allowed($shared, PURGE));
+        $this->assertFalse($this->allowed($private, UPDATE));
 
         $this->actAs($reader, 0, [$this->child], [$group]);
-        $this->assertFalse($can($shared, READ));
+        $this->assertFalse($this->allowed($shared, READ));
         $this->assertSame([], CostViewAccess::forSession($received->fields));
     }
 

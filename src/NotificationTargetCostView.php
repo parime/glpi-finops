@@ -88,7 +88,9 @@ class NotificationTargetCostView extends NotificationTarget
      */
     public function addToRecipientsList(array $data)
     {
-        $recipient = (int) ($this->options['recipients_id'] ?? 0);
+        /** @var array<string, mixed> $options */
+        $options = $this->options;
+        $recipient = (int) ($options['recipients_id'] ?? 0);
         if ($recipient > 0 && (int) ($data['users_id'] ?? 0) === $recipient) {
             parent::addToRecipientsList($data);
         }
@@ -126,14 +128,16 @@ class NotificationTargetCostView extends NotificationTarget
         $this->data['##costview.more##'] = (string) max(0, count($report['rows']) - self::MAX_ROWS);
         $this->data['##costview.url##'] = (string) $CFG_GLPI['url_base']
             . Menu::url(Menu::TAB_VIEWS, ['id' => (int) $fields['id']], false);
-        $this->data['rows'] = [];
+        $rows = [];
         foreach (array_slice($report['rows'], 0, self::MAX_ROWS) as $row) {
-            $this->data['rows'][] = [
+            $rows[] = [
                 '##row.label##'    => $row['label'] === '' ? '-' : $row['label'],
                 '##row.amount##'   => CostViewReport::amount($row['amount']),
                 '##row.currency##' => $row['currency'],
             ];
         }
+        // Liste d'une boucle ##FOREACHrows## : le type déclaré par le cœur ne la prévoit pas.
+        $this->data['rows'] = $rows; // @phpstan-ignore assign.propertyType
 
         $this->getTags();
         foreach ($this->tag_descriptions[NotificationTarget::TAG_LANGUAGE] as $tag => $values) {
