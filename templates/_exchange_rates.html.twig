@@ -55,7 +55,7 @@
                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
                <h4 class="subheader">{{ __('Enter a rate', 'finops') }}</h4>
                <div class="row g-2 align-items-end">
-                  <div class="col-sm-4">
+                  <div class="col-sm-5">
                      <label class="form-label" for="finops-rate-month">{{ __('Month', 'finops') }}</label>
                      <input type="month" class="form-control" id="finops-rate-month" name="month" required
                         placeholder="YYYY-MM" value="{{ rates_month }}" />
@@ -66,7 +66,7 @@
                         maxlength="3" pattern="[A-Za-z]{3}" placeholder="USD"
                         value="{{ rates_missing|keys|first|default('') }}" />
                   </div>
-                  <div class="col-sm-5">
+                  <div class="col-sm-4">
                      <label class="form-label" for="finops-rate-value">
                         {{ __('Value of 1 unit, in %s', 'finops')|format(reference) }}
                      </label>
