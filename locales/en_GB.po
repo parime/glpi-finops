@@ -143,13 +143,6 @@ msgstr "What is expected:"
 msgid "What is this page for?"
 msgstr "What is this page for?"
 
-msgid ""
-"Google Cloud, Proxmox, Hyper-V and VMware are planned: see the roadmap "
-"issues of the project."
-msgstr ""
-"Google Cloud, Proxmox, Hyper-V and VMware are planned: see the roadmap "
-"issues of the project."
-
 msgid "All the settings of the FinOps plugin, and only here."
 msgstr "All the settings of the FinOps plugin, and only here."
 
@@ -7856,3 +7849,369 @@ msgstr "Nothing saved: choose a provider and a GLPI supplier of your entities."
 
 msgid "GLPI supplier"
 msgstr "GLPI supplier"
+
+msgid "Google Cloud connection saved."
+msgstr "Google Cloud connection saved."
+
+msgid "Google Cloud connection deleted; the costs already read are kept."
+msgstr "Google Cloud connection deleted; the costs already read are kept."
+
+msgid "Connection to Google Cloud works. %s"
+msgstr "Connection to Google Cloud works. %s"
+
+msgid "Connection to Google Cloud failed: %s"
+msgstr "Connection to Google Cloud failed: %s"
+
+msgid "Google Cloud estimate failed: %s"
+msgstr "Google Cloud estimate failed: %s"
+
+msgid ""
+"Estimate the volume first: a BigQuery query is billed by the volume it "
+"reads."
+msgstr ""
+"Estimate the volume first: a BigQuery query is billed by the volume it "
+"reads."
+
+msgid "Google Cloud read failed, the costs already read are kept: %s"
+msgstr "Google Cloud read failed, the costs already read are kept: %s"
+
+msgid "%d amount corrected."
+msgid_plural "%d amounts corrected."
+msgstr[0] "%d amount corrected."
+msgstr[1] "%d amounts corrected."
+
+msgid "Google Cloud cannot be reached (network, proxy or firewall)."
+msgstr "Google Cloud cannot be reached (network, proxy or firewall)."
+
+msgid "The service account key of this connection is missing or unreadable."
+msgstr "The service account key of this connection is missing or unreadable."
+
+msgid ""
+"Google refuses the service account key: it is deleted, disabled or expired, "
+"or the clock of the GLPI server is wrong."
+msgstr ""
+"Google refuses the service account key: it is deleted, disabled or expired, "
+"or the clock of the GLPI server is wrong."
+
+msgid ""
+"The service account lacks a right: BigQuery Data Viewer on the billing "
+"export dataset and BigQuery Job User on the project that runs the queries."
+msgstr ""
+"The service account lacks a right: BigQuery Data Viewer on the billing "
+"export dataset and BigQuery Job User on the project that runs the queries."
+
+msgid "Google finds no such project, dataset or table: check the table."
+msgstr "Google finds no such project, dataset or table: check the table."
+
+msgid "Billing is not enabled on the project that runs the queries."
+msgstr "Billing is not enabled on the project that runs the queries."
+
+msgid "The BigQuery quota of the project is used up: try again later."
+msgstr "The BigQuery quota of the project is used up: try again later."
+
+msgid "Google limits the number of calls: try again in a few minutes."
+msgstr "Google limits the number of calls: try again in a few minutes."
+
+msgid ""
+"The query would read more than the limit of this connection: it was not run "
+"and nothing is billed. Reduce the number of months or raise the limit."
+msgstr ""
+"The query would read more than the limit of this connection: it was not run "
+"and nothing is billed. Reduce the number of months or raise the limit."
+
+msgid ""
+"This table is not partitioned by arrival date (for example a view or a "
+"copy): each read would scan it entirely. Enter the table that Cloud Billing "
+"exports."
+msgstr ""
+"This table is not partitioned by arrival date (for example a view or a "
+"copy): each read would scan it entirely. Enter the table that Cloud Billing "
+"exports."
+
+msgid "The query is not finished yet: try again in a few minutes."
+msgstr "The query is not finished yet: try again in a few minutes."
+
+msgid ""
+"Too many cost lines to read at once: reduce the number of months, or use the"
+" standard export."
+msgstr ""
+"Too many cost lines to read at once: reduce the number of months, or use the"
+" standard export."
+
+msgid "Google refused the query: check the table."
+msgstr "Google refused the query: check the table."
+
+msgid "Google Cloud is unavailable: try again later."
+msgstr "Google Cloud is unavailable: try again later."
+
+msgid "Google Cloud sent an unexpected answer."
+msgstr "Google Cloud sent an unexpected answer."
+
+msgid "Google Cloud connection"
+msgid_plural "Google Cloud connections"
+msgstr[0] "Google Cloud connection"
+msgstr[1] "Google Cloud connections"
+
+msgid "Give the connection a name."
+msgstr "Give the connection a name."
+
+msgid ""
+"Enter the full name of the table that Cloud Billing exports: "
+"project.dataset.gcp_billing_export_v1_... (standard) or "
+"project.dataset.gcp_billing_export_resource_v1_... (detailed)."
+msgstr ""
+"Enter the full name of the table that Cloud Billing exports: "
+"project.dataset.gcp_billing_export_v1_... (standard) or "
+"project.dataset.gcp_billing_export_resource_v1_... (detailed)."
+
+msgid ""
+"A project ID has 6 to 30 characters: lowercase letters, digits and hyphens."
+msgstr ""
+"A project ID has 6 to 30 characters: lowercase letters, digits and hyphens."
+
+msgid ""
+"This is not a service account key: paste the whole content of the JSON file "
+"downloaded from Google Cloud."
+msgstr ""
+"This is not a service account key: paste the whole content of the JSON file "
+"downloaded from Google Cloud."
+
+msgid "The service account key is required."
+msgstr "The service account key is required."
+
+msgid ""
+"Not saved: the table or the project changed. Enter the service account key "
+"again."
+msgstr ""
+"Not saved: the table or the project changed. Enter the service account key "
+"again."
+
+msgid ""
+"A read would scan %1$s, more than the limit of %2$s: it will be refused."
+msgstr ""
+"A read would scan %1$s, more than the limit of %2$s: it will be refused."
+
+msgid "A read would scan %1$s (limit: %2$s). Nothing was read or billed."
+msgstr "A read would scan %1$s (limit: %2$s). Nothing was read or billed."
+
+msgid ""
+"Google Cloud read: %1$d new lines, %2$d already known, %3$d amounts "
+"corrected."
+msgstr ""
+"Google Cloud read: %1$d new lines, %2$d already known, %3$d amounts "
+"corrected."
+
+msgid "Volume billed by BigQuery: %s."
+msgstr "Volume billed by BigQuery: %s."
+
+msgid ""
+"%d line left out: its month is already imported from another source for the "
+"same project."
+msgid_plural ""
+"%d lines left out: their month is already imported from another source for "
+"the same project."
+msgstr[0] ""
+"%d line left out: its month is already imported from another source for the "
+"same project."
+msgstr[1] ""
+"%d lines left out: their month is already imported from another source for "
+"the same project."
+
+msgid ""
+"Daily costs, credits, taxes and adjustments per project, service and "
+"resource, read on request from the BigQuery billing export, within a volume "
+"limit."
+msgstr ""
+"Daily costs, credits, taxes and adjustments per project, service and "
+"resource, read on request from the BigQuery billing export, within a volume "
+"limit."
+
+msgid "Google Cloud billing export file"
+msgstr "Google Cloud billing export file"
+
+msgid ""
+"Result, in CSV, of the query shown on the import page, run in the BigQuery "
+"console on the standard or detailed billing export: costs, credits, taxes "
+"and adjustments."
+msgstr ""
+"Result, in CSV, of the query shown on the import page, run in the BigQuery "
+"console on the standard or detailed billing export: costs, credits, taxes "
+"and adjustments."
+
+msgid ""
+"A query that would read more is refused before it runs and is not billed."
+msgstr ""
+"A query that would read more is refused before it runs and is not billed."
+
+msgid "Add a Google Cloud connection"
+msgstr "Add a Google Cloud connection"
+
+msgid "BigQuery Data Viewer on the export dataset;"
+msgstr "BigQuery Data Viewer on the export dataset;"
+
+msgid "BigQuery Job User on the project that runs the queries."
+msgstr "BigQuery Job User on the project that runs the queries."
+
+msgid ""
+"Create a service account with only these two roles, then a JSON key for it:"
+msgstr ""
+"Create a service account with only these two roles, then a JSON key for it:"
+
+msgid "Delete this Google Cloud connection? The costs already read are kept."
+msgstr "Delete this Google Cloud connection? The costs already read are kept."
+
+msgid "Export table"
+msgstr "Export table"
+
+msgid "Full name, copied from the BigQuery console."
+msgstr "Full name, copied from the BigQuery console."
+
+msgid "Google Cloud connections (BigQuery)"
+msgstr "Google Cloud connections (BigQuery)"
+
+msgid ""
+"Google bills a query by the volume it reads. The volume is estimated first, "
+"for free."
+msgstr ""
+"Google bills a query by the volume it reads. The volume is estimated first, "
+"for free."
+
+msgid ""
+"In Google Cloud, turn on the standard or detailed billing export to "
+"BigQuery."
+msgstr ""
+"In Google Cloud, turn on the standard or detailed billing export to "
+"BigQuery."
+
+msgid "Invoice months: the current one and the previous ones."
+msgstr "Invoice months: the current one and the previous ones."
+
+msgid ""
+"It runs and pays for the queries. Empty: the one of the service account."
+msgstr ""
+"It runs and pays for the queries. Empty: the one of the service account."
+
+msgid "Query project"
+msgstr "Query project"
+
+msgid "Service account"
+msgstr "Service account"
+
+msgid "Service account key (JSON)"
+msgstr "Service account key (JSON)"
+
+msgid ""
+"The detailed export adds the cost of each resource and reads a larger "
+"volume."
+msgstr ""
+"The detailed export adds the cost of each resource and reads a larger "
+"volume."
+
+msgid ""
+"The plugin only reads. The key is encrypted by GLPI and never shown again."
+msgstr ""
+"The plugin only reads. The key is encrypted by GLPI and never shown again."
+
+msgid "Volume limit per read (GiB)"
+msgstr "Volume limit per read (GiB)"
+
+msgid "What does a read cost?"
+msgstr "What does a read cost?"
+
+msgid "Which rights?"
+msgstr "Which rights?"
+
+msgid ""
+"Google Cloud: run one of these queries in the BigQuery console, then save "
+"its result as CSV."
+msgstr ""
+"Google Cloud: run one of these queries in the BigQuery console, then save "
+"its result as CSV."
+
+msgid ""
+"Importing whole invoice months again corrects the amounts revised by Google."
+msgstr ""
+"Importing whole invoice months again corrects the amounts revised by Google."
+
+msgid "Query for the detailed export (cost of each resource)"
+msgstr "Query for the detailed export (cost of each resource)"
+
+msgid "Query for the standard export"
+msgstr "Query for the standard export"
+
+msgid "Replace the name of the table and, if needed, the two dates."
+msgstr "Replace the name of the table and, if needed, the two dates."
+
+msgid "A closed month never changes."
+msgstr "A closed month never changes."
+
+msgid "BigQuery bills each read by its volume: estimate it first, for free."
+msgstr "BigQuery bills each read by its volume: estimate it first, for free."
+
+msgid "Detailed export"
+msgstr "Detailed export"
+
+msgid "Estimate"
+msgstr "Estimate"
+
+msgid "Estimate: %s"
+msgstr "Estimate: %s"
+
+msgid "Last read: %s billed"
+msgstr "Last read: %s billed"
+
+msgid "Late lines correct the amounts already read, without duplicates."
+msgstr "Late lines correct the amounts already read, without duplicates."
+
+msgid "Limit: %s GiB"
+msgstr "Limit: %s GiB"
+
+msgid "Manage the Google Cloud connections"
+msgstr "Manage the Google Cloud connections"
+
+msgid "No Google Cloud connection yet."
+msgstr "No Google Cloud connection yet."
+
+msgid "Read from Google Cloud"
+msgstr "Read from Google Cloud"
+
+msgid ""
+"Reads whole invoice months in the BigQuery billing export, by day, project "
+"and service:"
+msgstr ""
+"Reads whole invoice months in the BigQuery billing export, by day, project "
+"and service:"
+
+msgid "Standard export"
+msgstr "Standard export"
+
+msgid "To be estimated"
+msgstr "To be estimated"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "costs, credits, taxes and adjustments."
+msgstr "costs, credits, taxes and adjustments."
+
+msgid ""
+"Proxmox, Hyper-V and VMware are planned: see the roadmap issues of the "
+"project."
+msgstr ""
+"Proxmox, Hyper-V and VMware are planned: see the roadmap issues of the "
+"project."
+
+msgid "Amounts to correct: %s"
+msgstr "Amounts to correct: %s"
+
+msgid "Corrections"
+msgstr "Corrections"
+
+msgid "Costs, credits and taxes, in the month of their invoice."
+msgstr "Costs, credits and taxes, in the month of their invoice."
+
+msgid "Google Cloud, detailed export"
+msgstr "Google Cloud, detailed export"
+
+msgid "Google Cloud, standard export"
+msgstr "Google Cloud, standard export"

@@ -443,9 +443,9 @@ final class DashboardCards
     }
 
     /**
-     * Comptes AWS, abonnements Azure, connexions Google Cloud, locataires Microsoft 365, comptes OVHcloud et Sangfor, clusters
-     * OpenCost des entités de la session dont la dernière lecture a échoué. Le lien vers leur réglage
-     * n'est donné qu'à qui peut les modifier.
+     * Comptes AWS, abonnements Azure, connexions Google Cloud, locataires Microsoft 365, comptes
+     * OVHcloud et Sangfor, clusters OpenCost des entités de la session dont la dernière lecture a
+     * échoué. Le lien vers leur réglage n'est donné qu'à qui peut les modifier.
      *
      * @param array<string, mixed> $params
      * @return array<string, mixed>

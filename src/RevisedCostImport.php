@@ -23,9 +23,9 @@ use GlpiPlugin\Finops\Import\CostImporter;
 
 /**
  * Fin commune d'une lecture par API dont les montants peuvent être révisés (IA générative, Scaleway,
- * Google Cloud) :
- * corrige les lignes déjà importées, importe les nouvelles et enregistre l'état du compte. Les mois
- * clos ne changent jamais. La classe qui l'utilise est un compte (entities_id, name, last_*).
+ * Google Cloud) : corrige les lignes déjà importées, importe les nouvelles et enregistre l'état du
+ * compte. Les mois clos ne changent jamais. La classe qui l'utilise est un compte (entities_id, name,
+ * last_*).
  */
 trait RevisedCostImport
 {

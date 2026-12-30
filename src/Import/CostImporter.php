@@ -40,9 +40,11 @@ final class CostImporter
      * écartées (skipped), ainsi que les montants nuls qui ne corrigent aucune ligne. Les autres formats ne
      * changent pas.
      *
-     * @template T of array{rows: list<array<string, string>>, format: string, variant: string, ...}
-     * @param T $parsed
-     * @return T&array{skipped: int}
+     * @param array{rows: list<array<string, string>>, errors: list<array{line: int, code: string}>,
+     *     rejected: int, fatal: ?string, missing: list<string>, format: string, variant: string} $parsed
+     * @return array{rows: list<array<string, string>>, errors: list<array{line: int, code: string}>,
+     *     rejected: int, fatal: ?string, missing: list<string>, format: string, variant: string,
+     *     skipped: int}
      */
     public function prepare(array $parsed, int $entity): array
     {
@@ -64,7 +66,8 @@ final class CostImporter
     /**
      * Importe un fichier lu par CsvCostParser. Celui de Google Cloud corrige aussi les montants révisés.
      *
-     * @param array{rows: list<array<string, string>>, rejected: int, format: string, variant: string, ...} $parsed
+     * @param array{rows: list<array<string, string>>, errors: list<array{line: int, code: string}>,
+     *     rejected: int, fatal: ?string, missing: list<string>, format: string, variant: string} $parsed
      * @return array{import: int, created: int, known: int, rejected: int, frozen: int, corrected: int, skipped: int}
      */
     public function importFile(array $parsed, int $entity, string $filename): array

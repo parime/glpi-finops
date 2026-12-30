@@ -34,6 +34,14 @@
    `Provider`), le compte `SubscriptionId`, la ressource `ResourceId`, les étiquettes `Tags` (objet
    JSON). Pour une période, importez l'export du coût réel **ou** celui du coût amorti, pas les
    deux : les engagements (réservations, plans d'économies) seraient comptés deux fois.
+
+   L'**export de facturation Google Cloud** vers BigQuery ne se télécharge pas directement en CSV, car il
+   contient des données imbriquées. La page d'import donne la requête à lancer dans la console BigQuery
+   (**Google Cloud : lancez l'une de ces requêtes**) : y mettre le nom de votre table, la lancer, puis
+   **Enregistrer les résultats** en CSV et déposer ce fichier. L'aperçu affiche le badge **Google Cloud,
+   export standard** (ou **détaillé**). Un nouveau fichier du même mois corrige les montants révisés
+   sans créer de doublon ; l'aperçu annonce ces corrections. Voir aussi « Lire les coûts Google Cloud
+   dans BigQuery ».
 2. **Gestion > FinOps > Import** : choisir l'entité, déposer le fichier, cliquer sur **Aperçu**.
    L'aperçu compte les lignes nouvelles, déjà importées et rejetées (avec le numéro de ligne et la
    raison) ; rien n'est encore écrit.

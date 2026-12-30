@@ -13,11 +13,12 @@ they pay for.
 
 **All your providers in one place**
 
-- **Imports** of AWS Cost and Usage Reports (CUR), Azure Cost Management exports, FOCUS files and a
-  generic CSV format: preview before writing, re-import without duplicates, import log.
+- **Imports** of AWS Cost and Usage Reports (CUR), Azure Cost Management exports, the Google
+  Cloud billing export, FOCUS files and a generic CSV format: preview before writing, re-import without duplicates, import log.
 - **Direct read-only connections**: AWS Cost Explorer (daily costs per account and service, paid
   calls kept within a limit), Azure Cost Management API (cost details of a subscription, one report
-  per finished month, read-only service principal), OVHcloud (invoices and Public Cloud usage),
+  per finished month, read-only service principal), Google Cloud (billing export read in
+  BigQuery, volume estimated then limited), OVHcloud (invoices and Public Cloud usage),
   Scaleway (monthly consumption per project and product category),
   generative AI (OpenAI and Anthropic costs per project, model and API key) and Sangfor SCP (virtual
   machines costed from a price grid you set).

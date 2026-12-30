@@ -275,7 +275,12 @@ class AwsAccount extends RecordBase
      */
     public static function withoutFileMonths(array $rows, int $entity): array
     {
-        return CostImporter::withoutOtherSources($rows, $entity, [AwsCostExplorerSource::KEY], CostExplorerReader::PROVIDER);
+        return CostImporter::withoutOtherSources(
+            $rows,
+            $entity,
+            [AwsCostExplorerSource::KEY],
+            CostExplorerReader::PROVIDER
+        );
     }
 
     /**

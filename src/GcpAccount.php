@@ -412,7 +412,8 @@ class GcpAccount extends RecordBase
         foreach ($iterator as $row) {
             $row['keys_set'] = (string) $row['service_key'] !== '';
             $row['entity'] = \Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']);
-            $row['detailed'] = BillingTable::parse((string) $row['billing_table'])?->detailed ?? false;
+            $table = BillingTable::parse((string) $row['billing_table']);
+            $row['detailed'] = $table !== null && $table->detailed;
             $row['estimated'] = $row['estimated_bytes'] !== null;
             $row['over'] = (int) $row['estimated_bytes'] > (int) $row['max_gib'] * self::GIB;
             $row['estimate'] = \Toolbox::getSize((int) $row['estimated_bytes']);

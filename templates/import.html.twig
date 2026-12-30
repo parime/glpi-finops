@@ -68,7 +68,7 @@
                {% if preview.revised > 0 %}
                   {% include '@finops/_badge.html.twig' with {
                      kind: 'info',
-                     label: __('%s amounts to correct', 'finops')|format(preview.revised),
+                     label: __('Amounts to correct: %s', 'finops')|format(preview.revised),
                   } %}
                {% endif %}
                {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s already imported', 'finops')|format(preview.known)} %}
