@@ -7411,3 +7411,6 @@ msgid "Nothing saved: choose a provider and a GLPI supplier of your entities."
 msgstr ""
 "Rien d'enregistré : choisissez un fournisseur de coûts et un fournisseur "
 "GLPI de vos entités."
+
+msgid "GLPI supplier"
+msgstr "Fournisseur GLPI"

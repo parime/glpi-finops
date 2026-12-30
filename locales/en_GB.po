@@ -7229,3 +7229,6 @@ msgstr "Suppliers updated."
 msgid "Nothing saved: choose a provider and a GLPI supplier of your entities."
 msgstr ""
 "Nothing saved: choose a provider and a GLPI supplier of your entities."
+
+msgid "GLPI supplier"
+msgstr "GLPI supplier"

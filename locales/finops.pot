@@ -8468,3 +8468,7 @@ msgstr ""
 #: front/dependency.php:39
 msgid "Nothing saved: choose a provider and a GLPI supplier of your entities."
 msgstr ""
+
+#: templates/dependency.html.twig
+msgid "GLPI supplier"
+msgstr ""

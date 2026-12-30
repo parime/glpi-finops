@@ -53,7 +53,7 @@
       <div class="col-auto">
          <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Filter', 'finops') }}</button>
       </div>
-      <div class="col-auto text-muted pb-2"><i class="ti ti-calendar-month me-1" aria-hidden="true"></i>{{ from }} <i class="ti ti-arrow-right" aria-hidden="true"></i> {{ to }}</div>
+      <div class="col-auto text-muted pb-2"><i class="ti ti-calendar me-1" aria-hidden="true"></i><bdi>{{ from }}</bdi> <i class="ti ti-arrow-right" aria-hidden="true"></i> <bdi>{{ to }}</bdi></div>
    </form>
 
    {% for table in tables %}
@@ -71,7 +71,7 @@
                      <th scope="col">{{ __('Provider', 'finops') }}</th>
                      <th scope="col">{{ __('Share', 'finops') }}</th>
                      <th scope="col" class="text-end">{{ __('Cost of the period', 'finops') }}</th>
-                     <th scope="col" class="text-end">{{ to }}</th>
+                     <th scope="col" class="text-end text-nowrap">{{ to }}</th>
                      <th scope="col">{{ __('GLPI suppliers', 'finops') }}</th>
                      {% if grc_processes %}<th scope="col">{{ __('Business processes', 'finops') }}</th>{% endif %}
                   </tr>
@@ -93,8 +93,8 @@
                               <div class="small mt-1">{{ row.share|number_format(1, '.', ' ') }} %</div>
                            {% endif %}
                         </td>
-                        <td class="text-end">{{ row.total|number_format(2, '.', ' ') }}</td>
-                        <td class="text-end">{{ row.last|number_format(2, '.', ' ') }}</td>
+                        <td class="text-end text-nowrap">{{ row.total|number_format(2, '.', ' ') }}</td>
+                        <td class="text-end text-nowrap">{{ row.last|number_format(2, '.', ' ') }}</td>
                         <td>
                            {% for supplier in suppliers[row.provider]|default([]) %}
                               {% set info = supplier_info[supplier.id]|default(null) %}
@@ -130,7 +130,7 @@
                <tfoot>
                   <tr class="fw-bold">
                      <td colspan="2">{{ __('Total', 'finops') }}</td>
-                     <td class="text-end">{{ table.total|number_format(2, '.', ' ') }} {{ table.currency }}</td>
+                     <td class="text-end text-nowrap">{{ table.total|number_format(2, '.', ' ') }} {{ table.currency }}</td>
                      <td colspan="{{ grc_processes ? 3 : 2 }}"></td>
                   </tr>
                </tfoot>
@@ -148,7 +148,7 @@
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
             <div class="row">
                {{ fields.dropdownArrayField('provider', providers|first, providers, __('Provider', 'finops')) }}
-               {{ fields.dropdownField('Supplier', 'suppliers_id', 0, _n('Supplier', 'Suppliers', 1), {
+               {{ fields.dropdownField('Supplier', 'suppliers_id', 0, __('GLPI supplier', 'finops'), {
                   'condition': {'glpi_suppliers.entities_id': entities},
                   'add_field_html': '<div class="form-hint">' ~ __('Suppliers of your entities. The link is visible to everyone who can read the supplier.', 'finops')|e ~ '</div>',
                }) }}
@@ -188,7 +188,7 @@
                               {% endfor %}
                            </td>
                            <td class="text-end">{{ process.assets }}</td>
-                           <td class="text-end">
+                           <td class="text-end text-nowrap">
                               {% for currency, cost in process.costs %}<div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>{% else %}-{% endfor %}
                            </td>
                         </tr>
