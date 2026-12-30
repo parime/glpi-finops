@@ -19,56 +19,15 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops;
 
-use GlpiPlugin\Finops\Import\CsvCostParser;
-use Session;
-
 /**
  * Réglages communs des comptes lus mois par mois par une API de coûts (AWS Cost Explorer, Azure
  * Cost Management) : période lue, plafond d'appels par lecture et tâche planifiée facultative.
  * La classe qui l'utilise définit MIN_MONTHS, MAX_MONTHS, MIN_CALLS, MAX_CALLS, DEFAULT_CALLS,
- * RIGHTNAME, validate() et refuse().
+ * RIGHTNAME et validate().
  */
 trait MonthlyApiSettings
 {
-    use ConfigManagedRights;
-
-    /** Lancer une lecture : droit d'import du plugin. */
-    public static function canLaunchRead(): bool
-    {
-        return (bool) Session::haveRight(self::RIGHTNAME, CREATE);
-    }
-
-    public function prepareInputForAdd($input)
-    {
-        $input = $this->validate($input, true);
-
-        return $input === false ? false : $input;
-    }
-
-    /**
-     * Identifiant, entité et nom, contrôlés à la création ou quand ils sont envoyés.
-     *
-     * @param array<string, mixed> $input
-     * @return array<string, mixed>|false
-     */
-    private function validateIdentity(array $input, bool $creation, string $nameRequired): array|false
-    {
-        $clean = [];
-        if (isset($input['id'])) {
-            $clean['id'] = (int) $input['id'];
-        }
-        if ($creation || isset($input['entities_id'])) {
-            $clean['entities_id'] = (int) ($input['entities_id'] ?? 0);
-        }
-        if ($creation || isset($input['name'])) {
-            $clean['name'] = CsvCostParser::clean((string) ($input['name'] ?? ''));
-            if ($clean['name'] === '') {
-                return $this->refuse($nameRequired);
-            }
-        }
-
-        return $clean;
-    }
+    use ApiAccountInput;
 
     /**
      * Période, plafond d'appels et tâche planifiée, ramenés dans leurs bornes.

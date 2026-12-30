@@ -83,6 +83,7 @@ function plugin_init_finops(): void
     $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['finops'] = array_merge(
         \GlpiPlugin\Finops\AwsAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\AzureSubscription::SECURED_FIELDS,
+        \GlpiPlugin\Finops\M365Tenant::SECURED_FIELDS,
         \GlpiPlugin\Finops\OvhAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\SangforAccount::SECURED_FIELDS
     );

@@ -100,6 +100,18 @@ final class CronTasks
                 'state'   => 0, // CronTask::STATE_DISABLE
             ],
         ],
+        // Licences Microsoft 365 (issue #172), une fois par jour, désactivée : l'administrateur l'active et
+        // coche les locataires.
+        [
+            'itemtype'  => \GlpiPlugin\Finops\M365Tenant::class,
+            'name'      => 'm365licenses',
+            'frequency' => 86400, // DAY_TIMESTAMP
+            'options'   => [
+                'comment' => 'Reads the Microsoft 365 licenses of the tenants marked for the scheduled read',
+                'mode'    => 1, // CronTask::MODE_INTERNAL
+                'state'   => 0, // CronTask::STATE_DISABLE
+            ],
+        ],
         // Recommandations d'économies d'AWS Cost Optimization Hub et d'Azure Advisor (issue #132),
         // une fois par jour, désactivée : l'administrateur l'active et coche les comptes.
         [

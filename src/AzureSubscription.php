@@ -32,7 +32,6 @@ use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Install\AzureTables;
 use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Source\AzureCostApiSource;
-use Session;
 
 /**
  * Abonnement Azure lu par l'API Cost Details d'Azure Cost Management (issue #4, seconde phase),
@@ -48,6 +47,7 @@ use Session;
  */
 class AzureSubscription extends RecordBase
 {
+    use EntraPrincipalInput;
     use MonthlyApiSettings;
 
     public const RIGHTNAME = Menu::RIGHTNAME;
@@ -140,33 +140,16 @@ class AzureSubscription extends RecordBase
         if ($clean === false) {
             return false;
         }
-        $identifiers = [
-            'tenant_id'       => [
-                CostDetailsClient::TENANT_PATTERN,
-                __('The tenant ID is a GUID or a domain name, for example contoso.onmicrosoft.com.', 'finops'),
-            ],
-            'client_id'       => [
-                CostDetailsClient::GUID_PATTERN,
-                __(
-                    'The application (client) ID is a GUID, for example 00000000-0000-0000-0000-000000000000.',
-                    'finops'
-                ),
-            ],
+        $principal = $this->validatePrincipal($input, $creation, [
             'subscription_id' => [
                 CostDetailsClient::GUID_PATTERN,
                 __('The subscription ID is a GUID, for example 00000000-0000-0000-0000-000000000000.', 'finops'),
             ],
-        ];
-        foreach ($identifiers as $field => [$pattern, $message]) {
-            if (!$creation && !isset($input[$field])) {
-                continue;
-            }
-            $value = strtolower(trim((string) ($input[$field] ?? '')));
-            if (preg_match($pattern, $value) !== 1) {
-                return $this->refuse($message);
-            }
-            $clean[$field] = $value;
+        ]);
+        if ($principal === false) {
+            return false;
         }
+        $clean += $principal;
         if ($creation || isset($input['metric'])) {
             $metric = (string) ($input['metric'] ?? CostDetailsClient::METRIC_ACTUAL);
             $clean['metric'] = in_array($metric, CostDetailsClient::METRICS, true)
@@ -174,25 +157,8 @@ class AzureSubscription extends RecordBase
                 : CostDetailsClient::METRIC_ACTUAL;
         }
         $clean += self::readSettings($input, $creation);
-        $secret = trim((string) ($input['client_secret'] ?? ''));
-        if ($secret === '') {
-            if ($creation) {
-                return $this->refuse(__('The client secret is required.', 'finops'));
-            }
-        } elseif (preg_match(CostDetailsClient::SECRET_PATTERN, $secret) !== 1) {
-            return $this->refuse(__('A client secret has at least 8 characters, without spaces.', 'finops'));
-        } else {
-            $clean['client_secret'] = (new GLPIKey())->encrypt($secret);
-        }
 
         return $clean;
-    }
-
-    private function refuse(string $message): false
-    {
-        Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
-
-        return false;
     }
 
     /**

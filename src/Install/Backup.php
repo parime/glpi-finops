@@ -52,7 +52,7 @@ use ProfileRight;
  * marketplace comme code d'installation).
  *
  * Repris du modèle parime/glpi-plugin-template (#37, #46) ; seules les déclarations ci-dessous sont
- * propres à FinOps. Toutes les colonnes dont le nom évoque un secret (clés AWS, secret Azure, clés
+ * propres à FinOps. Toutes les colonnes dont le nom évoque un secret (clés AWS, secrets Azure et Microsoft 365, clés
  * OVHcloud, mot de passe Sangfor) sont chiffrées et déclarées dans secured_fields (setup.php) :
  * elles sont copiées chiffrées, et NOT_SECRET_COLUMNS reste vide.
  */
@@ -78,6 +78,8 @@ final class Backup
         CostViewTables::VIEWS,
         CostViewTables::RECIPIENTS,
         CostViewTables::SENDINGS,
+        M365Tables::TENANTS,
+        M365Tables::LICENSES,
         OvhTables::ACCOUNTS,
         RecommendationTables::RECOMMENDATIONS,
         SangforTables::ACCOUNTS,

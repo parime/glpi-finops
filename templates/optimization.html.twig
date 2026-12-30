@@ -50,6 +50,21 @@
       <a href="{{ recommendations_url }}" class="btn btn-sm btn-primary ms-2"><i class="ti ti-arrow-right me-1"></i>{{ __('Provider recommendations', 'finops') }}</a>
    </div>
 
+   {# Licences Microsoft 365 payées sans être utilisées (issue #172) : montant à part, jamais ajouté aux
+      constats ci-dessous. #}
+   <div class="alert alert-info d-flex align-items-center" style="max-width: 1100px;">
+      <i class="ti ti-license me-2 fs-2" aria-hidden="true"></i>
+      <div class="flex-fill">
+         {% if m365_savings is empty %}
+            {{ __('Microsoft 365 licenses: find those paid for and not used.', 'finops') }}
+         {% else %}
+            {{ __('Microsoft 365 licenses paid for and not used, estimated monthly saving:', 'finops') }}
+            <strong>{% for currency, amount in m365_savings %}{{ ui.money(amount, currency) }}{{ loop.last ? '' : ' + ' }}{% endfor %}</strong>
+         {% endif %}
+      </div>
+      <a href="{{ m365_url }}" class="btn btn-sm btn-primary ms-2"><i class="ti ti-arrow-right me-1"></i>{{ __('Microsoft 365 licenses', 'finops') }}</a>
+   </div>
+
    {# Chiffres clés. #}
    <div class="row row-cards mb-3">
       <div class="col-sm-6 col-lg-3">

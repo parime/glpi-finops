@@ -64,6 +64,9 @@ final class FakeAzureCostManagement implements AzureTransport
     /** @var list<array{method: string, url: string, headers: array<string, string>, body: string}> */
     public array $requests = [];
 
+    /** Portée exigée : Azure Resource Manager, ou Microsoft Graph (FakeGraph). */
+    public string $scope = 'https://management.azure.com//.default';
+
     /** Suivis répondus 202 avant que le rapport soit prêt. */
     public int $pollsBeforeReady = 1;
 
@@ -138,7 +141,7 @@ final class FakeAzureCostManagement implements AzureTransport
         }
         if (
             ($form['grant_type'] ?? '') !== 'client_credentials'
-            || ($form['scope'] ?? '') !== 'https://management.azure.com//.default'
+            || ($form['scope'] ?? '') !== $this->scope
         ) {
             return self::tokenError('invalid_scope', 70011);
         }
