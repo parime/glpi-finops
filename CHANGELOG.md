@@ -8,6 +8,16 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.18.1] - 2026-12-30
+
+### Changed
+
+- Relevé des forfaits de temps et son export CSV : affichage des tickets aligné sur les droits de GLPI.
+
+- Sources de coûts : le secret enregistré reste lié à son serveur ; le saisir de nouveau quand l'adresse
+  de Sangfor SCP, la vérification de son certificat ou la région de l'API OVHcloud change. Les sources
+  existantes continuent sans nouvelle saisie.
+
 ## [0.18.0] - 2026-12-30
 
 - Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
