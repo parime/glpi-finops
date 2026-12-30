@@ -23,8 +23,8 @@ use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Install\VirtualTables;
 use GlpiPlugin\Finops\Tests\Fake\FakeVsphere;
-use GlpiPlugin\Finops\Virtual\VmCsv;
 use GlpiPlugin\Finops\VirtPlatform;
+use GlpiPlugin\Finops\Virtual\VmCsv;
 use PHPUnit\Framework\TestCase;
 
 /** Plateformes lues par un fichier CSV (issue #10) : Hyper-V, un fichier par hôte ; vSphere, API ou fichier. */
