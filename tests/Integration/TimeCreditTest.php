@@ -369,6 +369,48 @@ final class TimeCreditTest extends TestCase
         $this->assertStringContainsString('1,50', $csv);
     }
 
+    public function testTicketsOfTheStatementFollowTheTicketRight(): void
+    {
+        global $DB;
+
+        $id = $this->credit(['rounding' => 0]);
+        $mine = $this->ticket();
+        $other = $this->ticket();
+        $this->task($mine, 60, '2027-02-01 09:00:00');
+        $this->task($other, 30, '2027-02-01 11:00:00');
+        $DB->update(Ticket::getTable(), ['users_id_recipient' => 0, 'name' => 'Autre demande'], ['id' => $other]);
+        $DB->update(
+            Ticket::getTable(),
+            ['users_id_recipient' => Session::getLoginUserID(), 'name' => 'Ma demande'],
+            ['id' => $mine]
+        );
+        $credit = TimeCredit::present($this->row($id), '2027-02-02');
+        $tasks = TimeCreditMonitor::tasks($this->row($id));
+
+        $this->assertSame([], TimeCredit::presentTasks([]));
+        $all = TimeCredit::presentTasks($tasks);
+        $this->assertSame(['Ma demande', 'Autre demande'], array_column($all, 'ticket'));
+        $this->assertSame(Ticket::getFormURLWithID($other), $all[1]['ticket_url']);
+
+        $profile = $_SESSION['glpiactiveprofile'];
+        $_SESSION['glpiactiveprofile'] = ['ticket' => Ticket::READMY, 'ticketvalidation' => 0] + $profile;
+        try {
+            $own = TimeCredit::presentTasks($tasks);
+            $csv = TimeCredit::csv($credit, $own);
+            $_SESSION['glpiactiveprofile']['ticket'] = 0;
+            $none = TimeCredit::presentTasks($tasks);
+        } finally {
+            $_SESSION['glpiactiveprofile'] = $profile;
+        }
+        $this->assertSame(['Ma demande', '#' . $other], array_column($own, 'ticket'));
+        $this->assertSame([Ticket::getFormURLWithID($mine), ''], array_column($own, 'ticket_url'));
+        $this->assertStringContainsString('Ma demande', $csv);
+        $this->assertStringNotContainsString('Autre demande', $csv);
+        $this->assertSame(['', ''], array_column($none, 'ticket_url'));
+        // Les durées restent celles de toutes les tâches du forfait.
+        $this->assertSame(array_column($all, 'counted'), array_column($own, 'counted'));
+    }
+
     public function testLinkedItemsFollowTheirReadRight(): void
     {
         $row = $this->row($this->credit(['users_id' => Session::getLoginUserID()]));
