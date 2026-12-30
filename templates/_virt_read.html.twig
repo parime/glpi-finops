@@ -54,7 +54,7 @@
                         <td>{{ platform.entity }}</td>
                         <td>
                            {% if platform.last_success %}
-                              <a href="{{ virt_url }}?id={{ platform.id }}"><i class="ti ti-list-details me-1"></i>{{ __('%s machines: see the inventory', 'finops')|format(platform.vm_count) }}</a>
+                              <a class="text-decoration-underline" href="{{ virt_url }}?id={{ platform.id }}"><i class="ti ti-list-details me-1"></i>{{ __('%s machines: see the inventory', 'finops')|format(platform.vm_count) }}</a>
                            {% else %}
                               <span class="text-muted">{{ __('Not read yet', 'finops') }}</span>
                            {% endif %}
@@ -100,7 +100,7 @@
             {% endif %}
          {% endfor %}
          {% if virt_config %}
-            <p class="small mt-2 mb-0"><a href="{{ virt_config }}"><i class="ti ti-settings me-1"></i>{{ __('Manage the virtualization platforms and their prices', 'finops') }}</a></p>
+            <p class="small mt-2 mb-0"><a class="text-decoration-underline" href="{{ virt_config }}"><i class="ti ti-settings me-1"></i>{{ __('Manage the virtualization platforms and their prices', 'finops') }}</a></p>
          {% endif %}
       {% endif %}
    </div>
