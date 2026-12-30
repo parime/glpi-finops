@@ -1,0 +1,266 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Licences Microsoft 365 (issue #172), Gestion > FinOps > Optimisation : chiffres clés, locataires lus,
+   produits avec leurs unités, leur prix et le coût des licences payées sans être utilisées, ticket de
+   revue proposé. Aucune licence n'est retirée ; aucun montant n'entre dans les totaux de coûts. #}
+{% import _self as ui %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+{% macro money(amount, currency) %}{{ amount|number_format(2, '.', ' ') }} {{ currency }}{% endmacro %}
+
+{# Nombre lu, ou « Non vérifié » : un nombre inconnu n'est jamais affiché comme zéro. #}
+{% macro units(value) %}
+   {% if value is null %}
+      {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Not verified', 'finops')} %}
+   {% else %}
+      {{ value }}
+   {% endif %}
+{% endmacro %}
+
+{# Coût d'un constat et son suivi : ticket ouvert, ticket proposé, décision déjà prise. #}
+{% macro finding(row, cost, reco, states, reco_url, can_ticket) %}
+   {% if cost is not null %}<div class="fw-bold text-nowrap">{{ _self.money(cost, row.currency) }}</div>{% endif %}
+   {% if reco %}
+      {% if reco.ticket and reco.ticket.url %}
+         <a href="{{ reco.ticket.url }}" class="btn btn-sm btn-outline-warning mt-1"><i class="ti ti-ticket me-1"></i>{{ __('Open the ticket #%d', 'finops')|format(reco.ticket.id) }}</a>
+      {% elseif reco.ticket %}
+         <span class="small"><i class="ti ti-ticket me-1"></i>#{{ reco.ticket.id }}</span>
+      {% elseif reco.state in ['review', 'accepted'] and can_ticket %}
+         <form method="post" action="{{ reco_url }}" class="mt-1" onsubmit="return confirm('{{ __('Create a ticket prefilled with this recommendation and its estimated saving?', 'finops')|e('js') }}');">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+            <input type="hidden" name="id" value="{{ reco.id }}" />
+            <button type="submit" name="create_ticket" value="1" class="btn btn-sm btn-warning"><i class="ti ti-ticket me-1"></i>{{ __('Create a ticket', 'finops') }}</button>
+         </form>
+      {% endif %}
+      {% if reco.state != 'review' %}
+         <div class="mt-1">{% include '@finops/_badge.html.twig' with {kind: states[reco.state].kind, label: states[reco.state].label} %}</div>
+      {% endif %}
+   {% endif %}
+{% endmacro %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'm365',
+      purpose: __('The Microsoft 365 licenses you pay for, compared with those really used: licenses assigned to nobody and, if you allow it, licenses still assigned to disabled accounts.', 'finops'),
+      expected: __('Read the licenses, give the price of each product, then create the proposed ticket to review what is not used. The plugin never removes a license: your team decides and acts in Microsoft 365.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   <p class="mb-3">
+      <a href="{{ optimization_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-arrow-left me-1"></i>{{ __('Back to the under-used resources', 'finops') }}</a>
+      <a href="{{ reco_url }}?provider=microsoft365" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-pig-money me-1"></i>{{ __('Follow the decisions', 'finops') }}</a>
+   </p>
+
+   <div class="alert alert-info" style="max-width: 1100px;">
+      <i class="ti ti-shield-check me-1" aria-hidden="true"></i>{{ __('These amounts are not added to the cost totals of FinOps: your Microsoft invoice may already be in the imported costs, and the same license would be counted twice.', 'finops') }}
+   </div>
+
+   {% if tenants is empty %}
+      <div class="alert alert-warning d-block" style="max-width: 1100px;">
+         <h4 class="alert-title"><i class="ti ti-plug-connected me-1"></i>{{ __('No Microsoft 365 tenant yet', 'finops') }}</h4>
+         {% if config_url %}
+            {{ __('Add your tenant in the plugin configuration, then come back here to read its licenses.', 'finops') }}
+            <a href="{{ config_url }}" class="text-decoration-underline">{{ __('Open the cost sources', 'finops') }}</a>
+         {% else %}
+            {{ __('Ask a GLPI administrator to add your tenant in the plugin configuration, tab "Cost sources".', 'finops') }}
+         {% endif %}
+      </div>
+   {% else %}
+      <div class="row row-cards mb-3">
+         {% set unverified = __('Not verified', 'finops') %}
+         {% for card in [
+            {icon: 'ti-shopping-cart', color: 'bg-blue-lt', value: rows is empty ? unverified : summary.enabled, label: __('Licenses bought', 'finops')},
+            {icon: 'ti-user-question', color: 'bg-orange-lt', value: rows is empty ? unverified : summary.unassigned, label: __('Assigned to nobody', 'finops')},
+            {icon: 'ti-user-off', color: 'bg-orange-lt', value: summary.disabled ?? unverified, label: summary.partial and summary.disabled is not null ? __('On disabled accounts (partly verified)', 'finops') : __('On disabled accounts', 'finops')},
+         ] %}
+            <div class="col-sm-6 col-lg-3">
+               <div class="card card-sm">
+                  <div class="card-body d-flex align-items-center">
+                     <span class="{{ card.color }} avatar me-3"><i class="ti {{ card.icon }}"></i></span>
+                     <div><div class="fw-bold">{{ card.value }}</div><div class="text-muted small">{{ card.label }}</div></div>
+                  </div>
+               </div>
+            </div>
+         {% endfor %}
+         <div class="col-sm-6 col-lg-3">
+            <div class="card card-sm">
+               <div class="card-body d-flex align-items-center">
+                  <span class="bg-green-lt avatar me-3"><i class="ti ti-pig-money"></i></span>
+                  <div>
+                     <div class="fw-bold">{% for currency, amount in summary.savings %}<div>{{ ui.money(amount, currency) }}</div>{% else %}{{ __('Price to give', 'finops') }}{% endfor %}</div>
+                     <div class="text-muted small">{{ __('Estimated monthly saving', 'finops') }}</div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <div class="card mb-3" style="max-width: 1100px;">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-plug-connected me-2"></i>{{ __('Microsoft 365 tenants', 'finops') }}</h3>
+            {% if config_url %}
+               <div class="card-actions"><a href="{{ config_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-adjustments me-1"></i>{{ __('Cost sources', 'finops') }}</a></div>
+            {% endif %}
+         </div>
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <tbody>
+                  {% for tenant in tenants %}
+                     <tr>
+                        <td><strong>{{ tenant.name }}</strong><div class="small text-muted">{{ tenant.entity }}</div></td>
+                        <td>
+                           {% if tenant.last_read == '' %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Never read', 'finops')} %}
+                           {% elseif tenant.status == 'error' %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'danger', label: __('Failed', 'finops')} %}
+                              <div class="small text-danger mt-1">{{ tenant.failure }}</div>
+                              {% if tenant.last_success %}<div class="small text-muted">{{ __('The figures below date from %s.', 'finops')|format(tenant.last_success|formatted_datetime) }}</div>{% endif %}
+                           {% else %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Read on %s', 'finops')|format(tenant.last_read|formatted_datetime)} %}
+                           {% endif %}
+                           {% if tenant.disabled_failure and tenant.status != 'error' %}<div class="small text-warning-emphasis mt-1"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ tenant.disabled_failure }}</div>{% endif %}
+                           {% if not tenant.read_disabled %}<div class="small text-muted mt-1">{{ __('Disabled accounts: optional reading turned off in the configuration.', 'finops') }}</div>{% endif %}
+                        </td>
+                        <td class="text-end">
+                           {% if can_read and tenant.keys_set %}
+                              <form method="post" action="{{ page_url }}" class="d-inline">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                                 <input type="hidden" name="id" value="{{ tenant.id }}" />
+                                 <button type="submit" name="read" value="1" class="btn btn-sm btn-outline-primary text-nowrap"><i class="ti ti-refresh me-1"></i>{{ __('Read the licenses', 'finops') }}</button>
+                              </form>
+                           {% endif %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </div>
+   {% endif %}
+
+   {% if edited %}
+      <div class="card mb-3 border-primary" style="max-width: 1100px;" id="finops-m365-price">
+         <div class="card-header"><h3 class="card-title"><i class="ti ti-tag me-2"></i>{{ __('Price of %s', 'finops')|format(edited.name) }}</h3></div>
+         <form method="post" action="{{ page_url }}">
+            <div class="card-body">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+               <input type="hidden" name="id" value="{{ edited.id }}" />
+               {{ fields.dropdownArrayField('price_mode', edited.price_mode, {
+                  'manual': __('Enter the price of one license', 'finops'),
+                  'contract': __('Take it from a GLPI contract', 'finops'),
+               }, __('Where the price comes from', 'finops'), {
+                  'add_field_html': '<div class="form-hint">' ~ __('From a contract: its cost lines in progress, brought to one month and divided by the licenses bought. The contract must cover this product only.', 'finops')|e ~ '</div>',
+               }) }}
+               {{ fields.textField('unit_price', edited.unit_price, __('Price of one license', 'finops'), {
+                  'add_field_html': '<div class="form-hint">' ~ __('As on your invoice, for example 12.50. Write 0 for a free product. Ignored when the price comes from a contract.', 'finops')|e ~ '</div>',
+               }) }}
+               {{ fields.dropdownArrayField('price_period', edited.price_period, {
+                  'month': __('Per month', 'finops'),
+                  'year': __('Per year', 'finops'),
+               }, __('This price is', 'finops')) }}
+               {{ fields.textField('currency', edited.currency, __('Currency', 'finops'), {'maxlength': 3, 'required': true}) }}
+               {# Tous les contrats de l'entité : GLPI cache sinon ceux sans date ni durée. Les dates qui comptent
+                  ici sont celles des lignes de coût, contrôlées à l'enregistrement. #}
+               {{ fields.dropdownField('Contract', 'contracts_id', edited.contracts_id, _n('Contract', 'Contracts', 1), {
+                  'entity': edited.entities_id,
+                  'expired': true,
+                  'nochecklimit': true,
+               }) }}
+            </div>
+            <div class="card-footer">
+               <button type="submit" name="save_price" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+               <a href="{{ page_url }}" class="btn btn-ghost-secondary">{{ __('Cancel') }}</a>
+            </div>
+         </form>
+      </div>
+   {% endif %}
+
+   {% if rows is not empty %}
+      {% if summary.no_price > 0 %}
+         <div class="alert alert-warning" style="max-width: 1100px;"><i class="ti ti-tag me-1" aria-hidden="true"></i>{{ _n('%d product with unused licenses has no price: its saving is not counted.', '%d products with unused licenses have no price: their saving is not counted.', summary.no_price, 'finops')|format(summary.no_price) }}</div>
+      {% endif %}
+      <div class="card">
+         <div class="card-header"><h3 class="card-title"><i class="ti ti-license me-2"></i>{{ __('Licenses by product', 'finops') }}</h3></div>
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Product', 'finops') }}</th>
+                     <th class="text-end">{{ __('Bought', 'finops') }}</th>
+                     <th class="text-end">{{ __('Assigned', 'finops') }}</th>
+                     <th class="text-end">{{ __('Licenses available', 'finops') }}</th>
+                     <th class="text-end">{{ __('Suspended', 'finops') }}</th>
+                     <th>{{ __('Monthly price of one license', 'finops') }}</th>
+                     <th>{{ __('Assigned to nobody, per month', 'finops') }}</th>
+                     <th>{{ __('On disabled accounts, per month', 'finops') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in rows %}
+                     {% set followed = recommendations[row.tenants_id] ?? {} %}
+                     <tr>
+                        <td>
+                           <strong>{{ row.name }}</strong>
+                           <div class="small text-muted text-break">{% if row.part_number and row.part_number != row.name %}{{ row.part_number }} · {% endif %}{{ row.tenant }}</div>
+                        </td>
+                        <td class="text-end">
+                           {{ ui.units(row.enabled) }}
+                           {% if row.warning > 0 %}<div class="small text-warning-emphasis">{{ __('+ %d expired, still usable', 'finops')|format(row.warning) }}</div>{% endif %}
+                        </td>
+                        <td class="text-end">
+                           {{ ui.units(row.consumed) }}
+                           {% if row.over_assigned > 0 %}<div class="small text-warning-emphasis">{{ __('including %d more than bought', 'finops')|format(row.over_assigned) }}</div>{% endif %}
+                        </td>
+                        <td class="text-end">{% if row.assignable %}{{ ui.units(row.unassigned) }}{% else %}<span class="small text-muted">{{ __('For the whole organization', 'finops') }}</span>{% endif %}</td>
+                        <td class="text-end">
+                           {{ ui.units(row.suspended) }}
+                           {% if row.locked_out > 0 %}<div class="small text-muted">{{ __('+ %d locked', 'finops')|format(row.locked_out) }}</div>{% endif %}
+                        </td>
+                        <td>
+                           {% if row.monthly_price is not null %}
+                              <span class="text-nowrap">{{ ui.money(row.monthly_price, row.currency) }}</span>
+                           {% elseif row.price_error %}
+                              <span class="small text-warning-emphasis">{{ row.price_error }}</span>
+                           {% else %}
+                              <span class="text-muted">{{ __('Price to give', 'finops') }}</span>
+                           {% endif %}
+                           {% if row.contract %}
+                              <div class="small"><i class="ti ti-file-text me-1" aria-hidden="true"></i>{% if row.contract.url %}<a href="{{ row.contract.url }}" class="text-decoration-underline">{{ row.contract.name }}</a>{% else %}{{ row.contract.name }}{% endif %}</div>
+                           {% endif %}
+                           {% if can_update %}
+                              <div><a href="{{ page_url }}?price={{ row.id }}#finops-m365-price" class="small text-decoration-underline"><i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ row.monthly_price is null ? __('Give the price', 'finops') : __('Change the price', 'finops') }}</a></div>
+                           {% endif %}
+                        </td>
+                        <td>{% if row.assignable %}
+                           {{ row.unassigned is null ? ui.units(null) : _n('%d license', '%d licenses', row.unassigned, 'finops')|format(row.unassigned) }}
+                           {{ ui.finding(row, row.unassigned_cost, followed[row.sku_id ~ ':unassigned'] ?? null, states, reco_url, can_ticket and row.unassigned is not null) }}{% endif %}</td>
+                        <td>
+                           {{ row.disabled is null ? ui.units(null) : _n('%d license', '%d licenses', row.disabled, 'finops')|format(row.disabled) }}
+                           {{ ui.finding(row, row.disabled_cost, followed[row.sku_id ~ ':disabled'] ?? null, states, reco_url, can_ticket and row.disabled is not null) }}
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+         <div class="card-footer small text-muted">
+            <p class="mb-1">{{ __('Bought: active licenses. Available: bought and assigned to nobody. The saving is an estimate, obtained only if you buy fewer licenses at the next renewal.', 'finops') }}</p>
+            <p class="mb-0">{{ __('A disabled account may keep its license on purpose, for example during a notice period or for a shared mailbox: check before removing anything.', 'finops') }}</p>
+         </div>
+      </div>
+   {% endif %}
+</div>

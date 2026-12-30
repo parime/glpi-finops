@@ -36,6 +36,7 @@
 
    <p class="mb-3">
       <a href="{{ optimization_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-arrow-left me-1"></i>{{ __('Back to the under-used resources', 'finops') }}</a>
+      <a href="{{ m365_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-license me-1"></i>{{ __('Microsoft 365 licenses', 'finops') }}</a>
    </p>
 
    {# Chiffres clés : montants par devise, jamais additionnés entre devises. #}
@@ -176,6 +177,7 @@
             <option value="">{{ __('All') }}</option>
             <option value="aws"{{ provider == 'aws' ? ' selected' : '' }}>AWS</option>
             <option value="azure"{{ provider == 'azure' ? ' selected' : '' }}>Azure</option>
+            <option value="microsoft365"{{ provider == 'microsoft365' ? ' selected' : '' }}>Microsoft 365</option>
          </select>
          <noscript><button type="submit" class="btn btn-sm btn-outline-primary">{{ __('Filter', 'finops') }}</button></noscript>
       </form>
@@ -214,14 +216,14 @@
                      {% set s = states[row.state] %}
                      <tr>
                         <td style="max-width: 22rem;">
-                           <i class="ti {{ row.provider == 'aws' ? 'ti-brand-aws' : 'ti-brand-azure' }} me-1" aria-hidden="true"></i>
+                           <i class="{{ row.icon }} me-1" aria-hidden="true"></i>
                            {% if row.resource_url %}
                               <a href="{{ row.resource_url }}" class="text-break">{{ row.resource ?: row.account }}</a>
                            {% else %}
                               <span class="text-break">{{ row.resource ?: row.account }}</span>
                            {% endif %}
                            <div class="text-muted small">
-                              {{ row.resource_type }}{% if row.region %} · {{ row.region }}{% endif %} · {{ row.account }} · {{ row.entity }}
+                              {% if row.resource_type %}{{ row.resource_type }} · {% endif %}{% if row.region %}{{ row.region }} · {% endif %}{{ row.account }} · {{ row.entity }}
                            </div>
                            {% if row.asset %}
                               <div class="small mt-1">

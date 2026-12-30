@@ -287,6 +287,8 @@ class Resource extends RecordBase
         TemplateRenderer::getInstance()->display('@finops/resource_tab.html.twig', [
             'rows'          => self::withCosts($rows),
             'months'        => CostReport::byMonthForResources($rows),
+            // Part des nœuds d'un cluster Kubernetes (issue #131), déjà comptée avec eux.
+            'kubernetes'    => OpenCostReport::sharesForResources($rows),
             'resources_url' => Menu::url(Menu::TAB_RESOURCES),
             'can_link'      => self::canUpdate(),
         ]);

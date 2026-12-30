@@ -94,7 +94,8 @@ final class Allocation
         $tagKey = self::tagKey($dimension, $tagKey);
         $sums = [];
         $labels = [];
-        foreach ([self::lines($from, $to, [$tagKey]), $extra] as $lines) {
+        $lineSets = [self::lines($from, $to, [$tagKey], null, self::readsNamespace($dimension, $tagKey)), $extra];
+        foreach ($lineSets as $lines) {
             foreach ($lines as $line) {
                 $value = AllocationMath::dimensionValue($line, $dimension, $tagKey);
                 $key = AllocationMath::groupKey($value);
@@ -158,7 +159,8 @@ final class Allocation
         $direct = [];
         $shared = [];
         $labels = [];
-        foreach (self::lines($from, $to, $names, $entities) as $line) {
+        $byNamespace = self::readsNamespace($dimension, $tagKey);
+        foreach (self::lines($from, $to, $names, $entities, $byNamespace) as $line) {
             $currency = (string) $line['currency'];
             $direct[$currency] ??= [];
             $shared[$currency] ??= 0.0;
@@ -282,13 +284,20 @@ final class Allocation
      * Coûts de la période agrégés par devise, entité, fournisseur, compte, service et jeu
      * d'étiquettes, dans les entités de la session (et parmi $entities si donné). Les étiquettes
      * virtuelles (issue #168) parmi $names remplacent celles du fournisseur, montants inchangés.
+     * $byNamespace : le coût des nœuds d'un cluster Kubernetes est réparti entre ses namespaces (issue
+     * #131), total inchangé.
      *
      * @param list<string> $names Étiquettes lues par l'appelant.
      * @param list<int>|null $entities
      * @return iterable<array<string, mixed>>
      */
-    private static function lines(string $from, string $to, array $names, ?array $entities = null): iterable
-    {
+    private static function lines(
+        string $from,
+        string $to,
+        array $names,
+        ?array $entities = null,
+        bool $byNamespace = false
+    ): iterable {
         global $DB;
 
         $where = [
@@ -305,13 +314,26 @@ final class Allocation
 
         $virtual = VirtualTagResolver::forPeriod($names, $from, $to);
         $columns = $virtual->columns(['currency', 'entities_id', 'provider', 'account', 'service', 'tags']);
+        $clusters = $byNamespace ? OpenCostSplit::forPeriod($from, $to) : null;
+        if ($clusters !== null && $clusters->isActive()) {
+            $columns = array_values(array_unique([...$columns, 'usage_month']));
+        }
 
-        return $virtual->apply($DB->request([
+        $lines = $virtual->apply($DB->request([
             'SELECT'  => [...$columns, 'SUM' => 'cost AS total'],
             'FROM'    => CostTables::LINES,
             'WHERE'   => $where,
             'GROUPBY' => $columns,
         ]));
+
+        return $clusters === null ? $lines : $clusters->apply($lines);
+    }
+
+    /** L'axe est-il l'étiquette « namespace » (issue #131) ? */
+    private static function readsNamespace(string $dimension, string $tagKey): bool
+    {
+        return $dimension === AllocationMath::DIMENSION_TAG
+            && AllocationMath::groupKey($tagKey) === OpenCostMath::TAG;
     }
 
     /**
@@ -343,7 +365,7 @@ final class Allocation
             return Dropdown::getDropdownName('glpi_entities', (int) $value);
         }
 
-        return $value;
+        return $dimension === AllocationMath::DIMENSION_TAG ? OpenCostMath::label($value) : $value;
     }
 
     /**

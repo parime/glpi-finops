@@ -27,6 +27,7 @@ use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Import\PendingUpload;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\OpenCostCluster;
 use GlpiPlugin\Finops\OvhAccount;
 use GlpiPlugin\Finops\SangforAccount;
 
@@ -191,5 +192,9 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'sangfor_accounts' => SangforAccount::listing(),
     'sangfor_url'      => Menu::url('sangfor'),
     'sangfor_config'   => SangforAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    // Lecture des clusters Kubernetes par OpenCost (issue #131).
+    'opencost_clusters' => OpenCostCluster::listing(),
+    'opencost_url'      => Menu::url('opencost'),
+    'opencost_config'   => OpenCostCluster::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
 ]);
 Html::footer();

@@ -42,8 +42,8 @@ use Symfony\Component\Console\Tester\CommandTester;
  * Common "Backup" component (#37, #46, here #127) in a real GLPI: export of a plugin table, of the
  * plugin settings and rights, secrets never in clear, copy before migration never overwritten, data
  * version, restore with its simulation, refusals, console commands. FinOps additions: every plugin
- * table declared, the real secured fields (AWS, Azure, OVHcloud and Sangfor keys) kept encrypted
- * through a round trip made on copies of the real tables (never on the real data), the declared
+ * table declared, the real secured fields (AWS, Azure, Microsoft 365, OVHcloud, Sangfor and OpenCost
+ * keys) kept encrypted through a round trip made on copies of the real tables (never on the real data), the declared
  * automatic actions, and the real automatic actions put back as they were after the tests.
  *
  * No transaction (CREATE and DROP TABLE commit it): the test table, the settings and the files
@@ -515,6 +515,8 @@ final class BackupTest extends TestCase
         $this->assertSame(\GlpiPlugin\Finops\AzureSubscription::CRON_NAME, 'azurecostdetails');
         $this->assertSame(\GlpiPlugin\Finops\BudgetMonitor::CRON_NAME, 'budgetalerts');
         $this->assertSame(\GlpiPlugin\Finops\CostAnomaly::CRON_NAME, 'costanomalies');
+        $this->assertSame(\GlpiPlugin\Finops\OpenCostCluster::CRON_NAME, 'opencostallocation');
+        $this->assertSame(\GlpiPlugin\Finops\M365Tenant::CRON_NAME, 'm365licenses');
         $this->assertSame(\GlpiPlugin\Finops\TimeCreditMonitor::CRON_NAME, 'timecreditalerts');
         $this->assertSame(WEEK_TIMESTAMP, $tasks['awscostexplorer']['frequency']);
         $this->assertSame(HOUR_TIMESTAMP, $tasks['azurecostdetails']['frequency']);
@@ -570,9 +572,9 @@ final class BackupTest extends TestCase
     }
 
     /**
-     * Aller-retour comme après une désinstallation, sur des copies de structure des cinq tables
-     * de comptes (IA, AWS, Azure, OVHcloud, Sangfor) avec leurs vrais champs chiffrés : aucune valeur
-     * en clair dans le fichier, toutes relues après suppression puis restauration. Les vraies
+     * Aller-retour comme après une désinstallation, sur des copies de structure des sept tables
+     * de comptes (IA, AWS, Azure, Microsoft 365, OVHcloud, Sangfor, OpenCost) avec leurs vrais champs
+     * chiffrés : aucune valeur en clair dans le fichier, toutes relues après suppression puis restauration. Les vraies
      * tables ne sont jamais écrites.
      */
     public function testAccountKeysStayEncryptedThroughARoundTrip(): void
@@ -591,7 +593,7 @@ final class BackupTest extends TestCase
             $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['finops'][] = $copy . '.' . $column;
             $clear[$copy][$column] = 'cle-fictive-' . $column . '-' . bin2hex(random_bytes(6));
         }
-        $this->assertCount(5, $copies);
+        $this->assertCount(7, $copies);
 
         try {
             foreach ($copies as $copy => $table) {

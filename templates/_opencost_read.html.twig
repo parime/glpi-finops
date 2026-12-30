@@ -1,0 +1,70 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+
+{# Lecture des clusters Kubernetes par OpenCost sur clic (issue #131), page d'import. #}
+<div class="card mb-3" style="max-width: 1100px;">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-topology-star-3 me-2"></i>{{ __('Read from OpenCost (Kubernetes)', 'finops') }}</h3>
+   </div>
+   <div class="card-body">
+      <p class="text-muted">
+         {{ __('Reads the finished days not read yet, per namespace and workload. A failed read keeps the days already read, and the next one continues from there.', 'finops') }}
+      </p>
+      {% if opencost_clusters is empty %}
+         <p class="mb-0">
+            <i class="ti ti-info-circle me-1"></i>{{ __('No Kubernetes cluster yet.', 'finops') }}
+            {% if opencost_config %}
+               <a class="text-decoration-underline" href="{{ opencost_config }}">{{ __('Add one in the settings (Cost sources tab)', 'finops') }}</a>
+            {% else %}
+               {{ __('An administrator adds them in the settings of the plugin.', 'finops') }}
+            {% endif %}
+         </p>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Name') }}</th>
+                     <th>{{ __('Entity') }}</th>
+                     <th>{{ __('Effect on the totals', 'finops') }}</th>
+                     <th>{{ __('Last read', 'finops') }}</th>
+                     <th></th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for cluster in opencost_clusters %}
+                     <tr>
+                        <td><a href="{{ opencost_url }}?id={{ cluster.id }}"><strong>{{ cluster.name }}</strong></a></td>
+                        <td>{{ cluster.entity }}</td>
+                        <td>{% include '@finops/_opencost_mode.html.twig' with {mode: cluster.billing_mode, scope: cluster.billed_scope} %}</td>
+                        <td>{% include '@finops/_ovh_status.html.twig' with {account: cluster} %}</td>
+                        <td class="text-end">
+                           <form method="post" action="{{ opencost_url }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                              <input type="hidden" name="id" value="{{ cluster.id }}" />
+                              <button type="submit" name="read" value="1" class="btn btn-sm btn-primary">
+                                 <i class="ti ti-refresh me-1"></i>{{ __('Read now', 'finops') }}
+                              </button>
+                           </form>
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>
