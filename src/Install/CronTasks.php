@@ -88,6 +88,18 @@ final class CronTasks
                 'mode'    => 1, // CronTask::MODE_INTERNAL
             ],
         ],
+        // Envoi des vues de coûts enregistrées (issue #169), une fois par jour, désactivé : une vue
+        // part au plus une fois par période et par destinataire.
+        [
+            'itemtype'  => \GlpiPlugin\Finops\CostView::class,
+            'name'      => 'costviewreports',
+            'frequency' => 86400, // DAY_TIMESTAMP
+            'options'   => [
+                'comment' => 'Sends the saved FinOps cost views to their recipients, each with their own rights',
+                'mode'    => 1, // CronTask::MODE_INTERNAL
+                'state'   => 0, // CronTask::STATE_DISABLE
+            ],
+        ],
         // Recommandations d'économies d'AWS Cost Optimization Hub et d'Azure Advisor (issue #132),
         // une fois par jour, désactivée : l'administrateur l'active et coche les comptes.
         [

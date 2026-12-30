@@ -4040,3 +4040,171 @@ msgstr "Not saved: the server address or the certificate check changed. Enter th
 
 msgid "Not saved: the API region changed. Enter the three OVHcloud keys again: saved keys are only used with the region they were entered for."
 msgstr "Not saved: the API region changed. Enter the three OVHcloud keys again: saved keys are only used with the region they were entered for."
+
+msgid "View saved."
+msgstr "View saved."
+
+msgid "View deleted."
+msgstr "View deleted."
+
+msgid "Recipient added."
+msgstr "Recipient added."
+
+msgid "Not added: choose a group, or a person with the right to read these costs."
+msgstr "Not added: choose a group, or a person with the right to read these costs."
+
+msgid "Recipient removed."
+msgstr "Recipient removed."
+
+msgid "Saved cost view"
+msgid_plural "Saved cost views"
+msgstr[0] "Saved cost view"
+msgstr[1] "Saved cost views"
+
+msgid "Current month"
+msgstr "Current month"
+
+msgid "Previous month"
+msgstr "Previous month"
+
+msgid "Last 12 months"
+msgstr "Last 12 months"
+
+msgid "Every week"
+msgstr "Every week"
+
+msgid "Every month"
+msgstr "Every month"
+
+msgid "When the previous month is closed"
+msgstr "When the previous month is closed"
+
+msgid "Give the view a name."
+msgstr "Give the view a name."
+
+msgid "You cannot share a view with this group."
+msgstr "You cannot share a view with this group."
+
+msgid "Sends each saved cost view with the rights of its recipients"
+msgstr "Sends each saved cost view with the rights of its recipients"
+
+msgid "Nothing sent: the notifications of GLPI are turned off."
+msgstr "Nothing sent: the notifications of GLPI are turned off."
+
+#, php-format
+msgid "%1$d messages sent, %2$d not sent"
+msgstr "%1$d messages sent, %2$d not sent"
+
+msgid "Sent"
+msgstr "Sent"
+
+msgid "Interrupted, not sent again"
+msgstr "Interrupted, not sent again"
+
+msgid "Not sent: account disabled or no right on these costs"
+msgstr "Not sent: account disabled or no right on these costs"
+
+msgid "Not sent: the author of the view no longer has the right to send it"
+msgstr "Not sent: the author of the view no longer has the right to send it"
+
+msgid "Not sent: no cost in the period"
+msgstr "Not sent: no cost in the period"
+
+msgid "Not sent: no email address, or notification turned off"
+msgstr "Not sent: no email address, or notification turned off"
+
+msgid "Recipient of the view"
+msgstr "Recipient of the view"
+
+msgid "First month"
+msgstr "First month"
+
+msgid "Last month"
+msgstr "Last month"
+
+msgid "Other lines, to read in GLPI"
+msgstr "Other lines, to read in GLPI"
+
+msgid "Open the view in GLPI"
+msgstr "Open the view in GLPI"
+
+msgid "Line of the view"
+msgstr "Line of the view"
+
+msgid "Lines of the view"
+msgstr "Lines of the view"
+
+msgid "Add this group"
+msgstr "Add this group"
+
+msgid "Add this person"
+msgstr "Add this person"
+
+msgid "Create a view, open it when you need it, then choose how often to send it and to whom."
+msgstr "Create a view, open it when you need it, then choose how often to send it and to whom."
+
+msgid "Delete this view, its recipients and its sending log?"
+msgstr "Delete this view, its recipients and its sending log?"
+
+msgid "Each person only sees the costs of the entities they may read."
+msgstr "Each person only sees the costs of the entities they may read."
+
+msgid "Each person receives only the costs they may read, and nothing without the right to read them."
+msgstr "Each person receives only the costs they may read, and nothing without the right to read them."
+
+msgid "Edit the view"
+msgstr "Edit the view"
+
+msgid "Empty: a personal view, seen by you and its recipients only."
+msgstr "Empty: a personal view, seen by you and its recipients only."
+
+msgid "Export (CSV)"
+msgstr "Export (CSV)"
+
+msgid "Keep the cost views you look at often, and receive them by email."
+msgstr "Keep the cost views you look at often, and receive them by email."
+
+msgid "Moves forward by itself: the view always shows the right months."
+msgstr "Moves forward by itself: the view always shows the right months."
+
+msgid "New view"
+msgstr "New view"
+
+msgid "No cost to show for this period with your rights."
+msgstr "No cost to show for this period with your rights."
+
+msgid "No recipient."
+msgstr "No recipient."
+
+msgid "No saved view yet."
+msgstr "No saved view yet."
+
+msgid "Nothing is sent for now: an administrator must turn on the notifications and the automatic action \"costviewreports\" in the Setup menu."
+msgstr "Nothing is sent for now: an administrator must turn on the notifications and the automatic action \"costviewreports\" in the Setup menu."
+
+msgid "Receives nothing: no right on these costs"
+msgstr "Receives nothing: no right on these costs"
+
+msgid "Remove this recipient"
+msgstr "Remove this recipient"
+
+msgid "Saved views"
+msgstr "Saved views"
+
+msgid "Send by email"
+msgstr "Send by email"
+
+msgid "Send it to me"
+msgstr "Send it to me"
+
+msgid "Sending by email"
+msgstr "Sending by email"
+
+msgid "Sending log"
+msgstr "Sending log"
+
+msgid "Shared with the group"
+msgstr "Shared with the group"
+
+msgid "You are the first recipient. Add or remove people once the view is saved."
+msgstr "You are the first recipient. Add or remove people once the view is saved."
