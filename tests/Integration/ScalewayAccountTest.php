@@ -195,8 +195,9 @@ final class ScalewayAccountTest extends TestCase
         $this->assertTrue($account->testConnection($api)['ok']);
         $this->assertCount(1, $api->requests);
         $this->assertSame([], $this->lines());
-        $api->status = 401;
-        $result = $account->testConnection($api);
+        $refusing = new FakeScaleway();
+        $refusing->status = 401;
+        $result = $account->testConnection($refusing);
         $this->assertFalse($result['ok']);
         $this->assertNotSame('', $result['message']);
     }

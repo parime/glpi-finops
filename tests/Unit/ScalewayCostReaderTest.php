@@ -93,7 +93,7 @@ final class ScalewayCostReaderTest extends TestCase
     }
 
     /**
-     * @return array<string, array{0: int, 1: string}>
+     * @return array<int, array{0: int, 1: string}>
      */
     public static function statuses(): array
     {
