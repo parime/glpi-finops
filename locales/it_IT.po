@@ -2207,11 +2207,6 @@ msgstr ""
 msgid "Power state"
 msgstr "Stato di accensione"
 
-msgid ""
-"Read automatically from Sangfor SCP; in a CSV file, a tag such as power=off."
-msgstr ""
-"Letto automaticamente da Sangfor SCP; in un file CSV, un tag come power=off."
-
 msgid "Attachment of disks and IP addresses"
 msgstr "Collegamento di dischi e indirizzi IP"
 
@@ -6283,17 +6278,6 @@ msgid "Never count the same cost twice"
 msgstr "Non contare mai due volte lo stesso costo"
 
 msgid ""
-"Nodes come from AWS, Azure, OVHcloud, Sangfor or a cost file: keep the first "
-"choice, no total changes. With the second one, the costs are added once each "
-"month is over. You can change your mind: the months that are not closed are "
-"computed again."
-msgstr ""
-"I nodi provengono da AWS, Azure, OVHcloud, Sangfor o da un file di costi: "
-"mantenere la prima scelta, nessun totale cambia. Con la seconda, i costi si "
-"aggiungono al termine di ogni mese. È possibile cambiare idea: i mesi non "
-"chiusi sono ricalcolati."
-
-msgid ""
 "Off by default: the identity of the server is then no longer checked. "
 "Installing the authority of the certificate on the GLPI server is safer."
 msgstr ""
@@ -8589,13 +8573,6 @@ msgstr "Volume"
 msgid "costs, credits, taxes and adjustments."
 msgstr "costi, crediti, imposte e rettifiche."
 
-msgid ""
-"Proxmox, Hyper-V and VMware are planned: see the roadmap issues of the "
-"project."
-msgstr ""
-"Proxmox, Hyper-V e VMware sono previsti: vedere le issue della roadmap del "
-"progetto."
-
 msgid "Amounts to correct: %s"
 msgstr "Importi da correggere: %s"
 
@@ -8613,3 +8590,350 @@ msgstr "Google Cloud, esportazione standard"
 
 msgid "Import and correct"
 msgstr "Importare e correggere"
+
+msgid "Virtualization platform saved."
+msgstr "Piattaforma di virtualizzazione salvata."
+
+#, php-format
+msgid "The platform was not read, the inventory and the costs already read are kept: %s"
+msgstr "La piattaforma non è stata letta, l'inventario e i costi già letti sono conservati: %s"
+
+msgid "Virtualization platform deleted; the costs already read are kept."
+msgstr "Piattaforma di virtualizzazione eliminata; i costi già letti sono conservati."
+
+#, php-format
+msgid "The connection works: %d machines are visible."
+msgstr "La connessione funziona: %d macchine sono visibili."
+
+#, php-format
+msgid "The connection failed: %s"
+msgstr "La connessione non è riuscita: %s"
+
+msgid "Prices saved."
+msgstr "Prezzi salvati."
+
+msgid "Prices deleted."
+msgstr "Prezzi eliminati."
+
+msgid "Virtual machines imported from a CSV file made by a PowerShell command, with a daily cost from their allocations and your prices."
+msgstr "Macchine virtuali importate da un file CSV creato da un comando PowerShell, con un costo giornaliero in base alle loro allocazioni e ai vostri prezzi."
+
+msgid "Virtual machines and LXC containers read in read-only mode, with a daily cost from their allocations and your prices."
+msgstr "Macchine virtuali e container LXC letti in sola lettura, con un costo giornaliero in base alle loro allocazioni e ai vostri prezzi."
+
+msgid "Virtual machines read from vCenter in read-only mode, or from a CSV file, with a daily cost from their allocations and your prices."
+msgstr "Macchine virtuali lette da vCenter in sola lettura, o da un file CSV, con un costo giornaliero in base alle loro allocazioni e ai vostri prezzi."
+
+msgid "Read automatically from Sangfor SCP and the virtualization platforms; in a CSV file, a tag such as power=off."
+msgstr "Letto automaticamente da Sangfor SCP e dalle piattaforme di virtualizzazione; in un file CSV, un'etichetta come power=off."
+
+msgid "Virtualization platform"
+msgid_plural "Virtualization platforms"
+msgstr[0] "Piattaforma di virtualizzazione"
+msgstr[1] "Piattaforme di virtualizzazione"
+
+msgid "Choose the type of platform."
+msgstr "Scegliere il tipo di piattaforma."
+
+msgid "The entity cannot change once costs have been read: add another platform instead."
+msgstr "L'entità non può cambiare dopo la lettura dei costi: aggiungere invece un'altra piattaforma."
+
+msgid "The address of the platform is its name or IP address, and an optional port, without path."
+msgstr "L'indirizzo della piattaforma è il suo nome o indirizzo IP, con una porta facoltativa, senza percorso."
+
+msgid "Write the token ID as user@realm!token (for example glpi@pve!finops)."
+msgstr "Scrivere l'ID del token come user@realm!token (per esempio glpi@pve!finops)."
+
+msgid "The account and its secret are required."
+msgstr "L'account e il suo segreto sono obbligatori."
+
+msgid "The account or its secret is too long or not printable."
+msgstr "L'account o il suo segreto è troppo lungo o non stampabile."
+
+msgid "Not saved: the server address or the certificate check changed. Enter the account and its secret again: a saved login is only used with the server it was entered for."
+msgstr "Non salvato: l'indirizzo del server o il controllo del certificato è cambiato. Inserire di nuovo l'account e il suo segreto: le credenziali salvate servono solo con il server per cui sono state inserite."
+
+msgid "Give the name of the host or of the cluster."
+msgstr "Indicare il nome dell'host o del cluster."
+
+msgid "Give at least one price."
+msgstr "Indicare almeno un prezzo."
+
+#, php-format
+msgid "Reading of %1$s: %2$d machines, %3$d new cost lines, %4$d already known, %5$d amounts corrected."
+msgstr "Lettura del %1$s: %2$d macchine, %3$d nuove righe di costo, %4$d già note, %5$d importi corretti."
+
+#, php-format
+msgid "%d machine has no cost: a price is missing."
+msgid_plural "%d machines have no cost: a price is missing."
+msgstr[0] "%d macchina non ha costo: manca un prezzo."
+msgstr[1] "%d macchine non hanno costo: manca un prezzo."
+
+#, php-format
+msgid "%d machine has no cost: its allocations could not be read."
+msgid_plural "%d machines have no cost: their allocations could not be read."
+msgstr[0] "%d macchina non ha costo: non è stato possibile leggere le sue allocazioni."
+msgstr[1] "%d macchine non hanno costo: non è stato possibile leggere le loro allocazioni."
+
+#, php-format
+msgid "%d line of the file was rejected (invalid date, no host, no identifier or duplicate)."
+msgid_plural "%d lines of the file were rejected (invalid date, no host, no identifier or duplicate)."
+msgstr[0] "%d riga del file è stata rifiutata (data non valida, host o identificativo assente, o duplicato)."
+msgstr[1] "%d righe del file sono state rifiutate (data non valida, host o identificativo assente, o duplicato)."
+
+msgid "Reads every day the virtualization platforms marked for it"
+msgstr "Legge ogni giorno le piattaforme di virtualizzazione selezionate"
+
+msgid "The platform cannot be reached (address, network, proxy or firewall)."
+msgstr "La piattaforma non è raggiungibile (indirizzo, rete, proxy o firewall)."
+
+msgid "The certificate of the platform is not trusted: install its authority on the GLPI server, or allow self-signed certificates for this platform."
+msgstr "Il certificato della piattaforma non è attendibile: installare la sua autorità sul server GLPI, o accettare i certificati autofirmati per questa piattaforma."
+
+msgid "The platform refused the login: check the account or the token."
+msgstr "La piattaforma ha rifiutato l'accesso: controllare l'account o il token."
+
+msgid "The account or the token has no read right on the virtual machines."
+msgstr "L'account o il token non ha il diritto di lettura sulle macchine virtuali."
+
+msgid "This address does not answer like the API of this platform: check the address, the port and the version."
+msgstr "Questo indirizzo non risponde come l'API di questa piattaforma: controllare l'indirizzo, la porta e la versione."
+
+msgid "The platform is unavailable: try again later."
+msgstr "La piattaforma non è disponibile: riprovare più tardi."
+
+msgid "No virtual machine is visible: give the account or the token its read-only role on all the machines."
+msgstr "Nessuna macchina virtuale è visibile: dare all'account o al token il suo ruolo di sola lettura su tutte le macchine."
+
+msgid "The platform sent an unexpected answer."
+msgstr "La piattaforma ha inviato una risposta inattesa."
+
+msgid "No virtual machine in this file."
+msgstr "Nessuna macchina virtuale in questo file."
+
+msgid "The file mixes several days: import one file per day."
+msgstr "Il file mescola più giorni: importare un file per giorno."
+
+msgid "The day of the file is in the future: check the clock of the host."
+msgstr "Il giorno del file è nel futuro: controllare l'orologio dell'host."
+
+msgid "Nodes come from AWS, Azure, OVHcloud, Sangfor, a virtualization platform or a cost file: keep the first choice, no total changes. With the second one, the costs are added once each month is over. You can change your mind: the months that are not closed are computed again."
+msgstr "I nodi vengono da AWS, Azure, OVHcloud, Sangfor, una piattaforma di virtualizzazione o un file di costi: mantenere la prima scelta, nessun totale cambia. Con la seconda, i costi sono aggiunti alla fine di ogni mese. Si può cambiare idea: i mesi non chiusi sono ricalcolati."
+
+msgid "An API token with the read-only role PVEAuditor on the virtual machines. One node is enough to read the whole cluster. On a node, as root:"
+msgstr "Un token API con il ruolo di sola lettura PVEAuditor sulle macchine virtuali. Un nodo basta per leggere tutto il cluster. Su un nodo, come root:"
+
+msgid "An account of vCenter Server 7.0 or later with the predefined role Read-only, given on the vCenter object and propagated to its children. The plugin opens a session, reads the clusters, the hosts and the virtual machines, then closes the session. The account and its password are encrypted by GLPI and never shown again."
+msgstr "Un account di vCenter Server 7.0 o successivo con il ruolo predefinito Sola lettura, dato sull'oggetto vCenter e propagato ai figli. Il plugin apre una sessione, legge i cluster, gli host e le macchine virtuali, poi chiude la sessione. L'account e la sua password sono cifrati da GLPI e mai più mostrati."
+
+msgid "Hyper-V is read from a CSV file: add the platform with its prices here, then find the PowerShell command and the file to choose in Management > FinOps > Import."
+msgstr "Hyper-V è letto da un file CSV: aggiungere qui la piattaforma con i suoi prezzi; il comando PowerShell e il file da scegliere sono in Gestione > FinOps > Importa."
+
+msgid "No account, a file"
+msgstr "Nessun account, un file"
+
+msgid "Proxmox shows the secret of the token only once. The plugin only reads (virtual machines and LXC containers, without the templates). The token and its secret are encrypted by GLPI and never shown again."
+msgstr "Proxmox mostra il segreto del token una sola volta. Il plugin legge soltanto (macchine virtuali e container LXC, senza i modelli). Il token e il suo segreto sono cifrati da GLPI e mai più mostrati."
+
+msgid "The vCenter API does not say which machines are templates. If your inventory shows templates, remove the read right of the account on them, or import the CSV file made by the PowerCLI command given in Management > FinOps > Import: it leaves them out."
+msgstr "L'API di vCenter non dice quali macchine sono modelli. Se l'inventario mostra dei modelli, togliere all'account il diritto di leggerli, o importare il file CSV creato dal comando PowerCLI indicato in Gestione > FinOps > Importa: li esclude."
+
+msgid "A replica (Hyper-V Replica) is a separate machine, not linked by its UUID: it reserves its own disk."
+msgstr "Una replica (Hyper-V Replica) è una macchina a parte, non collegata tramite il suo UUID: riserva il proprio disco."
+
+msgid "Disk is the maximum size of the virtual disks. A physical disk, or a disk that cannot be read from this host, is counted apart and reported."
+msgstr "Il disco è la dimensione massima dei dischi virtuali. Un disco fisico, o un disco che non si può leggere da questo host, è contato a parte e segnalato."
+
+msgid "In PowerCLI, after Connect-VIServer with an account that can only read. The command only reads, leaves out the templates, and writes one CSV file for the whole vCenter to import here."
+msgstr "In PowerCLI, dopo Connect-VIServer con un account che può solo leggere. Il comando legge soltanto, esclude i modelli e scrive un solo file CSV per tutto il vCenter, da importare qui."
+
+msgid "Memory is the startup memory: with dynamic memory, the memory really used can be higher or lower."
+msgstr "La memoria è la memoria di avvio: con la memoria dinamica, quella davvero usata può essere maggiore o minore."
+
+msgid "On each Hyper-V host, in a PowerShell window opened as administrator. The command only reads, and writes one CSV file to import here. The plugin never connects to the host."
+msgstr "Su ogni host Hyper-V, in una finestra PowerShell aperta come amministratore. Il comando legge soltanto e scrive un file CSV da importare qui. Il plugin non si collega mai all'host."
+
+msgid "Reading by the API and importing this file on the same day never counts a machine twice: both use the vCenter identifier of the machine."
+msgstr "Leggere con l'API e importare questo file lo stesso giorno non conta mai una macchina due volte: entrambi usano l'identificativo vCenter della macchina."
+
+msgid "Run it every day, for example with the task scheduler: a day without a file has no cost."
+msgstr "Eseguirlo ogni giorno, per esempio con l'utilità di pianificazione: un giorno senza file non ha costo."
+
+#, php-format
+msgid "Add a %s platform"
+msgstr "Aggiungi una piattaforma %s"
+
+msgid "Address"
+msgstr "Indirizzo"
+
+msgid "Applies to"
+msgstr "Si applica a"
+
+msgid "CSV file only"
+msgstr "Solo file CSV"
+
+msgid "Cluster"
+msgstr "Cluster"
+
+msgid "Delete this platform, its prices and its inventory? The costs already read are kept."
+msgstr "Eliminare questa piattaforma, i suoi prezzi e il suo inventario? I costi già letti sono conservati."
+
+msgid "For the machines of one host or of one cluster. The host comes first, then the cluster, then the platform. An empty field takes the more general price."
+msgstr "Per le macchine di un host o di un cluster. Prima l'host, poi il cluster, poi la piattaforma. Un campo vuoto prende il prezzo più generale."
+
+msgid "Host"
+msgstr "Host"
+
+msgid "How is the cost computed?"
+msgstr "Come è calcolato il costo?"
+
+msgid "Missing: no cost"
+msgstr "Mancante: nessun costo"
+
+msgid "Name as shown in the inventory. Entering the same name again replaces its prices."
+msgstr "Nome come appare nell'inventario. Inserire di nuovo lo stesso nome sostituisce i suoi prezzi."
+
+msgid "On-premises virtualization"
+msgstr "Virtualizzazione locale"
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Price missing in the general grid"
+msgstr "Prezzo mancante nella griglia generale"
+
+msgid "Price of the platform"
+msgstr "Prezzo della piattaforma"
+
+msgid "Prices of the whole platform. An empty field is a missing price: the machines that need it are reported and get no cost. Changing a price does not change the days already read, except today if you read again."
+msgstr "Prezzi di tutta la piattaforma. Un campo vuoto è un prezzo mancante: le macchine che ne hanno bisogno sono segnalate e non hanno costo. Cambiare un prezzo non cambia i giorni già letti, tranne oggi se si legge di nuovo."
+
+#, php-format
+msgid "Prices per host (%s)"
+msgstr "Prezzi per host (%s)"
+
+#, php-format
+msgid "Prices per host or cluster (%s)"
+msgstr "Prezzi per host o cluster (%s)"
+
+msgid "Read every day"
+msgstr "Letta ogni giorno"
+
+msgid "Read it every day"
+msgstr "Leggerla ogni giorno"
+
+msgid "Recommended: a day without a reading has no cost. Also enable the automatic action virtplatforms in Setup > Automatic actions."
+msgstr "Consigliato: un giorno senza lettura non ha costo. Attivare anche l'azione automatica virtplatforms in Configurazione > Azioni automatiche."
+
+msgid "Save these prices"
+msgstr "Salva questi prezzi"
+
+msgid "Secret saved, encrypted"
+msgstr "Segreto salvato, cifrato"
+
+msgid "The only address called for this platform. No redirect is followed."
+msgstr "L'unico indirizzo chiamato per questa piattaforma. Nessun reindirizzamento è seguito."
+
+msgid "To import only CSV files, leave the address, the user and the password empty."
+msgstr "Per importare solo file CSV, lasciare vuoti l'indirizzo, l'utente e la password."
+
+msgid "Token ID"
+msgstr "ID del token"
+
+msgid "User"
+msgstr "Utente"
+
+msgid "With its domain, for example glpi@vsphere.local."
+msgstr "Con il suo dominio, per esempio glpi@vsphere.local."
+
+msgid "Written user@realm!token, for example glpi@pve!finops."
+msgstr "Scritto user@realm!token, per esempio glpi@pve!finops."
+
+msgid "general price"
+msgstr "prezzo generale"
+
+#, php-format
+msgid "CSV file of %s"
+msgstr "File CSV di %s"
+
+msgid "Import the file"
+msgstr "Importa il file"
+
+msgid "Manage the virtualization platforms and their prices"
+msgstr "Gestisci le piattaforme di virtualizzazione e i loro prezzi"
+
+msgid "No virtualization platform yet."
+msgstr "Ancora nessuna piattaforma di virtualizzazione."
+
+#, php-format
+msgid "PowerShell command that makes the CSV file (%s)"
+msgstr "Comando PowerShell che crea il file CSV (%s)"
+
+msgid "Read the on-premises virtualization"
+msgstr "Leggere la virtualizzazione locale"
+
+msgid "Reads the virtual machines with their allocations, in read-only mode, and adds the cost of the day from your prices. A failed read writes nothing: the inventory and the costs already read stay as they are."
+msgstr "Legge le macchine virtuali con le loro allocazioni, in sola lettura, e aggiunge il costo del giorno in base ai vostri prezzi. Una lettura non riuscita non scrive nulla: l'inventario e i costi già letti restano come sono."
+
+msgid ": the plugin does not add the purchase price of the hosts, so include its amortization in your prices. Leave out the support contracts and the licenses already counted in the Contracts and licenses page. If a Kubernetes cluster read by OpenCost runs on these machines, keep the choice \"only split them\" for this cluster."
+msgstr ": il plugin non aggiunge il prezzo di acquisto degli host, quindi includere il loro ammortamento nei prezzi. Lasciare fuori i contratti di supporto e le licenze già contati nella pagina Contratti e licenze. Se un cluster Kubernetes letto da OpenCost gira su queste macchine, mantenere per questo cluster la scelta \"solo ripartirli\"."
+
+msgid "A day without a reading has no cost: it is listed in the inventory, never estimated. Reading the same day again corrects its amounts, except in a closed month."
+msgstr "Un giorno senza lettura non ha costo: è indicato nell'inventario, mai stimato. Rileggere lo stesso giorno corregge i suoi importi, tranne in un mese chiuso."
+
+msgid "A machine powered off, saved or suspended when it is read only costs its disk, which stays reserved."
+msgstr "Una macchina spenta, salvata o sospesa al momento della lettura costa solo il suo disco, che resta riservato."
+
+msgid "A missing price is not a zero price: the machine is reported and gets no cost. Write 0 for what is free."
+msgstr "Un prezzo mancante non è un prezzo zero: la macchina è segnalata e non ha costo. Scrivere 0 per ciò che è gratuito."
+
+msgid "Cost of a day = (vCPU, memory and disk allocated x your monthly prices) / number of days in the month, with one line per machine and per day read."
+msgstr "Costo di un giorno = (vCPU, memoria e disco allocati x i vostri prezzi mensili) / numero di giorni del mese, con una riga per macchina e per giorno letto."
+
+#, php-format
+msgid "%s disk of unknown size, not counted"
+msgid_plural "%s disks of unknown size, not counted"
+msgstr[0] "%s disco di dimensione sconosciuta, non contato"
+msgstr[1] "%s dischi di dimensione sconosciuta, non contati"
+
+#, php-format
+msgid "%s without a cost"
+msgstr "%s senza costo"
+
+#, php-format
+msgid ": %s day with a cost."
+msgid_plural ": %s days with a cost."
+msgstr[0] ": %s giorno con un costo."
+msgstr[1] ": %s giorni con un costo."
+
+msgid "Allocations not read"
+msgstr "Allocazioni non lette"
+
+msgid "Check the machines without a cost and the days without a reading, then confirm the proposed links one by one. Nothing is linked without your click."
+msgstr "Controllare le macchine senza costo e i giorni senza lettura, poi confermare uno a uno i collegamenti proposti. Nulla è collegato senza un clic."
+
+#, php-format
+msgid "Cost of a full month in this state: %s"
+msgstr "Costo di un mese intero in questo stato: %s"
+
+msgid "Days read"
+msgstr "Giorni letti"
+
+#, php-format
+msgid "Days without a cost (not read, price missing or month closed): %s."
+msgstr "Giorni senza costo (non letti, prezzo mancante o mese chiuso): %s."
+
+msgid "LXC container"
+msgstr "Container LXC"
+
+msgid "No virtual machine read yet."
+msgstr "Ancora nessuna macchina virtuale letta."
+
+msgid "Price missing"
+msgstr "Prezzo mancante"
+
+msgid "See the machines of a virtualization platform and what they cost, and link each one to its computer in GLPI."
+msgstr "Vedere le macchine di una piattaforma di virtualizzazione e quanto costano, e collegare ciascuna al suo computer in GLPI."
+
+msgid "Set the prices"
+msgstr "Impostare i prezzi"
