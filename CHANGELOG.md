@@ -8,6 +8,29 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-30
+
+### Added
+
+- **Coûts Kubernetes par namespace et charge de travail** (issue #131), lus dans
+  [OpenCost](https://opencost.io/docs/integrations/api), un outil gratuit installé dans le cluster.
+  Réglage dans **Configuration > Sources de coûts**, lecture dans **Gestion > FinOps > Import**.
+- **Jamais deux fois le même coût** : par défaut, le coût déjà importé des nœuds est réparti entre les
+  namespaces et aucun total ne change. Les coûts d'OpenCost ne s'ajoutent aux totaux que si
+  l'administrateur indique que le cluster n'est facturé nulle part ailleurs.
+- La **capacité inutilisée** du cluster est affichée à part, et chaque namespace peut être rattaché à
+  l'application GLPI du même nom.
+- Action automatique **opencostallocation**, une fois par jour, désactivée par défaut.
+
+- **Licences Microsoft 365** (issue #172) : dans **Gestion > FinOps > Optimisation > Licences
+  Microsoft 365**, comparez les licences payées à celles qui servent. Pour chaque produit : licences
+  achetées, attribuées, disponibles et suspendues, coût mensuel de celles qui ne sont attribuées à
+  personne et, si vous l'autorisez, nombre de licences encore attribuées à des comptes désactivés. Le
+  prix est saisi ou repris d'un contrat GLPI. L'économie mensuelle est une estimation ; un ticket de
+  revue est créé sur clic seulement. Lecture seule par Microsoft Graph : le plugin ne retire jamais
+  une licence, n'enregistre aucun nom ni aucune adresse, et n'ajoute rien aux totaux de coûts, pour ne
+  pas compter deux fois une facture Microsoft déjà importée.
+
 ## [0.20.0] - 2026-12-30
 
 - Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
