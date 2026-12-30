@@ -14,6 +14,7 @@
  * (at your option) any later version. See LICENSE for the full text.
  * -------------------------------------------------------------------------
  */
+
 /**
  * Issue #156 : forfait piégé de l'entité racine (entité active du super-administrateur), tarif d'une
  * catégorie piégée, solde figé piégé, et vue client ouverte au super-administrateur. Fragment de

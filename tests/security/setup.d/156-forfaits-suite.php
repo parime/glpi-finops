@@ -14,6 +14,7 @@
  * (at your option) any later version. See LICENSE for the full text.
  * -------------------------------------------------------------------------
  */
+
 /**
  * Issue #156 : droit de la vue client des forfaits de temps, pour le seul profil lecteur. Fragment de
  * tests/security/setup.php (variables $DB, $ids, $a, $b, $add).

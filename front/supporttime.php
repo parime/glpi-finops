@@ -20,8 +20,8 @@ use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\SupportCredits;
-use GlpiPlugin\Finops\SupportPdf;
 use GlpiPlugin\Finops\SupportNames;
+use GlpiPlugin\Finops\SupportPdf;
 use GlpiPlugin\Finops\SupportStatement;
 
 // Relevé mensuel du temps passé par client (issue #166), Gestion > FinOps > Coûts > Coûts du support >
