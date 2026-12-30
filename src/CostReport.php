@@ -99,6 +99,30 @@ final class CostReport
     }
 
     /**
+     * Total importé de chaque mois donné, par devise (issue #15).
+     *
+     * @param list<string> $months
+     * @return array<string, array<string, float>> Devise => mois => montant.
+     */
+    public static function byMonth(array $months): array
+    {
+        global $DB;
+
+        $sums = [];
+        $iterator = $DB->request([
+            'SELECT'  => ['currency', 'usage_month', 'SUM' => 'cost AS total'],
+            'FROM'    => CostTables::LINES,
+            'WHERE'   => self::entityWhere() + ['usage_month' => $months],
+            'GROUPBY' => ['currency', 'usage_month'],
+        ]);
+        foreach ($iterator as $row) {
+            $sums[(string) $row['currency']][(string) $row['usage_month']] = round((float) $row['total'], 2);
+        }
+
+        return $sums;
+    }
+
+    /**
      * Chiffres clés de la page d'accueil : lignes, ressources, ressources non rattachées, dernier import.
      *
      * @return array{lines: int, resources: int, unlinked: int, last_import: string}

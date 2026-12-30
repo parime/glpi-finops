@@ -1,0 +1,170 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Contrats et licences de GLPI (issue #15), Gestion > FinOps > Coûts : totaux des 12 derniers mois à
+   côté des coûts importés, puis chaque objet avec sa répartition, son échéance et la décision prise. #}
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'nativecost',
+      purpose: __('This page adds the contracts and software licenses of GLPI to the imported costs.', 'finops'),
+      expected: __('Tick the contracts and licenses to count, except those whose invoice is already imported. Then follow the end dates and the points to check.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   {% if enabled is empty %}
+      <div class="alert alert-info d-block" style="max-width: 1100px;">
+         <h4 class="alert-title"><i class="ti ti-settings me-1"></i>{{ __('The costs of the contracts and licenses are turned off', 'finops') }}</h4>
+         {% if config_url %}
+            {{ __('Choose what to show and the currency of the amounts in the plugin configuration.', 'finops') }}
+            <a href="{{ config_url }}" class="text-decoration-underline">{{ __('Open the settings', 'finops') }}</a>
+         {% else %}
+            {{ __('A GLPI administrator can turn them on in the plugin configuration, tab "Contracts and licenses".', 'finops') }}
+         {% endif %}
+      </div>
+   {% else %}
+      {% if 'Contract' in hidden %}
+         <div class="alert alert-warning" style="max-width: 1100px;"><i class="ti ti-lock me-1"></i>{{ __('The contracts are not shown: your profile cannot read them in GLPI. The totals do not include them.', 'finops') }}</div>
+      {% endif %}
+      {% if 'SoftwareLicense' in hidden %}
+         <div class="alert alert-warning" style="max-width: 1100px;"><i class="ti ti-lock me-1"></i>{{ __('The licenses are not shown: your profile cannot read the licenses or their financial information in GLPI. The totals do not include them.', 'finops') }}</div>
+      {% endif %}
+
+      {% include '@finops/_native_months.html.twig' with {tables: tables} only %}
+
+      <div class="card mb-3" style="max-width: 1100px;">
+         <div class="card-header"><h3 class="card-title"><i class="ti ti-calendar-stats me-2"></i>{{ __('How the amounts are spread', 'finops') }}</h3></div>
+         <div class="card-body">
+            <ul class="mb-0">
+               <li>{{ __('Each amount is counted once, spread by day between its start and end dates.', 'finops') }}</li>
+               <li>{{ __('Contract cost line with a start date only: spread over the invoice period of the contract, otherwise its renewal period, otherwise its duration. With none of them, for example a contract without an end date, the whole amount is counted in the month of the start date.', 'finops') }}</li>
+               <li>{{ __('Renewed contract: nothing is added until a new cost line is entered in GLPI.', 'finops') }}</li>
+               <li>{{ __('License: from the startup date (otherwise the purchase or order date) to its expiration, otherwise over its amortization duration, otherwise in the month of the start date.', 'finops') }}</li>
+               <li>{{ __('A license linked to a contract that has costs is covered by this contract and never counted in addition.', 'finops') }}</li>
+               <li>{{ __('A closed month keeps the amounts of its closing. Months closed before this option was turned on have none.', 'finops') }}</li>
+               <li>{{ __('Budgets, allocation, forecasts and accounting exports keep using the imported costs only.', 'finops') }}</li>
+            </ul>
+         </div>
+      </div>
+
+      <form method="get" action="{{ page_url }}" class="row g-2 align-items-end mb-3">
+         <div class="col-auto">
+            <label class="form-label" for="finops-native-view">{{ __('Show', 'finops') }}</label>
+            <select class="form-select" id="finops-native-view" name="view">
+               {% for value, label in views %}<option value="{{ value }}"{{ value == filters.view ? ' selected' }}>{{ label }}</option>{% endfor %}
+            </select>
+         </div>
+         <div class="col-auto">
+            <label class="form-label" for="finops-native-days">{{ __('Due within (days)', 'finops') }}</label>
+            <input class="form-control" id="finops-native-days" type="number" name="days" min="1" max="{{ max_days }}" value="{{ filters.days }}" />
+         </div>
+         <div class="col-auto">
+            <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Filter', 'finops') }}</button>
+            <a href="{{ export_url }}" class="btn btn-outline-secondary"><i class="ti ti-file-download me-1"></i>{{ __('Export (CSV)', 'finops') }}</a>
+         </div>
+      </form>
+
+      {% if rows is empty %}
+         <div class="alert alert-info" style="max-width: 1100px;"><i class="ti ti-info-circle me-1"></i>{{ __('No contract or license matches in your entities.', 'finops') }}</div>
+      {% else %}
+         {% if count > rows|length %}
+            <p class="text-muted">{{ __('The first %1$d of %2$d are shown: use the filter or the CSV export for the others.', 'finops')|format(rows|length, count) }}</p>
+         {% endif %}
+         <form method="post" action="{{ page_url }}?view={{ filters.view }}&amp;days={{ filters.days }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+            <div class="card mb-3">
+               {% if can_decide %}
+                  <div class="card-header d-flex flex-wrap gap-2 align-items-center">
+                     <label for="finops-native-decision">{{ __('For the ticked lines:', 'finops') }}</label>
+                     <select class="form-select w-auto" id="finops-native-decision" name="decision">
+                        {% for value, label in decisions %}<option value="{{ value }}"{{ value == 'count' ? ' selected' }}>{{ label }}</option>{% endfor %}
+                     </select>
+                     <button type="submit" name="decide" value="1" class="btn btn-primary"><i class="ti ti-check me-1"></i>{{ __('Apply', 'finops') }}</button>
+                  </div>
+               {% endif %}
+               <div class="table-responsive">
+                  <table class="table table-vcenter card-table">
+                     <thead>
+                        <tr>
+                           {% if can_decide %}
+                              <th scope="col"><input type="checkbox" class="form-check-input" aria-label="{{ __('Tick all the lines', 'finops') }}"
+                                 onclick="this.form.querySelectorAll('input[name=\'items[]\']').forEach((box) => { box.checked = this.checked; });" /></th>
+                           {% endif %}
+                           <th scope="col">{{ __('Name') }}</th>
+                           <th scope="col">{{ __('Entity') }}</th>
+                           <th scope="col">{{ __('End or renewal', 'finops') }}</th>
+                           <th scope="col">{{ __('Amounts and periods', 'finops') }} ({{ currency }})</th>
+                           <th scope="col" class="text-end">{{ __('Cost of the month', 'finops') }}</th>
+                           <th scope="col">{{ __('Decision', 'finops') }}</th>
+                           <th scope="col">{{ __('To check', 'finops') }}</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        {% for row in rows %}
+                           <tr>
+                              {% if can_decide %}
+                                 <td><input type="checkbox" class="form-check-input" name="items[]" value="{{ row.key }}" aria-label="{{ row.name }}" /></td>
+                              {% endif %}
+                              <td>
+                                 <i class="ti {{ row.is_contract ? 'ti-file-text' : 'ti-key' }} me-1 text-muted" aria-hidden="true"></i><a href="{{ row.url }}">{{ row.name }}</a>
+                                 <div class="small text-muted">{{ row.is_contract ? _n('Contract', 'Contracts', 1) : _n('License', 'Licenses', 1) }}</div>
+                              </td>
+                              <td>{{ row.entity }}</td>
+                              <td>
+                                 {% if row.state == 'open' %}
+                                    <span class="text-muted">{{ __('No end date', 'finops') }}</span>
+                                 {% else %}
+                                    <span class="badge {{ {expired: 'bg-danger-subtle text-danger-emphasis', due: 'bg-warning-subtle text-warning-emphasis', ok: 'bg-success-subtle text-success-emphasis'}[row.state] }}">
+                                       <i class="ti {{ {expired: 'ti-calendar-x', due: 'ti-alarm', ok: 'ti-calendar-check'}[row.state] }} me-1"></i>{{ row.end }}</span>
+                                    <div class="small text-muted">{{ row.state == 'expired' ? __('Expired', 'finops') : (row.renewal == tacit ? __('Tacit renewal', 'finops') : '') }}</div>
+                                 {% endif %}
+                              </td>
+                              <td class="small">
+                                 {% for part in row.shown %}
+                                    <div>{{ part.cost|number_format(2, '.', ' ') }} : {{ part.from }} <i class="ti ti-arrow-right" aria-hidden="true"></i> {{ part.to }} <span class="text-muted">({{ rules[part.rule] }})</span></div>
+                                 {% else %}
+                                    <span class="text-muted">{{ __('No dated amount', 'finops') }}</span>
+                                 {% endfor %}
+                                 {% if row.parts|length > row.shown|length %}<div class="text-muted">+ {{ row.parts|length - row.shown|length }}</div>{% endif %}
+                              </td>
+                              <td class="text-end">{{ row.month|number_format(2, '.', ' ') }}</td>
+                              <td>
+                                 {% if row.covered %}
+                                    <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-link me-1"></i>{{ __('Covered by its contract', 'finops') }}</span>
+                                 {% elseif row.counted %}
+                                    <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('Counted in the totals', 'finops') }}</span>
+                                 {% elseif row.decision == '' %}
+                                    <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-help me-1"></i>{{ decisions[row.decision] }}</span>
+                                 {% else %}
+                                    <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-ban me-1"></i>{{ decisions[row.decision] }}</span>
+                                 {% endif %}
+                                 {% if row.user %}<div class="small text-muted">{{ row.user }}, {{ row.decided_on|slice(0, 10) }}</div>{% endif %}
+                              </td>
+                              <td class="small">
+                                 {% for check in row.checks %}<div><i class="ti ti-alert-triangle text-warning me-1" aria-hidden="true"></i>{{ check }}</div>{% endfor %}
+                              </td>
+                           </tr>
+                        {% endfor %}
+                     </tbody>
+                  </table>
+               </div>
+            </div>
+         </form>
+      {% endif %}
+      <p class="small text-muted">
+         <i class="ti ti-bell me-1"></i>{{ __('To be warned by email before an end date, use the alarms of GLPI on contracts and licenses: Administration > Entities, Notifications tab.', 'finops') }}
+      </p>
+   {% endif %}
+</div>

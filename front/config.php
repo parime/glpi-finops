@@ -69,6 +69,15 @@ if (isset($_POST['update_support'])) {
     Html::redirect(ConfigPage::url(ConfigPage::TAB_SUPPORT));
 }
 
+// Coûts des contrats et des licences de GLPI (issue #15), onglet Contrats et licences.
+if (isset($_POST['update_native'])) {
+    $saved = Config::saveNative($_POST);
+    Session::addMessageAfterRedirect(htmlescape($saved
+        ? __('Settings saved.', 'finops')
+        : __('Give the currency as a three-letter code (EUR, USD...).', 'finops')), false, $saved ? INFO : ERROR);
+    Html::redirect(ConfigPage::url(ConfigPage::TAB_NATIVE));
+}
+
 // Assistant de première configuration (issue #128) : il ne garde que son propre état (étapes
 // passées, assistant terminé), jamais un réglage du plugin.
 $wizard = SetupWizard::forPlugin();
@@ -151,6 +160,9 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'opencost_clusters' => $tab === ConfigPage::TAB_SOURCES ? OpenCostCluster::listing() : [],
     'opencost_action'   => Menu::url('opencost'),
     'opencost_options'  => OpenCostCluster::options(),
+    // Coûts des contrats et des licences de GLPI (issue #15).
+    'native_currency' => Config::nativeCurrency(),
+    'native_url'      => Menu::url(Menu::TAB_NATIVE),
     // Relevé du temps passé (issue #166).
     'support_rates'      => $tab === ConfigPage::TAB_SUPPORT ? SupportRates::listing() : [],
     'support_categories' => SupportRates::freeCategories(),

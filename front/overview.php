@@ -20,6 +20,8 @@ use GlpiPlugin\Finops\BudgetMonitor;
 use GlpiPlugin\Finops\BusinessMetric;
 use GlpiPlugin\Finops\CostReport;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\NativeCost;
+use GlpiPlugin\Finops\NativeCostMonths;
 
 // Page d'accueil du plugin, seule entrée de menu (Gestion > FinOps) : droit de lecture du plugin.
 Session::checkRight(Menu::RIGHTNAME, READ);
@@ -40,6 +42,9 @@ TemplateRenderer::getInstance()->display('@finops/overview.html.twig', [
         static fn (array $m): bool => $m['is_active']
     )),
     'unitcost_url' => Menu::url(Menu::TAB_UNITCOSTS),
+    // Contrats et licences de GLPI (issue #15) : à côté des coûts importés, s'ils sont activés.
+    'native_url'    => Menu::url(Menu::TAB_NATIVE),
+    'native_tables' => NativeCost::types() === [] ? [] : NativeCostMonths::tables(NativeCost::items(date('Y-m-d'))),
     // Vues enregistrées (issue #169).
     'views_url' => Menu::url(Menu::TAB_VIEWS),
     // Coûts du support et relevé du temps passé (issue #166).

@@ -84,6 +84,8 @@ final class Backup
         OpenCostTables::ALLOCATIONS,
         M365Tables::TENANTS,
         M365Tables::LICENSES,
+        NativeCostTables::DECISIONS,
+        NativeCostTables::FROZEN,
         OvhTables::ACCOUNTS,
         RecommendationTables::RECOMMENDATIONS,
         SangforTables::ACCOUNTS,
