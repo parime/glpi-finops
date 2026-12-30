@@ -94,7 +94,7 @@ final class Allocation
         $tagKey = self::tagKey($dimension, $tagKey);
         $sums = [];
         $labels = [];
-        foreach ([self::lines($from, $to), $extra] as $lines) {
+        foreach ([self::lines($from, $to, [$tagKey]), $extra] as $lines) {
             foreach ($lines as $line) {
                 $value = AllocationMath::dimensionValue($line, $dimension, $tagKey);
                 $key = AllocationMath::groupKey($value);
@@ -148,10 +148,17 @@ final class Allocation
         $entities = (int) $rule['is_recursive'] === 1
             ? array_values(getSonsOf('glpi_entities', (int) $rule['entities_id']))
             : [(int) $rule['entities_id']];
+        // Étiquettes que lit la règle : destinataires, et portée des coûts partagés.
+        $names = [$tagKey];
+        if ((string) $rule['shared_scope'] === CostBudget::SCOPE_COST_CENTER) {
+            $names[] = $costCenterTag;
+        } elseif ((string) $rule['shared_scope'] === CostBudget::SCOPE_TAG) {
+            $names[] = explode('=', (string) $rule['shared_value'], 2)[0];
+        }
         $direct = [];
         $shared = [];
         $labels = [];
-        foreach (self::lines($from, $to, $entities) as $line) {
+        foreach (self::lines($from, $to, $names, $entities) as $line) {
             $currency = (string) $line['currency'];
             $direct[$currency] ??= [];
             $shared[$currency] ??= 0.0;
@@ -273,12 +280,14 @@ final class Allocation
 
     /**
      * Coûts de la période agrégés par devise, entité, fournisseur, compte, service et jeu
-     * d'étiquettes, dans les entités de la session (et parmi $entities si donné).
+     * d'étiquettes, dans les entités de la session (et parmi $entities si donné). Les étiquettes
+     * virtuelles (issue #168) parmi $names remplacent celles du fournisseur, montants inchangés.
      *
+     * @param list<string> $names Étiquettes lues par l'appelant.
      * @param list<int>|null $entities
      * @return iterable<array<string, mixed>>
      */
-    private static function lines(string $from, string $to, ?array $entities = null): iterable
+    private static function lines(string $from, string $to, array $names, ?array $entities = null): iterable
     {
         global $DB;
 
@@ -294,14 +303,15 @@ final class Allocation
             $where[] = ['entities_id' => $entities === [] ? [-1] : $entities];
         }
 
-        return $DB->request([
-            'SELECT'  => [
-                'currency', 'entities_id', 'provider', 'account', 'service', 'tags', 'SUM' => 'cost AS total',
-            ],
+        $virtual = VirtualTagResolver::forPeriod($names, $from, $to);
+        $columns = $virtual->columns(['currency', 'entities_id', 'provider', 'account', 'service', 'tags']);
+
+        return $virtual->apply($DB->request([
+            'SELECT'  => [...$columns, 'SUM' => 'cost AS total'],
             'FROM'    => CostTables::LINES,
             'WHERE'   => $where,
-            'GROUPBY' => ['currency', 'entities_id', 'provider', 'account', 'service', 'tags'],
-        ]);
+            'GROUPBY' => $columns,
+        ]));
     }
 
     /**
@@ -309,7 +319,11 @@ final class Allocation
      */
     private static function tagKey(string $dimension, string $tagKey): string
     {
-        return $dimension === AllocationMath::DIMENSION_COST_CENTER ? self::costCenterTag() : trim($tagKey);
+        return match ($dimension) {
+            AllocationMath::DIMENSION_COST_CENTER => self::costCenterTag(),
+            AllocationMath::DIMENSION_TAG         => trim($tagKey),
+            default                               => '',
+        };
     }
 
     /**

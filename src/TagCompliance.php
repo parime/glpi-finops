@@ -122,29 +122,40 @@ final class TagCompliance
 
     /**
      * Ressources choisies par $where (restriction aux entités de la session comprise), avec leurs
-     * étiquettes.
+     * étiquettes : celles du fournisseur (tags), et celles complétées par les étiquettes virtuelles
+     * nommées dans $names (effective, issue #168).
      *
      * @param array<mixed> $where
-     * @return list<array{id: int, provider: string, account: string, tags: array<string, string>}>
+     * @param list<string> $names
+     * @return list<array{id: int, provider: string, account: string, tags: array<string, string>,
+     *     effective: array<string, string>}>
      */
-    private static function scan(array $where): array
+    private static function scan(array $where, array $names = []): array
     {
         global $DB;
+
+        $virtual = VirtualTagResolver::forResources($names);
 
         $table = Resource::getTable();
         $rows = [];
         $iterator = $DB->request([
-            'SELECT' => ['id', 'provider', 'account', 'tags'],
+            'SELECT' => ['id', 'entities_id', 'provider', 'account', 'service', 'region', 'resource', 'tags'],
             'FROM'   => $table,
             'WHERE'  => $where,
             'ORDER'  => ['last_seen DESC', 'id DESC'],
         ]);
         foreach ($iterator as $row) {
+            $tags = TagPolicy::decode($row['tags'] ?? null);
+            $effective = $tags;
+            foreach ($virtual->isActive() ? $virtual->resolve($row) : [] as $result) {
+                $effective = VirtualTagMath::replace($effective, $result['name'], $result['value']);
+            }
             $rows[] = [
-                'id'       => (int) $row['id'],
-                'provider' => (string) $row['provider'],
-                'account'  => (string) $row['account'],
-                'tags'     => TagPolicy::decode($row['tags'] ?? null),
+                'id'        => (int) $row['id'],
+                'provider'  => (string) $row['provider'],
+                'account'   => (string) $row['account'],
+                'tags'      => $tags,
+                'effective' => $effective,
             ];
         }
 
@@ -170,21 +181,30 @@ final class TagCompliance
     }
 
     /**
-     * Taux de conformité global, par fournisseur et par compte.
+     * Taux de conformité global, par fournisseur et par compte. covered : ressources non conformes chez
+     * le fournisseur, mais dont des étiquettes virtuelles donnent toutes les étiquettes obligatoires.
      *
      * @return array{required: list<string>, owner_tag: string, total: int, compliant: int, rate: ?int,
+     *     covered: int, covered_rate: ?int,
      *     owner_unknown: int, owner_missing: int, groups: list<array{provider: string, account: string,
      *     total: int, compliant: int, rate: ?int, owner_unknown: int, owner_missing: int}>}
      */
     public static function summary(): array
     {
         $settings = self::settings();
-        $rows = self::scan((new DbUtils())->getEntitiesRestrictCriteria(Resource::getTable(), '', '', false));
+        $rows = self::scan(
+            (new DbUtils())->getEntitiesRestrictCriteria(Resource::getTable(), '', '', false),
+            $settings['required']
+        );
         $owners = self::ownersOf($rows, $settings);
         $all = ['total' => 0, 'compliant' => 0, 'owner_unknown' => 0, 'owner_missing' => 0];
         $groups = [];
+        $covered = 0;
         foreach ($rows as $row) {
             $verdict = self::evaluate($row['tags'], $settings, $owners);
+            if ($verdict['missing'] !== [] && TagPolicy::missing($row['effective'], $settings['required']) === []) {
+                $covered++;
+            }
             $key = $row['provider'] . "\x1F" . $row['account'];
             $groups[$key] ??= ['provider' => $row['provider'], 'account' => $row['account'], 'total' => 0,
                 'compliant' => 0, 'owner_unknown' => 0, 'owner_missing' => 0];
@@ -205,7 +225,12 @@ final class TagCompliance
             $list[] = $group + ['rate' => self::rate($group['total'], $group['compliant'])];
         }
 
-        return $settings + $all + ['rate' => self::rate($all['total'], $all['compliant']), 'groups' => $list];
+        return $settings + $all + [
+            'rate'         => self::rate($all['total'], $all['compliant']),
+            'covered'      => $covered,
+            'covered_rate' => self::rate($all['total'], $all['compliant'] + $covered),
+            'groups'       => $list,
+        ];
     }
 
     /** Pourcentage arrondi vers le bas (100 seulement quand tout est conforme) ; null sans ressource. */

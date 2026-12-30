@@ -39,7 +39,8 @@ namespace GlpiPlugin\Finops\Import;
  *   achats. EffectiveCost (coût amorti) n'est jamais lu ni ajouté : additionner les deux compterait
  *   deux fois les engagements ;
  * - devise : BillingCurrency (« Billing Currency »), la devise de BilledCost ;
- * - étiquettes : Tags (« Tags », objet JSON clé-valeur, section « Key-Value Format »).
+ * - étiquettes : Tags (« Tags », objet JSON clé-valeur, section « Key-Value Format ») ;
+ * - région : RegionId (« Region ID »), sinon RegionName (« Region Name »).
  *
  * Catégories de charge (section « Charge Category ») : les lignes Usage, Purchase, Tax, Credit et
  * Adjustment sont toutes gardées, avec leur signe. La section « Billed Cost » impose que la somme
@@ -74,6 +75,7 @@ final class FocusFormat
         'cost'     => ['BilledCost'],
         'currency' => ['BillingCurrency'],
         'tags'     => ['Tags'],
+        'region'   => ['RegionId', 'RegionName'],
     ];
 
     /** Valeur nulle écrite par les exports CSV FOCUS. */

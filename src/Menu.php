@@ -50,6 +50,8 @@ class Menu extends MenuBase
     public const TAB_FORECAST = 'forecast';
     /** Coûts unitaires (issue #167) : sous-page de l'onglet Coûts, comme les prévisions. */
     public const TAB_UNITCOSTS = 'unitcost';
+    /** Étiquettes virtuelles (issue #168) : sous-page de l'onglet Répartition. */
+    public const TAB_VIRTUAL_TAGS = 'virtualtag';
     /** Coûts du support et relevé du temps passé (issue #166) : sous-pages de l'onglet Coûts. */
     public const TAB_SUPPORT = 'supportcost';
     public const TAB_SUPPORT_TIME = 'supporttime';

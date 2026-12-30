@@ -220,13 +220,16 @@ class AccountingExport extends RecordBase
         if ($session !== []) {
             $where[] = $session;
         }
-        $iterator = $DB->request([
-            'SELECT'  => ['entities_id', 'currency', 'tags', 'SUM' => 'cost AS total', 'COUNT' => 'id AS nb'],
+        $tagKey = Allocation::costCenterTag();
+        // Étiquettes virtuelles (issue #168) : appliquées à la lecture, montants inchangés.
+        $virtual = VirtualTagResolver::forPeriod([$tagKey], $month, $month);
+        $columns = $virtual->columns(['entities_id', 'currency', 'tags']);
+        $iterator = $virtual->apply($DB->request([
+            'SELECT'  => [...$columns, 'SUM' => 'cost AS total', 'COUNT' => 'id AS nb'],
             'FROM'    => CostTables::LINES,
             'WHERE'   => $where,
-            'GROUPBY' => ['entities_id', 'currency', 'tags'],
-        ]);
-        $tagKey = Allocation::costCenterTag();
+            'GROUPBY' => $columns,
+        ]));
         $names = [];
         $groups = [];
         foreach ($iterator as $line) {

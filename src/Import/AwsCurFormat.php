@@ -45,6 +45,7 @@ namespace GlpiPlugin\Finops\Import;
  *   CUR 2.0, présente seulement si l'export inclut les identifiants de ressource) ;
  * - coût : lineItem/UnblendedCost | line_item_unblended_cost (coût non mixé, celui de la facture) ;
  * - devise : lineItem/CurrencyCode | line_item_currency_code ;
+ * - région : product/region puis product/regioncode | product_region_code ;
  * - étiquettes (CUR historique seulement) : une colonne par étiquette, resourceTags/user:<clé>
  *   pour les étiquettes définies par l'utilisateur (clé gardée sans « user: ») et
  *   resourceTags/aws:<clé> pour celles créées par AWS (clé gardée entière). Une cellule vide
@@ -84,6 +85,7 @@ final class AwsCurFormat
         'resource' => ['lineItem/ResourceId', 'line_item_resource_id'],
         'cost'     => ['lineItem/UnblendedCost', 'line_item_unblended_cost'],
         'currency' => ['lineItem/CurrencyCode', 'line_item_currency_code'],
+        'region'   => ['product/region', 'product/regioncode', 'product_region_code'],
     ];
 
     /** Colonnes obligatoires une fois l'en-tête lu (le fournisseur est fixe). */
