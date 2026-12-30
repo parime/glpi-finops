@@ -29,7 +29,7 @@ use GlpiPlugin\Finops\Ai\AiTransport;
 final class FakeAiApi implements AiTransport
 {
     /** Clé fictive, sans la forme d'une vraie. */
-    public const SECRET = 'cle-' . 'fictive-' . 'finops';
+    public const SECRET = 'cle-' . 'fictive-' . 'finops-' . 'tests';
 
     /** @var list<string> */
     public array $urls = [];
