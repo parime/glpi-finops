@@ -29,6 +29,7 @@ use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Import\PendingUpload;
 use GlpiPlugin\Finops\Import\UploadedCsv;
+use GlpiPlugin\Finops\ImportSource;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
 use GlpiPlugin\Finops\OvhAccount;
@@ -190,6 +191,11 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'rates_month'   => (new DateTimeImmutable('first day of last month'))->format('Y-m'),
     'can_rate'        => ExchangeRate::canManage(),
     'can_delete_rate' => ExchangeRate::canManage(PURGE),
+    // Fichiers lus automatiquement d'un dossier ou d'un stockage objet (issue #24).
+    'file_sources'  => ImportSource::listing(true),
+    'file_action'   => Menu::url('importsource'),
+    'file_config'   => ImportSource::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    'file_task_on'  => ImportSource::taskIsOn(),
     // Lecture des fournisseurs d'IA générative (issue #171).
     'ai_accounts'   => AiAccount::listing(),
     'ai_url'        => Menu::url('aiprovider'),

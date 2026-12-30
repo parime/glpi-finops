@@ -15,6 +15,8 @@ they pay for.
 
 - **Imports** of AWS Cost and Usage Reports (CUR), Azure Cost Management exports, the Google
   Cloud billing export, FOCUS files and a generic CSV format: preview before writing, re-import without duplicates, import log.
+- **Scheduled import**, off by default: the new files of a server folder, an S3 storage (Amazon and compatible)
+  or an Azure Blob container, read only once and never changed.
 - **Direct read-only connections**: AWS Cost Explorer (daily costs per account and service, paid
   calls kept within a limit), Azure Cost Management API (cost details of a subscription, one report
   per finished month, read-only service principal), Google Cloud (billing export read in
@@ -26,6 +28,8 @@ they pay for.
   and Hyper-V (CSV file made by PowerShell), from your prices per platform, cluster or host.
 - **Kubernetes**: the cost of a cluster per namespace and workload, read from OpenCost, with idle capacity
   shown apart. It splits the cost of the nodes already imported and never inflates a total.
+- **Containerized services**: with the Docker Inventory plugin, the cost of each service from the cost of its
+  host, and what it reserves above its measured usage, as an amount.
 - **Microsoft 365 licenses** bought, assigned and unused (Microsoft Graph, read only): estimated
   monthly saving and review ticket; no name stored, nothing added to the totals.
 - **Provider dependency**: share of each provider in the spending, linked GLPI suppliers and, with GRC

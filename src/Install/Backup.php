@@ -83,6 +83,8 @@ final class Backup
         CostViewTables::SENDINGS,
         ExchangeRateTables::RATES,
         GcpTables::ACCOUNTS,
+        ImportSourceTables::SOURCES,
+        ImportSourceTables::FILES,
         OpenCostTables::CLUSTERS,
         OpenCostTables::MONTHS,
         OpenCostTables::ALLOCATIONS,

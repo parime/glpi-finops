@@ -88,6 +88,18 @@ final class CronTasks
                 'mode'    => 1, // CronTask::MODE_INTERNAL
             ],
         ],
+        // Fichiers de coûts déposés dans un dossier ou un stockage objet (issue #24), chaque heure, désactivée :
+        // l'administrateur l'active et coche les sources.
+        [
+            'itemtype'  => \GlpiPlugin\Finops\ImportSource::class,
+            'name'      => 'costfiles',
+            'frequency' => 3600, // HOUR_TIMESTAMP
+            'options'   => [
+                'comment' => 'Reads the new cost files of the folders and storages marked for the scheduled read',
+                'mode'    => 1, // CronTask::MODE_INTERNAL
+                'state'   => 0, // CronTask::STATE_DISABLE
+            ],
+        ],
         // Envoi des vues de coûts enregistrées (issue #169), une fois par jour, désactivé : une vue
         // part au plus une fois par période et par destinataire.
         [

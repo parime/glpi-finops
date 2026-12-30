@@ -21,6 +21,7 @@ Compatible with GLPI 11 and 12, PHP 8.2 and later.
 - Direct read-only connection to OVHcloud (invoices and Public Cloud usage) and to Sangfor SCP (virtual machines costed from a price grid you set).
 - On-premises virtualization: daily cost of each virtual machine on Proxmox VE, Hyper-V and VMware vSphere, from your own prices.
 - Kubernetes: cost of a cluster per namespace and workload, read from OpenCost, with idle capacity shown apart. It splits the cost of the nodes already imported and never inflates a total.
+- Containerized services: with the Docker Inventory plugin, the cost of each service from the cost of its host, and what it reserves above its measured usage, as an amount.
 - Costs by provider and by month, one table per currency: two currencies are never added up.
 
 **Costs tied to your assets**
@@ -58,6 +59,7 @@ Compatible GLPI 11 et 12, PHP 8.2 et plus.
 - Connexion directe en lecture seule à OVHcloud (factures et consommation Public Cloud) et à Sangfor SCP (machines virtuelles chiffrées selon votre grille de prix).
 - Virtualisation sur site : coût par jour de chaque machine virtuelle Proxmox VE, Hyper-V et VMware vSphere, d'après vos propres prix.
 - Kubernetes : coût d’un cluster par namespace et par charge de travail, lu dans OpenCost, avec la capacité inutilisée à part. Il répartit le coût des nœuds déjà importé, sans jamais gonfler un total.
+- Services conteneurisés : avec le plugin Inventaire Docker, le coût de chaque service d’après celui de son hôte, et ce qu’il réserve au-delà de sa consommation mesurée, en devise.
 - Coûts par fournisseur et par mois, une table par devise : deux devises ne sont jamais additionnées.
 
 **Des coûts reliés à vos actifs**

@@ -24,7 +24,9 @@ use GlpiPlugin\Finops\AzureSubscription;
 use GlpiPlugin\Finops\ChargebackRule;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
+use GlpiPlugin\Finops\Files\AllowedFolders;
 use GlpiPlugin\Finops\GcpAccount;
+use GlpiPlugin\Finops\ImportSource;
 use GlpiPlugin\Finops\M365Tenant;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
@@ -149,6 +151,11 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'gcp_accounts' => $tab === ConfigPage::TAB_SOURCES ? GcpAccount::listing() : [],
     'gcp_action'   => Menu::url('gcp'),
     'gcp_limits'   => GcpAccount::limits(),
+    // Fichiers lus automatiquement (issue #24), sans leurs secrets.
+    'file_sources' => $tab === ConfigPage::TAB_SOURCES ? ImportSource::listing() : [],
+    'file_action'  => Menu::url('importsource'),
+    'file_folders' => AllowedFolders::all(),
+    'file_task_on' => ImportSource::taskIsOn(),
     // Organisations Scaleway (issue #27), sans leur clé.
     'scaleway_accounts' => $tab === ConfigPage::TAB_SOURCES ? ScalewayAccount::listing() : [],
     'scaleway_action'   => Menu::url('scaleway'),

@@ -19,7 +19,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Import;
 
-use finfo;
 use GlpiPlugin\Finops\Config;
 
 /** Contrôles d'un fichier CSV déposé, avant toute lecture : envoi, nom, taille et type réel du contenu. */
@@ -45,14 +44,9 @@ final class UploadedCsv
         if ((int) $file['size'] > Config::maxUploadBytes()) {
             return CostImporter::errorLabel(CsvCostParser::E_TOO_LARGE);
         }
-        $mime = (string) (new finfo(FILEINFO_MIME_TYPE))->file((string) $file['tmp_name']);
-        $textMime = str_starts_with($mime, 'text/')
-            || in_array($mime, ['application/csv', 'application/vnd.ms-excel'], true)
-            // CSV compressé en gzip (.csv.gz, livraison du CUR AWS, issue #3) : contenu vérifié
-            // après décompression bornée par CsvCostParser::readFile.
-            || (CsvCostParser::isGzipName((string) $file['name'])
-                && in_array($mime, ['application/gzip', 'application/x-gzip'], true));
 
-        return $textMime ? '' : CostImporter::errorLabel(CsvCostParser::E_BINARY);
+        return CostFileCheck::isText((string) $file['tmp_name'], (string) $file['name'])
+            ? ''
+            : CostImporter::errorLabel(CsvCostParser::E_BINARY);
     }
 }

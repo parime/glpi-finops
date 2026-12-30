@@ -117,6 +117,12 @@ msgstr "Custos de nuvem e virtualização"
 msgid "Import costs"
 msgstr "Importar custos"
 
+msgid "Link resources to assets"
+msgstr "Vincular recursos a ativos"
+
+msgid "Delete an import"
+msgstr "Excluir uma importação"
+
 msgid "Resource"
 msgid_plural "Resources"
 msgstr[0] "Recurso"
@@ -2189,6 +2195,11 @@ msgstr "Passe para um tamanho menor, ou agrupe a carga com outra máquina."
 msgid "Power state"
 msgstr "Estado de energia"
 
+msgid ""
+"Read automatically from Sangfor SCP; in a CSV file, a tag such as power=off."
+msgstr ""
+"Lido automaticamente do Sangfor SCP; num arquivo CSV, uma tag como power=off."
+
 msgid "Attachment of disks and IP addresses"
 msgstr "Conexão de discos e endereços IP"
 
@@ -3549,11 +3560,11 @@ msgid "Give the subscription a name."
 msgstr "Dê um nome à assinatura."
 
 msgid ""
-"The tenant ID is a GUID or a domain name, for example "
-"contoso.onmicrosoft.com."
+"The tenant ID is a GUID or a domain name, for example contoso.onmicrosoft."
+"com."
 msgstr ""
-"O ID do locatário é um GUID ou um nome de domínio, por exemplo "
-"contoso.onmicrosoft.com."
+"O ID do locatário é um GUID ou um nome de domínio, por exemplo contoso."
+"onmicrosoft.com."
 
 msgid ""
 "The application (client) ID is a GUID, for example "
@@ -4267,8 +4278,8 @@ msgstr "Ler também as recomendações de economia"
 msgid ""
 "Read only, from AWS Cost Optimization Hub (no extra charge), shown in FinOps "
 "> Optimization > Provider recommendations. Cost Optimization Hub must be "
-"enabled in the AWS console, and the key needs the cost-optimization-"
-"hub:ListRecommendations action (see the policy below). Daily scheduled task: "
+"enabled in the AWS console, and the key needs the cost-optimization-hub:"
+"ListRecommendations action (see the policy below). Daily scheduled task: "
 "\"%s\"."
 msgstr ""
 "Somente leitura, do AWS Cost Optimization Hub (sem custo adicional), "
@@ -6231,6 +6242,17 @@ msgid "Never count the same cost twice"
 msgstr "Nunca contar o mesmo custo duas vezes"
 
 msgid ""
+"Nodes come from AWS, Azure, OVHcloud, Sangfor or a cost file: keep the first "
+"choice, no total changes. With the second one, the costs are added once each "
+"month is over. You can change your mind: the months that are not closed are "
+"computed again."
+msgstr ""
+"Os nós vêm da AWS, do Azure, da OVHcloud, do Sangfor ou de um arquivo de "
+"custos: mantenha a primeira opção, nenhum total muda. Com a segunda, os "
+"custos são somados ao fim de cada mês. Você pode mudar de ideia: os meses "
+"não fechados são recalculados."
+
+msgid ""
 "Off by default: the identity of the server is then no longer checked. "
 "Installing the authority of the certificate on the GLPI server is safer."
 msgstr ""
@@ -7798,6 +7820,12 @@ msgstr "Chamados: %1$d, horas: %2$s"
 msgid "parent entity"
 msgstr "entidade superior"
 
+msgid ""
+"Values the consumed time and the overrun. Leave empty to show only times."
+msgstr ""
+"Valoriza o tempo consumido e o excedente. Deixe vazio para mostrar apenas "
+"tempos."
+
 msgid "Provider dependency"
 msgstr "Dependência dos provedores"
 
@@ -8255,13 +8283,13 @@ msgid "Give the connection a name."
 msgstr "Dê um nome à conexão."
 
 msgid ""
-"Enter the full name of the table that Cloud Billing exports: "
-"project.dataset.gcp_billing_export_v1_... (standard) or "
-"project.dataset.gcp_billing_export_resource_v1_... (detailed)."
+"Enter the full name of the table that Cloud Billing exports: project.dataset."
+"gcp_billing_export_v1_... (standard) or project.dataset."
+"gcp_billing_export_resource_v1_... (detailed)."
 msgstr ""
-"Informe o nome completo da tabela exportada pelo Cloud Billing: "
-"projeto.conjunto.gcp_billing_export_v1_... (padrão) ou "
-"projeto.conjunto.gcp_billing_export_resource_v1_... (detalhada)."
+"Informe o nome completo da tabela exportada pelo Cloud Billing: projeto."
+"conjunto.gcp_billing_export_v1_... (padrão) ou projeto.conjunto."
+"gcp_billing_export_resource_v1_... (detalhada)."
 
 msgid ""
 "A project ID has 6 to 30 characters: lowercase letters, digits and hyphens."
@@ -8496,6 +8524,13 @@ msgstr "Volume"
 
 msgid "costs, credits, taxes and adjustments."
 msgstr "custos, créditos, impostos e ajustes."
+
+msgid ""
+"Proxmox, Hyper-V and VMware are planned: see the roadmap issues of the "
+"project."
+msgstr ""
+"Proxmox, Hyper-V e VMware estão previstos: veja as issues do roteiro do "
+"projeto."
 
 msgid "Amounts to correct: %s"
 msgstr "Valores a corrigir: %s"
@@ -8879,6 +8914,538 @@ msgid ""
 msgstr ""
 "Valores em moedas diferentes só são somados depois de convertidos na moeda "
 "de referência, pela taxa do seu mês."
+
+msgid "Source saved. Click \"Test\" to check that GLPI can read it."
+msgstr ""
+"Fonte salva. Clique em \"Testar\" para verificar se o GLPI consegue lê-la."
+
+msgid "Source saved."
+msgstr "Fonte salva."
+
+msgid "Source deleted; the costs already imported are kept."
+msgstr "Fonte excluída; os custos já importados são mantidos."
+
+#, php-format
+msgid "%1$s: the test failed. %2$s"
+msgstr "%1$s: o teste falhou. %2$s"
+
+#, php-format
+msgid "%1$s: the test works. %2$s"
+msgstr "%1$s: o teste funciona. %2$s"
+
+#, php-format
+msgid "Read failed, the costs already imported are kept: %s"
+msgstr "Falha na leitura, os custos já importados são mantidos: %s"
+
+msgid "This file will be read again at the next read."
+msgstr "Este arquivo será lido novamente na próxima leitura."
+
+#, php-format
+msgid ""
+"This file was replaced, and %d line already imported is no longer in it. "
+"Importing it would count revised costs twice: delete its previous import in "
+"the import log, then click \"Read again\"."
+msgid_plural ""
+"This file was replaced, and %d lines already imported are no longer in it. "
+"Importing it would count revised costs twice: delete its previous import in "
+"the import log, then click \"Read again\"."
+msgstr[0] ""
+"Este arquivo foi substituído, e %d linha já importada não está mais nele. "
+"Importá-lo contaria duas vezes custos revisados: exclua a importação "
+"anterior no registro de importações e clique em \"Ler novamente\"."
+msgstr[1] ""
+"Este arquivo foi substituído, e %d linhas já importadas não estão mais nele. "
+"Importá-lo contaria duas vezes custos revisados: exclua a importação "
+"anterior no registro de importações e clique em \"Ler novamente\"."
+
+#, php-format
+msgid "First rejected line: %1$d. %2$s"
+msgstr "Primeira linha rejeitada: %1$d. %2$s"
+
+msgid "Same content as a file already read: nothing to import."
+msgstr "Mesmo conteúdo de um arquivo já lido: nada a importar."
+
+msgid "This folder is not in the list of folders allowed on the GLPI server."
+msgstr "Esta pasta não está na lista de pastas permitidas no servidor GLPI."
+
+msgid "This folder does not exist on the GLPI server, or GLPI may not open it."
+msgstr "Esta pasta não existe no servidor GLPI, ou o GLPI não pode abri-la."
+
+msgid ""
+"GLPI may not read this folder or one of its subfolders: give read access to "
+"the account of the web server."
+msgstr ""
+"O GLPI não pode ler esta pasta ou uma de suas subpastas: dê acesso de "
+"leitura à conta do servidor web."
+
+#, php-format
+msgid "More than %d files here: choose a more precise folder or prefix."
+msgstr ""
+"Mais de %d arquivos aqui: escolha uma pasta ou um prefixo mais preciso."
+
+msgid ""
+"The storage cannot be reached: check its address, the network, the proxy and "
+"its certificate."
+msgstr ""
+"O armazenamento está inacessível: verifique o endereço, a rede, o proxy e o "
+"certificado."
+
+msgid ""
+"The storage refused the identifiers: check the key or the application, and "
+"its secret."
+msgstr ""
+"O armazenamento recusou as credenciais: verifique a chave ou o aplicativo, e "
+"seu segredo."
+
+msgid ""
+"The storage refused access: check the key or application, then its right to "
+"list and read files."
+msgstr ""
+"O armazenamento recusou o acesso: verifique a chave ou o aplicativo, e "
+"depois seu direito de listar e ler estes arquivos."
+
+msgid "The bucket or container does not exist at this address."
+msgstr "O bucket ou contêiner não existe neste endereço."
+
+msgid "The bucket is in another region: correct the region or the address."
+msgstr "O bucket está em outra região: corrija a região ou o endereço."
+
+msgid ""
+"The clock of the GLPI server is wrong: the storage refuses its requests."
+msgstr ""
+"O relógio do servidor GLPI está errado: o armazenamento recusa suas "
+"solicitações."
+
+msgid "The storage limits the number of calls: try again later."
+msgstr "O armazenamento limita o número de chamadas: tente mais tarde."
+
+msgid "The storage is unavailable: try again later."
+msgstr "O armazenamento está indisponível: tente mais tarde."
+
+msgid "The settings of this source are incomplete."
+msgstr "As configurações desta fonte estão incompletas."
+
+msgid "This source is already being read: try again in a few minutes."
+msgstr "Esta fonte já está sendo lida: tente em alguns minutos."
+
+msgid ""
+"GLPI could not save the costs of a file: it will be read again next time."
+msgstr ""
+"O GLPI não conseguiu salvar os custos de um arquivo: ele será lido novamente "
+"na próxima vez."
+
+msgid "GLPI may not open this file: check its access rights."
+msgstr "O GLPI não pode abrir este arquivo: verifique seus direitos de acesso."
+
+msgid "This file is in an archive tier: restore it in the storage first."
+msgstr "Este arquivo está arquivado: restaure-o primeiro no armazenamento."
+
+msgid "The storage sent an unexpected answer."
+msgstr "O armazenamento enviou uma resposta inesperada."
+
+msgid "Automatic file source"
+msgid_plural "Automatic file sources"
+msgstr[0] "Fonte de arquivos automática"
+msgstr[1] "Fontes de arquivos automáticas"
+
+msgid "Server folder"
+msgstr "Pasta do servidor"
+
+msgid "S3 storage"
+msgstr "Armazenamento S3"
+
+msgid "Azure Blob"
+msgstr "Azure Blob"
+
+msgid "Give the source a name."
+msgstr "Dê um nome à fonte."
+
+msgid ""
+"Not saved: you need the right to import costs in this entity, because the "
+"source will create costs in it."
+msgstr ""
+"Não salvo: você precisa do direito de importar custos nesta entidade, pois a "
+"fonte criará custos nela."
+
+msgid ""
+"The entity cannot change once files have been read: add another source "
+"instead."
+msgstr ""
+"A entidade não pode mudar depois que arquivos foram lidos: adicione outra "
+"fonte."
+
+msgid "Choose a type of source."
+msgstr "Escolha um tipo de fonte."
+
+msgid ""
+"The address of the storage is its name or IP address, with an optional port, "
+"without path."
+msgstr ""
+"O endereço do armazenamento é seu nome ou endereço IP, com uma porta "
+"opcional, sem caminho."
+
+msgid "Give the region, for example eu-west-3."
+msgstr "Informe a região, por exemplo eu-west-3."
+
+msgid ""
+"Give the exact name of the bucket (lowercase letters, digits, dots and "
+"hyphens)."
+msgstr ""
+"Informe o nome exato do bucket (letras minúsculas, números, pontos e hifens)."
+
+msgid ""
+"Give the access key ID and the secret access key as shown by the storage, "
+"without spaces."
+msgstr ""
+"Informe o ID da chave de acesso e a chave de acesso secreta como mostrados "
+"pelo armazenamento, sem espaços."
+
+msgid ""
+"Not saved: the storage address or the certificate check changed. Enter the "
+"secret access key again: a saved key is only used with the storage it was "
+"entered for."
+msgstr ""
+"Não salvo: o endereço do armazenamento ou a verificação do certificado "
+"mudou. Digite novamente a chave de acesso secreta: uma chave salva só é "
+"usada com o armazenamento para o qual foi digitada."
+
+msgid "A storage account name has 3 to 24 lowercase letters and digits."
+msgstr ""
+"O nome de uma conta de armazenamento tem de 3 a 24 letras minúsculas e "
+"números."
+
+msgid "A container name has 3 to 63 lowercase letters, digits and hyphens."
+msgstr ""
+"O nome de um contêiner tem de 3 a 63 letras minúsculas, números e hifens."
+
+msgid "The prefix is too long or contains forbidden characters."
+msgstr "O prefixo é longo demais ou contém caracteres proibidos."
+
+msgid ""
+"GLPI can open it, but it has no cost file yet (.csv or .txt, compressed or "
+"not)."
+msgstr ""
+"O GLPI consegue abri-la, mas ainda não há arquivo de custos (.csv ou .txt, "
+"compactado ou não)."
+
+#, php-format
+msgid "%1$d cost file found, %2$d to read."
+msgid_plural "%1$d cost files found, %2$d to read."
+msgstr[0] "%1$d arquivo de custos encontrado, %2$d a ler."
+msgstr[1] "%1$d arquivos de custos encontrados, %2$d a ler."
+
+#, php-format
+msgid "First one: %s."
+msgstr "O primeiro: %s."
+
+#, php-format
+msgid "%d other file ignored."
+msgid_plural "%d other files ignored."
+msgstr[0] "%d outro arquivo ignorado."
+msgstr[1] "%d outros arquivos ignorados."
+
+msgid "No new file imported."
+msgstr "Nenhum arquivo novo importado."
+
+#, php-format
+msgid "%1$d file imported, new cost lines: %2$d."
+msgid_plural "%1$d files imported, new cost lines: %2$d."
+msgstr[0] "%1$d arquivo importado, novas linhas de custos: %2$d."
+msgstr[1] "%1$d arquivos importados, novas linhas de custos: %2$d."
+
+#, php-format
+msgid "%d file not imported, to check."
+msgid_plural "%d files not imported, to check."
+msgstr[0] "%d arquivo não importado, a verificar."
+msgstr[1] "%d arquivos não importados, a verificar."
+
+#, php-format
+msgid "%d more file will be read next time."
+msgid_plural "%d more files will be read next time."
+msgstr[0] "Mais %d arquivo será lido na próxima vez."
+msgstr[1] "Mais %d arquivos serão lidos na próxima vez."
+
+#, php-format
+msgid "%d file still being written: it will be read next time."
+msgid_plural "%d files still being written: they will be read next time."
+msgstr[0] "%d arquivo ainda está sendo gravado: será lido na próxima vez."
+msgstr[1] "%d arquivos ainda estão sendo gravados: serão lidos na próxima vez."
+
+msgid "Reads the new cost files of the folders and storages set for it"
+msgstr ""
+"Lê os novos arquivos de custos das pastas e armazenamentos configurados para "
+"isso"
+
+msgid "Files read automatically"
+msgstr "Arquivos lidos automaticamente"
+
+msgid ""
+"Cost files dropped in a folder of the GLPI server, an S3 bucket or an Azure "
+"Blob container, in any of the file formats listed here."
+msgstr ""
+"Arquivos de custos colocados em uma pasta do servidor GLPI, um bucket S3 ou "
+"um contêiner Azure Blob, em qualquer um dos formatos de arquivo listados "
+"aqui."
+
+msgid "Add a server folder"
+msgstr "Adicionar uma pasta do servidor"
+
+msgid "Add an Azure Blob container"
+msgstr "Adicionar um contêiner Azure Blob"
+
+msgid "Add an S3 storage"
+msgstr "Adicionar um armazenamento S3"
+
+msgid "Allowed folder"
+msgstr "Pasta permitida"
+
+msgid "Automatic action disabled"
+msgstr "Ação automática desativada"
+
+msgid "Bucket"
+msgstr "Bucket"
+
+msgid "Container"
+msgstr "Contêiner"
+
+msgid ""
+"Create an access key for GLPI only, limited to listing the bucket and "
+"reading its files:"
+msgstr ""
+"Crie uma chave de acesso só para o GLPI, limitada a listar o bucket e ler "
+"seus arquivos:"
+
+msgid ""
+"Delete this source? The costs already imported are kept, but the list of "
+"files already read is lost."
+msgstr ""
+"Excluir esta fonte? Os custos já importados são mantidos, mas a lista de "
+"arquivos já lidos é perdida."
+
+msgid ""
+"Files encrypted with a customer KMS key also need the kms:Decrypt action on "
+"this key."
+msgstr ""
+"Arquivos criptografados com uma chave KMS do cliente também precisam da ação "
+"kms:Decrypt nessa chave."
+
+msgid "Files in its subfolders are read too."
+msgstr "Os arquivos das subpastas também são lidos."
+
+msgid ""
+"For safety, the folders GLPI may read are listed on the server, in the file "
+"config/local_define.php of GLPI, for example:"
+msgstr ""
+"Por segurança, as pastas que o GLPI pode ler são listadas no servidor, no "
+"arquivo config/local_define.php do GLPI, por exemplo:"
+
+msgid ""
+"GLPI takes the new cost files from the places below, in the same formats as "
+"on the import page, and never changes them. The results are shown in "
+"Management > FinOps > Import."
+msgstr ""
+"O GLPI busca os novos arquivos de custos nos locais abaixo, nos mesmos "
+"formatos da página de importação, e nunca os altera. Os resultados são "
+"exibidos em Gerência > FinOps > Importação."
+
+msgid "Give access to a container, Microsoft documentation"
+msgstr "Dar acesso a um contêiner, documentação da Microsoft"
+
+msgid ""
+"Google Cloud Storage: address storage.googleapis.com, with an HMAC key of a "
+"service account that has the Storage Object Viewer role (not tested on a "
+"real account)."
+msgstr ""
+"Google Cloud Storage: endereço storage.googleapis.com, com uma chave HMAC de "
+"uma conta de serviço com o papel Storage Object Viewer (não testado em uma "
+"conta real)."
+
+msgid "HMAC keys"
+msgstr "Chaves HMAC"
+
+msgid ""
+"Leave empty for Amazon S3. For another storage (MinIO, OVHcloud, "
+"Scaleway...), the address given by the provider, without the bucket name."
+msgstr ""
+"Deixe vazio para o Amazon S3. Para outro armazenamento (MinIO, OVHcloud, "
+"Scaleway...), o endereço informado pelo provedor, sem o nome do bucket."
+
+msgid "No folder is allowed on this server."
+msgstr "Nenhuma pasta é permitida neste servidor."
+
+msgid ""
+"Only for a storage of your own network: the identity of the server is no "
+"longer checked."
+msgstr ""
+"Somente para um armazenamento da sua própria rede: a identidade do servidor "
+"não é mais verificada."
+
+msgid "Place"
+msgstr "Local"
+
+msgid ""
+"Prefer an export of a finished month. An export remade every day under a new "
+"name can hold the same costs with revised amounts: they would be counted "
+"twice, as with an import by hand. A file replaced under the same name is "
+"safe: if lines already imported have changed, it is set aside for someone to "
+"check."
+msgstr ""
+"Prefira a exportação de um mês encerrado. Uma exportação refeita todos os "
+"dias com um novo nome pode conter os mesmos custos com valores revisados: "
+"eles seriam contados duas vezes, como em uma importação manual. Um arquivo "
+"substituído com o mesmo nome não causa problema: se linhas já importadas "
+"mudaram, ele é separado para que alguém verifique."
+
+msgid "Prefix (optional)"
+msgstr "Prefixo (opcional)"
+
+msgid "Reads only the files whose path starts with this text."
+msgstr "Lê somente os arquivos cujo caminho começa com este texto."
+
+msgid ""
+"Register an application in Microsoft Entra ID for GLPI only, create a client "
+"secret for it, then give it the Storage Blob Data Reader role on the "
+"container, and nothing else."
+msgstr ""
+"Registre no Microsoft Entra ID um aplicativo só para o GLPI, crie um segredo "
+"do cliente para ele e atribua a ele a função Storage Blob Data Reader no "
+"contêiner, e nada mais."
+
+msgid "S3 policies, AWS documentation"
+msgstr "Políticas do S3, documentação da AWS"
+
+msgid "Shown on the import page, for example the provider and the customer."
+msgstr "Exibido na página de importação, por exemplo o provedor e o cliente."
+
+msgid "Storage account"
+msgstr "Conta de armazenamento"
+
+msgid "Storage address"
+msgstr "Endereço do armazenamento"
+
+msgid "Subfolder (optional)"
+msgstr "Subpasta (opcional)"
+
+msgid "Tenant ID"
+msgstr "ID do locatário"
+
+msgid "Test"
+msgstr "Testar"
+
+msgid ""
+"The costs of the files are created in this entity. You need the right to "
+"import costs in it."
+msgstr ""
+"Os custos dos arquivos são criados nesta entidade. Você precisa do direito "
+"de importar custos nela."
+
+msgid "The region of the bucket. MinIO uses us-east-1 unless set otherwise."
+msgstr ""
+"A região do bucket. O MinIO usa us-east-1, salvo configuração diferente."
+
+#, php-format
+msgid ""
+"The scheduled task \"%s\" is disabled when the plugin is installed: enable "
+"it in Setup > Automatic actions."
+msgstr ""
+"A tarefa agendada \"%s\" vem desativada na instalação do plugin: ative-a em "
+"Configurar > Ações automáticas."
+
+msgid "This list is set on the server, not here: see the explanation above."
+msgstr "Esta lista é definida no servidor, não aqui: veja a explicação acima."
+
+msgid "Which exports to choose?"
+msgstr "Quais exportações escolher?"
+
+msgid ""
+"Without this line, only the folder files/_plugins/finops/import of GLPI is "
+"allowed: create it, then drop the files in it. The account of the web server "
+"only needs to read them."
+msgstr ""
+"Sem esta linha, só a pasta files/_plugins/finops/import do GLPI é permitida: "
+"crie-a e coloque os arquivos nela. A conta do servidor web só precisa lê-los."
+
+#, php-format
+msgid "%d file to check"
+msgid_plural "%d files to check"
+msgstr[0] "%d arquivo a verificar"
+msgstr[1] "%d arquivos a verificar"
+
+msgid "Already read"
+msgstr "Já lido"
+
+msgid ""
+"GLPI takes the new cost files from a server folder or an online storage, "
+"with the same checks as a file uploaded by hand. A file is read only once, "
+"and is never moved, changed or deleted."
+msgstr ""
+"O GLPI busca os novos arquivos de custos em uma pasta do servidor ou em um "
+"armazenamento on-line, com as mesmas verificações de um arquivo enviado "
+"manualmente. Um arquivo é lido uma única vez e nunca é movido, alterado ou "
+"excluído."
+
+msgid "Import deleted"
+msgstr "Importação excluída"
+
+msgid "Last files read"
+msgstr "Últimos arquivos lidos"
+
+msgid "Manage the folders and storages"
+msgstr "Gerenciar as pastas e os armazenamentos"
+
+msgid "No folder or storage yet."
+msgstr "Nenhuma pasta ou armazenamento ainda."
+
+#, php-format
+msgid ""
+"Nothing is read by itself for now: an administrator must turn on the "
+"automatic action \"%s\" (Setup > Automatic actions). \"Read now\" works "
+"without it."
+msgstr ""
+"Por enquanto nada é lido sozinho: um administrador deve ativar a ação "
+"automática \"%s\" (Configurar > Ações automáticas). \"Ler agora\" funciona "
+"sem ela."
+
+msgid "Read again"
+msgstr "Ler novamente"
+
+msgid "Read only when someone clicks \"Read now\"."
+msgstr "Lido somente quando alguém clica em \"Ler agora\"."
+
+msgid "Refused"
+msgstr "Recusado"
+
+msgid ""
+"A view keeps a question you ask often, for example the cost of each service "
+"last month."
+msgstr ""
+"Uma visão guarda uma pergunta frequente, por exemplo o custo de cada serviço "
+"no mês passado."
+
+msgid "Create your first view"
+msgstr "Criar sua primeira visão"
+
+msgid ""
+"Give it a name, a period and a grouping: it is then one click away, or sent "
+"to you."
+msgstr ""
+"Dê a ela um nome, um período e um agrupamento: ela fica a um clique, ou é "
+"enviada a você."
+
+msgid "Personal"
+msgstr "Pessoal"
+
+msgid "Shared"
+msgstr "Compartilhada"
+
+msgid "Sharing"
+msgstr "Compartilhamento"
+
+#, php-format
+msgid "%d new line"
+msgid_plural "%d new lines"
+msgstr[0] "%d linha nova"
+msgstr[1] "%d linhas novas"
 
 msgid "Virtualization platform saved."
 msgstr "Plataforma de virtualização salva."
@@ -9442,7 +10009,7 @@ msgstr "Reservas não lidas pelo inventário"
 msgid "Reserves nothing: no share"
 msgstr "Não reserva nada: sem parcela"
 
-msgid "Processor or memory not reserved: share incomplete"
+msgid "Partly reserved: share incomplete"
 msgstr "Processador ou memória não reservados: parcela incompleta"
 
 msgid "Host unknown to the inventory"

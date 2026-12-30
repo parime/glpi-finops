@@ -16,6 +16,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
 - **Imports** des rapports AWS Cost and Usage (CUR), des exports Azure Cost Management, de l'export
   de facturation Google Cloud, des fichiers FOCUS et d'un format CSV générique : aperçu avant écriture, réimport sans doublon, journal des
   imports.
+- **Import planifié**, désactivé par défaut : les nouveaux fichiers d'un dossier du serveur, d'un stockage S3
+  (Amazon et compatibles) ou d'un conteneur Azure Blob, lus une seule fois et jamais modifiés.
 - **Connexions directes en lecture seule** : AWS Cost Explorer (coûts quotidiens par compte et par
   service, appels payants bornés), API Azure Cost Management (détail des coûts d'un abonnement, un
   rapport par mois terminé, principal de service en lecture seule), Google Cloud
@@ -27,6 +29,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
   seule) et Hyper-V (fichier CSV produit par PowerShell), d'après vos prix par plateforme, cluster ou hôte.
 - **Kubernetes** : le coût d'un cluster par namespace et par charge de travail, lu dans OpenCost, avec la
   capacité inutilisée à part. Il répartit le coût des nœuds déjà importé, sans jamais gonfler un total.
+- **Services conteneurisés** : avec le plugin Inventaire Docker, le coût de chaque service d'après celui de son
+  hôte, et ce qu'il réserve au-delà de sa consommation mesurée, en devise.
 - **Licences Microsoft 365** achetées, attribuées et inutilisées (Microsoft Graph, lecture seule) :
   économie mensuelle estimée et ticket de revue ; aucun nom enregistré, rien d'ajouté aux totaux.
 - **Contrats et licences de GLPI** à côté des coûts importés, répartis dans le temps : désactivé par

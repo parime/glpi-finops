@@ -34,11 +34,16 @@ final class GuzzleAzureTransport implements AzureTransport
 {
     private Client $client;
 
-    public function __construct()
+    /**
+     * @param bool $allowSelfSigned Certificat non vérifié, sur choix explicite de l'administrateur.
+     * @param bool $rawBody Corps tel qu'il est stocké, sans décompresser un objet marqué « gzip ».
+     */
+    public function __construct(bool $allowSelfSigned = false, bool $rawBody = false)
     {
         global $CFG_GLPI;
 
-        $options = ['timeout' => 120, 'connect_timeout' => 5, 'http_errors' => false, 'allow_redirects' => false];
+        $options = ['timeout' => 120, 'connect_timeout' => 5, 'http_errors' => false, 'allow_redirects' => false,
+            'verify' => !$allowSelfSigned, 'decode_content' => !$rawBody];
         $options += Http::proxyOption((array) $CFG_GLPI);
         $this->client = new Client($options);
     }
