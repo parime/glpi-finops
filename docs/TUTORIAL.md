@@ -543,6 +543,25 @@ forfaits). Traiter ces fichiers comme la base de GLPI : accès limité, mention 
 traitements, durée de conservation de votre politique. Le plugin ne supprime jamais une
 sauvegarde : retirer à la main celles qui ne servent plus.
 
+### Étape 20 : Enregistrer une vue des coûts et la recevoir par courriel
+
+1. Ouvrez **Gestion > FinOps > Coûts**, puis **Vues enregistrées**, et cliquez sur **Nouvelle vue**.
+2. Donnez un nom, choisissez la période (mois en cours, mois précédent ou 12 derniers mois), le
+   regroupement et, si besoin, un fournisseur, un compte ou un service. La période avance toute seule.
+3. La vue reste personnelle, sauf si vous choisissez un groupe. Partager une vue ou l'envoyer à
+   d'autres demande le droit **Rattacher des ressources aux actifs, gérer les budgets** du plugin.
+4. Dans **Envoyer par courriel**, choisissez **Chaque semaine**, **Chaque mois** ou **À la clôture du
+   mois précédent** (clôture faite dans l'onglet **Répartition**). Ajoutez ensuite des personnes ou des
+   groupes : vous êtes le premier destinataire.
+5. Un administrateur active une fois l'envoi : **Configuration > Actions automatiques**, action
+   **costviewreports**. Le texte du message se règle dans **Configuration > Notifications**, modèle
+   « FinOps - Cost view report ».
+
+Chaque personne reçoit seulement les coûts des entités qu'elle peut lire, calculés au moment de l'envoi.
+Un compte désactivé ou sans droit ne reçoit rien. Une même période n'est jamais envoyée deux fois : le
+**journal des envois** de la vue dit ce qui est parti, et pourquoi le reste ne l'est pas. Le message
+contient les 50 premières lignes ; la vue complète et son fichier CSV s'ouvrent dans GLPI.
+
 ## 🇬🇧 English
 
 This tutorial follows, step by step, an administrator discovering FinOps: installation, settings,
@@ -1062,3 +1081,21 @@ key. A value whose name suggests a secret without being encrypted is never copie
 (import authors, budget and time credit owners). Handle these files like the GLPI database: limited
 access, entry in the record of processing activities, retention period of your policy. The plugin
 never deletes a backup: remove the ones no longer needed by hand.
+
+### Step 20: Save a cost view and receive it by email
+
+1. Open **Management > FinOps > Costs**, then **Saved views**, and click **New view**.
+2. Give a name, choose the period (current month, previous month or last 12 months), the grouping and,
+   if needed, a provider, an account or a service. The period moves forward by itself.
+3. The view stays personal unless you choose a group. Sharing a view or sending it to others needs the
+   **Link resources to assets, manage budgets** right of the plugin.
+4. In **Send by email**, choose **Every week**, **Every month** or **When the previous month is closed**
+   (closed in the **Allocation** tab). Then add people or groups: you are the first recipient.
+5. An administrator turns the sending on once: **Setup > Automatic actions**, action
+   **costviewreports**. The text of the message is set in **Setup > Notifications**, template
+   "FinOps - Cost view report".
+
+Each person only receives the costs of the entities they may read, computed when the message is sent. A
+disabled account, or one without the right, receives nothing. The same period is never sent twice: the
+**sending log** of the view says what was sent, and why the rest was not. The message holds the first 50
+lines; the whole view and its CSV file open in GLPI.
