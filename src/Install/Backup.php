@@ -73,6 +73,8 @@ final class Backup
         BudgetTables::BUDGETS,
         BudgetTables::ALERTS,
         BudgetTables::TICKETS,
+        CommitmentTables::USAGES,
+        CommitmentTables::CONTRACTS,
         CostTables::IMPORTS,
         CostTables::LINES,
         CostTables::RESOURCES,

@@ -242,6 +242,7 @@ final class CsvCostParser
             [$dateOrder, $variant] = self::scanAzure($stream, $delimiter, $header, $map, $month);
         }
 
+        $commitments = new CommitmentColumns($format, $header, $variant);
         $rows = $errors = [];
         $rejected = 0;
         $occurrences = [];
@@ -271,6 +272,8 @@ final class CsvCostParser
             // Région (issue #168) : hors de la clé, pour qu'un fichier déjà importé reste reconnu.
             $result['region'] = $this->region($cells, $map, $format);
             $result['line'] = (string) $line;
+            // Engagements (issue #20) : hors de la clé, eux aussi.
+            $result += $commitments->read($cells);
             $rows[] = $result;
         }
         fclose($stream);

@@ -95,6 +95,7 @@ TemplateRenderer::getInstance()->display('@finops/optimization.html.twig', [
     'tabs'            => Menu::tabs(Menu::TAB_OPTIMIZATION),
     'm365_url'        => Menu::url(Menu::TAB_M365),
     'm365_savings'    => M365License::summary(M365License::listing())['savings'],
+    'commitments_url' => Menu::url(Menu::TAB_COMMITMENTS),
     'recommendations_url' => Menu::url(Menu::TAB_RECOMMENDATIONS),
     'page_url'        => $pageUrl,
     'view'            => $view,
