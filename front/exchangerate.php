@@ -49,7 +49,7 @@ if ($reference === '') {
 
 if (isset($_POST['purge'])) {
     match (ExchangeRate::delete((int) ($_POST['id'] ?? 0))) {
-        ExchangeRate::SAVED  => $back(__('Rate deleted.', 'finops')),
+        ExchangeRate::SAVED  => $back(__('Exchange rate deleted.', 'finops')),
         ExchangeRate::LOCKED => $back(
             __('The rate of a closed month cannot be deleted. Reopen the month first.', 'finops'),
             ERROR

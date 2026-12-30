@@ -8477,3 +8477,9 @@ msgstr "Rezerwacje i plany oszczędnościowe: sprawdź, czy są wykorzystywane i
 
 msgid "Amounts in different currencies are added up only once converted into the reference currency, at the rate of their month."
 msgstr "Kwoty w różnych walutach są sumowane dopiero po przeliczeniu na walutę referencyjną, po kursie z ich miesiąca."
+
+msgid "Exchange rate deleted."
+msgstr "Usunięto kurs."
+
+msgid "Save the exchange rate"
+msgstr "Zapisz kurs"

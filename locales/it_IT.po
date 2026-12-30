@@ -8490,3 +8490,9 @@ msgstr "Prenotazioni e piani di risparmio: verificate che siano utilizzati e ved
 
 msgid "Amounts in different currencies are added up only once converted into the reference currency, at the rate of their month."
 msgstr "Gli importi in valute diverse si sommano solo dopo la conversione nella valuta di riferimento, al tasso del loro mese."
+
+msgid "Exchange rate deleted."
+msgstr "Tasso eliminato."
+
+msgid "Save the exchange rate"
+msgstr "Salva il tasso"

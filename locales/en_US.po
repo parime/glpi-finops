@@ -8322,3 +8322,9 @@ msgstr "Reservations and savings plans: check that they are used, and see when t
 
 msgid "Amounts in different currencies are added up only once converted into the reference currency, at the rate of their month."
 msgstr "Amounts in different currencies are added up only once converted into the reference currency, at the rate of their month."
+
+msgid "Exchange rate deleted."
+msgstr "Exchange rate deleted."
+
+msgid "Save the exchange rate"
+msgstr "Save the exchange rate"

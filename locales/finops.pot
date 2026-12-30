@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 19:57+0000\n"
+"POT-Creation-Date: 2026-12-30 20:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -218,7 +218,7 @@ msgstr ""
 msgid "Choose a technician and give an hourly rate of zero or more."
 msgstr ""
 
-#: front/config.php:68 front/exchangerate.php:52 front/timecredit.php:82
+#: front/config.php:68 front/timecredit.php:82
 msgid "Rate deleted."
 msgstr ""
 
@@ -274,6 +274,10 @@ msgstr ""
 
 #: front/exchangerate.php:47
 msgid "Choose a reference currency in the plugin configuration first."
+msgstr ""
+
+#: front/exchangerate.php:52
+msgid "Exchange rate deleted."
 msgstr ""
 
 #: front/exchangerate.php:54
@@ -4398,8 +4402,7 @@ msgstr ""
 msgid "Hourly rate of each technician"
 msgstr ""
 
-#: templates/_config_support.html.twig templates/_exchange_rates.html.twig
-#: templates/_timecredit_rates.html.twig
+#: templates/_config_support.html.twig templates/_timecredit_rates.html.twig
 msgid "Save the rate"
 msgstr ""
 
@@ -4602,6 +4605,10 @@ msgstr ""
 #: templates/_exchange_rates.html.twig
 #, php-format
 msgid "Reference currency: %s"
+msgstr ""
+
+#: templates/_exchange_rates.html.twig
+msgid "Save the exchange rate"
 msgstr ""
 
 #: templates/_exchange_rates.html.twig

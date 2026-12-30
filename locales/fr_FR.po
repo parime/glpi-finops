@@ -8528,3 +8528,9 @@ msgstr "Réservations et plans d'économies : vérifiez qu'ils sont utilisés et
 
 msgid "Amounts in different currencies are added up only once converted into the reference currency, at the rate of their month."
 msgstr "Des montants en devises différentes ne s'additionnent qu'une fois convertis dans la devise de référence, au taux de leur mois."
+
+msgid "Exchange rate deleted."
+msgstr "Taux supprimé."
+
+msgid "Save the exchange rate"
+msgstr "Enregistrer le taux"
