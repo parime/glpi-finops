@@ -6331,3 +6331,348 @@ msgstr ""
 msgid ""
 "You are the first recipient. Add or remove people once the view is saved."
 msgstr ""
+
+#: front/virtualtag.php:48
+msgid "Virtual tag deleted."
+msgstr ""
+
+#: front/virtualtag.php:63
+msgid "Virtual tag saved."
+msgstr ""
+
+#: src/VirtualTag.php:50
+msgid "Virtual tag"
+msgid_plural "Virtual tags"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/VirtualTag.php:104
+msgid "Resource name or ID"
+msgstr ""
+
+#: src/VirtualTag.php:105
+msgid "Provider tag"
+msgstr ""
+
+#: src/VirtualTag.php:106
+msgid "Name of the linked asset"
+msgstr ""
+
+#: src/VirtualTag.php:107
+msgid "Group of the linked asset"
+msgstr ""
+
+#: src/VirtualTag.php:108
+msgid "Location of the linked asset"
+msgstr ""
+
+#: src/VirtualTag.php:118
+msgid "is one of"
+msgstr ""
+
+#: src/VirtualTag.php:119
+msgid "contains"
+msgstr ""
+
+#: src/VirtualTag.php:120
+msgid "starts with"
+msgstr ""
+
+#: src/VirtualTag.php:121
+msgid "ends with"
+msgstr ""
+
+#: src/VirtualTag.php:122
+msgid "is empty"
+msgstr ""
+
+#: src/VirtualTag.php:123
+msgid "is filled in"
+msgstr ""
+
+#: src/VirtualTag.php:133
+msgid "this value"
+msgstr ""
+
+#: src/VirtualTag.php:134
+msgid "the value of the provider tag"
+msgstr ""
+
+#: src/VirtualTag.php:144
+msgid "Leave the cost unallocated"
+msgstr ""
+
+#: src/VirtualTag.php:145
+msgid "Keep the provider tag of the same name"
+msgstr ""
+
+#: src/VirtualTag.php:146
+msgid "Use a default value"
+msgstr ""
+
+#: src/VirtualTag.php:154
+#, php-format
+msgid "A virtual tag has %d rules at most."
+msgstr ""
+
+#: src/VirtualTag.php:158
+#, php-format
+msgid "Rule %1$d: a condition has %2$d values at most."
+msgstr ""
+
+#: src/VirtualTag.php:163
+#, php-format
+msgid "Rule %d: choose at least one condition."
+msgstr ""
+
+#: src/VirtualTag.php:167
+#, php-format
+msgid "Rule %d: give the name of the provider tag."
+msgstr ""
+
+#: src/VirtualTag.php:170
+#, php-format
+msgid "Rule %d: give the value to compare."
+msgstr ""
+
+#: src/VirtualTag.php:171
+#, php-format
+msgid "Rule %d: give the value to assign."
+msgstr ""
+
+#: src/VirtualTag.php:172
+msgid "Add at least one rule."
+msgstr ""
+
+#: src/VirtualTag.php:224
+msgid "You need access to the child entities to apply a virtual tag to them."
+msgstr ""
+
+#: src/VirtualTag.php:229
+msgid "Give the tag a name, without the = sign (for example team)."
+msgstr ""
+
+#: src/VirtualTag.php:237
+msgid "This entity already has a virtual tag with this name."
+msgstr ""
+
+#: src/VirtualTag.php:258
+msgid "Give the default value."
+msgstr ""
+
+#: templates/allocation.html.twig templates/virtualtags.html.twig
+msgid "Virtual tags"
+msgstr ""
+
+#: templates/resources.html.twig
+#, php-format
+msgid "%1$s more completed by virtual tags (%2$s in total)"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid ""
+"Also for the costs of the child entities. A child entity can have its own "
+"virtual tag with the same name: it wins there."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Assigned value, or name of the provider tag"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Back to the allocation"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Choose a field"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Closed months, not changed"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Comparison"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Default value"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid ""
+"Delete this virtual tag? The imported costs and the closed months do not "
+"change."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Edit the virtual tag"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Effect on the costs"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Field to read"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid ""
+"Fill in or tidy up the tags of the costs with your own rules, when the tags "
+"of the provider are missing or written in several ways (prod, PRD, "
+"Production)."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+#, php-format
+msgid ""
+"For example team or environment. With the name of a provider tag, it "
+"replaces that tag in the plugin. The name %s sets the cost center."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+#, php-format
+msgid "More empty rules appear after a preview or a save, up to %d rules."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid ""
+"Name the tag, write the rules in order, check their effect with Preview, "
+"then save. The first rule that fits wins. Nothing changes at the provider or "
+"in the imported costs, and closed months keep their figures."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "New rule"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "New virtual tag"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "No cost imported for these months in the entities of this tag."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "No other condition"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid ""
+"No virtual tag yet. Example: the tag \"environment\" is \"Production\" when "
+"the provider tag env is prod, PRD or production."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Only with \"Use a default value\"."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Order"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Origin of the assigned value"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Other conditions, all required"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Preview from (month)"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Preview, without saving"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Production"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Provider tag kept"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Rule"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+#, php-format
+msgid "Rule %d"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Rules"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Rules, in order"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Set by the virtual tag of the same name in a child entity"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Show the costs allocated by this tag"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Tag name"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Tag name, only for a provider tag"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid ""
+"The first rule that fits gives the value. Separate several values with "
+"semicolons. Upper case and accents do not matter. To delete a rule, empty "
+"its field and its assigned value."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "The rules only read the costs imported in this entity."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "This virtual tag is inactive: this is what it would do once active."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Total, equal to the imported costs"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Value"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Values to compare"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "When no rule fits"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "and"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "no rule fits"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "prod; PRD; production"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "then assign"
+msgstr ""

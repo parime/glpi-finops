@@ -139,12 +139,15 @@ final class BudgetMonitor
             $expected = mb_strtolower(trim($expected));
             $consumed = 0.0;
             $last = null;
-            $iterator = $DB->request([
-                'SELECT'  => ['tags', 'SUM' => 'cost AS total', 'MAX' => 'usage_date AS last'],
+            // Étiquettes virtuelles (issue #168) : appliquées à la lecture, montants inchangés.
+            $virtual = VirtualTagResolver::forPeriod([$key], substr($start, 0, 7), substr($end, 0, 7));
+            $columns = $virtual->columns(['tags']);
+            $iterator = $virtual->apply($DB->request([
+                'SELECT'  => [...$columns, 'SUM' => 'cost AS total', 'MAX' => 'usage_date AS last'],
                 'FROM'    => CostTables::LINES,
                 'WHERE'   => $where,
-                'GROUPBY' => ['tags'],
-            ]);
+                'GROUPBY' => $columns,
+            ]));
             foreach ($iterator as $row) {
                 $tags = TagPolicy::decode(isset($row['tags']) ? (string) $row['tags'] : null);
                 if (mb_strtolower(TagPolicy::value($tags, trim($key))) !== $expected) {

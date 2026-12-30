@@ -25,6 +25,7 @@ use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\SupportCost;
+use GlpiPlugin\Finops\VirtualTag;
 
 // Showback et chargeback (issue #7), Gestion > FinOps > Répartition. Lecture et export CSV : droit
 // READ du plugin, coûts des entités de la session seulement ; créer et modifier une règle de
@@ -143,6 +144,9 @@ TemplateRenderer::getInstance()->display('@finops/allocation.html.twig', [
     'support'     => $support,
     'showback'    => $showback,
     'rules'       => ChargebackRule::listing(),
+    // Étiquettes virtuelles (issue #168) : sous-page, et noms proposés pour l'axe « étiquette ».
+    'virtual_url' => Menu::url(Menu::TAB_VIRTUAL_TAGS),
+    'virtual_tags' => array_values(array_unique(array_column(VirtualTag::listing(), 'name'))),
     'selected'    => $selected,
     'chargeback'  => $chargeback,
     'creating'    => $selected === null && !empty($_GET['new']) && ChargebackRule::canCreate(),

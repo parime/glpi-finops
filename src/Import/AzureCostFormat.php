@@ -45,6 +45,7 @@ namespace GlpiPlugin\Finops\Import;
  * - ressource : ResourceId, sinon InstanceId (ancien nom), puis ResourceName ;
  * - coût : CostInBillingCurrency (« before credits or taxes ») ;
  * - devise : BillingCurrencyCode, BillingCurrency ou Currency (même sens d'après la documentation) ;
+ * - région : ResourceLocation, sinon ResourceLocationNormalized (EA) ou Location (MCA) ;
  * - étiquettes : Tags, lues seulement si la cellule est un objet JSON (la forme CSV des étiquettes
  *   n'est pas documentée pour ces exports ; une autre forme est ignorée plutôt que mal lue).
  *
@@ -79,6 +80,7 @@ final class AzureCostFormat
         'cost'     => ['costinbillingcurrency'],
         'currency' => ['billingcurrencycode', 'billingcurrency', 'currency'],
         'tags'     => ['tags'],
+        'region'   => ['resourcelocation', 'resourcelocationnormalized', 'location'],
     ];
 
     /** Colonnes obligatoires une fois l'en-tête lu. */

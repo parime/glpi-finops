@@ -104,7 +104,8 @@
          </div>
          <div class="col-sm-6 col-lg-2">
             <label class="form-label" for="finops-tag">{{ __('Tag key', 'finops') }}</label>
-            <input type="text" class="form-control" id="finops-tag" name="tag_key" value="{{ tag_key }}" maxlength="100" placeholder="app" />
+            <input type="text" class="form-control" id="finops-tag" name="tag_key" value="{{ tag_key }}" maxlength="100" placeholder="app" list="finops-virtual-tags" />
+            <datalist id="finops-virtual-tags">{% for name in virtual_tags|default([]) %}<option value="{{ name }}"></option>{% endfor %}</datalist>
          </div>
          {# Coûts du support (issue #166) : seulement par entité ou centre de coût. #}
          <div class="col-12 order-last">
@@ -118,6 +119,10 @@
             <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Show', 'finops') }}</button>
             <a class="btn btn-outline-secondary" href="{{ page_url }}?{{ query|merge({'export': 'showback'})|url_encode }}">
                <i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export CSV', 'finops') }}
+            </a>
+            {# Étiquettes virtuelles (issue #168), sous-page de la répartition. #}
+            <a class="btn btn-outline-secondary" href="{{ virtual_url|default('') }}">
+               <i class="ti ti-tags me-1"></i>{{ __('Virtual tags', 'finops') }}
             </a>
          </div>
       </div>
