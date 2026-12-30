@@ -17,6 +17,7 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\AccountingExport;
+use GlpiPlugin\Finops\AiAccount;
 use GlpiPlugin\Finops\AssetMatcher;
 use GlpiPlugin\Finops\AwsAccount;
 use GlpiPlugin\Finops\AzureSubscription;
@@ -29,6 +30,7 @@ use GlpiPlugin\Finops\OpenCostCluster;
 use GlpiPlugin\Finops\OvhAccount;
 use GlpiPlugin\Finops\PluginVersion;
 use GlpiPlugin\Finops\SangforAccount;
+use GlpiPlugin\Finops\ScalewayAccount;
 use GlpiPlugin\Finops\SetupWizard;
 use GlpiPlugin\Finops\Source\SourceRegistry;
 use GlpiPlugin\Finops\SupportRates;
@@ -65,6 +67,15 @@ if (isset($_POST['update_support'])) {
     SupportRates::delete((int) ($_POST['users_id'] ?? 0));
     Session::addMessageAfterRedirect(htmlescape(__('Rate deleted.', 'finops')), false, INFO);
     Html::redirect(ConfigPage::url(ConfigPage::TAB_SUPPORT));
+}
+
+// Coûts des contrats et des licences de GLPI (issue #15), onglet Contrats et licences.
+if (isset($_POST['update_native'])) {
+    $saved = Config::saveNative($_POST);
+    Session::addMessageAfterRedirect(htmlescape($saved
+        ? __('Settings saved.', 'finops')
+        : __('Give the currency as a three-letter code (EUR, USD...).', 'finops')), false, $saved ? INFO : ERROR);
+    Html::redirect(ConfigPage::url(ConfigPage::TAB_NATIVE));
 }
 
 // Assistant de première configuration (issue #128) : il ne garde que son propre état (étapes
@@ -117,6 +128,10 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'version'   => PLUGIN_FINOPS_VERSION,
     // Encadré « Version du plugin » (issue #38), null hors de l'onglet Général.
     'plugin_version' => $pluginVersion,
+    // Fournisseurs d'IA générative (issue #171), sans leur clé.
+    'ai_accounts'  => $tab === ConfigPage::TAB_SOURCES ? AiAccount::listing() : [],
+    'ai_action'    => Menu::url('aiprovider'),
+    'ai_providers' => AiAccount::providerNames(),
     // Comptes AWS lus par Cost Explorer (issue #3), sans leurs clés.
     'aws_accounts' => $tab === ConfigPage::TAB_SOURCES ? AwsAccount::listing() : [],
     'aws_action'   => Menu::url('aws'),
@@ -128,6 +143,9 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     // Locataires Microsoft 365 (issue #172), sans leur secret.
     'm365_tenants' => $tab === ConfigPage::TAB_SOURCES ? M365Tenant::listing() : [],
     'm365_action'  => Menu::url(Menu::TAB_M365),
+    // Organisations Scaleway (issue #27), sans leur clé.
+    'scaleway_accounts' => $tab === ConfigPage::TAB_SOURCES ? ScalewayAccount::listing() : [],
+    'scaleway_action'   => Menu::url('scaleway'),
     // Comptes OVHcloud (issue #26), sans leurs clés.
     'ovh_accounts' => $tab === ConfigPage::TAB_SOURCES ? OvhAccount::listing() : [],
     'ovh_action'   => Menu::url('ovh'),
@@ -142,6 +160,9 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'opencost_clusters' => $tab === ConfigPage::TAB_SOURCES ? OpenCostCluster::listing() : [],
     'opencost_action'   => Menu::url('opencost'),
     'opencost_options'  => OpenCostCluster::options(),
+    // Coûts des contrats et des licences de GLPI (issue #15).
+    'native_currency' => Config::nativeCurrency(),
+    'native_url'      => Menu::url(Menu::TAB_NATIVE),
     // Relevé du temps passé (issue #166).
     'support_rates'      => $tab === ConfigPage::TAB_SUPPORT ? SupportRates::listing() : [],
     'support_categories' => SupportRates::freeCategories(),

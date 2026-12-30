@@ -16,6 +16,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Finops\AiAccount;
 use GlpiPlugin\Finops\AwsAccount;
 use GlpiPlugin\Finops\AzureSubscription;
 use GlpiPlugin\Finops\ClosedMonth;
@@ -29,6 +30,7 @@ use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
 use GlpiPlugin\Finops\OvhAccount;
 use GlpiPlugin\Finops\SangforAccount;
+use GlpiPlugin\Finops\ScalewayAccount;
 
 // Import d'un fichier de coûts (Gestion > FinOps > Import) : dépôt, aperçu, confirmation, journal.
 // Droit d'import du plugin (CREATE) ; supprimer un import exige PURGE. CSRF contrôlé par GLPI
@@ -171,6 +173,10 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'required'   => CsvCostParser::REQUIRED,
     'imports'    => CostImport::recent(),
     'can_purge'  => CostImport::canPurge(),
+    // Lecture des fournisseurs d'IA générative (issue #171).
+    'ai_accounts'   => AiAccount::listing(),
+    'ai_url'        => Menu::url('aiprovider'),
+    'ai_config'     => AiAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
     // Lecture des comptes AWS par Cost Explorer (issue #3).
     'aws_accounts'  => AwsAccount::listing(),
     'aws_url'       => Menu::url('aws'),
@@ -187,6 +193,10 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'sangfor_accounts' => SangforAccount::listing(),
     'sangfor_url'      => Menu::url('sangfor'),
     'sangfor_config'   => SangforAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    // Lecture des organisations Scaleway par l'API Billing (issue #27).
+    'scaleway_accounts' => ScalewayAccount::listing(),
+    'scaleway_url'      => Menu::url('scaleway'),
+    'scaleway_config'   => ScalewayAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
     // Lecture des clusters Kubernetes par OpenCost (issue #131).
     'opencost_clusters' => OpenCostCluster::listing(),
     'opencost_url'      => Menu::url('opencost'),

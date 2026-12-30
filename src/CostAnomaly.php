@@ -25,6 +25,7 @@ use DbUtils;
 use GlpiPlugin\Finops\Compat\Base\RecordBase;
 use GlpiPlugin\Finops\Install\AnomalyTables;
 use GlpiPlugin\Finops\Install\CostTables;
+use GlpiPlugin\Finops\Scaleway\ScalewayCostReader;
 use NotificationEvent;
 use Session;
 
@@ -129,6 +130,8 @@ class CostAnomaly extends RecordBase
             'WHERE'   => array_merge($linesScope, [
                 ['usage_date' => ['>=', $readFrom]],
                 ['usage_date' => ['<=', $to]],
+                // Scaleway ne donne que des cumuls mensuels : aucun jour à comparer aux précédents.
+                ['NOT' => ['provider' => ScalewayCostReader::PROVIDER]],
             ]),
             'GROUPBY' => ['entities_id', 'provider', 'service', 'currency', 'usage_date'],
         ]);

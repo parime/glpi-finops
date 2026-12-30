@@ -154,6 +154,8 @@
       </form>
    {% elseif tab == 'setup' %}
       {% include '@finops/_setup_wizard.html.twig' %}
+   {% elseif tab == 'native' %}
+      {% include '@finops/_config_native.html.twig' %}
    {% elseif tab == 'support' %}
       {% include '@finops/_config_support.html.twig' %}
    {% elseif tab == 'sources' %}
@@ -208,10 +210,12 @@
             </p>
          </div>
       </div>
+      {% include '@finops/_ai_accounts.html.twig' %}
       {% include '@finops/_aws_accounts.html.twig' %}
       {% include '@finops/_azure_subscriptions.html.twig' %}
       {% include '@finops/_m365_tenants.html.twig' %}
       {% include '@finops/_ovh_accounts.html.twig' %}
+      {% include '@finops/_scaleway_accounts.html.twig' %}
       {% include '@finops/_sangfor_accounts.html.twig' %}
       {% include '@finops/_opencost_clusters.html.twig' %}
    {% else %}

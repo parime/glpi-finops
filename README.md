@@ -18,12 +18,18 @@ dans GLPI et les relie aux actifs qu'ils financent.
   imports.
 - **Connexions directes en lecture seule** : AWS Cost Explorer (coûts quotidiens par compte et par
   service, appels payants bornés), API Azure Cost Management (détail des coûts d'un abonnement, un
-  rapport par mois terminé, principal de service en lecture seule), OVHcloud (factures et consommation Public Cloud) et Sangfor SCP
+  rapport par mois terminé, principal de service en lecture seule), OVHcloud (factures et consommation Public Cloud),
+  Scaleway (consommation mensuelle par projet et catégorie de produit),
+  IA générative (coûts OpenAI et Anthropic par projet, modèle et clé d'API) et Sangfor SCP
   (machines virtuelles chiffrées selon votre grille de prix).
 - **Kubernetes** : le coût d'un cluster par namespace et par charge de travail, lu dans OpenCost, avec la
   capacité inutilisée à part. Il répartit le coût des nœuds déjà importé, sans jamais gonfler un total.
 - **Licences Microsoft 365** achetées, attribuées et inutilisées (Microsoft Graph, lecture seule) :
   économie mensuelle estimée et ticket de revue ; aucun nom enregistré, rien d'ajouté aux totaux.
+- **Contrats et licences de GLPI** à côté des coûts importés, répartis dans le temps : désactivé par
+  défaut, compté sur décision pour ne jamais additionner deux fois la même facture.
+- **Dépendance aux fournisseurs** : part de chacun dans la dépense, fournisseurs de GLPI reliés et, avec
+  GRC Manager, criticité, risques et coût des processus métier.
 - **Coûts par fournisseur et par mois**, une table par devise : le plugin n'additionne jamais deux
   devises.
 
@@ -100,6 +106,7 @@ données du plugin » du tutoriel (`docs/tutorial/fr/0110-backup-restore.md`).
 
 ## Documentation
 
+- [API de lecture des coûts](docs/cost-api.md) pour les autres plugins.
 - [CHANGELOG.md](CHANGELOG.md) : évolutions par version.
 - [CONTRIBUTING.md](CONTRIBUTING.md) : contribuer, et ajouter une fonctionnalité sans conflit.
 - [SECURITY.md](SECURITY.md) : signaler une vulnérabilité.

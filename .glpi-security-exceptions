@@ -14,6 +14,8 @@ gitleaks tests/Integration/AwsAccountTest.php:generic-api-key:289 : sentinelle f
 gitleaks tests/Integration/AzureSubscriptionTest.php:generic-api-key:317 : sentinelle fictive d'un message d'erreur de test Azure, aucun secret
 gitleaks 71d1401911ec7f6074909b565c574d5008b10090:tests/Integration/AzureSubscriptionTest.php:generic-api-key:305 : même sentinelle fictive dans un commit intermédiaire de la PR, aucun secret
 
+gitleaks 7f9f5df5e83d42216389f6adfd9de6f208047068:tests/Fake/FakeAiApi.php:generic-api-key:32 : clé fictive des fausses API d'IA des tests dans un commit intermédiaire de la PR, aucun secret
+
 # front/ovh.php ne reçoit que des formulaires POST (enregistrer, supprimer ou lire un compte OVHcloud,
 # depuis Configuration > Plugins > FinOps > Sources de coût ou Gestion > FinOps > Import) ; ouvert sans
 # formulaire, il renvoie vers Gestion > FinOps > Import. Ce n'est pas un écran (issue #37).
@@ -23,6 +25,18 @@ crawl orphan front/ovh.php : point d'action POST sans écran propre, renvoie ver
 # Cost Explorer, depuis Configuration > Plugins > FinOps > Sources de coût ou Gestion > FinOps > Import) ;
 # ouvert sans formulaire, il renvoie vers Gestion > FinOps > Import. Ce n'est pas un écran (issue #3).
 crawl orphan front/aws.php : point d'action POST sans écran propre, renvoie vers Gestion > FinOps > Import
+
+# front/aiprovider.php ne reçoit que des formulaires POST (enregistrer, supprimer ou lire un compte de
+# fournisseur d'IA, depuis Configuration > Plugins > FinOps > Sources de coût ou Gestion > FinOps >
+# Import) ; ouvert sans formulaire, il renvoie vers Gestion > FinOps > Import. Ce n'est pas un écran
+# (issue #171).
+crawl orphan front/aiprovider.php : point d'action POST sans écran propre, renvoie vers Gestion > FinOps > Import
+
+# front/scaleway.php ne reçoit que des formulaires POST (enregistrer, tester, supprimer ou lire une
+# organisation Scaleway, depuis Configuration > Plugins > FinOps > Sources de coût ou Gestion > FinOps >
+# Import) ; ouvert sans formulaire, il renvoie vers Gestion > FinOps > Import. Ce n'est pas un écran
+# (issue #27).
+crawl orphan front/scaleway.php : point d'action POST sans écran propre, renvoie vers Gestion > FinOps > Import
 
 # front/accountingexport.php ne reçoit que des formulaires POST (export comptable, réouverture d'un mois
 # clos, depuis Gestion > FinOps > Répartition) ; ouvert sans formulaire, il renvoie vers la Répartition.

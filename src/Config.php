@@ -56,6 +56,11 @@ final class Config
         // aucun, à ne pas confondre avec 0, gratuit) et catégories de tâches non facturables.
         'support_rate'            => '',
         'support_free_categories' => '',
+        // Coûts des contrats et des licences de GLPI (issue #15) : désactivés, et monnaie des montants
+        // saisis dans GLPI, qui n'en porte aucune (vide : devise par défaut).
+        'native_contracts' => '0',
+        'native_licenses'  => '0',
+        'native_currency'  => '',
         // Ressources sous-utilisées (issue #8) : seuil CPU (%), fenêtre d'observation (jours) et
         // économie estimée d'un redimensionnement (% du coût mensuel).
         'underused_cpu'         => '5',
@@ -185,6 +190,34 @@ final class Config
         \Config::setConfigurationValues(self::CONTEXT, $values);
 
         return $values;
+    }
+
+    /**
+     * Coûts des contrats et des licences de GLPI (issue #15) : types lus et monnaie de leurs montants.
+     *
+     * @param array<string, mixed> $input
+     * @return bool Faux si la monnaie n'est pas un code de trois lettres : rien n'est enregistré.
+     */
+    public static function saveNative(array $input): bool
+    {
+        $currency = RecommendationMath::currency($input['native_currency'] ?? '');
+        if ($currency === '') {
+            return false;
+        }
+        \Config::setConfigurationValues(self::CONTEXT, [
+            'native_contracts' => empty($input['native_contracts']) ? '0' : '1',
+            'native_licenses'  => empty($input['native_licenses']) ? '0' : '1',
+            'native_currency'  => $currency,
+        ]);
+
+        return true;
+    }
+
+    public static function nativeCurrency(): string
+    {
+        $values = self::load();
+
+        return $values['native_currency'] !== '' ? $values['native_currency'] : $values['default_currency'];
     }
 
     public static function defaultCurrency(): string

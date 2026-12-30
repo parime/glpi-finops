@@ -179,6 +179,40 @@ final class CostImporter
     }
 
     /**
+     * Corrige les lignes déjà importées que la source a révisées : montant et, pour un cumul mensuel,
+     * jour jusqu'auquel il est arrêté. Les mois clos (issue #22) ne bougent pas.
+     *
+     * @param list<array<string, string>> $rows
+     * @return int Montants corrigés.
+     */
+    public function correct(array $rows, int $entity): int
+    {
+        global $DB;
+
+        $closed = ClosedMonth::months($entity);
+        $corrected = 0;
+        foreach (array_chunk(array_column($rows, null, 'source_key'), self::CHUNK, true) as $revised) {
+            $iterator = $DB->request([
+                'SELECT' => ['id', 'source_key', 'usage_month', 'usage_date', 'cost'],
+                'FROM'   => CostTables::LINES,
+                'WHERE'  => ['entities_id' => $entity, 'source_key' => array_keys($revised)],
+            ]);
+            foreach ($iterator as $line) {
+                $row = $revised[$line['source_key']];
+                $values = ['cost' => $row['cost'], 'usage_date' => $row['usage_date']];
+                $known = ['cost' => (string) $line['cost'], 'usage_date' => (string) $line['usage_date']];
+                if ($known === $values || isset($closed[$line['usage_month']])) {
+                    continue;
+                }
+                $DB->update(CostTables::LINES, $values, ['id' => (int) $line['id']]);
+                $corrected += $known['cost'] === $values['cost'] ? 0 : 1;
+            }
+        }
+
+        return $corrected;
+    }
+
+    /**
      * @param array<string, string> $row
      */
     private function upsertResource(int $entity, array $row, string $first, string $last, string $now): void

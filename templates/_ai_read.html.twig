@@ -1,0 +1,72 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Lecture des fournisseurs d'IA générative sur clic (issue #171), page d'import. #}
+<div class="card mb-3" style="max-width: 1100px;">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-sparkles me-2"></i>{{ __('Read from a generative AI provider', 'finops') }}</h3>
+   </div>
+   <div class="card-body">
+      <p class="text-muted">
+         {{ __('Reads the daily costs of finished days (UTC) per project, model and API key. An amount revised by the provider is corrected, except in a closed month. A failed read writes nothing.', 'finops') }}
+      </p>
+      {% if ai_accounts is empty %}
+         <p class="mb-0">
+            <i class="ti ti-info-circle me-1"></i>{{ __('No generative AI account yet.', 'finops') }}
+            {% if ai_config %}
+               <a href="{{ ai_config }}"><i class="ti ti-arrow-right me-1"></i>{{ __('Add one in the settings (Cost sources tab)', 'finops') }}</a>
+            {% else %}
+               {{ __('An administrator adds them in the settings of the plugin.', 'finops') }}
+            {% endif %}
+         </p>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Name') }}</th>
+                     <th>{{ __('Entity') }}</th>
+                     <th>{{ __('Months read', 'finops') }}</th>
+                     <th>{{ __('Last read', 'finops') }}</th>
+                     <th></th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for account in ai_accounts %}
+                     <tr>
+                        <td><strong>{{ account.name }}</strong><div class="small text-muted">{{ account.provider_label }}</div></td>
+                        <td>{{ account.entity }}</td>
+                        <td>{{ account.months }}</td>
+                        <td>{% include '@finops/_ovh_status.html.twig' with {account: account} %}</td>
+                        <td class="text-end">
+                           <form method="post" action="{{ ai_url }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                              <input type="hidden" name="id" value="{{ account.id }}" />
+                              <button type="submit" name="read" value="1" class="btn btn-sm btn-primary" {{ account.keys_set ? '' : 'disabled' }}>
+                                 <i class="ti ti-refresh me-1"></i>{{ __('Read now', 'finops') }}
+                              </button>
+                           </form>
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+         {% if ai_config %}
+            <p class="small mt-2 mb-0"><a href="{{ ai_config }}"><i class="ti ti-settings me-1"></i>{{ __('Manage the generative AI accounts', 'finops') }}</a></p>
+         {% endif %}
+      {% endif %}
+   </div>
+</div>
