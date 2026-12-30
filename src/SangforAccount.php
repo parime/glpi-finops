@@ -19,19 +19,18 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops;
 
-use Computer;
 use DbUtils;
 use GLPIKey;
 use GlpiPlugin\Finops\Compat\Base\RecordBase;
 use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Import\CsvCostParser;
-use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Install\SangforTables;
 use GlpiPlugin\Finops\Sangfor\GuzzleScpTransport;
 use GlpiPlugin\Finops\Sangfor\ScpClient;
 use GlpiPlugin\Finops\Sangfor\ScpException;
 use GlpiPlugin\Finops\Sangfor\ScpInventoryReader;
 use GlpiPlugin\Finops\Sangfor\ScpTransport;
+use GlpiPlugin\Finops\Virtual\PriceGrid;
 use Session;
 
 /**
@@ -49,9 +48,6 @@ class SangforAccount extends RecordBase
     public const SECRETS = ['username', 'password'];
     /** Colonnes chiffrées par GLPIKey, déclarées dans Hooks::SECURED_FIELDS (security:change_key). */
     public const SECURED_FIELDS = [SangforTables::ACCOUNTS . '.username', SangforTables::ACCOUNTS . '.password'];
-    public const PRICES = ['price_vcpu', 'price_ram_gb', 'price_disk_gb'];
-    public const MAX_PRICE = 1000000;
-    public const MAX_SUGGESTIONS = 2000;
 
     public const STATUS_OK = 'ok';
     public const STATUS_ERROR = 'error';
@@ -125,14 +121,13 @@ class SangforAccount extends RecordBase
         if ($creation || isset($input['_form'])) {
             $clean['allow_self_signed'] = !empty($input['allow_self_signed']) ? 1 : 0;
         }
-        foreach (self::PRICES as $field) {
+        foreach (PriceGrid::FIELDS as $field) {
             if ($creation || isset($input[$field])) {
-                $raw = trim((string) ($input[$field] ?? ''));
-                $price = $raw === '' ? '0' : CsvCostParser::parseAmount($raw);
-                if ($price === null || (float) $price < 0 || (float) $price > self::MAX_PRICE) {
+                $price = PriceGrid::parse((string) ($input[$field] ?? ''));
+                if ($price === false) {
                     return $this->refuse(__('Each price is a positive number, or 0.', 'finops'));
                 }
-                $clean[$field] = number_format((float) $price, 6, '.', '');
+                $clean[$field] = $price ?? '0.000000';
             }
         }
         if ($creation || isset($input['currency'])) {
@@ -215,7 +210,7 @@ class SangforAccount extends RecordBase
 
             return ['ok' => false, 'message' => $e->label(), 'vms' => 0, 'created' => 0, 'known' => 0];
         }
-        $grid = $this->grid();
+        $grid = PriceGrid::fromRow($this->fields);
         $currency = (string) $this->fields['currency'];
         $parsed = ScpInventoryReader::costRows(
             $inventory['vms'],
@@ -253,25 +248,12 @@ class SangforAccount extends RecordBase
     }
 
     /**
-     * @return array{vcpu: float, ram_gb: float, disk_gb: float}
-     */
-    private function grid(): array
-    {
-        return [
-            'vcpu'    => (float) $this->fields['price_vcpu'],
-            'ram_gb'  => (float) $this->fields['price_ram_gb'],
-            'disk_gb' => (float) $this->fields['price_disk_gb'],
-        ];
-    }
-
-    /**
      * Remplace l'inventaire de la plateforme par celui qui vient d'être lu.
      *
      * @param list<array{vm_id: string, name: string, power: string, node: string, pool: string, os: string,
      *     vcpu: int, memory_mb: int, disk_mb: int}> $vms
-     * @param array{vcpu: float, ram_gb: float, disk_gb: float} $grid
      */
-    private function storeVms(int $id, array $vms, array $grid, string $currency, string $now): void
+    private function storeVms(int $id, array $vms, PriceGrid $grid, string $currency, string $now): void
     {
         global $DB;
 
@@ -291,12 +273,7 @@ class SangforAccount extends RecordBase
                     'vcpu'                             => $vm['vcpu'],
                     'memory_mb'                        => $vm['memory_mb'],
                     'disk_mb'                          => $vm['disk_mb'],
-                    'monthly_cost'                     => number_format(
-                        min(ScpInventoryReader::monthlyCost($vm, $grid), 1.0e12),
-                        6,
-                        '.',
-                        ''
-                    ),
+                    'monthly_cost'                     => number_format((float) $grid->monthlyCost($vm), 6, '.', ''),
                     'currency'                         => $currency,
                     'date_mod'                         => $now,
                 ]);
@@ -387,34 +364,12 @@ class SangforAccount extends RecordBase
             'WHERE' => ['plugin_finops_sangforaccounts_id' => $id],
             'ORDER' => 'name',
         ]), false);
-        $ids = array_column($vms, 'vm_id');
-        $resources = [];
-        foreach (array_chunk($ids, 500) as $chunk) {
-            $iterator = $DB->request([
-                'FROM'  => CostTables::RESOURCES,
-                'WHERE' => ['entities_id' => $entity, 'provider' => ScpInventoryReader::PROVIDER, 'resource' => $chunk],
-            ]);
-            foreach ($iterator as $row) {
-                $resources[(string) $row['resource']] = $row;
-            }
-        }
-        $suggestions = count($vms) <= self::MAX_SUGGESTIONS ? self::suggestions($vms) : ['uuid' => [], 'name' => []];
+        $links = VmLinks::resolve(array_map(static fn (array $vm): array => [
+            'resource' => (string) $vm['vm_id'], 'uuid' => (string) $vm['vm_id'], 'name' => (string) $vm['name'],
+        ], $vms), $entity, ScpInventoryReader::PROVIDER);
         $rows = [];
         $totals = ['vcpu' => 0, 'memory_mb' => 0, 'disk_mb' => 0, 'cost' => 0.0, 'linked' => 0];
-        foreach ($vms as $vm) {
-            $resource = $resources[(string) $vm['vm_id']] ?? null;
-            $linked = $resource !== null && (string) ($resource['itemtype'] ?? '') !== ''
-                && (int) $resource['items_id'] > 0;
-            $suggestion = null;
-            if (!$linked) {
-                $uuid = $suggestions['uuid'][strtolower((string) $vm['vm_id'])] ?? null;
-                $byName = $suggestions['name'][mb_strtolower((string) $vm['name'])] ?? [];
-                if ($uuid !== null) {
-                    $suggestion = $uuid + ['by' => 'uuid'];
-                } elseif (count($byName) === 1) {
-                    $suggestion = $byName[0] + ['by' => 'name'];
-                }
-            }
+        foreach ($vms as $i => $vm) {
             $rows[] = [
                 'id'           => (int) $vm['id'],
                 'vm_id'        => (string) $vm['vm_id'],
@@ -428,67 +383,15 @@ class SangforAccount extends RecordBase
                 'disk_gb'      => round((int) $vm['disk_mb'] / 1024, 1),
                 'monthly_cost' => (float) $vm['monthly_cost'],
                 'currency'     => (string) $vm['currency'],
-                'resource_id'  => $resource !== null ? (int) $resource['id'] : 0,
-                'linked'       => $linked
-                    ? \Dropdown::getDropdownName(
-                        getTableForItemType((string) $resource['itemtype']),
-                        (int) $resource['items_id']
-                    )
-                    : '',
-                'suggestion'   => $suggestion,
-            ];
+            ] + $links[$i];
             $totals['vcpu'] += (int) $vm['vcpu'];
             $totals['memory_mb'] += (int) $vm['memory_mb'];
             $totals['disk_mb'] += (int) $vm['disk_mb'];
             $totals['cost'] += (float) $vm['monthly_cost'];
-            $totals['linked'] += $linked ? 1 : 0;
+            $totals['linked'] += $links[$i]['linked'] !== '' ? 1 : 0;
         }
 
         return ['nodes' => is_array($nodes) ? array_values($nodes) : [], 'vms' => $rows, 'totals' => $totals];
-    }
-
-    /**
-     * Ordinateurs de GLPI visibles par la session (ni supprimés ni modèles) dont l'UUID est
-     * l'identifiant d'une VM, ou dont le nom est celui d'une VM.
-     *
-     * @param list<array<string, mixed>> $vms
-     * @return array{uuid: array<string, array{id: int, name: string}>,
-     *     name: array<string, list<array{id: int, name: string}>>}
-     */
-    private static function suggestions(array $vms): array
-    {
-        global $DB;
-
-        $found = ['uuid' => [], 'name' => []];
-        $restrict = (new DbUtils())->getEntitiesRestrictCriteria('glpi_computers', '', '', true);
-        $base = ['is_deleted' => 0, 'is_template' => 0] + $restrict;
-        foreach (array_chunk($vms, 500) as $chunk) {
-            $uuids = array_values(array_unique(array_merge(
-                array_map(static fn (array $vm): string => strtolower((string) $vm['vm_id']), $chunk),
-                array_map(static fn (array $vm): string => strtoupper((string) $vm['vm_id']), $chunk)
-            )));
-            $names = array_values(array_unique(array_map(
-                static fn (array $vm): string => (string) $vm['name'],
-                $chunk
-            )));
-            $iterator = $DB->request([
-                'SELECT' => ['id', 'name', 'uuid'],
-                'FROM'   => 'glpi_computers',
-                'WHERE'  => $base + ['OR' => ['uuid' => $uuids, 'name' => $names]],
-            ]);
-            foreach ($iterator as $row) {
-                $computer = ['id' => (int) $row['id'], 'name' => (string) $row['name']];
-                $uuid = strtolower((string) $row['uuid']);
-                if ($uuid !== '' && in_array($uuid, $uuids, true)) {
-                    $found['uuid'][$uuid] = $computer;
-                }
-                $name = mb_strtolower((string) $row['name']);
-                $found['name'][$name][$computer['id']] = $computer;
-            }
-        }
-        $found['name'] = array_map('array_values', $found['name']);
-
-        return $found;
     }
 
     /**
@@ -505,16 +408,12 @@ class SangforAccount extends RecordBase
         if ($vm === null || !$account->can((int) $vm['plugin_finops_sangforaccounts_id'], READ)) {
             return false;
         }
-        $resource = $DB->request([
-            'FROM'  => CostTables::RESOURCES,
-            'WHERE' => [
-                'entities_id' => (int) $account->fields['entities_id'],
-                'provider'    => ScpInventoryReader::PROVIDER,
-                'resource'    => (string) $vm['vm_id'],
-            ],
-            'LIMIT' => 1,
-        ])->current();
 
-        return $resource !== null && Resource::link((int) $resource['id'], Computer::class, $computerId);
+        return VmLinks::link(
+            (int) $account->fields['entities_id'],
+            ScpInventoryReader::PROVIDER,
+            (string) $vm['vm_id'],
+            $computerId
+        );
     }
 }

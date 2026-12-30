@@ -1,0 +1,23 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# État d'une machine au moment de la lecture : on, off ou unknown (Sangfor SCP et issue #10). #}
+{% if power == 'on' %}
+   {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Powered on', 'finops')} %}
+{% elseif power == 'off' %}
+   {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Powered off', 'finops')} %}
+{% else %}
+   {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Unknown', 'finops')} %}
+{% endif %}
