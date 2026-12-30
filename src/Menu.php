@@ -64,6 +64,10 @@ class Menu extends MenuBase
     public const TAB_RECOMMENDATIONS = 'recommendation';
     /** Licences Microsoft 365 (issue #172) : sous-page de l'onglet Optimisation. */
     public const TAB_M365 = 'm365';
+    /** Contrats et licences de GLPI (issue #15) : sous-page de l'onglet Coûts. */
+    public const TAB_NATIVE = 'nativecost';
+    /** Dépendance aux fournisseurs et processus de GRC Manager (issue #14) : sous-page de l'onglet Coûts. */
+    public const TAB_DEPENDENCY = 'dependency';
 
     public static function getTypeName($nb = 0)
     {

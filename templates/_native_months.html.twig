@@ -1,0 +1,60 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Coûts importés, contrats et licences des 12 derniers mois (issue #15), une table par monnaie. Une
+   colonne que la session ne peut pas lire n'est pas affichée. #}
+{% for table in tables %}
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title">
+            <i class="ti ti-file-text me-2"></i>{{ __('Imported costs, contracts and licenses', 'finops') }}
+            <span class="badge bg-info-subtle text-info-emphasis ms-2"><i class="ti ti-currency me-1"></i>{{ table.currency }}</span>
+         </h3>
+      </div>
+      <div class="table-responsive">
+         <table class="table table-sm table-vcenter card-table table-striped">
+            <thead>
+               <tr>
+                  <th scope="col">{{ __('Month', 'finops') }}</th>
+                  <th scope="col" class="text-end">{{ __('Imported costs', 'finops') }}</th>
+                  {% if table.contracts %}<th scope="col" class="text-end">{{ _n('Contract', 'Contracts', 2) }}</th>{% endif %}
+                  {% if table.licenses %}<th scope="col" class="text-end">{{ _n('License', 'Licenses', 2) }}</th>{% endif %}
+                  <th scope="col" class="text-end">{{ __('Total', 'finops') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for row in table.rows %}
+                  <tr>
+                     <td>
+                        {{ row.month }}
+                        {% if row.closed %}<span class="badge bg-secondary-subtle text-secondary-emphasis ms-1"><i class="ti ti-lock me-1"></i>{{ __('Closed', 'finops') }}</span>{% endif %}
+                     </td>
+                     <td class="text-end">{{ row.imported|number_format(2, '.', ' ') }}</td>
+                     {% if table.contracts %}<td class="text-end">{{ row.contracts|number_format(2, '.', ' ') }}</td>{% endif %}
+                     {% if table.licenses %}<td class="text-end">{{ row.licenses|number_format(2, '.', ' ') }}</td>{% endif %}
+                     <td class="text-end fw-bold">{{ row.total|number_format(2, '.', ' ') }}</td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+            <tfoot>
+               <tr class="fw-bold">
+                  <td colspan="{{ 2 + (table.contracts ? 1 : 0) + (table.licenses ? 1 : 0) }}">{{ __('Total', 'finops') }}</td>
+                  <td class="text-end">{{ table.total|number_format(2, '.', ' ') }} {{ table.currency }}</td>
+               </tr>
+            </tfoot>
+         </table>
+      </div>
+   </div>
+{% endfor %}

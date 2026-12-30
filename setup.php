@@ -26,6 +26,7 @@ use GlpiPlugin\Finops\CostView;
 use GlpiPlugin\Finops\DashboardCards;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\Profile;
+use GlpiPlugin\Finops\ProviderSupplier;
 use GlpiPlugin\Finops\Resource;
 use GlpiPlugin\Finops\TimeCredit;
 use GlpiPlugin\Finops\UnderusedTicket;
@@ -81,13 +82,18 @@ function plugin_init_finops(): void
     // Clés AWS, secret Azure, clés OVHcloud, identifiants Sangfor et jeton OpenCost, chiffrés par GLPIKey : déclarés
     // pour que la commande de changement de clé de GLPI (security:change_key) les rechiffre.
     $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['finops'] = array_merge(
+        \GlpiPlugin\Finops\AiAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\AwsAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\AzureSubscription::SECURED_FIELDS,
         \GlpiPlugin\Finops\OpenCostCluster::SECURED_FIELDS,
         \GlpiPlugin\Finops\M365Tenant::SECURED_FIELDS,
         \GlpiPlugin\Finops\OvhAccount::SECURED_FIELDS,
-        \GlpiPlugin\Finops\SangforAccount::SECURED_FIELDS
+        \GlpiPlugin\Finops\SangforAccount::SECURED_FIELDS,
+        \GlpiPlugin\Finops\ScalewayAccount::SECURED_FIELDS
     );
+
+    // Fournisseur de GLPI supprimé : ses liens avec les fournisseurs de coûts aussi (issue #14).
+    $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['finops'] = [Supplier::class => [ProviderSupplier::class, 'forget']];
 
     // Cartes du tableau de bord natif de GLPI (issue #23), proposées avec le droit de lecture du plugin.
     $PLUGIN_HOOKS[Hooks::DASHBOARD_CARDS]['finops'] = [DashboardCards::class, 'cards'];

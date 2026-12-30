@@ -17,12 +17,18 @@ they pay for.
   generic CSV format: preview before writing, re-import without duplicates, import log.
 - **Direct read-only connections**: AWS Cost Explorer (daily costs per account and service, paid
   calls kept within a limit), Azure Cost Management API (cost details of a subscription, one report
-  per finished month, read-only service principal), OVHcloud (invoices and Public Cloud usage) and Sangfor SCP (virtual
+  per finished month, read-only service principal), OVHcloud (invoices and Public Cloud usage),
+  Scaleway (monthly consumption per project and product category),
+  generative AI (OpenAI and Anthropic costs per project, model and API key) and Sangfor SCP (virtual
   machines costed from a price grid you set).
 - **Kubernetes**: the cost of a cluster per namespace and workload, read from OpenCost, with idle capacity
   shown apart. It splits the cost of the nodes already imported and never inflates a total.
 - **Microsoft 365 licenses** bought, assigned and unused (Microsoft Graph, read only): estimated
   monthly saving and review ticket; no name stored, nothing added to the totals.
+- **Provider dependency**: share of each provider in the spending, linked GLPI suppliers and, with GRC
+  Manager, criticality, risks and cost of the business processes.
+- **GLPI contracts and licenses** next to the imported costs, spread over time: off by default, counted
+  only on decision so that the same invoice is never added twice.
 - **Costs by provider and by month**, one table per currency: the plugin never adds up two
   currencies.
 
@@ -97,6 +103,7 @@ update and retention: tutorial step "Back up and restore the plugin data"
 
 ## Documentation
 
+- [Cost reading API](docs/cost-api.md) for the other plugins.
 - [CHANGELOG.md](CHANGELOG.md): changes by version.
 - [CONTRIBUTING.md](CONTRIBUTING.md): contributing, and adding a feature without conflicts.
 - [SECURITY.md](SECURITY.md): reporting a vulnerability.

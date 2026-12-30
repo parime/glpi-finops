@@ -3524,11 +3524,11 @@ msgid "Give the subscription a name."
 msgstr "Give the subscription a name."
 
 msgid ""
-"The tenant ID is a GUID or a domain name, for example contoso.onmicrosoft."
-"com."
+"The tenant ID is a GUID or a domain name, for example "
+"contoso.onmicrosoft.com."
 msgstr ""
-"The tenant ID is a GUID or a domain name, for example contoso.onmicrosoft."
-"com."
+"The tenant ID is a GUID or a domain name, for example "
+"contoso.onmicrosoft.com."
 
 msgid ""
 "The application (client) ID is a GUID, for example "
@@ -4236,14 +4236,14 @@ msgstr "Also read the savings recommendations"
 msgid ""
 "Read only, from AWS Cost Optimization Hub (no extra charge), shown in FinOps "
 "> Optimization > Provider recommendations. Cost Optimization Hub must be "
-"enabled in the AWS console, and the key needs the cost-optimization-hub:"
-"ListRecommendations action (see the policy below). Daily scheduled task: "
+"enabled in the AWS console, and the key needs the cost-optimization-"
+"hub:ListRecommendations action (see the policy below). Daily scheduled task: "
 "\"%s\"."
 msgstr ""
 "Read only, from AWS Cost Optimization Hub (no extra charge), shown in FinOps "
 "> Optimization > Provider recommendations. Cost Optimization Hub must be "
-"enabled in the AWS console, and the key needs the cost-optimization-hub:"
-"ListRecommendations action (see the policy below). Daily scheduled task: "
+"enabled in the AWS console, and the key needs the cost-optimization-"
+"hub:ListRecommendations action (see the policy below). Daily scheduled task: "
 "\"%s\"."
 
 msgid "Region"
@@ -5781,6 +5781,177 @@ msgstr "prod; PRD; production"
 msgid "then assign"
 msgstr "then assign"
 
+msgid "Generative AI account saved."
+msgstr "Generative AI account saved."
+
+msgid "Generative AI account deleted; the costs already read are kept."
+msgstr "Generative AI account deleted; the costs already read are kept."
+
+#, php-format
+msgid "AI provider read failed, the costs already read are kept: %s"
+msgstr "AI provider read failed, the costs already read are kept: %s"
+
+msgid "The AI provider cannot be reached (network, proxy or firewall)."
+msgstr "The AI provider cannot be reached (network, proxy or firewall)."
+
+msgid ""
+"The AI provider refused the key: an administration key of the organization "
+"is needed."
+msgstr ""
+"The AI provider refused the key: an administration key of the organization "
+"is needed."
+
+msgid ""
+"The AI provider refused the request: check that this organization has access "
+"to the cost API."
+msgstr ""
+"The AI provider refused the request: check that this organization has access "
+"to the cost API."
+
+msgid "The AI provider refreshed its data during the read: read again."
+msgstr "The AI provider refreshed its data during the read: read again."
+
+msgid "The AI provider limits the number of calls: try again in a few minutes."
+msgstr ""
+"The AI provider limits the number of calls: try again in a few minutes."
+
+msgid "The AI provider is unavailable: try again later."
+msgstr "The AI provider is unavailable: try again later."
+
+msgid "The key of this account is missing."
+msgstr "The key of this account is missing."
+
+msgid "The AI provider sent an unexpected answer."
+msgstr "The AI provider sent an unexpected answer."
+
+msgid "Generative AI account"
+msgid_plural "Generative AI accounts"
+msgstr[0] "Generative AI account"
+msgstr[1] "Generative AI accounts"
+
+msgid "Choose an AI provider of the list."
+msgstr "Choose an AI provider of the list."
+
+msgid ""
+"An administration key only contains letters, digits, hyphens and underscores."
+msgstr ""
+"An administration key only contains letters, digits, hyphens and underscores."
+
+msgid "The administration key is required."
+msgstr "The administration key is required."
+
+msgid ""
+"Not saved: the provider changed. Enter the administration key of the new one."
+msgstr ""
+"Not saved: the provider changed. Enter the administration key of the new one."
+
+#, php-format
+msgid ""
+"AI provider read: %1$d new lines, %2$d already known, %3$d amounts corrected."
+msgstr ""
+"AI provider read: %1$d new lines, %2$d already known, %3$d amounts corrected."
+
+#, php-format
+msgid "Lines the provider gives without an API key: %d."
+msgstr "Lines the provider gives without an API key: %d."
+
+#, php-format
+msgid "Unreadable lines left out: %d."
+msgstr "Unreadable lines left out: %d."
+
+msgid "Generative AI (OpenAI, Anthropic)"
+msgstr "Generative AI (OpenAI, Anthropic)"
+
+msgid ""
+"Daily costs per project, model and API key, read on request from the cost "
+"API of the provider. Prompts and answers are never read."
+msgstr ""
+"Daily costs per project, model and API key, read on request from the cost "
+"API of the provider. Prompts and answers are never read."
+
+msgid "Add a generative AI account"
+msgstr "Add a generative AI account"
+
+msgid "Administration key"
+msgstr "Administration key"
+
+msgid ""
+"An administration key of the organization, created by an owner in the "
+"console of the provider: Admin keys at OpenAI, Admin API keys at Anthropic. "
+"An ordinary API key does not give access to the costs. The plugin only calls "
+"the cost API: it changes nothing and never reads prompts or answers. The key "
+"is encrypted by GLPI and never shown again."
+msgstr ""
+"An administration key of the organization, created by an owner in the "
+"console of the provider: Admin keys at OpenAI, Admin API keys at Anthropic. "
+"An ordinary API key does not give access to the costs. The plugin only calls "
+"the cost API: it changes nothing and never reads prompts or answers. The key "
+"is encrypted by GLPI and never shown again."
+
+msgid ""
+"Anthropic: amounts are in US dollars, after discounts and before credits, "
+"from 1 January 2026; an Enterprise organization gets neither the workspace "
+"nor the API key."
+msgstr ""
+"Anthropic: amounts are in US dollars, after discounts and before credits, "
+"from 1 January 2026; an Enterprise organization gets neither the workspace "
+"nor the API key."
+
+msgid "Delete this generative AI account? The costs already read are kept."
+msgstr "Delete this generative AI account? The costs already read are kept."
+
+msgid "For another provider, import its costs in the FOCUS or CSV format."
+msgstr "For another provider, import its costs in the FOCUS or CSV format."
+
+msgid "Generative AI accounts"
+msgstr "Generative AI accounts"
+
+msgid ""
+"Names: projects, workspaces and API keys arrive as identifiers, the same as "
+"in the console of the provider."
+msgstr ""
+"Names: projects, workspaces and API keys arrive as identifiers, the same as "
+"in the console of the provider."
+
+msgid "Nothing is read until someone clicks Read now on the import page."
+msgstr "Nothing is read until someone clicks Read now on the import page."
+
+msgid ""
+"Shown in the import journal, for example the organization or the department."
+msgstr ""
+"Shown in the import journal, for example the organization or the department."
+
+msgid ""
+"The API key of some costs (console use, sign-in without a key): these costs "
+"stay attached to their project."
+msgstr ""
+"The API key of some costs (console use, sign-in without a key): these costs "
+"stay attached to their project."
+
+msgid "What the providers do not give"
+msgstr "What the providers do not give"
+
+msgid "Which key?"
+msgstr "Which key?"
+
+msgid "Manage the generative AI accounts"
+msgstr "Manage the generative AI accounts"
+
+msgid "No generative AI account yet."
+msgstr "No generative AI account yet."
+
+msgid "Read from a generative AI provider"
+msgstr "Read from a generative AI provider"
+
+msgid ""
+"Reads the daily costs of finished days (UTC) per project, model and API key. "
+"An amount revised by the provider is corrected, except in a closed month. A "
+"failed read writes nothing."
+msgstr ""
+"Reads the daily costs of finished days (UTC) per project, model and API key. "
+"An amount revised by the provider is corrected, except in a closed month. A "
+"failed read writes nothing."
+
 msgid "Kubernetes cluster saved."
 msgstr "Kubernetes cluster saved."
 
@@ -6631,3 +6802,433 @@ msgstr ""
 
 msgid "Microsoft 365 licenses: find those paid for and not used."
 msgstr "Microsoft 365 licenses: find those paid for and not used."
+
+msgid "Scaleway account"
+msgid_plural "Scaleway accounts"
+msgstr[0] "Scaleway account"
+msgstr[1] "Scaleway accounts"
+
+msgid "Scaleway account saved."
+msgstr "Scaleway account saved."
+
+msgid "Scaleway account deleted; the costs already read are kept."
+msgstr "Scaleway account deleted; the costs already read are kept."
+
+msgid "Connection to Scaleway works: the key may read the billing."
+msgstr "Connection to Scaleway works: the key may read the billing."
+
+#, php-format
+msgid "Connection to Scaleway failed: %s"
+msgstr "Connection to Scaleway failed: %s"
+
+#, php-format
+msgid "Scaleway read failed, the costs already read are kept: %s"
+msgstr "Scaleway read failed, the costs already read are kept: %s"
+
+msgid "Scaleway cannot be reached (network, proxy or firewall)."
+msgstr "Scaleway cannot be reached (network, proxy or firewall)."
+
+msgid "Scaleway does not recognise the secret key: it is wrong, expired or deleted."
+msgstr "Scaleway does not recognise the secret key: it is wrong, expired or deleted."
+
+msgid "This key may not read the billing: give it the BillingReadOnly permission set."
+msgstr "This key may not read the billing: give it the BillingReadOnly permission set."
+
+msgid "Scaleway refused the request: check the Organization ID."
+msgstr "Scaleway refused the request: check the Organization ID."
+
+msgid "Scaleway limits the number of calls: try again in a few minutes."
+msgstr "Scaleway limits the number of calls: try again in a few minutes."
+
+msgid "Scaleway is unavailable: try again later."
+msgstr "Scaleway is unavailable: try again later."
+
+msgid "Scaleway sent an unexpected answer."
+msgstr "Scaleway sent an unexpected answer."
+
+msgid "The Organization ID has 36 characters: digits, letters a to f and hyphens."
+msgstr "The Organization ID has 36 characters: digits, letters a to f and hyphens."
+
+msgid "This is not a Scaleway secret key: enter the secret key, not the access key that starts with SCW."
+msgstr "This is not a Scaleway secret key: enter the secret key, not the access key that starts with SCW."
+
+msgid "The secret key is required."
+msgstr "The secret key is required."
+
+msgid "Not saved: the organization changed. Enter the secret key of the new one."
+msgstr "Not saved: the organization changed. Enter the secret key of the new one."
+
+#, php-format
+msgid "Scaleway read: %1$d new lines, %2$d already known, %3$d amounts corrected."
+msgstr "Scaleway read: %1$d new lines, %2$d already known, %3$d amounts corrected."
+
+msgid "Monthly consumption per project and product category, read on request from the Billing API."
+msgstr "Monthly consumption per project and product category, read on request from the Billing API."
+
+msgid "A detail per day: the Billing API gives one total per month, project and category. These costs are therefore left out of the anomaly detection."
+msgstr "A detail per day: the Billing API gives one total per month, project and category. These costs are therefore left out of the anomaly detection."
+
+msgid "Add a Scaleway account"
+msgstr "Add a Scaleway account"
+
+msgid "Delete this Scaleway account? The costs already read are kept."
+msgstr "Delete this Scaleway account? The costs already read are kept."
+
+msgid "Discounts per project: only their total is given, so they are not imported. Taxes are not read either: the invoice may differ from the imported costs."
+msgstr "Discounts per project: only their total is given, so they are not imported. Taxes are not read either: the invoice may differ from the imported costs."
+
+msgid "Given by the Scaleway console. Changing it requires entering the secret key again."
+msgstr "Given by the Scaleway console. Changing it requires entering the secret key again."
+
+msgid "In the Scaleway console, create an IAM application with a policy that only contains the BillingReadOnly permission set, at Organization level, then an API key for this application. Enter its secret key here; the access key is not needed. The plugin only reads the consumption: it changes nothing at Scaleway. The key is encrypted by GLPI and never shown again."
+msgstr "In the Scaleway console, create an IAM application with a policy that only contains the BillingReadOnly permission set, at Organization level, then an API key for this application. Enter its secret key here; the access key is not needed. The plugin only reads the consumption: it changes nothing at Scaleway. The key is encrypted by GLPI and never shown again."
+
+msgid "Organization ID"
+msgstr "Organization ID"
+
+msgid "Scaleway accounts"
+msgstr "Scaleway accounts"
+
+msgid "Secret key"
+msgstr "Secret key"
+
+msgid "What Scaleway does not give"
+msgstr "What Scaleway does not give"
+
+msgid "Manage the Scaleway accounts"
+msgstr "Manage the Scaleway accounts"
+
+msgid "No Scaleway account yet."
+msgstr "No Scaleway account yet."
+
+msgid "Read from Scaleway"
+msgstr "Read from Scaleway"
+
+msgid "Reads the monthly consumption per project and product category. Scaleway gives one total per month, without a detail per day. The current month is corrected at each read; a closed month never changes. A failed read writes nothing."
+msgstr "Reads the monthly consumption per project and product category. Scaleway gives one total per month, without a detail per day. The current month is corrected at each read; a closed month never changes. A failed read writes nothing."
+
+#, php-format
+msgid "%d decision saved."
+msgid_plural "%d decisions saved."
+msgstr[0] "%d decision saved."
+msgstr[1] "%d decisions saved."
+
+msgid "Nothing saved: tick at least one contract or license you may read."
+msgstr "Nothing saved: tick at least one contract or licence you may read."
+
+msgid "Contracts and licenses"
+msgstr "Contracts and licences"
+
+msgid "To decide"
+msgstr "To decide"
+
+msgid "Counted in the totals"
+msgstr "Counted in the totals"
+
+msgid "Due soon"
+msgstr "Due soon"
+
+msgid "Expired"
+msgstr "Expired"
+
+msgid "To check"
+msgstr "To check"
+
+msgid "Count it"
+msgstr "Count it"
+
+msgid "Already in the imported costs"
+msgstr "Already in the imported costs"
+
+msgid "Already on the Microsoft 365 licenses page"
+msgstr "Already on the Microsoft 365 licences page"
+
+msgid "dates entered in GLPI"
+msgstr "dates entered in GLPI"
+
+msgid "period of the contract"
+msgstr "period of the contract"
+
+msgid "amortization duration"
+msgstr "amortisation duration"
+
+msgid "no duration, counted at once"
+msgstr "no duration, counted at once"
+
+msgid "Amount without a date: not counted"
+msgstr "Amount without a date: not counted"
+
+msgid "Active contract without a current cost line"
+msgstr "Active contract without a current cost line"
+
+msgid "Active contract without a linked license"
+msgstr "Active contract without a linked licence"
+
+msgid "Subscription without an active contract"
+msgstr "Subscription without an active contract"
+
+msgid "Also on the Microsoft 365 licenses page"
+msgstr "Also on the Microsoft 365 licences page"
+
+msgid "Covered by its contract"
+msgstr "Covered by its contract"
+
+msgid "End or renewal"
+msgstr "End or renewal"
+
+msgid "Cost of the month"
+msgstr "Cost of the month"
+
+msgid "Amounts and periods"
+msgstr "Amounts and periods"
+
+msgid "Costs of the GLPI contracts and licenses"
+msgstr "Costs of the GLPI contracts and licences"
+
+msgid "Currency of these amounts"
+msgstr "Currency of these amounts"
+
+msgid "Daily use: Management > FinOps > Costs > Contracts and licenses."
+msgstr "Daily use: Management > FinOps > Costs > Contracts and licences."
+
+msgid "GLPI stores no currency with its amounts: give the one you use (EUR, USD...). Nothing is converted, and costs in another currency stay in their own table. The closed months keep their currency."
+msgstr "GLPI stores no currency with its amounts: give the one you use (EUR, USD...). Nothing is converted, and costs in another currency stay in their own table. The closed months keep their currency."
+
+msgid "Open the page"
+msgstr "Open the page"
+
+msgid "Reads the Costs tab of the contracts. Only people allowed to read the contracts in GLPI see them."
+msgstr "Reads the Costs tab of the contracts. Only people allowed to read the contracts in GLPI see them."
+
+msgid "Reads the value in the Management tab of the licenses, for the whole license and not per unit. Needs the GLPI rights to read the licenses and the financial information."
+msgstr "Reads the value in the Management tab of the licences, for the whole licence and not per unit. Needs the GLPI rights to read the licences and the financial information."
+
+msgid "Show the contracts"
+msgstr "Show the contracts"
+
+msgid "Show the software licenses"
+msgstr "Show the software licences"
+
+msgid "Shows the amounts already entered in GLPI next to the imported costs. The contracts and licenses are only read, never changed, and none is counted until someone chooses so on the page."
+msgstr "Shows the amounts already entered in GLPI next to the imported costs. The contracts and licences are only read, never changed, and none is counted until someone chooses so on the page."
+
+msgid "Imported costs"
+msgstr "Imported costs"
+
+msgid "Imported costs, contracts and licenses"
+msgstr "Imported costs, contracts and licences"
+
+msgid "A GLPI administrator can turn them on in the plugin configuration, tab \"Contracts and licenses\"."
+msgstr "A GLPI administrator can turn them on in the plugin configuration, tab \"Contracts and licences\"."
+
+msgid "A closed month keeps the amounts of its closing. Months closed before this option was turned on have none."
+msgstr "A closed month keeps the amounts of its closing. Months closed before this option was turned on have none."
+
+msgid "A license linked to a contract that has costs is covered by this contract and never counted in addition."
+msgstr "A licence linked to a contract that has costs is covered by this contract and never counted in addition."
+
+msgid "Apply"
+msgstr "Apply"
+
+msgid "Budgets, allocation, forecasts and accounting exports keep using the imported costs only."
+msgstr "Budgets, allocation, forecasts and accounting exports keep using the imported costs only."
+
+msgid "Choose what to show and the currency of the amounts in the plugin configuration."
+msgstr "Choose what to show and the currency of the amounts in the plugin configuration."
+
+msgid "Contract cost line with a start date only: spread over the invoice period of the contract, otherwise its renewal period, otherwise its duration. With none of them, for example a contract without an end date, the whole amount is counted in the month of the start date."
+msgstr "Contract cost line with a start date only: spread over the invoice period of the contract, otherwise its renewal period, otherwise its duration. With none of them, for example a contract without an end date, the whole amount is counted in the month of the start date."
+
+msgid "Due within (days)"
+msgstr "Due within (days)"
+
+msgid "Each amount is counted once, spread by day between its start and end dates."
+msgstr "Each amount is counted once, spread by day between its start and end dates."
+
+msgid "For the ticked lines:"
+msgstr "For the ticked lines:"
+
+msgid "How the amounts are spread"
+msgstr "How the amounts are spread"
+
+msgid "License: from the startup date (otherwise the purchase or order date) to its expiration, otherwise over its amortization duration, otherwise in the month of the start date."
+msgstr "Licence: from the startup date (otherwise the purchase or order date) to its expiration, otherwise over its amortisation duration, otherwise in the month of the start date."
+
+msgid "No contract or license matches in your entities."
+msgstr "No contract or licence matches in your entities."
+
+msgid "No dated amount"
+msgstr "No dated amount"
+
+msgid "No end date"
+msgstr "No end date"
+
+msgid "Open the settings"
+msgstr "Open the settings"
+
+msgid "Renewed contract: nothing is added until a new cost line is entered in GLPI."
+msgstr "Renewed contract: nothing is added until a new cost line is entered in GLPI."
+
+msgid "Tacit renewal"
+msgstr "Tacit renewal"
+
+msgid "The contracts are not shown: your profile cannot read them in GLPI. The totals do not include them."
+msgstr "The contracts are not shown: your profile cannot read them in GLPI. The totals do not include them."
+
+msgid "The costs of the contracts and licenses are turned off"
+msgstr "The costs of the contracts and licences are turned off"
+
+#, php-format
+msgid "The first %1$d of %2$d are shown: use the filter or the CSV export for the others."
+msgstr "The first %1$d of %2$d are shown: use the filter or the CSV export for the others."
+
+msgid "The licenses are not shown: your profile cannot read the licenses or their financial information in GLPI. The totals do not include them."
+msgstr "The licences are not shown: your profile cannot read the licences or their financial information in GLPI. The totals do not include them."
+
+msgid "This page adds the contracts and software licenses of GLPI to the imported costs."
+msgstr "This page adds the contracts and software licences of GLPI to the imported costs."
+
+msgid "Tick all the lines"
+msgstr "Tick all the lines"
+
+msgid "Tick the contracts and licenses to count, except those whose invoice is already imported. Then follow the end dates and the points to check."
+msgstr "Tick the contracts and licences to count, except those whose invoice is already imported. Then follow the end dates and the points to check."
+
+msgid "To be warned by email before an end date, use the alarms of GLPI on contracts and licenses: Administration > Entities, Notifications tab."
+msgstr "To be warned by email before an end date, use the alarms of GLPI on contracts and licences: Administration > Entities, Notifications tab."
+
+msgid "Leave it out of the totals"
+msgstr "Leave it out of the totals"
+
+msgid "Provider dependency"
+msgstr "Provider dependency"
+
+msgid ""
+"This page shows how much of your spending depends on each provider, and "
+"which business processes rely on it."
+msgstr ""
+"This page shows how much of your spending depends on each provider, and "
+"which business processes rely on it."
+
+msgid ""
+"Link each provider to its supplier in GLPI, then look at the providers with "
+"the largest share: what would you do without them?"
+msgstr ""
+"Link each provider to its supplier in GLPI, then look at the providers with "
+"the largest share: what would you do without them?"
+
+msgid ""
+"GRC Manager is not active on this GLPI: the shares are complete, only the "
+"supplier criticality, the supplier risks and the business processes are "
+"missing."
+msgstr ""
+"GRC Manager is not active on this GLPI: the shares are complete, only the "
+"supplier criticality, the supplier risks and the business processes are "
+"missing."
+
+msgid ""
+"The supplier criticality and risks are not shown: your profile cannot read "
+"them in GRC Manager, or its version is too old."
+msgstr ""
+"The supplier criticality and risks are not shown: your profile cannot read "
+"them in GRC Manager, or its version is too old."
+
+msgid ""
+"The business processes are not shown: your profile cannot read them in GRC "
+"Manager, or its version is too old."
+msgstr ""
+"The business processes are not shown: your profile cannot read them in GRC "
+"Manager, or its version is too old."
+
+msgid "Complete months"
+msgstr "Complete months"
+
+msgid "Share of each provider"
+msgstr "Share of each provider"
+
+msgid "Share"
+msgstr "Share"
+
+msgid "Cost of the period"
+msgstr "Cost of the period"
+
+msgid "GLPI suppliers"
+msgstr "GLPI suppliers"
+
+msgid "Business processes"
+msgstr "Business processes"
+
+#, php-format
+msgid "%d account"
+msgid_plural "%d accounts"
+msgstr[0] "%d account"
+msgstr[1] "%d accounts"
+
+msgid "Credits exceed the costs"
+msgstr "Credits exceed the costs"
+
+#, php-format
+msgid "Criticality: %s"
+msgstr "Criticality: %s"
+
+#, php-format
+msgid "%1$d open risk, highest level: %2$s"
+msgid_plural "%1$d open risks, highest level: %2$s"
+msgstr[0] "%1$d open risk, highest level: %2$s"
+msgstr[1] "%1$d open risks, highest level: %2$s"
+
+msgid "Remove this link"
+msgstr "Remove this link"
+
+msgid "No linked supplier"
+msgstr "No linked supplier"
+
+msgid "No imported cost for these months in your entities."
+msgstr "No imported cost for these months in your entities."
+
+msgid "Link a provider to a GLPI supplier"
+msgstr "Link a provider to a GLPI supplier"
+
+msgid ""
+"Suppliers of your entities. The link is visible to everyone who can read the"
+" supplier."
+msgstr ""
+"Suppliers of your entities. The link is visible to everyone who can read the"
+" supplier."
+
+msgid "Cost of the business processes of GRC Manager"
+msgstr "Cost of the business processes of GRC Manager"
+
+msgid "No business process to show in GRC Manager."
+msgstr "No business process to show in GRC Manager."
+
+msgid "Business process"
+msgstr "Business process"
+
+msgid "Recovery time objective"
+msgstr "Recovery time objective"
+
+msgid "Assets with a cost"
+msgstr "Assets with a cost"
+
+msgid "None known"
+msgstr "None known"
+
+msgid ""
+"Cost of the assets linked to the process in GRC Manager and to a resource in"
+" FinOps. An asset shared by several processes counts in each of them: do not"
+" add these lines up. A linked GLPI supplier gives a provider, not a cost."
+msgstr ""
+"Cost of the assets linked to the process in GRC Manager and to a resource in"
+" FinOps. An asset shared by several processes counts in each of them: do not"
+" add these lines up. A linked GLPI supplier gives a provider, not a cost."
+
+msgid "Suppliers updated."
+msgstr "Suppliers updated."
+
+msgid "Nothing saved: choose a provider and a GLPI supplier of your entities."
+msgstr ""
+"Nothing saved: choose a provider and a GLPI supplier of your entities."
+
+msgid "GLPI supplier"
+msgstr "GLPI supplier"

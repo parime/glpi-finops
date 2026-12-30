@@ -84,7 +84,7 @@
          <div class="card-header">
             <h3 class="card-title">
                <i class="ti ti-bookmark me-2"></i>{{ selected.name }}
-               <span class="badge bg-info-subtle text-info-emphasis ms-2"><i class="ti ti-calendar-month me-1"></i>{{ selected.period_label }} ({{ report.from }}{{ report.from != report.to ? ' - ' ~ report.to : '' }})</span>
+               <span class="badge bg-info-subtle text-info-emphasis ms-2"><i class="ti ti-calendar me-1"></i>{{ selected.period_label }} ({{ report.from }}{{ report.from != report.to ? ' - ' ~ report.to : '' }})</span>
             </h3>
             <div class="card-actions">
                {% if report.rows is not empty %}
