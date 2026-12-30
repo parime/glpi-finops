@@ -66,7 +66,7 @@
             <tbody>
                {% for task in tasks %}
                   <tr>
-                     {% if show_ticket %}<td><a href="{{ task.ticket_url }}"><i class="ti ti-ticket me-1"></i>#{{ task.tickets_id }} {{ task.ticket }}</a></td>{% endif %}
+                     {% if show_ticket %}<td>{% if task.ticket_url %}<a href="{{ task.ticket_url }}"><i class="ti ti-ticket me-1"></i>#{{ task.tickets_id }} {{ task.ticket }}</a>{% else %}<i class="ti ti-ticket me-1"></i>{{ task.ticket }}{% endif %}</td>{% endif %}
                      <td>{{ task.date }}</td>
                      <td>{{ task.technician }}</td>
                      <td>{{ task.category }}</td>

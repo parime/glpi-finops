@@ -128,6 +128,7 @@ final class SangforAccountTest extends TestCase
         $this->assertSame(['192.0.2.10', '4430'], [$row['scp_host'], $row['scp_port']]);
         $this->assertTrue($account->update([
             'id' => $account->getID(), 'scp_host' => 'scp.example.test', 'scp_port' => '',
+            'username' => FakeScp::USER, 'password' => FakeScp::PASSWORD,
         ]));
         $this->assertTrue($account->getFromDB($account->getID()));
         $this->assertSame('https://scp.example.test', $account->fields['url']);
@@ -135,6 +136,45 @@ final class SangforAccountTest extends TestCase
             'name' => self::NAME, 'scp_host' => 'scp.example.test/janus', 'scp_port' => '', 'username' => 'u',
             'password' => 'p',
         ]));
+    }
+
+    public function testSavedLoginStaysWithItsServer(): void
+    {
+        $account = $this->account(['url' => 'https://scp.example.test:4430']);
+        $id = (int) $account->getID();
+        $login = ['username' => 'reader-two', 'password' => 'fictive-two'];
+        $form = ['id' => $id, '_form' => 1, 'scp_host' => 'SCP.example.test', 'scp_port' => '4430'];
+
+        // Même serveur : rien à saisir de nouveau.
+        $this->assertTrue($account->update($form + ['price_vcpu' => '12', 'username' => '', 'password' => '']));
+        $this->assertTrue($account->update(['id' => $id, 'price_vcpu' => '13']));
+
+        // Autre serveur, ou certificat plus vérifié : identifiant et mot de passe demandés.
+        $refused = [
+            ['scp_host' => 'other.example.test'] + $form,
+            ['scp_port' => '4431'] + $form,
+            ['scp_host' => 'other.example.test', 'password' => 'fictive-two'] + $form,
+            ['id' => $id, 'url' => 'https://other.example.test'],
+            ['allow_self_signed' => 1] + $form,
+        ];
+        foreach ($refused as $input) {
+            $this->assertFalse($account->update($input));
+            $this->assertTrue($account->getFromDB($id));
+            $this->assertStringContainsStringIgnoringCase('scp.example.test:4430', $account->fields['url']);
+            $this->assertSame(0, (int) $account->fields['allow_self_signed']);
+            $this->assertSame(FakeScp::PASSWORD, (new GLPIKey())->decrypt($account->fields['password']));
+        }
+
+        $this->assertTrue($account->update(
+            $login + ['scp_host' => 'other.example.test', 'allow_self_signed' => 1] + $form
+        ));
+        $this->assertTrue($account->getFromDB($id));
+        $this->assertSame('https://other.example.test:4430', $account->fields['url']);
+        $this->assertSame('fictive-two', (new GLPIKey())->decrypt($account->fields['password']));
+        // Option déjà active : le formulaire s'enregistre sans nouvelle saisie.
+        $this->assertTrue($account->update(
+            ['scp_host' => 'other.example.test', 'allow_self_signed' => 1, 'price_vcpu' => '14'] + $form
+        ));
     }
 
     public function testInvalidAddressOrPriceIsRefused(): void

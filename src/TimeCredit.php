@@ -395,20 +395,27 @@ class TimeCredit extends RecordBase
     }
 
     /**
-     * Tâches présentées pour les gabarits (durées en heures, technicien, lien vers le ticket).
+     * Tâches présentées pour les gabarits (durées en heures, technicien, nom et lien du ticket s'il est
+     * lisible, sinon son seul numéro, comme LinkedItem).
      *
      * @param list<array<string, mixed>> $tasks
      * @return list<array<string, mixed>>
      */
     public static function presentTasks(array $tasks): array
     {
+        $readable = SupportAccess::readable(
+            Ticket::class,
+            array_map(static fn (array $task): int => (int) $task['tickets_id'], $tasks)
+        );
         $rows = [];
         foreach ($tasks as $task) {
+            $ticketId = (int) $task['tickets_id'];
+            $shown = isset($readable[$ticketId]);
             $rows[] = [
                 'id'         => (int) $task['id'],
-                'tickets_id' => (int) $task['tickets_id'],
-                'ticket'     => (string) $task['ticket'],
-                'ticket_url' => Ticket::getFormURLWithID((int) $task['tickets_id']),
+                'tickets_id' => $ticketId,
+                'ticket'     => $shown ? (string) $task['ticket'] : '#' . $ticketId,
+                'ticket_url' => $shown ? Ticket::getFormURLWithID($ticketId) : '',
                 'date'       => (string) $task['date'],
                 'technician' => (int) $task['users_id_tech'] > 0
                     ? (string) getUserName((int) $task['users_id_tech'])

@@ -4071,3 +4071,9 @@ msgstr "Twoje uprawnienia GLPI nie pozwalają odczytać zadań zgłoszeń: popro
 
 msgid "Not closed"
 msgstr "Niezamknięte"
+
+msgid "Not saved: the server address or the certificate check changed. Enter the user name and the password again: a saved login is only used with the server it was entered for."
+msgstr "Nie zapisano: zmienił się adres serwera lub sprawdzanie certyfikatu. Wprowadź ponownie nazwę użytkownika i hasło: zapisane dane logowania są używane tylko z serwerem, dla którego zostały wprowadzone."
+
+msgid "Not saved: the API region changed. Enter the three OVHcloud keys again: saved keys are only used with the region they were entered for."
+msgstr "Nie zapisano: zmienił się region API. Wprowadź ponownie trzy klucze OVHcloud: zapisane klucze są używane tylko z regionem, dla którego zostały wprowadzone."
