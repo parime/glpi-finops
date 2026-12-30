@@ -64,7 +64,7 @@ final class NativeCostReport
             NativeCost::COUNTED   => __('Count it', 'finops'),
             NativeCost::IMPORTED  => __('Already in the imported costs', 'finops'),
             NativeCost::M365      => __('Already on the Microsoft 365 licenses page', 'finops'),
-            NativeCost::IGNORED   => __('Do not count', 'finops'),
+            NativeCost::IGNORED   => __('Leave it out of the totals', 'finops'),
         ];
     }
 
@@ -159,7 +159,7 @@ final class NativeCostReport
                 __('Active contract without a linked license', 'finops'),
             ],
             [
-                !$contract && $active && $item['end'] !== '' && !$item['linked'] && Contract::canView(),
+                !$contract && $item['end'] >= $today && !$item['linked'] && Contract::canView(),
                 __('Subscription without an active contract', 'finops'),
             ],
             [!$contract && $m365 !== [], __('Also on the Microsoft 365 licenses page', 'finops')],

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 12:38+0000\n"
+"POT-Creation-Date: 2026-12-30 13:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -197,7 +197,7 @@ msgstr ""
 msgid "%1$d budgets checked, %2$d new alerts"
 msgstr ""
 
-#: front/config.php:46 front/config.php:54
+#: front/config.php:46 front/config.php:54 front/config.php:76
 msgid "Settings saved."
 msgstr ""
 
@@ -213,7 +213,11 @@ msgstr ""
 msgid "Rate deleted."
 msgstr ""
 
-#: front/config.php:81
+#: front/config.php:77 src/M365License.php:138
+msgid "Give the currency as a three-letter code (EUR, USD...)."
+msgstr ""
+
+#: front/config.php:90
 msgid "Unknown action."
 msgstr ""
 
@@ -304,6 +308,17 @@ msgstr ""
 
 #: front/m365.php:92
 msgid "Price saved."
+msgstr ""
+
+#: front/nativecost.php:39
+#, php-format
+msgid "%d decision saved."
+msgid_plural "%d decisions saved."
+msgstr[0] ""
+msgstr[1] ""
+
+#: front/nativecost.php:40
+msgid "Nothing saved: tick at least one contract or license you may read."
 msgstr ""
 
 #: front/opencost.php:40
@@ -584,8 +599,9 @@ msgid "Entity ID"
 msgstr ""
 
 #: src/AccountingExport.php:285 src/CostView.php:140
-#: src/NotificationTargetBusinessMetric.php:87 src/SupportCost.php:550
-#: templates/_accounting_export.html.twig templates/_unitcost_table.html.twig
+#: src/NativeCostReport.php:221 src/NotificationTargetBusinessMetric.php:87
+#: src/SupportCost.php:550 templates/_accounting_export.html.twig
+#: templates/_native_months.html.twig templates/_unitcost_table.html.twig
 #: templates/forecast.html.twig templates/opencost_costs.html.twig
 #: templates/overview.html.twig templates/supportcost.html.twig
 #: templates/supporttime.html.twig templates/timecredits.html.twig
@@ -605,7 +621,8 @@ msgid "Cost center"
 msgstr ""
 
 #: src/AccountingExport.php:286 src/Allocation.php:252 src/Allocation.php:264
-#: src/CostViewReport.php:151 src/NotificationTargetBusinessMetric.php:91
+#: src/CostViewReport.php:151 src/NativeCostReport.php:221
+#: src/NotificationTargetBusinessMetric.php:91
 #: src/NotificationTargetCostAnomaly.php:81
 #: src/NotificationTargetCostBudget.php:122
 #: src/NotificationTargetCostView.php:164 src/SupportCost.php:551
@@ -759,9 +776,10 @@ msgstr ""
 #: src/Allocation.php:252 src/Allocation.php:272 src/Allocation.php:273
 #: src/NotificationTargetCostView.php:159 src/SupportCost.php:551
 #: src/SupportStatement.php:576 src/TimeCredit.php:574
-#: templates/allocation.html.twig templates/costviews.html.twig
-#: templates/opencost_costs.html.twig templates/overview.html.twig
-#: templates/supportcost.html.twig templates/supporttime.html.twig
+#: templates/_native_months.html.twig templates/allocation.html.twig
+#: templates/costviews.html.twig templates/opencost_costs.html.twig
+#: templates/overview.html.twig templates/supportcost.html.twig
+#: templates/supporttime.html.twig
 msgid "Total"
 msgstr ""
 
@@ -1236,24 +1254,28 @@ msgid ""
 "side URL allowlist (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
 msgstr ""
 
-#: src/ConfigPage.php:55 src/SetupWizard.php:119 templates/config.html.twig
+#: src/ConfigPage.php:59 src/SetupWizard.php:119 templates/config.html.twig
 msgid "General"
 msgstr ""
 
-#: src/ConfigPage.php:56 templates/_setup_wizard.html.twig
+#: src/ConfigPage.php:60 templates/_setup_wizard.html.twig
 msgid "Setup assistant"
 msgstr ""
 
-#: src/ConfigPage.php:57 src/SetupWizard.php:107 templates/config.html.twig
+#: src/ConfigPage.php:61 src/SetupWizard.php:107 templates/config.html.twig
 #: templates/m365_licenses.html.twig templates/recommendations.html.twig
 msgid "Cost sources"
 msgstr ""
 
-#: src/ConfigPage.php:58
+#: src/ConfigPage.php:62 templates/overview.html.twig
+msgid "Contracts and licenses"
+msgstr ""
+
+#: src/ConfigPage.php:63
 msgid "Support"
 msgstr ""
 
-#: src/ConfigPage.php:59 templates/config.html.twig
+#: src/ConfigPage.php:64 templates/config.html.twig
 msgid "About"
 msgstr ""
 
@@ -1551,7 +1573,7 @@ msgstr ""
 msgid "Not sent: no email address, or notification turned off"
 msgstr ""
 
-#: src/DashboardCards.php:67 src/Menu.php:70
+#: src/DashboardCards.php:67 src/Menu.php:72
 msgid "FinOps"
 msgstr ""
 
@@ -1801,10 +1823,6 @@ msgstr ""
 msgid "Unknown price setting."
 msgstr ""
 
-#: src/M365License.php:138
-msgid "Give the currency as a three-letter code (EUR, USD...)."
-msgstr ""
-
 #: src/M365License.php:139
 msgid "The price is a number of zero or more."
 msgstr ""
@@ -1895,24 +1913,123 @@ msgstr[1] ""
 msgid "Reads the Microsoft 365 licenses of the tenants marked for it"
 msgstr ""
 
-#: src/Menu.php:137 templates/forecast.html.twig
+#: src/Menu.php:139 templates/forecast.html.twig
 msgid "Costs"
 msgstr ""
 
-#: src/Menu.php:153
+#: src/Menu.php:155
 msgid "Anomalies"
 msgstr ""
 
-#: src/Menu.php:159 src/SetupWizard.php:148
+#: src/Menu.php:161 src/SetupWizard.php:148
 msgid "Allocation"
 msgstr ""
 
-#: src/Menu.php:165
+#: src/Menu.php:167
 msgid "Optimization"
 msgstr ""
 
-#: src/Menu.php:172
+#: src/Menu.php:174
 msgid "Import"
+msgstr ""
+
+#: src/NativeCostReport.php:48 templates/timecredits.html.twig
+msgid "All"
+msgstr ""
+
+#: src/NativeCostReport.php:49 src/NativeCostReport.php:63
+msgid "To decide"
+msgstr ""
+
+#: src/NativeCostReport.php:50 src/NativeCostReport.php:223
+#: templates/nativecosts.html.twig
+msgid "Counted in the totals"
+msgstr ""
+
+#: src/NativeCostReport.php:51
+msgid "Due soon"
+msgstr ""
+
+#: src/NativeCostReport.php:52 templates/nativecosts.html.twig
+msgid "Expired"
+msgstr ""
+
+#: src/NativeCostReport.php:53 src/NativeCostReport.php:223
+#: templates/nativecosts.html.twig
+msgid "To check"
+msgstr ""
+
+#: src/NativeCostReport.php:64
+msgid "Count it"
+msgstr ""
+
+#: src/NativeCostReport.php:65
+msgid "Already in the imported costs"
+msgstr ""
+
+#: src/NativeCostReport.php:66
+msgid "Already on the Microsoft 365 licenses page"
+msgstr ""
+
+#: src/NativeCostReport.php:67
+msgid "Leave it out of the totals"
+msgstr ""
+
+#: src/NativeCostReport.php:77
+msgid "dates entered in GLPI"
+msgstr ""
+
+#: src/NativeCostReport.php:78
+msgid "period of the contract"
+msgstr ""
+
+#: src/NativeCostReport.php:79
+msgid "amortization duration"
+msgstr ""
+
+#: src/NativeCostReport.php:80
+msgid "no duration, counted at once"
+msgstr ""
+
+#: src/NativeCostReport.php:155
+msgid "Amount without a date: not counted"
+msgstr ""
+
+#: src/NativeCostReport.php:156
+msgid "Active contract without a current cost line"
+msgstr ""
+
+#: src/NativeCostReport.php:159
+msgid "Active contract without a linked license"
+msgstr ""
+
+#: src/NativeCostReport.php:163
+msgid "Subscription without an active contract"
+msgstr ""
+
+#: src/NativeCostReport.php:165
+msgid "Also on the Microsoft 365 licenses page"
+msgstr ""
+
+#: src/NativeCostReport.php:212 templates/nativecosts.html.twig
+msgid "Covered by its contract"
+msgstr ""
+
+#: src/NativeCostReport.php:220 templates/nativecosts.html.twig
+msgid "End or renewal"
+msgstr ""
+
+#: src/NativeCostReport.php:221 templates/nativecosts.html.twig
+msgid "Cost of the month"
+msgstr ""
+
+#: src/NativeCostReport.php:222 templates/nativecosts.html.twig
+msgid "Amounts and periods"
+msgstr ""
+
+#: src/NativeCostReport.php:222 templates/nativecosts.html.twig
+#: templates/optimization.html.twig templates/recommendations.html.twig
+msgid "Decision"
 msgstr ""
 
 #: src/NotificationTargetBusinessMetric.php:85
@@ -3921,6 +4038,57 @@ msgstr ""
 msgid "Which service principal?"
 msgstr ""
 
+#: templates/_config_native.html.twig
+msgid "Costs of the GLPI contracts and licenses"
+msgstr ""
+
+#: templates/_config_native.html.twig
+msgid "Currency of these amounts"
+msgstr ""
+
+#: templates/_config_native.html.twig
+msgid "Daily use: Management > FinOps > Costs > Contracts and licenses."
+msgstr ""
+
+#: templates/_config_native.html.twig
+msgid ""
+"GLPI stores no currency with its amounts: give the one you use (EUR, "
+"USD...). Nothing is converted, and costs in another currency stay in their "
+"own table. The closed months keep their currency."
+msgstr ""
+
+#: templates/_config_native.html.twig
+msgid "Open the page"
+msgstr ""
+
+#: templates/_config_native.html.twig
+msgid ""
+"Reads the Costs tab of the contracts. Only people allowed to read the "
+"contracts in GLPI see them."
+msgstr ""
+
+#: templates/_config_native.html.twig
+msgid ""
+"Reads the value in the Management tab of the licenses, for the whole license "
+"and not per unit. Needs the GLPI rights to read the licenses and the "
+"financial information."
+msgstr ""
+
+#: templates/_config_native.html.twig
+msgid "Show the contracts"
+msgstr ""
+
+#: templates/_config_native.html.twig
+msgid "Show the software licenses"
+msgstr ""
+
+#: templates/_config_native.html.twig
+msgid ""
+"Shows the amounts already entered in GLPI next to the imported costs. The "
+"contracts and licenses are only read, never changed, and none is counted "
+"until someone chooses so on the page."
+msgstr ""
+
 #: templates/_config_support.html.twig
 msgid ""
 "A new rate replaces the previous one in every month that is not closed. The "
@@ -4056,6 +4224,18 @@ msgstr ""
 
 #: templates/_m365_tenants.html.twig
 msgid "Who sees these licenses: the users of this entity."
+msgstr ""
+
+#: templates/_native_months.html.twig templates/supporttime.html.twig
+msgid "Closed"
+msgstr ""
+
+#: templates/_native_months.html.twig
+msgid "Imported costs"
+msgstr ""
+
+#: templates/_native_months.html.twig
+msgid "Imported costs, contracts and licenses"
 msgstr ""
 
 #: templates/_opencost_clusters.html.twig templates/_sangfor_accounts.html.twig
@@ -4969,10 +5149,10 @@ msgstr ""
 msgid "Shared costs value"
 msgstr ""
 
-#: templates/allocation.html.twig templates/opencost_costs.html.twig
-#: templates/optimization.html.twig templates/recommendations.html.twig
-#: templates/supportcost.html.twig templates/supporttime.html.twig
-#: templates/timecredits.html.twig
+#: templates/allocation.html.twig templates/nativecosts.html.twig
+#: templates/opencost_costs.html.twig templates/optimization.html.twig
+#: templates/recommendations.html.twig templates/supportcost.html.twig
+#: templates/supporttime.html.twig templates/timecredits.html.twig
 msgid "Show"
 msgstr ""
 
@@ -5071,8 +5251,9 @@ msgid ""
 "import or a new threshold updates them."
 msgstr ""
 
-#: templates/anomalies.html.twig templates/optimization.html.twig
-#: templates/recommendations.html.twig templates/timecredits.html.twig
+#: templates/anomalies.html.twig templates/nativecosts.html.twig
+#: templates/optimization.html.twig templates/recommendations.html.twig
+#: templates/timecredits.html.twig
 msgid "Filter"
 msgstr ""
 
@@ -5740,7 +5921,7 @@ msgstr ""
 msgid "Empty: a personal view, seen by you and its recipients only."
 msgstr ""
 
-#: templates/costviews.html.twig
+#: templates/costviews.html.twig templates/nativecosts.html.twig
 msgid "Export (CSV)"
 msgstr ""
 
@@ -6374,6 +6555,142 @@ msgstr ""
 msgid "including %d more than bought"
 msgstr ""
 
+#: templates/nativecosts.html.twig
+msgid ""
+"A GLPI administrator can turn them on in the plugin configuration, tab "
+"\"Contracts and licenses\"."
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid ""
+"A closed month keeps the amounts of its closing. Months closed before this "
+"option was turned on have none."
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid ""
+"A license linked to a contract that has costs is covered by this contract "
+"and never counted in addition."
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid "Apply"
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid ""
+"Budgets, allocation, forecasts and accounting exports keep using the "
+"imported costs only."
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid ""
+"Choose what to show and the currency of the amounts in the plugin "
+"configuration."
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid ""
+"Contract cost line with a start date only: spread over the invoice period of "
+"the contract, otherwise its renewal period, otherwise its duration. With "
+"none of them, for example a contract without an end date, the whole amount "
+"is counted in the month of the start date."
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid "Due within (days)"
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid ""
+"Each amount is counted once, spread by day between its start and end dates."
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid "For the ticked lines:"
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid "How the amounts are spread"
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid ""
+"License: from the startup date (otherwise the purchase or order date) to its "
+"expiration, otherwise over its amortization duration, otherwise in the month "
+"of the start date."
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid "No contract or license matches in your entities."
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid "No dated amount"
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid "No end date"
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid "Open the settings"
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid ""
+"Renewed contract: nothing is added until a new cost line is entered in GLPI."
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid "Tacit renewal"
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid ""
+"The contracts are not shown: your profile cannot read them in GLPI. The "
+"totals do not include them."
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid "The costs of the contracts and licenses are turned off"
+msgstr ""
+
+#: templates/nativecosts.html.twig
+#, php-format
+msgid ""
+"The first %1$d of %2$d are shown: use the filter or the CSV export for the "
+"others."
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid ""
+"The licenses are not shown: your profile cannot read the licenses or their "
+"financial information in GLPI. The totals do not include them."
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid ""
+"This page adds the contracts and software licenses of GLPI to the imported "
+"costs."
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid "Tick all the lines"
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid ""
+"Tick the contracts and licenses to count, except those whose invoice is "
+"already imported. Then follow the end dates and the points to check."
+msgstr ""
+
+#: templates/nativecosts.html.twig
+msgid ""
+"To be warned by email before an end date, use the alarms of GLPI on "
+"contracts and licenses: Administration > Entities, Notifications tab."
+msgstr ""
+
 #: templates/opencost_costs.html.twig
 #, php-format
 msgid "%1$s of %2$s days read"
@@ -6539,10 +6856,6 @@ msgstr ""
 
 #: templates/optimization.html.twig
 msgid "Data needed"
-msgstr ""
-
-#: templates/optimization.html.twig templates/recommendations.html.twig
-msgid "Decision"
 msgstr ""
 
 #: templates/optimization.html.twig templates/ticket_underused.html.twig
@@ -7357,10 +7670,6 @@ msgid "Close this month for this customer?"
 msgstr ""
 
 #: templates/supporttime.html.twig
-msgid "Closed"
-msgstr ""
-
-#: templates/supporttime.html.twig
 msgid ""
 "Closing copies the lines of the month: later changes in GLPI (duration, "
 "rate, deleted ticket) no longer change the statement, and a closed task is "
@@ -7584,10 +7893,6 @@ msgid ""
 "Add a credit period from the Time credits tab of the contract, link the "
 "tickets of the customer to the contract, then watch the credits nearly or "
 "fully used up."
-msgstr ""
-
-#: templates/timecredits.html.twig
-msgid "All"
 msgstr ""
 
 #: templates/timecredits.html.twig

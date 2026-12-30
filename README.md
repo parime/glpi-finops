@@ -26,6 +26,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
   capacité inutilisée à part. Il répartit le coût des nœuds déjà importé, sans jamais gonfler un total.
 - **Licences Microsoft 365** achetées, attribuées et inutilisées (Microsoft Graph, lecture seule) :
   économie mensuelle estimée et ticket de revue ; aucun nom enregistré, rien d'ajouté aux totaux.
+- **Contrats et licences de GLPI** à côté des coûts importés, répartis dans le temps : désactivé par
+  défaut, compté sur décision pour ne jamais additionner deux fois la même facture.
 - **Coûts par fournisseur et par mois**, une table par devise : le plugin n'additionne jamais deux
   devises.
 

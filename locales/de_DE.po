@@ -7172,3 +7172,196 @@ msgstr "Von Scaleway lesen"
 
 msgid "Reads the monthly consumption per project and product category. Scaleway gives one total per month, without a detail per day. The current month is corrected at each read; a closed month never changes. A failed read writes nothing."
 msgstr "Liest den monatlichen Verbrauch pro Projekt und Produktkategorie. Scaleway liefert eine Summe pro Monat, ohne Tageswerte. Der laufende Monat wird bei jedem Lesen korrigiert; ein abgeschlossener Monat ändert sich nie. Ein fehlgeschlagener Lesevorgang schreibt nichts."
+
+#, php-format
+msgid "%d decision saved."
+msgid_plural "%d decisions saved."
+msgstr[0] "%d Entscheidung gespeichert."
+msgstr[1] "%d Entscheidungen gespeichert."
+
+msgid "Nothing saved: tick at least one contract or license you may read."
+msgstr "Nichts gespeichert: Markieren Sie mindestens einen Vertrag oder eine Lizenz, die Sie lesen dürfen."
+
+msgid "Contracts and licenses"
+msgstr "Verträge und Lizenzen"
+
+msgid "To decide"
+msgstr "Zu entscheiden"
+
+msgid "Counted in the totals"
+msgstr "In den Summen gezählt"
+
+msgid "Due soon"
+msgstr "Bald fällig"
+
+msgid "Expired"
+msgstr "Abgelaufen"
+
+msgid "To check"
+msgstr "Zu prüfen"
+
+msgid "Count it"
+msgstr "Zählen"
+
+msgid "Already in the imported costs"
+msgstr "Bereits in den importierten Kosten"
+
+msgid "Already on the Microsoft 365 licenses page"
+msgstr "Bereits auf der Seite der Microsoft 365-Lizenzen"
+
+msgid "dates entered in GLPI"
+msgstr "in GLPI eingegebene Daten"
+
+msgid "period of the contract"
+msgstr "Zeitraum des Vertrags"
+
+msgid "amortization duration"
+msgstr "Abschreibungsdauer"
+
+msgid "no duration, counted at once"
+msgstr "keine Dauer, auf einmal gezählt"
+
+msgid "Amount without a date: not counted"
+msgstr "Betrag ohne Datum: nicht gezählt"
+
+msgid "Active contract without a current cost line"
+msgstr "Aktiver Vertrag ohne laufende Kostenzeile"
+
+msgid "Active contract without a linked license"
+msgstr "Aktiver Vertrag ohne verknüpfte Lizenz"
+
+msgid "Subscription without an active contract"
+msgstr "Abonnement ohne aktiven Vertrag"
+
+msgid "Also on the Microsoft 365 licenses page"
+msgstr "Auch auf der Seite der Microsoft 365-Lizenzen"
+
+msgid "Covered by its contract"
+msgstr "Durch den Vertrag abgedeckt"
+
+msgid "End or renewal"
+msgstr "Ende oder Verlängerung"
+
+msgid "Cost of the month"
+msgstr "Kosten des Monats"
+
+msgid "Amounts and periods"
+msgstr "Beträge und Zeiträume"
+
+msgid "Costs of the GLPI contracts and licenses"
+msgstr "Kosten der GLPI-Verträge und -Lizenzen"
+
+msgid "Currency of these amounts"
+msgstr "Währung dieser Beträge"
+
+msgid "Daily use: Management > FinOps > Costs > Contracts and licenses."
+msgstr "Tägliche Nutzung: Verwaltung > FinOps > Kosten > Verträge und Lizenzen."
+
+msgid "GLPI stores no currency with its amounts: give the one you use (EUR, USD...). Nothing is converted, and costs in another currency stay in their own table. The closed months keep their currency."
+msgstr "GLPI speichert zu seinen Beträgen keine Währung: Geben Sie die verwendete an (EUR, USD...). Nichts wird umgerechnet, und Kosten in einer anderen Währung bleiben in ihrer eigenen Tabelle. Abgeschlossene Monate behalten ihre Währung."
+
+msgid "Open the page"
+msgstr "Seite öffnen"
+
+msgid "Reads the Costs tab of the contracts. Only people allowed to read the contracts in GLPI see them."
+msgstr "Liest den Tab Kosten der Verträge. Nur Personen, die die Verträge in GLPI lesen dürfen, sehen sie."
+
+msgid "Reads the value in the Management tab of the licenses, for the whole license and not per unit. Needs the GLPI rights to read the licenses and the financial information."
+msgstr "Liest den Wert im Tab Verwaltung der Lizenzen, für die gesamte Lizenz und nicht pro Einheit. Erfordert die GLPI-Rechte zum Lesen der Lizenzen und der Finanzinformationen."
+
+msgid "Show the contracts"
+msgstr "Verträge anzeigen"
+
+msgid "Show the software licenses"
+msgstr "Softwarelizenzen anzeigen"
+
+msgid "Shows the amounts already entered in GLPI next to the imported costs. The contracts and licenses are only read, never changed, and none is counted until someone chooses so on the page."
+msgstr "Zeigt die bereits in GLPI eingegebenen Beträge neben den importierten Kosten. Verträge und Lizenzen werden nur gelesen, nie geändert, und keiner wird gezählt, solange dies nicht auf der Seite ausgewählt wurde."
+
+msgid "Imported costs"
+msgstr "Importierte Kosten"
+
+msgid "Imported costs, contracts and licenses"
+msgstr "Importierte Kosten, Verträge und Lizenzen"
+
+msgid "A GLPI administrator can turn them on in the plugin configuration, tab \"Contracts and licenses\"."
+msgstr "Ein GLPI-Administrator kann sie in der Plugin-Konfiguration im Tab \"Verträge und Lizenzen\" aktivieren."
+
+msgid "A closed month keeps the amounts of its closing. Months closed before this option was turned on have none."
+msgstr "Ein abgeschlossener Monat behält die Beträge seines Abschlusses. Monate, die vor dem Aktivieren dieser Option abgeschlossen wurden, haben keine."
+
+msgid "A license linked to a contract that has costs is covered by this contract and never counted in addition."
+msgstr "Eine Lizenz, die mit einem Vertrag mit Kosten verknüpft ist, ist durch diesen Vertrag abgedeckt und wird nie zusätzlich gezählt."
+
+msgid "Apply"
+msgstr "Anwenden"
+
+msgid "Budgets, allocation, forecasts and accounting exports keep using the imported costs only."
+msgstr "Budgets, Kostenverteilung, Prognosen und Buchhaltungsexporte verwenden weiterhin nur die importierten Kosten."
+
+msgid "Choose what to show and the currency of the amounts in the plugin configuration."
+msgstr "Wählen Sie in der Plugin-Konfiguration, was angezeigt wird und in welcher Währung die Beträge sind."
+
+msgid "Contract cost line with a start date only: spread over the invoice period of the contract, otherwise its renewal period, otherwise its duration. With none of them, for example a contract without an end date, the whole amount is counted in the month of the start date."
+msgstr "Kostenzeile eines Vertrags nur mit Startdatum: verteilt über den Rechnungszeitraum des Vertrags, sonst über seinen Verlängerungszeitraum, sonst über seine Laufzeit. Fehlt all dies, zum Beispiel bei einem Vertrag ohne Enddatum, wird der gesamte Betrag im Monat des Startdatums gezählt."
+
+msgid "Due within (days)"
+msgstr "Fällig innerhalb von (Tagen)"
+
+msgid "Each amount is counted once, spread by day between its start and end dates."
+msgstr "Jeder Betrag wird einmal gezählt und tageweise zwischen Start- und Enddatum verteilt."
+
+msgid "For the ticked lines:"
+msgstr "Für die markierten Zeilen:"
+
+msgid "How the amounts are spread"
+msgstr "Wie die Beträge verteilt werden"
+
+msgid "License: from the startup date (otherwise the purchase or order date) to its expiration, otherwise over its amortization duration, otherwise in the month of the start date."
+msgstr "Lizenz: vom Datum der Inbetriebnahme (sonst Kauf- oder Bestelldatum) bis zum Ablauf, sonst über ihre Abschreibungsdauer, sonst im Monat des Startdatums."
+
+msgid "No contract or license matches in your entities."
+msgstr "Kein Vertrag und keine Lizenz in Ihren Entitäten entspricht der Auswahl."
+
+msgid "No dated amount"
+msgstr "Kein datierter Betrag"
+
+msgid "No end date"
+msgstr "Kein Enddatum"
+
+msgid "Open the settings"
+msgstr "Einstellungen öffnen"
+
+msgid "Renewed contract: nothing is added until a new cost line is entered in GLPI."
+msgstr "Verlängerter Vertrag: Nichts wird hinzugefügt, bis in GLPI eine neue Kostenzeile eingegeben wird."
+
+msgid "Tacit renewal"
+msgstr "Stillschweigende Verlängerung"
+
+msgid "The contracts are not shown: your profile cannot read them in GLPI. The totals do not include them."
+msgstr "Die Verträge werden nicht angezeigt: Ihr Profil darf sie in GLPI nicht lesen. Die Summen enthalten sie nicht."
+
+msgid "The costs of the contracts and licenses are turned off"
+msgstr "Die Kosten der Verträge und Lizenzen sind deaktiviert"
+
+#, php-format
+msgid "The first %1$d of %2$d are shown: use the filter or the CSV export for the others."
+msgstr "Die ersten %1$d von %2$d werden angezeigt: Verwenden Sie für die übrigen den Filter oder den CSV-Export."
+
+msgid "The licenses are not shown: your profile cannot read the licenses or their financial information in GLPI. The totals do not include them."
+msgstr "Die Lizenzen werden nicht angezeigt: Ihr Profil darf die Lizenzen oder ihre Finanzinformationen in GLPI nicht lesen. Die Summen enthalten sie nicht."
+
+msgid "This page adds the contracts and software licenses of GLPI to the imported costs."
+msgstr "Diese Seite ergänzt die importierten Kosten um die Verträge und Softwarelizenzen von GLPI."
+
+msgid "Tick all the lines"
+msgstr "Alle Zeilen markieren"
+
+msgid "Tick the contracts and licenses to count, except those whose invoice is already imported. Then follow the end dates and the points to check."
+msgstr "Markieren Sie die zu zählenden Verträge und Lizenzen, außer denen, deren Rechnung bereits importiert ist. Verfolgen Sie dann die Enddaten und die zu prüfenden Punkte."
+
+msgid "To be warned by email before an end date, use the alarms of GLPI on contracts and licenses: Administration > Entities, Notifications tab."
+msgstr "Um vor einem Enddatum per E-Mail gewarnt zu werden, nutzen Sie die GLPI-Alarme für Verträge und Lizenzen: Administration > Entitäten, Tab Benachrichtigungen."
+
+msgid "Leave it out of the totals"
+msgstr "Nicht in die Summen aufnehmen"

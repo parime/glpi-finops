@@ -118,10 +118,14 @@ final class NativeCostTest extends TestCase
             'name' => $name, 'softwares_id' => $software, 'entities_id' => $this->entity, 'expire' => $expire,
             'number' => 10,
         ]);
-        $this->add(new Infocom(), [
-            'itemtype' => SoftwareLicense::class, 'items_id' => $id, 'entities_id' => $this->entity,
-            'buy_date' => '2019-01-01', 'value' => $value,
-        ]);
+        // GLPI may already have created the financial information with the license.
+        $infocom = new Infocom();
+        if (!$infocom->getFromDBforDevice(SoftwareLicense::class, $id)) {
+            $this->add($infocom, ['itemtype' => SoftwareLicense::class, 'items_id' => $id]);
+        }
+        $this->assertTrue($infocom->update([
+            'id' => $infocom->getID(), 'buy_date' => '2019-01-01', 'value' => $value,
+        ]));
 
         return $id;
     }

@@ -42,10 +42,12 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
             'name' => 'Licence cout securite ' . $suffix, 'softwares_id' => $software, 'entities_id' => $entity,
             'expire' => date('Y-12-31'),
         ]);
-        $add(new Infocom(), [
-            'itemtype' => SoftwareLicense::class, 'items_id' => $license->getID(), 'entities_id' => $entity,
-            'buy_date' => date('Y-01-01'), 'value' => 600,
-        ]);
+        // GLPI peut avoir déjà créé les informations financières avec la licence.
+        $infocom = new Infocom();
+        if (!$infocom->getFromDBforDevice(SoftwareLicense::class, $license->getID())) {
+            $add($infocom, ['itemtype' => SoftwareLicense::class, 'items_id' => $license->getID()]);
+        }
+        $infocom->update(['id' => $infocom->getID(), 'buy_date' => date('Y-01-01'), 'value' => 600]);
     }
     $items = [Contract::class => (int) $contract->getID(), SoftwareLicense::class => (int) $license->getID()];
     foreach ($items as $itemtype => $id) {
