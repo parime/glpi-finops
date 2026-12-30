@@ -289,7 +289,7 @@ final class SupportStatementTest extends TestCase
         // enregistrer l'onglet effacerait les catégories choisies.
         $category = $this->make(\TaskCategory::class, ['name' => 'Trajet fictif 166', 'entities_id' => 0]);
         $html = \Glpi\Application\View\TemplateRenderer::getInstance()->render('@finops/_config_support.html.twig', [
-            'values' => ['support_rate' => ''], 'currency' => 'EUR', 'support_rates' => [],
+            'values' => ['support_rate' => '', 'credit_ticket_costs' => 0], 'currency' => 'EUR', 'support_rates' => [],
             'support_categories' => [$category],
         ]);
         $this->assertStringContainsString('Trajet fictif 166', $html);

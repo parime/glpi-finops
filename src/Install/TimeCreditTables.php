@@ -124,7 +124,7 @@ final class TimeCreditTables implements FeatureTables
                 `contracts_id` int {$keySign} NOT NULL DEFAULT '0',
                 `month` char(7) NOT NULL DEFAULT '',
                 `hourly_rate` decimal(20,4) NOT NULL DEFAULT '0.0000',
-                `fingerprint` char(40) NOT NULL DEFAULT '',
+                `fingerprint` char(64) NOT NULL DEFAULT '',
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `ticketcosts_id` (`ticketcosts_id`),
