@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [0.22.0] - 2026-12-30
 
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
+
 ### Added
 
 - **Dépendance aux fournisseurs** (issue #14), dans **Gestion > FinOps > Coûts > Dépendance aux
