@@ -348,9 +348,9 @@ class ImportSource extends RecordBase
         } catch (FileSourceException $e) {
             return ['ok' => false, 'message' => $e->label()];
         }
-        $parts = [$seen['found'] === 0
-            ? __('GLPI can open it, but it has no cost file yet (.csv or .txt, compressed or not).', 'finops')
-            : sprintf(
+        $parts = [];
+        if ($seen['found'] > 0) {
+            $parts[] = sprintf(
                 _n(
                     '%1$d cost file found, %2$d to read.',
                     '%1$d cost files found, %2$d to read.',
@@ -359,7 +359,10 @@ class ImportSource extends RecordBase
                 ),
                 $seen['found'],
                 $seen['unread']
-            )];
+            );
+        } elseif ($seen['waiting'] === 0) {
+            $parts[] = __('GLPI can open it, but it has no cost file yet (.csv or .txt, compressed or not).', 'finops');
+        }
         if ($seen['example'] !== '') {
             $parts[] = sprintf(__('First one: %s.', 'finops'), $seen['example']);
         }
@@ -430,8 +433,8 @@ class ImportSource extends RecordBase
             ? __('No new file imported.', 'finops')
             : sprintf(
                 _n(
-                    '%1$d file imported, %2$d new cost lines.',
-                    '%1$d files imported, %2$d new cost lines.',
+                    '%1$d file imported, new cost lines: %2$d.',
+                    '%1$d files imported, new cost lines: %2$d.',
                     $result['files'],
                     'finops'
                 ),

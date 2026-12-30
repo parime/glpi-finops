@@ -9032,8 +9032,8 @@ msgid "No new file imported."
 msgstr "Nie zaimportowano żadnego nowego pliku."
 
 #, php-format
-msgid "%1$d file imported, %2$d new cost lines."
-msgid_plural "%1$d files imported, %2$d new cost lines."
+msgid "%1$d file imported, new cost lines: %2$d."
+msgid_plural "%1$d files imported, new cost lines: %2$d."
 msgstr[0] "Zaimportowano %1$d plik, nowe wiersze kosztów: %2$d."
 msgstr[1] "Zaimportowano %1$d pliki, nowe wiersze kosztów: %2$d."
 msgstr[2] "Zaimportowano %1$d plików, nowe wiersze kosztów: %2$d."
@@ -9235,3 +9235,10 @@ msgstr "Udostępniony"
 
 msgid "Sharing"
 msgstr "Udostępnianie"
+
+#, php-format
+msgid "%d new line"
+msgid_plural "%d new lines"
+msgstr[0] "%d nowy wiersz"
+msgstr[1] "%d nowe wiersze"
+msgstr[2] "%d nowych wierszy"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 22:16+0000\n"
+"POT-Creation-Date: 2026-12-30 22:42+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2377,12 +2377,6 @@ msgstr ""
 msgid "The prefix is too long or contains forbidden characters."
 msgstr ""
 
-#: src/ImportSource.php:352
-msgid ""
-"GLPI can open it, but it has no cost file yet (.csv or .txt, compressed or "
-"not)."
-msgstr ""
-
 #: src/ImportSource.php:355
 #, php-format
 msgid "%1$d cost file found, %2$d to read."
@@ -2391,50 +2385,56 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/ImportSource.php:364
+msgid ""
+"GLPI can open it, but it has no cost file yet (.csv or .txt, compressed or "
+"not)."
+msgstr ""
+
+#: src/ImportSource.php:367
 #, php-format
 msgid "First one: %s."
 msgstr ""
 
-#: src/ImportSource.php:369
+#: src/ImportSource.php:372
 #, php-format
 msgid "%d other file ignored."
 msgid_plural "%d other files ignored."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ImportSource.php:430
+#: src/ImportSource.php:433
 msgid "No new file imported."
 msgstr ""
 
-#: src/ImportSource.php:433
+#: src/ImportSource.php:436
 #, php-format
-msgid "%1$d file imported, %2$d new cost lines."
-msgid_plural "%1$d files imported, %2$d new cost lines."
+msgid "%1$d file imported, new cost lines: %2$d."
+msgid_plural "%1$d files imported, new cost lines: %2$d."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ImportSource.php:443
+#: src/ImportSource.php:446
 #, php-format
 msgid "%d file not imported, to check."
 msgid_plural "%d files not imported, to check."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ImportSource.php:451
+#: src/ImportSource.php:454
 #, php-format
 msgid "%d more file will be read next time."
 msgid_plural "%d more files will be read next time."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ImportSource.php:467
+#: src/ImportSource.php:470
 #, php-format
 msgid "%d file still being written: it will be read next time."
 msgid_plural "%d files still being written: they will be read next time."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ImportSource.php:491
+#: src/ImportSource.php:494
 msgid "Reads the new cost files of the folders and storages set for it"
 msgstr ""
 
@@ -5327,6 +5327,13 @@ msgid_plural "%d files to check"
 msgstr[0] ""
 msgstr[1] ""
 
+#: templates/_files_read.html.twig
+#, php-format
+msgid "%d new line"
+msgid_plural "%d new lines"
+msgstr[0] ""
+msgstr[1] ""
+
 #: templates/_files_read.html.twig templates/import.html.twig
 #, php-format
 msgid "%s already imported"
@@ -5335,11 +5342,6 @@ msgstr ""
 #: templates/_files_read.html.twig templates/import.html.twig
 #, php-format
 msgid "%s in a closed month"
-msgstr ""
-
-#: templates/_files_read.html.twig templates/import.html.twig
-#, php-format
-msgid "%s new lines"
 msgstr ""
 
 #: templates/_files_read.html.twig templates/import.html.twig
@@ -8241,6 +8243,11 @@ msgstr ""
 
 #: templates/forecast.html.twig
 msgid "in progress"
+msgstr ""
+
+#: templates/import.html.twig
+#, php-format
+msgid "%s new lines"
 msgstr ""
 
 #: templates/import.html.twig

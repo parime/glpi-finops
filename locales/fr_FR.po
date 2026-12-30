@@ -9082,10 +9082,10 @@ msgid "No new file imported."
 msgstr "Aucun nouveau fichier importé."
 
 #, php-format
-msgid "%1$d file imported, %2$d new cost lines."
-msgid_plural "%1$d files imported, %2$d new cost lines."
-msgstr[0] "%1$d fichier importé, %2$d nouvelles lignes de coûts."
-msgstr[1] "%1$d fichiers importés, %2$d nouvelles lignes de coûts."
+msgid "%1$d file imported, new cost lines: %2$d."
+msgid_plural "%1$d files imported, new cost lines: %2$d."
+msgstr[0] "%1$d fichier importé, nouvelles lignes de coûts : %2$d."
+msgstr[1] "%1$d fichiers importés, nouvelles lignes de coûts : %2$d."
 
 #, php-format
 msgid "%d file not imported, to check."
@@ -9280,3 +9280,9 @@ msgstr "Partagée"
 
 msgid "Sharing"
 msgstr "Partage"
+
+#, php-format
+msgid "%d new line"
+msgid_plural "%d new lines"
+msgstr[0] "%d nouvelle ligne"
+msgstr[1] "%d nouvelles lignes"

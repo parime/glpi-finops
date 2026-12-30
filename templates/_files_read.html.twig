@@ -71,7 +71,7 @@
                         } %}
                      {% endif %}
                      {% include '@finops/_ovh_status.html.twig' with {account: source} %}
-                     {% if source.summary %}<div class="mt-1">{{ source.summary }}</div>{% endif %}
+                     {% if source.summary and source.status == 'ok' %}<div class="mt-1">{{ source.summary }}</div>{% endif %}
                      {% if not source.is_scheduled %}
                         <div class="small text-muted mt-1">
                            {{ __('Read only when someone clicks "Read now".', 'finops') }}
@@ -153,7 +153,7 @@
    {% if file.status == 'imported' %}
       {% include '@finops/_badge.html.twig' with {
          kind: 'ok',
-         label: __('%s new lines', 'finops')|format(file.created),
+         label: _n('%d new line', '%d new lines', file.created, 'finops')|format(file.created),
       } %}
       {% if file.known > 0 %}
          {% include '@finops/_badge.html.twig' with {

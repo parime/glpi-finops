@@ -19,7 +19,9 @@
 {% macro text(source, name, label, hint, placeholder, required) %}
    {% set key = 'finops-files-' ~ name ~ '-' ~ random() %}
    <div class="form-field row col-12 mb-2">
-      <label class="col-form-label col-xxl-5 text-xxl-end" for="{{ key }}">{{ label }}</label>
+      <label class="col-form-label col-xxl-5 text-xxl-end" for="{{ key }}">
+         {{ label }}{% if required %} <span class="required">*</span>{% endif %}
+      </label>
       <div class="col-xxl-7 field-container">
          <input type="text" class="form-control" name="{{ name }}" id="{{ key }}" maxlength="1000"
                 value="{{ source ? source[name] : '' }}" placeholder="{{ placeholder }}"
@@ -32,7 +34,9 @@
 {% macro secret(source, name, label) %}
    {% set key = 'finops-files-' ~ name ~ '-' ~ random() %}
    <div class="form-field row col-12 mb-2">
-      <label class="col-form-label col-xxl-5 text-xxl-end" for="{{ key }}">{{ label }}</label>
+      <label class="col-form-label col-xxl-5 text-xxl-end" for="{{ key }}">
+         {{ label }}{% if not source %} <span class="required">*</span>{% endif %}
+      </label>
       <div class="col-xxl-7 field-container">
          <input type="password" class="form-control" name="{{ name }}" id="{{ key }}" value=""
                 autocomplete="new-password" {{ source ? '' : 'required' }}

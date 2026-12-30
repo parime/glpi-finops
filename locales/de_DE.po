@@ -6307,7 +6307,7 @@ msgstr ""
 
 #, php-format
 msgid "OpenCost read: %1$d days with costs, %2$d new cost lines."
-msgstr "OpenCost gelesen: %1$d Tage mit Kosten, %2$d neue Kostenzeilen."
+msgstr "OpenCost gelesen: %1$d Tage mit Kosten, neue Kostenzeilen: %2$d."
 
 #, php-format
 msgid "%d unreadable cost left out."
@@ -9202,10 +9202,10 @@ msgid "No new file imported."
 msgstr "Keine neue Datei importiert."
 
 #, php-format
-msgid "%1$d file imported, %2$d new cost lines."
-msgid_plural "%1$d files imported, %2$d new cost lines."
-msgstr[0] "%1$d Datei importiert, %2$d neue Kostenzeilen."
-msgstr[1] "%1$d Dateien importiert, %2$d neue Kostenzeilen."
+msgid "%1$d file imported, new cost lines: %2$d."
+msgid_plural "%1$d files imported, new cost lines: %2$d."
+msgstr[0] "%1$d Datei importiert, neue Kostenzeilen: %2$d."
+msgstr[1] "%1$d Dateien importiert, neue Kostenzeilen: %2$d."
 
 #, php-format
 msgid "%d file not imported, to check."
@@ -9400,3 +9400,9 @@ msgstr "Geteilt"
 
 msgid "Sharing"
 msgstr "Freigabe"
+
+#, php-format
+msgid "%d new line"
+msgid_plural "%d new lines"
+msgstr[0] "%d neue Zeile"
+msgstr[1] "%d neue Zeilen"
