@@ -56,6 +56,7 @@
                </thead>
                <tbody>
                   {% for account in gcp_accounts %}
+                     {% set readable = account.keys_set and account.estimated and not account.over %}
                      <tr>
                         <td>
                            <strong>{{ account.name }}</strong>
@@ -98,7 +99,7 @@
                                  <i class="ti ti-scale me-1"></i>{{ __('Estimate', 'finops') }}
                               </button>
                               <button type="submit" name="read" value="1" class="btn btn-sm btn-primary"
-                                      {{ account.keys_set and account.estimated and not account.over ? '' : 'disabled' }}>
+                                      {{ readable ? '' : 'disabled' }}>
                                  <i class="ti ti-refresh me-1"></i>{{ __('Read now', 'finops') }}
                               </button>
                            </form>
