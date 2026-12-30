@@ -5558,3 +5558,532 @@ msgstr ""
 #: src/UnderusedTicket.php:270
 msgid "FinOps optimization"
 msgstr ""
+
+#: front/allocation.php:114
+msgid "Included"
+msgstr ""
+
+#: front/allocation.php:114 templates/_support_nav.html.twig
+#: templates/overview.html.twig templates/supportcost.html.twig
+msgid "Support costs"
+msgstr ""
+
+#: front/config.php:59
+msgid "Rate saved."
+msgstr ""
+
+#: front/config.php:60
+msgid "Choose a technician and give an hourly rate of zero or more."
+msgstr ""
+
+#: front/config.php:64
+msgid "Rate deleted."
+msgstr ""
+
+#: front/supporttime.export.php:41
+msgid ""
+"Nothing exported: you must be able to read every task, and every task to "
+"bill needs a rate."
+msgstr ""
+
+#: src/AccountingExport.php:176
+msgid "Export of the time spent"
+msgstr ""
+
+#: src/AccountingExport.php:177
+msgid "Time spent statement closed"
+msgstr ""
+
+#: src/AccountingExport.php:178
+msgid "Time spent statement reopened"
+msgstr ""
+
+#: src/ConfigPage.php:58
+msgid "Support"
+msgstr ""
+
+#: src/SupportCost.php:61 templates/supportcost.html.twig
+msgid "Entity (customer)"
+msgstr ""
+
+#: src/SupportCost.php:62 templates/supportcost.html.twig
+msgid "Ticket category"
+msgstr ""
+
+#: src/SupportCost.php:63 templates/supportcost.html.twig
+msgid "Assigned group"
+msgstr ""
+
+#: src/SupportCost.php:65 templates/supportcost.html.twig
+msgid "Requester"
+msgstr ""
+
+#: src/SupportCost.php:151
+#, php-format
+msgid "costs (%s)"
+msgstr ""
+
+#: src/SupportCost.php:151
+#, php-format
+msgid "tasks (%s)"
+msgstr ""
+
+#: src/SupportCost.php:494
+msgid "Without category"
+msgstr ""
+
+#: src/SupportCost.php:495
+msgid "Without assigned group"
+msgstr ""
+
+#: src/SupportCost.php:496 templates/supporttime.html.twig
+msgid "Without technician"
+msgstr ""
+
+#: src/SupportCost.php:497
+msgid "Without requester in GLPI"
+msgstr ""
+
+#: src/SupportCost.php:528 templates/supportcost.html.twig
+msgid "Fixed cost"
+msgstr ""
+
+#: src/SupportCost.php:528 templates/supportcost.html.twig
+msgid "Time cost"
+msgstr ""
+
+#: src/SupportCost.php:529 templates/supportcost.html.twig
+msgid "Material cost"
+msgstr ""
+
+#: src/SupportCost.php:530
+msgid "Number of costs entered"
+msgstr ""
+
+#: src/SupportCost.php:530 templates/supportcost.html.twig
+msgid "Task time (hours)"
+msgstr ""
+
+#: src/SupportCost.php:531
+msgid "Number of tasks"
+msgstr ""
+
+#: src/SupportCost.php:531
+msgid "Tasks without duration"
+msgstr ""
+
+#: src/SupportNames.php:92
+#, php-format
+msgid "Deleted from GLPI (ID %d)"
+msgstr ""
+
+#: src/SupportStatement.php:54
+msgid "To bill"
+msgstr ""
+
+#: src/SupportStatement.php:55
+msgid "Covered by a time credit"
+msgstr ""
+
+#: src/SupportStatement.php:56
+msgid "Category not billed"
+msgstr ""
+
+#: src/SupportStatement.php:58
+msgid "Not counted (warranty, goodwill...)"
+msgstr ""
+
+#: src/SupportStatement.php:61
+msgid "Already in a closed statement"
+msgstr ""
+
+#: src/SupportStatement.php:461
+msgid ""
+"This month is not over yet: it can be closed from the first day of the next "
+"month."
+msgstr ""
+
+#: src/SupportStatement.php:466
+msgid ""
+"Closing needs the right to see all tickets and private tasks, so that no "
+"task is missing."
+msgstr ""
+
+#: src/SupportStatement.php:581
+msgid "Duration (minutes)"
+msgstr ""
+
+#: src/SupportStatement.php:582 templates/supporttime.html.twig
+msgid "Billing"
+msgstr ""
+
+#: src/SupportStatement.php:582 templates/_config_support.html.twig
+#: templates/supporttime.html.twig
+msgid "Hourly rate"
+msgstr ""
+
+#: src/SupportStatement.php:691
+#, php-format
+msgid "Month %s closed for this customer."
+msgstr ""
+
+#: src/SupportStatement.php:692
+#, php-format
+msgid "Month %s is already closed for this customer."
+msgstr ""
+
+#: src/SupportStatement.php:706
+#, php-format
+msgid "Month %s reopened for this customer."
+msgstr ""
+
+#: src/SupportStatement.php:707
+#, php-format
+msgid "Month %s is not closed for this customer."
+msgstr ""
+
+#: templates/_config_support.html.twig
+msgid ""
+"A new rate replaces the previous one in every month that is not closed. The "
+"closed statements keep their amounts."
+msgstr ""
+
+#: templates/_config_support.html.twig
+msgid "Default hourly rate"
+msgstr ""
+
+#: templates/_config_support.html.twig
+msgid ""
+"For example travel or internal training. The tasks of these categories and "
+"of their subcategories stay in the statement, marked as not billed."
+msgstr ""
+
+#: templates/_config_support.html.twig
+msgid "Hourly rate of each technician"
+msgstr ""
+
+#: templates/_config_support.html.twig
+msgid "Save the rate"
+msgstr ""
+
+#: templates/_config_support.html.twig
+msgid "Task categories not billed"
+msgstr ""
+
+#: templates/_config_support.html.twig
+msgid "Time spent statement"
+msgstr ""
+
+#: templates/_config_support.html.twig
+msgid ""
+"Used for the technicians without their own rate below. Leave empty for no "
+"rate: their tasks are listed without amount. 0 means free of charge."
+msgstr ""
+
+#: templates/_support_nav.html.twig
+msgid "Time spent by customer"
+msgstr ""
+
+#: templates/allocation.html.twig
+msgid ""
+"Add the support costs (costs entered on the tickets, problems and changes "
+"you can read)"
+msgstr ""
+
+#: templates/allocation.html.twig
+msgid ""
+"Only by GLPI entity or cost center. The cost center is the one of the "
+"resources linked to the assets of the ticket; without it, or with several, "
+"the cost stays unallocated."
+msgstr ""
+
+#: templates/allocation.html.twig
+msgid ""
+"Support costs included. They have no currency in GLPI: the default currency "
+"of the plugin is used."
+msgstr ""
+
+#: templates/supportcost.html.twig
+#, php-format
+msgid "%d without duration"
+msgstr ""
+
+#: templates/supportcost.html.twig
+msgid "A cost counts entirely in the month of its start date, even if it ends in another month. Without a start date: its end date, or else the day it was entered (GLPI 12 only: in GLPI 11 it is in no month and is reported above)."
+msgstr ""
+
+#: templates/supportcost.html.twig
+msgid "A dash means that nothing was entered, not that the cost is zero."
+msgstr ""
+
+#: templates/supportcost.html.twig templates/supporttime.html.twig
+msgid ""
+"A task counts entirely in the month of its date, even if it ends in the next "
+"month."
+msgstr ""
+
+#: templates/supportcost.html.twig
+msgid ""
+"A ticket with several technicians, groups or requesters is one line with all "
+"their names: its cost is neither split nor counted twice. The time of a task "
+"goes to the technician of that task."
+msgstr ""
+
+#: templates/supportcost.html.twig
+msgid "Change of the total from the previous month"
+msgstr ""
+
+#: templates/supportcost.html.twig
+msgid "Costs entered"
+msgstr ""
+
+#: templates/supportcost.html.twig
+#, php-format
+msgid ""
+"Deleted tickets, problems and changes are not counted. The report covers %d "
+"months at most."
+msgstr ""
+
+#: templates/supportcost.html.twig
+#, php-format
+msgid ""
+"GLPI stores the costs without a currency: they are read in the default "
+"currency of the plugin (%s)."
+msgstr ""
+
+#: templates/supportcost.html.twig
+msgid "Grouped by"
+msgstr ""
+
+#: templates/supportcost.html.twig templates/supporttime.html.twig
+msgid "How the figures are computed"
+msgstr ""
+
+#: templates/supportcost.html.twig
+msgid "Monthly trend"
+msgstr ""
+
+#: templates/supportcost.html.twig
+msgid "No cost and no task for these months"
+msgstr ""
+
+#: templates/supportcost.html.twig templates/supporttime.html.twig
+#, php-format
+msgid ""
+"Only the first %1$d of %2$d lines are shown. The total and the CSV export "
+"contain them all."
+msgstr ""
+
+#: templates/supportcost.html.twig
+msgid ""
+"Pick the months and the grouping, look at the trend, then export the table. "
+"To bill a customer for the time spent, open \"Time spent by customer\"."
+msgstr ""
+
+#: templates/supportcost.html.twig templates/supporttime.html.twig
+msgid "Tasks"
+msgstr ""
+
+#: templates/supportcost.html.twig
+msgid "The child entities and the subcategories are included."
+msgstr ""
+
+#: templates/supportcost.html.twig
+msgid ""
+"The costs are entered in the Costs tab of a ticket, and the time in its "
+"tasks. Try other months or fewer filters."
+msgstr ""
+
+#: templates/supportcost.html.twig
+msgid ""
+"The time cost comes from the Costs tab. The time of the tasks is shown next "
+"to it and never added to it."
+msgstr ""
+
+#: templates/supportcost.html.twig
+msgid ""
+"What the support costs: the costs entered in GLPI on the tickets, problems "
+"and changes (Costs tab), and the time of their tasks."
+msgstr ""
+
+#: templates/supportcost.html.twig
+#, php-format
+msgid "Without any date, so in no month: %1$d costs and %2$d tasks."
+msgstr ""
+
+#: templates/supportcost.html.twig
+#, php-format
+msgid ""
+"You can read only some of: %s. The totals count only what you can read in "
+"GLPI."
+msgstr ""
+
+#: templates/supportcost.html.twig
+#, php-format
+msgid ""
+"Your GLPI rights do not let you read: %s. They are missing from this page."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid ""
+"A task of a ticket linked to a contract with an active time credit at that "
+"date is already paid: it is flagged and not billed. A credit used up is "
+"followed in Budgets > Time credits."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Amount to bill"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid ""
+"Amount: duration entered in the task, multiplied by the rate of its "
+"technician or by the default rate, rounded to the cent on each line. "
+"Different currencies are never added up."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Bill and close the month"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Close the month"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Close this month for this customer?"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Closed"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid ""
+"Closing copies the lines of the month: later changes in GLPI (duration, "
+"rate, deleted ticket) no longer change the statement, and a closed task is "
+"never billed twice. Closing here does not close the imported costs of the "
+"month (Allocation tab)."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Customer (entity)"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Export the statement (CSV)"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Hours covered by a time credit"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Hours not billed"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Hours to bill"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "No rate"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "No task for this customer and this month"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Not closed"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Not entered"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid ""
+"Only the tasks of the tickets are listed: problems, changes and deleted "
+"tickets are not."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid ""
+"Partial statement: it contains only the tasks you can read in GLPI. Do not "
+"bill from this page."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid ""
+"Pick the customer (a GLPI entity) and the month, check the lines without "
+"duration or rate, export the statement, then close the month so that it no "
+"longer changes."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid ""
+"Reopen this month for this customer? The copied lines are deleted and the "
+"statement is read again in GLPI."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Set the rates"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Summary by customer"
+msgstr ""
+
+#: templates/supporttime.html.twig
+#, php-format
+msgid ""
+"Tasks added after the closing, not billed: %d. Reopen the month to include "
+"them."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Tasks of the month"
+msgstr ""
+
+#: templates/supporttime.html.twig
+#, php-format
+msgid ""
+"Tasks to bill without hourly rate: %d. They are missing from the amount."
+msgstr ""
+
+#: templates/supporttime.html.twig
+#, php-format
+msgid "Tasks without date, so in no month: %d."
+msgstr ""
+
+#: templates/supporttime.html.twig
+#, php-format
+msgid "Tasks without duration: %d. Their time is unknown and is not billed."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "The accounting export is available once every task to bill has a rate."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid ""
+"The technicians enter their time in the tasks of the tickets. Try another "
+"month or another customer."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid ""
+"The time your technicians spent for a customer during a month, one line per "
+"ticket task, with what is to be billed."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "With the child entities"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid ""
+"Your GLPI rights do not let you read the tasks of the tickets: ask your "
+"administrator for the rights on tickets and tasks."
+msgstr ""

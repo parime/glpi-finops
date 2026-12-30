@@ -342,14 +342,17 @@ class CostBudget extends RecordBase
         if ((int) $row['users_id'] > 0) {
             $user = new User();
             if ($user->getFromDB((int) $row['users_id'])) {
-                $owner = ['name' => $user->getFriendlyName(), 'url' => $user->canViewItem() ? $user->getLinkURL() : ''];
+                $owner = [
+                    'name' => $user->getFriendlyName(),
+                    'url'  => $user->can((int) $user->getID(), READ) ? $user->getLinkURL() : '',
+                ];
             }
         }
         $core = null;
         if ((int) $row['budgets_id'] > 0) {
             $budget = new Budget();
             if ($budget->getFromDB((int) $row['budgets_id'])) {
-                $core = ['name' => $budget->getName(), 'url' => $budget->canViewItem() ? $budget->getLinkURL() : ''];
+                $core = LinkedItem::present($budget);
             }
         }
 

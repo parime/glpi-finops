@@ -40,6 +40,10 @@ class AccountingExport extends RecordBase
 
     public const ACTION_EXPORT = 'export';
     public const ACTION_REOPEN = 'reopen';
+    /** Relevé du temps passé par client (issue #166) : export comptable, clôture, réouverture. */
+    public const ACTION_SUPPORT_EXPORT = 'support_export';
+    public const ACTION_SUPPORT_CLOSE = 'support_close';
+    public const ACTION_SUPPORT_REOPEN = 'support_reopen';
 
     public static function getTypeName($nb = 0)
     {
@@ -133,6 +137,45 @@ class AccountingExport extends RecordBase
             'content'  => self::csv($month, $rows, $settings),
             'rows'     => count($rows),
             'charset'  => AccountingCsv::ENCODINGS[$settings['encoding']],
+        ];
+    }
+
+    /**
+     * Action sur le relevé du temps passé d'un client (issue #166), dans le même journal. Sans
+     * montant : le journal se lit avec le seul droit du plugin, le relevé demande ceux des tâches.
+     */
+    public static function record(
+        string $action,
+        int $entity,
+        bool $recursive,
+        string $month,
+        int $rows,
+        string $format = ''
+    ): void {
+        (new self())->add([
+            'entities_id'  => $entity,
+            'is_recursive' => $recursive ? 1 : 0,
+            'users_id'     => (int) Session::getLoginUserID(),
+            'action'       => $action,
+            'usage_month'  => $month,
+            'rows_count'   => $rows,
+            'format'       => $format,
+        ]);
+    }
+
+    /**
+     * Libellé de chaque action du journal.
+     *
+     * @return array<string, string>
+     */
+    public static function actions(): array
+    {
+        return [
+            self::ACTION_EXPORT         => __('Export', 'finops'),
+            self::ACTION_REOPEN         => __('Month reopened', 'finops'),
+            self::ACTION_SUPPORT_EXPORT => __('Export of the time spent', 'finops'),
+            self::ACTION_SUPPORT_CLOSE  => __('Time spent statement closed', 'finops'),
+            self::ACTION_SUPPORT_REOPEN => __('Time spent statement reopened', 'finops'),
         ];
     }
 
@@ -261,8 +304,9 @@ class AccountingExport extends RecordBase
             'LIMIT' => $limit,
         ]);
         $rows = [];
+        $actions = self::actions();
         foreach ($iterator as $row) {
-            $action = (string) $row['action'] === self::ACTION_REOPEN ? self::ACTION_REOPEN : self::ACTION_EXPORT;
+            $action = isset($actions[(string) $row['action']]) ? (string) $row['action'] : self::ACTION_EXPORT;
             $totals = json_decode((string) $row['totals'], true);
             $parts = [];
             foreach (is_array($totals) ? $totals : [] as $currency => $amount) {
@@ -273,16 +317,14 @@ class AccountingExport extends RecordBase
                 'date'         => (string) $row['date_creation'],
                 'user'         => getUserName((int) $row['users_id']),
                 'action'       => $action,
-                'action_label' => $action === self::ACTION_REOPEN
-                    ? __('Month reopened', 'finops')
-                    : __('Export', 'finops'),
+                'action_label' => $actions[$action],
                 'month'        => (string) $row['usage_month'],
                 'entity'       => Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
                 'recursive'    => (int) $row['is_recursive'] === 1,
                 'closing'      => (int) $row['is_closing'] === 1,
                 'rows'         => (int) $row['rows_count'],
                 'totals'       => implode(', ', $parts),
-                'format'       => $action === self::ACTION_EXPORT ? self::formatLabel((string) $row['format']) : '',
+                'format'       => self::formatLabel((string) $row['format']),
             ];
         }
 

@@ -152,4 +152,19 @@ final class TagComplianceTest extends TestCase
 
         return $keys;
     }
+
+    public function testOwnerLinkFollowsTheUserReadRight(): void
+    {
+        $this->assertNotSame('', $this->rows(false)['vm-full']['owner']['url']);
+
+        $right = $_SESSION['glpiactiveprofile']['user'];
+        $_SESSION['glpiactiveprofile']['user'] = 0;
+        try {
+            $owner = $this->rows(false)['vm-full']['owner'];
+        } finally {
+            $_SESSION['glpiactiveprofile']['user'] = $right;
+        }
+        $this->assertSame(TagCompliance::OWNER_OK, $owner['status']);
+        $this->assertSame('', $owner['url']);
+    }
 }

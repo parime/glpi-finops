@@ -246,4 +246,20 @@ final class UnderusedTest extends TestCase
 
         return $findings;
     }
+
+    public function testLinkedTicketFollowsItsReadRight(): void
+    {
+        $id = (int) $this->findings()['disk-free']['id'];
+        $this->tickets[] = $ticket = UnderusedTicket::propose($id, self::TODAY)['id'];
+        $this->assertSame(Ticket::getFormURLWithID($ticket), UnderusedTicket::forResources([$id])[$id][0]['url']);
+
+        $right = $_SESSION['glpiactiveprofile']['ticket'];
+        $_SESSION['glpiactiveprofile']['ticket'] = 0;
+        try {
+            $linked = UnderusedTicket::forResources([$id])[$id][0];
+        } finally {
+            $_SESSION['glpiactiveprofile']['ticket'] = $right;
+        }
+        $this->assertSame(['#' . $ticket, ''], [$linked['name'], $linked['url']]);
+    }
 }

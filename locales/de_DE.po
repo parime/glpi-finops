@@ -3686,3 +3686,351 @@ msgid "Business metric"
 msgid_plural "Business metrics"
 msgstr[0] "Geschäftskennzahl"
 msgstr[1] "Geschäftskennzahlen"
+
+msgid "Included"
+msgstr "Enthalten"
+
+msgid "Support costs"
+msgstr "Supportkosten"
+
+msgid "Rate saved."
+msgstr "Stundensatz gespeichert."
+
+msgid "Choose a technician and give an hourly rate of zero or more."
+msgstr "Wählen Sie einen Techniker und geben Sie einen Stundensatz von null oder mehr an."
+
+msgid "Rate deleted."
+msgstr "Stundensatz gelöscht."
+
+msgid "Nothing exported: you must be able to read every task, and every task to bill needs a rate."
+msgstr "Nichts exportiert: Sie müssen alle Aufgaben lesen können, und jede abzurechnende Aufgabe braucht einen Stundensatz."
+
+msgid "Export of the time spent"
+msgstr "Export der aufgewendeten Zeit"
+
+msgid "Time spent statement closed"
+msgstr "Zeitauszug abgeschlossen"
+
+msgid "Time spent statement reopened"
+msgstr "Zeitauszug wieder geöffnet"
+
+msgid "Support"
+msgstr "Support"
+
+msgid "Entity (customer)"
+msgstr "Entität (Kunde)"
+
+msgid "Ticket category"
+msgstr "Ticketkategorie"
+
+msgid "Assigned group"
+msgstr "Zugewiesene Gruppe"
+
+msgid "Requester"
+msgstr "Anforderer"
+
+#, php-format
+msgid "costs (%s)"
+msgstr "Kosten (%s)"
+
+#, php-format
+msgid "tasks (%s)"
+msgstr "Aufgaben (%s)"
+
+msgid "Without category"
+msgstr "Ohne Kategorie"
+
+msgid "Without assigned group"
+msgstr "Ohne zugewiesene Gruppe"
+
+msgid "Without technician"
+msgstr "Ohne Techniker"
+
+msgid "Without requester in GLPI"
+msgstr "Ohne Anforderer in GLPI"
+
+msgid "Fixed cost"
+msgstr "Fixkosten"
+
+msgid "Time cost"
+msgstr "Zeitkosten"
+
+msgid "Material cost"
+msgstr "Materialkosten"
+
+msgid "Number of costs entered"
+msgstr "Anzahl der erfassten Kosten"
+
+msgid "Task time (hours)"
+msgstr "Aufgabenzeit (Stunden)"
+
+msgid "Number of tasks"
+msgstr "Anzahl der Aufgaben"
+
+msgid "Tasks without duration"
+msgstr "Aufgaben ohne Dauer"
+
+#, php-format
+msgid "Deleted from GLPI (ID %d)"
+msgstr "Aus GLPI gelöscht (ID %d)"
+
+msgid "To bill"
+msgstr "Abzurechnen"
+
+msgid "Covered by a time credit"
+msgstr "Durch ein Zeitkontingent abgedeckt"
+
+msgid "Category not billed"
+msgstr "Nicht abgerechnete Kategorie"
+
+msgid "Not counted (warranty, goodwill...)"
+msgstr "Nicht angerechnet (Garantie, Kulanz...)"
+
+msgid "Already in a closed statement"
+msgstr "Bereits in einem abgeschlossenen Auszug"
+
+msgid "This month is not over yet: it can be closed from the first day of the next month."
+msgstr "Dieser Monat ist noch nicht vorbei: Er kann ab dem ersten Tag des nächsten Monats abgeschlossen werden."
+
+msgid "Closing needs the right to see all tickets and private tasks, so that no task is missing."
+msgstr "Zum Abschließen ist das Recht nötig, alle Tickets und privaten Aufgaben zu sehen, damit keine Aufgabe fehlt."
+
+msgid "Duration (minutes)"
+msgstr "Dauer (Minuten)"
+
+msgid "Billing"
+msgstr "Abrechnung"
+
+msgid "Hourly rate"
+msgstr "Stundensatz"
+
+#, php-format
+msgid "Month %s closed for this customer."
+msgstr "Monat %s für diesen Kunden abgeschlossen."
+
+#, php-format
+msgid "Month %s is already closed for this customer."
+msgstr "Monat %s ist für diesen Kunden bereits abgeschlossen."
+
+#, php-format
+msgid "Month %s reopened for this customer."
+msgstr "Monat %s für diesen Kunden wieder geöffnet."
+
+#, php-format
+msgid "Month %s is not closed for this customer."
+msgstr "Monat %s ist für diesen Kunden nicht abgeschlossen."
+
+msgid "A new rate replaces the previous one in every month that is not closed. The closed statements keep their amounts."
+msgstr "Ein neuer Stundensatz ersetzt den vorherigen in allen nicht abgeschlossenen Monaten. Abgeschlossene Auszüge behalten ihre Beträge."
+
+msgid "Default hourly rate"
+msgstr "Standard-Stundensatz"
+
+msgid "For example travel or internal training. The tasks of these categories and of their subcategories stay in the statement, marked as not billed."
+msgstr "Zum Beispiel Fahrten oder interne Schulungen. Die Aufgaben dieser Kategorien und ihrer Unterkategorien bleiben im Auszug und werden als nicht abgerechnet markiert."
+
+msgid "Hourly rate of each technician"
+msgstr "Stundensatz jedes Technikers"
+
+msgid "Save the rate"
+msgstr "Stundensatz speichern"
+
+msgid "Task categories not billed"
+msgstr "Nicht abgerechnete Aufgabenkategorien"
+
+msgid "Time spent statement"
+msgstr "Zeitauszug"
+
+msgid "Used for the technicians without their own rate below. Leave empty for no rate: their tasks are listed without amount. 0 means free of charge."
+msgstr "Gilt für Techniker ohne eigenen Stundensatz weiter unten. Leer lassen für keinen Stundensatz: Ihre Aufgaben werden ohne Betrag aufgeführt. 0 bedeutet kostenlos."
+
+msgid "Time spent by customer"
+msgstr "Aufgewendete Zeit pro Kunde"
+
+msgid "Add the support costs (costs entered on the tickets, problems and changes you can read)"
+msgstr "Supportkosten hinzufügen (Kosten, die in den für Sie lesbaren Tickets, Problemen und Änderungen erfasst sind)"
+
+msgid "Only by GLPI entity or cost center. The cost center is the one of the resources linked to the assets of the ticket; without it, or with several, the cost stays unallocated."
+msgstr "Nur nach GLPI-Entität oder Kostenstelle. Es gilt die Kostenstelle der Ressourcen, die mit den Assets des Tickets verknüpft sind; ohne Kostenstelle oder bei mehreren bleiben die Kosten nicht zugeordnet."
+
+msgid "Support costs included. They have no currency in GLPI: the default currency of the plugin is used."
+msgstr "Supportkosten enthalten. Sie haben in GLPI keine Währung: Es wird die Standardwährung des Plugins verwendet."
+
+#, php-format
+msgid "%d without duration"
+msgstr "%d ohne Dauer"
+
+msgid "A cost counts entirely in the month of its start date, even if it ends in another month. Without a start date: its end date, or else the day it was entered (GLPI 12 only: in GLPI 11 it is in no month and is reported above)."
+msgstr "Kosten zählen vollständig im Monat ihres Startdatums, auch wenn sie in einem anderen Monat enden. Ohne Startdatum gilt das Enddatum, sonst der Tag der Erfassung (nur GLPI 12: in GLPI 11 zählen sie in keinem Monat und werden oben gemeldet)."
+
+msgid "A dash means that nothing was entered, not that the cost is zero."
+msgstr "Ein Strich bedeutet, dass nichts erfasst wurde, nicht dass die Kosten null sind."
+
+msgid "A task counts entirely in the month of its date, even if it ends in the next month."
+msgstr "Eine Aufgabe zählt vollständig im Monat ihres Datums, auch wenn sie im nächsten Monat endet."
+
+msgid "A ticket with several technicians, groups or requesters is one line with all their names: its cost is neither split nor counted twice. The time of a task goes to the technician of that task."
+msgstr "Ein Ticket mit mehreren Technikern, Gruppen oder Anforderern ist eine Zeile mit allen Namen: Seine Kosten werden weder aufgeteilt noch doppelt gezählt. Die Zeit einer Aufgabe zählt für den Techniker dieser Aufgabe."
+
+msgid "Change of the total from the previous month"
+msgstr "Veränderung der Summe gegenüber dem Vormonat"
+
+msgid "Costs entered"
+msgstr "Erfasste Kosten"
+
+#, php-format
+msgid "Deleted tickets, problems and changes are not counted. The report covers %d months at most."
+msgstr "Gelöschte Tickets, Probleme und Änderungen werden nicht gezählt. Der Bericht umfasst höchstens %d Monate."
+
+#, php-format
+msgid "GLPI stores the costs without a currency: they are read in the default currency of the plugin (%s)."
+msgstr "GLPI speichert die Kosten ohne Währung: Sie werden in der Standardwährung des Plugins gelesen (%s)."
+
+msgid "Grouped by"
+msgstr "Gruppiert nach"
+
+msgid "How the figures are computed"
+msgstr "Wie die Zahlen berechnet werden"
+
+msgid "Monthly trend"
+msgstr "Monatlicher Verlauf"
+
+msgid "No cost and no task for these months"
+msgstr "Keine Kosten und keine Aufgaben in diesen Monaten"
+
+#, php-format
+msgid "Only the first %1$d of %2$d lines are shown. The total and the CSV export contain them all."
+msgstr "Nur die ersten %1$d von %2$d Zeilen werden angezeigt. Die Summe und der CSV-Export enthalten alle."
+
+msgid "Pick the months and the grouping, look at the trend, then export the table. To bill a customer for the time spent, open \"Time spent by customer\"."
+msgstr "Wählen Sie die Monate und die Gruppierung, sehen Sie sich den Verlauf an und exportieren Sie die Tabelle. Um einem Kunden die aufgewendete Zeit zu berechnen, öffnen Sie „Aufgewendete Zeit pro Kunde“."
+
+msgid "Tasks"
+msgstr "Aufgaben"
+
+msgid "The child entities and the subcategories are included."
+msgstr "Untergeordnete Entitäten und Unterkategorien sind enthalten."
+
+msgid "The costs are entered in the Costs tab of a ticket, and the time in its tasks. Try other months or fewer filters."
+msgstr "Die Kosten werden im Reiter Kosten eines Tickets erfasst, die Zeit in seinen Aufgaben. Versuchen Sie andere Monate oder weniger Filter."
+
+msgid "The time cost comes from the Costs tab. The time of the tasks is shown next to it and never added to it."
+msgstr "Die Zeitkosten stammen aus dem Reiter Kosten. Die Zeit der Aufgaben wird daneben angezeigt und nie hinzugerechnet."
+
+msgid "What the support costs: the costs entered in GLPI on the tickets, problems and changes (Costs tab), and the time of their tasks."
+msgstr "Was der Support kostet: die in GLPI bei Tickets, Problemen und Änderungen erfassten Kosten (Reiter Kosten) und die Zeit ihrer Aufgaben."
+
+#, php-format
+msgid "Without any date, so in no month: %1$d costs and %2$d tasks."
+msgstr "Ohne Datum, also in keinem Monat: %1$d Kosten und %2$d Aufgaben."
+
+#, php-format
+msgid "You can read only some of: %s. The totals count only what you can read in GLPI."
+msgstr "Sie können nur einen Teil davon lesen: %s. Die Summen zählen nur, was Sie in GLPI lesen können."
+
+#, php-format
+msgid "Your GLPI rights do not let you read: %s. They are missing from this page."
+msgstr "Ihre GLPI-Rechte erlauben Ihnen nicht, Folgendes zu lesen: %s. Diese Angaben fehlen auf dieser Seite."
+
+msgid "A task of a ticket linked to a contract with an active time credit at that date is already paid: it is flagged and not billed. A credit used up is followed in Budgets > Time credits."
+msgstr "Eine Aufgabe eines Tickets, das mit einem Vertrag mit einem an diesem Datum aktiven Zeitkontingent verknüpft ist, ist bereits bezahlt: Sie wird gekennzeichnet und nicht abgerechnet. Ein aufgebrauchtes Kontingent wird unter Budgets > Zeitkontingente verfolgt."
+
+msgid "Amount to bill"
+msgstr "Abzurechnender Betrag"
+
+msgid "Amount: duration entered in the task, multiplied by the rate of its technician or by the default rate, rounded to the cent on each line. Different currencies are never added up."
+msgstr "Betrag: in der Aufgabe erfasste Dauer, multipliziert mit dem Stundensatz des Technikers oder dem Standard-Stundensatz, in jeder Zeile auf den Cent gerundet. Verschiedene Währungen werden nie addiert."
+
+msgid "Bill and close the month"
+msgstr "Monat abrechnen und abschließen"
+
+msgid "Close the month"
+msgstr "Monat abschließen"
+
+msgid "Close this month for this customer?"
+msgstr "Diesen Monat für diesen Kunden abschließen?"
+
+msgid "Closed"
+msgstr "Abgeschlossen"
+
+msgid "Closing copies the lines of the month: later changes in GLPI (duration, rate, deleted ticket) no longer change the statement, and a closed task is never billed twice. Closing here does not close the imported costs of the month (Allocation tab)."
+msgstr "Beim Abschließen werden die Zeilen des Monats kopiert: Spätere Änderungen in GLPI (Dauer, Stundensatz, gelöschtes Ticket) verändern den Auszug nicht mehr, und eine abgeschlossene Aufgabe wird nie doppelt abgerechnet. Die importierten Kosten des Monats werden hier nicht abgeschlossen (Reiter Kostenverteilung)."
+
+msgid "Customer (entity)"
+msgstr "Kunde (Entität)"
+
+msgid "Export the statement (CSV)"
+msgstr "Auszug exportieren (CSV)"
+
+msgid "Hours covered by a time credit"
+msgstr "Durch ein Zeitkontingent abgedeckte Stunden"
+
+msgid "Hours not billed"
+msgstr "Nicht abgerechnete Stunden"
+
+msgid "Hours to bill"
+msgstr "Abzurechnende Stunden"
+
+msgid "No rate"
+msgstr "Kein Stundensatz"
+
+msgid "No task for this customer and this month"
+msgstr "Keine Aufgabe für diesen Kunden und diesen Monat"
+
+msgid "Not entered"
+msgstr "Nicht erfasst"
+
+msgid "Only the tasks of the tickets are listed: problems, changes and deleted tickets are not."
+msgstr "Nur die Aufgaben der Tickets werden aufgeführt, nicht die der Probleme und Änderungen und keine gelöschten Aufgaben."
+
+msgid "Partial statement: it contains only the tasks you can read in GLPI. Do not bill from this page."
+msgstr "Unvollständiger Auszug: Er enthält nur die Aufgaben, die Sie in GLPI lesen können. Rechnen Sie nicht auf Grundlage dieser Seite ab."
+
+msgid "Pick the customer (a GLPI entity) and the month, check the lines without duration or rate, export the statement, then close the month so that it no longer changes."
+msgstr "Wählen Sie den Kunden (eine GLPI-Entität) und den Monat, prüfen Sie die Zeilen ohne Dauer oder Stundensatz, exportieren Sie den Auszug und schließen Sie dann den Monat ab, damit er sich nicht mehr ändert."
+
+msgid "Reopen this month for this customer? The copied lines are deleted and the statement is read again in GLPI."
+msgstr "Diesen Monat für diesen Kunden wieder öffnen? Die kopierten Zeilen werden gelöscht und der Auszug wird neu aus GLPI gelesen."
+
+msgid "Set the rates"
+msgstr "Stundensätze festlegen"
+
+msgid "Summary by customer"
+msgstr "Übersicht pro Kunde"
+
+#, php-format
+msgid "Tasks added after the closing, not billed: %d. Reopen the month to include them."
+msgstr "Nach dem Abschluss hinzugefügte, nicht abgerechnete Aufgaben: %d. Öffnen Sie den Monat wieder, um sie aufzunehmen."
+
+msgid "Tasks of the month"
+msgstr "Aufgaben des Monats"
+
+#, php-format
+msgid "Tasks to bill without hourly rate: %d. They are missing from the amount."
+msgstr "Abzurechnende Aufgaben ohne Stundensatz: %d. Sie fehlen im Betrag."
+
+#, php-format
+msgid "Tasks without date, so in no month: %d."
+msgstr "Aufgaben ohne Datum, also in keinem Monat: %d."
+
+#, php-format
+msgid "Tasks without duration: %d. Their time is unknown and is not billed."
+msgstr "Aufgaben ohne Dauer: %d. Ihre Zeit ist unbekannt und wird nicht abgerechnet."
+
+msgid "The accounting export is available once every task to bill has a rate."
+msgstr "Der Buchhaltungsexport ist verfügbar, sobald jede abzurechnende Aufgabe einen Stundensatz hat."
+
+msgid "The technicians enter their time in the tasks of the tickets. Try another month or another customer."
+msgstr "Die Techniker erfassen ihre Zeit in den Aufgaben der Tickets. Versuchen Sie einen anderen Monat oder einen anderen Kunden."
+
+msgid "The time your technicians spent for a customer during a month, one line per ticket task, with what is to be billed."
+msgstr "Die Zeit, die Ihre Techniker in einem Monat für einen Kunden aufgewendet haben, eine Zeile pro Ticketaufgabe, mit dem abzurechnenden Teil."
+
+msgid "With the child entities"
+msgstr "Mit den untergeordneten Entitäten"
+
+msgid "Your GLPI rights do not let you read the tasks of the tickets: ask your administrator for the rights on tickets and tasks."
+msgstr "Ihre GLPI-Rechte erlauben Ihnen nicht, die Aufgaben der Tickets zu lesen: Bitten Sie Ihren Administrator um die Rechte für Tickets und Aufgaben."
+
+msgid "Not closed"
+msgstr "Nicht abgeschlossen"

@@ -28,11 +28,13 @@ final class ConfigPage
 {
     public const TAB_GENERAL = 'general';
     public const TAB_SOURCES = 'sources';
+    /** Tarifs et catégories du relevé du temps passé (issue #166). */
+    public const TAB_SUPPORT = 'support';
     /** Assistant de première configuration (issue #128). */
     public const TAB_SETUP = 'setup';
     public const TAB_ABOUT = 'about';
 
-    public const TABS = [self::TAB_GENERAL, self::TAB_SETUP, self::TAB_SOURCES, self::TAB_ABOUT];
+    public const TABS = [self::TAB_GENERAL, self::TAB_SETUP, self::TAB_SOURCES, self::TAB_SUPPORT, self::TAB_ABOUT];
 
     public static function url(string $tab = self::TAB_GENERAL): string
     {
@@ -53,6 +55,7 @@ final class ConfigPage
             self::TAB_GENERAL => [__('General', 'finops'), 'ti ti-settings'],
             self::TAB_SETUP   => [__('Setup assistant', 'finops'), 'ti ti-list-check'],
             self::TAB_SOURCES => [__('Cost sources', 'finops'), 'ti ti-plug-connected'],
+            self::TAB_SUPPORT => [__('Support', 'finops'), 'ti ti-headset'],
             self::TAB_ABOUT   => [__('About', 'finops'), 'ti ti-info-circle'],
         ];
         $tabs = [];
