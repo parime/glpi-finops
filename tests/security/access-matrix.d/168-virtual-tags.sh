@@ -12,6 +12,7 @@
 # (at your option) any later version. See LICENSE for the full text.
 # -------------------------------------------------------------------------
 #
+
 # Issue #168 : étiquettes virtuelles, avec les données de setup.d/168-virtual-tags.php.
 # Fragment de tests/security/access-matrix.sh (ROLE, P, id, code, page, csrf, expect, contains, readable,
 # SEE_B, DENY).

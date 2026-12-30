@@ -12,6 +12,7 @@
 # (at your option) any later version. See LICENSE for the full text.
 # -------------------------------------------------------------------------
 #
+
 # Issue #168 : étiquettes virtuelles, avec l'étiquette piégée de setup-xss.d/168-virtual-tags.php.
 check "étiquettes virtuelles : liste et création" "$P/virtualtag.php?new=1"
 check "étiquette virtuelle piégée (effet et formulaire)" "$P/virtualtag.php?id=$(xid virtual)&from=2026-08&to=2026-08"
