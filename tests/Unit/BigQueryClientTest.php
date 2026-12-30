@@ -42,7 +42,7 @@ final class BigQueryClientTest extends TestCase
     private static function read(FakeBigQuery $api): array
     {
         $rows = [];
-        self::client($api)->query('SELECT 1', 'EU', self::LIMIT, static function (array $row) use (&$rows): void {
+        self::client($api)->readRows('SELECT 1', 'EU', self::LIMIT, static function (array $row) use (&$rows): void {
             $rows[] = $row;
         });
 

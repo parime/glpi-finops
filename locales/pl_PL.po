@@ -8599,3 +8599,6 @@ msgstr "Google Cloud, eksport szczegółowy"
 
 msgid "Google Cloud, standard export"
 msgstr "Google Cloud, eksport standardowy"
+
+msgid "Import and correct"
+msgstr "Importuj i popraw"

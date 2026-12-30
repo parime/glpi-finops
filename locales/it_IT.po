@@ -8610,3 +8610,6 @@ msgstr "Google Cloud, esportazione dettagliata"
 
 msgid "Google Cloud, standard export"
 msgstr "Google Cloud, esportazione standard"
+
+msgid "Import and correct"
+msgstr "Importare e correggere"

@@ -40,7 +40,7 @@
    of these queries**): put the name of your table in it, run it, then **Save results** as CSV and upload
    that file. The preview shows the **Google Cloud, standard export** (or **detailed**) badge. A new file
    for the same month corrects the revised amounts without creating duplicates; the preview announces
-   these corrections. See also "Read the Google Cloud costs in BigQuery".
+   these corrections and the button becomes **Import and correct**. See also "Read the Google Cloud costs in BigQuery".
 2. **Management > FinOps > Import**: choose the entity, upload the file, click **Preview**. The
    preview counts the new, already imported and rejected lines (with the line number and the
    reason); nothing is written yet.

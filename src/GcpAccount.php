@@ -290,7 +290,7 @@ class GcpAccount extends RecordBase
             if ($bytes > $this->maxBytes()) {
                 throw new GcpException(GcpException::R_VOLUME);
             }
-            $billed = $client->query($sql, $location, $this->maxBytes(), $lines->add(...));
+            $billed = $client->readRows($sql, $location, $this->maxBytes(), $lines->add(...));
         } catch (GcpException $e) {
             $this->readFailed($e->reason, $now);
 

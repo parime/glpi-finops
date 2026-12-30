@@ -84,7 +84,7 @@ final class BigQueryClient
      *     et son numéro.
      * @return int Volume facturé, en octets.
      */
-    public function query(string $sql, string $location, int $maxBytes, callable $receive): int
+    public function readRows(string $sql, string $location, int $maxBytes, callable $receive): int
     {
         $answer = $this->call('POST', $this->queriesUrl(), [
             'query'              => $sql,
