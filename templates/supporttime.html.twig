@@ -188,7 +188,7 @@
                      {% for entity, own in credits %}
                         {% for credit in own %}
                            <tr>
-                              <td>{{ entities[entity] ?? '#' ~ entity }}</td>
+                              <td>{{ entities[entity]|default('#' ~ entity) }}</td>
                               <td>{{ credit.name }}</td>
                               <td class="text-nowrap">{{ credit.begin_date }} - {{ credit.end_date }}</td>
                               <td class="text-end">{{ ui.hours(credit.available) }} {{ credit.unit_suffix }}</td>

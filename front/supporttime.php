@@ -20,7 +20,6 @@ use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\SupportCredits;
-use GlpiPlugin\Finops\SupportNames;
 use GlpiPlugin\Finops\SupportPdf;
 use GlpiPlugin\Finops\SupportStatement;
 
@@ -46,7 +45,7 @@ TemplateRenderer::getInstance()->display('@finops/supporttime.html.twig', [
     'filters'       => $filters,
     'statement'     => $statement,
     'credits'       => SupportCredits::rows($statement['open'], $statement['closed'], $filters['month']),
-    'entities'      => SupportNames::tree('glpi_entities', [...$statement['open'], ...$statement['closed']]),
+    'entities'      => SupportStatement::names($statement),
     'pdf_refusal'   => SupportPdf::refusal($statement),
     'statuses'      => SupportStatement::statuses(),
     'max_lines'     => SupportStatement::MAX_LINES,

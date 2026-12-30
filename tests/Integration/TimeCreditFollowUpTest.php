@@ -190,6 +190,7 @@ final class TimeCreditFollowUpTest extends TestCase
         $DB->update('glpi_entities', ['completename' => 'Client renommé'], ['id' => $this->clientA]);
         $this->assertSame($expected, $balance());
         $this->assertSame($name, $this->statement()['clients'][0]['entity']);
+        $this->assertSame($name, SupportStatement::names($this->statement())[$this->clientA]);
         $this->assertSame([self::MONTH], array_column(
             SupportCredits::closedMonths($credit, $this->clientA),
             'month'

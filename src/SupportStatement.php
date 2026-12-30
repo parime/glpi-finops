@@ -141,6 +141,18 @@ final class SupportStatement
     }
 
     /**
+     * Nom de chaque entité du relevé. Un relevé clos garde son nom, qui passe donc avant le nom actuel.
+     *
+     * @param array<string, mixed> $statement Résultat de build().
+     * @return array<int, string>
+     */
+    public static function names(array $statement): array
+    {
+        return array_column($statement['clients'], 'entity', 'id')
+            + SupportNames::tree('glpi_entities', $statement['open']);
+    }
+
+    /**
      * Tâches du mois, telles qu'elles sont dans GLPI aujourd'hui.
      *
      * @param list<int> $scope
