@@ -189,8 +189,10 @@
    </div>
    <div class="card-body">
       <div class="alert alert-info">
-         <h4 class="alert-title"><i class="ti ti-calculator me-1"></i>{{ __('How is the cost computed?', 'finops') }}</h4>
-         {% include '@finops/_virt_rules.html.twig' %}
+         <div>
+            <h4 class="alert-title"><i class="ti ti-calculator me-1"></i>{{ __('How is the cost computed?', 'finops') }}</h4>
+            {% include '@finops/_virt_rules.html.twig' %}
+         </div>
       </div>
       {% if virt_platforms is not empty %}
          <div class="table-responsive mb-3">
