@@ -93,6 +93,7 @@ class CostImport extends RecordBase
         global $DB;
 
         $DB->delete(CostTables::LINES, ['plugin_finops_costimports_id' => (int) $this->getID()]);
+        CommitmentUsage::deleteOfImport((int) $this->getID());
     }
 
     /**

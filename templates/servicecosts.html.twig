@@ -144,6 +144,12 @@
          </div>
       {% endfor %}
 
+      {% if converted|default(null) %}
+         {% include '@finops/_converted_services.html.twig' with {
+            converted: converted, max_rows: max_rows, rates_url: rates_url|default(''),
+         } only %}
+      {% endif %}
+
       {% if unknown is not empty %}
          <div class="card mb-3">
             <div class="card-header">

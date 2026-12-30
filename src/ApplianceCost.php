@@ -31,6 +31,7 @@ use SoftwareLicense;
  * sur des mois terminés. Les processus de GRC Manager sont seulement affichés à côté.
  *
  * @phpstan-import-type Service from ServiceCost
+ * @phpstan-import-type Converted from ConversionMath
  */
 class ApplianceCost extends CommonGLPI
 {
@@ -92,12 +93,17 @@ class ApplianceCost extends CommonGLPI
         usort($rows, static fn (array $a, array $b): int => [max([0.0, ...array_values($b['costs'])]), $a['name']]
             <=> [max([0.0, ...array_values($a['costs'])]), $b['name']]);
 
+        $tables = ServiceCostMath::tables(
+            $service['sums'],
+            ServiceCostMath::months($period['from'], $period['to']),
+            self::natures([$service])
+        );
+
         return $period + [
-            'tables'    => ServiceCostMath::tables(
-                $service['sums'],
-                ServiceCostMath::months($period['from'], $period['to']),
-                self::natures([$service])
-            ),
+            'tables'    => $tables,
+            // Total dans la devise de référence (issue #25).
+            'converted' => ExchangeRate::convertTables($tables),
+            'rates_url' => ExchangeRate::canManage() ? Menu::url(Menu::TAB_IMPORT) . '#finops-rates' : '',
             'rows'      => $rows,
             'service'   => array_diff_key($service, ['rows' => true, 'sums' => true]),
             'natures'   => self::natureLabels(),
@@ -141,6 +147,7 @@ class ApplianceCost extends CommonGLPI
         ))));
         $byCurrency = [];
         $unknown = [];
+        $known = [];
         foreach ($services as $id => $service) {
             $link = LinkedItem::present($appliances[$id]);
             $row = array_diff_key($service, ['rows' => true, 'sums' => true]) + [
@@ -160,6 +167,8 @@ class ApplianceCost extends CommonGLPI
             }
             if ($service['sums'] === []) {
                 $unknown[] = $row;
+            } else {
+                $known[$id] = $row;
             }
         }
         ksort($byCurrency);
@@ -180,6 +189,8 @@ class ApplianceCost extends CommonGLPI
             'months'        => $months,
             'search'        => $search,
             'tables'        => $tables,
+            'converted'     => self::converted($services, $known),
+            'rates_url'     => ExchangeRate::canManage() ? Menu::url(Menu::TAB_IMPORT) . '#finops-rates' : '',
             'unknown'       => array_slice($unknown, 0, self::MAX_ROWS),
             'unknown_count' => count($unknown),
             'max_rows'      => self::MAX_ROWS,
@@ -191,6 +202,48 @@ class ApplianceCost extends CommonGLPI
             'processes'     => $grc->processesOf(Appliance::class, array_keys($services)),
             'appliance_url' => Appliance::getSearchURL(),
             'native_url'    => Menu::url(Menu::TAB_NATIVE),
+        ];
+    }
+
+    /**
+     * Applications dans la devise de référence (issue #25), la plus coûteuse d'abord, toutes monnaies
+     * réunies ; null sans devise de référence ou sans montant dans une autre devise.
+     *
+     * @param array<int, Service> $services
+     * @param array<int, array<string, mixed>> $rows Applications dont un coût est connu.
+     * @return array{total: Converted, rows: list<array<string, mixed>>, count: int}|null
+     */
+    private static function converted(array $services, array $rows): ?array
+    {
+        $all = [];
+        $series = [];
+        foreach (array_intersect_key($services, $rows) as $id => $service) {
+            foreach ($service['sums'] as $currency => $byMonth) {
+                foreach ($byMonth as $month => $byNature) {
+                    $series[$id][$currency][$month] = array_sum($byNature);
+                    $all[$currency][$month] = ($all[$currency][$month] ?? 0.0) + array_sum($byNature);
+                }
+            }
+        }
+        $total = ExchangeRate::convert($all);
+        if ($total === null) {
+            return null;
+        }
+        $converted = [];
+        foreach (ExchangeRate::convertAll($series, true) as $id => $result) {
+            if ($result !== null) {
+                $converted[] = $rows[$id] + [
+                    'total'     => $result['total'],
+                    'missing'   => $result['missing'],
+                    'originals' => array_map('array_sum', $series[$id]),
+                ];
+            }
+        }
+        usort($converted, static fn (array $a, array $b): int => [$b['total'] ?? -INF, $a['name']]
+            <=> [$a['total'] ?? -INF, $b['name']]);
+
+        return [
+            'total' => $total, 'rows' => array_slice($converted, 0, self::MAX_ROWS), 'count' => count($converted),
         ];
     }
 

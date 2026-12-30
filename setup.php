@@ -93,12 +93,14 @@ function plugin_init_finops(): void
         $PLUGIN_HOOKS[Hooks::HELPDESK_MENU_ENTRY_ICON]['finops'] = TimeCredit::getIcon();
     }
 
-    // Clés AWS, secret Azure, clés OVHcloud, identifiants Sangfor et jeton OpenCost, chiffrés par GLPIKey : déclarés
-    // pour que la commande de changement de clé de GLPI (security:change_key) les rechiffre.
+    // Clés AWS, secret Azure, clé de compte de service Google, clés OVHcloud, identifiants Sangfor et
+    // jeton OpenCost, chiffrés par GLPIKey : déclarés pour que la commande de changement de clé de GLPI
+    // (security:change_key) les rechiffre.
     $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['finops'] = array_merge(
         \GlpiPlugin\Finops\AiAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\AwsAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\AzureSubscription::SECURED_FIELDS,
+        \GlpiPlugin\Finops\GcpAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\OpenCostCluster::SECURED_FIELDS,
         \GlpiPlugin\Finops\M365Tenant::SECURED_FIELDS,
         \GlpiPlugin\Finops\OvhAccount::SECURED_FIELDS,

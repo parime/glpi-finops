@@ -1,0 +1,274 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Engagements (issue #20), Gestion > FinOps > Optimisation : échéances, utilisation et couverture d'un mois. #}
+
+{% macro money(value, currency) %}{{ value|number_format(2, '.', ' ') }} {{ currency }}{% endmacro %}
+
+{% macro share(rate) %}
+   <span class="fw-bold">{{ (100 * rate)|number_format(1, '.', ' ') }} %</span>
+{% endmacro %}
+
+{% macro missing(label) %}
+   <span class="badge bg-warning-subtle text-warning-emphasis">
+      <i class="ti ti-help me-1" aria-hidden="true"></i>{{ label }}
+   </span>
+{% endmacro %}
+
+{% macro identity(row) %}
+   <span class="text-break">{{ row.name ?: __('Commitment without identifier in the export', 'finops') }}</span>
+   {% if row.commitment and row.commitment != row.name %}
+      <div class="small text-muted text-break">{{ row.commitment }}</div>
+   {% endif %}
+   <div class="small text-muted">{{ row.entity }}</div>
+{% endmacro %}
+
+{% macro more(shown, count) %}
+   {% if count > shown %}
+      <div class="card-footer small text-muted">
+         {{ __('Only the first %1$d of %2$d rows are listed.', 'finops')|format(shown, count) }}
+      </div>
+   {% endif %}
+{% endmacro %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'commitment',
+      purpose: __('This page shows whether your cloud commitments (reservations, savings plans) are used, and when they end.', 'finops'),
+      expected: __('Look first at the commitments that end soon, then at those with a large unused amount.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   <p>
+      <a href="{{ optimization_url }}" class="btn btn-sm btn-outline-primary">
+         <i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Optimization', 'finops') }}
+      </a>
+   </p>
+
+   {% if months is empty %}
+      <div class="card">
+         <div class="card-body">
+            <div class="empty">
+               <div class="empty-icon"><i class="ti ti-calendar-dollar" aria-hidden="true"></i></div>
+               <p class="empty-title">{{ __('No commitment data yet', 'finops') }}</p>
+               <p class="empty-subtitle text-muted">
+                  {{ __('Import a FOCUS export, an AWS Cost and Usage Report or an Azure cost export. Files imported before this version must be deleted from the import log, then imported again.', 'finops') }}
+               </p>
+               {% if import_url %}
+                  <div class="empty-action">
+                     <a href="{{ import_url }}" class="btn btn-primary">
+                        <i class="ti ti-file-import me-1" aria-hidden="true"></i>{{ __('Import a cost file', 'finops') }}
+                     </a>
+                  </div>
+               {% endif %}
+            </div>
+         </div>
+      </div>
+   {% else %}
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title">
+               <i class="ti ti-calendar-due me-2" aria-hidden="true"></i>{{ __('End dates', 'finops') }}
+            </h3>
+         </div>
+         <div class="card-body py-2 text-muted">
+            {{ __('Only AWS Cost and Usage Reports give the end date of a commitment. Azure and FOCUS exports do not: check it with the provider.', 'finops') }}
+         </div>
+         {% if ends is empty %}
+            <div class="card-body pt-0">{{ __('No end date known in the imported files.', 'finops') }}</div>
+         {% else %}
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ __('End date') }}</th>
+                        <th scope="col">{{ __('Commitment', 'finops') }}</th>
+                        <th scope="col">{{ _n('Type', 'Types', 1) }}</th>
+                        <th scope="col">{{ __('Provider', 'finops') }}</th>
+                        <th scope="col">{{ _n('Contract', 'Contracts', 1) }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for row in ends %}
+                        <tr>
+                           <td class="text-nowrap">
+                              {{ row.end|formatted_date }}
+                              {% set color = row.days < 0 ? 'secondary' : (row.days <= soon_days ? 'warning' : 'info') %}
+                              <span class="badge bg-{{ color }}-subtle text-{{ color }}-emphasis">
+                                 {% if row.days < 0 %}
+                                    {{ __('Ended', 'finops') }}
+                                 {% else %}
+                                    {{ _n('%d day left', '%d days left', row.days, 'finops')|format(row.days) }}
+                                 {% endif %}
+                              </span>
+                           </td>
+                           <td>{{ _self.identity(row) }}</td>
+                           <td>{{ row.type }}</td>
+                           <td>{{ row.provider }}</td>
+                           <td>
+                              {% if row.contract and row.contract.url %}
+                                 <a href="{{ row.contract.url }}" class="text-decoration-underline">{{ row.contract.name }}</a>
+                              {% elseif row.contract %}
+                                 <span class="text-muted">{{ __('Contract already created', 'finops') }}</span>
+                              {% elseif row.can_create %}
+                                 <form method="post" action="{{ page_url }}">
+                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                                    <input type="hidden" name="entities_id" value="{{ row.entities_id }}" />
+                                    <input type="hidden" name="provider" value="{{ row.provider }}" />
+                                    <input type="hidden" name="commitment" value="{{ row.commitment }}" />
+                                    <button type="submit" name="create_contract" value="1"
+                                       class="btn btn-sm btn-outline-primary">
+                                       <i class="ti ti-file-plus me-1" aria-hidden="true"></i>
+                                       {{- __('Create the contract in GLPI', 'finops') -}}
+                                    </button>
+                                 </form>
+                              {% else %}-{% endif %}
+                           </td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+            <div class="card-footer small text-muted">
+               {{ __('The contract carries the end date, so that GLPI can send its contract alerts if they are on in the entity. It has no amount: the costs are already imported.', 'finops') }}
+            </div>
+         {% endif %}
+      </div>
+
+      <form method="get" action="{{ page_url }}" class="row g-2 align-items-end mb-3">
+         <div class="col-auto">
+            <label class="form-label" for="finops-commitment-month">{{ __('Month', 'finops') }}</label>
+            <select class="form-select" id="finops-commitment-month" name="month">
+               {% for value in months %}
+                  <option value="{{ value }}"{{ value == month ? ' selected' }}>{{ value }}</option>
+               {% endfor %}
+            </select>
+         </div>
+         <div class="col-auto">
+            <button type="submit" class="btn btn-primary">
+               <i class="ti ti-filter me-1" aria-hidden="true"></i>{{ __('Filter', 'finops') }}
+            </button>
+         </div>
+      </form>
+
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title">
+               <i class="ti ti-gauge me-2" aria-hidden="true"></i>
+               {{ __('Utilization: how much of what you committed to was used', 'finops') }}
+            </h3>
+         </div>
+         {% if utilization is empty %}
+            <div class="card-body text-muted">{{ __('No commitment in the files of this month.', 'finops') }}</div>
+         {% else %}
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ __('Commitment', 'finops') }}</th>
+                        <th scope="col">{{ _n('Type', 'Types', 1) }}</th>
+                        <th scope="col">{{ __('Provider', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Used', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Unused', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Utilization', 'finops') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for row in utilization %}
+                        <tr>
+                           <td>{{ _self.identity(row) }}</td>
+                           <td>{{ row.type }}</td>
+                           <td>{{ row.provider }}</td>
+                           {% if row.used is null %}
+                              <td colspan="3" class="text-end">{{ _self.missing(__('Not in the export', 'finops')) }}</td>
+                           {% else %}
+                              <td class="text-end text-nowrap">{{ _self.money(row.used, row.currency) }}</td>
+                              <td class="text-end text-nowrap">{{ _self.money(row.unused, row.currency) }}</td>
+                              <td class="text-end text-nowrap">
+                                 {% if row.rate is null %}
+                                    {{ _self.missing(__('Cannot be calculated', 'finops')) }}
+                                 {% else %}{{ _self.share(row.rate) }}{% endif %}
+                              </td>
+                           {% endif %}
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+            {{ _self.more(max_rows, utilization_count) }}
+         {% endif %}
+         <div class="card-footer small text-muted">
+            {{ __('Amortized amounts: an upfront payment is spread over its term. "Not in the export": for Azure, import the amortized cost export instead of the actual one; AWS leaves these columns empty for some services.', 'finops') }}
+         </div>
+      </div>
+
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title">
+               <i class="ti ti-shield-check me-2" aria-hidden="true"></i>
+               {{ __('Coverage: how much of your usage goes through a commitment', 'finops') }}
+            </h3>
+         </div>
+         {% if coverage is empty %}
+            <div class="card-body text-muted">{{ __('No usage line in the files of this month.', 'finops') }}</div>
+         {% else %}
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ __('Service', 'finops') }}</th>
+                        <th scope="col">{{ __('Provider', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Usage at public price', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Covered', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Coverage', 'finops') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for row in coverage %}
+                        <tr>
+                           <td class="text-break">
+                              {{ row.service ?: '-' }}
+                              {% if row.gaps > 0 and row.rate is not null %}
+                                 <div class="small text-muted">
+                                    {{ _n('%d line without a public price, left out', '%d lines without a public price, left out', row.gaps, 'finops')|format(row.gaps) }}
+                                 </div>
+                              {% endif %}
+                           </td>
+                           <td>{{ row.provider }}</td>
+                           {% if row.rate is null %}
+                              <td colspan="3" class="text-end">
+                                 {% if row.gaps > 0 and row.total == 0 %}
+                                    {{ _self.missing(__('Public price not in the export', 'finops')) }}
+                                 {% else %}{{ _self.missing(__('Cannot be calculated', 'finops')) }}{% endif %}
+                              </td>
+                           {% else %}
+                              <td class="text-end text-nowrap">{{ _self.money(row.total, row.currency) }}</td>
+                              <td class="text-end text-nowrap">{{ _self.money(row.covered, row.currency) }}</td>
+                              <td class="text-end text-nowrap">{{ _self.share(row.rate) }}</td>
+                           {% endif %}
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+            {{ _self.more(max_rows, coverage_count) }}
+         {% endif %}
+         <div class="card-footer small text-muted">
+            {{ __('All the usage of a service is counted, even what no commitment can cover (storage, network...): the exports do not tell them apart. The figure can therefore be lower than in the console of the provider.', 'finops') }}
+         </div>
+      </div>
+   {% endif %}
+</div>

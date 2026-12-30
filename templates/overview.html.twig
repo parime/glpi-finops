@@ -48,6 +48,11 @@
    {% endif %}
 
    {% include '@finops/_native_months.html.twig' with {tables: native_tables|default([])} only %}
+   {% include '@finops/_converted.html.twig' with {
+      converted: native_converted|default(null),
+      title: __('Imported costs, contracts and licenses', 'finops'),
+      rates_url: rates_url|default(''),
+   } only %}
 
    {% if tables is empty %}
       <div class="card">
@@ -204,9 +209,15 @@
             </div>
          </div>
       {% endfor %}
+      {# Total dans la devise de référence (issue #25), à côté des montants d'origine. #}
+      {% include '@finops/_converted.html.twig' with {
+         converted: converted|default(null),
+         title: __('Imported costs', 'finops'),
+         rates_url: rates_url|default(''),
+      } only %}
       <p class="small text-muted">
          <i class="ti ti-info-circle me-1"></i>
-         {{ __('Amounts in different currencies are never added up: one table per currency.', 'finops') }}
+         {{ converted|default(null) ? __('Amounts in different currencies are added up only once converted into the reference currency, at the rate of their month.', 'finops') : __('Amounts in different currencies are never added up: one table per currency.', 'finops') }}
       </p>
    {% endif %}
 </div>

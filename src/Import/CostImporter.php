@@ -20,7 +20,9 @@ declare(strict_types=1);
 namespace GlpiPlugin\Finops\Import;
 
 use GlpiPlugin\Finops\ClosedMonth;
+use GlpiPlugin\Finops\CommitmentUsage;
 use GlpiPlugin\Finops\CostImport;
+use GlpiPlugin\Finops\Gcp\BillingLines;
 use GlpiPlugin\Finops\Install\CostTables;
 use Session;
 
@@ -35,11 +37,100 @@ final class CostImporter
     private const CHUNK = 500;
 
     /**
+     * Fichier de Google Cloud, avant l'aperçu et l'import : lignes déjà couvertes par une autre source
+     * écartées (skipped), ainsi que les montants nuls qui ne corrigent aucune ligne. Les autres formats ne
+     * changent pas.
+     *
+     * @param array{rows: list<array<string, string>>, errors: list<array{line: int, code: string}>,
+     *     rejected: int, fatal: ?string, missing: list<string>, format: string, variant: string} $parsed
+     * @return array{rows: list<array<string, string>>, errors: list<array{line: int, code: string}>,
+     *     rejected: int, fatal: ?string, missing: list<string>, format: string, variant: string,
+     *     skipped: int}
+     */
+    public function prepare(array $parsed, int $entity): array
+    {
+        $parsed['skipped'] = 0;
+        if ($parsed['format'] !== CsvCostParser::FORMAT_GCP) {
+            return $parsed;
+        }
+        $kept = self::withoutOtherSources($parsed['rows'], $entity, [$parsed['variant']], BillingLines::PROVIDER);
+        $parsed['skipped'] = count($parsed['rows']) - count($kept);
+        $known = $this->knownKeys($kept, $entity);
+        $parsed['rows'] = array_values(array_filter(
+            $kept,
+            static fn (array $row): bool => (float) $row['cost'] !== 0.0 || isset($known[$row['source_key']])
+        ));
+
+        return $parsed;
+    }
+
+    /**
+     * Importe un fichier lu par CsvCostParser. Celui de Google Cloud corrige aussi les montants révisés.
+     *
+     * @param array{rows: list<array<string, string>>, errors: list<array{line: int, code: string}>,
+     *     rejected: int, fatal: ?string, missing: list<string>, format: string, variant: string} $parsed
+     * @return array{import: int, created: int, known: int, rejected: int, frozen: int, corrected: int, skipped: int}
+     */
+    public function importFile(array $parsed, int $entity, string $filename): array
+    {
+        $parsed = $this->prepare($parsed, $entity);
+        $google = $parsed['format'] === CsvCostParser::FORMAT_GCP;
+        $corrected = $google ? $this->correct($parsed['rows'], $entity) : 0;
+        $source = $google ? $parsed['variant'] : $parsed['format'];
+
+        return $this->import($parsed, $entity, $filename, $source)
+            + ['corrected' => $corrected, 'skipped' => $parsed['skipped']];
+    }
+
+    /**
+     * Lignes sans celles d'un (compte, mois) déjà présent dans l'entité par un import d'une autre source,
+     * pour ne pas compter deux fois les mêmes coûts.
+     *
+     * @param list<array<string, string>> $rows
+     * @param list<string> $sources Sources des imports à ne pas écarter.
+     * @param string $provider Fournisseur des lignes comparées ; vide : tous.
+     * @return list<array<string, string>>
+     */
+    public static function withoutOtherSources(array $rows, int $entity, array $sources, string $provider = ''): array
+    {
+        global $DB;
+
+        if ($rows === []) {
+            return [];
+        }
+        $lines = CostTables::LINES;
+        $imports = CostTables::IMPORTS;
+        $covered = [];
+        $iterator = $DB->request([
+            'SELECT'     => [$lines . '.account', $lines . '.usage_month'],
+            'DISTINCT'   => true,
+            'FROM'       => $lines,
+            'INNER JOIN' => [$imports => ['ON' => [$lines => 'plugin_finops_costimports_id', $imports => 'id']]],
+            'WHERE'      => [
+                $lines . '.entities_id' => $entity,
+                $lines . '.account'     => array_values(array_unique(array_column($rows, 'account'))),
+                $lines . '.usage_month' => array_values(array_unique(array_column($rows, 'usage_month'))),
+                'NOT'                   => [$imports . '.source' => $sources],
+            ] + ($provider === '' ? [] : [$lines . '.provider' => $provider]),
+        ]);
+        foreach ($iterator as $row) {
+            $covered[$row['account'] . '|' . $row['usage_month']] = true;
+        }
+
+        return array_values(array_filter(
+            $rows,
+            static fn (array $row): bool => !isset($covered[$row['account'] . '|' . $row['usage_month']])
+        ));
+    }
+
+    /**
      * Ce que l'import créerait, sans rien écrire. Les lignes d'un mois clos de l'entité (issue #22)
-     * sont comptées à part (frozen) : elles ne seront pas importées.
+     * sont comptées à part (frozen) : elles ne seront pas importées. Une ligne connue dont le montant a
+     * changé (revised) sera corrigée, avec l'écart par devise (revised_totals).
      *
      * @param array{rows: list<array<string, string>>, rejected: int} $parsed
-     * @return array{new: int, known: int, rejected: int, frozen: int, frozen_months: list<string>,
+     * @return array{new: int, known: int, revised: int, revised_totals: array<string, float>, rejected: int,
+     *     frozen: int, frozen_months: list<string>,
      *     providers: array<string, int>,
      *     months: list<string>, totals: array<string, float>, sample: list<array<string, string>>}
      */
@@ -50,9 +141,16 @@ final class CostImporter
         $providers = $totals = $months = $frozenMonths = [];
         $new = 0;
         $frozen = 0;
+        $revised = 0;
+        $revisedTotals = [];
         $sample = [];
         foreach ($parsed['rows'] as $row) {
             if (isset($known[$row['source_key']])) {
+                $gap = (float) $row['cost'] - (float) $known[$row['source_key']];
+                if (abs($gap) >= 0.000001 && !isset($closed[$row['usage_month']])) {
+                    $revised++;
+                    $revisedTotals[$row['currency']] = ($revisedTotals[$row['currency']] ?? 0.0) + $gap;
+                }
                 continue;
             }
             // Mois clos (issue #22) : la ligne ne sera pas importée.
@@ -79,6 +177,8 @@ final class CostImporter
         return [
             'new'       => $new,
             'known'     => count($parsed['rows']) - $new - $frozen,
+            'revised'   => $revised,
+            'revised_totals' => $revisedTotals,
             'rejected'  => $parsed['rejected'],
             'frozen'    => $frozen,
             'frozen_months' => $frozenMonths,
@@ -115,6 +215,7 @@ final class CostImporter
         ]);
         $created = 0;
         $resources = [];
+        $commitments = new CommitmentUsage();
         $DB->beginTransaction();
         try {
             foreach ($parsed['rows'] as $row) {
@@ -125,7 +226,7 @@ final class CostImporter
                     $frozen++;
                     continue;
                 }
-                $known[$row['source_key']] = true;
+                $known[$row['source_key']] = $row['cost'];
                 $DB->insert(CostTables::LINES, [
                     'entities_id'                  => $entity,
                     'plugin_finops_costimports_id' => $importId,
@@ -143,6 +244,7 @@ final class CostImporter
                     'date_creation'                => $now,
                 ]);
                 $created++;
+                $commitments->add($row);
                 if ($row['resource'] !== '') {
                     $key = $row['provider'] . "\x1F" . $row['resource'];
                     $seen = $resources[$key]
@@ -157,6 +259,7 @@ final class CostImporter
             foreach ($resources as $seen) {
                 $this->upsertResource($entity, $seen['row'], $seen['first'], $seen['last'], $now);
             }
+            $commitments->save($importId, $entity, $now);
             $DB->update(CostTables::IMPORTS, [
                 'lines_created'  => $created,
                 'lines_known'    => count($parsed['rows']) - $created - $frozen,
@@ -248,10 +351,10 @@ final class CostImporter
     }
 
     /**
-     * Clés de la source déjà présentes dans l'entité.
+     * Clés de la source déjà présentes dans l'entité, avec leur montant.
      *
      * @param list<array<string, string>> $rows
-     * @return array<string, true>
+     * @return array<string, string>
      */
     private function knownKeys(array $rows, int $entity): array
     {
@@ -260,12 +363,12 @@ final class CostImporter
         $known = [];
         foreach (array_chunk(array_column($rows, 'source_key'), self::CHUNK) as $keys) {
             $iterator = $DB->request([
-                'SELECT' => 'source_key',
+                'SELECT' => ['source_key', 'cost'],
                 'FROM'   => CostTables::LINES,
                 'WHERE'  => ['entities_id' => $entity, 'source_key' => $keys],
             ]);
             foreach ($iterator as $row) {
-                $known[(string) $row['source_key']] = true;
+                $known[(string) $row['source_key']] = (string) $row['cost'];
             }
         }
 

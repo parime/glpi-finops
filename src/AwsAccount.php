@@ -30,7 +30,6 @@ use GlpiPlugin\Finops\Aws\GuzzleCeTransport;
 use GlpiPlugin\Finops\Compat\Base\RecordBase;
 use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Install\AwsTables;
-use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Source\AwsCostExplorerSource;
 
 /**
@@ -276,35 +275,12 @@ class AwsAccount extends RecordBase
      */
     public static function withoutFileMonths(array $rows, int $entity): array
     {
-        global $DB;
-
-        if ($rows === []) {
-            return [];
-        }
-        $lines = CostTables::LINES;
-        $imports = CostTables::IMPORTS;
-        $covered = [];
-        $iterator = $DB->request([
-            'SELECT'     => [$lines . '.account', $lines . '.usage_month'],
-            'DISTINCT'   => true,
-            'FROM'       => $lines,
-            'INNER JOIN' => [$imports => ['ON' => [$lines => 'plugin_finops_costimports_id', $imports => 'id']]],
-            'WHERE'      => [
-                $lines . '.entities_id' => $entity,
-                $lines . '.provider'    => CostExplorerReader::PROVIDER,
-                $lines . '.account'     => array_values(array_unique(array_column($rows, 'account'))),
-                $lines . '.usage_month' => array_values(array_unique(array_column($rows, 'usage_month'))),
-                'NOT'                   => [$imports . '.source' => AwsCostExplorerSource::KEY],
-            ],
-        ]);
-        foreach ($iterator as $row) {
-            $covered[$row['account'] . '|' . $row['usage_month']] = true;
-        }
-
-        return array_values(array_filter(
+        return CostImporter::withoutOtherSources(
             $rows,
-            static fn (array $row): bool => !isset($covered[$row['account'] . '|' . $row['usage_month']])
-        ));
+            $entity,
+            [AwsCostExplorerSource::KEY],
+            CostExplorerReader::PROVIDER
+        );
     }
 
     /**
