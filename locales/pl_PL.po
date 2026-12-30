@@ -120,12 +120,6 @@ msgstr "Koszty chmury i wirtualizacji"
 msgid "Import costs"
 msgstr "Importuj koszty"
 
-msgid "Link resources to assets"
-msgstr "Powiąż zasoby z zasobami GLPI"
-
-msgid "Delete an import"
-msgstr "Usuń import"
-
 msgid "Resource"
 msgid_plural "Resources"
 msgstr[0] "Zasób"
@@ -2191,11 +2185,6 @@ msgstr "Przejdź na mniejszy rozmiar lub połącz obciążenie z inną maszyną.
 
 msgid "Power state"
 msgstr "Stan zasilania"
-
-msgid ""
-"Read automatically from Sangfor SCP; in a CSV file, a tag such as power=off."
-msgstr ""
-"Odczytywany automatycznie z Sangfor SCP; w pliku CSV tag taki jak power=off."
 
 msgid "Attachment of disks and IP addresses"
 msgstr "Podłączenie dysków i adresów IP"
@@ -6267,17 +6256,6 @@ msgid "Never count the same cost twice"
 msgstr "Nigdy nie licz tego samego kosztu dwa razy"
 
 msgid ""
-"Nodes come from AWS, Azure, OVHcloud, Sangfor or a cost file: keep the first "
-"choice, no total changes. With the second one, the costs are added once each "
-"month is over. You can change your mind: the months that are not closed are "
-"computed again."
-msgstr ""
-"Węzły pochodzą z AWS, Azure, OVHcloud, Sangfor lub z pliku kosztów: zostaw "
-"pierwszy wybór, żadna suma się nie zmieni. Przy drugim koszty są dodawane po "
-"zakończeniu każdego miesiąca. Możesz zmienić zdanie: niezamknięte miesiące "
-"są przeliczane."
-
-msgid ""
 "Off by default: the identity of the server is then no longer checked. "
 "Installing the authority of the certificate on the GLPI server is safer."
 msgstr ""
@@ -7862,11 +7840,6 @@ msgstr "Zgłoszenia: %1$d, godziny: %2$s"
 msgid "parent entity"
 msgstr "jednostka nadrzędna"
 
-msgid ""
-"Values the consumed time and the overrun. Leave empty to show only times."
-msgstr ""
-"Wycenia zużyty czas i przekroczenie. Pozostaw puste, aby pokazać tylko czasy."
-
 msgid "Provider dependency"
 msgstr "Zależność od dostawców"
 
@@ -8572,13 +8545,6 @@ msgstr "Ilość danych"
 
 msgid "costs, credits, taxes and adjustments."
 msgstr "koszty, środki, podatki i korekty."
-
-msgid ""
-"Proxmox, Hyper-V and VMware are planned: see the roadmap issues of the "
-"project."
-msgstr ""
-"Proxmox, Hyper-V i VMware są planowane: zobacz zgłoszenia mapy drogowej "
-"projektu."
 
 msgid "Amounts to correct: %s"
 msgstr "Kwoty do poprawienia: %s"
