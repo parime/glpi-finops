@@ -122,7 +122,7 @@ final class AiCostReaderTest extends TestCase
     }
 
     /**
-     * @return array<string, array{int, string}>
+     * @return array<int, array{int, string}>
      */
     public static function statuses(): array
     {
