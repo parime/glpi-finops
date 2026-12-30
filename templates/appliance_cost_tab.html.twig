@@ -168,7 +168,7 @@
                      {% set status = statuses[row.status] %}
                      <tr>
                         <td class="text-break">
-                           {% if row.url %}<a href="{{ row.url }}">{{ row.name }}</a>{% else %}{{ row.name }}{% endif %}
+                           {% if row.url %}<a href="{{ row.url }}" class="text-decoration-underline">{{ row.name }}</a>{% else %}{{ row.name }}{% endif %}
                         </td>
                         <td><i class="{{ row.icon }} me-1 text-muted" aria-hidden="true"></i>{{ row.type }}</td>
                         <td>
@@ -222,7 +222,7 @@
                         <tr>
                            <td>
                               {% if process.url %}
-                                 <a href="{{ process.url }}">{{ process.name }}</a>
+                                 <a href="{{ process.url }}" class="text-decoration-underline">{{ process.name }}</a>
                               {% else %}
                                  {{ process.name }}
                               {% endif %}

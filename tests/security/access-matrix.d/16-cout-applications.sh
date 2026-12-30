@@ -12,6 +12,7 @@
 # (at your option) any later version. See LICENSE for the full text.
 # -------------------------------------------------------------------------
 #
+
 # Issue #16 : coût des applications. Chacun voit les applications de ses entités ; un élément d'une autre
 # entité n'est jamais nommé et rend le total partiel. Fragment de access-matrix.sh.
 

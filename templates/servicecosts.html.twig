@@ -36,7 +36,7 @@
    {% for process in list %}
       <div>
          <i class="ti ti-building-factory-2 me-1 text-muted" aria-hidden="true"></i>
-         {% if process.url %}<a href="{{ process.url }}">{{ process.name }}</a>{% else %}{{ process.name }}{% endif %}
+         {% if process.url %}<a href="{{ process.url }}" class="text-decoration-underline">{{ process.name }}</a>{% else %}{{ process.name }}{% endif %}
       </div>
       {% else %}<span class="text-muted">-</span>
    {% endfor %}
@@ -109,7 +109,7 @@
                      {% for row in table.rows %}
                         <tr>
                            <td>
-                              <a href="{{ row.url }}">{{ row.name }}</a>
+                              <a href="{{ row.url }}" class="text-decoration-underline">{{ row.name }}</a>
                               <div class="small text-muted">{{ row.entity }}</div>
                            </td>
                            {% for nature, label in natures %}
@@ -175,7 +175,7 @@
                      {% for row in unknown %}
                         <tr>
                            <td>
-                              <a href="{{ row.url }}">{{ row.name }}</a>
+                              <a href="{{ row.url }}" class="text-decoration-underline">{{ row.name }}</a>
                               <div class="small text-muted">{{ row.entity }}</div>
                            </td>
                            <td>{{ _self.notes(row) }}</td>
