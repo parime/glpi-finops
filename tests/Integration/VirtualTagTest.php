@@ -391,8 +391,10 @@ final class VirtualTagTest extends TestCase
     {
         global $DB;
 
-        $location = $this->add(Location::class, ['name' => 'Virtual site', 'entities_id' => $this->parent]);
-        $group = $this->add(Group::class, ['name' => 'Virtual team', 'entities_id' => $this->parent]);
+        $location = $this->add(Location::class, [
+            'name' => 'Virtual site ' . $resource, 'entities_id' => $this->parent,
+        ]);
+        $group = $this->add(Group::class, ['name' => 'Virtual team ' . $resource, 'entities_id' => $this->parent]);
         $computer = $this->add(Computer::class, [
             'name' => 'pc-virtual', 'entities_id' => $this->parent, 'locations_id' => $location,
         ]);
@@ -413,7 +415,7 @@ final class VirtualTagTest extends TestCase
         $this->linkedComputer('disk');
         $this->tag(['name' => 'team', 'rows' => [
             ['conditions' => [
-                ['field' => 'asset_group', 'operator' => 'is', 'value' => 'virtual TEAM'],
+                ['field' => 'asset_group', 'operator' => 'is', 'value' => 'virtual TEAM vm-shop'],
                 ['field' => 'service', 'operator' => 'is', 'value' => 'Compute'],
             ], 'value' => 'Group'],
             self::rule('asset_location', 'Virtual', 'Site', 'starts'),

@@ -205,12 +205,12 @@
                               </tr>
                            {% endif %}
                         {% endfor %}
-                        {% set none = table.rows['none']|default(nothing) %}
+                        {% set rest = table.rows['none']|default(nothing) %}
                         <tr>
-                           <td>{% include '@finops/_badge.html.twig' with {kind: none.count > 0 ? 'warning' : 'ok', label: __('Unallocated', 'finops')} %} <span class="text-muted small">{{ __('no rule fits', 'finops') }}</span></td>
+                           <td>{% include '@finops/_badge.html.twig' with {kind: rest.count > 0 ? 'warning' : 'ok', label: __('Unallocated', 'finops')} %} <span class="text-muted small">{{ __('no rule fits', 'finops') }}</span></td>
                            <td>-</td>
-                           <td class="text-end">{{ none.count }}</td>
-                           <td class="text-end">{{ ui.money(none.amount, table.currency) }}</td>
+                           <td class="text-end">{{ rest.count }}</td>
+                           <td class="text-end">{{ ui.money(rest.amount, table.currency) }}</td>
                         </tr>
                      </tbody>
                      <tfoot>

@@ -4040,3 +4040,252 @@ msgstr "Not saved: the server address or the certificate check changed. Enter th
 
 msgid "Not saved: the API region changed. Enter the three OVHcloud keys again: saved keys are only used with the region they were entered for."
 msgstr "Not saved: the API region changed. Enter the three OVHcloud keys again: saved keys are only used with the region they were entered for."
+
+msgid "Virtual tag deleted."
+msgstr "Virtual tag deleted."
+
+msgid "Virtual tag saved."
+msgstr "Virtual tag saved."
+
+msgid "Virtual tag"
+msgid_plural "Virtual tags"
+msgstr[0] "Virtual tag"
+msgstr[1] "Virtual tags"
+
+msgid "Resource name or ID"
+msgstr "Resource name or ID"
+
+msgid "Provider tag"
+msgstr "Provider tag"
+
+msgid "Name of the linked asset"
+msgstr "Name of the linked asset"
+
+msgid "Group of the linked asset"
+msgstr "Group of the linked asset"
+
+msgid "Location of the linked asset"
+msgstr "Location of the linked asset"
+
+msgid "is one of"
+msgstr "is one of"
+
+msgid "contains"
+msgstr "contains"
+
+msgid "starts with"
+msgstr "starts with"
+
+msgid "ends with"
+msgstr "ends with"
+
+msgid "is empty"
+msgstr "is empty"
+
+msgid "is filled in"
+msgstr "is filled in"
+
+msgid "this value"
+msgstr "this value"
+
+msgid "the value of the provider tag"
+msgstr "the value of the provider tag"
+
+msgid "Leave the cost unallocated"
+msgstr "Leave the cost unallocated"
+
+msgid "Keep the provider tag of the same name"
+msgstr "Keep the provider tag of the same name"
+
+msgid "Use a default value"
+msgstr "Use a default value"
+
+#, php-format
+msgid "A virtual tag has %d rules at most."
+msgstr "A virtual tag has %d rules at most."
+
+#, php-format
+msgid "Rule %1$d: a condition has %2$d values at most."
+msgstr "Rule %1$d: a condition has %2$d values at most."
+
+#, php-format
+msgid "Rule %d: choose at least one condition."
+msgstr "Rule %d: choose at least one condition."
+
+#, php-format
+msgid "Rule %d: give the name of the provider tag."
+msgstr "Rule %d: give the name of the provider tag."
+
+#, php-format
+msgid "Rule %d: give the value to compare."
+msgstr "Rule %d: give the value to compare."
+
+#, php-format
+msgid "Rule %d: give the value to assign."
+msgstr "Rule %d: give the value to assign."
+
+msgid "Add at least one rule."
+msgstr "Add at least one rule."
+
+msgid "You need access to the child entities to apply a virtual tag to them."
+msgstr "You need access to the child entities to apply a virtual tag to them."
+
+msgid "Give the tag a name, without the = sign (for example team)."
+msgstr "Give the tag a name, without the = sign (for example team)."
+
+msgid "This entity already has a virtual tag with this name."
+msgstr "This entity already has a virtual tag with this name."
+
+msgid "Give the default value."
+msgstr "Give the default value."
+
+msgid "Virtual tags"
+msgstr "Virtual tags"
+
+#, php-format
+msgid "%1$s more completed by virtual tags (%2$s in total)"
+msgstr "%1$s more completed by virtual tags (%2$s in total)"
+
+msgid "Also for the costs of the child entities. A child entity can have its own virtual tag with the same name: it wins there."
+msgstr "Also for the costs of the child entities. A child entity can have its own virtual tag with the same name: it wins there."
+
+msgid "Assigned value, or name of the provider tag"
+msgstr "Assigned value, or name of the provider tag"
+
+msgid "Back to the allocation"
+msgstr "Back to the allocation"
+
+msgid "Choose a field"
+msgstr "Choose a field"
+
+msgid "Closed months, not changed"
+msgstr "Closed months, not changed"
+
+msgid "Comparison"
+msgstr "Comparison"
+
+msgid "Default value"
+msgstr "Default value"
+
+msgid "Delete this virtual tag? The imported costs and the closed months do not change."
+msgstr "Delete this virtual tag? The imported costs and the closed months do not change."
+
+msgid "Edit the virtual tag"
+msgstr "Edit the virtual tag"
+
+msgid "Effect on the costs"
+msgstr "Effect on the costs"
+
+msgid "Field to read"
+msgstr "Field to read"
+
+msgid "Fill in or tidy up the tags of the costs with your own rules, when the tags of the provider are missing or written in several ways (prod, PRD, Production)."
+msgstr "Fill in or tidy up the tags of the costs with your own rules, when the tags of the provider are missing or written in several ways (prod, PRD, Production)."
+
+#, php-format
+msgid "For example team or environment. With the name of a provider tag, it replaces that tag in the plugin. The name %s sets the cost center."
+msgstr "For example team or environment. With the name of a provider tag, it replaces that tag in the plugin. The name %s sets the cost center."
+
+#, php-format
+msgid "More empty rules appear after a preview or a save, up to %d rules."
+msgstr "More empty rules appear after a preview or a save, up to %d rules."
+
+msgid "Name the tag, write the rules in order, check their effect with Preview, then save. The first rule that fits wins. Nothing changes at the provider or in the imported costs, and closed months keep their figures."
+msgstr "Name the tag, write the rules in order, check their effect with Preview, then save. The first rule that fits wins. Nothing changes at the provider or in the imported costs, and closed months keep their figures."
+
+msgid "New rule"
+msgstr "New rule"
+
+msgid "New virtual tag"
+msgstr "New virtual tag"
+
+msgid "No cost imported for these months in the entities of this tag."
+msgstr "No cost imported for these months in the entities of this tag."
+
+msgid "No other condition"
+msgstr "No other condition"
+
+msgid "No virtual tag yet. Example: the tag \"environment\" is \"Production\" when the provider tag env is prod, PRD or production."
+msgstr "No virtual tag yet. Example: the tag \"environment\" is \"Production\" when the provider tag env is prod, PRD or production."
+
+msgid "Only with \"Use a default value\"."
+msgstr "Only with \"Use a default value\"."
+
+msgid "Order"
+msgstr "Order"
+
+msgid "Origin of the assigned value"
+msgstr "Origin of the assigned value"
+
+msgid "Other conditions, all required"
+msgstr "Other conditions, all required"
+
+msgid "Preview from (month)"
+msgstr "Preview from (month)"
+
+msgid "Preview, without saving"
+msgstr "Preview, without saving"
+
+msgid "Production"
+msgstr "Production"
+
+msgid "Provider tag kept"
+msgstr "Provider tag kept"
+
+msgid "Rule"
+msgstr "Rule"
+
+#, php-format
+msgid "Rule %d"
+msgstr "Rule %d"
+
+msgid "Rules"
+msgstr "Rules"
+
+msgid "Rules, in order"
+msgstr "Rules, in order"
+
+msgid "Set by the virtual tag of the same name in a child entity"
+msgstr "Set by the virtual tag of the same name in a child entity"
+
+msgid "Show the costs allocated by this tag"
+msgstr "Show the costs allocated by this tag"
+
+msgid "Tag name"
+msgstr "Tag name"
+
+msgid "Tag name, only for a provider tag"
+msgstr "Tag name, only for a provider tag"
+
+msgid "The first rule that fits gives the value. Separate several values with semicolons. Upper case and accents do not matter. To delete a rule, empty its field and its assigned value."
+msgstr "The first rule that fits gives the value. Separate several values with semicolons. Upper case and accents do not matter. To delete a rule, empty its field and its assigned value."
+
+msgid "The rules only read the costs imported in this entity."
+msgstr "The rules only read the costs imported in this entity."
+
+msgid "This virtual tag is inactive: this is what it would do once active."
+msgstr "This virtual tag is inactive: this is what it would do once active."
+
+msgid "Total, equal to the imported costs"
+msgstr "Total, equal to the imported costs"
+
+msgid "Value"
+msgstr "Value"
+
+msgid "Values to compare"
+msgstr "Values to compare"
+
+msgid "When no rule fits"
+msgstr "When no rule fits"
+
+msgid "and"
+msgstr "and"
+
+msgid "no rule fits"
+msgstr "no rule fits"
+
+msgid "prod; PRD; production"
+msgstr "prod; PRD; production"
+
+msgid "then assign"
+msgstr "then assign"

@@ -41,6 +41,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
   projection de fin de période, notifications, ticket proposé en cas de dépassement.
 - **Anomalies de coût** par fournisseur et par service, méthode expliquée à l'écran.
 - **Prévisions et tendances** : projection de fin de mois, prévision à trois mois avec fourchette.
+- **Étiquettes virtuelles** : vos règles complètent ou regroupent les étiquettes du fournisseur, avec aperçu,
+  sans rien modifier chez lui ni dans les coûts importés.
 - **Showback et chargeback** : répartition par entité, centre de coût ou étiquette, règles de
   refacturation avec coûts partagés, **export comptable** et mois clos figés.
 - **Ressources sous-utilisées** : VM arrêtées mais facturées, disques non attachés, adresses IP
