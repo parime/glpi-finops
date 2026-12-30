@@ -243,7 +243,7 @@ class ApplianceCost extends CommonGLPI
             => ['label' => $label, 'color' => $color, 'icon' => $icon];
 
         return [
-            ServiceCost::COUNTED     => $row(__('Counted', 'finops'), 'success', 'ti-check'),
+            ServiceCost::COUNTED     => $row(__('Counted in the totals', 'finops'), 'success', 'ti-check'),
             ServiceCost::NO_COST     => $row(__('No cost in this period', 'finops'), 'secondary', 'ti-calendar-off'),
             ServiceCost::OUTSIDE     => $row(__('Cost in an entity you cannot see', 'finops'), 'warning', 'ti-lock'),
             ServiceCost::CARRIED     => $row(__('Paid by a contract or a license', 'finops'), 'info', 'ti-link'),
