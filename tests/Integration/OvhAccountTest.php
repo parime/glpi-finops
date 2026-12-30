@@ -110,10 +110,29 @@ final class OvhAccountTest extends TestCase
         $this->assertTrue($account->update([
             'id'                 => $account->getID(),
             'application_secret' => '',
-            'region'             => 'ca',
+            'region'             => 'eu',
+            'months'             => 2,
         ]));
         $account->getFromDB($account->getID());
         $this->assertSame(FakeOvh::APP_SECRET, (new GLPIKey())->decrypt($account->fields['application_secret']));
+        $this->assertSame(2, (int) $account->fields['months']);
+    }
+
+    public function testSavedKeysStayWithTheirRegion(): void
+    {
+        $account = $this->account();
+        $change = ['id' => $account->getID(), 'region' => 'ca'];
+        $this->assertFalse($account->update($change));
+        $this->assertFalse($account->update($change + ['application_secret' => FakeOvh::APP_SECRET]));
+        $account->getFromDB($account->getID());
+        $this->assertSame('eu', $account->fields['region']);
+
+        $this->assertTrue($account->update($change + [
+            'application_key'    => FakeOvh::APP_KEY,
+            'application_secret' => FakeOvh::APP_SECRET,
+            'consumer_key'       => FakeOvh::CONSUMER,
+        ]));
+        $account->getFromDB($account->getID());
         $this->assertSame('ca', $account->fields['region']);
     }
 

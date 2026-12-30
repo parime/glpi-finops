@@ -6087,3 +6087,16 @@ msgid ""
 "Your GLPI rights do not let you read the tasks of the tickets: ask your "
 "administrator for the rights on tickets and tasks."
 msgstr ""
+
+#: src/OvhAccount.php:157
+msgid ""
+"Not saved: the API region changed. Enter the three OVHcloud keys again: "
+"saved keys are only used with the region they were entered for."
+msgstr ""
+
+#: src/SangforAccount.php:157
+msgid ""
+"Not saved: the server address or the certificate check changed. Enter the "
+"user name and the password again: a saved login is only used with the server "
+"it was entered for."
+msgstr ""

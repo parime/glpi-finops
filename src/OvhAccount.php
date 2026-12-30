@@ -148,6 +148,17 @@ class OvhAccount extends RecordBase
             }
             $clean[$field] = (new GLPIKey())->encrypt($value);
         }
+        // Les clés enregistrées restent liées à leur région (donc à leur serveur).
+        if (
+            !$creation && isset($clean['region']) && $clean['region'] !== (string) ($this->fields['region'] ?? '')
+            && !isset($clean['application_key'], $clean['application_secret'], $clean['consumer_key'])
+        ) {
+            return $this->refuse(__(
+                'Not saved: the API region changed. Enter the three OVHcloud keys again: saved keys are only '
+                . 'used with the region they were entered for.',
+                'finops'
+            ));
+        }
 
         return $clean;
     }
