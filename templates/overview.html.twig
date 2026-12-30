@@ -179,7 +179,7 @@
                   <tbody>
                      {% for row in table.rows %}
                         <tr>
-                           <td><i class="ti ti-calendar-month me-1 text-muted"></i>{{ row.month }}</td>
+                           <td><i class="ti ti-calendar me-1 text-muted"></i>{{ row.month }}</td>
                            {% for provider in table.providers %}
                               <td class="text-end">
                                  {{ row.values[provider] is defined ? row.values[provider]|number_format(2, '.', ' ') : '-' }}
