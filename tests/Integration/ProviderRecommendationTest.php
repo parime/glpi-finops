@@ -30,6 +30,7 @@ use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Install\RecommendationTables;
 use GlpiPlugin\Finops\ProviderRecommendation;
 use GlpiPlugin\Finops\RecommendationMath;
+use GlpiPlugin\Finops\Resource;
 use GlpiPlugin\Finops\Tests\Fake\FakeAzureAdvisor;
 use GlpiPlugin\Finops\Tests\Fake\FakeAzureCostManagement;
 use GlpiPlugin\Finops\Tests\Fake\FakeCostOptimizationHub;
@@ -284,5 +285,41 @@ final class ProviderRecommendationTest extends TestCase
         $item->getFromDB($row['id']);
         $this->assertSame($row['resource'], $item->fields['resource']);
         $this->assertSame(0, (int) $item->fields['entities_id']);
+    }
+
+    public function testLinkedItemsFollowTheirReadRight(): void
+    {
+        global $DB;
+
+        $this->resource('aws', FakeCostOptimizationHub::VOLUME_ARN, self::AWS_ACCOUNT);
+        $account = $this->aws();
+        ProviderRecommendation::readAws($account, new FakeCostOptimizationHub());
+        $key = 'fake-reco-ebs-delete';
+        $id = $this->rows(ProviderRecommendation::SOURCE_AWS, $account->getID())[$key]['id'];
+        $this->tickets[] = $ticket = ProviderRecommendation::proposeTicket($id)['id'];
+        $resource = $DB->request([
+            'FROM'  => CostTables::RESOURCES,
+            'WHERE' => ['account' => self::AWS_ACCOUNT],
+        ])->current();
+        $this->assertIsArray($resource);
+
+        $shown = $this->rows(ProviderRecommendation::SOURCE_AWS, $account->getID())[$key];
+        $this->assertSame(self::COMPUTER, $shown['asset']['name']);
+        $this->assertNotSame('', $shown['asset']['url']);
+        $this->assertSame(Ticket::getFormURLWithID($ticket), $shown['ticket']['url']);
+        $this->assertSame(self::COMPUTER, Resource::presentOne($resource)['asset']['name']);
+
+        $profile = $_SESSION['glpiactiveprofile'];
+        $_SESSION['glpiactiveprofile'] = ['computer' => 0, 'ticket' => 0] + $profile;
+        try {
+            $hidden = $this->rows(ProviderRecommendation::SOURCE_AWS, $account->getID())[$key];
+            $linked = Resource::presentOne($resource)['asset'];
+        } finally {
+            $_SESSION['glpiactiveprofile'] = $profile;
+        }
+        $name = '#' . (int) $resource['items_id'];
+        $this->assertSame([$name, ''], [$hidden['asset']['name'], $hidden['asset']['url']]);
+        $this->assertSame([$name, ''], [$linked['name'], $linked['url']]);
+        $this->assertSame(['id' => $ticket, 'name' => '#' . $ticket, 'url' => ''], $hidden['ticket']);
     }
 }

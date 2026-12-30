@@ -471,20 +471,14 @@ class ProviderRecommendation extends RecordBase
                 $asset = [
                     'type' => $item::getTypeName(1),
                     'icon' => $item::getIcon(),
-                    'name' => $item->getName(),
-                    'url'  => $item->canViewItem() ? $item->getLinkURL() : '',
-                ];
+                ] + LinkedItem::present($item);
             }
         }
         $ticket = null;
         if ((int) $row['tickets_id'] > 0) {
             $item = new Ticket();
             if ($item->getFromDB((int) $row['tickets_id'])) {
-                $ticket = [
-                    'id'   => (int) $row['tickets_id'],
-                    'name' => (string) $item->fields['name'],
-                    'url'  => $item->canViewItem() ? Ticket::getFormURLWithID((int) $row['tickets_id']) : '',
-                ];
+                $ticket = ['id' => (int) $row['tickets_id']] + LinkedItem::present($item);
             }
         }
         $resourceId = (int) $row['plugin_finops_resources_id'];

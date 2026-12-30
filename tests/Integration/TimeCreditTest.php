@@ -368,4 +368,27 @@ final class TimeCreditTest extends TestCase
         $this->assertStringContainsString("'=HYPERLINK", $csv);
         $this->assertStringContainsString('1,50', $csv);
     }
+
+    public function testLinkedItemsFollowTheirReadRight(): void
+    {
+        $row = $this->row($this->credit(['users_id' => Session::getLoginUserID()]));
+        $contract = new Contract();
+        $this->assertTrue($contract->getFromDB($this->contract));
+        $shown = TimeCredit::present($row, '2027-02-01');
+        $this->assertSame(
+            ['name' => $contract->fields['name'], 'url' => $contract->getLinkURL()],
+            $shown['contract']
+        );
+        $this->assertNotSame('', $shown['manager']['url']);
+
+        $profile = $_SESSION['glpiactiveprofile'];
+        $_SESSION['glpiactiveprofile'] = ['contract' => 0, 'user' => 0] + $profile;
+        try {
+            $hidden = TimeCredit::present($row, '2027-02-01');
+        } finally {
+            $_SESSION['glpiactiveprofile'] = $profile;
+        }
+        $this->assertSame(['name' => '#' . $this->contract, 'url' => ''], $hidden['contract']);
+        $this->assertSame('', $hidden['manager']['url']);
+    }
 }

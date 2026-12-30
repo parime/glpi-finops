@@ -442,4 +442,34 @@ final class CostBudgetTest extends TestCase
         );
         $this->assertTrue($ticket->getFromDB($fromAlert['id']));
     }
+
+    public function testLinkedItemsFollowTheirReadRight(): void
+    {
+        $this->coreBudget = (int) (new Budget())->add(['name' => 'Enveloppe liée test',
+            'entities_id' => $this->parent, 'value' => 5000]);
+        $id = $this->budget(['amount' => 100, 'budgets_id' => $this->coreBudget,
+            'users_id' => Session::getLoginUserID()]);
+        $budget = new CostBudget();
+        $this->assertTrue($budget->getFromDB($id));
+        $this->tickets[] = $ticket = BudgetTicket::propose($budget, 0, self::TODAY)['id'];
+        $this->assertGreaterThan(0, $ticket);
+
+        $shown = CostBudget::present($budget->fields, self::TODAY);
+        $this->assertSame('Enveloppe liée test', $shown['core_budget']['name']);
+        $this->assertNotSame('', $shown['core_budget']['url']);
+        $this->assertNotSame('', $shown['owner']['url']);
+        $this->assertSame(Ticket::getFormURLWithID($ticket), BudgetTicket::forBudget($id)[0]['url']);
+
+        $profile = $_SESSION['glpiactiveprofile'];
+        $_SESSION['glpiactiveprofile'] = ['budget' => 0, 'user' => 0, 'ticket' => 0] + $profile;
+        try {
+            $hidden = CostBudget::present($budget->fields, self::TODAY);
+            $linked = BudgetTicket::forBudget($id);
+        } finally {
+            $_SESSION['glpiactiveprofile'] = $profile;
+        }
+        $this->assertSame(['name' => '#' . $this->coreBudget, 'url' => ''], $hidden['core_budget']);
+        $this->assertSame('', $hidden['owner']['url']);
+        $this->assertSame(['#' . $ticket, ''], [$linked[0]['name'], $linked[0]['url']]);
+    }
 }
