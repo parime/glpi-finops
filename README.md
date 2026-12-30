@@ -28,6 +28,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
   économie mensuelle estimée et ticket de revue ; aucun nom enregistré, rien d'ajouté aux totaux.
 - **Contrats et licences de GLPI** à côté des coûts importés, répartis dans le temps : désactivé par
   défaut, compté sur décision pour ne jamais additionner deux fois la même facture.
+- **Dépendance aux fournisseurs** : part de chacun dans la dépense, fournisseurs de GLPI reliés et, avec
+  GRC Manager, criticité, risques et coût des processus métier.
 - **Coûts par fournisseur et par mois**, une table par devise : le plugin n'additionne jamais deux
   devises.
 
@@ -104,6 +106,7 @@ données du plugin » du tutoriel (`docs/tutorial/fr/0110-backup-restore.md`).
 
 ## Documentation
 
+- [API de lecture des coûts](docs/cost-api.md) pour les autres plugins.
 - [CHANGELOG.md](CHANGELOG.md) : évolutions par version.
 - [CONTRIBUTING.md](CONTRIBUTING.md) : contribuer, et ajouter une fonctionnalité sans conflit.
 - [SECURITY.md](SECURITY.md) : signaler une vulnérabilité.

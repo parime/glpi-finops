@@ -87,6 +87,7 @@ final class Backup
         NativeCostTables::DECISIONS,
         NativeCostTables::FROZEN,
         OvhTables::ACCOUNTS,
+        ProviderSupplierTables::LINKS,
         RecommendationTables::RECOMMENDATIONS,
         SangforTables::ACCOUNTS,
         SangforTables::VMS,

@@ -45,6 +45,8 @@ TemplateRenderer::getInstance()->display('@finops/overview.html.twig', [
     // Contrats et licences de GLPI (issue #15) : à côté des coûts importés, s'ils sont activés.
     'native_url'    => Menu::url(Menu::TAB_NATIVE),
     'native_tables' => NativeCost::types() === [] ? [] : NativeCostMonths::tables(NativeCost::items(date('Y-m-d'))),
+    // Dépendance aux fournisseurs (issue #14).
+    'dependency_url' => Menu::url(Menu::TAB_DEPENDENCY),
     // Vues enregistrées (issue #169).
     'views_url' => Menu::url(Menu::TAB_VIEWS),
     // Coûts du support et relevé du temps passé (issue #166).

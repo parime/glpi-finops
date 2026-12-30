@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 16:46+0000\n"
+"POT-Creation-Date: 2026-12-30 16:54+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -241,6 +241,14 @@ msgstr ""
 
 #: front/costview.php:82
 msgid "Recipient removed."
+msgstr ""
+
+#: front/dependency.php:38
+msgid "Suppliers updated."
+msgstr ""
+
+#: front/dependency.php:39
+msgid "Nothing saved: choose a provider and a GLPI supplier of your entities."
 msgstr ""
 
 #: front/import.php:53
@@ -813,9 +821,9 @@ msgstr ""
 #: src/NotificationTargetCostView.php:159 src/SupportCost.php:551
 #: src/SupportStatement.php:629 src/TimeCredit.php:586
 #: templates/_native_months.html.twig templates/allocation.html.twig
-#: templates/costviews.html.twig templates/opencost_costs.html.twig
-#: templates/overview.html.twig templates/supportcost.html.twig
-#: templates/supporttime.html.twig
+#: templates/costviews.html.twig templates/dependency.html.twig
+#: templates/opencost_costs.html.twig templates/overview.html.twig
+#: templates/supportcost.html.twig templates/supporttime.html.twig
 msgid "Total"
 msgstr ""
 
@@ -1221,9 +1229,10 @@ msgstr ""
 #: src/ChargebackRule.php:79 src/ChargebackRule.php:108 src/CostBudget.php:92
 #: src/CostView.php:135 src/NotificationTargetCostAnomaly.php:75
 #: src/VirtualTag.php:100 templates/_ai_accounts.html.twig
-#: templates/costviews.html.twig templates/import.html.twig
-#: templates/recommendations.html.twig templates/resource_tab.html.twig
-#: templates/resources.html.twig templates/ticket_recommendation.html.twig
+#: templates/costviews.html.twig templates/dependency.html.twig
+#: templates/import.html.twig templates/recommendations.html.twig
+#: templates/resource_tab.html.twig templates/resources.html.twig
+#: templates/ticket_recommendation.html.twig
 #: templates/ticket_underused.html.twig
 #: templates/underused_ticket_tab.html.twig
 msgid "Provider"
@@ -1609,7 +1618,7 @@ msgstr ""
 msgid "Not sent: no email address, or notification turned off"
 msgstr ""
 
-#: src/DashboardCards.php:67 src/Menu.php:74
+#: src/DashboardCards.php:67 src/Menu.php:76
 msgid "FinOps"
 msgstr ""
 
@@ -1949,23 +1958,23 @@ msgstr[1] ""
 msgid "Reads the Microsoft 365 licenses of the tenants marked for it"
 msgstr ""
 
-#: src/Menu.php:141 templates/forecast.html.twig
+#: src/Menu.php:143 templates/forecast.html.twig
 msgid "Costs"
 msgstr ""
 
-#: src/Menu.php:157
+#: src/Menu.php:159
 msgid "Anomalies"
 msgstr ""
 
-#: src/Menu.php:163 src/SetupWizard.php:148
+#: src/Menu.php:165 src/SetupWizard.php:148
 msgid "Allocation"
 msgstr ""
 
-#: src/Menu.php:169
+#: src/Menu.php:171
 msgid "Optimization"
 msgstr ""
 
-#: src/Menu.php:176
+#: src/Menu.php:178
 msgid "Import"
 msgstr ""
 
@@ -5611,9 +5620,9 @@ msgid ""
 "import or a new threshold updates them."
 msgstr ""
 
-#: templates/anomalies.html.twig templates/nativecosts.html.twig
-#: templates/optimization.html.twig templates/recommendations.html.twig
-#: templates/timecredits.html.twig
+#: templates/anomalies.html.twig templates/dependency.html.twig
+#: templates/nativecosts.html.twig templates/optimization.html.twig
+#: templates/recommendations.html.twig templates/timecredits.html.twig
 msgid "Filter"
 msgstr ""
 
@@ -6408,6 +6417,150 @@ msgstr ""
 msgid "Used this month"
 msgstr ""
 
+#: templates/dependency.html.twig
+#, php-format
+msgid "%1$d open risk, highest level: %2$s"
+msgid_plural "%1$d open risks, highest level: %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/dependency.html.twig
+#, php-format
+msgid "%d account"
+msgid_plural "%d accounts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/dependency.html.twig
+msgid "Assets with a cost"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Business process"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Business processes"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Complete months"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid ""
+"Cost of the assets linked to the process in GRC Manager and to a resource in "
+"FinOps. An asset shared by several processes counts in each of them: do not "
+"add these lines up. A linked GLPI supplier gives a provider, not a cost."
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Cost of the business processes of GRC Manager"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Cost of the period"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Credits exceed the costs"
+msgstr ""
+
+#: templates/dependency.html.twig
+#, php-format
+msgid "Criticality: %s"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "GLPI supplier"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "GLPI suppliers"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid ""
+"GRC Manager is not active on this GLPI: the shares are complete, only the "
+"supplier criticality, the supplier risks and the business processes are "
+"missing."
+msgstr ""
+
+#: templates/dependency.html.twig templates/opencost_costs.html.twig
+#: templates/resources.html.twig templates/sangfor_inventory.html.twig
+msgid "Link"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Link a provider to a GLPI supplier"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid ""
+"Link each provider to its supplier in GLPI, then look at the providers with "
+"the largest share: what would you do without them?"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "No business process to show in GRC Manager."
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "No imported cost for these months in your entities."
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "No linked supplier"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "None known"
+msgstr ""
+
+#: templates/dependency.html.twig templates/import.html.twig
+msgid "Providers"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Recovery time objective"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Remove this link"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Share"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Share of each provider"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid ""
+"Suppliers of your entities. The link is visible to everyone who can read the "
+"supplier."
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid ""
+"The business processes are not shown: your profile cannot read them in GRC "
+"Manager, or its version is too old."
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid ""
+"The supplier criticality and risks are not shown: your profile cannot read "
+"them in GRC Manager, or its version is too old."
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid ""
+"This page shows how much of your spending depends on each provider, and "
+"which business processes rely on it."
+msgstr ""
+
 #: templates/forecast.html.twig
 #, php-format
 msgid "%s is complete: no projection needed"
@@ -6700,10 +6853,6 @@ msgstr ""
 
 #: templates/import.html.twig
 msgid "Preview before import"
-msgstr ""
-
-#: templates/import.html.twig
-msgid "Providers"
 msgstr ""
 
 #: templates/import.html.twig
@@ -7147,11 +7296,6 @@ msgstr ""
 msgid "Idle capacity: %1$s (%2$s %%)"
 msgstr ""
 
-#: templates/opencost_costs.html.twig templates/resources.html.twig
-#: templates/sangfor_inventory.html.twig
-msgid "Link"
-msgstr ""
-
 #: templates/opencost_costs.html.twig
 #, php-format
 msgid "Link all the proposals (%d)"
@@ -7465,6 +7609,10 @@ msgstr ""
 
 #: templates/overview.html.twig
 msgid "Last import"
+msgstr ""
+
+#: templates/overview.html.twig
+msgid "Provider dependency"
 msgstr ""
 
 #: templates/overview.html.twig templates/resources.html.twig

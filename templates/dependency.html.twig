@@ -1,0 +1,205 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Dépendance aux fournisseurs (issue #14), Gestion > FinOps > Coûts : part de chaque fournisseur, un
+   tableau par monnaie, fournisseurs de GLPI reliés, puis processus métier de GRC Manager s'il est actif. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+{# Niveau de GRC Manager : low, medium, high ou critical. #}
+{% macro level(value, label, icon) %}
+   <span class="badge {{ {critical: 'bg-danger-subtle text-danger-emphasis', high: 'bg-warning-subtle text-warning-emphasis', medium: 'bg-info-subtle text-info-emphasis', low: 'bg-success-subtle text-success-emphasis'}[value]|default('bg-secondary-subtle text-secondary-emphasis') }}"><i class="ti {{ icon }} me-1" aria-hidden="true"></i>{{ label }}</span>
+{% endmacro %}
+
+{# Nom avec son lien, s'il en a un. #}
+{% macro named(item) %}{% if item.url %}<a href="{{ item.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}{% endmacro %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'dependency',
+      purpose: __('This page shows how much of your spending depends on each provider, and which business processes rely on it.', 'finops'),
+      expected: __('Link each provider to its supplier in GLPI, then look at the providers with the largest share: what would you do without them?', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   {% if not grc_active %}
+      <div class="alert alert-info" style="max-width: 1100px;"><i class="ti ti-info-circle me-1"></i>{{ __('GRC Manager is not active on this GLPI: the shares are complete, only the supplier criticality, the supplier risks and the business processes are missing.', 'finops') }}</div>
+   {% elseif not grc_suppliers or not grc_processes %}
+      <div class="alert alert-info" style="max-width: 1100px;"><i class="ti ti-lock me-1"></i>
+         {% if not grc_suppliers %}{{ __('The supplier criticality and risks are not shown: your profile cannot read them in GRC Manager, or its version is too old.', 'finops') }}{% endif %}
+         {% if not grc_processes %}{{ __('The business processes are not shown: your profile cannot read them in GRC Manager, or its version is too old.', 'finops') }}{% endif %}
+      </div>
+   {% endif %}
+
+   <form method="get" action="{{ page_url }}" class="row g-2 align-items-end mb-3">
+      <div class="col-auto">
+         <label class="form-label" for="finops-dependency-months">{{ __('Complete months', 'finops') }}</label>
+         <select class="form-select" id="finops-dependency-months" name="months">
+            {% for value in periods %}<option value="{{ value }}"{{ value == months ? ' selected' }}>{{ value }}</option>{% endfor %}
+         </select>
+      </div>
+      <div class="col-auto">
+         <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Filter', 'finops') }}</button>
+      </div>
+      <div class="col-auto text-muted pb-2"><i class="ti ti-calendar me-1" aria-hidden="true"></i><bdi>{{ from }}</bdi> <i class="ti ti-arrow-right" aria-hidden="true"></i> <bdi>{{ to }}</bdi></div>
+   </form>
+
+   {% for table in tables %}
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title">
+               <i class="ti ti-affiliate me-2"></i>{{ __('Share of each provider', 'finops') }}
+               <span class="badge bg-info-subtle text-info-emphasis ms-2"><i class="ti ti-currency me-1"></i>{{ table.currency }}</span>
+            </h3>
+         </div>
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th scope="col">{{ __('Provider', 'finops') }}</th>
+                     <th scope="col">{{ __('Share', 'finops') }}</th>
+                     <th scope="col" class="text-end">{{ __('Cost of the period', 'finops') }}</th>
+                     <th scope="col" class="text-end text-nowrap">{{ to }}</th>
+                     <th scope="col">{{ __('GLPI suppliers', 'finops') }}</th>
+                     {% if grc_processes %}<th scope="col">{{ __('Business processes', 'finops') }}</th>{% endif %}
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in table.providers %}
+                     <tr>
+                        <td>
+                           <i class="ti ti-cloud me-1 text-muted" aria-hidden="true"></i><strong>{{ row.provider ?: '-' }}</strong>
+                           <div class="small text-muted">{{ _n('%d account', '%d accounts', row.accounts, 'finops')|format(row.accounts) }}</div>
+                        </td>
+                        <td style="min-width: 160px;">
+                           {% if row.share is null %}
+                              <span class="text-muted">{{ __('Credits exceed the costs', 'finops') }}</span>
+                           {% else %}
+                              <div class="progress" style="height: 8px;" role="progressbar" aria-valuenow="{{ row.share|round }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ __('Share', 'finops') }}">
+                                 <div class="progress-bar" style="width: {{ row.share|round }}%"></div>
+                              </div>
+                              <div class="small mt-1">{{ row.share|number_format(1, '.', ' ') }} %</div>
+                           {% endif %}
+                        </td>
+                        <td class="text-end text-nowrap">{{ row.total|number_format(2, '.', ' ') }}</td>
+                        <td class="text-end text-nowrap">{{ row.last|number_format(2, '.', ' ') }}</td>
+                        <td>
+                           {% for supplier in suppliers[row.provider]|default([]) %}
+                              {% set info = supplier_info[supplier.id]|default(null) %}
+                              <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
+                                 <span><i class="ti ti-building me-1 text-muted" aria-hidden="true"></i>{{ _self.named(supplier) }}</span>
+                                 {% if info and info.tier %}{{ _self.level(info.tier_level, __('Criticality: %s', 'finops')|format(info.tier), 'ti-stairs-up') }}{% endif %}
+                                 {% if info and info.risks > 0 %}{{ _self.level(info.risk_level, _n('%1$d open risk, highest level: %2$s', '%1$d open risks, highest level: %2$s', info.risks, 'finops')|format(info.risks, info.risk), 'ti-alert-triangle') }}{% endif %}
+                                 {% if can_link and supplier.can_edit %}
+                                    <form method="post" action="{{ page_url }}?months={{ months }}" class="d-inline">
+                                       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                                       <input type="hidden" name="provider" value="{{ row.provider }}" />
+                                       <input type="hidden" name="suppliers_id" value="{{ supplier.id }}" />
+                                       <button type="submit" name="unlink" value="1" class="btn btn-sm btn-ghost-secondary" title="{{ __('Remove this link', 'finops') }}" aria-label="{{ __('Remove this link', 'finops') }}"><i class="ti ti-unlink"></i></button>
+                                    </form>
+                                 {% endif %}
+                              </div>
+                           {% else %}
+                              <span class="text-muted">{{ __('No linked supplier', 'finops') }}</span>
+                           {% endfor %}
+                        </td>
+                        {% if grc_processes %}
+                           <td>
+                              {% for process in provider_processes[row.provider]|default([]) %}
+                                 <div><i class="ti ti-building-factory-2 me-1 text-muted" aria-hidden="true"></i>{{ _self.named(process) }}</div>
+                              {% else %}
+                                 <span class="text-muted">-</span>
+                              {% endfor %}
+                           </td>
+                        {% endif %}
+                     </tr>
+                  {% endfor %}
+               </tbody>
+               <tfoot>
+                  <tr class="fw-bold">
+                     <td colspan="2">{{ __('Total', 'finops') }}</td>
+                     <td class="text-end text-nowrap">{{ table.total|number_format(2, '.', ' ') }} {{ table.currency }}</td>
+                     <td colspan="{{ grc_processes ? 3 : 2 }}"></td>
+                  </tr>
+               </tfoot>
+            </table>
+         </div>
+      </div>
+   {% else %}
+      <div class="alert alert-info" style="max-width: 1100px;"><i class="ti ti-info-circle me-1"></i>{{ __('No imported cost for these months in your entities.', 'finops') }}</div>
+   {% endfor %}
+
+   {% if can_link and providers is not empty %}
+      <div class="card mb-3" style="max-width: 1100px;">
+         <div class="card-header"><h3 class="card-title"><i class="ti ti-link me-2"></i>{{ __('Link a provider to a GLPI supplier', 'finops') }}</h3></div>
+         <form method="post" action="{{ page_url }}?months={{ months }}" class="card-body">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+            <div class="row">
+               {{ fields.dropdownArrayField('provider', providers|first, providers, __('Provider', 'finops')) }}
+               {{ fields.dropdownField('Supplier', 'suppliers_id', 0, __('GLPI supplier', 'finops'), {
+                  'condition': {'glpi_suppliers.entities_id': entities},
+                  'add_field_html': '<div class="form-hint">' ~ __('Suppliers of your entities. The link is visible to everyone who can read the supplier.', 'finops')|e ~ '</div>',
+               }) }}
+            </div>
+            <button type="submit" name="link" value="1" class="btn btn-primary"><i class="ti ti-link me-1"></i>{{ __('Link', 'finops') }}</button>
+         </form>
+      </div>
+   {% endif %}
+
+   {% if grc_processes %}
+      <div class="card mb-3">
+         <div class="card-header"><h3 class="card-title"><i class="ti ti-building-factory-2 me-2"></i>{{ __('Cost of the business processes of GRC Manager', 'finops') }}</h3></div>
+         {% if processes is empty %}
+            <div class="card-body text-muted">{{ __('No business process to show in GRC Manager.', 'finops') }}</div>
+         {% else %}
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ __('Business process', 'finops') }}</th>
+                        <th scope="col">{{ __('Recovery time objective', 'finops') }}</th>
+                        <th scope="col">{{ __('Providers', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Assets with a cost', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Cost of the period', 'finops') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for process in processes %}
+                        <tr>
+                           <td>{{ _self.named(process) }}</td>
+                           <td>{{ process.rto ?: '-' }}</td>
+                           <td>
+                              {% for provider in process.providers %}
+                                 <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-cloud me-1" aria-hidden="true"></i>{{ provider }}</span>
+                              {% else %}
+                                 <span class="text-muted">{{ __('None known', 'finops') }}</span>
+                              {% endfor %}
+                           </td>
+                           <td class="text-end">{{ process.assets }}</td>
+                           <td class="text-end text-nowrap">
+                              {% for currency, cost in process.costs %}<div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>{% else %}-{% endfor %}
+                           </td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+            <div class="card-footer small text-muted">
+               <i class="ti ti-info-circle me-1"></i>{{ __('Cost of the assets linked to the process in GRC Manager and to a resource in FinOps. An asset shared by several processes counts in each of them: do not add these lines up. A linked GLPI supplier gives a provider, not a cost.', 'finops') }}
+            </div>
+         {% endif %}
+      </div>
+   {% endif %}
+</div>
