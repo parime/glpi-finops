@@ -89,20 +89,34 @@ final class PriceGrid
      */
     public function monthlyCost(array $vm): ?float
     {
-        $parts = [[$vm['disk_mb'] / 1024, $this->diskGb]];
-        if ($vm['power'] !== 'off') {
-            $parts[] = [$vm['vcpu'], $this->vcpu];
-            $parts[] = [$vm['memory_mb'] / 1024, $this->ramGb];
-        }
-        $cost = 0.0;
-        foreach ($parts as [$quantity, $price]) {
+        $parts = $this->monthlyParts($vm);
+
+        return $parts === null ? null : round(min(array_sum($parts), self::MAX_COST), 6);
+    }
+
+    /**
+     * Détail du même coût, par nature. Null si un prix nécessaire manque.
+     *
+     * @param array{power: string, vcpu: int, memory_mb: int, disk_mb: int, ...} $vm
+     * @return array{cpu: float, memory: float, disk: float}|null
+     */
+    public function monthlyParts(array $vm): ?array
+    {
+        $isOn = $vm['power'] !== 'off';
+        $quantities = [
+            'cpu'    => [$isOn ? $vm['vcpu'] : 0, $this->vcpu],
+            'memory' => [$isOn ? $vm['memory_mb'] / 1024 : 0, $this->ramGb],
+            'disk'   => [$vm['disk_mb'] / 1024, $this->diskGb],
+        ];
+        $parts = ['cpu' => 0.0, 'memory' => 0.0, 'disk' => 0.0];
+        foreach ($quantities as $nature => [$quantity, $price]) {
             if ($quantity > 0 && $price === null) {
                 return null;
             }
-            $cost += $quantity * (float) $price;
+            $parts[$nature] = $quantity * (float) $price;
         }
 
-        return round(min($cost, self::MAX_COST), 6);
+        return $parts;
     }
 
     /**

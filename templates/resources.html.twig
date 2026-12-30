@@ -192,6 +192,7 @@
                   {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Not linked', 'finops')} %}
                {% endif %}
             </p>
+            {% include '@finops/_containers_link.html.twig' with {containers_url: containers_url|default('')} only %}
             {% if not selected.asset and (selected.proposal or selected.ambiguous) %}
                <div class="alert alert-info mb-3">
                   {{ tag_ui.proposal(selected) }}

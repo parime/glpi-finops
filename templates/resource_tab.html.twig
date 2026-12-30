@@ -114,4 +114,5 @@
          </div>
       {% endif %}
    {% endif %}
+   {% include '@finops/_containers_link.html.twig' with {containers_url: containers_url|default('')} only %}
 </div>

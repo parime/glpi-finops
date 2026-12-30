@@ -190,7 +190,8 @@ final class InstallCycleTest extends TestCase
             $this->assertSame([], \Config::getConfigurationValues('plugin:finops', array_keys(Config::DEFAULTS)));
         } finally {
             (new Installer())->install(self::migration());
-            Config::save($settings);
+            // Tous les réglages : Config::save() n'écrit pas ceux des autres onglets (native_currency...).
+            \Config::setConfigurationValues('plugin:finops', $settings);
         }
 
         foreach ($tables as $table) {

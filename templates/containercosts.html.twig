@@ -1,0 +1,347 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Coût des services conteneurisés (issue #13), sous-page de Gestion > FinOps > Coûts : coût des hôtes d'un mois,
+   part de chaque service, surdimensionnement, hôtes, puis environnements. Une table par devise. #}
+{% macro cores(value) %}
+   {%- if value is null %}-{% else -%}
+      {{ __('%s core(s)', 'finops')|format((value / 1000000)|number_format(2, '.', ' ')) }}
+   {%- endif -%}
+{% endmacro %}
+
+{% macro memory(value) %}
+   {%- if value is null %}-{% else -%}
+      {{ __('%s GiB', 'finops')|format((value / 1073741824)|number_format(2, '.', ' ')) }}
+   {%- endif -%}
+{% endmacro %}
+
+{% macro link(item) %}
+   {%- if item.url %}<a href="{{ item.url }}" class="text-decoration-underline">{{ item.name }}</a>
+   {%- else %}{{ item.name }}{% endif -%}
+{% endmacro %}
+
+{% macro service(row) %}
+   <td class="text-break">
+      {{ _self.link(row) }}
+      {% if row.stack %}<div class="small text-muted">{{ row.stack }}</div>{% endif %}
+   </td>
+   <td class="text-break">{% if row.application %}{{ _self.link(row.application) }}{% else %}-{% endif %}</td>
+   <td class="text-end">{{ row.instances }}</td>
+   <td class="text-nowrap">
+      <div>{{ _self.cores(row.cpu) }}</div>
+      <div>{{ _self.memory(row.memory) }}</div>
+   </td>
+{% endmacro %}
+
+{% macro notes(row, reasons) %}
+   {% for code in row.reasons|keys %}
+      <div>{% include '@finops/_badge.html.twig' with {kind: reasons[code].kind, label: reasons[code].label} only %}</div>
+   {% endfor %}
+{% endmacro %}
+
+{% macro head() %}
+   <th scope="col">{{ __('Service', 'finops') }}</th>
+   <th scope="col">{{ __('Application', 'finops') }}</th>
+   <th scope="col" class="text-end">{{ __('Instances', 'finops') }}</th>
+   <th scope="col">{{ __('Reserved per instance', 'finops') }}</th>
+{% endmacro %}
+
+{% macro limit(max_rows, count) %}
+   {% if count > max_rows %}
+      <div class="card-footer small text-muted">
+         {{ __('Only the first %1$d of %2$d services are listed; the total includes them all. Search by name to find another one.', 'finops')|format(max_rows, count) }}
+      </div>
+   {% endif %}
+{% endmacro %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'containercost',
+      purpose: __('This page shows what each containerized service costs, from the cost of the hosts that run it, and what it reserves without using it.', 'finops'),
+      expected: __('Look at the most expensive and the oversized services, then link the hosts that have no cost yet.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   {% if state != 'ready' %}
+      <div class="alert alert-info d-block" style="max-width: 1100px;">
+         <i class="ti ti-info-circle me-1" aria-hidden="true"></i>
+         {% if state == 'inactive' %}
+            {{ __('This page needs the Docker Inventory plugin, installed and active: it lists the services and their hosts.', 'finops') }}
+         {% elseif state == 'too_old' %}
+            {{ __('Update the Docker Inventory plugin to version %s or later: the installed one does not record the reservations of the services.', 'finops')|format(min_version) }}
+         {% else %}
+            {{ __('Your profile cannot read the services of the Docker Inventory plugin.', 'finops') }}
+         {% endif %}
+      </div>
+   {% else %}
+      <form method="get" action="{{ page_url }}" class="row g-2 align-items-end mb-3">
+         {% if host > 0 %}<input type="hidden" name="host" value="{{ host }}" />{% endif %}
+         <div class="col-auto">
+            <label class="form-label" for="finops-container-month">{{ __('Month', 'finops') }}</label>
+            <select class="form-select" id="finops-container-month" name="month">
+               {% for value in months %}
+                  <option value="{{ value }}"{{ value == month ? ' selected' }}>{{ value }}</option>
+               {% endfor %}
+            </select>
+         </div>
+         <div class="col-auto">
+            <label class="form-label" for="finops-container-search">{{ __('Name') }}</label>
+            <input class="form-control" id="finops-container-search" type="search" name="search"
+               maxlength="100" value="{{ search }}" />
+         </div>
+         <div class="col-auto">
+            <button type="submit" class="btn btn-primary">
+               <i class="ti ti-filter me-1" aria-hidden="true"></i>{{ __('Filter', 'finops') }}
+            </button>
+         </div>
+         {% if host > 0 %}
+            <div class="col-auto">
+               <a href="{{ page_url }}?month={{ month }}" class="btn btn-outline-secondary">
+                  <i class="ti ti-filter-off me-1" aria-hidden="true"></i>{{ __('Show all hosts', 'finops') }}
+               </a>
+            </div>
+         {% endif %}
+      </form>
+
+      {% include '@finops/_container_rules.html.twig' only %}
+
+      {% if hidden_services > 0 %}
+         <div class="alert alert-warning d-block" style="max-width: 1100px;" role="status">
+            <i class="ti ti-lock me-1" aria-hidden="true"></i>
+            {{ _n('%d service cannot be read with your rights and active entities: its share is left in what is not divided.', '%d services cannot be read with your rights and active entities: their share is left in what is not divided.', hidden_services, 'finops')|format(hidden_services) }}
+         </div>
+      {% endif %}
+
+      {% for total in totals %}
+         <div class="row row-cards mb-3">
+            {% for card in [
+               {value: total.total, icon: 'ti-server-2', color: 'blue', label: __('Cost of the container hosts', 'finops')},
+               {value: total.services, icon: 'ti-box', color: 'blue', label: __('Divided between the services', 'finops')},
+               {value: total.oversized, icon: 'ti-arrows-minimize', color: total.oversized > 0 ? 'orange' : 'green', label: __('of which oversized', 'finops')},
+               {value: total.other, icon: 'ti-circle-dashed', color: 'secondary', label: __('Not divided: free, disk or unknown size', 'finops')},
+            ] %}
+               <div class="col-sm-6 col-lg-3">
+                  <div class="card card-sm"><div class="card-body d-flex align-items-center">
+                     <span class="bg-{{ card.color }}-lt avatar me-3"><i class="ti {{ card.icon }}" aria-hidden="true"></i></span>
+                     <div>
+                        <div class="fw-bold">{{ card.value|number_format(2, '.', ' ') }} {{ total.currency }}</div>
+                        <div class="text-muted small">{{ card.label }}</div>
+                     </div>
+                  </div></div>
+               </div>
+            {% endfor %}
+         </div>
+      {% endfor %}
+
+      {% for table in tables %}
+         <div class="card mb-3">
+            <div class="card-header">
+               <h3 class="card-title">
+                  <i class="ti ti-box me-2" aria-hidden="true"></i>{{ __('Containerized services', 'finops') }}
+                  <span class="badge bg-info-subtle text-info-emphasis ms-2">
+                     <i class="ti ti-currency me-1" aria-hidden="true"></i>{{ table.currency }}
+                  </span>
+               </h3>
+            </div>
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table">
+                  <thead>
+                     <tr>
+                        {{ _self.head() }}
+                        <th scope="col" class="text-end">{{ __('Cost', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('of which oversized', 'finops') }}</th>
+                        <th scope="col">{{ __('To know', 'finops') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for row in table.rows %}
+                        <tr>
+                           {{ _self.service(row) }}
+                           <td class="text-end text-nowrap fw-bold">{{ row.costs[table.currency]|number_format(2, '.', ' ') }}</td>
+                           <td class="text-end text-nowrap">
+                              {% if row.is_oversized %}
+                                 <span class="badge bg-warning-subtle text-warning-emphasis">
+                                    <i class="ti ti-arrows-minimize me-1" aria-hidden="true"></i>
+                                    {{- row.oversized[table.currency]|number_format(2, '.', ' ') -}}
+                                 </span>
+                              {% else %}-{% endif %}
+                           </td>
+                           <td>{{ _self.notes(row, reasons) }}</td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+                  <tfoot>
+                     <tr class="fw-bold">
+                        <td colspan="4">{{ __('Total', 'finops') }}</td>
+                        <td class="text-end text-nowrap">{{ table.total|number_format(2, '.', ' ') }} {{ table.currency }}</td>
+                        <td class="text-end text-nowrap">{{ table.oversized|number_format(2, '.', ' ') }} {{ table.currency }}</td>
+                        <td></td>
+                     </tr>
+                  </tfoot>
+               </table>
+            </div>
+            {{ _self.limit(max_rows, table.count) }}
+         </div>
+      {% endfor %}
+
+      {% if unknown is not empty %}
+         <div class="card mb-3">
+            <div class="card-header">
+               <h3 class="card-title">
+                  <i class="ti ti-help me-2" aria-hidden="true"></i>{{ __('Services without a known cost', 'finops') }}
+                  <span class="badge bg-warning-subtle text-warning-emphasis ms-2">{{ unknown_count }}</span>
+               </h3>
+            </div>
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table">
+                  <thead><tr>{{ _self.head() }}<th scope="col">{{ __('Reason', 'finops') }}</th></tr></thead>
+                  <tbody>
+                     {% for row in unknown %}
+                        <tr>{{ _self.service(row) }}<td>{{ _self.notes(row, reasons) }}</td></tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+            {{ _self.limit(max_rows, unknown_count) }}
+         </div>
+      {% elseif tables is empty %}
+         <div class="alert alert-info d-block" style="max-width: 1100px;">
+            <i class="ti ti-info-circle me-1" aria-hidden="true"></i>
+            {{ search ? __('No service matches this name.', 'finops') : __('The Docker inventory has no active service that you can see.', 'finops') }}
+         </div>
+      {% endif %}
+
+      {% if hosts is not empty or unlinked is not empty %}
+         <div class="card mb-3">
+            <div class="card-header">
+               <h3 class="card-title"><i class="ti ti-server-2 me-2" aria-hidden="true"></i>{{ __('Container hosts', 'finops') }}</h3>
+            </div>
+            {% if unlinked is not empty %}
+               <div class="card-body py-2">
+                  <i class="ti ti-unlink me-1 text-muted" aria-hidden="true"></i>
+                  {{ __('Hosts that the Docker inventory did not match with a GLPI computer, so without a cost: %s', 'finops')|format(unlinked|join(', ')) }}
+               </div>
+            {% endif %}
+            {% if hosts is not empty %}
+               <div class="table-responsive">
+                  <table class="table table-vcenter card-table">
+                     <thead>
+                        <tr>
+                           <th scope="col">{{ __('Host', 'finops') }}</th>
+                           <th scope="col">{{ __('Size', 'finops') }}</th>
+                           <th scope="col" class="text-end">{{ __('Services', 'finops') }}</th>
+                           <th scope="col" class="text-end">{{ __('Cost', 'finops') }}</th>
+                           <th scope="col" class="text-end">{{ __('Divided between the services', 'finops') }}</th>
+                           <th scope="col" class="text-end">{{ __('Not reserved', 'finops') }}</th>
+                           <th scope="col" class="text-end">{{ __('Disk', 'finops') }}</th>
+                           <th scope="col">{{ __('To know', 'finops') }}</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        {% for row in hosts %}
+                           <tr>
+                              <td class="text-break">{{ _self.link(row) }}</td>
+                              <td class="text-nowrap">
+                                 <div>{{ _self.cores(row.size.cpu ?? null) }}</div>
+                                 <div>{{ _self.memory(row.size.memory ?? null) }}</div>
+                              </td>
+                              <td class="text-end">{{ row.services }}</td>
+                              {% for column in ['total', 'services', 'free', 'disk'] %}
+                                 <td class="text-end text-nowrap{{ column == 'total' ? ' fw-bold' }}">
+                                    {% for currency, cost in row.costs %}
+                                       <div>{% if cost[column] is null %}-{% else %}{{ cost[column]|number_format(2, '.', ' ') }} {{ currency }}{% endif %}</div>
+                                    {% else %}-{% endfor %}
+                                 </td>
+                              {% endfor %}
+                              <td>
+                                 {% set notes = [] %}
+                                 {% if row.reason %}{% set notes = notes|merge([reasons[row.reason]]) %}{% endif %}
+                                 {% if row.over %}{% set notes = notes|merge([{kind: 'warning', label: __('Reservations above the size of the host', 'finops')}]) %}{% endif %}
+                                 {% if row.missing > 0 %}{% set notes = notes|merge([{kind: 'warning', label: _n('%d day without a cost', '%d days without a cost', row.missing, 'finops')|format(row.missing)}]) %}{% endif %}
+                                 {% if row.partial %}{% set notes = notes|merge([{kind: 'neutral', label: __('Partial for you', 'finops')}]) %}{% endif %}
+                                 {% if row.hidden > 0 %}{% set notes = notes|merge([{kind: 'neutral', label: _n('%d service you cannot see', '%d services you cannot see', row.hidden, 'finops')|format(row.hidden)}]) %}{% endif %}
+                                 {% if row.duplicates > 0 %}{% set notes = notes|merge([{kind: 'neutral', label: __('Read by several connections: divided once', 'finops')}]) %}{% endif %}
+                                 {% if row.opencost %}{% set notes = notes|merge([{kind: 'neutral', label: __('Also divided by OpenCost: same cost, do not add', 'finops')}]) %}{% endif %}
+                                 {% for note in notes %}
+                                    <div>{% include '@finops/_badge.html.twig' with note only %}</div>
+                                 {% endfor %}
+                              </td>
+                           </tr>
+                        {% endfor %}
+                     </tbody>
+                  </table>
+               </div>
+            {% endif %}
+            <div class="card-footer small text-muted">
+               {{ __('To give a cost to a host, link its billed resource to its computer. Its size is the billed one, or the processors and memory of the computer in GLPI.', 'finops') }}
+               <a href="{{ resources_url }}?unlinked=1" class="text-decoration-underline">{{ __('Resources not linked to an asset', 'finops') }}</a>
+            </div>
+         </div>
+      {% endif %}
+
+      {% if environments is not empty %}
+         <div class="card mb-3">
+            <div class="card-header">
+               <h3 class="card-title">
+                  <i class="ti ti-git-compare me-2" aria-hidden="true"></i>{{ __('Same application in several environments', 'finops') }}
+               </h3>
+            </div>
+            <div class="card-body py-2 text-muted">
+               {{ __('A test environment that reserves more than production is a cost risk. Production is the environment named Production, prod or prd in the Docker inventory.', 'finops') }}
+            </div>
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ __('Application', 'finops') }}</th>
+                        <th scope="col">{{ __('Environment', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Instances', 'finops') }}</th>
+                        <th scope="col">{{ __('Reserved in total', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Cost', 'finops') }}</th>
+                        <th scope="col">{{ __('To know', 'finops') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for group in environments %}
+                        {% for row in group.environments %}
+                           <tr>
+                              {% if loop.first %}<th scope="rowgroup" rowspan="{{ group.environments|length }}" class="text-break">{{ group.name }}</th>{% endif %}
+                              <td>{{ row.name }}</td>
+                              <td class="text-end">{{ row.instances }}</td>
+                              <td class="text-nowrap">
+                                 <div>{{ _self.cores(row.cpu) }}</div>
+                                 <div>{{ _self.memory(row.memory) }}</div>
+                              </td>
+                              <td class="text-end text-nowrap">
+                                 {% for currency, cost in row.costs %}
+                                    <div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>
+                                 {% else %}-{% endfor %}
+                              </td>
+                              <td>
+                                 {% if row.is_larger %}
+                                    {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Reserves more than production', 'finops')} only %}
+                                 {% endif %}
+                              </td>
+                           </tr>
+                        {% endfor %}
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         </div>
+      {% endif %}
+   {% endif %}
+</div>
