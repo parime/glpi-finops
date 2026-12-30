@@ -8,6 +8,56 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-30
+
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
+
+### Added
+
+- **Coûts de ticket écrits à partir des forfaits de temps** (issue #156), désactivés par défaut
+  (onglet **Support** de la configuration du plugin). Un bouton de la fiche du forfait écrit le temps décompté
+  dans l'onglet **Coûts** des tickets : un coût par mois et par tarif, mis à jour sans doublon à chaque
+  nouvelle écriture, et retirable. Un coût saisi ou modifié à la main n'est jamais touché, et un ticket qui
+  porte déjà un tel coût avec une durée est laissé tel quel. La répartition ne compte pas ces coûts une
+  seconde fois quand le contrat du forfait est déjà compté.
+- **Frais forfaitaires** (issue #156) : déplacement, mise en route ou autre montant daté, saisi dans
+  **Coûts > Temps passé par client**. Ils s'ajoutent au montant à facturer, au relevé PDF avec montants et
+  à l'export comptable du relevé, et ne changent plus une fois le mois clos.
+- **Tickets hors contrat** (issue #156), dans **Coûts > Coûts du support** : les tickets dont le temps n'est
+  couvert par aucun forfait, avec la raison, les heures et les forfaits qui pourraient convenir. Export CSV.
+
+- **Tarifs d'un forfait de temps par catégorie de tâche** (issue #156), dans la fiche du forfait
+  (**Gestion > FinOps > Budgets > Forfaits de temps**), chacun à partir d'une date : une tâche garde le
+  tarif en vigueur le jour où elle a été faite, une sous-catégorie sans tarif suit sa catégorie parente,
+  et le taux horaire du forfait s'applique aux autres. La valeur consommée est détaillée par tarif, avec
+  la règle d'arrondi à l'écran.
+- **Relevé du temps passé en PDF** (issue #156), à remettre au client depuis **Coûts > Temps passé par
+  client** : une partie par entité, avec le solde de ses forfaits à la fin du mois et ses tâches, sans nom
+  de technicien ; tarifs et montants seulement dans la variante prévue pour cela. Clore le mois garde
+  aussi ces soldes et le nom du client : le relevé d'un mois clos ne change plus.
+- **Vue client des forfaits de temps** (issue #156), en lecture seule dans l'interface simplifiée :
+  solde, tâches des tickets que la personne peut lire et mois clos de son entité, sans tarif ni montant.
+  Désactivée par défaut : elle s'ouvre avec un droit à part, dans l'onglet FinOps du profil des clients.
+
+- **Coût des applications** (issue #16) : un onglet **Coût** sur chaque application de GLPI additionne les
+  coûts importés de ses éléments, ses conteneurs, ses contrats et ses licences, par nature et par mois, sur
+  les 12 derniers mois terminés. **Gestion > FinOps > Coûts > Coût des applications** donne le total de
+  chacune, une table par monnaie.
+  - Chaque coût n'est compté qu'une fois : ce que partagent plusieurs éléments ou applications est divisé en
+    parts égales entre eux. Une licence couverte par son contrat, un contrat dont la facture est déjà importée
+    ou un nœud Kubernetes dont le coût est réparti ne s'ajoutent pas une seconde fois.
+  - Un élément sans coût connu est signalé, jamais compté à zéro sans le dire. Le total indique s'il est
+    partiel pour la personne qui le regarde.
+  - Si GRC Manager est actif, les processus métier qui dépendent de l'application s'affichent à côté.
+
+### Changed
+
+- La fiche d'un forfait, l'onglet du contrat et le relevé disent clairement qu'un forfait posé sur le contrat
+  d'une entité parente ne vaut pas de lui-même pour les entités filles (issue #156).
+
+- `CostApi::forItems()` lit les éléments demandés en une seule fois : mêmes résultats, moins de requêtes
+  (issue #16).
+
 ## [0.22.0] - 2026-12-30
 
 - Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
