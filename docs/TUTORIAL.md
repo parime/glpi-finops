@@ -283,41 +283,7 @@ Les chiffres ne sont montrés qu'aux personnes qui voient toutes les entités de
    25 EUR à CC-COM. Ce qui n'est pas réparti reste affiché en **Non affecté**. Le relevé s'exporte
    en CSV pour être transmis : rien n'est comptabilisé dans GLPI.
 
-### Étape 12 : Compléter ou regrouper les étiquettes avec vos propres règles
-
-Quand les étiquettes du fournisseur manquent ou s'écrivent de plusieurs façons (`prod`, `PRD`,
-`Production`), une **étiquette virtuelle** donne la bonne valeur dans le plugin. Rien ne change chez le
-fournisseur, ni dans les coûts importés.
-
-1. **Gestion > FinOps > Répartition**, bouton **Étiquettes virtuelles**, puis **Nouvelle étiquette
-   virtuelle**. Il faut le droit **Rattacher des ressources aux actifs, gérer les budgets**.
-2. **Nom de l'étiquette** : par exemple `environnement`. Avec le nom d'une étiquette du fournisseur, elle
-   la remplace dans le plugin. Avec le nom de l'étiquette du centre de coût (`cost-center`), elle fixe le
-   centre de coût.
-3. **Règles, dans l'ordre** : choisissez un champ (fournisseur, compte, service, région, ressource,
-   étiquette du fournisseur, ou nom, groupe et lieu de l'actif rattaché), une comparaison, puis la valeur.
-   Exemple : **Étiquette du fournisseur** `env` **est l'une de** `prod; PRD; production`, alors attribuer
-   `Production`. La première règle qui convient l'emporte ; changez le numéro d'**Ordre** pour la déplacer.
-4. **Quand aucune règle ne convient** : laisser le coût **non affecté** (choix proposé), garder
-   l'étiquette du fournisseur de même nom, ou utiliser une valeur par défaut.
-5. **Aperçu, sans enregistrer** : pour les mois choisis, le tableau donne les lignes et le montant pris
-   par chaque règle, puis ce qui reste non affecté. Le total est toujours celui des coûts importés.
-6. **Enregistrer**. Le lien **Voir les coûts répartis par cette étiquette** ouvre la répartition.
-
-L'étiquette virtuelle sert ensuite comme une étiquette ordinaire : répartition et relevés de refacturation,
-budgets, export comptable, centre de coût des coûts du support. La page **Ressources** indique combien de
-ressources elle complète pour les étiquettes obligatoires.
-
-À savoir :
-
-- L'étiquette agit dans son entité et, si vous le demandez, dans les entités filles. Une entité fille peut
-  avoir la sienne, de même nom : elle l'emporte chez elle.
-- **Un mois clos garde ses chiffres** : ses règles sont conservées à la clôture. Un mois clos avant la
-  création de l'étiquette garde les étiquettes du fournisseur. Rouvrir le mois applique les règles actuelles.
-- La région est lue dans les fichiers importés à partir de cette version (CSV avec une colonne `region`,
-  FOCUS, AWS, Azure). Les coûts déjà importés n'ont pas de région et ne sont pas modifiés.
-
-### Étape 13 : Repérer les ressources sous-utilisées (VM zombies)
+### Étape 12 : Repérer les ressources sous-utilisées (VM zombies)
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : **Seuil de CPU faible** (5 %),
    **Fenêtre d'observation** (14 jours) et **Économie estimée d'une taille plus petite** (50 % du
@@ -353,7 +319,7 @@ ressources elle complète pour les étiquettes obligatoires.
    cette date, puis revient dans la liste avec le badge **À revoir**. **Retirer la justification**
    le remet aussitôt à traiter.
 
-### Étape 14 : Lire les recommandations d'économies d'Azure Advisor et d'AWS Cost Optimization Hub
+### Étape 13 : Lire les recommandations d'économies d'Azure Advisor et d'AWS Cost Optimization Hub
 
 1. Prérequis : un compte AWS (chapitre « Lire les coûts AWS par Cost Explorer ») ou un abonnement
    Azure (chapitre « Lire les coûts Azure par l'API Cost Management ») déjà réglé. Côté AWS,
@@ -381,7 +347,7 @@ ressources elle complète pour les étiquettes obligatoires.
    (recommandations des fournisseurs)**. Le plugin n'applique, ne reporte et n'écarte jamais rien
    chez le fournisseur.
 
-### Étape 15 : Repérer les hausses brutales de coût (anomalies)
+### Étape 14 : Repérer les hausses brutales de coût (anomalies)
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : **Seuil d'anomalie** (3 écarts
    habituels), **Fenêtre de référence des anomalies** (28 jours), **Hausse minimale d'une anomalie**
@@ -410,7 +376,7 @@ ressources elle complète pour les étiquettes obligatoires.
 5. Sur le tableau de bord de GLPI, la carte **FinOps : anomalies de coût des 30 derniers jours**
    donne leur nombre et ouvre cette page.
 
-### Étape 16 : Prévoir les coûts et suivre leurs tendances
+### Étape 15 : Prévoir les coûts et suivre leurs tendances
 
 1. **Gestion > FinOps > Coûts**, bouton **Prévisions et tendances** : une section par devise. La carte de gauche projette la fin du
    mois en cours (coût consommé, nombre de jours connus et fourchette probable) ; les suivantes
@@ -433,7 +399,7 @@ ressources elle complète pour les étiquettes obligatoires.
 5. Sur le tableau de bord de GLPI, les cartes **FinOps : coût projeté en fin de mois** et **FinOps :
    coûts des derniers mois et prévision** reprennent ces chiffres dans la devise principale.
 
-### Étape 17 : Exporter les coûts d'un mois pour la comptabilité
+### Étape 16 : Exporter les coûts d'un mois pour la comptabilité
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : choisir le format que votre logiciel
    de comptabilité importe. **Export comptable : séparateur de colonnes** (point-virgule par
@@ -458,7 +424,7 @@ ressources elle complète pour les étiquettes obligatoires.
 L'export comptable demande le droit de modification sur FinOps : il est journalisé et peut clore
 le mois. Avec le seul droit de lecture, le relevé de showback reste exportable en CSV.
 
-### Étape 18 : Suivre un forfait de temps sur un contrat
+### Étape 17 : Suivre un forfait de temps sur un contrat
 
 1. **Gestion > Contrats**, ouvrir le contrat du client (par exemple « Support Démo SA 2027 »), onglet
    **Forfaits de temps**, **Ajouter une période de crédit** : premier et dernier jour, unité (heures
@@ -478,7 +444,7 @@ le mois. Avec le seul droit de lecture, le relevé de showback reste exportable 
    notification GLPI** est cochée. La tâche automatique **timecreditalerts** vérifie chaque jour ;
    **Vérifier maintenant** fait de même tout de suite.
 
-### Étape 19 : Suivre les coûts du support et facturer le temps passé
+### Étape 18 : Suivre les coûts du support et facturer le temps passé
 
 1. **Configuration > Plugins > FinOps**, onglet **Support** : indiquez le tarif horaire par défaut, le
    tarif propre à certains techniciens et les catégories de tâches non facturées (déplacements,
@@ -500,7 +466,7 @@ le mois. Avec le seul droit de lecture, le relevé de showback reste exportable 
 Vous ne voyez que ce que vos droits GLPI laissent lire : un relevé partiel est signalé et ne peut être
 ni clos ni envoyé en comptabilité.
 
-### Étape 20 : Sauvegarder et restaurer les données du plugin
+### Étape 19 : Sauvegarder et restaurer les données du plugin
 
 Le plugin sauvegarde ses données avant de les modifier ou de les supprimer : une désinstallation
 faite par erreur ou une mise à jour qui échoue à mi-chemin ne coûte pas les données. Composant
@@ -577,7 +543,7 @@ forfaits). Traiter ces fichiers comme la base de GLPI : accès limité, mention 
 traitements, durée de conservation de votre politique. Le plugin ne supprime jamais une
 sauvegarde : retirer à la main celles qui ne servent plus.
 
-### Étape 21 : Enregistrer une vue des coûts et la recevoir par courriel
+### Étape 20 : Enregistrer une vue des coûts et la recevoir par courriel
 
 1. Ouvrez **Gestion > FinOps > Coûts**, puis **Vues enregistrées**, et cliquez sur **Nouvelle vue**.
 2. Donnez un nom, choisissez la période (mois en cours, mois précédent ou 12 derniers mois), le
@@ -867,40 +833,7 @@ The figures are only shown to people who see all the entities of the metric.
    Whatever is not spread stays shown as **Unallocated**. The statement is exported in CSV to be
    sent: nothing is booked in GLPI.
 
-### Step 12: Fill in or group the tags with your own rules
-
-When the tags of the provider are missing or written in several ways (`prod`, `PRD`, `Production`), a
-**virtual tag** gives the right value in the plugin. Nothing changes at the provider, nor in the imported
-costs.
-
-1. **Management > FinOps > Allocation**, button **Virtual tags**, then **New virtual tag**. This needs the
-   **Link resources to assets, manage budgets** right.
-2. **Tag name**: for example `environment`. With the name of a provider tag, it replaces that tag in the
-   plugin. With the name of the cost center tag (`cost-center`), it sets the cost center.
-3. **Rules, in order**: choose a field (provider, account, service, region, resource, provider tag, or
-   name, group and location of the linked asset), a comparison, then the value. Example: **Provider tag**
-   `env` **is one of** `prod; PRD; production`, then assign `Production`. The first rule that fits wins;
-   change its **Order** number to move it.
-4. **When no rule fits**: leave the cost **unallocated** (proposed choice), keep the provider tag of the
-   same name, or use a default value.
-5. **Preview, without saving**: for the chosen months, the table gives the lines and the amount taken by
-   each rule, then what stays unallocated. The total is always the one of the imported costs.
-6. **Save**. The link **Show the costs allocated by this tag** opens the allocation.
-
-The virtual tag then works like any other tag: allocation and chargeback statements, budgets, accounting
-export, cost center of the support costs. The **Resources** page says how many resources it completes for
-the mandatory tags.
-
-Good to know:
-
-- The tag acts in its entity and, if you ask for it, in the child entities. A child entity can have its
-  own tag with the same name: it wins there.
-- **A closed month keeps its figures**: its rules are kept when it is closed. A month closed before the tag
-  was created keeps the provider tags. Reopening the month applies the current rules.
-- The region is read from the files imported from this version on (CSV with a `region` column, FOCUS, AWS,
-  Azure). Costs already imported have no region and are not modified.
-
-### Step 13: Find the under-used resources (zombie VMs)
+### Step 12: Find the under-used resources (zombie VMs)
 
 1. **Setup > Plugins > FinOps**, **General** tab: **Low CPU threshold** (5 %), **Observation
    window** (14 days) and **Estimated saving of a smaller size** (50 % of the monthly cost) tune the
@@ -936,7 +869,7 @@ Good to know:
    in the list with the **Review due** badge. **Remove the justification** puts it back to review at
    once.
 
-### Step 14: Read the savings recommendations of Azure Advisor and AWS Cost Optimization Hub
+### Step 13: Read the savings recommendations of Azure Advisor and AWS Cost Optimization Hub
 
 1. Prerequisite: an AWS account (chapter "Read the AWS costs through Cost Explorer") or an Azure
    subscription (chapter "Read the Azure costs through the Cost Management API") already set. On
@@ -962,7 +895,7 @@ Good to know:
 7. GLPI dashboard: add the card **FinOps: identified and achieved savings (provider
    recommendations)**. The plugin never applies, postpones or dismisses anything at the provider.
 
-### Step 15: Spot sudden cost increases (anomalies)
+### Step 14: Spot sudden cost increases (anomalies)
 
 1. **Setup > Plugins > FinOps**, **General** tab: **Anomaly threshold** (3 times the usual spread),
    **Anomaly reference window** (28 days), **Minimum increase of an anomaly** (10, in the currency of
@@ -988,7 +921,7 @@ Good to know:
 5. On the GLPI dashboard, the **FinOps: cost anomalies of the last 30 days** card gives their number
    and opens this page.
 
-### Step 16: Forecast the costs and follow their trends
+### Step 15: Forecast the costs and follow their trends
 
 1. **Management > FinOps > Costs**, **Forecast and trends** button: one section per currency. The left card projects the end of
    the current month (cost consumed, number of days known and likely range); the next ones forecast
@@ -1011,7 +944,7 @@ Good to know:
 5. On the GLPI dashboard, the **FinOps: projected cost at the end of the month** and **FinOps: costs
    of the last months and forecast** cards show these figures in the main currency.
 
-### Step 17: Export the costs of a month for accounting
+### Step 16: Export the costs of a month for accounting
 
 1. **Setup > Plugins > FinOps**, **General** tab: choose the format your accounting software
    imports. **Accounting export: column separator** (semicolon by default), **decimal separator**
@@ -1035,7 +968,7 @@ Good to know:
 The accounting export needs the update right on FinOps: it is recorded and can close the month.
 With the read right only, the showback statement can still be exported in CSV.
 
-### Step 18: Follow a time credit on a contract
+### Step 17: Follow a time credit on a contract
 
 1. **Management > Contracts**, open the contract of the customer (for example "Support Demo SA
    2027"), tab **Time credits**, **Add a credit period**: first and last day, unit (hours or days,
@@ -1055,7 +988,7 @@ With the read right only, the showback statement can still be exported in CSV.
    notification** box is ticked. The automatic action **timecreditalerts** checks every day; **Check
    now** does the same at once.
 
-### Step 19: Follow the support costs and bill the time spent
+### Step 18: Follow the support costs and bill the time spent
 
 1. **Setup > Plugins > FinOps**, **Support** tab: give the default hourly rate, the own rate of some
    technicians and the task categories not billed (travel, internal training...). Empty rate: the task
@@ -1077,7 +1010,7 @@ With the read right only, the showback statement can still be exported in CSV.
 You only see what your GLPI rights let you read: a partial statement is flagged and can be neither
 closed nor sent to accounting.
 
-### Step 20: Back up and restore the plugin data
+### Step 19: Back up and restore the plugin data
 
 The plugin backs up its data before changing or deleting it: an uninstallation made by mistake or
 an update that fails halfway does not lose the data. Common component of all our plugins
@@ -1149,7 +1082,7 @@ key. A value whose name suggests a secret without being encrypted is never copie
 access, entry in the record of processing activities, retention period of your policy. The plugin
 never deletes a backup: remove the ones no longer needed by hand.
 
-### Step 21: Save a cost view and receive it by email
+### Step 20: Save a cost view and receive it by email
 
 1. Open **Management > FinOps > Costs**, then **Saved views**, and click **New view**.
 2. Give a name, choose the period (current month, previous month or last 12 months), the grouping and,

@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\AwsAccount;
 use GlpiPlugin\Finops\AzureSubscription;
 use GlpiPlugin\Finops\ConfigPage;
+use GlpiPlugin\Finops\M365Savings;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\ProviderRecommendation;
 use GlpiPlugin\Finops\RecommendationMath;
@@ -97,7 +98,7 @@ if (isset($_POST['read'])) {
 }
 
 $provider = (string) ($_GET['provider'] ?? '');
-if (!in_array($provider, ['aws', 'azure'], true)) {
+if (!in_array($provider, ['aws', 'azure', M365Savings::PROVIDER], true)) {
     $provider = '';
 }
 $rows = ProviderRecommendation::listing($view, $provider);
@@ -107,6 +108,7 @@ TemplateRenderer::getInstance()->display('@finops/recommendations.html.twig', [
     'tabs'             => Menu::tabs(Menu::TAB_OPTIMIZATION),
     'page_url'         => $pageUrl,
     'optimization_url' => Menu::url(Menu::TAB_OPTIMIZATION),
+    'm365_url'         => Menu::url(Menu::TAB_M365),
     'view'             => $view,
     'provider'         => $provider,
     'rows'             => array_slice($rows, 0, ProviderRecommendation::MAX_ROWS),

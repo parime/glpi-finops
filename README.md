@@ -22,6 +22,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
   (machines virtuelles chiffrées selon votre grille de prix).
 - **Kubernetes** : le coût d'un cluster par namespace et par charge de travail, lu dans OpenCost, avec la
   capacité inutilisée à part. Il répartit le coût des nœuds déjà importé, sans jamais gonfler un total.
+- **Licences Microsoft 365** achetées, attribuées et inutilisées (Microsoft Graph, lecture seule) :
+  économie mensuelle estimée et ticket de revue ; aucun nom enregistré, rien d'ajouté aux totaux.
 - **Coûts par fournisseur et par mois**, une table par devise : le plugin n'additionne jamais deux
   devises.
 

@@ -6292,3 +6292,439 @@ msgid ""
 msgstr ""
 "Estes valores já são contados com os nós do cluster: não os some aos custos "
 "acima."
+
+msgid "Microsoft 365 tenant saved."
+msgstr "Locatário do Microsoft 365 salvo."
+
+msgid "Microsoft 365 tenant deleted."
+msgstr "Locatário do Microsoft 365 excluído."
+
+msgid "Connection to Microsoft Graph works: the licenses can be read."
+msgstr "A conexão com o Microsoft Graph funciona: as licenças podem ser lidas."
+
+msgid "Connection to Microsoft Graph failed: %s"
+msgstr "Falha na conexão com o Microsoft Graph: %s"
+
+msgid "Reading failed, the previous figures are kept: %s"
+msgstr "Falha na leitura, os números anteriores são mantidos: %s"
+
+msgid "Price saved."
+msgstr "Preço salvo."
+
+msgid ""
+"Microsoft Graph refused access: grant the application permission "
+"LicenseAssignment.Read.All to this application, then give admin consent."
+msgstr ""
+"O Microsoft Graph recusou o acesso: conceda a este aplicativo a permissão de "
+"aplicativo LicenseAssignment.Read.All e, em seguida, o consentimento do "
+"administrador."
+
+msgid "Microsoft Graph cannot be reached (network, proxy or firewall)."
+msgstr "Não é possível acessar o Microsoft Graph (rede, proxy ou firewall)."
+
+msgid "Microsoft Graph limits the number of calls: try again in a few minutes."
+msgstr ""
+"O Microsoft Graph limita o número de chamadas: tente novamente em alguns "
+"minutos."
+
+msgid "Microsoft Graph is unavailable: try again later."
+msgstr "O Microsoft Graph está indisponível: tente novamente mais tarde."
+
+msgid "The identifiers of this Microsoft 365 tenant are incomplete."
+msgstr "Os identificadores deste locatário do Microsoft 365 estão incompletos."
+
+msgid "Microsoft Graph sent an unexpected answer."
+msgstr "O Microsoft Graph enviou uma resposta inesperada."
+
+msgid ""
+"Disabled accounts not read: grant the application permission User.Read.All "
+"to this application, then give admin consent, or turn this optional reading "
+"off."
+msgstr ""
+"Contas desabilitadas não lidas: conceda a este aplicativo a permissão de "
+"aplicativo User.Read.All e, em seguida, o consentimento do administrador, ou "
+"desative esta leitura opcional."
+
+msgid ""
+"Disabled accounts not counted: this tenant has too many of them for one read."
+msgstr ""
+"Contas desabilitadas não contadas: este locatário tem muitas para uma única "
+"leitura."
+
+msgid "Microsoft 365 license"
+msgid_plural "Microsoft 365 licenses"
+msgstr[0] "Licença do Microsoft 365"
+msgstr[1] "Licenças do Microsoft 365"
+
+msgid "You are not allowed to change this license."
+msgstr "Você não tem permissão para alterar esta licença."
+
+msgid "Unknown price setting."
+msgstr "Configuração de preço desconhecida."
+
+msgid "Give the currency as a three-letter code (EUR, USD...)."
+msgstr "Informe a moeda pelo código de três letras (EUR, USD...)."
+
+msgid "The price is a number of zero or more."
+msgstr "O preço é um número maior ou igual a zero."
+
+msgid "The price could not be saved."
+msgstr "Não foi possível salvar o preço."
+
+msgid "Choose the contract that gives the price."
+msgstr "Escolha o contrato que fornece o preço."
+
+msgid "This contract cannot be used for this license."
+msgstr "Este contrato não pode ser usado para esta licença."
+
+msgid ""
+"This contract already gives the price of another product: its cost would be "
+"counted twice. Enter the price instead."
+msgstr ""
+"Este contrato já fornece o preço de outro produto: seu custo seria contado "
+"duas vezes. Em vez disso, digite o preço."
+
+msgid ""
+"The contract has no cost line in progress today with a start date and an end "
+"date."
+msgstr ""
+"O contrato não tem hoje nenhuma linha de custo em andamento com data de "
+"início e data de término."
+
+msgid "No active license to share the contract cost."
+msgstr "Nenhuma licença ativa para ratear o custo do contrato."
+
+msgid "%d license assigned to a disabled account"
+msgid_plural "%d licenses assigned to disabled accounts"
+msgstr[0] "%d licença atribuída a uma conta desabilitada"
+msgstr[1] "%d licenças atribuídas a contas desabilitadas"
+
+msgid ""
+"Check these accounts, remove their licenses in Microsoft 365, then buy fewer "
+"at the next renewal"
+msgstr ""
+"Verifique essas contas, remova suas licenças no Microsoft 365 e compre menos "
+"na próxima renovação"
+
+msgid "%d license paid for and assigned to nobody"
+msgid_plural "%d licenses paid for and assigned to nobody"
+msgstr[0] "%d licença paga e não atribuída a ninguém"
+msgstr[1] "%d licenças pagas e não atribuídas a ninguém"
+
+msgid "Assign them, or buy fewer at the next renewal"
+msgstr "Atribua-as ou compre menos na próxima renovação"
+
+msgid "Microsoft 365 tenant"
+msgid_plural "Microsoft 365 tenants"
+msgstr[0] "Locatário do Microsoft 365"
+msgstr[1] "Locatários do Microsoft 365"
+
+msgid "Give the tenant a name."
+msgstr "Dê um nome ao locatário."
+
+msgid ""
+"Not saved: the tenant or the application changed. Enter the client secret "
+"again: a saved secret is only used with the application it was entered for."
+msgstr ""
+"Não salvo: o locatário ou o aplicativo mudou. Digite novamente o segredo do "
+"cliente: um segredo salvo só é usado com o aplicativo para o qual foi "
+"digitado."
+
+msgid "Microsoft 365: %d product read."
+msgid_plural "Microsoft 365: %d products read."
+msgstr[0] "Microsoft 365: %d produto lido."
+msgstr[1] "Microsoft 365: %d produtos lidos."
+
+msgid "%d product left out: incomplete answer."
+msgid_plural "%d products left out: incomplete answer."
+msgstr[0] "%d produto ignorado: resposta incompleta."
+msgstr[1] "%d produtos ignorados: resposta incompleta."
+
+msgid "Reads the Microsoft 365 licenses of the tenants marked for it"
+msgstr "Lê as licenças do Microsoft 365 dos locatários marcados para isso"
+
+msgid "Microsoft 365 licenses (Microsoft Graph)"
+msgstr "Licenças do Microsoft 365 (Microsoft Graph)"
+
+msgid ""
+"Licenses bought, assigned and unused, with the estimated saving. No cost "
+"line is created: the totals never change."
+msgstr ""
+"Licenças compradas, atribuídas e não usadas, com a economia estimada. "
+"Nenhuma linha de custo é criada: os totais nunca mudam."
+
+msgid ""
+"API permissions > Add a permission > Microsoft Graph > Application "
+"permissions: choose LicenseAssignment.Read.All. Add User.Read.All only if "
+"you want to count the licenses of disabled accounts."
+msgstr ""
+"Permissões de API > Adicionar uma permissão > Microsoft Graph > Permissões "
+"de aplicativo: escolha LicenseAssignment.Read.All. Adicione User.Read.All "
+"somente se quiser contar as licenças das contas desabilitadas."
+
+msgid "Add a Microsoft 365 tenant"
+msgstr "Adicionar um locatário do Microsoft 365"
+
+msgid "Also count the licenses of disabled accounts"
+msgstr "Contar também as licenças das contas desabilitadas"
+
+msgid ""
+"Both permissions only allow reading: the plugin never removes a license and "
+"never changes an account. The secret is encrypted by GLPI and never shown "
+"again."
+msgstr ""
+"As duas permissões só permitem leitura: o plugin nunca remove uma licença "
+"nem altera uma conta. O segredo é criptografado pelo GLPI e nunca mais é "
+"exibido."
+
+msgid ""
+"Click \"Grant admin consent\", then copy here the directory (tenant) ID, the "
+"application (client) ID and the secret value."
+msgstr ""
+"Clique em “Conceder consentimento do administrador” e copie aqui a ID do "
+"diretório (locatário), a ID do aplicativo (cliente) e o valor do segredo."
+
+msgid ""
+"Delete this Microsoft 365 tenant? Its licenses, their prices and their "
+"recommendations are deleted; the tickets are kept."
+msgstr ""
+"Excluir este locatário do Microsoft 365? Suas licenças, os preços e as "
+"recomendações são excluídos; os chamados são mantidos."
+
+msgid "Disabled accounts"
+msgstr "Contas desabilitadas"
+
+msgid "For example the name of your organization."
+msgstr "Por exemplo, o nome da sua organização."
+
+msgid ""
+"Optional. Needs one more permission, User.Read.All. The plugin only keeps a "
+"number per product: no name, no address, no list of accounts."
+msgstr ""
+"Opcional. Requer mais uma permissão, User.Read.All. O plugin guarda apenas "
+"um número por produto: nenhum nome, nenhum endereço, nenhuma lista de contas."
+
+msgid ""
+"Optional. The scheduled task \"%s\" is disabled when the plugin is "
+"installed: enable it in Setup > Automatic actions. It then reads the "
+"licenses once a day."
+msgstr ""
+"Opcional. A tarefa agendada “%s” fica desativada na instalação do plugin: "
+"ative-a em Configurar > Ações automáticas. Ela então lê as licenças uma vez "
+"por dia."
+
+msgid ""
+"Reading and results: Management > FinOps > Optimization > Microsoft 365 "
+"licenses."
+msgstr ""
+"Leitura e resultados: Gerência > FinOps > Otimização > Licenças do Microsoft "
+"365."
+
+msgid "Which application and which permissions?"
+msgstr "Qual aplicativo e quais permissões?"
+
+msgid "Who sees these licenses: the users of this entity."
+msgstr "Quem vê estas licenças: os usuários desta entidade."
+
+msgid "%d license"
+msgid_plural "%d licenses"
+msgstr[0] "%d licença"
+msgstr[1] "%d licenças"
+
+msgid ""
+"%d product with unused licenses has no price: its saving is not counted."
+msgid_plural ""
+"%d products with unused licenses have no price: their saving is not counted."
+msgstr[0] ""
+"%d produto com licenças não usadas não tem preço: sua economia não é contada."
+msgstr[1] ""
+"%d produtos com licenças não usadas não têm preço: sua economia não é "
+"contada."
+
+msgid "+ %d expired, still usable"
+msgstr "+ %d expiradas, ainda utilizáveis"
+
+msgid "+ %d locked"
+msgstr "+ %d bloqueadas"
+
+msgid ""
+"A disabled account may keep its license on purpose, for example during a "
+"notice period or for a shared mailbox: check before removing anything."
+msgstr ""
+"Uma conta desabilitada pode manter sua licença de propósito, por exemplo "
+"durante um aviso prévio ou para uma caixa de correio compartilhada: "
+"verifique antes de remover algo."
+
+msgid ""
+"Add your tenant in the plugin configuration, then come back here to read its "
+"licenses."
+msgstr ""
+"Adicione seu locatário na configuração do plugin e volte aqui para ler suas "
+"licenças."
+
+msgid ""
+"As on your invoice, for example 12.50. Write 0 for a free product. Ignored "
+"when the price comes from a contract."
+msgstr ""
+"Como na sua fatura, por exemplo 12,50. Escreva 0 para um produto gratuito. "
+"Ignorado quando o preço vem de um contrato."
+
+msgid ""
+"Ask a GLPI administrator to add your tenant in the plugin configuration, tab "
+"\"Cost sources\"."
+msgstr ""
+"Peça a um administrador do GLPI que adicione seu locatário na configuração "
+"do plugin, aba “Fontes de custos”."
+
+msgid "Assigned"
+msgstr "Atribuídas"
+
+msgid "Assigned to nobody"
+msgstr "Não atribuídas a ninguém"
+
+msgid "Assigned to nobody, per month"
+msgstr "Não atribuídas a ninguém, por mês"
+
+msgid "Bought"
+msgstr "Compradas"
+
+msgid ""
+"Bought: active licenses. Available: bought and assigned to nobody. The "
+"saving is an estimate, obtained only if you buy fewer licenses at the next "
+"renewal."
+msgstr ""
+"Compradas: licenças ativas. Disponíveis: compradas e não atribuídas a "
+"ninguém. A economia é uma estimativa, obtida somente se você comprar menos "
+"licenças na próxima renovação."
+
+msgid "Change the price"
+msgstr "Alterar o preço"
+
+msgid "Disabled accounts: optional reading turned off in the configuration."
+msgstr "Contas desabilitadas: leitura opcional desativada na configuração."
+
+msgid "Enter the price of one license"
+msgstr "Digitar o preço de uma licença"
+
+msgid "Follow the decisions"
+msgstr "Acompanhar as decisões"
+
+msgid "For the whole organization"
+msgstr "Para toda a organização"
+
+msgid ""
+"From a contract: its cost lines in progress, brought to one month and "
+"divided by the licenses bought. The contract must cover this product only."
+msgstr ""
+"De um contrato: suas linhas de custo em andamento, convertidas para um mês e "
+"divididas pelas licenças compradas. O contrato deve cobrir apenas este "
+"produto."
+
+msgid "Give the price"
+msgstr "Informar o preço"
+
+msgid "Licenses available"
+msgstr "Disponíveis"
+
+msgid "Licenses bought"
+msgstr "Licenças compradas"
+
+msgid "Licenses by product"
+msgstr "Licenças por produto"
+
+msgid "Microsoft 365 tenants"
+msgstr "Locatários do Microsoft 365"
+
+msgid "Monthly price of one license"
+msgstr "Preço mensal de uma licença"
+
+msgid "No Microsoft 365 tenant yet"
+msgstr "Nenhum locatário do Microsoft 365 ainda"
+
+msgid "Not verified"
+msgstr "Não verificado"
+
+msgid "On disabled accounts"
+msgstr "Em contas desabilitadas"
+
+msgid "On disabled accounts (partly verified)"
+msgstr "Em contas desabilitadas (verificado em parte)"
+
+msgid "On disabled accounts, per month"
+msgstr "Em contas desabilitadas, por mês"
+
+msgid "Per month"
+msgstr "Por mês"
+
+msgid "Per year"
+msgstr "Por ano"
+
+msgid "Price of %s"
+msgstr "Preço de %s"
+
+msgid "Price of one license"
+msgstr "Preço de uma licença"
+
+msgid "Price to give"
+msgstr "Preço a informar"
+
+msgid "Product"
+msgstr "Produto"
+
+msgid "Read the licenses"
+msgstr "Ler as licenças"
+
+msgid ""
+"Read the licenses, give the price of each product, then create the proposed "
+"ticket to review what is not used. The plugin never removes a license: your "
+"team decides and acts in Microsoft 365."
+msgstr ""
+"Leia as licenças, informe o preço de cada produto e crie o chamado proposto "
+"para revisar o que não é usado. O plugin nunca remove uma licença: sua "
+"equipe decide e age no Microsoft 365."
+
+msgid "Suspended"
+msgstr "Suspensas"
+
+msgid "Take it from a GLPI contract"
+msgstr "Obter de um contrato do GLPI"
+
+msgid ""
+"The Microsoft 365 licenses you pay for, compared with those really used: "
+"licenses assigned to nobody and, if you allow it, licenses still assigned to "
+"disabled accounts."
+msgstr ""
+"As licenças do Microsoft 365 que você paga, comparadas com as realmente "
+"usadas: licenças não atribuídas a ninguém e, se você permitir, licenças "
+"ainda atribuídas a contas desabilitadas."
+
+msgid "The figures below date from %s."
+msgstr "Os números abaixo são de %s."
+
+msgid ""
+"These amounts are not added to the cost totals of FinOps: your Microsoft "
+"invoice may already be in the imported costs, and the same license would be "
+"counted twice."
+msgstr ""
+"Estes valores não são somados aos totais de custos do FinOps: sua fatura da "
+"Microsoft talvez já esteja nos custos importados, e a mesma licença seria "
+"contada duas vezes."
+
+msgid "This price is"
+msgstr "Este preço é"
+
+msgid "Where the price comes from"
+msgstr "De onde vem o preço"
+
+msgid "including %d more than bought"
+msgstr "incluindo %d a mais"
+
+msgid "Microsoft 365 licenses"
+msgstr "Licenças do Microsoft 365"
+
+msgid "Microsoft 365 licenses paid for and not used, estimated monthly saving:"
+msgstr ""
+"Licenças do Microsoft 365 pagas e não usadas, economia mensal estimada:"
+
+msgid "Microsoft 365 licenses: find those paid for and not used."
+msgstr "Licenças do Microsoft 365: encontre as pagas e não usadas."

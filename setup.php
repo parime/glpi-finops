@@ -84,6 +84,7 @@ function plugin_init_finops(): void
         \GlpiPlugin\Finops\AwsAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\AzureSubscription::SECURED_FIELDS,
         \GlpiPlugin\Finops\OpenCostCluster::SECURED_FIELDS,
+        \GlpiPlugin\Finops\M365Tenant::SECURED_FIELDS,
         \GlpiPlugin\Finops\OvhAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\SangforAccount::SECURED_FIELDS
     );

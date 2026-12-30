@@ -45,9 +45,8 @@ namespace GlpiPlugin\Finops\Azure;
  * jeton n'est envoyé qu'à lui) et un compte de stockage *.blob.core.windows.net (lien signé du
  * rapport, sans le jeton), d'après l'exemple de blobLink de la référence de l'API.
  */
-final class CostDetailsClient
+final class CostDetailsClient extends EntraClient
 {
-    public const LOGIN_HOST = 'login.microsoftonline.com';
     public const MANAGEMENT = 'https://management.azure.com';
     public const SCOPE = 'https://management.azure.com//.default';
     public const API_VERSION = '2025-03-01';
@@ -56,13 +55,6 @@ final class CostDetailsClient
     public const METRIC_AMORTIZED = 'AmortizedCost';
     public const METRICS = [self::METRIC_ACTUAL, self::METRIC_AMORTIZED];
 
-    /** GUID d'un abonnement, d'une application ou d'un locataire. */
-    public const GUID_PATTERN = '/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/';
-    /** Locataire : GUID ou nom de domaine (paramètre « tenant » de la documentation). */
-    public const TENANT_PATTERN = '/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'
-        . '|[A-Za-z0-9]([A-Za-z0-9-]{0,62})(\.[A-Za-z0-9]([A-Za-z0-9-]{0,62}))+)$/';
-    /** Secret client : aucun format publié ; caractères visibles seulement, longueur bornée. */
-    public const SECRET_PATTERN = '/^[\x21-\x7E]{8,256}$/';
     /** Hôte du lien de téléchargement d'un rapport. */
     public const BLOB_HOST_PATTERN = '/^[a-z0-9]{3,24}\.blob\.core\.windows\.net$/';
 
@@ -76,34 +68,23 @@ final class CostDetailsClient
     public const ADVISOR_API_VERSION = '2026-10-01';
     public const ADVISOR_FILTER = "Category eq 'Cost'";
 
-    /** Taille maximale des réponses JSON (jeton, suivi). */
-    private const JSON_MAX_BYTES = 1048576;
-
-    private int $calls = 0;
-    private string $token = '';
-
     public function __construct(
-        private readonly AzureTransport $transport,
-        private readonly string $tenantId,
-        private readonly string $clientId,
-        private readonly string $clientSecret,
+        AzureTransport $transport,
+        string $tenantId,
+        string $clientId,
+        string $clientSecret,
         private readonly string $subscriptionId,
-        private readonly int $maxCalls
+        int $maxCalls
     ) {
-        if (
-            preg_match(self::TENANT_PATTERN, $tenantId) !== 1
-            || preg_match(self::GUID_PATTERN, $clientId) !== 1
-            || preg_match(self::SECRET_PATTERN, $clientSecret) !== 1
-            || preg_match(self::GUID_PATTERN, $subscriptionId) !== 1
-        ) {
+        parent::__construct($transport, $tenantId, $clientId, $clientSecret, $maxCalls);
+        if (preg_match(self::GUID_PATTERN, $subscriptionId) !== 1) {
             throw new AzureException(AzureException::R_KEYS);
         }
     }
 
-    /** Appels déjà faits par ce client. */
-    public function calls(): int
+    protected function scope(): string
     {
-        return $this->calls;
+        return self::SCOPE;
     }
 
     /** Adresse de demande du rapport, pour l'abonnement réglé. */
@@ -134,19 +115,7 @@ final class CostDetailsClient
         if (!$this->isAdvisorUrl($url)) {
             throw new AzureException(AzureException::R_RESPONSE, 'nextLink');
         }
-        $headers = ['Authorization' => 'Bearer ' . $this->token(), 'Accept' => 'application/json'];
-        [$status, , $answer] = $this->call('GET', $url, $headers, '', self::JSON_MAX_BYTES);
-        $decoded = self::decode($answer);
-        if ($status !== 200) {
-            $error = $decoded['error'] ?? null;
-            $code = AzureException::code(is_array($error) ? ($error['code'] ?? null) : null);
-            throw AzureException::fromApi($status, $code);
-        }
-        if ($decoded === []) {
-            throw new AzureException(AzureException::R_RESPONSE, 'HTTP 200');
-        }
-
-        return $decoded;
+        return $this->getJson($url);
     }
 
     /**
@@ -165,40 +134,6 @@ final class CostDetailsClient
             && !isset($parts['user'])
             && strcasecmp($parts['path'] ?? '', $path) === 0
             && strlen($url) <= 4096;
-    }
-
-    /** Jeton d'accès d'Azure Resource Manager (un appel, puis gardé pour la lecture). */
-    public function token(): string
-    {
-        if ($this->token !== '') {
-            return $this->token;
-        }
-        $url = 'https://' . self::LOGIN_HOST . '/' . rawurlencode($this->tenantId) . '/oauth2/v2.0/token';
-        $body = http_build_query([
-            'client_id'     => $this->clientId,
-            'scope'         => self::SCOPE,
-            'client_secret' => $this->clientSecret,
-            'grant_type'    => 'client_credentials',
-        ], '', '&', PHP_QUERY_RFC3986);
-        [$status, , $answer] = $this->call('POST', $url, [
-            'Content-Type' => 'application/x-www-form-urlencoded',
-            'Accept'       => 'application/json',
-        ], $body, self::JSON_MAX_BYTES);
-        $decoded = self::decode($answer);
-        if ($status !== 200) {
-            throw AzureException::fromToken($status, AzureException::code($decoded['error'] ?? null));
-        }
-        $token = $decoded['access_token'] ?? null;
-        if (
-            !is_string($token) || $token === '' || strlen($token) > 16384
-            || strcasecmp((string) ($decoded['token_type'] ?? ''), 'Bearer') !== 0
-            || preg_match('/^[\x21-\x7E]+$/', $token) !== 1
-        ) {
-            throw new AzureException(AzureException::R_RESPONSE, 'token');
-        }
-        $this->token = $token;
-
-        return $token;
     }
 
     /**
@@ -305,15 +240,7 @@ final class CostDetailsClient
         if ($status === 204) {
             return ['state' => 'empty', 'location' => '', 'retry' => 0, 'result' => []];
         }
-        $decoded = self::decode($answer);
-        if ($status !== 200) {
-            $error = $decoded['error'] ?? null;
-            $code = AzureException::code(is_array($error) ? ($error['code'] ?? null) : null);
-            throw AzureException::fromApi($status, $code);
-        }
-        if ($decoded === []) {
-            throw new AzureException(AzureException::R_RESPONSE, 'HTTP 200');
-        }
+        $decoded = self::jsonAnswer($status, $answer);
 
         return ['state' => 'done', 'location' => '', 'retry' => 0, 'result' => $decoded];
     }
@@ -324,35 +251,5 @@ final class CostDetailsClient
         $value = trim($value);
 
         return preg_match('/^\d{1,6}$/', $value) === 1 ? max(1, min(3600, (int) $value)) : 30;
-    }
-
-    /**
-     * @param array<string, string> $headers
-     * @return array{0: int, 1: array<string, string>, 2: string}
-     */
-    private function call(string $method, string $url, array $headers, string $body, int $maxBytes): array
-    {
-        if ($this->calls >= $this->maxCalls) {
-            throw new AzureException(AzureException::R_TOO_MUCH);
-        }
-        $this->calls++;
-
-        return $this->transport->send($method, $url, $headers, $body, $maxBytes);
-    }
-
-    /**
-     * Objet JSON décodé ; [] si le corps n'est pas un objet JSON.
-     *
-     * @return array<string, mixed>
-     */
-    private static function decode(string $body): array
-    {
-        try {
-            $decoded = json_decode($body, true, 64, JSON_THROW_ON_ERROR);
-        } catch (\JsonException) {
-            return [];
-        }
-
-        return is_array($decoded) && !array_is_list($decoded) ? $decoded : [];
     }
 }

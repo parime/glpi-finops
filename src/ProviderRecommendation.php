@@ -66,6 +66,13 @@ class ProviderRecommendation extends RecordBase
     public const SOURCE_AZURE = 'azure_advisor';
     public const SOURCES = [self::SOURCE_AWS => AwsTables::ACCOUNTS, self::SOURCE_AZURE => AzureTables::SUBSCRIPTIONS];
 
+    /** Icône de chaque fournisseur (valeur enregistrée). */
+    private const PROVIDER_ICONS = [
+        'aws'                 => 'ti ti-brand-aws',
+        'azure'               => 'ti ti-brand-azure',
+        M365Savings::PROVIDER => 'ti ti-license',
+    ];
+
     /** Appels par lecture : pages de Cost Optimization Hub ; jeton puis pages d'Azure Advisor. */
     public const AWS_MAX_CALLS = 10;
     public const AZURE_MAX_CALLS = 21;
@@ -295,10 +302,16 @@ class ProviderRecommendation extends RecordBase
      * recommandation est rattachée à la ressource FinOps de même identifiant dans l'entité.
      *
      * @param list<array<string, mixed>> $rows
+     * @param list<string> $unverified Identifiants absents de $rows faute d'avoir été vérifiés : laissés tels quels.
      * @return array{created: int, updated: int, closed: int}
      */
-    public static function sync(string $source, int $sourceId, int $entity, array $rows): array
-    {
+    public static function sync(
+        string $source,
+        int $sourceId,
+        int $entity,
+        array $rows,
+        array $unverified = []
+    ): array {
         global $DB;
 
         $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
@@ -314,7 +327,7 @@ class ProviderRecommendation extends RecordBase
         $resources = self::resourcesFor($entity, $rows);
         $created = 0;
         $updated = 0;
-        $seen = [];
+        $seen = array_fill_keys(array_map(RecommendationMath::key(...), $unverified), true);
         foreach ($rows as $row) {
             $key = RecommendationMath::key((string) $row['external_id']);
             $seen[$key] = true;
@@ -483,20 +496,31 @@ class ProviderRecommendation extends RecordBase
         }
         $resourceId = (int) $row['plugin_finops_resources_id'];
         $refreshed = (string) ($row['refreshed'] ?? '');
+        $provider = (string) $row['provider'];
+        $licenses = $provider === M365Savings::PROVIDER;
+        // Licences Microsoft 365 (issue #172) : constat écrit dans la langue du lecteur.
+        $texts = $licenses
+            ? M365Savings::texts((string) $row['action'], (int) $row['target'])
+            : ['summary' => (string) $row['summary'], 'target' => (string) $row['target']];
+        $page = $licenses ? Menu::url(Menu::TAB_M365) : '';
 
         return [
             'id'              => (int) $row['id'],
             'source'          => (string) $row['source'],
-            'provider'        => (string) $row['provider'],
+            'source_id'       => (int) $row['source_id'],
+            'external_id'     => (string) $row['external_id'],
+            'provider'        => $provider,
+            'provider_label'  => $licenses ? 'Microsoft 365' : $provider,
+            'icon'            => self::PROVIDER_ICONS[$provider] ?? 'ti ti-cloud',
             'entity'          => \Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
             'account'         => (string) $row['account'],
             'region'          => (string) $row['region'],
             'resource'        => (string) $row['resource'],
             'resource_type'   => (string) $row['resource_type'],
             'action'          => (string) $row['action'],
-            'summary'         => (string) $row['summary'],
+            'summary'         => $texts['summary'],
             'action_label'    => self::actionLabel((string) $row['provider'], (string) $row['action']),
-            'target'          => RecommendationMath::distinctTarget((string) $row['summary'], (string) $row['target']),
+            'target'          => RecommendationMath::distinctTarget($texts['summary'], $texts['target']),
             'effort'          => (string) $row['effort'],
             'effort_label'    => self::levelLabel((string) $row['provider'], (string) $row['effort']),
             'effort_kind'     => RecommendationMath::levelKind((string) $row['provider'], (string) $row['effort']),
@@ -511,7 +535,7 @@ class ProviderRecommendation extends RecordBase
             'reason'          => (string) ($row['status_reason'] ?? ''),
             'user'            => $user,
             'status_date'     => (string) ($row['status_date'] ?? ''),
-            'resource_url'    => $resourceId > 0 ? Menu::url(Menu::TAB_RESOURCES, ['id' => $resourceId]) : '',
+            'resource_url'    => $resourceId > 0 ? Menu::url(Menu::TAB_RESOURCES, ['id' => $resourceId]) : $page,
             'asset'           => $asset,
             'ticket'          => $ticket,
         ];
@@ -677,7 +701,7 @@ class ProviderRecommendation extends RecordBase
             'name'        => sprintf(
                 __('Savings recommendation: %1$s (%2$s)', 'finops'),
                 $row['resource'] !== '' ? $row['resource'] : $row['account'],
-                $row['provider']
+                $row['provider_label']
             ),
             'content'     => TemplateRenderer::getInstance()->render('@finops/ticket_recommendation.html.twig', [
                 'row' => $row,

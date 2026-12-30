@@ -23,6 +23,7 @@ use GlpiPlugin\Finops\AzureSubscription;
 use GlpiPlugin\Finops\ChargebackRule;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
+use GlpiPlugin\Finops\M365Tenant;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
 use GlpiPlugin\Finops\OvhAccount;
@@ -124,6 +125,9 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'azure_subscriptions' => $tab === ConfigPage::TAB_SOURCES ? AzureSubscription::listing() : [],
     'azure_action'        => Menu::url('azure'),
     'azure_limits'        => AzureSubscription::limits(),
+    // Locataires Microsoft 365 (issue #172), sans leur secret.
+    'm365_tenants' => $tab === ConfigPage::TAB_SOURCES ? M365Tenant::listing() : [],
+    'm365_action'  => Menu::url(Menu::TAB_M365),
     // Comptes OVHcloud (issue #26), sans leurs clés.
     'ovh_accounts' => $tab === ConfigPage::TAB_SOURCES ? OvhAccount::listing() : [],
     'ovh_action'   => Menu::url('ovh'),

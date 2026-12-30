@@ -21,6 +21,8 @@ they pay for.
   machines costed from a price grid you set).
 - **Kubernetes**: the cost of a cluster per namespace and workload, read from OpenCost, with idle capacity
   shown apart. It splits the cost of the nodes already imported and never inflates a total.
+- **Microsoft 365 licenses** bought, assigned and unused (Microsoft Graph, read only): estimated
+  monthly saving and review ticket; no name stored, nothing added to the totals.
 - **Costs by provider and by month**, one table per currency: the plugin never adds up two
   currencies.
 
