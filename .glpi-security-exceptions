@@ -54,3 +54,5 @@ crawl orphan front/accountingexport.php : point d'action POST sans écran propre
 # Import) ; ouvert sans formulaire, il renvoie vers Gestion > FinOps > Import. Ce n'est pas un écran
 # (issue #4).
 crawl orphan front/azure.php : point d'action POST sans écran propre, renvoie vers Gestion > FinOps > Import
+# Taux de change (#25) : formulaires de l'onglet Import.
+crawl orphan front/exchangerate.php : point d'action POST sans écran propre, renvoie vers Gestion > FinOps > Import

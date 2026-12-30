@@ -29,7 +29,7 @@ Session::checkRight(Menu::RIGHTNAME, READ);
 $pageUrl = Menu::url(Menu::TAB_COMMITMENTS);
 if (isset($_POST['create_contract'])) {
     $entity = (int) ($_POST['entities_id'] ?? -1);
-    if (!CommitmentContract::canCreateIn($entity)) {
+    if (!Session::haveAccessToEntity($entity) || !CommitmentContract::canCreateIn($entity)) {
         throw new AccessDeniedHttpException();
     }
     $result = CommitmentContract::create(
