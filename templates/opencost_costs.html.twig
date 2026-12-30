@@ -1,0 +1,194 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+
+{# Coûts d'un cluster Kubernetes par namespace et charge de travail (issue #131), sous-page de la
+   répartition : estimation d'OpenCost, part du coût déjà facturé des nœuds, coût inutilisé à part,
+   rattachement de chaque namespace à une application. #}
+{% macro amounts(costs) %}
+   {% for currency, cost in costs %}<div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>{% else %}<span class="text-muted">{{ __('None', 'finops') }}</span>{% endfor %}
+{% endmacro %}
+{% import _self as ui %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'opencost',
+      purpose: __('See which namespace and workload uses the money of a Kubernetes cluster, and what is paid without being used.', 'finops'),
+      expected: __('Check the split of the month, then link each namespace to its application. Nothing is linked without your click.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-topology-star-3 me-2"></i>{{ cluster.name }}</h3>
+         <div class="card-actions d-flex flex-wrap gap-2 align-items-center">
+            {% if report %}
+               <form method="get" action="{{ page_url }}" class="d-flex gap-2">
+                  <input type="hidden" name="id" value="{{ cluster.id }}" />
+                  <select class="form-select form-select-sm" name="month" aria-label="{{ __('Month', 'finops') }}">
+                     {% for month in report.months %}<option value="{{ month }}"{{ month == report.month ? ' selected' : '' }}>{{ month }}</option>{% endfor %}
+                  </select>
+                  <button type="submit" class="btn btn-sm btn-outline-secondary">{{ __('Show', 'finops') }}</button>
+               </form>
+            {% endif %}
+            {% if can_read %}
+               <form method="post" action="{{ page_url }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                  <input type="hidden" name="id" value="{{ cluster.id }}" />
+                  <button type="submit" name="read" value="1" class="btn btn-sm btn-primary">
+                     <i class="ti ti-refresh me-1"></i>{{ __('Read now', 'finops') }}
+                  </button>
+               </form>
+            {% endif %}
+            {% if config_url %}<a class="btn btn-sm btn-outline-secondary" href="{{ config_url }}"><i class="ti ti-settings me-1"></i>{{ __('Settings', 'finops') }}</a>{% endif %}
+         </div>
+      </div>
+      <div class="card-body">
+         {% if not report %}
+            <p class="text-muted mb-2">{{ __('No cost read yet.', 'finops') }}</p>
+            {% include '@finops/_ovh_status.html.twig' with {account: cluster} %}
+         {% else %}
+            <div class="d-flex flex-wrap gap-2 mb-2">
+               {% include '@finops/_opencost_mode.html.twig' with {mode: report.billing_mode, scope: report.billed_scope} %}
+               {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Cost according to OpenCost: %s', 'finops')|format(report.total|number_format(2, '.', ' ') ~ ' ' ~ report.currency)} %}
+               {% include '@finops/_badge.html.twig' with {
+                  kind: report.idle_share >= 50 ? 'warning' : 'neutral',
+                  label: __('Idle capacity: %1$s (%2$s %%)', 'finops')|format(report.idle|number_format(2, '.', ' ') ~ ' ' ~ report.currency, report.idle_share)
+               } %}
+               {% include '@finops/_badge.html.twig' with {
+                  kind: report.days < report.month_days ? 'warning' : 'ok',
+                  label: __('%1$s of %2$s days read', 'finops')|format(report.days, report.month_days)
+               } %}
+               {% if report.closed %}{% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Closed month', 'finops')} %}{% endif %}
+            </div>
+            <p class="mb-0">
+               {% if report.billing_mode == 'count' %}
+                  {{ report.is_final or report.closed
+                     ? __('This cluster is billed nowhere else: the costs of this month are added to the totals of FinOps.', 'finops')
+                     : __('This cluster is billed nowhere else: the costs of this month will be added to the totals once the month is over.', 'finops') }}
+               {% elseif report.billed_scope == 'none' %}
+                  {{ __('These figures are an estimate, added to no total. To split the real cost, an administrator chooses the costs that pay for the nodes in the settings.', 'finops') }}
+               {% elseif report.billed_totals is empty %}
+                  {{ __('No imported cost matches "%1$s: %2$s" for this month: there is nothing to split yet.', 'finops')|format(scopes[report.billed_scope] ?? '', report.billed_value) }}
+               {% else %}
+                  {{ __('The costs already imported for "%1$s: %2$s" are split according to OpenCost. No total changes.', 'finops')|format(scopes[report.billed_scope] ?? '', report.billed_value) }}
+                  <a class="text-decoration-underline" href="{{ allocation_url }}?{{ {dimension: 'tag', tag_key: 'namespace', from: report.month, to: report.month}|url_encode }}">{{ __('See the split in the allocation', 'finops') }}</a>
+               {% endif %}
+            </p>
+         {% endif %}
+      </div>
+   </div>
+
+   {% if report %}
+      {% set with_billed = report.billed_totals is not empty %}
+      <div class="card">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-box-multiple me-2"></i>{{ __('Namespaces and workloads', 'finops') }}</h3>
+            {% if can_link and report.proposals > 0 %}
+               <div class="card-actions">
+                  <form method="post" action="{{ page_url }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                     <input type="hidden" name="id" value="{{ cluster.id }}" />
+                     <button type="submit" name="link_all" value="1" class="btn btn-sm btn-outline-primary">
+                        <i class="ti ti-link me-1"></i>{{ __('Link all the proposals (%d)', 'finops')|format(report.proposals) }}
+                     </button>
+                  </form>
+               </div>
+            {% endif %}
+         </div>
+         {% if report.rows is empty %}
+            <div class="card-body text-muted">{{ __('OpenCost gave no cost for this month.', 'finops') }}</div>
+         {% else %}
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table">
+                  <thead>
+                     <tr>
+                        <th>{{ __('Namespace', 'finops') }}</th>
+                        <th class="text-end">{{ __('Cost according to OpenCost', 'finops') }}</th>
+                        <th class="text-end">{{ __('Share (%)', 'finops') }}</th>
+                        {% if with_billed %}<th class="text-end">{{ __('Share of the billed cost', 'finops') }}</th>{% endif %}
+                        <th>{{ __('Application in GLPI', 'finops') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for row in report.rows %}
+                        <tr>
+                           <td>
+                              <strong>{{ row.label }}</strong>
+                              {% if row.cluster %}<div class="small text-muted">{{ row.cluster }}</div>{% endif %}
+                              {% if row.kind == 'idle' %}<div class="small text-muted">{{ __('Paid but used by no workload.', 'finops') }}</div>{% endif %}
+                              {% if row.workloads is not empty %}
+                                 <details>
+                                    <summary class="small">{{ _n('%d workload', '%d workloads', row.workloads|length, 'finops')|format(row.workloads|length) }}</summary>
+                                    <table class="table table-sm mb-0">
+                                       <tbody>
+                                          {% for workload in row.workloads %}
+                                             <tr>
+                                                <td>{{ workload.name ?: __('Pods without a controller', 'finops') }}{% if workload.kind %} <span class="text-muted">({{ workload.kind }})</span>{% endif %}</td>
+                                                <td class="text-end text-nowrap">{{ workload.cost|number_format(2, '.', ' ') }} {{ report.currency }}</td>
+                                                {% if with_billed %}<td class="text-end text-nowrap">{{ ui.amounts(workload.billed) }}</td>{% endif %}
+                                             </tr>
+                                          {% endfor %}
+                                       </tbody>
+                                    </table>
+                                 </details>
+                              {% endif %}
+                           </td>
+                           <td class="text-end text-nowrap">{{ row.cost|number_format(2, '.', ' ') }} {{ report.currency }}</td>
+                           <td class="text-end">{{ row.share }}</td>
+                           {% if with_billed %}<td class="text-end text-nowrap">{{ ui.amounts(row.billed) }}</td>{% endif %}
+                           <td>
+                              {% if row.linked %}
+                                 <i class="ti ti-link me-1"></i>{% if row.linked.url %}<a href="{{ row.linked.url }}">{{ row.linked.name }}</a>{% else %}{{ row.linked.name }}{% endif %}
+                              {% elseif row.proposal %}
+                                 <div class="small"><i class="ti ti-bulb me-1"></i>{{ row.proposal.name }} <span class="text-muted">({{ __('same name', 'finops') }})</span></div>
+                                 {% if can_link %}
+                                    <form method="post" action="{{ page_url }}" class="mt-1">
+                                       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                                       <input type="hidden" name="id" value="{{ cluster.id }}" />
+                                       <input type="hidden" name="resource" value="{{ row.resource_id }}" />
+                                       <button type="submit" name="link" value="1" class="btn btn-sm btn-outline-primary">
+                                          <i class="ti ti-link me-1"></i>{{ __('Link', 'finops') }}
+                                       </button>
+                                    </form>
+                                 {% endif %}
+                              {% elseif row.resource_id %}
+                                 {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Not linked', 'finops')} %}
+                                 {% if can_link %}
+                                    <div class="small mt-1"><a href="{{ resource_url }}?id={{ row.resource_id }}"><i class="ti ti-link me-1"></i>{{ __('Choose an asset', 'finops') }}</a></div>
+                                 {% endif %}
+                              {% endif %}
+                           </td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+                  {% if with_billed %}
+                     <tfoot>
+                        <tr>
+                           <th>{{ __('Total', 'finops') }}</th>
+                           <th class="text-end text-nowrap">{{ report.total|number_format(2, '.', ' ') }} {{ report.currency }}</th>
+                           <th></th>
+                           <th class="text-end text-nowrap">{{ ui.amounts(report.billed_totals) }}</th>
+                           <th></th>
+                        </tr>
+                     </tfoot>
+                  {% endif %}
+               </table>
+            </div>
+         {% endif %}
+      </div>
+   {% endif %}
+</div>

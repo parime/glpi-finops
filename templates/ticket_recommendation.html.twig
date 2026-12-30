@@ -18,7 +18,7 @@
 <p><strong>{{ row.summary ?: row.action }}</strong></p>
 <ul>
    <li>{{ _n('Resource', 'Resources', 1, 'finops') }} : {{ row.resource }}</li>
-   <li>{{ __('Provider', 'finops') }} : {{ row.provider }}</li>
+   <li>{{ __('Provider', 'finops') }} : {{ row.provider_label }}</li>
    {% if row.account %}<li>{{ __('Account', 'finops') }} : {{ row.account }}</li>{% endif %}
    {% if row.region %}<li>{{ __('Region', 'finops') }} : {{ row.region }}</li>{% endif %}
    <li>{{ __('Entity') }} : {{ row.entity }}</li>

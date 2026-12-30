@@ -36,23 +36,7 @@
          'required': true,
          'add_field_html': '<div class="form-hint">' ~ __('In the Azure portal: Subscriptions, column "Subscription ID".', 'finops')|e ~ '</div>',
       }) }}
-      {{ fields.textField('tenant_id', creation ? '' : subscription.tenant_id, __('Directory (tenant) ID', 'finops'), {
-         'required': true,
-         'add_field_html': '<div class="form-hint">' ~ __('In the Microsoft Entra admin center: App registrations, your application, "Directory (tenant) ID".', 'finops')|e ~ '</div>',
-      }) }}
-      {{ fields.textField('client_id', creation ? '' : subscription.client_id, __('Application (client) ID', 'finops'), {
-         'required': true,
-         'add_field_html': '<div class="form-hint">' ~ __('Same page: "Application (client) ID".', 'finops')|e ~ '</div>',
-      }) }}
-      <div class="form-field row col-12 mb-2">
-         <label class="col-form-label col-xxl-5 text-xxl-end" for="finops-azure-client_secret-{{ suffix }}">{{ __('Client secret', 'finops') }}</label>
-         <div class="col-xxl-7 field-container">
-            <input type="password" class="form-control" name="client_secret" value="" autocomplete="new-password"
-                   id="finops-azure-client_secret-{{ suffix }}" {{ creation ? 'required' : '' }}
-                   placeholder="{{ creation ? '' : __('Saved, unchanged if left empty', 'finops') }}" />
-            <div class="form-hint">{{ __('Certificates & secrets, the "Value" column (shown only once by Microsoft, not the "Secret ID"). Note its expiry date: a new secret will be needed then.', 'finops') }}</div>
-         </div>
-      </div>
+      {% include '@finops/_entra_principal.html.twig' with {principal: subscription, field_id: 'azure-client_secret-' ~ suffix} only %}
       {{ fields.dropdownArrayField('metric', creation ? 'ActualCost' : subscription.metric, {
          'ActualCost': __('Actual cost (as invoiced)', 'finops'),
          'AmortizedCost': __('Amortized cost (reservations spread over their term)', 'finops'),
