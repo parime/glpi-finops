@@ -24,6 +24,12 @@ pveum user token add glpi@pve finops -privsep 1
 pveum acl modify /vms -token 'glpi@pve!finops' -role PVEAuditor</pre>
       <p class="mb-0">{{ __('Proxmox shows the secret of the token only once. The plugin only reads (virtual machines and LXC containers, without the templates). The token and its secret are encrypted by GLPI and never shown again.', 'finops') }}</p>
    </div>
+{% elseif kind == 'vmware' %}
+   <div class="alert alert-info">
+      <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which account?', 'finops') }}</h4>
+      <p class="mb-2">{{ __('An account of vCenter Server 7.0 or later with the predefined role Read-only, given on the vCenter object and propagated to its children. The plugin opens a session, reads the clusters, the hosts and the virtual machines, then closes the session. The account and its password are encrypted by GLPI and never shown again.', 'finops') }}</p>
+      <p class="mb-0"><i class="ti ti-alert-triangle me-1"></i>{{ __('The vCenter API does not say which machines are templates. If your inventory shows templates, remove the read right of the account on them, or import the CSV file made by the PowerCLI command given in Management > FinOps > Import: it leaves them out.', 'finops') }}</p>
+   </div>
 {% elseif kind == 'hyperv' %}
    <div class="alert alert-info">
       <h4 class="alert-title"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('No account, a file', 'finops') }}</h4>

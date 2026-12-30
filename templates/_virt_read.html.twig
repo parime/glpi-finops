@@ -61,7 +61,7 @@
                         </td>
                         <td>{% include '@finops/_ovh_status.html.twig' with {account: platform} %}</td>
                         <td class="text-end">
-                           {% if platform.api %}
+                           {% if platform.api and platform.url %}
                               <form method="post" action="{{ virt_url }}">
                                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
                                  <input type="hidden" name="id" value="{{ platform.id }}" />

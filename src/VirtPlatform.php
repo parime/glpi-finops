@@ -36,6 +36,7 @@ use GlpiPlugin\Finops\Virtual\VirtException;
 use GlpiPlugin\Finops\Virtual\VirtReader;
 use GlpiPlugin\Finops\Virtual\VirtTransport;
 use GlpiPlugin\Finops\Virtual\VmCsv;
+use GlpiPlugin\Finops\Virtual\VsphereReader;
 
 /**
  * Plateforme de virtualisation sur site (issue #10) : coût = allocation x prix unitaire, une ligne par
@@ -64,6 +65,7 @@ class VirtPlatform extends RecordBase
     /** Types de plateforme : aussi le fournisseur des lignes de coût et la clé de la source. */
     public const KIND_PROXMOX = 'proxmox';
     public const KIND_HYPERV = 'hyperv';
+    public const KIND_VMWARE = 'vmware';
 
     public const SCOPE_HOST = 'host';
     public const SCOPE_CLUSTER = 'cluster';
@@ -100,6 +102,8 @@ class VirtPlatform extends RecordBase
                 'clusters' => false, 'per_host' => false],
             self::KIND_HYPERV  => ['label' => 'Hyper-V', 'api' => false, 'file' => true, 'port' => '',
                 'clusters' => true, 'per_host' => true],
+            self::KIND_VMWARE  => ['label' => 'VMware vSphere', 'api' => true, 'file' => true, 'port' => '443',
+                'clusters' => true, 'per_host' => false],
         ];
     }
 
@@ -195,6 +199,17 @@ class VirtPlatform extends RecordBase
      */
     private function validateAccess(string $kind, array $input, array $clean, bool $creation): array|false
     {
+        // Plateforme lue seulement par fichier : ni adresse, ni compte.
+        $access = trim(implode('', array_map(
+            static fn (string $field): string => (string) ($input[$field] ?? ''),
+            ['api_host', 'login', 'secret']
+        )));
+        if (
+            self::kinds()[$kind]['file'] && $access === ''
+            && ($creation || (string) $this->fields['url'] === '')
+        ) {
+            return ['is_scheduled' => 0] + $clean;
+        }
         // Nom et port envoyés séparément par le formulaire, comme pour Sangfor SCP (issue #48).
         if ($creation || isset($input['api_host']) || isset($input['api_port'])) {
             $clean['url'] = ScpClient::urlFromParts(
@@ -370,6 +385,7 @@ class VirtPlatform extends RecordBase
 
         return match ((string) $this->fields['kind']) {
             self::KIND_PROXMOX => new ProxmoxReader(...$access),
+            self::KIND_VMWARE  => new VsphereReader(...$access),
             default            => throw new VirtException(VirtException::R_CONFIG),
         };
     }

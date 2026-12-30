@@ -54,12 +54,16 @@
          'add_field_html': '<div class="form-hint">' ~ __('The cost lines and virtual machines read belong to this entity.', 'finops')|e ~ '</div>',
       }) }}
       {% if product.api %}
+         {% set required = creation and not product.file ? 'required' : '' %}
+         {% if product.file %}
+            <p class="small text-muted">{{ __('To import only CSV files, leave the address, the user and the password empty.', 'finops') }}</p>
+         {% endif %}
          <div class="form-field row col-12 mb-2">
             <label class="col-form-label col-xxl-5 text-xxl-end" for="finops-virt-host-{{ suffix }}">{{ __('Address', 'finops') }}</label>
             <div class="col-xxl-7 field-container">
                <div class="input-group">
                   <span class="input-group-text">https://</span>
-                  <input type="text" class="form-control" name="api_host" id="finops-virt-host-{{ suffix }}" required
+                  <input type="text" class="form-control" name="api_host" id="finops-virt-host-{{ suffix }}" {{ product.file ? '' : 'required' }}
                          maxlength="200" placeholder="{{ kind }}.example.org" value="{{ creation ? '' : platform.api_host }}" />
                   <span class="input-group-text">:</span>
                   <input type="number" class="form-control" style="max-width: 7rem;" name="api_port" min="1" max="65535"
@@ -69,17 +73,19 @@
             </div>
          </div>
          {% for field, label in {
-            'login': __('Token ID', 'finops'),
-            'secret': __('Secret', 'finops'),
+            'login': kind == 'proxmox' ? __('Token ID', 'finops') : __('User', 'finops'),
+            'secret': kind == 'proxmox' ? __('Secret', 'finops') : __('Password', 'finops'),
          } %}
             <div class="form-field row col-12 mb-2">
                <label class="col-form-label col-xxl-5 text-xxl-end" for="finops-virt-{{ field }}-{{ suffix }}">{{ label }}</label>
                <div class="col-xxl-7 field-container">
                   <input type="password" class="form-control" name="{{ field }}" value="" autocomplete="new-password"
-                         id="finops-virt-{{ field }}-{{ suffix }}" maxlength="255" {{ creation ? 'required' : '' }}
-                         placeholder="{{ creation ? '' : __('Saved, unchanged if left empty', 'finops') }}" />
+                         id="finops-virt-{{ field }}-{{ suffix }}" maxlength="255" {{ required }}
+                         placeholder="{{ creation or not platform.keys_set ? '' : __('Saved, unchanged if left empty', 'finops') }}" />
                   {% if field == 'login' and kind == 'proxmox' %}
                      <div class="form-hint">{{ __('Written user@realm!token, for example glpi@pve!finops.', 'finops') }}</div>
+                  {% elseif field == 'login' %}
+                     <div class="form-hint">{{ __('With its domain, for example glpi@vsphere.local.', 'finops') }}</div>
                   {% endif %}
                </div>
             </div>
@@ -207,7 +213,9 @@
                         <td>{{ platform.entity }}</td>
                         <td>
                            {% if platform.api %}
-                              {% if platform.keys_set %}
+                              {% if platform.file and not platform.url %}
+                                 {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('CSV file only', 'finops')} %}
+                              {% elseif platform.keys_set %}
                                  {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Secret saved, encrypted', 'finops')} %}
                               {% else %}
                                  {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Incomplete', 'finops')} %}
@@ -225,7 +233,7 @@
                         </td>
                         <td>{% include '@finops/_ovh_status.html.twig' with {account: platform} %}</td>
                         <td class="text-end">
-                           {% if platform.api %}
+                           {% if platform.api and platform.url %}
                               <form method="post" action="{{ virt_action }}" class="d-inline">
                                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
                                  <input type="hidden" name="id" value="{{ platform.id }}" />

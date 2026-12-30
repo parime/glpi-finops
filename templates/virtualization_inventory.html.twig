@@ -29,7 +29,7 @@
          <h3 class="card-title"><i class="ti ti-stack-2 me-2"></i>{{ platform.name }} <span class="text-muted ms-2">{{ platform.product }}</span></h3>
          <div class="card-actions d-flex flex-wrap gap-2 align-items-center">
             {% include '@finops/_ovh_status.html.twig' with {account: platform} %}
-            {% if can_read and platform.api %}
+            {% if can_read and platform.api and platform.url %}
                <form method="post" action="{{ page_url }}">
                   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
                   <input type="hidden" name="id" value="{{ platform.id }}" />

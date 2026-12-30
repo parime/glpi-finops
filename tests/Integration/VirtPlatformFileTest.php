@@ -22,11 +22,12 @@ namespace GlpiPlugin\Finops\Tests\Integration;
 use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Install\VirtualTables;
+use GlpiPlugin\Finops\Tests\Fake\FakeVsphere;
 use GlpiPlugin\Finops\Virtual\VmCsv;
 use GlpiPlugin\Finops\VirtPlatform;
 use PHPUnit\Framework\TestCase;
 
-/** Plateformes lues par un fichier CSV (issue #10) : Hyper-V, un fichier par hôte. */
+/** Plateformes lues par un fichier CSV (issue #10) : Hyper-V, un fichier par hôte ; vSphere, API ou fichier. */
 final class VirtPlatformFileTest extends TestCase
 {
     private const NAME = 'finops-test-virt-fichier';
@@ -45,7 +46,8 @@ final class VirtPlatformFileTest extends TestCase
         global $DB;
 
         unlink($this->path);
-        foreach ($DB->request(['FROM' => CostTables::IMPORTS, 'WHERE' => ['filename' => self::FILE]]) as $row) {
+        $names = [self::FILE, self::NAME];
+        foreach ($DB->request(['FROM' => CostTables::IMPORTS, 'WHERE' => ['filename' => $names]]) as $row) {
             (new CostImport())->delete(['id' => (int) $row['id']], true);
         }
         $DB->delete(CostTables::RESOURCES, ['account' => self::NAME]);
@@ -152,6 +154,30 @@ final class VirtPlatformFileTest extends TestCase
         $result = $this->import($platform, self::TODAY, [['HV-1', 'a', 'Running'], ['HV-1', 'a', 'Off']]);
         $this->assertSame([1, 1], [$result['created'], $result['rejected']]);
         $this->assertStringContainsString('1', VirtPlatform::summary($result));
+    }
+
+    public function testVsphereReadsTheSameMachinesByApiAndByFile(): void
+    {
+        $platform = $this->platform(VirtPlatform::KIND_VMWARE);
+        $this->assertSame(['', false], [$platform->present()['url'], $platform->present()['keys_set']]);
+        $this->assertFalse($platform->test(new FakeVsphere())['ok'], 'CSV file only');
+        $id = (int) $platform->getID();
+        $this->assertFalse($platform->update(['id' => $id, 'api_host' => FakeVsphere::HOST, 'login' => 'x']));
+        $access = ['api_host' => FakeVsphere::HOST, 'login' => FakeVsphere::USER, 'secret' => FakeVsphere::password()];
+        $this->assertTrue($platform->update(['id' => $id, 'api_port' => '443', '_form' => 1] + $access));
+        $this->assertTrue($platform->getFromDB($id));
+
+        // 2 disques sur 3 lus ; suspendue et éteinte : disque seul.
+        $this->assertSame(3, $platform->read(new FakeVsphere(), self::TODAY)['created']);
+        $costs = $this->costs(self::TODAY);
+        $this->assertSame(['0.100000', '0.000000', '5.400000'], array_values($costs));
+
+        // Le fichier du même jour corrige la même machine, sans seconde ligne.
+        $result = $this->import($platform, self::TODAY, [['esx-1.example.test', 'vm-101', 'poweredOn']]);
+        $this->assertSame([0, 1], [$result['created'], $result['corrected']]);
+        $this->assertCount(3, $this->costs(self::TODAY));
+        $this->assertCount(1, $platform->inventory(self::TODAY)['vms'], 'the file covers the whole vCenter');
+        $this->assertSame([''], array_column($platform->inventory(self::TODAY)['coverage'], 'host'));
     }
 
     public function testFileAndApiAreNotMixedUp(): void
