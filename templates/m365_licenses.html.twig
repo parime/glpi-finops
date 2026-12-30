@@ -247,10 +247,10 @@
                         </td>
                         <td>{% if row.assignable %}
                            {{ row.unassigned is null ? ui.units(null) : _n('%d license', '%d licenses', row.unassigned, 'finops')|format(row.unassigned) }}
-                           {{ ui.finding(row, row.unassigned_cost, followed[row.sku_id ~ ':unassigned'] ?? null, states, reco_url, can_ticket) }}{% endif %}</td>
+                           {{ ui.finding(row, row.unassigned_cost, followed[row.sku_id ~ ':unassigned'] ?? null, states, reco_url, can_ticket and row.unassigned is not null) }}{% endif %}</td>
                         <td>
                            {{ row.disabled is null ? ui.units(null) : _n('%d license', '%d licenses', row.disabled, 'finops')|format(row.disabled) }}
-                           {{ ui.finding(row, row.disabled_cost, followed[row.sku_id ~ ':disabled'] ?? null, states, reco_url, can_ticket) }}
+                           {{ ui.finding(row, row.disabled_cost, followed[row.sku_id ~ ':disabled'] ?? null, states, reco_url, can_ticket and row.disabled is not null) }}
                         </td>
                      </tr>
                   {% endfor %}
