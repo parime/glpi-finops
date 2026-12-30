@@ -56,25 +56,27 @@ final class TimeCreditMonitor
     /**
      * Tâches décomptées d'un forfait : une ligne par tâche datée dans la période, avec sa durée
      * réelle et sa durée décomptée (arrondie, ou 0 si la tâche est marquée « non décomptée »).
-     * $ticketId restreint à un ticket.
+     * $ticketId restreint à un ticket, $until aux tâches datées de ce jour au plus tard.
      *
      * @param array<string, mixed> $credit Ligne de la table des forfaits.
      * @return list<array{id: int, tickets_id: int, ticket: string, date: string, users_id_tech: int,
      *     taskcategories_id: int, seconds: int, counted: int, excluded: bool, reason: string}>
      */
-    public static function tasks(array $credit, int $ticketId = 0): array
+    public static function tasks(array $credit, int $ticketId = 0, ?string $until = null): array
     {
         global $DB;
 
         $tasks = TicketTask::getTable();
         $tickets = Ticket::getTable();
         $links = Ticket_Contract::getTable();
+        $last = (string) $credit['end_date'];
+        $last = $until === null ? $last : min($last, $until);
         $where = [
             "$links.contracts_id" => (int) $credit['contracts_id'],
             "$tickets.is_deleted" => 0,
             ["$tasks.actiontime" => ['>', 0]],
             ["$tasks.date" => ['>=', $credit['begin_date'] . ' 00:00:00']],
-            ["$tasks.date" => ['<=', $credit['end_date'] . ' 23:59:59']],
+            ["$tasks.date" => ['<=', $last . ' 23:59:59']],
         ];
         if ($ticketId > 0) {
             $where["$tasks.tickets_id"] = $ticketId;
@@ -179,7 +181,8 @@ final class TimeCreditMonitor
 
     /**
      * Évaluation d'un forfait : crédit disponible (quantité et report), consommé, solde, part
-     * consommée, niveaux atteints, statut, situation de la période et valorisation facultative.
+     * consommée, niveaux atteints, statut, situation de la période et valorisation facultative
+     * (TimeCreditRates).
      * Les quantités « *_hours » sont en heures, les autres dans l'unité du forfait.
      *
      * @param array<string, mixed> $credit
@@ -192,15 +195,15 @@ final class TimeCreditMonitor
         $perDay = (float) $credit['hours_per_day'];
         $carried = self::carriedHours($credit);
         $available = self::quantityHours($credit) + $carried;
-        $consumed = self::consumedHours($credit);
+        $tasks = self::tasks($credit);
+        $consumed = round(array_sum(array_column($tasks, 'counted')) / 3600, 4);
         $levels = TimeCreditMath::levels(
             $available,
             $consumed,
             (int) $credit['warning_threshold'],
             (int) $credit['critical_threshold']
         );
-        $rate = (float) $credit['hourly_rate'];
-        $overrun = max(0.0, $consumed - $available);
+        $value = TimeCreditRates::value($credit, $tasks, $available);
 
         return [
             'available_hours' => round($available, 4),
@@ -218,8 +221,10 @@ final class TimeCreditMonitor
                 (string) $credit['end_date'],
                 $today
             ),
-            'consumed_value'  => $rate > 0 ? round($consumed * $rate, 2) : null,
-            'overrun_value'   => $rate > 0 ? round($overrun * $rate, 2) : null,
+            'consumed_value'  => $value['total'] ?? null,
+            'overrun_value'   => $value['overrun'] ?? null,
+            'value_by_rate'   => $value['rates'] ?? [],
+            'unrated_hours'   => $value['unrated'] ?? 0.0,
         ];
     }
 

@@ -115,6 +115,10 @@ final class SupportStatement
         }
         $lines = array_merge($lines, self::frozen($closed, $level));
         $names = SupportNames::tree('glpi_entities', $scope);
+        // Un relevé clos garde le nom que le client avait à la clôture.
+        foreach ($closed as $id => $kept) {
+            $names[$id] = $kept['entity'] !== '' ? $kept['entity'] : $names[$id];
+        }
         foreach ($lines as &$line) {
             $line['entity'] = $names[$line['entities_id']];
         }
@@ -307,7 +311,8 @@ final class SupportStatement
      * Relevés clos des entités pour ce mois.
      *
      * @param list<int> $scope
-     * @return array<int, array{id: int, user: string, date: string}> Par entité.
+     * @return array<int, array{id: int, user: string, date: string, entity: string}> Par entité ; entity
+     *     est vide pour un mois clos avant la version qui garde aussi les soldes des forfaits (#156).
      */
     private static function closed(array $scope, string $month): array
     {
@@ -322,9 +327,10 @@ final class SupportStatement
         ]);
         foreach ($rows as $row) {
             $closed[(int) $row['entities_id']] = [
-                'id'   => (int) $row['id'],
-                'user' => (string) getUserName((int) $row['users_id']),
-                'date' => (string) $row['date_creation'],
+                'id'     => (int) $row['id'],
+                'user'   => (string) getUserName((int) $row['users_id']),
+                'date'   => (string) $row['date_creation'],
+                'entity' => (string) ($row['entity'] ?? ''),
             ];
         }
 
@@ -336,7 +342,7 @@ final class SupportStatement
      * utilisateur qui ne lit pas toutes les tâches ne voit que celles qu'il peut lire dans GLPI ;
      * seul celui qui les lit toutes voit aussi les lignes d'une tâche supprimée depuis.
      *
-     * @param array<int, array{id: int, user: string, date: string}> $closed
+     * @param array<int, array{id: int, user: string, date: string, entity: string}> $closed
      * @return list<array<string, mixed>>
      */
     private static function frozen(array $closed, string $level): array
@@ -427,7 +433,7 @@ final class SupportStatement
      *
      * @param list<array<string, mixed>> $lines
      * @param array<int, string> $names
-     * @param array<int, array{id: int, user: string, date: string}> $closed
+     * @param array<int, array{id: int, user: string, date: string, entity: string}> $closed
      * @param array<int, int> $late
      * @return list<array<string, mixed>>
      */
@@ -467,8 +473,8 @@ final class SupportStatement
     }
 
     /**
-     * Clôt le mois pour le client : les lignes de chaque entité encore ouverte sont copiées telles
-     * quelles. L'appelant a vérifié le droit UPDATE et closeRefusal().
+     * Clôt le mois pour le client : les lignes de chaque entité encore ouverte et les soldes de ses
+     * forfaits sont copiés tels quels. L'appelant a vérifié le droit UPDATE et closeRefusal().
      *
      * @return int Nombre d'entités closes.
      */
@@ -481,15 +487,18 @@ final class SupportStatement
             return 0;
         }
         $now = (string) ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'));
+        $credits = SupportCredits::rows($statement['open'], [], $month);
+        $names = SupportNames::tree('glpi_entities', $statement['open']);
         $DB->beginTransaction();
         try {
             $ids = [];
             foreach ($statement['open'] as $open) {
                 $DB->insert(SupportTables::STATEMENTS, [
                     'entities_id' => $open, 'month' => $month, 'users_id' => (int) Session::getLoginUserID(),
-                    'date_creation' => $now,
+                    'date_creation' => $now, 'entity' => $names[$open],
                 ]);
                 $ids[$open] = (int) $DB->insertId();
+                SupportCredits::freeze($ids[$open], $credits[$open] ?? []);
             }
             $rows = 0;
             foreach ($statement['lines'] as $line) {
@@ -540,7 +549,9 @@ final class SupportStatement
             return 0;
         }
         $ids = array_column($closed, 'id');
-        $DB->delete(SupportTables::LINES, ['plugin_finops_supportstatements_id' => $ids]);
+        foreach ([SupportTables::LINES, SupportTables::CREDITS] as $table) {
+            $DB->delete($table, ['plugin_finops_supportstatements_id' => $ids]);
+        }
         $DB->delete(SupportTables::STATEMENTS, ['id' => $ids]);
         AccountingExport::record(
             AccountingExport::ACTION_SUPPORT_REOPEN,

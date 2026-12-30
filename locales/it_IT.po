@@ -3797,12 +3797,6 @@ msgid "Hourly rate (optional)"
 msgstr "Tariffa oraria (facoltativa)"
 
 msgid ""
-"Values the consumed time and the overrun. Leave empty to show only times."
-msgstr ""
-"Valorizza il tempo consumato e lo sforamento. Lasciare vuoto per mostrare "
-"solo i tempi."
-
-msgid ""
 "Hours or days bought by a customer for a period, on a GLPI contract, and "
 "counted from the duration of the tasks of the tickets linked to that "
 "contract: balance, alerts and monthly statement."
@@ -7247,3 +7241,124 @@ msgstr "Per essere avvisati via e-mail prima di una scadenza, usi gli allarmi di
 
 msgid "Leave it out of the totals"
 msgstr "Lasciare fuori dai totali"
+
+#, php-format
+msgid "%1$s hours at %2$s: %3$s"
+msgstr "%1$s ore a %2$s: %3$s"
+
+msgid "A task is valued at the rate in force on its date: the rate of its category, else of the closest parent category, else of all categories, else the hourly rate of the time credit. A new rate does not change the tasks done before its first day."
+msgstr "Un'attività è valorizzata con la tariffa in vigore alla sua data: quella della sua categoria, altrimenti della categoria superiore più vicina, altrimenti di tutte le categorie, altrimenti la tariffa oraria del pacchetto. Una nuova tariffa non cambia le attività svolte prima del suo primo giorno."
+
+msgid "All the other categories"
+msgstr "Tutte le altre categorie"
+
+msgid "Applies to its subcategories too. Empty: all the categories without their own rate."
+msgstr "Vale anche per le sue sottocategorie. Vuoto: tutte le categorie senza tariffa propria."
+
+msgid "Balance of the time credits and tasks of the month, one part per entity, without technician names or amounts."
+msgstr "Saldo dei pacchetti ore e attività del mese, una parte per entità, senza nomi dei tecnici né importi."
+
+#, php-format
+msgid "Closed on %s"
+msgstr "Chiuso il %s"
+
+msgid "Closing the month keeps these balances with the lines."
+msgstr "Chiudendo il mese questi saldi sono conservati con le righe."
+
+msgid "Customer statement (PDF)"
+msgstr "Rendiconto cliente (PDF)"
+
+msgid "Customer view of the time credits (own entity, read only)"
+msgstr "Vista cliente dei pacchetti ore (propria entità, sola lettura)"
+
+msgid "Customer view of the time credits"
+msgstr "Vista cliente dei pacchetti ore"
+
+msgid "Customers can follow their own time credits in the simplified interface: balance, tasks of the tickets they can read, closed months, never a rate or an amount. Turned off by default. To turn it on: Administration > Profiles, open the profile of the customers, FinOps tab, tick Read on the customer view line."
+msgstr "I clienti possono seguire i propri pacchetti ore nell'interfaccia semplificata: saldo, attività dei ticket che possono leggere, mesi chiusi, mai una tariffa o un importo. Disattivato per impostazione predefinita. Per attivarlo: Amministrazione > Profili, aprire il profilo dei clienti, scheda FinOps, spuntare Lettura sulla riga della vista cliente."
+
+msgid "Each amount is rounded to the cent, then added up."
+msgstr "Ogni importo è arrotondato al centesimo, poi sommato."
+
+msgid "From"
+msgstr "Dal"
+
+msgid "Give an hourly rate of zero or more and its first day."
+msgstr "Indicare una tariffa oraria pari o superiore a zero e il suo primo giorno."
+
+#, php-format
+msgid "Hours without a rate, missing from the value: %s."
+msgstr "Ore senza tariffa, assenti dal valore: %s."
+
+msgid "If you have access to several entities, choose another one at the top of the page."
+msgstr "Se ha accesso a più entità, ne scelga un'altra in alto nella pagina."
+
+msgid "In force"
+msgstr "In vigore"
+
+#, php-format
+msgid "Including %s carried over"
+msgstr "Di cui %s riportati"
+
+msgid "No task you can read for this month."
+msgstr "Nessuna attività leggibile per questo mese."
+
+msgid "No time credit for this entity"
+msgstr "Nessun pacchetto ore per questa entità"
+
+#, php-format
+msgid "Other tasks counted this month, that you cannot read: %s hours."
+msgstr "Altre attività conteggiate questo mese, che non può leggere: %s ore."
+
+msgid "PDF with rates and amounts"
+msgstr "PDF con tariffe e importi"
+
+msgid "Pick a time credit and a month to see the work done on your tickets. For any question, open a ticket."
+msgstr "Scelga un pacchetto e un mese per vedere il lavoro svolto sui suoi ticket. Per qualsiasi domanda, apra un ticket."
+
+msgid "Provisional: the month is not closed, the figures can still change"
+msgstr "Provvisorio: il mese non è chiuso, le cifre possono ancora cambiare"
+
+msgid "Rates by task category"
+msgstr "Tariffe per categoria di attività"
+
+msgid "Replaced"
+msgstr "Sostituita"
+
+msgid "The PDF statement needs the right to see all tickets and private tasks: no task may be missing."
+msgstr "Il rendiconto PDF richiede il diritto di vedere tutti i ticket e le attività private: nessuna attività può mancare."
+
+msgid "The balance of a time credit counts each task rounded by the rule of the credit; the list shows the duration entered."
+msgstr "Il saldo di un pacchetto conta ogni attività arrotondata secondo la sua regola; l'elenco mostra la durata inserita."
+
+msgid "The figures of a closed month no longer change, even if a task is changed afterwards."
+msgstr "Le cifre di un mese chiuso non cambiano più, anche se un'attività viene modificata in seguito."
+
+msgid "The hours of each rate are added up, then the amount is rounded to the cent."
+msgstr "Le ore di ogni tariffa sono sommate, poi l'importo è arrotondato al centesimo."
+
+msgid "The hours or days your organisation bought for support, what was used and what remains."
+msgstr "Le ore o i giorni acquistati dalla sua organizzazione per il supporto, quanto è stato usato e quanto resta."
+
+msgid "This month was closed by an earlier version, which did not keep the balance of the time credits."
+msgstr "Questo mese è stato chiuso da una versione precedente, che non conservava il saldo dei pacchetti ore."
+
+msgid "Time credits at the end of the month"
+msgstr "Pacchetti ore a fine mese"
+
+#, php-format
+msgid "Time spent statement, %s"
+msgstr "Rendiconto del tempo impiegato, %s"
+
+#, php-format
+msgid "Too many tasks for a PDF (%d at most): choose one entity, or use the CSV export."
+msgstr "Troppe attività per un PDF (al massimo %d): scelga una sola entità o l'esportazione CSV."
+
+msgid "Used in total"
+msgstr "Consumato in totale"
+
+msgid "Used this month"
+msgstr "Consumato questo mese"
+
+msgid "Values the consumed time and the overrun, for the task categories without their own rate. Leave empty to show only times."
+msgstr "Valorizza il tempo consumato e lo sforamento, per le categorie di attività senza tariffa propria. Lasciare vuoto per mostrare solo i tempi."

@@ -22,6 +22,7 @@ use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\TimeCredit;
 use GlpiPlugin\Finops\TimeCreditMath;
 use GlpiPlugin\Finops\TimeCreditMonitor;
+use GlpiPlugin\Finops\TimeCreditRates;
 
 // Forfaits de temps (issue #138), Gestion > FinOps > Budgets > Forfaits de temps, et onglets des
 // contrats et des tickets. Lecture : droit READ du plugin et entité du forfait ; créer, modifier,
@@ -69,6 +70,25 @@ if (isset($_POST['add'])) {
     }
     if ($credit->update(['id' => $id] + $input)) {
         Session::addMessageAfterRedirect(htmlescape(__('Time credit saved.', 'finops')), false, INFO);
+    }
+    Html::redirect($pageUrl . '?' . http_build_query(['id' => $id]));
+} elseif (isset($_POST['add_rate']) || isset($_POST['delete_rate'])) {
+    // Tarifs du forfait par catégorie de tâche, à partir d'une date (issue #156).
+    Session::checkRight(Menu::RIGHTNAME, UPDATE);
+    $credit->check($id, UPDATE);
+    if (isset($_POST['delete_rate'])) {
+        TimeCreditRates::delete($id, (int) $_POST['delete_rate']);
+        Session::addMessageAfterRedirect(htmlescape(__('Rate deleted.', 'finops')), false, INFO);
+    } else {
+        $saved = TimeCreditRates::save(
+            $id,
+            (int) ($_POST['taskcategories_id'] ?? 0),
+            $_POST['category_rate'] ?? '',
+            $_POST['rate_begin'] ?? ''
+        );
+        Session::addMessageAfterRedirect(htmlescape($saved
+            ? __('Rate saved.', 'finops')
+            : __('Give an hourly rate of zero or more and its first day.', 'finops')), false, $saved ? INFO : ERROR);
     }
     Html::redirect($pageUrl . '?' . http_build_query(['id' => $id]));
 } elseif (isset($_POST['purge'])) {
@@ -161,6 +181,7 @@ TemplateRenderer::getInstance()->display('@finops/timecredits.html.twig', [
     'statuses'      => TimeCredit::statuses(),
     'period_states' => TimeCredit::periodStates(),
     'levels'        => TimeCredit::levels(),
+    'rates'         => $selected === null ? [] : TimeCreditRates::listing((int) $selected['id']),
     'units'         => TimeCredit::units(),
     'roundings'     => TimeCredit::roundings(),
     'defaults'      => TimeCredit::defaults(),

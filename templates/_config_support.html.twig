@@ -13,7 +13,7 @@
  # -------------------------------------------------------------------------
  #}
 
-{# Onglet Support de la configuration (issue #166) : tarif horaire par défaut, catégories de tâches
+{# Onglet Support de la configuration (issue #166, vue client #156) : tarif horaire par défaut, catégories de tâches
    non facturables, tarif propre à un technicien. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 <form method="post" action="">
@@ -85,4 +85,14 @@
          </table>
       </div>
    {% endif %}
+</div>
+
+{# Vue client (issue #156) : aucun réglage ici, l'accès est un droit de profil, donné à personne au départ. #}
+<div class="card mb-3" style="max-width: 1100px;">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-eye me-2"></i>{{ __('Customer view of the time credits', 'finops') }}</h3>
+   </div>
+   <div class="card-body">
+      <p class="mb-0">{{ __('Customers can follow their own time credits in the simplified interface: balance, tasks of the tickets they can read, closed months, never a rate or an amount. Turned off by default. To turn it on: Administration > Profiles, open the profile of the customers, FinOps tab, tick Read on the customer view line.', 'finops') }}</p>
+   </div>
 </div>

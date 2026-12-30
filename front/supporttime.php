@@ -19,6 +19,9 @@ use Glpi\Application\View\TemplateRenderer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\SupportCredits;
+use GlpiPlugin\Finops\SupportPdf;
+use GlpiPlugin\Finops\SupportNames;
 use GlpiPlugin\Finops\SupportStatement;
 
 // Relevé mensuel du temps passé par client (issue #166), Gestion > FinOps > Coûts > Coûts du support >
@@ -42,6 +45,9 @@ TemplateRenderer::getInstance()->display('@finops/supporttime.html.twig', [
     'form_url'      => Menu::url('supporttime.form'),
     'filters'       => $filters,
     'statement'     => $statement,
+    'credits'       => SupportCredits::rows($statement['open'], $statement['closed'], $filters['month']),
+    'entities'      => SupportNames::tree('glpi_entities', [...$statement['open'], ...$statement['closed']]),
+    'pdf_refusal'   => SupportPdf::refusal($statement),
     'statuses'      => SupportStatement::statuses(),
     'max_lines'     => SupportStatement::MAX_LINES,
     'can_manage'    => (bool) Session::haveRight(Menu::RIGHTNAME, UPDATE),

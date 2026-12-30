@@ -4992,11 +4992,6 @@ msgstr ""
 msgid "Used up threshold (%)"
 msgstr ""
 
-#: templates/_timecredit.html.twig
-msgid ""
-"Values the consumed time and the overrun. Leave empty to show only times."
-msgstr ""
-
 #: templates/_timecredit.html.twig templates/budgets.html.twig
 msgid "Warning threshold (%)"
 msgstr ""
@@ -8324,4 +8319,197 @@ msgstr ""
 
 #: templates/virtualtags.html.twig
 msgid "then assign"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid ""
+"Balance of the time credits and tasks of the month, one part per entity, "
+"without technician names or amounts."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Customer statement (PDF)"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "PDF with rates and amounts"
+msgstr ""
+
+#: templates/supporttime.html.twig templates/pdf/supportstatement.html.twig
+msgid "Time credits at the end of the month"
+msgstr ""
+
+#: templates/supporttime.html.twig templates/pdf/supportstatement.html.twig
+#: templates/customercredits.html.twig
+msgid "Used this month"
+msgstr ""
+
+#: templates/supporttime.html.twig templates/pdf/supportstatement.html.twig
+#: templates/customercredits.html.twig
+msgid "Used in total"
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Closing the month keeps these balances with the lines."
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig
+#, php-format
+msgid "Closed on %s"
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig
+msgid "Provisional: the month is not closed, the figures can still change"
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig
+msgid ""
+"This month was closed by an earlier version, which did not keep the balance "
+"of the time credits."
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig
+msgid ""
+"The balance of a time credit counts each task rounded by the rule of the "
+"credit; the list shows the duration entered."
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig
+msgid "Each amount is rounded to the cent, then added up."
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid ""
+"Values the consumed time and the overrun, for the task categories without "
+"their own rate. Leave empty to show only times."
+msgstr ""
+
+#: templates/_config_support.html.twig
+msgid "Customer view of the time credits"
+msgstr ""
+
+#: templates/_config_support.html.twig
+msgid ""
+"Customers can follow their own time credits in the simplified interface: "
+"balance, tasks of the tickets they can read, closed months, never a rate or "
+"an amount. Turned off by default. To turn it on: Administration > Profiles, "
+"open the profile of the customers, FinOps tab, tick Read on the customer "
+"view line."
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+msgid "Rates by task category"
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+msgid ""
+"A task is valued at the rate in force on its date: the rate of its category, "
+"else of the closest parent category, else of all categories, else the hourly "
+"rate of the time credit. A new rate does not change the tasks done before "
+"its first day."
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+#, php-format
+msgid "%1$s hours at %2$s: %3$s"
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+msgid ""
+"The hours of each rate are added up, then the amount is rounded to the cent."
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+#, php-format
+msgid "Hours without a rate, missing from the value: %s."
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+msgid "From"
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+msgid "All the other categories"
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+msgid "In force"
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+msgid "Replaced"
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+msgid ""
+"Applies to its subcategories too. Empty: all the categories without their "
+"own rate."
+msgstr ""
+
+#: templates/customercredits.html.twig
+msgid ""
+"The hours or days your organisation bought for support, what was used and "
+"what remains."
+msgstr ""
+
+#: templates/customercredits.html.twig
+msgid ""
+"Pick a time credit and a month to see the work done on your tickets. For any "
+"question, open a ticket."
+msgstr ""
+
+#: templates/customercredits.html.twig
+msgid "No time credit for this entity"
+msgstr ""
+
+#: templates/customercredits.html.twig
+msgid ""
+"If you have access to several entities, choose another one at the top of the "
+"page."
+msgstr ""
+
+#: templates/customercredits.html.twig
+#, php-format
+msgid "Including %s carried over"
+msgstr ""
+
+#: templates/customercredits.html.twig
+msgid "No task you can read for this month."
+msgstr ""
+
+#: templates/customercredits.html.twig
+#, php-format
+msgid "Other tasks counted this month, that you cannot read: %s hours."
+msgstr ""
+
+#: templates/customercredits.html.twig
+msgid ""
+"The figures of a closed month no longer change, even if a task is changed "
+"afterwards."
+msgstr ""
+
+#: front/timecredit.php:91
+msgid "Give an hourly rate of zero or more and its first day."
+msgstr ""
+
+#: src/Profile.php:68
+msgid "Customer view of the time credits (own entity, read only)"
+msgstr ""
+
+#: src/SupportPdf.php:46
+msgid ""
+"The PDF statement needs the right to see all tickets and private tasks: no "
+"task may be missing."
+msgstr ""
+
+#: src/SupportPdf.php:53
+#, php-format
+msgid ""
+"Too many tasks for a PDF (%d at most): choose one entity, or use the CSV "
+"export."
+msgstr ""
+
+#: src/SupportPdf.php:121
+#, php-format
+msgid "Time spent statement, %s"
 msgstr ""

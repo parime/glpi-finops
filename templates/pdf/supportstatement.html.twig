@@ -1,0 +1,108 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Relevé du temps passé d'un client en PDF (issue #156, SupportPdf), rendu par writeHTML() de TCPDF :
+   tableaux simples et styles écrits dans les cellules, seuls compris par cette bibliothèque. #}
+{% import _self as ui %}
+{# Texte libre : une balise vide après chaque dièse, sinon TCPDF 7 (GLPI 12) prend « #51 » pour une
+   couleur mal écrite et la complète en « #510000 ». Une cellule vide laisse un trait parasite : tiret. #}
+{% macro text(value) %}{% if value is empty %}-{% endif %}{% for part in value|split('#') %}{% if not loop.first %}#<b></b>{% endif %}{{ part }}{% endfor %}{% endmacro %}
+{% macro number(value) %}{{ value|number_format(2, '.', ' ') }}{% endmacro %}
+{# block : head (en-tête et soldes), lines (tableau de tâches), foot (totaux). #}
+{% set head = 'background-color:#e6e9ef;font-weight:bold' %}
+{% if block == 'head' %}
+<h1 style="font-size:14pt">{{ __('Time spent statement', 'finops') }}</h1>
+<p><b>{{ __('Customer (entity)', 'finops') }}</b> : {{ ui.text(entity) }}<br />
+   <b>{{ __('Month', 'finops') }}</b> : {{ month }}<br />
+   <b>{{ __('Statement', 'finops') }}</b> :
+   {% if closed %}{{ __('Closed on %s', 'finops')|format(closed.date) }}{% else %}{{ __('Provisional: the month is not closed, the figures can still change', 'finops') }}{% endif %}</p>
+
+{% if closed and closed.entity == '' %}
+   <p><i>{{ __('This month was closed by an earlier version, which did not keep the balance of the time credits.', 'finops') }}</i></p>
+{% endif %}
+{% if credits is not empty %}
+   <h2 style="font-size:11pt">{{ __('Time credits at the end of the month', 'finops') }}</h2>
+   <table border="1" cellpadding="3">
+      <thead>
+         <tr style="{{ head }}">
+            <th width="30%">{{ __('Name') }}</th>
+            <th width="22%">{{ __('Period', 'finops') }}</th>
+            <th width="12%" align="right">{{ __('Available', 'finops') }}</th>
+            <th width="12%" align="right">{{ __('Used this month', 'finops') }}</th>
+            <th width="12%" align="right">{{ __('Used in total', 'finops') }}</th>
+            <th width="12%" align="right">{{ __('Remaining', 'finops') }}</th>
+         </tr>
+      </thead>
+      <tbody>
+         {% for credit in credits %}
+            <tr nobr="true">
+               <td width="30%">{{ ui.text(credit.name) }}</td>
+               <td width="22%">{{ credit.begin_date }} - {{ credit.end_date }}</td>
+               <td width="12%" align="right">{{ ui.number(credit.available) }} {{ credit.unit_suffix }}</td>
+               <td width="12%" align="right">{{ ui.number(credit.month_consumed) }} {{ credit.unit_suffix }}</td>
+               <td width="12%" align="right">{{ ui.number(credit.consumed) }} {{ credit.unit_suffix }}</td>
+               <td width="12%" align="right">{{ ui.number(credit.remaining) }} {{ credit.unit_suffix }}</td>
+            </tr>
+         {% endfor %}
+      </tbody>
+   </table>
+{% endif %}
+
+<h2 style="font-size:11pt">{{ __('Tasks of the month', 'finops') }}</h2>
+{% if lines is empty %}
+   <p>{{ __('No task for this customer and this month', 'finops') }}</p>
+{% endif %}
+{% elseif block == 'lines' %}
+   {% set wide = with_amounts ? '24%' : '46%' %}
+   <table border="1" cellpadding="3">
+      <thead>
+         <tr style="{{ head }}">
+            <th width="11%">{{ __('Date') }}</th>
+            <th width="{{ wide }}">{{ _n('Ticket', 'Tickets', 1) }}</th>
+            <th width="16%">{{ __('Task category', 'finops') }}</th>
+            <th width="10%" align="right">{{ __('Duration (hours)', 'finops') }}</th>
+            <th width="17%">{{ __('Billing', 'finops') }}</th>
+            {% if with_amounts %}
+               <th width="11%" align="right">{{ __('Hourly rate', 'finops') }}</th>
+               <th width="11%" align="right">{{ __('Amount', 'finops') }}</th>
+            {% endif %}
+         </tr>
+      </thead>
+      <tbody>
+         {% for line in lines %}
+            <tr nobr="true">
+               <td width="11%">{{ line.date|slice(0, 10) }}</td>
+               <td width="{{ wide }}">#<b></b>{{ line.tickets_id }} {{ ui.text(line.ticket) }}</td>
+               <td width="16%">{{ ui.text(line.category) }}</td>
+               <td width="10%" align="right">{{ line.seconds > 0 ? ui.number(line.seconds / 3600) : __('Not entered', 'finops') }}</td>
+               <td width="17%">{{ statuses[line.status].label ?? line.status }}</td>
+               {% if with_amounts %}
+                  <td width="11%" align="right">{% if line.rate is not null %}{{ ui.number(line.rate) }} {{ line.currency }}{% else %}-{% endif %}</td>
+                  <td width="11%" align="right">{% if line.amount is not null %}{{ ui.number(line.amount) }} {{ line.currency }}{% elseif line.status == 'billable' %}{{ __('Unknown', 'finops') }}{% else %}-{% endif %}</td>
+               {% endif %}
+            </tr>
+         {% endfor %}
+      </tbody>
+   </table>
+{% else %}
+   {% if lines is not empty %}
+   <p>{{ __('Hours to bill', 'finops') }} : <b>{{ ui.number(hours.billable ?? 0) }}</b><br />
+      {{ __('Hours covered by a time credit', 'finops') }} : <b>{{ ui.number(hours.credit ?? 0) }}</b><br />
+      {{ __('Hours not billed', 'finops') }} : <b>{{ ui.number((hours.not_billable ?? 0) + (hours.excluded ?? 0) + (hours.already_billed ?? 0)) }}</b>
+      {% if with_amounts %}
+         {% for currency, amount in amounts %}<br />{{ __('Amount to bill', 'finops') }} : <b>{{ ui.number(amount) }} {{ currency }}</b>{% endfor %}
+      {% endif %}</p>
+   {% endif %}
+<p style="font-size:7pt">{{ __('The balance of a time credit counts each task rounded by the rule of the credit; the list shows the duration entered.', 'finops') }}{% if with_amounts %} {{ __('Each amount is rounded to the cent, then added up.', 'finops') }}{% endif %}</p>
+{% endif %}

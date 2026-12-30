@@ -163,7 +163,7 @@
       {{ fields.numberField('hourly_rate', creation ? '' : credit.hourly_rate, __('Hourly rate (optional)', 'finops'), {
          'min': 0,
          'step': 0.01,
-         'add_field_html': '<div class="form-hint">' ~ __('Values the consumed time and the overrun. Leave empty to show only times.', 'finops')|e ~ '</div>',
+         'add_field_html': '<div class="form-hint">' ~ __('Values the consumed time and the overrun, for the task categories without their own rate. Leave empty to show only times.', 'finops')|e ~ '</div>',
       }) }}
       {{ fields.textField('currency', creation ? defaults.currency : credit.currency, __('Currency', 'finops'), {'maxlength': 3}) }}
       {{ fields.sliderField('is_active', creation ? 1 : (credit.is_active ? 1 : 0), __('Active')) }}

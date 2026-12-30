@@ -65,6 +65,7 @@ trait SupportFixtures
         ]), false), 'id');
         if ($statements !== []) {
             $DB->delete(SupportTables::LINES, ['plugin_finops_supportstatements_id' => $statements]);
+            $DB->delete(SupportTables::CREDITS, ['plugin_finops_supportstatements_id' => $statements]);
             $DB->delete(SupportTables::STATEMENTS, ['id' => $statements]);
         }
         $DB->delete(AccountingExportTables::EXPORTS, ['entities_id' => $entities]);

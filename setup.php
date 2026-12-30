@@ -23,6 +23,7 @@ use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\CostLine;
 use GlpiPlugin\Finops\CostView;
+use GlpiPlugin\Finops\CustomerCredits;
 use GlpiPlugin\Finops\DashboardCards;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\Profile;
@@ -77,6 +78,16 @@ function plugin_init_finops(): void
     // onglets) et tous les réglages dans la page de configuration du plugin (Configuration > Plugins).
     $PLUGIN_HOOKS[Hooks::MENU_TOADD]['finops'] = ['management' => [Menu::class]];
     $PLUGIN_HOOKS[Hooks::CONFIG_PAGE]['finops'] = 'front/config.php';
+
+    // Vue client des forfaits de temps (issue #156), interface simplifiée : le cœur ne garde sur un
+    // profil simplifié que les droits de cette liste. Entrée de menu seulement avec ce droit.
+    if (!in_array(CustomerCredits::RIGHTNAME, \Profile::$helpdesk_rights, true)) {
+        \Profile::$helpdesk_rights[] = CustomerCredits::RIGHTNAME;
+    }
+    if (CustomerCredits::canView()) {
+        $PLUGIN_HOOKS[Hooks::HELPDESK_MENU_ENTRY]['finops'] = '/front/' . CustomerCredits::PAGE . '.php';
+        $PLUGIN_HOOKS[Hooks::HELPDESK_MENU_ENTRY_ICON]['finops'] = TimeCredit::getIcon();
+    }
 
     // Clés AWS, secret Azure, clés OVHcloud, identifiants Sangfor et jeton OpenCost, chiffrés par GLPIKey : déclarés
     // pour que la commande de changement de clé de GLPI (security:change_key) les rechiffre.

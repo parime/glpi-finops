@@ -59,6 +59,15 @@
                   <i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export the statement (CSV)', 'finops') }}
                </a>
             {% endif %}
+            {% if pdf_refusal == '' and (statement.lines is not empty or credits is not empty) %}
+               {% set pdf = {'entity': filters.entity, 'recursive': filters.recursive ? 1 : 0, 'month': filters.month, 'format': 'pdf'} %}
+               <a class="btn btn-outline-secondary" href="{{ export_url }}?{{ pdf|url_encode }}" title="{{ __('Balance of the time credits and tasks of the month, one part per entity, without technician names or amounts.', 'finops') }}">
+                  <i class="ti ti-file-type-pdf me-1"></i>{{ __('Customer statement (PDF)', 'finops') }}
+               </a>
+               <a class="btn btn-outline-secondary" href="{{ export_url }}?{{ pdf|merge({'amounts': 1})|url_encode }}">
+                  <i class="ti ti-file-type-pdf me-1"></i>{{ __('PDF with rates and amounts', 'finops') }}
+               </a>
+            {% endif %}
          </div>
       </div>
    </form>
@@ -156,6 +165,43 @@
                   </tfoot>
                </table>
             </div>
+         </div>
+      {% endif %}
+
+      {% if credits is not empty %}
+         <div class="card mb-3">
+            <div class="card-header"><h3 class="card-title"><i class="ti ti-hourglass me-2"></i>{{ __('Time credits at the end of the month', 'finops') }}</h3></div>
+            <div class="table-responsive">
+               <table class="table table-sm table-hover card-table mb-0" id="finops-time-credits">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ __('Customer (entity)', 'finops') }}</th>
+                        <th scope="col">{{ __('Name') }}</th>
+                        <th scope="col">{{ __('Period', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Available', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Used this month', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Used in total', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Remaining', 'finops') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for entity, own in credits %}
+                        {% for credit in own %}
+                           <tr>
+                              <td>{{ entities[entity] ?? '#' ~ entity }}</td>
+                              <td>{{ credit.name }}</td>
+                              <td class="text-nowrap">{{ credit.begin_date }} - {{ credit.end_date }}</td>
+                              <td class="text-end">{{ ui.hours(credit.available) }} {{ credit.unit_suffix }}</td>
+                              <td class="text-end">{{ credit.month_consumed|number_format(2, '.', ' ') }} {{ credit.unit_suffix }}</td>
+                              <td class="text-end">{{ credit.consumed|number_format(2, '.', ' ') }} {{ credit.unit_suffix }}</td>
+                              <td class="text-end{{ credit.remaining < 0 ? ' text-danger fw-bold' : '' }}">{{ credit.remaining|number_format(2, '.', ' ') }} {{ credit.unit_suffix }}</td>
+                           </tr>
+                        {% endfor %}
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+            <div class="card-body small text-muted">{{ __('Closing the month keeps these balances with the lines.', 'finops') }}</div>
          </div>
       {% endif %}
 

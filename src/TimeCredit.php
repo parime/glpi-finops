@@ -278,7 +278,9 @@ class TimeCredit extends RecordBase
     {
         global $DB;
 
-        $DB->delete(TimeCreditTables::ALERTS, ['plugin_finops_timecredits_id' => $this->getID()]);
+        foreach ([TimeCreditTables::ALERTS, TimeCreditTables::RATES] as $table) {
+            $DB->delete($table, ['plugin_finops_timecredits_id' => $this->getID()]);
+        }
     }
 
     /**

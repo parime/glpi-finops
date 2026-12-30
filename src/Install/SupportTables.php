@@ -23,14 +23,15 @@ use Migration;
 
 /**
  * Tables des coûts du support (issue #166) : tarifs horaires des techniciens, relevés mensuels clos
- * par entité et leurs lignes figées. Les coûts et les tâches restent dans GLPI, lus et jamais
- * modifiés. Découvertes par FeatureTablesRegistry.
+ * par entité, leurs lignes et leurs soldes de forfaits figés (issue #156). Les coûts et les tâches
+ * restent dans GLPI, lus et jamais modifiés. Découvertes par FeatureTablesRegistry.
  */
 final class SupportTables implements FeatureTables
 {
     public const RATES = 'glpi_plugin_finops_supportrates';
     public const STATEMENTS = 'glpi_plugin_finops_supportstatements';
     public const LINES = 'glpi_plugin_finops_supportstatementlines';
+    public const CREDITS = 'glpi_plugin_finops_supportstatementcredits';
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
@@ -50,6 +51,7 @@ final class SupportTables implements FeatureTables
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
                 `entities_id` int {$keySign} NOT NULL DEFAULT '0',
                 `month` char(7) NOT NULL DEFAULT '',
+                `entity` text,
                 `users_id` int {$keySign} NOT NULL DEFAULT '0',
                 `date_creation` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
@@ -79,6 +81,22 @@ final class SupportTables implements FeatureTables
                 KEY `tickets_id` (`tickets_id`),
                 KEY `users_id_tech` (`users_id_tech`),
                 KEY `taskcategories_id` (`taskcategories_id`)",
+            // Solde de chaque forfait de temps à la fin du mois clos, dans l'unité du forfait.
+            self::CREDITS => "
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `plugin_finops_supportstatements_id` int {$keySign} NOT NULL DEFAULT '0',
+                `plugin_finops_timecredits_id` int {$keySign} NOT NULL DEFAULT '0',
+                `name` varchar(255) NOT NULL DEFAULT '',
+                `begin_date` date DEFAULT NULL,
+                `end_date` date DEFAULT NULL,
+                `unit` varchar(8) NOT NULL DEFAULT 'hour',
+                `available` decimal(12,2) NOT NULL DEFAULT '0.00',
+                `month_consumed` decimal(12,2) NOT NULL DEFAULT '0.00',
+                `consumed` decimal(12,2) NOT NULL DEFAULT '0.00',
+                `remaining` decimal(12,2) NOT NULL DEFAULT '0.00',
+                PRIMARY KEY (`id`),
+                KEY `plugin_finops_supportstatements_id` (`plugin_finops_supportstatements_id`),
+                KEY `plugin_finops_timecredits_id` (`plugin_finops_timecredits_id`)",
         ];
         foreach ($tables as $table => $columns) {
             if (!$DB->tableExists($table)) {
@@ -89,11 +107,19 @@ final class SupportTables implements FeatureTables
 
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        // Issue #156 : nom du client gardé à la clôture ; vide pour les mois clos avant cette version,
+        // dont les soldes de forfaits n'ont pas été gardés non plus.
+        if (!$DB->fieldExists(self::STATEMENTS, 'entity')) {
+            $migration->addField(self::STATEMENTS, 'entity', 'text', ['after' => 'month']);
+            $migration->migrationOneTable(self::STATEMENTS);
+        }
     }
 
     public static function uninstall(Migration $migration): void
     {
-        foreach ([self::LINES, self::STATEMENTS, self::RATES] as $table) {
+        foreach ([self::CREDITS, self::LINES, self::STATEMENTS, self::RATES] as $table) {
             $migration->dropTable($table);
         }
     }

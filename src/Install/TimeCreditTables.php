@@ -29,6 +29,7 @@ use Notification;
 /**
  * Forfaits de temps (issue #138) : périodes de crédit posées sur un contrat GLPI, tâches marquées
  * « non décomptées », historique des alertes ; tâche automatique quotidienne et notification GLPI.
+ * Tarifs d'un forfait par catégorie de tâche, chacun à partir d'une date (issue #156).
  * Le temps consommé n'est jamais recopié : il est lu à chaque fois dans la durée des tâches des
  * tickets liés au contrat (glpi_tickettasks, glpi_tickets_contracts).
  */
@@ -37,6 +38,7 @@ final class TimeCreditTables implements FeatureTables
     public const CREDITS = 'glpi_plugin_finops_timecredits';
     public const EXCLUSIONS = 'glpi_plugin_finops_timecreditexclusions';
     public const ALERTS = 'glpi_plugin_finops_timecreditalerts';
+    public const RATES = 'glpi_plugin_finops_timecreditrates';
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
@@ -99,6 +101,17 @@ final class TimeCreditTables implements FeatureTables
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `unicity` (`plugin_finops_timecredits_id`, `level`),
                 KEY `entities_id` (`entities_id`)",
+            // Catégorie 0 : toutes les catégories sans tarif propre.
+            self::RATES => "
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `plugin_finops_timecredits_id` int {$keySign} NOT NULL DEFAULT '0',
+                `taskcategories_id` int {$keySign} NOT NULL DEFAULT '0',
+                `begin_date` date DEFAULT NULL,
+                `hourly_rate` decimal(20,4) NOT NULL DEFAULT '0.0000',
+                `date_mod` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                UNIQUE KEY `unicity` (`plugin_finops_timecredits_id`, `taskcategories_id`, `begin_date`),
+                KEY `taskcategories_id` (`taskcategories_id`)",
         ];
         foreach ($tables as $table => $columns) {
             if (!$DB->tableExists($table)) {
@@ -135,7 +148,7 @@ final class TimeCreditTables implements FeatureTables
     {
         CronTask::unregister('finops');
         NotificationSeeder::remove(TimeCredit::class);
-        foreach ([self::ALERTS, self::EXCLUSIONS, self::CREDITS] as $table) {
+        foreach ([self::RATES, self::ALERTS, self::EXCLUSIONS, self::CREDITS] as $table) {
             $migration->dropTable($table);
         }
     }

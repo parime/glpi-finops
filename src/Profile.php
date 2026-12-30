@@ -63,6 +63,12 @@ class Profile extends CommonGLPI
                         PURGE  => __('Delete an import or a budget', 'finops'),
                     ],
                 ],
+                [
+                    'itemtype' => CustomerCredits::class,
+                    'label'    => __('Customer view of the time credits (own entity, read only)', 'finops'),
+                    'field'    => CustomerCredits::RIGHTNAME,
+                    'rights'   => [READ => __('Read')],
+                ],
             ],
         ]);
 

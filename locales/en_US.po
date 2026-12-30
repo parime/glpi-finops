@@ -3730,11 +3730,6 @@ msgid "Hourly rate (optional)"
 msgstr "Hourly rate (optional)"
 
 msgid ""
-"Values the consumed time and the overrun. Leave empty to show only times."
-msgstr ""
-"Values the consumed time and the overrun. Leave empty to show only times."
-
-msgid ""
 "Hours or days bought by a customer for a period, on a GLPI contract, and "
 "counted from the duration of the tasks of the tickets linked to that "
 "contract: balance, alerts and monthly statement."
@@ -7099,3 +7094,124 @@ msgstr "To be warned by email before an end date, use the alarms of GLPI on cont
 
 msgid "Leave it out of the totals"
 msgstr "Leave it out of the totals"
+
+#, php-format
+msgid "%1$s hours at %2$s: %3$s"
+msgstr "%1$s hours at %2$s: %3$s"
+
+msgid "A task is valued at the rate in force on its date: the rate of its category, else of the closest parent category, else of all categories, else the hourly rate of the time credit. A new rate does not change the tasks done before its first day."
+msgstr "A task is valued at the rate in force on its date: the rate of its category, else of the closest parent category, else of all categories, else the hourly rate of the time credit. A new rate does not change the tasks done before its first day."
+
+msgid "All the other categories"
+msgstr "All the other categories"
+
+msgid "Applies to its subcategories too. Empty: all the categories without their own rate."
+msgstr "Applies to its subcategories too. Empty: all the categories without their own rate."
+
+msgid "Balance of the time credits and tasks of the month, one part per entity, without technician names or amounts."
+msgstr "Balance of the time credits and tasks of the month, one part per entity, without technician names or amounts."
+
+#, php-format
+msgid "Closed on %s"
+msgstr "Closed on %s"
+
+msgid "Closing the month keeps these balances with the lines."
+msgstr "Closing the month keeps these balances with the lines."
+
+msgid "Customer statement (PDF)"
+msgstr "Customer statement (PDF)"
+
+msgid "Customer view of the time credits (own entity, read only)"
+msgstr "Customer view of the time credits (own entity, read only)"
+
+msgid "Customer view of the time credits"
+msgstr "Customer view of the time credits"
+
+msgid "Customers can follow their own time credits in the simplified interface: balance, tasks of the tickets they can read, closed months, never a rate or an amount. Turned off by default. To turn it on: Administration > Profiles, open the profile of the customers, FinOps tab, tick Read on the customer view line."
+msgstr "Customers can follow their own time credits in the simplified interface: balance, tasks of the tickets they can read, closed months, never a rate or an amount. Turned off by default. To turn it on: Administration > Profiles, open the profile of the customers, FinOps tab, tick Read on the customer view line."
+
+msgid "Each amount is rounded to the cent, then added up."
+msgstr "Each amount is rounded to the cent, then added up."
+
+msgid "From"
+msgstr "From"
+
+msgid "Give an hourly rate of zero or more and its first day."
+msgstr "Give an hourly rate of zero or more and its first day."
+
+#, php-format
+msgid "Hours without a rate, missing from the value: %s."
+msgstr "Hours without a rate, missing from the value: %s."
+
+msgid "If you have access to several entities, choose another one at the top of the page."
+msgstr "If you have access to several entities, choose another one at the top of the page."
+
+msgid "In force"
+msgstr "In force"
+
+#, php-format
+msgid "Including %s carried over"
+msgstr "Including %s carried over"
+
+msgid "No task you can read for this month."
+msgstr "No task you can read for this month."
+
+msgid "No time credit for this entity"
+msgstr "No time credit for this entity"
+
+#, php-format
+msgid "Other tasks counted this month, that you cannot read: %s hours."
+msgstr "Other tasks counted this month, that you cannot read: %s hours."
+
+msgid "PDF with rates and amounts"
+msgstr "PDF with rates and amounts"
+
+msgid "Pick a time credit and a month to see the work done on your tickets. For any question, open a ticket."
+msgstr "Pick a time credit and a month to see the work done on your tickets. For any question, open a ticket."
+
+msgid "Provisional: the month is not closed, the figures can still change"
+msgstr "Provisional: the month is not closed, the figures can still change"
+
+msgid "Rates by task category"
+msgstr "Rates by task category"
+
+msgid "Replaced"
+msgstr "Replaced"
+
+msgid "The PDF statement needs the right to see all tickets and private tasks: no task may be missing."
+msgstr "The PDF statement needs the right to see all tickets and private tasks: no task may be missing."
+
+msgid "The balance of a time credit counts each task rounded by the rule of the credit; the list shows the duration entered."
+msgstr "The balance of a time credit counts each task rounded by the rule of the credit; the list shows the duration entered."
+
+msgid "The figures of a closed month no longer change, even if a task is changed afterwards."
+msgstr "The figures of a closed month no longer change, even if a task is changed afterwards."
+
+msgid "The hours of each rate are added up, then the amount is rounded to the cent."
+msgstr "The hours of each rate are added up, then the amount is rounded to the cent."
+
+msgid "The hours or days your organisation bought for support, what was used and what remains."
+msgstr "The hours or days your organisation bought for support, what was used and what remains."
+
+msgid "This month was closed by an earlier version, which did not keep the balance of the time credits."
+msgstr "This month was closed by an earlier version, which did not keep the balance of the time credits."
+
+msgid "Time credits at the end of the month"
+msgstr "Time credits at the end of the month"
+
+#, php-format
+msgid "Time spent statement, %s"
+msgstr "Time spent statement, %s"
+
+#, php-format
+msgid "Too many tasks for a PDF (%d at most): choose one entity, or use the CSV export."
+msgstr "Too many tasks for a PDF (%d at most): choose one entity, or use the CSV export."
+
+msgid "Used in total"
+msgstr "Used in total"
+
+msgid "Used this month"
+msgstr "Used this month"
+
+msgid "Values the consumed time and the overrun, for the task categories without their own rate. Leave empty to show only times."
+msgstr "Values the consumed time and the overrun, for the task categories without their own rate. Leave empty to show only times."
