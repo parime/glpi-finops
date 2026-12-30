@@ -444,7 +444,29 @@ le mois. Avec le seul droit de lecture, le relevé de showback reste exportable 
    notification GLPI** est cochée. La tâche automatique **timecreditalerts** vérifie chaque jour ;
    **Vérifier maintenant** fait de même tout de suite.
 
-### Étape 18 : Sauvegarder et restaurer les données du plugin
+### Étape 18 : Suivre les coûts du support et facturer le temps passé
+
+1. **Configuration > Plugins > FinOps**, onglet **Support** : indiquez le tarif horaire par défaut, le
+   tarif propre à certains techniciens et les catégories de tâches non facturées (déplacements,
+   formation interne...). Tarif vide : la tâche est listée sans montant ; 0 : gratuit.
+2. **Gestion > FinOps > Coûts**, bouton **Coûts du support** : choisissez les mois et le regroupement
+   (entité, catégorie, groupe, technicien, demandeur ou type). Le tableau additionne les coûts saisis
+   dans l'onglet **Coûts** des tickets, problèmes et changements ; le temps des tâches est affiché à
+   côté, sans y être ajouté. Un tiret signifie « rien de saisi ».
+3. Bouton **Temps passé par client** : choisissez le client (une entité) et le mois. Chaque tâche de
+   ticket a sa ligne et son état : à facturer, couverte par un forfait de temps, catégorie non
+   facturée... Corrigez dans GLPI les tâches sans durée signalées en haut de page.
+4. **Exporter le relevé (CSV)** donne le détail à joindre à la facture ; **Exporter pour la
+   comptabilité** utilise le format réglé pour l'export comptable.
+5. Le mois terminé, **Clore le mois** fige les lignes : une modification ultérieure dans GLPI ne change
+   plus le relevé et une tâche close n'est jamais facturée deux fois. **Rouvrir** relit GLPI.
+6. Dans l'onglet **Répartition**, cochez **Ajouter les coûts du support** pour les inclure dans le
+   showback par entité ou par centre de coût.
+
+Vous ne voyez que ce que vos droits GLPI laissent lire : un relevé partiel est signalé et ne peut être
+ni clos ni envoyé en comptabilité.
+
+### Étape 19 : Sauvegarder et restaurer les données du plugin
 
 Le plugin sauvegarde ses données avant de les modifier ou de les supprimer : une désinstallation
 faite par erreur ou une mise à jour qui échoue à mi-chemin ne coûte pas les données. Composant
@@ -947,7 +969,29 @@ With the read right only, the showback statement can still be exported in CSV.
    notification** box is ticked. The automatic action **timecreditalerts** checks every day; **Check
    now** does the same at once.
 
-### Step 18: Back up and restore the plugin data
+### Step 18: Follow the support costs and bill the time spent
+
+1. **Setup > Plugins > FinOps**, **Support** tab: give the default hourly rate, the own rate of some
+   technicians and the task categories not billed (travel, internal training...). Empty rate: the task
+   is listed without amount; 0: free of charge.
+2. **Management > FinOps > Costs**, **Support costs** button: choose the months and the grouping
+   (entity, category, group, technician, requester or type). The table adds up the costs entered in the
+   **Costs** tab of the tickets, problems and changes; the time of the tasks is shown next to them and
+   never added. A dash means "nothing entered".
+3. **Time spent by customer** button: choose the customer (an entity) and the month. Each ticket task
+   has its line and its status: to bill, covered by a time credit, category not billed... Correct in
+   GLPI the tasks without duration reported at the top of the page.
+4. **Export the statement (CSV)** gives the detail to attach to the invoice; **Export for accounting**
+   uses the format set for the accounting export.
+5. Once the month is over, **Close the month** freezes the lines: a later change in GLPI no longer
+   changes the statement and a closed task is never billed twice. **Reopen** reads GLPI again.
+6. In the **Allocation** tab, tick **Add the support costs** to include them in the showback by entity
+   or cost center.
+
+You only see what your GLPI rights let you read: a partial statement is flagged and can be neither
+closed nor sent to accounting.
+
+### Step 19: Back up and restore the plugin data
 
 The plugin backs up its data before changing or deleting it: an uninstallation made by mistake or
 an update that fails halfway does not lose the data. Common component of all our plugins
