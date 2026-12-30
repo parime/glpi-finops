@@ -31,8 +31,11 @@ they pay for.
   counted twice; what has no known cost is shown as such.
 - **GLPI contracts and licenses** next to the imported costs, spread over time: off by default, counted
   only on decision so that the same invoice is never added twice.
-- **Costs by provider and by month**, one table per currency: the plugin never adds up two
-  currencies.
+- **Costs by provider and by month**, one table per currency. With a reference currency and your
+  monthly rates, a converted total is shown next to the original amounts; without them, two currencies
+  are never added up.
+- **Reservations and savings plans**: utilization, coverage and end dates read from the AWS, Azure and FOCUS
+  exports, with the GLPI contract created in one click; data missing from the export is shown as such.
 
 **Costs tied to your assets**
 

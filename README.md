@@ -32,8 +32,11 @@ dans GLPI et les relie aux actifs qu'ils financent.
   GRC Manager, criticité, risques et coût des processus métier.
 - **Coût des applications** : serveurs, conteneurs, contrats et licences de chaque application de GLPI, sans
   rien compter deux fois ; ce qui n'a pas de coût connu est signalé.
-- **Coûts par fournisseur et par mois**, une table par devise : le plugin n'additionne jamais deux
-  devises.
+- **Coûts par fournisseur et par mois**, une table par devise. Avec une devise de référence et vos taux
+  mensuels, un total converti s'ajoute à côté des montants d'origine ; sans eux, deux devises ne
+  s'additionnent jamais.
+- **Réservations et plans d'économies** : utilisation, couverture et échéances lues dans les exports AWS,
+  Azure et FOCUS, avec création du contrat GLPI en un clic ; une donnée absente de l'export est dite.
 
 **Des coûts reliés à vos actifs**
 

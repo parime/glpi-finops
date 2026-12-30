@@ -8223,3 +8223,257 @@ msgstr ""
 
 msgid "To know"
 msgstr "Warto wiedzieć"
+
+msgid "No contract created: the end date of this commitment is not known."
+msgstr "Nie utworzono umowy: data końcowa tego zobowiązania nie jest znana."
+
+msgid "A contract already exists for this commitment."
+msgstr "Dla tego zobowiązania istnieje już umowa."
+
+#, php-format
+msgid "Nothing saved: the rates of a closed month cannot change (%s). Reopen the month first."
+msgstr "Nic nie zapisano: kursy zamkniętego miesiąca nie mogą się zmienić (%s). Najpierw otwórz ponownie miesiąc."
+
+msgid "You need the rights of the plugin on the root entity: the rates apply to every entity."
+msgstr "Potrzebne są uprawnienia wtyczki w jednostce głównej: kursy obowiązują we wszystkich jednostkach."
+
+msgid "Choose a reference currency in the plugin configuration first."
+msgstr "Najpierw wybierz walutę referencyjną w konfiguracji wtyczki."
+
+msgid "The rate of a closed month cannot be deleted. Reopen the month first."
+msgstr "Nie można usunąć kursu zamkniętego miesiąca. Najpierw otwórz ponownie miesiąc."
+
+msgid "This rate no longer exists."
+msgstr "Ten kurs już nie istnieje."
+
+#, php-format
+msgid "Rate saved for %1$s: 1 %2$s = %3$s %4$s."
+msgstr "Zapisano kurs dla %1$s: 1 %2$s = %3$s %4$s."
+
+#, php-format
+msgid "Give a month (YYYY-MM), a three-letter currency other than %s and a rate above zero."
+msgstr "Podaj miesiąc (RRRR-MM), trzyliterową walutę inną niż %s i kurs większy od zera."
+
+msgid "Nothing imported: the first line must name the columns month, currency and rate."
+msgstr "Nic nie zaimportowano: pierwszy wiersz musi zawierać nazwy kolumn month, currency i rate."
+
+#, php-format
+msgid "%d rate imported."
+msgid_plural "%d rates imported."
+msgstr[0] "Zaimportowano %d kurs."
+msgstr[1] "Zaimportowano %d kursy."
+msgstr[2] "Zaimportowano %d kursów."
+
+#, php-format
+msgid "Cloud commitment read by FinOps. Provider: %1$s. End date given by the export: %2$s."
+msgstr "Zobowiązanie chmurowe odczytane przez FinOps. Dostawca: %1$s. Data końcowa podana w eksporcie: %2$s."
+
+#, php-format
+msgid "Converted into %s"
+msgstr "Przeliczone na %s"
+
+msgid "Enter the monthly rates"
+msgstr "Wprowadź kursy miesięczne"
+
+msgid "Partial total: a monthly rate is missing, so these amounts are not converted and not in the total."
+msgstr "Suma częściowa: brakuje kursu miesięcznego, więc te kwoty nie są przeliczone ani wliczone do sumy."
+
+msgid "The rates are entered in Management > FinOps > Import, by a person who may import costs in the root entity."
+msgstr "Kursy wprowadza w Zarządzanie > FinOps > Import osoba, która może importować koszty w jednostce głównej."
+
+msgid "Converted total"
+msgstr "Suma po przeliczeniu"
+
+msgid "Each amount is multiplied by the rate of its own month. Only the totals are rounded: the total can differ from the sum of the months by a few cents."
+msgstr "Każda kwota jest mnożona przez kurs swojego miesiąca. Zaokrąglane są tylko sumy: suma może różnić się o kilka groszy od sumy miesięcy."
+
+#, php-format
+msgid "No rate for %s: not converted"
+msgstr "Brak kursu dla %s: nie przeliczono"
+
+msgid "Original amounts"
+msgstr "Kwoty pierwotne"
+
+msgid "Partial"
+msgstr "Częściowe"
+
+msgid "Rate of the month"
+msgstr "Kurs miesiąca"
+
+#, php-format
+msgid "Not converted: %s"
+msgstr "Nie przeliczono: %s"
+
+msgid "Rates used, month by month"
+msgstr "Użyte kursy, miesiąc po miesiącu"
+
+msgid "Delete this rate? The amounts of this month will no longer be converted."
+msgstr "Usunąć ten kurs? Kwoty z tego miesiąca nie będą już przeliczane."
+
+msgid "Enter a rate"
+msgstr "Wprowadź kurs"
+
+#, php-format
+msgid "Example: if 1 USD is worth 0.92 %s, enter 0.92. If your source gives the opposite (1 %s = 1.087 USD), enter 1 divided by that number."
+msgstr "Przykład: jeśli 1 USD jest wart 0,92 %s, wpisz 0.92. Jeśli źródło podaje odwrotność (1 %s = 1,087 USD), wpisz 1 podzielone przez tę liczbę."
+
+#, php-format
+msgid "First line: month, currency, rate. A reference_currency column is optional; when present, it must contain %s. If one line is wrong, nothing is imported."
+msgstr "Pierwszy wiersz: month, currency, rate. Kolumna reference_currency jest opcjonalna; jeśli występuje, musi zawierać %s. Jeśli jeden wiersz jest błędny, nic nie zostanie zaimportowane."
+
+msgid "Import rates from a CSV file"
+msgstr "Importuj kursy z pliku CSV"
+
+msgid "Import the rates"
+msgstr "Importuj kursy"
+
+msgid "Monthly exchange rates"
+msgstr "Miesięczne kursy walut"
+
+#, php-format
+msgid "Only the %d most recent rates are listed; the older ones are still used."
+msgstr "Wyświetlana jest tylko następująca liczba najnowszych kursów: %d; starsze są nadal używane."
+
+msgid "Rate"
+msgstr "Kurs"
+
+msgid "Rates missing for imported costs of the last 12 months:"
+msgstr "Brakujące kursy dla kosztów zaimportowanych z ostatnich 12 miesięcy:"
+
+#, php-format
+msgid "Reference currency: %s"
+msgstr "Waluta referencyjna: %s"
+
+#, php-format
+msgid "The rate is the value of 1 unit of the other currency, in %s."
+msgstr "Kurs to wartość 1 jednostki innej waluty, w %s."
+
+msgid "The rates are the same for all the entities. Nothing is fetched from the Internet. Once a month is closed, its rates can no longer be changed or deleted; a rate still missing can be added."
+msgstr "Kursy są takie same dla wszystkich jednostek. Nic nie jest pobierane z Internetu. Po zamknięciu miesiąca jego kursów nie można już zmienić ani usunąć; można dodać kurs, którego jeszcze brakuje."
+
+msgid "To enter rates, make the root entity active: they apply to every entity."
+msgstr "Aby wprowadzić kursy, aktywuj jednostkę główną: obowiązują we wszystkich jednostkach."
+
+#, php-format
+msgid "Value of 1 unit, in %s"
+msgstr "Wartość 1 jednostki, w %s"
+
+msgid "Converted total, partial: rates are missing"
+msgstr "Suma po przeliczeniu, częściowa: brakuje kursów"
+
+msgid "Everything converted, at the rate of each month"
+msgstr "Wszystko przeliczone po kursie każdego miesiąca"
+
+#, php-format
+msgid "%d day left"
+msgid_plural "%d days left"
+msgstr[0] "Pozostał %d dzień"
+msgstr[1] "Pozostały %d dni"
+msgstr[2] "Pozostało %d dni"
+
+#, php-format
+msgid "%d line without a public price, left out"
+msgid_plural "%d lines without a public price, left out"
+msgstr[0] "%d wiersz bez ceny publicznej, pominięty"
+msgstr[1] "%d wiersze bez ceny publicznej, pominięte"
+msgstr[2] "%d wierszy bez ceny publicznej, pominiętych"
+
+msgid "All the usage of a service is counted, even what no commitment can cover (storage, network...): the exports do not tell them apart. The figure can therefore be lower than in the console of the provider."
+msgstr "Liczone jest całe użycie usługi, także to, którego żadne zobowiązanie nie może objąć (pamięć masowa, sieć...): eksporty tego nie rozróżniają. Wartość może więc być niższa niż w konsoli dostawcy."
+
+msgid "Amortized amounts: an upfront payment is spread over its term. \"Not in the export\": for Azure, import the amortized cost export instead of the actual one; AWS leaves these columns empty for some services."
+msgstr "Kwoty amortyzowane: płatność z góry jest rozłożona na okres obowiązywania. „Brak w eksporcie”: dla Azure zaimportuj eksport kosztów amortyzowanych zamiast rzeczywistych; AWS pozostawia te kolumny puste dla niektórych usług."
+
+msgid "Cannot be calculated"
+msgstr "Nie można obliczyć"
+
+msgid "Commitment"
+msgstr "Zobowiązanie"
+
+msgid "Commitment without identifier in the export"
+msgstr "Zobowiązanie bez identyfikatora w eksporcie"
+
+msgid "Contract already created"
+msgstr "Umowa już utworzona"
+
+msgid "Coverage"
+msgstr "Pokrycie"
+
+msgid "Coverage: how much of your usage goes through a commitment"
+msgstr "Pokrycie: jaka część użycia jest objęta zobowiązaniem"
+
+msgid "Covered"
+msgstr "Objęte"
+
+msgid "Create the contract in GLPI"
+msgstr "Utwórz umowę w GLPI"
+
+msgid "End dates"
+msgstr "Daty końcowe"
+
+msgid "Import a FOCUS export, an AWS Cost and Usage Report or an Azure cost export. Files imported before this version must be deleted from the import log, then imported again."
+msgstr "Zaimportuj eksport FOCUS, AWS Cost and Usage Report lub eksport kosztów Azure. Pliki zaimportowane przed tą wersją trzeba usunąć z dziennika importów, a następnie zaimportować ponownie."
+
+msgid "Look first at the commitments that end soon, then at those with a large unused amount."
+msgstr "Najpierw sprawdź zobowiązania, które wkrótce się kończą, a potem te z dużą niewykorzystaną kwotą."
+
+msgid "No commitment data yet"
+msgstr "Brak danych o zobowiązaniach"
+
+msgid "No commitment in the files of this month."
+msgstr "Brak zobowiązań w plikach z tego miesiąca."
+
+msgid "No end date known in the imported files."
+msgstr "Brak znanej daty końcowej w zaimportowanych plikach."
+
+msgid "No usage line in the files of this month."
+msgstr "Brak wierszy użycia w plikach z tego miesiąca."
+
+msgid "Not in the export"
+msgstr "Brak w eksporcie"
+
+msgid "Only AWS Cost and Usage Reports give the end date of a commitment. Azure and FOCUS exports do not: check it with the provider."
+msgstr "Tylko raporty AWS Cost and Usage Report podają datę końcową zobowiązania. Eksporty Azure i FOCUS jej nie podają: sprawdź ją u dostawcy."
+
+#, php-format
+msgid "Only the first %1$d of %2$d rows are listed."
+msgstr "Wyświetlane są tylko pierwsze wiersze: %1$d z %2$d."
+
+msgid "Public price not in the export"
+msgstr "Brak ceny publicznej w eksporcie"
+
+msgid "The contract carries the end date, so that GLPI can send its contract alerts if they are on in the entity. It has no amount: the costs are already imported."
+msgstr "Umowa zawiera datę końcową, aby GLPI mogło wysyłać alerty o umowach, jeśli są włączone w jednostce. Nie ma kwoty: koszty są już zaimportowane."
+
+msgid "This page shows whether your cloud commitments (reservations, savings plans) are used, and when they end."
+msgstr "Ta strona pokazuje, czy zobowiązania chmurowe (rezerwacje, plany oszczędnościowe) są wykorzystywane i kiedy się kończą."
+
+msgid "Unused"
+msgstr "Niewykorzystane"
+
+msgid "Usage at public price"
+msgstr "Użycie w cenie publicznej"
+
+msgid "Used"
+msgstr "Wykorzystane"
+
+msgid "Utilization"
+msgstr "Wykorzystanie"
+
+msgid "Utilization: how much of what you committed to was used"
+msgstr "Wykorzystanie: jaka część zobowiązań została użyta"
+
+msgid "Leave empty for no conversion. With a code (EUR, USD, GBP...), a converted total is also shown next to the original amounts, using the monthly rates entered in Management > FinOps > Import. The original amounts are never changed."
+msgstr "Pozostaw puste, aby niczego nie przeliczać. Z kodem (EUR, USD, GBP...) obok kwot pierwotnych pojawia się też suma po przeliczeniu, według kursów miesięcznych wprowadzonych w Zarządzanie > FinOps > Import. Kwoty pierwotne nigdy się nie zmieniają."
+
+msgid "Reference currency"
+msgstr "Waluta referencyjna"
+
+msgid "Commitments"
+msgstr "Zobowiązania"
+
+msgid "Reservations and savings plans: check that they are used, and see when they end."
+msgstr "Rezerwacje i plany oszczędnościowe: sprawdź, czy są wykorzystywane i kiedy się kończą."
+
+msgid "Amounts in different currencies are added up only once converted into the reference currency, at the rate of their month."
+msgstr "Kwoty w różnych walutach są sumowane dopiero po przeliczeniu na walutę referencyjną, po kursie z ich miesiąca."
