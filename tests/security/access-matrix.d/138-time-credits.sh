@@ -45,8 +45,8 @@ case $ROLE in
     expect "front/timecredit.php : ne pas décompter une tâche" 403 "$(code -d "$exclude" "$P/timecredit.php")"
     ;;
   manager)
-    # Droit UPDATE du plugin, mais ni le contrat ni le ticket ne lui sont lisibles.
-    expect "front/timecredit.php : créer sur un contrat illisible" 403 "$(code -d "$new" "$P/timecredit.php")"
+    # Droit UPDATE du plugin, mais ni le contrat de B ni le ticket ne lui sont lisibles.
+    expect "front/timecredit.php : créer sur un contrat illisible" 403 "$(code -d "${new/id=$(id contract_A)/id=$(id contract_B)}" "$P/timecredit.php")"
     expect "front/timecredit.php : ne pas décompter la tâche d'un ticket illisible" 403 "$(code -d "$exclude" "$P/timecredit.php")"
     expect "front/timecredit.php : modifier le forfait de A" 302 \
       "$(code -d "update=1&id=$(id timecredit_A)&quantity=1&_glpi_csrf_token=$(csrf)" "$P/timecredit.php")"
