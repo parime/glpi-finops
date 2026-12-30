@@ -106,6 +106,14 @@
             <label class="form-label" for="finops-tag">{{ __('Tag key', 'finops') }}</label>
             <input type="text" class="form-control" id="finops-tag" name="tag_key" value="{{ tag_key }}" maxlength="100" placeholder="app" />
          </div>
+         {# Coûts du support (issue #166) : seulement par entité ou centre de coût. #}
+         <div class="col-12 order-last">
+            <label class="form-check mb-0">
+               <input type="checkbox" class="form-check-input" name="support" value="1"{{ support|default(false) ? ' checked' : '' }} />
+               <span class="form-check-label">{{ __('Add the support costs (costs entered on the tickets, problems and changes you can read)', 'finops') }}</span>
+            </label>
+            <div class="form-hint">{{ __('Only by GLPI entity or cost center. The cost center is the one of the resources linked to the assets of the ticket; without it, or with several, the cost stays unallocated.', 'finops') }}</div>
+         </div>
          <div class="col-12 col-lg-auto d-flex flex-wrap gap-2">
             <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Show', 'finops') }}</button>
             <a class="btn btn-outline-secondary" href="{{ page_url }}?{{ query|merge({'export': 'showback'})|url_encode }}">
@@ -121,6 +129,11 @@
          <h3 class="card-title"><i class="ti ti-chart-pie me-2"></i>{{ __('Showback: consumption by recipient', 'finops') }}</h3>
          <div class="card-actions text-muted small">{{ period.from }} / {{ period.to }}</div>
       </div>
+      {% if support|default(false) %}
+         <div class="card-body py-2 border-bottom small text-muted">
+            <i class="ti ti-headset me-1"></i>{{ __('Support costs included. They have no currency in GLPI: the default currency of the plugin is used.', 'finops') }}
+         </div>
+      {% endif %}
       {% if showback is empty %}
          <div class="card-body">
             <div class="alert alert-info mb-0" role="status">

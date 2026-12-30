@@ -1,0 +1,178 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Rapport des coûts du support (issue #166), Gestion > FinOps > Coûts > Coûts du support : filtres,
+   totaux, regroupement choisi, tendance mensuelle. Un montant non saisi s'affiche « - », jamais 0. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import _self as ui %}
+
+{% macro number(value) %}{% if value is null %}<span class="text-muted">-</span>{% else %}{{ value|number_format(2, '.', ' ') }}{% endif %}{% endmacro %}
+
+{% macro cells(row) %}
+   {% import _self as ui %}
+   <td class="text-end">{{ ui.number(row.time) }}</td>
+   <td class="text-end">{{ ui.number(row.fixed) }}</td>
+   <td class="text-end">{{ ui.number(row.material) }}</td>
+   <td class="text-end fw-bold">{{ ui.number(row.total) }}</td>
+   <td class="text-end">{{ row.costs }}</td>
+   <td class="text-end">{{ ui.number(row.hours) }}</td>
+   <td class="text-end">{{ row.tasks }}{% if row.untimed > 0 %} <span class="text-muted small">({{ __('%d without duration', 'finops')|format(row.untimed) }})</span>{% endif %}</td>
+{% endmacro %}
+
+{% macro heads() %}
+   <th scope="col" class="text-end">{{ __('Time cost', 'finops') }}</th>
+   <th scope="col" class="text-end">{{ __('Fixed cost', 'finops') }}</th>
+   <th scope="col" class="text-end">{{ __('Material cost', 'finops') }}</th>
+   <th scope="col" class="text-end">{{ __('Total', 'finops') }}</th>
+   <th scope="col" class="text-end">{{ __('Costs entered', 'finops') }}</th>
+   <th scope="col" class="text-end">{{ __('Task time (hours)', 'finops') }}</th>
+   <th scope="col" class="text-end">{{ __('Tasks', 'finops') }}</th>
+{% endmacro %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'supportcost',
+      purpose: __('What the support costs: the costs entered in GLPI on the tickets, problems and changes (Costs tab), and the time of their tasks.', 'finops'),
+      expected: __('Pick the months and the grouping, look at the trend, then export the table. To bill a customer for the time spent, open "Time spent by customer".', 'finops'),
+   } %}
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+   {% include '@finops/_support_nav.html.twig' with {current: 'costs'} %}
+
+   <form method="get" action="{{ page_url }}" class="card mb-3">
+      <div class="card-body">
+         <div class="row g-2 align-items-end">
+            <div class="col-sm-6 col-lg-2">
+               <label class="form-label" for="finops-support-from">{{ __('From (month)', 'finops') }}</label>
+               <input type="month" class="form-control" id="finops-support-from" name="from" value="{{ filters.from }}" />
+            </div>
+            <div class="col-sm-6 col-lg-2">
+               <label class="form-label" for="finops-support-to">{{ __('To (month)', 'finops') }}</label>
+               <input type="month" class="form-control" id="finops-support-to" name="to" value="{{ filters.to }}" />
+            </div>
+            <div class="col-sm-6 col-lg-3">
+               <label class="form-label" for="finops-support-by">{{ __('Grouped by', 'finops') }}</label>
+               <select class="form-select" id="finops-support-by" name="by">
+                  {% for key, label in dimensions %}
+                     <option value="{{ key }}"{{ key == filters.by ? ' selected' : '' }}>{{ label }}</option>
+                  {% endfor %}
+               </select>
+            </div>
+            <div class="col-12 col-lg-auto d-flex flex-wrap gap-2">
+               <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Show', 'finops') }}</button>
+               <a class="btn btn-outline-secondary" href="{{ export_url }}?{{ filters|url_encode }}">
+                  <i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export CSV', 'finops') }}
+               </a>
+            </div>
+         </div>
+         <div class="row mt-3">
+            {{ fields.dropdownField('Entity', 'entity', filters.entity, __('Entity (customer)', 'finops')) }}
+            {{ fields.dropdownField('ITILCategory', 'category', filters.category, __('Ticket category', 'finops')) }}
+            {{ fields.dropdownField('Group', 'group', filters.group, __('Assigned group', 'finops')) }}
+            {{ fields.dropdownField('User', 'technician', filters.technician, __('Technician'), {'right': 'own_ticket'}) }}
+            {{ fields.dropdownField('User', 'requester', filters.requester, __('Requester', 'finops'), {'right': 'all'}) }}
+         </div>
+         <p class="small text-muted mb-0">{{ __('The child entities and the subcategories are included.', 'finops') }}</p>
+      </div>
+   </form>
+
+   {# Ce que l'utilisateur ne voit pas : un total partiel le dit. #}
+   {% if hidden is not empty %}
+      <div class="alert alert-warning" role="status">
+         <i class="ti ti-eye-off me-2"></i>{{ __('Your GLPI rights do not let you read: %s. They are missing from this page.', 'finops')|format(hidden|join(', ')) }}
+      </div>
+   {% endif %}
+   {% if partial is not empty %}
+      <div class="alert alert-info" role="status">
+         <i class="ti ti-info-circle me-2"></i>{{ __('You can read only some of: %s. The totals count only what you can read in GLPI.', 'finops')|format(partial|join(', ')) }}
+      </div>
+   {% endif %}
+   {% if report.undated.cost + report.undated.task > 0 %}
+      <div class="alert alert-warning" role="status">
+         <i class="ti ti-calendar-off me-2"></i>{{ __('Without any date, so in no month: %1$d costs and %2$d tasks.', 'finops')|format(report.undated.cost, report.undated.task) }}
+      </div>
+   {% endif %}
+
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-headset me-2"></i>{{ __('Support costs', 'finops') }} : {{ dimensions[filters.by] }}</h3>
+         <div class="card-actions text-muted small">{{ filters.from }} / {{ filters.to }} ; {{ __('Costs in %s', 'finops')|format(report.currency) }}</div>
+      </div>
+      {% if report.rows is empty %}
+         <div class="card-body">
+            <div class="empty">
+               <div class="empty-icon"><i class="ti ti-headset"></i></div>
+               <p class="empty-title">{{ __('No cost and no task for these months', 'finops') }}</p>
+               <p class="empty-subtitle text-muted">{{ __('The costs are entered in the Costs tab of a ticket, and the time in its tasks. Try other months or fewer filters.', 'finops') }}</p>
+            </div>
+         </div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-sm table-hover card-table mb-0" id="finops-support-rows">
+               <thead><tr><th scope="col">{{ dimensions[filters.by] }}</th>{{ ui.heads() }}</tr></thead>
+               <tbody>
+                  {% for row in report.rows|slice(0, max_rows) %}
+                     <tr><td>{{ row.label }}</td>{{ ui.cells(row) }}</tr>
+                  {% endfor %}
+               </tbody>
+               <tfoot><tr class="fw-bold"><td>{{ __('Total', 'finops') }}</td>{{ ui.cells(report.total) }}</tr></tfoot>
+            </table>
+         </div>
+         {% if report.rows|length > max_rows %}
+            <div class="card-body text-muted">{{ __('Only the first %1$d of %2$d lines are shown. The total and the CSV export contain them all.', 'finops')|format(max_rows, report.rows|length) }}</div>
+         {% endif %}
+      {% endif %}
+   </div>
+
+   {% if report.rows is not empty %}
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-chart-line me-2"></i>{{ __('Monthly trend', 'finops') }}</h3>
+         </div>
+         <div class="table-responsive">
+            <table class="table table-sm table-hover card-table mb-0" id="finops-support-months">
+               <thead>
+                  <tr>
+                     <th scope="col">{{ __('Month', 'finops') }}</th>{{ ui.heads() }}
+                     <th scope="col" class="text-end">{{ __('Change of the total from the previous month', 'finops') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in report.months %}
+                     <tr>
+                        <td>{{ row.month }}</td>{{ ui.cells(row) }}
+                        <td class="text-end">{% if row.change is null %}<span class="text-muted">-</span>{% else %}{{ row.change > 0 ? '+' : '' }}{{ row.change|number_format(1, '.', ' ') }} %{% endif %}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </div>
+   {% endif %}
+
+   <div class="card mb-3">
+      <div class="card-body small text-muted">
+         <h4><i class="ti ti-math-symbols me-1"></i>{{ __('How the figures are computed', 'finops') }}</h4>
+         <ul class="mb-0">
+            <li>{{ __('A cost counts entirely in the month of its start date, even if it ends in another month. Without a start date: its end date, or else the day it was entered (GLPI 12 only: in GLPI 11 it is in no month and is reported above).', 'finops') }}</li>
+            <li>{{ __('A task counts entirely in the month of its date, even if it ends in the next month.', 'finops') }}</li>
+            <li>{{ __('A ticket with several technicians, groups or requesters is one line with all their names: its cost is neither split nor counted twice. The time of a task goes to the technician of that task.', 'finops') }}</li>
+            <li>{{ __('A dash means that nothing was entered, not that the cost is zero.', 'finops') }}</li>
+            <li>{{ __('GLPI stores the costs without a currency: they are read in the default currency of the plugin (%s).', 'finops')|format(report.currency) }}</li>
+            <li>{{ __('The time cost comes from the Costs tab. The time of the tasks is shown next to it and never added to it.', 'finops') }}</li>
+            <li>{{ __('Deleted tickets, problems and changes are not counted. The report covers %d months at most.', 'finops')|format(max_months) }}</li>
+         </ul>
+      </div>
+   </div>
+</div>

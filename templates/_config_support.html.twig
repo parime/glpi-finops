@@ -1,0 +1,88 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Onglet Support de la configuration (issue #166) : tarif horaire par défaut, catégories de tâches
+   non facturables, tarif propre à un technicien. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+<form method="post" action="">
+   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+   <div class="card mb-3" style="max-width: 1100px;">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-headset me-2"></i>{{ __('Time spent statement', 'finops') }}</h3>
+      </div>
+      <div class="card-body">
+         {{ fields.textField('support_rate', values.support_rate, __('Default hourly rate', 'finops') ~ ' (' ~ currency ~ ')', {
+            'maxlength': 12,
+            'add_field_html': '<div class="form-hint">' ~ __('Used for the technicians without their own rate below. Leave empty for no rate: their tasks are listed without amount. 0 means free of charge.', 'finops')|e ~ '</div>',
+         }) }}
+         {{ fields.dropdownField('TaskCategory', 'support_free_categories', support_categories, __('Task categories not billed', 'finops'), {
+            'multiple': true,
+            'values': support_categories,
+            'add_field_html': '<div class="form-hint">' ~ __('For example travel or internal training. The tasks of these categories and of their subcategories stay in the statement, marked as not billed.', 'finops')|e ~ '</div>',
+         }) }}
+         <button type="submit" name="update_support" value="1" class="btn btn-primary">
+            <i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}
+         </button>
+      </div>
+   </div>
+</form>
+
+<div class="card mb-3" style="max-width: 1100px;">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-user-dollar me-2"></i>{{ __('Hourly rate of each technician', 'finops') }}</h3>
+   </div>
+   <div class="card-body">
+      <p class="text-muted">{{ __('A new rate replaces the previous one in every month that is not closed. The closed statements keep their amounts.', 'finops') }}</p>
+      <form method="post" action="" autocomplete="off">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+         {{ fields.dropdownField('User', 'users_id', 0, __('Technician'), {'right': 'own_ticket'}) }}
+         {{ fields.textField('hourly_rate', '', __('Hourly rate', 'finops'), {'required': true, 'maxlength': 12}) }}
+         {{ fields.textField('currency', currency, __('Currency', 'finops'), {'required': true, 'maxlength': 3}) }}
+         <button type="submit" name="save_rate" value="1" class="btn btn-primary">
+            <i class="ti ti-plus me-1"></i>{{ __('Save the rate', 'finops') }}
+         </button>
+      </form>
+   </div>
+   {% if support_rates is not empty %}
+      <div class="table-responsive">
+         <table class="table table-sm card-table mb-0">
+            <thead>
+               <tr>
+                  <th scope="col">{{ __('Technician') }}</th>
+                  <th scope="col" class="text-end">{{ __('Hourly rate', 'finops') }}</th>
+                  <th scope="col"><span class="visually-hidden">{{ __('Delete') }}</span></th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for rate in support_rates %}
+                  <tr>
+                     <td>{{ rate.technician }}</td>
+                     <td class="text-end">{{ rate.rate|number_format(2, '.', ' ') }} {{ rate.currency }}</td>
+                     <td class="text-end">
+                        <form method="post" action="">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                           <input type="hidden" name="users_id" value="{{ rate.users_id }}" />
+                           <button type="submit" name="delete_rate" value="1" class="btn btn-sm btn-outline-danger">
+                              <i class="ti ti-trash me-1"></i>{{ __('Delete') }}
+                           </button>
+                        </form>
+                     </td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+</div>

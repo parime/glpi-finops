@@ -27,6 +27,8 @@
    {# Coûts unitaires (issue #167), sous-page des coûts : une métrique par ligne, dernier mois terminé. #}
    <div class="mb-3">
       <a href="{{ unitcost_url }}" class="btn btn-outline-primary"><i class="ti ti-divide me-1"></i>{{ __('Unit costs', 'finops') }}</a>
+      {# Coûts du support (issue #166), sous-page des coûts. #}
+      <a href="{{ support_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-headset me-1"></i>{{ __('Support costs', 'finops') }}</a>
    </div>
    {% if unit_costs is not empty %}
       <div class="card mb-3">
