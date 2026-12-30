@@ -574,8 +574,8 @@ final class BackupTest extends TestCase
     /**
      * Aller-retour comme après une désinstallation, sur des copies de structure des huit tables
      * de comptes (IA, AWS, Azure, Microsoft 365, OVHcloud, Sangfor, Scaleway, OpenCost) avec leurs vrais
-     * champs chiffrés : aucune valeur en clair dans le fichier, toutes relues après suppression puis restauration. Les vraies
-     * tables ne sont jamais écrites.
+     * champs chiffrés : aucune valeur en clair dans le fichier, toutes relues après suppression
+     * puis restauration. Les vraies tables ne sont jamais écrites.
      */
     public function testAccountKeysStayEncryptedThroughARoundTrip(): void
     {

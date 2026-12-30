@@ -118,7 +118,8 @@ final class ScalewayCostReaderTest extends TestCase
 
     public function testUnexpectedAnswersAreRefused(): void
     {
-        $bodies = ['', 'texte', '{}', '{"consumptions":{"a":1},"total_count":1}', '{"consumptions":[1],"total_count":1}',
+        $bodies = ['', 'texte', '{}', '{"consumptions":{"a":1},"total_count":1}',
+            '{"consumptions":[1],"total_count":1}',
             '{"consumptions":[]}'];
         foreach ($bodies as $body) {
             $api = new FakeScaleway();

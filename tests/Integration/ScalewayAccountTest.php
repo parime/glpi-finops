@@ -106,7 +106,8 @@ final class ScalewayAccountTest extends TestCase
     {
         $account = $this->account();
         $id = (int) $account->getID();
-        $same = ['id' => $id, 'organization' => strtoupper(FakeScaleway::ORGANIZATION), 'secret_key' => '', 'months' => 99];
+        $same = ['id' => $id, 'organization' => strtoupper(FakeScaleway::ORGANIZATION), 'secret_key' => '',
+            'months' => 99];
         $this->assertTrue($account->update($same));
         $account->getFromDB($id);
         $this->assertSame(ScalewayAccount::MAX_MONTHS, (int) $account->fields['months']);
