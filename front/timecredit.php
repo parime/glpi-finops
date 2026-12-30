@@ -173,7 +173,7 @@ if (isset($_GET['id'])) {
             break;
         }
     }
-    $month = in_array((string) ($_GET['month'] ?? ''), $months, true) ? (string) $_GET['month'] : '';
+    $month = is_string($_GET['month'] ?? null) && in_array($_GET['month'], $months, true) ? $_GET['month'] : '';
     if ($month !== '') {
         $all = array_values(array_filter($all, static fn (array $t): bool => str_starts_with($t['date'], $month)));
     }
