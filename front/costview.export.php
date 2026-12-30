@@ -15,6 +15,7 @@
  * -------------------------------------------------------------------------
  */
 
+use Glpi\Exception\Http\NotFoundHttpException;
 use GlpiPlugin\Finops\CostView;
 use GlpiPlugin\Finops\CostViewAccess;
 use GlpiPlugin\Finops\CostViewReport;
@@ -24,7 +25,12 @@ use GlpiPlugin\Finops\Menu;
 Session::checkRight(Menu::RIGHTNAME, READ);
 
 $view = new CostView();
-$view->check((int) ($_GET['id'] ?? 0), READ);
+$id = (int) ($_GET['id'] ?? 0);
+// Pour GLPI, l'identifiant 0 est un nouvel objet, que check() accepterait.
+if ($id <= 0) {
+    throw new NotFoundHttpException();
+}
+$view->check($id, READ);
 $report = CostViewReport::build($view->fields, CostViewAccess::forSession($view->fields));
 $filename = sprintf('finops-view-%d-%s-%s.csv', $view->getID(), $report['from'], $report['to']);
 header('Content-Type: text/csv; charset=UTF-8');

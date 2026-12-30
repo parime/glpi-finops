@@ -40,7 +40,7 @@ final class CostViewRecipients
     {
         global $DB;
 
-        if (!self::allowed($view, $itemtype, $id)) {
+        if ($view->isNewItem() || !self::allowed($view, $itemtype, $id)) {
             return false;
         }
         $row = [

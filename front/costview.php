@@ -16,6 +16,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use Glpi\Exception\Http\NotFoundHttpException;
 use GlpiPlugin\Finops\CostView;
 use GlpiPlugin\Finops\CostViewAccess;
 use GlpiPlugin\Finops\CostViewRecipients;
@@ -31,6 +32,13 @@ Session::checkRight(Menu::RIGHTNAME, READ);
 $pageUrl = Menu::url(Menu::TAB_VIEWS);
 $view = new CostView();
 $id = (int) ($_POST['id'] ?? 0);
+// Vue existante et droit vérifié : pour GLPI, l'identifiant 0 est un nouvel objet, que check() accepterait.
+$load = static function (int $id, int $right) use ($view): void {
+    if ($id <= 0) {
+        throw new NotFoundHttpException();
+    }
+    $view->check($id, $right);
+};
 $back = static function (string $message, int $type = INFO, string $query = '') use ($pageUrl): never {
     if ($message !== '') {
         Session::addMessageAfterRedirect(htmlescape($message), false, $type);
@@ -47,15 +55,15 @@ if (isset($_POST['add'])) {
     }
     $back(__('View saved.', 'finops'), INFO, '?id=' . (int) $newId);
 } elseif (isset($_POST['update'])) {
-    $view->check($id, UPDATE);
+    $load($id, UPDATE);
     $saved = $view->update(['id' => $id] + array_diff_key($_POST, ['update' => true]));
     $back($saved ? __('View saved.', 'finops') : '', INFO, '?id=' . $id);
 } elseif (isset($_POST['purge'])) {
-    $view->check($id, PURGE);
+    $load($id, PURGE);
     $view->delete(['id' => $id], true);
     $back(__('View deleted.', 'finops'));
 } elseif (isset($_POST['add_me']) || isset($_POST['add_user']) || isset($_POST['add_group'])) {
-    $view->check($id, UPDATE);
+    $load($id, UPDATE);
     $added = match (true) {
         isset($_POST['add_me'])   => CostViewRecipients::add($view, User::class, (int) Session::getLoginUserID()),
         isset($_POST['add_user']) => CostViewRecipients::add($view, User::class, (int) ($_POST['users_id'] ?? 0)),
@@ -69,7 +77,7 @@ if (isset($_POST['add'])) {
         '?id=' . $id
     );
 } elseif (isset($_POST['remove_recipient'])) {
-    $view->check($id, UPDATE);
+    $load($id, UPDATE);
     CostViewRecipients::remove($id, (int) $_POST['remove_recipient']);
     $back(__('Recipient removed.', 'finops'), INFO, '?id=' . $id);
 }
@@ -79,7 +87,7 @@ $report = null;
 $editable = false;
 if (isset($_GET['id'])) {
     // Vue personnelle d'une autre personne ou vue d'une autre entité : refusée.
-    $view->check((int) $_GET['id'], READ);
+    $load((int) $_GET['id'], READ);
     $selected = CostView::present($view->fields);
     $report = CostViewReport::build($view->fields, CostViewAccess::forSession($view->fields));
     $editable = $view->can((int) $_GET['id'], UPDATE);

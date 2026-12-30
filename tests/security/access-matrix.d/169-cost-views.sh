@@ -33,6 +33,12 @@ expect "front/costview.php : vue personnelle d'un autre" "$DENY" "$(code "$P/cos
 expect "front/costview.export.php : vue personnelle d'un autre" "$DENY" \
   "$(code "$P/costview.export.php?id=$(id view_private)")"
 
+if [ "$ROLE" != none ]; then
+  # Identifiant 0 : un nouvel objet pour GLPI, jamais une vue.
+  expect "front/costview.export.php : identifiant 0" 404 "$(code "$P/costview.export.php?id=0")"
+  expect "front/costview.php : destinataire d'une vue 0" 404 \
+    "$(code -d "add_me=1&id=0&_glpi_csrf_token=$(csrf)" "$P/costview.php")"
+fi
 if [ "$ROLE" != admin ]; then
   for action in update add_me add_user add_group remove_recipient purge; do
     expect "front/costview.php : $action sur la vue d'un autre" 403 \

@@ -504,6 +504,7 @@ final class CostViewTest extends TestCase
         $this->assertTrue(CostViewRecipients::add($view, Group::class, $group));
         $this->assertFalse(CostViewRecipients::add($view, User::class, $noRight));
         $this->assertFalse(CostViewRecipients::add($view, Entity::class, $this->parent));
+        $this->assertFalse(CostViewRecipients::add(new CostView(), User::class, $reader), 'vue non enregistrée');
         $recipients = CostViewRecipients::listing($view->fields);
         $this->assertCount(3, $recipients);
         CostViewRecipients::remove($id, $recipients[0]['id']);
