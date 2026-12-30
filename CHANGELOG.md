@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [0.20.0] - 2026-12-30
 
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
+
 ### Added
 
 - **Étiquettes virtuelles** (issue #168), dans **Gestion > FinOps > Répartition > Étiquettes
