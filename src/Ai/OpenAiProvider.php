@@ -55,7 +55,7 @@ final class OpenAiProvider implements AiProvider
         return $start < $end ? [[$start, $end]] : [];
     }
 
-    public function query(string $start, string $end): string
+    public function parameters(string $start, string $end): string
     {
         return http_build_query([
             'start_time'   => (int) strtotime($start . 'T00:00:00Z'),

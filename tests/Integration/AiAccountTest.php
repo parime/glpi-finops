@@ -122,9 +122,10 @@ final class AiAccountTest extends TestCase
     public function testInvalidInputIsRefused(): void
     {
         $base = ['name' => self::NAME, 'provider' => 'openai', 'admin_key' => FakeAiApi::SECRET];
-        foreach (
-            [['name' => ' '], ['provider' => 'autre'], ['admin_key' => ''], ['admin_key' => 'mauvaise cle; drop table']] as $bad
-        ) {
+        $refused = [
+            ['name' => ' '], ['provider' => 'autre'], ['admin_key' => ''], ['admin_key' => 'mauvaise cle; drop table'],
+        ];
+        foreach ($refused as $bad) {
             $this->assertFalse((new AiAccount())->add($bad + $base), (string) json_encode($bad));
         }
     }

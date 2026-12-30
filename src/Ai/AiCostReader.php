@@ -61,7 +61,7 @@ final class AiCostReader
         $totals = [];
         $rejected = 0;
         foreach ($this->provider->windows($start, $end) as [$from, $to]) {
-            foreach ($this->pages($this->provider->query($from, $to)) as $answer) {
+            foreach ($this->pages($this->provider->parameters($from, $to)) as $answer) {
                 foreach ($this->provider->costs($answer) as $cost) {
                     if ($cost === null || !self::isValid($cost)) {
                         $rejected++;

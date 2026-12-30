@@ -76,7 +76,7 @@ final class AnthropicProvider implements AiProvider
         return $windows;
     }
 
-    public function query(string $start, string $end): string
+    public function parameters(string $start, string $end): string
     {
         return http_build_query([
             'starting_at'       => $start . 'T00:00:00Z',

@@ -53,7 +53,7 @@ interface AiProvider
     public function windows(string $start, string $end): array;
 
     /** Paramètres d'une période, sans la page. */
-    public function query(string $start, string $end): string;
+    public function parameters(string $start, string $end): string;
 
     /**
      * Coûts d'une page ; null pour une entrée illisible.
