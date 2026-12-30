@@ -78,8 +78,9 @@
                }) }}
                {{ fields.textField('fee_amount', '', __('Amount', 'finops'), {'required': true, 'maxlength': 12}) }}
                {{ fields.textField('fee_currency', currency, __('Currency', 'finops'), {'required': true, 'maxlength': 3}) }}
-               {{ fields.numberField('fee_ticket', '', __('Ticket number (optional)', 'finops'), {
-                  'min': 1,
+               {{ fields.textField('fee_ticket', '', __('Ticket number (optional)', 'finops'), {
+                  'maxlength': 10,
+                  'additional_attributes': {'inputmode': 'numeric', 'pattern': '[0-9]*'},
                   'add_field_html': '<div class="form-hint">' ~ __('A ticket of this customer. The fee then follows the cost center of the assets of the ticket.', 'finops')|e ~ '</div>',
                }) }}
                <button type="submit" name="add_fee" value="1" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('Add the fee', 'finops') }}</button>

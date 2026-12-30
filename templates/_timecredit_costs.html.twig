@@ -32,8 +32,8 @@
          </ul>
          {% if costs.plan.manual is not empty %}
             <div class="alert alert-warning" role="status">
-               <i class="ti ti-hand-stop me-2"></i>{{ __('Tickets left as they are, because a cost with a duration was entered or changed by hand: %d. Their time would otherwise be counted twice.', 'finops')|format(costs.plan.manual|length) }}
-               {% for id in costs.plan.manual|slice(0, 20) %}<a class="text-decoration-underline" href="{{ path('/front/ticket.form.php') }}?id={{ id }}">#{{ id }}</a>{{ loop.last ? '' : ', ' }}{% endfor %}{% if costs.plan.manual|length > 20 %}...{% endif %}
+               <i class="ti ti-hand-stop me-2"></i><div>{{ __('Tickets left as they are, because a cost with a duration was entered or changed by hand: %d. Their time would otherwise be counted twice.', 'finops')|format(costs.plan.manual|length) }}
+               {% for id in costs.plan.manual|slice(0, 20) %}<a class="text-decoration-underline" href="{{ path('/front/ticket.form.php') }}?id={{ id }}">#{{ id }}</a>{{ loop.last ? '' : ', ' }}{% endfor %}{% if costs.plan.manual|length > 20 %}...{% endif %}</div>
             </div>
          {% endif %}
       {% endif %}
