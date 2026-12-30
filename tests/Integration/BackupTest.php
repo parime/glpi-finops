@@ -42,8 +42,8 @@ use Symfony\Component\Console\Tester\CommandTester;
  * Common "Backup" component (#37, #46, here #127) in a real GLPI: export of a plugin table, of the
  * plugin settings and rights, secrets never in clear, copy before migration never overwritten, data
  * version, restore with its simulation, refusals, console commands. FinOps additions: every plugin
- * table declared, the real secured fields (AWS, Azure, Microsoft 365, OVHcloud, Sangfor and OpenCost keys) kept encrypted
- * through a round trip made on copies of the real tables (never on the real data), the declared
+ * table declared, the real secured fields (AWS, Azure, Microsoft 365, OVHcloud, Sangfor and OpenCost
+ * keys) kept encrypted through a round trip made on copies of the real tables (never on the real data), the declared
  * automatic actions, and the real automatic actions put back as they were after the tests.
  *
  * No transaction (CREATE and DROP TABLE commit it): the test table, the settings and the files
@@ -573,8 +573,8 @@ final class BackupTest extends TestCase
 
     /**
      * Aller-retour comme après une désinstallation, sur des copies de structure des six tables
-     * de comptes (AWS, Azure, Microsoft 365, OVHcloud, Sangfor, OpenCost) avec leurs vrais champs chiffrés : aucune valeur
-     * en clair dans le fichier, toutes relues après suppression puis restauration. Les vraies
+     * de comptes (AWS, Azure, Microsoft 365, OVHcloud, Sangfor, OpenCost) avec leurs vrais champs
+     * chiffrés : aucune valeur en clair dans le fichier, toutes relues après suppression puis restauration. Les vraies
      * tables ne sont jamais écrites.
      */
     public function testAccountKeysStayEncryptedThroughARoundTrip(): void
