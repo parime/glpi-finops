@@ -1,0 +1,225 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Onglet « Coût » d'une application (issue #16) : total, coût par nature et par mois, puis chaque élément,
+   contrat et licence avec la part comptée. #}
+<div class="container-fluid mt-2">
+   {% if service.hidden > 0 or service.hidden_resources > 0 %}
+      <div class="alert alert-warning d-block" style="max-width: 1100px;" role="status">
+         <h4 class="alert-title">
+            <i class="ti ti-lock me-1" aria-hidden="true"></i>
+            {{ __('Partial total: part of this cost is not visible to you', 'finops') }}
+         </h4>
+         {% if service.hidden > 0 %}
+            <div>
+               {{ _n('%d linked item, contract or license cannot be read with your rights and active entities.', '%d linked items, contracts or licenses cannot be read with your rights and active entities.', service.hidden, 'finops')|format(service.hidden) }}
+            </div>
+         {% endif %}
+         {% if service.hidden_resources > 0 %}
+            <div>
+               {{ _n('%d billed resource belongs to an entity you cannot see.', '%d billed resources belong to entities you cannot see.', service.hidden_resources, 'finops')|format(service.hidden_resources) }}
+            </div>
+         {% endif %}
+      </div>
+   {% endif %}
+
+   <div class="row row-cards mb-3">
+      {% for table in tables %}
+         <div class="col-sm-6 col-lg-4">
+            <div class="card card-sm"><div class="card-body d-flex align-items-center">
+               <span class="bg-blue-lt avatar me-3"><i class="ti ti-report-money" aria-hidden="true"></i></span>
+               <div>
+                  <div class="fw-bold fs-2">{{ table.total|number_format(2, '.', ' ') }} {{ table.currency }}</div>
+                  <div class="text-muted small">{{ __('From %1$s to %2$s', 'finops')|format(from, to) }}</div>
+               </div>
+            </div></div>
+         </div>
+      {% else %}
+         <div class="col-sm-6 col-lg-4">
+            <div class="card card-sm"><div class="card-body d-flex align-items-center">
+               <span class="bg-orange-lt avatar me-3"><i class="ti ti-help" aria-hidden="true"></i></span>
+               <div>
+                  <div class="fw-bold fs-2">{{ __('No known cost', 'finops') }}</div>
+                  <div class="text-muted small">{{ __('From %1$s to %2$s', 'finops')|format(from, to) }}</div>
+               </div>
+            </div></div>
+         </div>
+      {% endfor %}
+      {% if service.unknown > 0 %}
+         <div class="col-sm-6 col-lg-4">
+            <div class="card card-sm"><div class="card-body d-flex align-items-center">
+               <span class="bg-orange-lt avatar me-3"><i class="ti ti-alert-triangle" aria-hidden="true"></i></span>
+               <div>
+                  <div class="fw-bold fs-2">{{ service.unknown }}</div>
+                  <div class="text-muted small">{{ __('Without a known cost: missing from the total', 'finops') }}</div>
+               </div>
+            </div></div>
+         </div>
+      {% endif %}
+   </div>
+
+   {% include '@finops/_service_rules.html.twig' with {disabled: disabled, native_url: native_url} only %}
+
+   {% for table in tables %}
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title">
+               <i class="ti ti-calendar-month me-2" aria-hidden="true"></i>{{ __('Cost by month', 'finops') }}
+               <span class="badge bg-info-subtle text-info-emphasis ms-2">
+                  <i class="ti ti-currency me-1" aria-hidden="true"></i>{{ table.currency }}
+               </span>
+            </h3>
+         </div>
+         <div class="table-responsive">
+            <table class="table table-sm table-vcenter card-table table-striped">
+               <thead>
+                  <tr>
+                     <th scope="col">{{ __('Month', 'finops') }}</th>
+                     {% for nature in table.natures %}
+                        <th scope="col" class="text-end">{{ natures[nature] }}</th>
+                     {% endfor %}
+                     <th scope="col" class="text-end">{{ __('Total', 'finops') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in table.rows %}
+                     <tr>
+                        <td>{{ row.month }}</td>
+                        {% for nature in table.natures %}
+                           <td class="text-end text-nowrap">{{ row.values[nature]|number_format(2, '.', ' ') }}</td>
+                        {% endfor %}
+                        <td class="text-end text-nowrap fw-bold">{{ row.total|number_format(2, '.', ' ') }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+               <tfoot>
+                  <tr class="fw-bold">
+                     <td>{{ __('Total', 'finops') }}</td>
+                     {% for nature in table.natures %}
+                        <td class="text-end text-nowrap">{{ table.totals[nature]|number_format(2, '.', ' ') }}</td>
+                     {% endfor %}
+                     <td class="text-end text-nowrap">
+                        {{ table.total|number_format(2, '.', ' ') }} {{ table.currency }}
+                     </td>
+                  </tr>
+               </tfoot>
+            </table>
+         </div>
+      </div>
+   {% endfor %}
+
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title">
+            <i class="ti ti-list-details me-2" aria-hidden="true"></i>
+            {{ __('Items, contracts and licenses of the application', 'finops') }}
+         </h3>
+      </div>
+      {% if rows is empty %}
+         <div class="card-body text-muted">
+            {{ __('Nothing is linked to this application yet: add its servers and software in the Items tab, its contracts in the Contracts tab.', 'finops') }}
+         </div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th scope="col">{{ __('Name') }}</th>
+                     <th scope="col">{{ _n('Type', 'Types', 1) }}</th>
+                     <th scope="col">{{ __('Status') }}</th>
+                     <th scope="col" class="text-end">{{ __('Share of this application', 'finops') }}</th>
+                     <th scope="col" class="text-end">{{ __('Cost of the period', 'finops') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in rows %}
+                     {% set status = statuses[row.status] %}
+                     <tr>
+                        <td class="text-break">
+                           {% if row.url %}<a href="{{ row.url }}">{{ row.name }}</a>{% else %}{{ row.name }}{% endif %}
+                        </td>
+                        <td><i class="{{ row.icon }} me-1 text-muted" aria-hidden="true"></i>{{ row.type }}</td>
+                        <td>
+                           <span class="badge bg-{{ status.color }}-subtle text-{{ status.color }}-emphasis">
+                              <i class="ti {{ status.icon }} me-1" aria-hidden="true"></i>{{ status.label }}
+                           </span>
+                        </td>
+                        <td class="text-end text-nowrap">
+                           {% if row.status == 'application' %}-{% else %}
+                              {{ (100 * row.part)|number_format(row.part == 1 ? 0 : 1, '.', ' ') }} %
+                           {% endif %}
+                        </td>
+                        <td class="text-end text-nowrap">
+                           {% for currency, cost in row.costs %}
+                              <div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>
+                           {% else %}
+                              -
+                           {% endfor %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+
+   {% if grc %}
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title">
+               <i class="ti ti-building-factory-2 me-2" aria-hidden="true"></i>
+               {{ __('Business processes that depend on this application', 'finops') }}
+            </h3>
+         </div>
+         {% if processes is empty %}
+            <div class="card-body text-muted">
+               {{ __('No business process of GRC Manager that you can read is linked to this application.', 'finops') }}
+            </div>
+         {% else %}
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ __('Business process', 'finops') }}</th>
+                        <th scope="col">{{ __('Recovery time objective', 'finops') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for process in processes %}
+                        <tr>
+                           <td>
+                              {% if process.url %}
+                                 <a href="{{ process.url }}">{{ process.name }}</a>
+                              {% else %}
+                                 {{ process.name }}
+                              {% endif %}
+                           </td>
+                           <td>{{ process.rto ?: '-' }}</td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         {% endif %}
+      </div>
+   {% endif %}
+   <p>
+      <i class="ti ti-versions me-1" aria-hidden="true"></i>
+      <a href="{{ page_url }}" class="text-decoration-underline">
+         {{- __('Compare the cost of all applications', 'finops') -}}
+      </a>
+   </p>
+</div>

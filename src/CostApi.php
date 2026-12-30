@@ -109,12 +109,7 @@ final class CostApi
         if (!self::isAvailable() || !in_array($itemtype, self::itemtypes(), true)) {
             return [];
         }
-        $item = new $itemtype();
-        // Pour GLPI, l'identifiant 0 est un nouvel objet, que can() accepterait.
-        $readable = array_values(array_filter(
-            array_unique($ids),
-            static fn (int $id): bool => $id > 0 && $item->can($id, READ)
-        ));
+        $readable = array_keys(ItemLoader::readable($itemtype, $ids, true));
         if ($readable === []) {
             return [];
         }

@@ -33,6 +33,8 @@
       <a href="{{ native_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-file-text me-1"></i>{{ __('Contracts and licenses', 'finops') }}</a>
       {# Dépendance aux fournisseurs (issue #14), sous-page des coûts. #}
       <a href="{{ dependency_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-affiliate me-1"></i>{{ __('Provider dependency', 'finops') }}</a>
+      {# Coût des applications de GLPI (issue #16), sous-page des coûts. #}
+      <a href="{{ services_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-versions me-1"></i>{{ __('Application costs', 'finops') }}</a>
       {# Vues de coûts enregistrées et envoyées (issue #169), sous-page des coûts. #}
       <a href="{{ views_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-bookmark me-1"></i>{{ __('Saved views', 'finops') }}</a>
    </div>

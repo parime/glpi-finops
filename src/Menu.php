@@ -70,6 +70,8 @@ class Menu extends MenuBase
     public const TAB_NATIVE = 'nativecost';
     /** Dépendance aux fournisseurs et processus de GRC Manager (issue #14) : sous-page de l'onglet Coûts. */
     public const TAB_DEPENDENCY = 'dependency';
+    /** Coût des applications de GLPI (issue #16) : sous-page de l'onglet Coûts. */
+    public const TAB_SERVICES = 'servicecost';
 
     public static function getTypeName($nb = 0)
     {

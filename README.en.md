@@ -28,6 +28,8 @@ they pay for.
   monthly saving and review ticket; no name stored, nothing added to the totals.
 - **Provider dependency**: share of each provider in the spending, linked GLPI suppliers and, with GRC
   Manager, criticality, risks and cost of the business processes.
+- **Application costs**: servers, containers, contracts and licenses of each GLPI application, with nothing
+  counted twice; what has no known cost is shown as such.
 - **GLPI contracts and licenses** next to the imported costs, spread over time: off by default, counted
   only on decision so that the same invoice is never added twice.
 - **Costs by provider and by month**, one table per currency: the plugin never adds up two

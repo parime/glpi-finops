@@ -16,6 +16,7 @@
  */
 
 use Glpi\Plugin\Hooks;
+use GlpiPlugin\Finops\ApplianceCost;
 use GlpiPlugin\Finops\BudgetTicket;
 use GlpiPlugin\Finops\BusinessMetric;
 use GlpiPlugin\Finops\CostAnomaly;
@@ -52,6 +53,8 @@ function plugin_init_finops(): void
     // Onglet « FinOps » des profils (droits du plugin) et des actifs rattachés à une ressource.
     Plugin::registerClass(Profile::class, ['addtabon' => ['Profile']]);
     Plugin::registerClass(Resource::class, ['addtabon' => Resource::ASSET_TYPES]);
+    // Coût complet d'une application (issue #16) : onglet « Coût ».
+    Plugin::registerClass(ApplianceCost::class, ['addtabon' => ['Appliance']]);
     Plugin::registerClass(CostLine::class);
     Plugin::registerClass(CostImport::class);
     // Budgets (issue #9) : onglet FinOps des budgets natifs de GLPI, et modèle de notification

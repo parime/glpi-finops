@@ -143,6 +143,13 @@ msgstr "What is expected:"
 msgid "What is this page for?"
 msgstr "What is this page for?"
 
+msgid ""
+"Google Cloud, Proxmox, Hyper-V and VMware are planned: see the roadmap "
+"issues of the project."
+msgstr ""
+"Google Cloud, Proxmox, Hyper-V and VMware are planned: see the roadmap "
+"issues of the project."
+
 msgid "All the settings of the FinOps plugin, and only here."
 msgstr "All the settings of the FinOps plugin, and only here."
 
@@ -7850,368 +7857,217 @@ msgstr "Nothing saved: choose a provider and a GLPI supplier of your entities."
 msgid "GLPI supplier"
 msgstr "GLPI supplier"
 
-msgid "Google Cloud connection saved."
-msgstr "Google Cloud connection saved."
+msgid "Application costs"
+msgstr "Application costs"
 
-msgid "Google Cloud connection deleted; the costs already read are kept."
-msgstr "Google Cloud connection deleted; the costs already read are kept."
+msgid "Containers"
+msgstr "Containers"
 
-msgid "Connection to Google Cloud works. %s"
-msgstr "Connection to Google Cloud works. %s"
+msgid "Not read: turned off in the settings"
+msgstr "Not read: turned off in the settings"
 
-msgid "Connection to Google Cloud failed: %s"
-msgstr "Connection to Google Cloud failed: %s"
+msgid "Cost in an entity you cannot see"
+msgstr "Cost in an entity you cannot see"
 
-msgid "Google Cloud estimate failed: %s"
-msgstr "Google Cloud estimate failed: %s"
+msgid "Paid by a contract or a license"
+msgstr "Paid by a contract or a license"
+
+msgid "Has its own cost, not added"
+msgstr "Has its own cost, not added"
+
+msgid "No known cost"
+msgstr "No known cost"
+
+msgid "Amount or date missing in GLPI"
+msgstr "Amount or date missing in GLPI"
 
 msgid ""
-"Estimate the volume first: a BigQuery query is billed by the volume it "
-"reads."
+"A license assigned to no equipment follows its software. A person who uses a"
+" license or a contract takes a share, like an item."
 msgstr ""
-"Estimate the volume first: a BigQuery query is billed by the volume it "
-"reads."
-
-msgid "Google Cloud read failed, the costs already read are kept: %s"
-msgstr "Google Cloud read failed, the costs already read are kept: %s"
-
-msgid "%d amount corrected."
-msgid_plural "%d amounts corrected."
-msgstr[0] "%d amount corrected."
-msgstr[1] "%d amounts corrected."
-
-msgid "Google Cloud cannot be reached (network, proxy or firewall)."
-msgstr "Google Cloud cannot be reached (network, proxy or firewall)."
-
-msgid "The service account key of this connection is missing or unreadable."
-msgstr "The service account key of this connection is missing or unreadable."
+"A license assigned to no equipment follows its software. A person who uses a"
+" license or a contract takes a share, like an item."
 
 msgid ""
-"Google refuses the service account key: it is deleted, disabled or expired, "
-"or the clock of the GLPI server is wrong."
+"An application linked to another one keeps its own cost. The purchase price "
+"of the equipment is not counted."
 msgstr ""
-"Google refuses the service account key: it is deleted, disabled or expired, "
-"or the clock of the GLPI server is wrong."
+"An application linked to another one keeps its own cost. The purchase price "
+"of the equipment is not counted."
 
 msgid ""
-"The service account lacks a right: BigQuery Data Viewer on the billing "
-"export dataset and BigQuery Job User on the project that runs the queries."
+"Containers: the share of a Kubernetes namespace linked to the application; "
+"it is taken off the cost of the nodes."
 msgstr ""
-"The service account lacks a right: BigQuery Data Viewer on the billing "
-"export dataset and BigQuery Job User on the project that runs the queries."
-
-msgid "Google finds no such project, dataset or table: check the table."
-msgstr "Google finds no such project, dataset or table: check the table."
-
-msgid "Billing is not enabled on the project that runs the queries."
-msgstr "Billing is not enabled on the project that runs the queries."
-
-msgid "The BigQuery quota of the project is used up: try again later."
-msgstr "The BigQuery quota of the project is used up: try again later."
-
-msgid "Google limits the number of calls: try again in a few minutes."
-msgstr "Google limits the number of calls: try again in a few minutes."
+"Containers: the share of a Kubernetes namespace linked to the application; "
+"it is taken off the cost of the nodes."
 
 msgid ""
-"The query would read more than the limit of this connection: it was not run "
-"and nothing is billed. Reduce the number of months or raise the limit."
+"Contracts and licenses: those linked to the application or to its items and "
+"that were ticked as counted. A license covered by a contract, or an invoice "
+"already imported, is not added again."
 msgstr ""
-"The query would read more than the limit of this connection: it was not run "
-"and nothing is billed. Reduce the number of months or raise the limit."
+"Contracts and licenses: those linked to the application or to its items and "
+"that were ticked as counted. A license covered by a contract, or an invoice "
+"already imported, is not added again."
 
 msgid ""
-"This table is not partitioned by arrival date (for example a view or a "
-"copy): each read would scan it entirely. Enter the table that Cloud Billing "
-"exports."
+"Each cost is counted only once: what several items or applications share is "
+"divided equally between them."
 msgstr ""
-"This table is not partitioned by arrival date (for example a view or a "
-"copy): each read would scan it entirely. Enter the table that Cloud Billing "
-"exports."
-
-msgid "The query is not finished yet: try again in a few minutes."
-msgstr "The query is not finished yet: try again in a few minutes."
+"Each cost is counted only once: what several items or applications share is "
+"divided equally between them."
 
 msgid ""
-"Too many cost lines to read at once: reduce the number of months, or use the"
-" standard export."
+"Imported costs: the billed resources linked to the application or to its "
+"items."
 msgstr ""
-"Too many cost lines to read at once: reduce the number of months, or use the"
-" standard export."
-
-msgid "Google refused the query: check the table."
-msgstr "Google refused the query: check the table."
-
-msgid "Google Cloud is unavailable: try again later."
-msgstr "Google Cloud is unavailable: try again later."
-
-msgid "Google Cloud sent an unexpected answer."
-msgstr "Google Cloud sent an unexpected answer."
-
-msgid "Google Cloud connection"
-msgid_plural "Google Cloud connections"
-msgstr[0] "Google Cloud connection"
-msgstr[1] "Google Cloud connections"
-
-msgid "Give the connection a name."
-msgstr "Give the connection a name."
+"Imported costs: the billed resources linked to the application or to its "
+"items."
 
 msgid ""
-"Enter the full name of the table that Cloud Billing exports: "
-"project.dataset.gcp_billing_export_v1_... (standard) or "
-"project.dataset.gcp_billing_export_resource_v1_... (detailed)."
+"The contracts and licenses of GLPI are not counted: they are turned off in "
+"the plugin configuration."
 msgstr ""
-"Enter the full name of the table that Cloud Billing exports: "
-"project.dataset.gcp_billing_export_v1_... (standard) or "
-"project.dataset.gcp_billing_export_resource_v1_... (detailed)."
+"The contracts and licenses of GLPI are not counted: they are turned off in "
+"the plugin configuration."
 
 msgid ""
-"A project ID has 6 to 30 characters: lowercase letters, digits and hyphens."
+"The contracts of GLPI are not counted: they are turned off in the plugin "
+"configuration."
 msgstr ""
-"A project ID has 6 to 30 characters: lowercase letters, digits and hyphens."
+"The contracts of GLPI are not counted: they are turned off in the plugin "
+"configuration."
 
 msgid ""
-"This is not a service account key: paste the whole content of the JSON file "
-"downloaded from Google Cloud."
+"The licenses of GLPI are not counted: they are turned off in the plugin "
+"configuration."
 msgstr ""
-"This is not a service account key: paste the whole content of the JSON file "
-"downloaded from Google Cloud."
-
-msgid "The service account key is required."
-msgstr "The service account key is required."
+"The licenses of GLPI are not counted: they are turned off in the plugin "
+"configuration."
 
 msgid ""
-"Not saved: the table or the project changed. Enter the service account key "
-"again."
+"The links and contracts of today are applied to every month, even closed "
+"ones. The current month, incomplete, is left out."
 msgstr ""
-"Not saved: the table or the project changed. Enter the service account key "
-"again."
+"The links and contracts of today are applied to every month, even closed "
+"ones. The current month, incomplete, is left out."
 
+msgid "What is counted, and what is not"
+msgstr "What is counted, and what is not"
+
+#, php-format
+msgid "%d billed resource belongs to an entity you cannot see."
+msgid_plural "%d billed resources belong to entities you cannot see."
+msgstr[0] "%d billed resource belongs to an entity you cannot see."
+msgstr[1] "%d billed resources belong to entities you cannot see."
+
+#, php-format
 msgid ""
-"A read would scan %1$s, more than the limit of %2$s: it will be refused."
-msgstr ""
-"A read would scan %1$s, more than the limit of %2$s: it will be refused."
-
-msgid "A read would scan %1$s (limit: %2$s). Nothing was read or billed."
-msgstr "A read would scan %1$s (limit: %2$s). Nothing was read or billed."
-
-msgid ""
-"Google Cloud read: %1$d new lines, %2$d already known, %3$d amounts "
-"corrected."
-msgstr ""
-"Google Cloud read: %1$d new lines, %2$d already known, %3$d amounts "
-"corrected."
-
-msgid "Volume billed by BigQuery: %s."
-msgstr "Volume billed by BigQuery: %s."
-
-msgid ""
-"%d line left out: its month is already imported from another source for the "
-"same project."
+"%d linked item, contract or license cannot be read with your rights and "
+"active entities."
 msgid_plural ""
-"%d lines left out: their month is already imported from another source for "
-"the same project."
+"%d linked items, contracts or licenses cannot be read with your rights and "
+"active entities."
 msgstr[0] ""
-"%d line left out: its month is already imported from another source for the "
-"same project."
+"%d linked item, contract or license cannot be read with your rights and "
+"active entities."
 msgstr[1] ""
-"%d lines left out: their month is already imported from another source for "
-"the same project."
+"%d linked items, contracts or licenses cannot be read with your rights and "
+"active entities."
+
+msgid "Business processes that depend on this application"
+msgstr "Business processes that depend on this application"
+
+msgid "Compare the cost of all applications"
+msgstr "Compare the cost of all applications"
+
+#, php-format
+msgid "From %1$s to %2$s"
+msgstr "From %1$s to %2$s"
+
+msgid "Items, contracts and licenses of the application"
+msgstr "Items, contracts and licenses of the application"
 
 msgid ""
-"Daily costs, credits, taxes and adjustments per project, service and "
-"resource, read on request from the BigQuery billing export, within a volume "
-"limit."
+"No business process of GRC Manager that you can read is linked to this "
+"application."
 msgstr ""
-"Daily costs, credits, taxes and adjustments per project, service and "
-"resource, read on request from the BigQuery billing export, within a volume "
-"limit."
-
-msgid "Google Cloud billing export file"
-msgstr "Google Cloud billing export file"
+"No business process of GRC Manager that you can read is linked to this "
+"application."
 
 msgid ""
-"Result, in CSV, of the query shown on the import page, run in the BigQuery "
-"console on the standard or detailed billing export: costs, credits, taxes "
-"and adjustments."
+"Nothing is linked to this application yet: add its servers and software in "
+"the Items tab, its contracts in the Contracts tab."
 msgstr ""
-"Result, in CSV, of the query shown on the import page, run in the BigQuery "
-"console on the standard or detailed billing export: costs, credits, taxes "
-"and adjustments."
+"Nothing is linked to this application yet: add its servers and software in "
+"the Items tab, its contracts in the Contracts tab."
+
+msgid "Partial total: part of this cost is not visible to you"
+msgstr "Partial total: part of this cost is not visible to you"
+
+msgid "Share of this application"
+msgstr "Share of this application"
+
+msgid "Without a known cost: missing from the total"
+msgstr "Without a known cost: missing from the total"
+
+#, php-format
+msgid "%d without a known cost"
+msgid_plural "%d without a known cost"
+msgstr[0] "%d without a known cost"
+msgstr[1] "%d without a known cost"
+
+msgid "Application"
+msgstr "Application"
+
+msgid "Applications without a known cost"
+msgstr "Applications without a known cost"
 
 msgid ""
-"A query that would read more is refused before it runs and is not billed."
+"Look at the most expensive applications, then open one to see its detail and"
+" what has no known cost."
 msgstr ""
-"A query that would read more is refused before it runs and is not billed."
+"Look at the most expensive applications, then open one to see its detail and"
+" what has no known cost."
 
-msgid "Add a Google Cloud connection"
-msgstr "Add a Google Cloud connection"
+msgid "No application in your entities yet."
+msgstr "No application in your entities yet."
 
-msgid "BigQuery Data Viewer on the export dataset;"
-msgstr "BigQuery Data Viewer on the export dataset;"
+msgid "No application of your entities matches this name."
+msgstr "No application of your entities matches this name."
 
-msgid "BigQuery Job User on the project that runs the queries."
-msgstr "BigQuery Job User on the project that runs the queries."
+#, php-format
+msgid ""
+"Only the first %1$d of %2$d applications are listed; the total includes them"
+" all. Search by name to find another one."
+msgstr ""
+"Only the first %1$d of %2$d applications are listed; the total includes them"
+" all. Search by name to find another one."
+
+msgid "Open the applications of GLPI"
+msgstr "Open the applications of GLPI"
+
+msgid "Partial for you"
+msgstr "Partial for you"
+
+msgid "The applications are not shown: your profile cannot read them in GLPI."
+msgstr ""
+"The applications are not shown: your profile cannot read them in GLPI."
 
 msgid ""
-"Create a service account with only these two roles, then a JSON key for it:"
+"This does not mean that they are free: link their billed resources, "
+"contracts or licenses to see their cost."
 msgstr ""
-"Create a service account with only these two roles, then a JSON key for it:"
-
-msgid "Delete this Google Cloud connection? The costs already read are kept."
-msgstr "Delete this Google Cloud connection? The costs already read are kept."
-
-msgid "Export table"
-msgstr "Export table"
-
-msgid "Full name, copied from the BigQuery console."
-msgstr "Full name, copied from the BigQuery console."
-
-msgid "Google Cloud connections (BigQuery)"
-msgstr "Google Cloud connections (BigQuery)"
+"This does not mean that they are free: link their billed resources, "
+"contracts or licenses to see their cost."
 
 msgid ""
-"Google bills a query by the volume it reads. The volume is estimated first, "
-"for free."
+"This page shows what each GLPI application costs: its servers, containers, "
+"contracts and licenses."
 msgstr ""
-"Google bills a query by the volume it reads. The volume is estimated first, "
-"for free."
+"This page shows what each GLPI application costs: its servers, containers, "
+"contracts and licenses."
 
-msgid ""
-"In Google Cloud, turn on the standard or detailed billing export to "
-"BigQuery."
-msgstr ""
-"In Google Cloud, turn on the standard or detailed billing export to "
-"BigQuery."
-
-msgid "Invoice months: the current one and the previous ones."
-msgstr "Invoice months: the current one and the previous ones."
-
-msgid ""
-"It runs and pays for the queries. Empty: the one of the service account."
-msgstr ""
-"It runs and pays for the queries. Empty: the one of the service account."
-
-msgid "Query project"
-msgstr "Query project"
-
-msgid "Service account"
-msgstr "Service account"
-
-msgid "Service account key (JSON)"
-msgstr "Service account key (JSON)"
-
-msgid ""
-"The detailed export adds the cost of each resource and reads a larger "
-"volume."
-msgstr ""
-"The detailed export adds the cost of each resource and reads a larger "
-"volume."
-
-msgid ""
-"The plugin only reads. The key is encrypted by GLPI and never shown again."
-msgstr ""
-"The plugin only reads. The key is encrypted by GLPI and never shown again."
-
-msgid "Volume limit per read (GiB)"
-msgstr "Volume limit per read (GiB)"
-
-msgid "What does a read cost?"
-msgstr "What does a read cost?"
-
-msgid "Which rights?"
-msgstr "Which rights?"
-
-msgid ""
-"Google Cloud: run one of these queries in the BigQuery console, then save "
-"its result as CSV."
-msgstr ""
-"Google Cloud: run one of these queries in the BigQuery console, then save "
-"its result as CSV."
-
-msgid ""
-"Importing whole invoice months again corrects the amounts revised by Google."
-msgstr ""
-"Importing whole invoice months again corrects the amounts revised by Google."
-
-msgid "Query for the detailed export (cost of each resource)"
-msgstr "Query for the detailed export (cost of each resource)"
-
-msgid "Query for the standard export"
-msgstr "Query for the standard export"
-
-msgid "Replace the name of the table and, if needed, the two dates."
-msgstr "Replace the name of the table and, if needed, the two dates."
-
-msgid "A closed month never changes."
-msgstr "A closed month never changes."
-
-msgid "BigQuery bills each read by its volume: estimate it first, for free."
-msgstr "BigQuery bills each read by its volume: estimate it first, for free."
-
-msgid "Detailed export"
-msgstr "Detailed export"
-
-msgid "Estimate"
-msgstr "Estimate"
-
-msgid "Estimate: %s"
-msgstr "Estimate: %s"
-
-msgid "Last read: %s billed"
-msgstr "Last read: %s billed"
-
-msgid "Late lines correct the amounts already read, without duplicates."
-msgstr "Late lines correct the amounts already read, without duplicates."
-
-msgid "Limit: %s GiB"
-msgstr "Limit: %s GiB"
-
-msgid "Manage the Google Cloud connections"
-msgstr "Manage the Google Cloud connections"
-
-msgid "No Google Cloud connection yet."
-msgstr "No Google Cloud connection yet."
-
-msgid "Read from Google Cloud"
-msgstr "Read from Google Cloud"
-
-msgid ""
-"Reads whole invoice months in the BigQuery billing export, by day, project "
-"and service:"
-msgstr ""
-"Reads whole invoice months in the BigQuery billing export, by day, project "
-"and service:"
-
-msgid "Standard export"
-msgstr "Standard export"
-
-msgid "To be estimated"
-msgstr "To be estimated"
-
-msgid "Volume"
-msgstr "Volume"
-
-msgid "costs, credits, taxes and adjustments."
-msgstr "costs, credits, taxes and adjustments."
-
-msgid ""
-"Proxmox, Hyper-V and VMware are planned: see the roadmap issues of the "
-"project."
-msgstr ""
-"Proxmox, Hyper-V and VMware are planned: see the roadmap issues of the "
-"project."
-
-msgid "Amounts to correct: %s"
-msgstr "Amounts to correct: %s"
-
-msgid "Corrections"
-msgstr "Corrections"
-
-msgid "Costs, credits and taxes, in the month of their invoice."
-msgstr "Costs, credits and taxes, in the month of their invoice."
-
-msgid "Google Cloud, detailed export"
-msgstr "Google Cloud, detailed export"
-
-msgid "Google Cloud, standard export"
-msgstr "Google Cloud, standard export"
+msgid "To know"
+msgstr "To know"

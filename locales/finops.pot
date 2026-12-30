@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 19:40+0000\n"
+"POT-Creation-Date: 2026-12-30 19:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -296,7 +296,7 @@ msgstr ""
 msgid "No valid cost line in the file."
 msgstr ""
 
-#: front/import.php:78 src/Import/CostImporter.php:401
+#: front/import.php:78 src/Import/CostImporter.php:404
 msgid "The file cannot be read."
 msgstr ""
 
@@ -684,11 +684,11 @@ msgstr ""
 #: src/NativeCostReport.php:222 src/NotificationTargetBusinessMetric.php:87
 #: src/SupportCost.php:550 templates/_accounting_export.html.twig
 #: templates/_native_months.html.twig templates/_unitcost_table.html.twig
-#: templates/customercredits.html.twig templates/forecast.html.twig
-#: templates/opencost_costs.html.twig templates/overview.html.twig
-#: templates/pdf/supportstatement.html.twig templates/supportcost.html.twig
-#: templates/supporttime.html.twig templates/timecredits.html.twig
-#: templates/unitcosts.html.twig
+#: templates/appliance_cost_tab.html.twig templates/customercredits.html.twig
+#: templates/forecast.html.twig templates/opencost_costs.html.twig
+#: templates/overview.html.twig templates/pdf/supportstatement.html.twig
+#: templates/supportcost.html.twig templates/supporttime.html.twig
+#: templates/timecredits.html.twig templates/unitcosts.html.twig
 msgid "Month"
 msgstr ""
 
@@ -861,19 +861,71 @@ msgstr ""
 #: src/NotificationTargetCostView.php:159 src/SupportCost.php:551
 #: src/SupportStatement.php:629 src/TimeCredit.php:586
 #: templates/_native_months.html.twig templates/allocation.html.twig
-#: templates/costviews.html.twig templates/dependency.html.twig
-#: templates/opencost_costs.html.twig templates/overview.html.twig
+#: templates/appliance_cost_tab.html.twig templates/costviews.html.twig
+#: templates/dependency.html.twig templates/opencost_costs.html.twig
+#: templates/overview.html.twig templates/servicecosts.html.twig
 #: templates/supportcost.html.twig templates/supporttime.html.twig
 msgid "Total"
 msgstr ""
 
-#: src/Allocation.php:263 src/CostViewReport.php:151 src/DashboardCards.php:309
-#: src/NotificationTargetBusinessMetric.php:89
+#: src/Allocation.php:263 src/ApplianceCost.php:59 src/CostViewReport.php:151
+#: src/DashboardCards.php:309 src/NotificationTargetBusinessMetric.php:89
 #: src/NotificationTargetCostView.php:163 templates/_unitcost_table.html.twig
 #: templates/allocation.html.twig templates/costviews.html.twig
 #: templates/forecast.html.twig templates/import.html.twig
 #: templates/unitcosts.html.twig templates/virtualtags.html.twig
 msgid "Cost"
+msgstr ""
+
+#: src/ApplianceCost.php:42 templates/overview.html.twig
+#: templates/servicecosts.html.twig
+msgid "Application costs"
+msgstr ""
+
+#: src/ApplianceCost.php:226 templates/_native_months.html.twig
+msgid "Imported costs"
+msgstr ""
+
+#: src/ApplianceCost.php:227
+msgid "Containers"
+msgstr ""
+
+#: src/ApplianceCost.php:241
+msgid "Not read: turned off in the settings"
+msgstr ""
+
+#: src/ApplianceCost.php:246 src/NativeCostReport.php:50
+#: src/NativeCostReport.php:224 templates/nativecosts.html.twig
+msgid "Counted in the totals"
+msgstr ""
+
+#: src/ApplianceCost.php:247 src/CostBudget.php:126
+msgid "No cost in this period"
+msgstr ""
+
+#: src/ApplianceCost.php:248
+msgid "Cost in an entity you cannot see"
+msgstr ""
+
+#: src/ApplianceCost.php:249
+msgid "Paid by a contract or a license"
+msgstr ""
+
+#: src/ApplianceCost.php:250
+msgid "Has its own cost, not added"
+msgstr ""
+
+#: src/ApplianceCost.php:251 templates/appliance_cost_tab.html.twig
+msgid "No known cost"
+msgstr ""
+
+#: src/ApplianceCost.php:252
+msgid "Amount or date missing in GLPI"
+msgstr ""
+
+#: src/ApplianceCost.php:255 src/NativeCostReport.php:213
+#: templates/nativecosts.html.twig
+msgid "Covered by its contract"
 msgstr ""
 
 #: src/AssetMatcher.php:69
@@ -965,24 +1017,24 @@ msgstr ""
 msgid "A secret access key has at least 16 characters, without spaces."
 msgstr ""
 
-#: src/AwsAccount.php:305
+#: src/AwsAccount.php:310
 msgid ""
 "Reads the AWS costs (Cost Explorer, paid calls) of the accounts marked for it"
 msgstr ""
 
-#: src/AwsAccount.php:356
+#: src/AwsAccount.php:361
 #, php-format
 msgid "AWS read: %1$d new lines, %2$d already known."
 msgstr ""
 
-#: src/AwsAccount.php:360
+#: src/AwsAccount.php:365
 #, php-format
 msgid "%d paid call made."
 msgid_plural "%d paid calls made."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AwsAccount.php:364
+#: src/AwsAccount.php:369
 #, php-format
 msgid ""
 "%d line left out: its month is already imported from a cost file for the "
@@ -993,7 +1045,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AwsAccount.php:372
+#: src/AwsAccount.php:377
 #, php-format
 msgid "%d day still estimated by AWS will be read later."
 msgid_plural "%d days still estimated by AWS will be read later."
@@ -1352,7 +1404,8 @@ msgstr ""
 msgid "Cost sources"
 msgstr ""
 
-#: src/ConfigPage.php:62 templates/overview.html.twig
+#: src/ConfigPage.php:62 templates/_service_rules.html.twig
+#: templates/overview.html.twig
 msgid "Contracts and licenses"
 msgstr ""
 
@@ -1523,10 +1576,6 @@ msgstr ""
 msgid "Within budget"
 msgstr ""
 
-#: src/CostBudget.php:126
-msgid "No cost in this period"
-msgstr ""
-
 #: src/CostBudget.php:138
 msgid "Projection above budget"
 msgstr ""
@@ -1658,7 +1707,7 @@ msgstr ""
 msgid "Not sent: no email address, or notification turned off"
 msgstr ""
 
-#: src/DashboardCards.php:68 src/Menu.php:76
+#: src/DashboardCards.php:68 src/Menu.php:78
 msgid "FinOps"
 msgstr ""
 
@@ -1982,56 +2031,56 @@ msgid ""
 "Disabled accounts not counted: this tenant has too many of them for one read."
 msgstr ""
 
-#: src/Import/CostImporter.php:380
+#: src/Import/CostImporter.php:383
 msgid "The file is larger than the size allowed in the settings."
 msgstr ""
 
-#: src/Import/CostImporter.php:383
+#: src/Import/CostImporter.php:386
 msgid "The file is empty."
 msgstr ""
 
-#: src/Import/CostImporter.php:384
+#: src/Import/CostImporter.php:387
 msgid "The file is not a text file."
 msgstr ""
 
-#: src/Import/CostImporter.php:385
+#: src/Import/CostImporter.php:388
 msgid "The file contains program code and was refused."
 msgstr ""
 
-#: src/Import/CostImporter.php:387
+#: src/Import/CostImporter.php:390
 #, php-format
 msgid "Required columns missing: %s."
 msgstr ""
 
-#: src/Import/CostImporter.php:390
+#: src/Import/CostImporter.php:393
 msgid "The file has too many columns."
 msgstr ""
 
-#: src/Import/CostImporter.php:391
+#: src/Import/CostImporter.php:394
 msgid "The file has too many lines."
 msgstr ""
 
-#: src/Import/CostImporter.php:392
+#: src/Import/CostImporter.php:395
 msgid "Invalid date (expected YYYY-MM-DD or DD/MM/YYYY)."
 msgstr ""
 
-#: src/Import/CostImporter.php:393
+#: src/Import/CostImporter.php:396
 msgid "Missing or invalid provider."
 msgstr ""
 
-#: src/Import/CostImporter.php:394
+#: src/Import/CostImporter.php:397
 msgid "Invalid cost (expected a number)."
 msgstr ""
 
-#: src/Import/CostImporter.php:395
+#: src/Import/CostImporter.php:398
 msgid "Invalid currency (expected a three-letter code)."
 msgstr ""
 
-#: src/Import/CostImporter.php:396
+#: src/Import/CostImporter.php:399
 msgid "Too many cells on the line."
 msgstr ""
 
-#: src/Import/CostImporter.php:398
+#: src/Import/CostImporter.php:401
 msgid ""
 "Ambiguous date: the file does not show whether the day or the month comes "
 "first."
@@ -2141,23 +2190,23 @@ msgstr[1] ""
 msgid "Reads the Microsoft 365 licenses of the tenants marked for it"
 msgstr ""
 
-#: src/Menu.php:143 templates/forecast.html.twig
+#: src/Menu.php:145 templates/forecast.html.twig
 msgid "Costs"
 msgstr ""
 
-#: src/Menu.php:159
+#: src/Menu.php:161
 msgid "Anomalies"
 msgstr ""
 
-#: src/Menu.php:165 src/SetupWizard.php:148
+#: src/Menu.php:167 src/SetupWizard.php:148
 msgid "Allocation"
 msgstr ""
 
-#: src/Menu.php:171
+#: src/Menu.php:173
 msgid "Optimization"
 msgstr ""
 
-#: src/Menu.php:178
+#: src/Menu.php:180
 msgid "Import"
 msgstr ""
 
@@ -2167,11 +2216,6 @@ msgstr ""
 
 #: src/NativeCostReport.php:49 src/NativeCostReport.php:63
 msgid "To decide"
-msgstr ""
-
-#: src/NativeCostReport.php:50 src/NativeCostReport.php:224
-#: templates/nativecosts.html.twig
-msgid "Counted in the totals"
 msgstr ""
 
 #: src/NativeCostReport.php:51
@@ -2237,10 +2281,6 @@ msgstr ""
 
 #: src/NativeCostReport.php:166
 msgid "Also on the Microsoft 365 licenses page"
-msgstr ""
-
-#: src/NativeCostReport.php:213 templates/nativecosts.html.twig
-msgid "Covered by its contract"
 msgstr ""
 
 #: src/NativeCostReport.php:221 templates/nativecosts.html.twig
@@ -4807,10 +4847,6 @@ msgid "Closed"
 msgstr ""
 
 #: templates/_native_months.html.twig
-msgid "Imported costs"
-msgstr ""
-
-#: templates/_native_months.html.twig
 msgid "Imported costs, contracts and licenses"
 msgstr ""
 
@@ -5362,6 +5398,71 @@ msgid ""
 "gives one total per month, without a detail per day. The current month is "
 "corrected at each read; a closed month never changes. A failed read writes "
 "nothing."
+msgstr ""
+
+#: templates/_service_rules.html.twig
+msgid ""
+"A license assigned to no equipment follows its software. A person who uses a "
+"license or a contract takes a share, like an item."
+msgstr ""
+
+#: templates/_service_rules.html.twig
+msgid ""
+"An application linked to another one keeps its own cost. The purchase price "
+"of the equipment is not counted."
+msgstr ""
+
+#: templates/_service_rules.html.twig
+msgid ""
+"Containers: the share of a Kubernetes namespace linked to the application; "
+"it is taken off the cost of the nodes."
+msgstr ""
+
+#: templates/_service_rules.html.twig
+msgid ""
+"Contracts and licenses: those linked to the application or to its items and "
+"that were ticked as counted. A license covered by a contract, or an invoice "
+"already imported, is not added again."
+msgstr ""
+
+#: templates/_service_rules.html.twig
+msgid ""
+"Each cost is counted only once: what several items or applications share is "
+"divided equally between them."
+msgstr ""
+
+#: templates/_service_rules.html.twig
+msgid ""
+"Imported costs: the billed resources linked to the application or to its "
+"items."
+msgstr ""
+
+#: templates/_service_rules.html.twig
+msgid ""
+"The contracts and licenses of GLPI are not counted: they are turned off in "
+"the plugin configuration."
+msgstr ""
+
+#: templates/_service_rules.html.twig
+msgid ""
+"The contracts of GLPI are not counted: they are turned off in the plugin "
+"configuration."
+msgstr ""
+
+#: templates/_service_rules.html.twig
+msgid ""
+"The licenses of GLPI are not counted: they are turned off in the plugin "
+"configuration."
+msgstr ""
+
+#: templates/_service_rules.html.twig
+msgid ""
+"The links and contracts of today are applied to every month, even closed "
+"ones. The current month, incomplete, is left out."
+msgstr ""
+
+#: templates/_service_rules.html.twig
+msgid "What is counted, and what is not"
 msgstr ""
 
 #: templates/_setup_wizard.html.twig templates/_setup_wizard_summary.html.twig
@@ -6011,7 +6112,8 @@ msgstr ""
 
 #: templates/anomalies.html.twig templates/dependency.html.twig
 #: templates/nativecosts.html.twig templates/optimization.html.twig
-#: templates/recommendations.html.twig templates/timecredits.html.twig
+#: templates/recommendations.html.twig templates/servicecosts.html.twig
+#: templates/timecredits.html.twig
 msgid "Filter"
 msgstr ""
 
@@ -6098,6 +6200,81 @@ msgstr ""
 msgid ""
 "Usual spread: median absolute deviation of those days, times 1.4826, and at "
 "least a tenth of the usual cost."
+msgstr ""
+
+#: templates/appliance_cost_tab.html.twig
+#, php-format
+msgid "%d billed resource belongs to an entity you cannot see."
+msgid_plural "%d billed resources belong to entities you cannot see."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/appliance_cost_tab.html.twig
+#, php-format
+msgid ""
+"%d linked item, contract or license cannot be read with your rights and "
+"active entities."
+msgid_plural ""
+"%d linked items, contracts or licenses cannot be read with your rights and "
+"active entities."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/appliance_cost_tab.html.twig templates/dependency.html.twig
+msgid "Business process"
+msgstr ""
+
+#: templates/appliance_cost_tab.html.twig
+msgid "Business processes that depend on this application"
+msgstr ""
+
+#: templates/appliance_cost_tab.html.twig
+msgid "Compare the cost of all applications"
+msgstr ""
+
+#: templates/appliance_cost_tab.html.twig templates/resource_tab.html.twig
+msgid "Cost by month"
+msgstr ""
+
+#: templates/appliance_cost_tab.html.twig templates/dependency.html.twig
+msgid "Cost of the period"
+msgstr ""
+
+#: templates/appliance_cost_tab.html.twig
+#, php-format
+msgid "From %1$s to %2$s"
+msgstr ""
+
+#: templates/appliance_cost_tab.html.twig
+msgid "Items, contracts and licenses of the application"
+msgstr ""
+
+#: templates/appliance_cost_tab.html.twig
+msgid ""
+"No business process of GRC Manager that you can read is linked to this "
+"application."
+msgstr ""
+
+#: templates/appliance_cost_tab.html.twig
+msgid ""
+"Nothing is linked to this application yet: add its servers and software in "
+"the Items tab, its contracts in the Contracts tab."
+msgstr ""
+
+#: templates/appliance_cost_tab.html.twig templates/servicecosts.html.twig
+msgid "Partial total: part of this cost is not visible to you"
+msgstr ""
+
+#: templates/appliance_cost_tab.html.twig templates/dependency.html.twig
+msgid "Recovery time objective"
+msgstr ""
+
+#: templates/appliance_cost_tab.html.twig
+msgid "Share of this application"
+msgstr ""
+
+#: templates/appliance_cost_tab.html.twig
+msgid "Without a known cost: missing from the total"
 msgstr ""
 
 #: templates/budget_core_tab.html.twig
@@ -6824,15 +7001,11 @@ msgstr[1] ""
 msgid "Assets with a cost"
 msgstr ""
 
-#: templates/dependency.html.twig
-msgid "Business process"
-msgstr ""
-
-#: templates/dependency.html.twig
+#: templates/dependency.html.twig templates/servicecosts.html.twig
 msgid "Business processes"
 msgstr ""
 
-#: templates/dependency.html.twig
+#: templates/dependency.html.twig templates/servicecosts.html.twig
 msgid "Complete months"
 msgstr ""
 
@@ -6845,10 +7018,6 @@ msgstr ""
 
 #: templates/dependency.html.twig
 msgid "Cost of the business processes of GRC Manager"
-msgstr ""
-
-#: templates/dependency.html.twig
-msgid "Cost of the period"
 msgstr ""
 
 #: templates/dependency.html.twig
@@ -6908,10 +7077,6 @@ msgstr ""
 
 #: templates/dependency.html.twig templates/import.html.twig
 msgid "Providers"
-msgstr ""
-
-#: templates/dependency.html.twig
-msgid "Recovery time objective"
 msgstr ""
 
 #: templates/dependency.html.twig
@@ -7088,11 +7253,6 @@ msgstr ""
 
 #: templates/import.html.twig
 #, php-format
-msgid "Amounts to correct: %s"
-msgstr ""
-
-#: templates/import.html.twig
-#, php-format
 msgid "%s in a closed month"
 msgstr ""
 
@@ -7116,6 +7276,11 @@ msgid ""
 "or not) are recognised from their columns: the unblended cost "
 "(UnblendedCost) of each line is imported, with the resource tags of the "
 "legacy CUR."
+msgstr ""
+
+#: templates/import.html.twig
+#, php-format
+msgid "Amounts to correct: %s"
 msgstr ""
 
 #: templates/import.html.twig
@@ -8226,10 +8391,6 @@ msgid "Where the recommendations come from"
 msgstr ""
 
 #: templates/resource_tab.html.twig
-msgid "Cost by month"
-msgstr ""
-
-#: templates/resource_tab.html.twig
 msgid "Link a resource to this asset from Management > FinOps > Resources."
 msgstr ""
 
@@ -8558,6 +8719,70 @@ msgstr ""
 
 #: templates/sangfor_inventory.html.twig
 msgid "vCPU"
+msgstr ""
+
+#: templates/servicecosts.html.twig
+#, php-format
+msgid "%d without a known cost"
+msgid_plural "%d without a known cost"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/servicecosts.html.twig
+msgid "Application"
+msgstr ""
+
+#: templates/servicecosts.html.twig
+msgid "Applications without a known cost"
+msgstr ""
+
+#: templates/servicecosts.html.twig
+msgid ""
+"Look at the most expensive applications, then open one to see its detail and "
+"what has no known cost."
+msgstr ""
+
+#: templates/servicecosts.html.twig
+msgid "No application in your entities yet."
+msgstr ""
+
+#: templates/servicecosts.html.twig
+msgid "No application of your entities matches this name."
+msgstr ""
+
+#: templates/servicecosts.html.twig
+#, php-format
+msgid ""
+"Only the first %1$d of %2$d applications are listed; the total includes them "
+"all. Search by name to find another one."
+msgstr ""
+
+#: templates/servicecosts.html.twig
+msgid "Open the applications of GLPI"
+msgstr ""
+
+#: templates/servicecosts.html.twig
+msgid "Partial for you"
+msgstr ""
+
+#: templates/servicecosts.html.twig
+msgid "The applications are not shown: your profile cannot read them in GLPI."
+msgstr ""
+
+#: templates/servicecosts.html.twig
+msgid ""
+"This does not mean that they are free: link their billed resources, "
+"contracts or licenses to see their cost."
+msgstr ""
+
+#: templates/servicecosts.html.twig
+msgid ""
+"This page shows what each GLPI application costs: its servers, containers, "
+"contracts and licenses."
+msgstr ""
+
+#: templates/servicecosts.html.twig
+msgid "To know"
 msgstr ""
 
 #: templates/supportcost.html.twig
