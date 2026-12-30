@@ -30,11 +30,11 @@
       <div class="card-body row g-2 align-items-end">
          {{ fields.dropdownField('Entity', 'entity', filters.entity, __('Customer (entity)', 'finops')) }}
          <div class="col-sm-6 col-lg-2">
-            <label class="form-label" for="finops-uncovered-from">{{ __('From', 'finops') }}</label>
+            <label class="form-label" for="finops-uncovered-from">{{ __('From (month)', 'finops') }}</label>
             <input type="month" class="form-control" id="finops-uncovered-from" name="from" value="{{ filters.from }}" />
          </div>
          <div class="col-sm-6 col-lg-2">
-            <label class="form-label" for="finops-uncovered-to">{{ __('To', 'finops') }}</label>
+            <label class="form-label" for="finops-uncovered-to">{{ __('To (month)', 'finops') }}</label>
             <input type="month" class="form-control" id="finops-uncovered-to" name="to" value="{{ filters.to }}" />
          </div>
          <div class="col-sm-6 col-lg-3">

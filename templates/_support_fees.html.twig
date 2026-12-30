@@ -25,7 +25,7 @@
                   <th scope="col">{{ __('Date') }}</th>
                   <th scope="col">{{ __('Customer (entity)', 'finops') }}</th>
                   <th scope="col">{{ __('Type', 'finops') }}</th>
-                  <th scope="col">{{ __('Description', 'finops') }}</th>
+                  <th scope="col">{{ __('Description') }}</th>
                   <th scope="col">{{ _n('Ticket', 'Tickets', 1) }}</th>
                   <th scope="col" class="text-end">{{ __('Amount', 'finops') }}</th>
                   <th scope="col"><span class="visually-hidden">{{ __('Delete') }}</span></th>
@@ -72,7 +72,7 @@
                {{ fields.dropdownField('Entity', 'fee_entity', filters.entity, __('Customer (entity)', 'finops')) }}
                {{ fields.dateField('fee_date', filters.month ~ '-01', __('Date'), {'required': true}) }}
                {{ fields.dropdownArrayField('fee_type', 'travel', fee_types, __('Type', 'finops')) }}
-               {{ fields.textField('fee_name', '', __('Description', 'finops'), {
+               {{ fields.textField('fee_name', '', __('Description'), {
                   'maxlength': 255,
                   'add_field_html': '<div class="form-hint">' ~ __('Shown to the customer in the PDF statement.', 'finops')|e ~ '</div>',
                }) }}

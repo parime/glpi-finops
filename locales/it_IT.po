@@ -7362,3 +7362,207 @@ msgstr "Consumato questo mese"
 
 msgid "Values the consumed time and the overrun, for the task categories without their own rate. Leave empty to show only times."
 msgstr "Valorizza il tempo consumato e lo sforamento, per le categorie di attività senza tariffa propria. Lasciare vuoto per mostrare solo i tempi."
+
+msgid "Flat fee saved."
+msgstr "Costo forfettario salvato."
+
+msgid "Flat fee deleted."
+msgstr "Costo forfettario eliminato."
+
+msgid "Another writing is in progress: try again."
+msgstr "È in corso un'altra scrittura: riprovare."
+
+#, php-format
+msgid "Ticket costs added: %1$d, updated: %2$d, removed: %3$d."
+msgstr "Costi dei ticket aggiunti: %1$d, aggiornati: %2$d, rimossi: %3$d."
+
+#, php-format
+msgid "Costs left out because your GLPI rights on the ticket or its costs do not allow it: %d."
+msgstr "Costi tralasciati perché i diritti GLPI sul ticket o sui suoi costi non lo consentono: %d."
+
+msgid "Writing the ticket costs is turned off in the configuration of the plugin."
+msgstr "La scrittura dei costi dei ticket è disattivata nella configurazione del plugin."
+
+msgid "Travel"
+msgstr "Trasferta"
+
+msgid "Setup fee"
+msgstr "Avviamento"
+
+msgid "Other flat fee"
+msgstr "Altro costo forfettario"
+
+msgid "Choose a customer you can see."
+msgstr "Scegliere un cliente visibile."
+
+msgid "Give the date of the fee, an amount above zero and a three-letter currency."
+msgstr "Indicare la data del costo, un importo superiore a zero e una valuta di tre lettere."
+
+msgid "The ticket must be one you can read, in the entity of the customer."
+msgstr "Il ticket deve essere leggibile per l'utente e nell'entità del cliente."
+
+msgid "This month is closed for this customer: reopen it to change its fees."
+msgstr "Questo mese è chiuso per questo cliente: riaprirlo per modificarne i costi."
+
+msgid "Flat fee"
+msgstr "Costo forfettario"
+
+msgid "No contract linked to the ticket"
+msgstr "Nessun contratto collegato al ticket"
+
+msgid "Contract without a time credit on these dates"
+msgstr "Contratto senza pacchetto ore in queste date"
+
+msgid "First task"
+msgstr "Prima attività"
+
+msgid "Last task"
+msgstr "Ultima attività"
+
+msgid "Tasks already in a closed statement"
+msgstr "Attività già in un rendiconto chiuso"
+
+msgid "Reason"
+msgstr "Motivo"
+
+msgid "Time credits that could apply"
+msgstr "Pacchetti ore che potrebbero applicarsi"
+
+#, php-format
+msgid "GLPI costs have no currency, read as %1$s: a time credit in %2$s cannot be written."
+msgstr "I costi di GLPI non hanno valuta e sono letti in %1$s: un pacchetto in %2$s non può essere scritto."
+
+msgid "Give an hourly rate to this time credit first."
+msgstr "Assegnare prima una tariffa oraria a questo pacchetto ore."
+
+#, php-format
+msgid "Time credit: %s"
+msgstr "Pacchetto ore: %s"
+
+msgid "Written by FinOps from the tasks of a time credit. Once changed by hand, FinOps leaves it as is."
+msgstr "Scritto da FinOps dalle attività di un pacchetto ore. Se modificato a mano, FinOps non lo cambia più."
+
+msgid "Turned off by default. Adds a button to the page of each time credit, which writes the counted time to the Costs tab of the tickets. Costs entered by hand are never changed."
+msgstr "Disattivato per impostazione predefinita. Aggiunge alla scheda di ogni pacchetto un pulsante che scrive il tempo conteggiato nella scheda Costi dei ticket. I costi inseriti a mano non vengono mai modificati."
+
+msgid "Write ticket costs from the time credits"
+msgstr "Scrivere i costi dei ticket dai pacchetti ore"
+
+msgid "A ticket of this customer. The fee then follows the cost center of the assets of the ticket."
+msgstr "Un ticket di questo cliente. Il costo segue allora il centro di costo degli asset del ticket."
+
+msgid "Add a flat fee"
+msgstr "Aggiungere un costo forfettario"
+
+msgid "Add the fee"
+msgstr "Aggiungere il costo"
+
+msgid "Flat fees of the month"
+msgstr "Costi forfettari del mese"
+
+msgid "Shown to the customer in the PDF statement."
+msgstr "Visibile al cliente nel rendiconto PDF."
+
+msgid "Ticket number (optional)"
+msgstr "Numero del ticket (facoltativo)"
+
+msgid "Travel, setup or any other amount billed on top of the time. It is added to the amount to bill, the customer statement and the accounting export of this month, then kept as is once the month is closed."
+msgstr "Trasferta, avviamento o qualsiasi altro importo fatturato oltre al tempo. Si aggiunge all'importo da fatturare, al rendiconto cliente e all'esportazione contabile di questo mese, poi resta invariato una volta chiuso il mese."
+
+msgid "Tickets outside any contract"
+msgstr "Ticket fuori contratto"
+
+msgid "This time credit is for the entity of its contract only, not for its child entities. A ticket of a child entity uses it only if it is linked to this contract, and the balance never appears in the statement or the customer view of a child entity. To give a child entity its own hours, create a contract and a time credit in it."
+msgstr "Questo pacchetto ore vale solo per l'entità del suo contratto, non per le sottoentità. Un ticket di una sottoentità lo consuma solo se è collegato a questo contratto, e il saldo non appare mai nel rendiconto né nella vista cliente di una sottoentità. Per dare ore proprie a una sottoentità, crearvi un contratto e un pacchetto ore."
+
+#, php-format
+msgid "Costs already up to date: %d"
+msgstr "Costi già aggiornati: %d"
+
+#, php-format
+msgid "Costs to add: %d"
+msgstr "Costi da aggiungere: %d"
+
+#, php-format
+msgid "Costs to remove, their time being no longer counted: %d"
+msgstr "Costi da rimuovere, il cui tempo non è più conteggiato: %d"
+
+#, php-format
+msgid "Costs to update: %d"
+msgstr "Costi da aggiornare: %d"
+
+msgid "GLPI rights apply: you need those on the tickets and their costs. Whoever reads the costs of a ticket in GLPI sees these amounts. All the time credits of these tickets are taken into account, so that a task is written only once. Remove the costs before deleting the time credit."
+msgstr "Si applicano i diritti di GLPI: servono quelli sui ticket e sui loro costi. Chi legge i costi di un ticket in GLPI vede questi importi. Si tiene conto di tutti i pacchetti di questi ticket, perché un'attività sia scritta una sola volta. Rimuovere i costi prima di eliminare il pacchetto."
+
+msgid "Remove from the tickets the costs written for this time credit?"
+msgstr "Rimuovere dai ticket i costi scritti per questo pacchetto?"
+
+#, php-format
+msgid "Remove the costs written: %d"
+msgstr "Rimuovere i costi scritti: %d"
+
+msgid "Ticket costs in GLPI"
+msgstr "Costi dei ticket in GLPI"
+
+#, php-format
+msgid "Tickets left as they are, because a cost with a duration was entered or changed by hand: %d. Their time would otherwise be counted twice."
+msgstr "Ticket lasciati invariati, perché un costo con una durata è stato inserito o modificato a mano: %d. Altrimenti il loro tempo sarebbe contato due volte."
+
+msgid "Write the costs in the tickets"
+msgstr "Scrivere i costi nei ticket"
+
+msgid "Writes the time counted in this credit to the Costs tab of its tickets: one cost per month and per rate, without a budget. Nothing is written until you ask for it. Run it again after a change: the costs are updated, never doubled."
+msgstr "Scrive il tempo conteggiato di questo pacchetto nella scheda Costi dei suoi ticket: un costo per mese e per tariffa, senza budget. Nulla viene scritto finché non lo si richiede. Rieseguire dopo una modifica: i costi vengono aggiornati, mai raddoppiati."
+
+msgid "The ticket costs written from a time credit are left out when its contract is marked as counted or already imported (Contracts and licenses page), so as not to count it twice."
+msgstr "I costi dei ticket scritti da un pacchetto ore sono tralasciati quando il suo contratto è contrassegnato come conteggiato o già importato (pagina Contratti e licenze), per non contarlo due volte."
+
+msgid "Fee"
+msgstr "Costo"
+
+msgid "Flat fees"
+msgstr "Costi forfettari"
+
+msgid "A time credit is shown only for the entity of its contract, never for its child entities."
+msgstr "Un pacchetto ore appare solo per l'entità del suo contratto, mai per le sottoentità."
+
+msgid "Flat fees are added to the amount to bill in the month of their date, whatever the time spent and the time credits."
+msgstr "I costi forfettari si aggiungono all'importo da fatturare del mese della loro data, qualunque siano il tempo impiegato e i pacchetti ore."
+
+msgid "including flat fees:"
+msgstr "di cui costi forfettari:"
+
+msgid "A time credit set on the contract of a parent entity never applies by itself to the child entities: the ticket must be linked to that contract."
+msgstr "Un pacchetto ore sul contratto di un'entità superiore non vale mai da solo per le sottoentità: il ticket deve essere collegato a quel contratto."
+
+msgid "Every task with a duration, for this customer and these months, is covered by a time credit or already set aside."
+msgstr "Tutte le attività con una durata, per questo cliente e questi mesi, sono coperte da un pacchetto ore o già escluse."
+
+msgid "For each ticket: link it to the right contract (Contracts tab of the ticket), add a time credit to its contract, or bill the time from the Time spent by customer page."
+msgstr "Per ogni ticket: collegarlo al contratto giusto (scheda Contratti del ticket), aggiungere un pacchetto ore al suo contratto oppure fatturare il tempo dalla pagina Tempo impiegato per cliente."
+
+msgid "No time outside the time credits"
+msgstr "Nessun tempo fuori dai pacchetti ore"
+
+msgid "Only the tasks with a duration that no active time credit covers on their date are counted: a ticket can be partly covered."
+msgstr "Contano solo le attività con una durata che nessun pacchetto attivo copre alla loro data: un ticket può essere coperto in parte."
+
+msgid "Partial list: it contains only the tasks you can read in GLPI."
+msgstr "Elenco parziale: contiene solo le attività leggibili in GLPI."
+
+#, php-format
+msgid "Tasks already in a closed statement: %d"
+msgstr "Attività già in un rendiconto chiuso: %d"
+
+msgid "The tasks marked as not counted and those of a category not billed are left out: their case is already decided."
+msgstr "Le attività contrassegnate come non conteggiate e quelle di una categoria non fatturata sono escluse: il loro caso è già deciso."
+
+msgid "The tickets whose time is covered by no time credit, so that you can decide what to do with it."
+msgstr "I ticket il cui tempo non è coperto da alcun pacchetto ore, per decidere cosa farne."
+
+#, php-format
+msgid "Tickets: %1$d, hours: %2$s"
+msgstr "Ticket: %1$d, ore: %2$s"
+
+msgid "parent entity"
+msgstr "entità superiore"

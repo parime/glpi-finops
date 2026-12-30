@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 13:25+0000\n"
+"POT-Creation-Date: 2026-12-30 16:46+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -49,63 +49,64 @@ msgstr ""
 msgid "AI provider read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/allocation.php:46 front/budget.php:42 front/import.php:49
+#: front/allocation.php:47 front/budget.php:42 front/import.php:49
 #: front/unitcost.php:58 src/CostView.php:190 src/VirtualTag.php:225
 msgid "Choose an entity you have access to."
 msgstr ""
 
-#: front/allocation.php:53 front/allocation.php:65
+#: front/allocation.php:54 front/allocation.php:66
 msgid "Chargeback rule saved."
 msgstr ""
 
-#: front/allocation.php:72
+#: front/allocation.php:73
 msgid "Chargeback rule deleted."
 msgstr ""
 
-#: front/allocation.php:108
+#: front/allocation.php:109
 msgid "Chargeback"
 msgstr ""
 
-#: front/allocation.php:108
+#: front/allocation.php:109
 msgid "Report"
 msgstr ""
 
-#: front/allocation.php:108
+#: front/allocation.php:109
 msgid "Showback"
 msgstr ""
 
-#: front/allocation.php:109 src/NotificationTargetCostBudget.php:118
+#: front/allocation.php:110 src/NotificationTargetCostBudget.php:118
 #: templates/budgets.html.twig templates/costviews.html.twig
-#: templates/ticket_budget.html.twig
+#: templates/customercredits.html.twig templates/pdf/supportstatement.html.twig
+#: templates/supporttime.html.twig templates/ticket_budget.html.twig
 #: templates/timecredit_contract_tab.html.twig
 #: templates/timecredit_ticket_tab.html.twig templates/timecredits.html.twig
 msgid "Period"
 msgstr ""
 
-#: front/allocation.php:110 templates/allocation.html.twig
+#: front/allocation.php:111 templates/allocation.html.twig
 msgid "Allocated by"
 msgstr ""
 
-#: front/allocation.php:116
+#: front/allocation.php:117
 msgid "Included"
 msgstr ""
 
-#: front/allocation.php:116 templates/_support_nav.html.twig
+#: front/allocation.php:117 templates/_support_nav.html.twig
 #: templates/overview.html.twig templates/supportcost.html.twig
 msgid "Support costs"
 msgstr ""
 
-#: front/allocation.php:119 src/ChargebackRule.php:44
+#: front/allocation.php:120 src/ChargebackRule.php:44
 msgid "Chargeback rule"
 msgid_plural "Chargeback rules"
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/allocation.php:120 templates/allocation.html.twig
+#: front/allocation.php:121 templates/allocation.html.twig
 msgid "Shared costs"
 msgstr ""
 
-#: front/allocation.php:122 templates/allocation.html.twig
+#: front/allocation.php:123 templates/allocation.html.twig
 msgid "Allocation key"
 msgstr ""
 
@@ -201,7 +202,7 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: front/config.php:63
+#: front/config.php:63 front/timecredit.php:91
 msgid "Rate saved."
 msgstr ""
 
@@ -209,7 +210,7 @@ msgstr ""
 msgid "Choose a technician and give an hourly rate of zero or more."
 msgstr ""
 
-#: front/config.php:68
+#: front/config.php:68 front/timecredit.php:82
 msgid "Rate deleted."
 msgstr ""
 
@@ -457,31 +458,64 @@ msgstr ""
 msgid "Scaleway read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/supporttime.export.php:43
+#: front/supporttime.export.php:60
 msgid ""
 "Nothing exported: you must be able to read every task, and every task to "
 "bill needs a rate."
 msgstr ""
 
-#: front/timecredit.php:57 front/timecredit.php:71
+#: front/supporttime.form.php:48
+msgid "Flat fee saved."
+msgstr ""
+
+#: front/supporttime.form.php:51
+msgid "Flat fee deleted."
+msgstr ""
+
+#: front/timecredit.php:59 front/timecredit.php:73
 msgid "Time credit saved."
 msgstr ""
 
-#: front/timecredit.php:78
+#: front/timecredit.php:92
+msgid "Give an hourly rate of zero or more and its first day."
+msgstr ""
+
+#: front/timecredit.php:107
+msgid "Another writing is in progress: try again."
+msgstr ""
+
+#: front/timecredit.php:110
+#, php-format
+msgid "Ticket costs added: %1$d, updated: %2$d, removed: %3$d."
+msgstr ""
+
+#: front/timecredit.php:119
+#, php-format
+msgid ""
+"Costs left out because your GLPI rights on the ticket or its costs do not "
+"allow it: %d."
+msgstr ""
+
+#: front/timecredit.php:128
 msgid "Time credit deleted. The contract, tickets and tasks are kept."
 msgstr ""
 
-#: front/timecredit.php:86 src/TimeCredit.php:622
+#: front/timecredit.php:136 src/TimeCredit.php:634
 #, php-format
 msgid "%1$d time credits checked, %2$d new alerts"
 msgstr ""
 
-#: front/timecredit.php:102
+#: front/timecredit.php:152
 msgid "The task is no longer counted in the time credits."
 msgstr ""
 
-#: front/timecredit.php:103
+#: front/timecredit.php:153
 msgid "The task is counted again in the time credits."
+msgstr ""
+
+#: front/timecredit.php:195
+msgid ""
+"Writing the ticket costs is turned off in the configuration of the plugin."
 msgstr ""
 
 #: front/unitcost.php:68 front/unitcost.php:75
@@ -589,8 +623,8 @@ msgstr ""
 msgid "Time spent statement reopened"
 msgstr ""
 
-#: src/AccountingExport.php:285 src/SupportStatement.php:580
-#: templates/_accounting_export.html.twig
+#: src/AccountingExport.php:285 src/SupportStatement.php:633
+#: src/SupportUncovered.php:286 templates/_accounting_export.html.twig
 msgid "Entity"
 msgstr ""
 
@@ -599,37 +633,39 @@ msgid "Entity ID"
 msgstr ""
 
 #: src/AccountingExport.php:285 src/CostView.php:140
-#: src/NativeCostReport.php:221 src/NotificationTargetBusinessMetric.php:87
+#: src/NativeCostReport.php:222 src/NotificationTargetBusinessMetric.php:87
 #: src/SupportCost.php:550 templates/_accounting_export.html.twig
 #: templates/_native_months.html.twig templates/_unitcost_table.html.twig
-#: templates/forecast.html.twig templates/opencost_costs.html.twig
-#: templates/overview.html.twig templates/supportcost.html.twig
+#: templates/customercredits.html.twig templates/forecast.html.twig
+#: templates/opencost_costs.html.twig templates/overview.html.twig
+#: templates/pdf/supportstatement.html.twig templates/supportcost.html.twig
 #: templates/supporttime.html.twig templates/timecredits.html.twig
 #: templates/unitcosts.html.twig
 msgid "Month"
 msgstr ""
 
-#: src/AccountingExport.php:286 src/SupportStatement.php:583
+#: src/AccountingExport.php:286 src/SupportStatement.php:636
+#: templates/_support_fees.html.twig templates/pdf/supportstatement.html.twig
 #: templates/supporttime.html.twig
 msgid "Amount"
 msgstr ""
 
 #: src/AccountingExport.php:286 src/ChargebackRule.php:76
 #: src/ChargebackRule.php:111 src/CostBudget.php:94
-#: src/SupportStatement.php:583
+#: src/SupportStatement.php:636
 msgid "Cost center"
 msgstr ""
 
 #: src/AccountingExport.php:286 src/Allocation.php:252 src/Allocation.php:264
-#: src/CostViewReport.php:151 src/NativeCostReport.php:221
+#: src/CostViewReport.php:151 src/NativeCostReport.php:222
 #: src/NotificationTargetBusinessMetric.php:91
 #: src/NotificationTargetCostAnomaly.php:81
 #: src/NotificationTargetCostBudget.php:122
 #: src/NotificationTargetCostView.php:164 src/SupportCost.php:551
-#: src/SupportStatement.php:583 templates/_config_support.html.twig
-#: templates/_sangfor_accounts.html.twig templates/_timecredit.html.twig
-#: templates/budgets.html.twig templates/m365_licenses.html.twig
-#: templates/unitcosts.html.twig
+#: src/SupportStatement.php:636 templates/_config_support.html.twig
+#: templates/_sangfor_accounts.html.twig templates/_support_fees.html.twig
+#: templates/_timecredit.html.twig templates/budgets.html.twig
+#: templates/m365_licenses.html.twig templates/unitcosts.html.twig
 msgid "Currency"
 msgstr ""
 
@@ -775,7 +811,7 @@ msgstr ""
 
 #: src/Allocation.php:252 src/Allocation.php:272 src/Allocation.php:273
 #: src/NotificationTargetCostView.php:159 src/SupportCost.php:551
-#: src/SupportStatement.php:576 src/TimeCredit.php:574
+#: src/SupportStatement.php:629 src/TimeCredit.php:586
 #: templates/_native_months.html.twig templates/allocation.html.twig
 #: templates/costviews.html.twig templates/opencost_costs.html.twig
 #: templates/overview.html.twig templates/supportcost.html.twig
@@ -1573,7 +1609,7 @@ msgstr ""
 msgid "Not sent: no email address, or notification turned off"
 msgstr ""
 
-#: src/DashboardCards.php:67 src/Menu.php:72
+#: src/DashboardCards.php:67 src/Menu.php:74
 msgid "FinOps"
 msgstr ""
 
@@ -1913,23 +1949,23 @@ msgstr[1] ""
 msgid "Reads the Microsoft 365 licenses of the tenants marked for it"
 msgstr ""
 
-#: src/Menu.php:139 templates/forecast.html.twig
+#: src/Menu.php:141 templates/forecast.html.twig
 msgid "Costs"
 msgstr ""
 
-#: src/Menu.php:155
+#: src/Menu.php:157
 msgid "Anomalies"
 msgstr ""
 
-#: src/Menu.php:161 src/SetupWizard.php:148
+#: src/Menu.php:163 src/SetupWizard.php:148
 msgid "Allocation"
 msgstr ""
 
-#: src/Menu.php:167
+#: src/Menu.php:169
 msgid "Optimization"
 msgstr ""
 
-#: src/Menu.php:174
+#: src/Menu.php:176
 msgid "Import"
 msgstr ""
 
@@ -1941,7 +1977,7 @@ msgstr ""
 msgid "To decide"
 msgstr ""
 
-#: src/NativeCostReport.php:50 src/NativeCostReport.php:223
+#: src/NativeCostReport.php:50 src/NativeCostReport.php:224
 #: templates/nativecosts.html.twig
 msgid "Counted in the totals"
 msgstr ""
@@ -1954,7 +1990,7 @@ msgstr ""
 msgid "Expired"
 msgstr ""
 
-#: src/NativeCostReport.php:53 src/NativeCostReport.php:223
+#: src/NativeCostReport.php:53 src/NativeCostReport.php:224
 #: templates/nativecosts.html.twig
 msgid "To check"
 msgstr ""
@@ -1991,43 +2027,43 @@ msgstr ""
 msgid "no duration, counted at once"
 msgstr ""
 
-#: src/NativeCostReport.php:155
+#: src/NativeCostReport.php:156
 msgid "Amount without a date: not counted"
 msgstr ""
 
-#: src/NativeCostReport.php:156
+#: src/NativeCostReport.php:157
 msgid "Active contract without a current cost line"
 msgstr ""
 
-#: src/NativeCostReport.php:159
+#: src/NativeCostReport.php:160
 msgid "Active contract without a linked license"
 msgstr ""
 
-#: src/NativeCostReport.php:163
+#: src/NativeCostReport.php:164
 msgid "Subscription without an active contract"
 msgstr ""
 
-#: src/NativeCostReport.php:165
+#: src/NativeCostReport.php:166
 msgid "Also on the Microsoft 365 licenses page"
 msgstr ""
 
-#: src/NativeCostReport.php:212 templates/nativecosts.html.twig
+#: src/NativeCostReport.php:213 templates/nativecosts.html.twig
 msgid "Covered by its contract"
 msgstr ""
 
-#: src/NativeCostReport.php:220 templates/nativecosts.html.twig
+#: src/NativeCostReport.php:221 templates/nativecosts.html.twig
 msgid "End or renewal"
 msgstr ""
 
-#: src/NativeCostReport.php:221 templates/nativecosts.html.twig
+#: src/NativeCostReport.php:222 templates/nativecosts.html.twig
 msgid "Cost of the month"
 msgstr ""
 
-#: src/NativeCostReport.php:222 templates/nativecosts.html.twig
+#: src/NativeCostReport.php:223 templates/nativecosts.html.twig
 msgid "Amounts and periods"
 msgstr ""
 
-#: src/NativeCostReport.php:222 templates/nativecosts.html.twig
+#: src/NativeCostReport.php:223 templates/nativecosts.html.twig
 #: templates/optimization.html.twig templates/recommendations.html.twig
 msgid "Decision"
 msgstr ""
@@ -2148,11 +2184,14 @@ msgid "Time credit manager"
 msgstr ""
 
 #: src/NotificationTargetTimeCredit.php:121 templates/config.html.twig
-#: templates/timecredits.html.twig
+#: templates/customercredits.html.twig templates/pdf/supportstatement.html.twig
+#: templates/supporttime.html.twig templates/timecredits.html.twig
 msgid "Available"
 msgstr ""
 
 #: src/NotificationTargetTimeCredit.php:123 templates/budgets.html.twig
+#: templates/customercredits.html.twig templates/pdf/supportstatement.html.twig
+#: templates/supporttime.html.twig
 msgid "Remaining"
 msgstr ""
 
@@ -2373,6 +2412,10 @@ msgstr ""
 
 #: src/Profile.php:63
 msgid "Delete an import or a budget"
+msgstr ""
+
+#: src/Profile.php:68
+msgid "Customer view of the time credits (own entity, read only)"
 msgstr ""
 
 #: src/ProviderRecommendation.php:90
@@ -2891,7 +2934,8 @@ msgstr ""
 msgid "Requester"
 msgstr ""
 
-#: src/SupportCost.php:66 templates/config.html.twig
+#: src/SupportCost.php:66 templates/_support_fees.html.twig
+#: templates/config.html.twig
 msgid "Type"
 msgstr ""
 
@@ -2941,7 +2985,7 @@ msgstr ""
 msgid "Task time (hours)"
 msgstr ""
 
-#: src/SupportCost.php:553
+#: src/SupportCost.php:553 src/SupportUncovered.php:287
 msgid "Number of tasks"
 msgstr ""
 
@@ -2949,88 +2993,174 @@ msgstr ""
 msgid "Tasks without duration"
 msgstr ""
 
+#: src/SupportFees.php:49
+msgid "Travel"
+msgstr ""
+
+#: src/SupportFees.php:50
+msgid "Setup fee"
+msgstr ""
+
+#: src/SupportFees.php:51
+msgid "Other flat fee"
+msgstr ""
+
+#: src/SupportFees.php:73
+msgid "Choose a customer you can see."
+msgstr ""
+
+#: src/SupportFees.php:76
+msgid ""
+"Give the date of the fee, an amount above zero and a three-letter currency."
+msgstr ""
+
+#: src/SupportFees.php:79
+msgid "The ticket must be one you can read, in the entity of the customer."
+msgstr ""
+
+#: src/SupportFees.php:82
+msgid "This month is closed for this customer: reopen it to change its fees."
+msgstr ""
+
 #: src/SupportNames.php:92
 #, php-format
 msgid "Deleted from GLPI (ID %d)"
 msgstr ""
 
-#: src/SupportStatement.php:54
-msgid "To bill"
+#: src/SupportPdf.php:49
+msgid ""
+"The PDF statement needs the right to see all tickets and private tasks: no "
+"task may be missing."
+msgstr ""
+
+#: src/SupportPdf.php:56
+#, php-format
+msgid ""
+"Too many tasks for a PDF (%d at most): choose one entity, or use the CSV "
+"export."
+msgstr ""
+
+#: src/SupportPdf.php:144
+#, php-format
+msgid "Time spent statement, %s"
 msgstr ""
 
 #: src/SupportStatement.php:55
-msgid "Covered by a time credit"
+msgid "To bill"
 msgstr ""
 
 #: src/SupportStatement.php:56
+msgid "Covered by a time credit"
+msgstr ""
+
+#: src/SupportStatement.php:57
 msgid "Category not billed"
 msgstr ""
 
-#: src/SupportStatement.php:58
+#: src/SupportStatement.php:59
 msgid "Not counted (warranty, goodwill...)"
 msgstr ""
 
-#: src/SupportStatement.php:61
+#: src/SupportStatement.php:62
 msgid "Already in a closed statement"
 msgstr ""
 
-#: src/SupportStatement.php:461
+#: src/SupportStatement.php:500
 msgid ""
 "This month is not over yet: it can be closed from the first day of the next "
 "month."
 msgstr ""
 
-#: src/SupportStatement.php:466
+#: src/SupportStatement.php:505
 msgid ""
 "Closing needs the right to see all tickets and private tasks, so that no "
 "task is missing."
 msgstr ""
 
-#: src/SupportStatement.php:580 src/TimeCredit.php:579
+#: src/SupportStatement.php:625
+msgid "Flat fee"
+msgstr ""
+
+#: src/SupportStatement.php:633 src/SupportUncovered.php:286
+#: src/TimeCredit.php:591
 msgid "Ticket ID"
 msgstr ""
 
-#: src/SupportStatement.php:581
+#: src/SupportStatement.php:634
 msgid "Duration (minutes)"
 msgstr ""
 
-#: src/SupportStatement.php:581 src/TimeCredit.php:580
-#: templates/_timecredit.html.twig templates/supporttime.html.twig
+#: src/SupportStatement.php:634 src/TimeCredit.php:592
+#: templates/_timecredit.html.twig templates/_timecredit_rates.html.twig
+#: templates/customercredits.html.twig templates/pdf/supportstatement.html.twig
+#: templates/supporttime.html.twig
 msgid "Task category"
 msgstr ""
 
-#: src/SupportStatement.php:582 templates/supporttime.html.twig
+#: src/SupportStatement.php:635 templates/pdf/supportstatement.html.twig
+#: templates/supporttime.html.twig
 msgid "Billing"
 msgstr ""
 
-#: src/SupportStatement.php:582 src/TimeCredit.php:580
-#: templates/_timecredit.html.twig templates/supporttime.html.twig
+#: src/SupportStatement.php:635 src/SupportUncovered.php:288
+#: src/TimeCredit.php:592 templates/_timecredit.html.twig
+#: templates/customercredits.html.twig templates/pdf/supportstatement.html.twig
+#: templates/supporttime.html.twig templates/supportuncovered.html.twig
 msgid "Duration (hours)"
 msgstr ""
 
-#: src/SupportStatement.php:582 templates/_config_support.html.twig
-#: templates/supporttime.html.twig
+#: src/SupportStatement.php:635 templates/_config_support.html.twig
+#: templates/_timecredit_rates.html.twig
+#: templates/pdf/supportstatement.html.twig templates/supporttime.html.twig
 msgid "Hourly rate"
 msgstr ""
 
-#: src/SupportStatement.php:691
+#: src/SupportStatement.php:744
 #, php-format
 msgid "Month %s closed for this customer."
 msgstr ""
 
-#: src/SupportStatement.php:692
+#: src/SupportStatement.php:745
 #, php-format
 msgid "Month %s is already closed for this customer."
 msgstr ""
 
-#: src/SupportStatement.php:706
+#: src/SupportStatement.php:759
 #, php-format
 msgid "Month %s reopened for this customer."
 msgstr ""
 
-#: src/SupportStatement.php:707
+#: src/SupportStatement.php:760
 #, php-format
 msgid "Month %s is not closed for this customer."
+msgstr ""
+
+#: src/SupportUncovered.php:56
+msgid "No contract linked to the ticket"
+msgstr ""
+
+#: src/SupportUncovered.php:58
+msgid "Contract without a time credit on these dates"
+msgstr ""
+
+#: src/SupportUncovered.php:287
+msgid "First task"
+msgstr ""
+
+#: src/SupportUncovered.php:287
+msgid "Last task"
+msgstr ""
+
+#: src/SupportUncovered.php:288
+msgid "Tasks already in a closed statement"
+msgstr ""
+
+#: src/SupportUncovered.php:289 templates/supportuncovered.html.twig
+msgid "Reason"
+msgstr ""
+
+#: src/SupportUncovered.php:289 templates/supportuncovered.html.twig
+msgid "Time credits that could apply"
 msgstr ""
 
 #: src/TimeCredit.php:53
@@ -3080,7 +3210,7 @@ msgstr ""
 msgid "Nothing consumed yet"
 msgstr ""
 
-#: src/TimeCredit.php:136
+#: src/TimeCredit.php:136 templates/_timecredit_rates.html.twig
 msgid "Upcoming"
 msgstr ""
 
@@ -3113,17 +3243,40 @@ msgid ""
 "Give the first and last day of the period, the last day after the first."
 msgstr ""
 
-#: src/TimeCredit.php:580 templates/_timecredit.html.twig
+#: src/TimeCredit.php:592 templates/_timecredit.html.twig
+#: templates/customercredits.html.twig
 msgid "Counted (hours)"
 msgstr ""
 
-#: src/TimeCredit.php:581
+#: src/TimeCredit.php:593
 msgid "Not counted because"
 msgstr ""
 
-#: src/TimeCredit.php:608
+#: src/TimeCredit.php:620
 msgid ""
 "Compares each time credit with the duration of the tasks and sends the alerts"
+msgstr ""
+
+#: src/TimeCreditCosts.php:77
+#, php-format
+msgid ""
+"GLPI costs have no currency, read as %1$s: a time credit in %2$s cannot be "
+"written."
+msgstr ""
+
+#: src/TimeCreditCosts.php:84
+msgid "Give an hourly rate to this time credit first."
+msgstr ""
+
+#: src/TimeCreditCosts.php:418
+#, php-format
+msgid "Time credit: %s"
+msgstr ""
+
+#: src/TimeCreditCosts.php:420
+msgid ""
+"Written by FinOps from the tasks of a time credit. Once changed by hand, "
+"FinOps leaves it as is."
 msgstr ""
 
 #: src/TimeCreditMonitor.php:50
@@ -3439,7 +3592,7 @@ msgstr ""
 msgid "Closed by"
 msgstr ""
 
-#: templates/_accounting_export.html.twig
+#: templates/_accounting_export.html.twig templates/customercredits.html.twig
 msgid "Closed months"
 msgstr ""
 
@@ -4096,6 +4249,19 @@ msgid ""
 msgstr ""
 
 #: templates/_config_support.html.twig
+msgid "Customer view of the time credits"
+msgstr ""
+
+#: templates/_config_support.html.twig
+msgid ""
+"Customers can follow their own time credits in the simplified interface: "
+"balance, tasks of the tickets they can read, closed months, never a rate or "
+"an amount. Turned off by default. To turn it on: Administration > Profiles, "
+"open the profile of the customers, FinOps tab, tick Read on the customer "
+"view line."
+msgstr ""
+
+#: templates/_config_support.html.twig
 msgid "Default hourly rate"
 msgstr ""
 
@@ -4109,7 +4275,7 @@ msgstr ""
 msgid "Hourly rate of each technician"
 msgstr ""
 
-#: templates/_config_support.html.twig
+#: templates/_config_support.html.twig templates/_timecredit_rates.html.twig
 msgid "Save the rate"
 msgstr ""
 
@@ -4117,14 +4283,25 @@ msgstr ""
 msgid "Task categories not billed"
 msgstr ""
 
-#: templates/_config_support.html.twig
+#: templates/_config_support.html.twig templates/pdf/supportstatement.html.twig
 msgid "Time spent statement"
+msgstr ""
+
+#: templates/_config_support.html.twig
+msgid ""
+"Turned off by default. Adds a button to the page of each time credit, which "
+"writes the counted time to the Costs tab of the tickets. Costs entered by "
+"hand are never changed."
 msgstr ""
 
 #: templates/_config_support.html.twig
 msgid ""
 "Used for the technicians without their own rate below. Leave empty for no "
 "rate: their tasks are listed without amount. 0 means free of charge."
+msgstr ""
+
+#: templates/_config_support.html.twig
+msgid "Write ticket costs from the time credits"
 msgstr ""
 
 #: templates/_entra_principal.html.twig
@@ -4226,7 +4403,8 @@ msgstr ""
 msgid "Who sees these licenses: the users of this entity."
 msgstr ""
 
-#: templates/_native_months.html.twig templates/supporttime.html.twig
+#: templates/_native_months.html.twig templates/_support_fees.html.twig
+#: templates/supporttime.html.twig
 msgid "Closed"
 msgstr ""
 
@@ -4869,6 +5047,48 @@ msgstr ""
 msgid "Setup assistant: nothing essential left to do"
 msgstr ""
 
+#: templates/_support_fees.html.twig
+msgid ""
+"A ticket of this customer. The fee then follows the cost center of the "
+"assets of the ticket."
+msgstr ""
+
+#: templates/_support_fees.html.twig
+msgid "Add a flat fee"
+msgstr ""
+
+#: templates/_support_fees.html.twig
+msgid "Add the fee"
+msgstr ""
+
+#: templates/_support_fees.html.twig templates/pdf/supportstatement.html.twig
+#: templates/supporttime.html.twig templates/supportuncovered.html.twig
+msgid "Customer (entity)"
+msgstr ""
+
+#: templates/_support_fees.html.twig
+msgid "Flat fees of the month"
+msgstr ""
+
+#: templates/_support_fees.html.twig
+msgid "Shown to the customer in the PDF statement."
+msgstr ""
+
+#: templates/_support_fees.html.twig
+msgid "Ticket number (optional)"
+msgstr ""
+
+#: templates/_support_fees.html.twig
+msgid ""
+"Travel, setup or any other amount billed on top of the time. It is added to "
+"the amount to bill, the customer statement and the accounting export of this "
+"month, then kept as is once the month is closed."
+msgstr ""
+
+#: templates/_support_nav.html.twig templates/supportuncovered.html.twig
+msgid "Tickets outside any contract"
+msgstr ""
+
 #: templates/_support_nav.html.twig
 msgid "Time spent by customer"
 msgstr ""
@@ -4897,7 +5117,7 @@ msgstr ""
 msgid "Do not count"
 msgstr ""
 
-#: templates/_timecredit.html.twig
+#: templates/_timecredit.html.twig templates/_timecredit_rates.html.twig
 msgid "First day"
 msgstr ""
 
@@ -4937,7 +5157,7 @@ msgid ""
 "the tickets linked to the contract is counted here."
 msgstr ""
 
-#: templates/_timecredit.html.twig
+#: templates/_timecredit.html.twig templates/customercredits.html.twig
 msgid "Not counted"
 msgstr ""
 
@@ -4989,7 +5209,22 @@ msgid ""
 msgstr ""
 
 #: templates/_timecredit.html.twig
+msgid ""
+"This time credit is for the entity of its contract only, not for its child "
+"entities. A ticket of a child entity uses it only if it is linked to this "
+"contract, and the balance never appears in the statement or the customer "
+"view of a child entity. To give a child entity its own hours, create a "
+"contract and a time credit in it."
+msgstr ""
+
+#: templates/_timecredit.html.twig
 msgid "Used up threshold (%)"
+msgstr ""
+
+#: templates/_timecredit.html.twig
+msgid ""
+"Values the consumed time and the overrun, for the task categories without "
+"their own rate. Leave empty to show only times."
 msgstr ""
 
 #: templates/_timecredit.html.twig templates/budgets.html.twig
@@ -4998,6 +5233,127 @@ msgstr ""
 
 #: templates/_timecredit.html.twig
 msgid "When a threshold is reached; recipients in Setup > Notifications."
+msgstr ""
+
+#: templates/_timecredit_costs.html.twig
+#, php-format
+msgid "Costs already up to date: %d"
+msgstr ""
+
+#: templates/_timecredit_costs.html.twig
+#, php-format
+msgid "Costs to add: %d"
+msgstr ""
+
+#: templates/_timecredit_costs.html.twig
+#, php-format
+msgid "Costs to remove, their time being no longer counted: %d"
+msgstr ""
+
+#: templates/_timecredit_costs.html.twig
+#, php-format
+msgid "Costs to update: %d"
+msgstr ""
+
+#: templates/_timecredit_costs.html.twig
+msgid ""
+"GLPI rights apply: you need those on the tickets and their costs. Whoever "
+"reads the costs of a ticket in GLPI sees these amounts. All the time credits "
+"of these tickets are taken into account, so that a task is written only "
+"once. Remove the costs before deleting the time credit."
+msgstr ""
+
+#: templates/_timecredit_costs.html.twig
+msgid "Remove from the tickets the costs written for this time credit?"
+msgstr ""
+
+#: templates/_timecredit_costs.html.twig
+#, php-format
+msgid "Remove the costs written: %d"
+msgstr ""
+
+#: templates/_timecredit_costs.html.twig
+msgid "Ticket costs in GLPI"
+msgstr ""
+
+#: templates/_timecredit_costs.html.twig
+#, php-format
+msgid ""
+"Tickets left as they are, because a cost with a duration was entered or "
+"changed by hand: %d. Their time would otherwise be counted twice."
+msgstr ""
+
+#: templates/_timecredit_costs.html.twig
+msgid "Write the costs in the tickets"
+msgstr ""
+
+#: templates/_timecredit_costs.html.twig
+msgid ""
+"Writes the time counted in this credit to the Costs tab of its tickets: one "
+"cost per month and per rate, without a budget. Nothing is written until you "
+"ask for it. Run it again after a change: the costs are updated, never "
+"doubled."
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+#, php-format
+msgid "%1$s hours at %2$s: %3$s"
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+msgid ""
+"A task is valued at the rate in force on its date: the rate of its category, "
+"else of the closest parent category, else of all categories, else the hourly "
+"rate of the time credit. A new rate does not change the tasks done before "
+"its first day."
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+msgid "All the other categories"
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+msgid ""
+"Applies to its subcategories too. Empty: all the categories without their "
+"own rate."
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+msgid "From"
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+#, php-format
+msgid "Hours without a rate, missing from the value: %s."
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+msgid "In force"
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+msgid "Rates by task category"
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+msgid "Replaced"
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig templates/budget_core_tab.html.twig
+#: templates/budget_ticket_tab.html.twig templates/budgets.html.twig
+#: templates/config.html.twig templates/customercredits.html.twig
+#: templates/optimization.html.twig templates/recommendations.html.twig
+#: templates/timecredit_contract_tab.html.twig templates/timecredits.html.twig
+msgid "Status"
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig
+msgid ""
+"The hours of each rate are added up, then the amount is rounded to the cent."
+msgstr ""
+
+#: templates/_timecredit_rates.html.twig templates/timecredits.html.twig
+msgid "Value of the consumed time"
 msgstr ""
 
 #: templates/_unitcost_table.html.twig templates/unitcosts.html.twig
@@ -5048,7 +5404,7 @@ msgid ""
 msgstr ""
 
 #: templates/allocation.html.twig templates/supportcost.html.twig
-#: templates/timecredits.html.twig
+#: templates/supportuncovered.html.twig templates/timecredits.html.twig
 msgid "Export CSV"
 msgstr ""
 
@@ -5057,6 +5413,7 @@ msgid "For example \"Monthly chargeback by cost center\"."
 msgstr ""
 
 #: templates/allocation.html.twig templates/supportcost.html.twig
+#: templates/supportuncovered.html.twig
 msgid "From (month)"
 msgstr ""
 
@@ -5144,10 +5501,11 @@ msgstr ""
 msgid "Shared costs value"
 msgstr ""
 
-#: templates/allocation.html.twig templates/nativecosts.html.twig
-#: templates/opencost_costs.html.twig templates/optimization.html.twig
-#: templates/recommendations.html.twig templates/supportcost.html.twig
-#: templates/supporttime.html.twig templates/timecredits.html.twig
+#: templates/allocation.html.twig templates/customercredits.html.twig
+#: templates/nativecosts.html.twig templates/opencost_costs.html.twig
+#: templates/optimization.html.twig templates/recommendations.html.twig
+#: templates/supportcost.html.twig templates/supporttime.html.twig
+#: templates/supportuncovered.html.twig templates/timecredits.html.twig
 msgid "Show"
 msgstr ""
 
@@ -5178,8 +5536,15 @@ msgid ""
 "network...)."
 msgstr ""
 
+#: templates/allocation.html.twig
+msgid ""
+"The ticket costs written from a time credit are left out when its contract "
+"is marked as counted or already imported (Contracts and licenses page), so "
+"as not to count it twice."
+msgstr ""
+
 #: templates/allocation.html.twig templates/supportcost.html.twig
-#: templates/virtualtags.html.twig
+#: templates/supportuncovered.html.twig templates/virtualtags.html.twig
 msgid "To (month)"
 msgstr ""
 
@@ -5354,13 +5719,6 @@ msgstr ""
 #: templates/budget_core_tab.html.twig templates/budget_ticket_tab.html.twig
 #: templates/budgets.html.twig
 msgid "Projection"
-msgstr ""
-
-#: templates/budget_core_tab.html.twig templates/budget_ticket_tab.html.twig
-#: templates/budgets.html.twig templates/config.html.twig
-#: templates/optimization.html.twig templates/recommendations.html.twig
-#: templates/timecredit_contract_tab.html.twig templates/timecredits.html.twig
-msgid "Status"
 msgstr ""
 
 #: templates/budget_ticket_tab.html.twig
@@ -5592,7 +5950,8 @@ msgstr ""
 msgid "Tickets of this budget"
 msgstr ""
 
-#: templates/budgets.html.twig templates/timecredits.html.twig
+#: templates/budgets.html.twig templates/customercredits.html.twig
+#: templates/timecredits.html.twig
 msgid "Time credits"
 msgstr ""
 
@@ -5985,6 +6344,68 @@ msgstr ""
 #: templates/costviews.html.twig
 msgid ""
 "You are the first recipient. Add or remove people once the view is saved."
+msgstr ""
+
+#: templates/customercredits.html.twig
+#: templates/timecredit_contract_tab.html.twig templates/timecredits.html.twig
+msgid "Balance"
+msgstr ""
+
+#: templates/customercredits.html.twig
+msgid ""
+"If you have access to several entities, choose another one at the top of the "
+"page."
+msgstr ""
+
+#: templates/customercredits.html.twig
+#, php-format
+msgid "Including %s carried over"
+msgstr ""
+
+#: templates/customercredits.html.twig
+msgid "No task you can read for this month."
+msgstr ""
+
+#: templates/customercredits.html.twig
+msgid "No time credit for this entity"
+msgstr ""
+
+#: templates/customercredits.html.twig
+#, php-format
+msgid "Other tasks counted this month, that you cannot read: %s hours."
+msgstr ""
+
+#: templates/customercredits.html.twig
+msgid ""
+"Pick a time credit and a month to see the work done on your tickets. For any "
+"question, open a ticket."
+msgstr ""
+
+#: templates/customercredits.html.twig templates/pdf/supportstatement.html.twig
+#: templates/supporttime.html.twig
+msgid "Tasks of the month"
+msgstr ""
+
+#: templates/customercredits.html.twig
+msgid ""
+"The figures of a closed month no longer change, even if a task is changed "
+"afterwards."
+msgstr ""
+
+#: templates/customercredits.html.twig
+msgid ""
+"The hours or days your organisation bought for support, what was used and "
+"what remains."
+msgstr ""
+
+#: templates/customercredits.html.twig templates/pdf/supportstatement.html.twig
+#: templates/supporttime.html.twig
+msgid "Used in total"
+msgstr ""
+
+#: templates/customercredits.html.twig templates/pdf/supportstatement.html.twig
+#: templates/supporttime.html.twig
+msgid "Used this month"
 msgstr ""
 
 #: templates/forecast.html.twig
@@ -7064,6 +7485,77 @@ msgstr ""
 msgid "Unit costs of the last complete month"
 msgstr ""
 
+#: templates/pdf/supportstatement.html.twig templates/supporttime.html.twig
+msgid "Amount to bill"
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig
+#, php-format
+msgid "Closed on %s"
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig
+msgid "Each amount is rounded to the cent, then added up."
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig
+msgid "Fee"
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig
+msgid "Flat fees"
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig templates/supporttime.html.twig
+msgid "Hours covered by a time credit"
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig templates/supporttime.html.twig
+msgid "Hours not billed"
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig templates/supporttime.html.twig
+msgid "Hours to bill"
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig templates/supporttime.html.twig
+msgid "No task for this customer and this month"
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig templates/supporttime.html.twig
+msgid "Not entered"
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig
+msgid "Provisional: the month is not closed, the figures can still change"
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig templates/supporttime.html.twig
+#: templates/timecredits.html.twig
+msgid "Statement"
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig
+msgid ""
+"The balance of a time credit counts each task rounded by the rule of the "
+"credit; the list shows the duration entered."
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig
+msgid ""
+"This month was closed by an earlier version, which did not keep the balance "
+"of the time credits."
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig templates/supporttime.html.twig
+msgid "Time credits at the end of the month"
+msgstr ""
+
+#: templates/pdf/supportstatement.html.twig
+#: templates/sangfor_inventory.html.twig templates/supporttime.html.twig
+msgid "Unknown"
+msgstr ""
+
 #: templates/recommendations.html.twig
 #, php-format
 msgid "%d recommendation"
@@ -7502,10 +7994,6 @@ msgstr ""
 msgid "Storage (GB)"
 msgstr ""
 
-#: templates/sangfor_inventory.html.twig templates/supporttime.html.twig
-msgid "Unknown"
-msgstr ""
-
 #: templates/sangfor_inventory.html.twig
 msgid "same UUID"
 msgstr ""
@@ -7566,6 +8054,7 @@ msgid ""
 msgstr ""
 
 #: templates/supportcost.html.twig templates/supporttime.html.twig
+#: templates/supportuncovered.html.twig
 msgid "How the figures are computed"
 msgstr ""
 
@@ -7578,6 +8067,7 @@ msgid "No cost and no task for these months"
 msgstr ""
 
 #: templates/supportcost.html.twig templates/supporttime.html.twig
+#: templates/supportuncovered.html.twig
 #, php-format
 msgid ""
 "Only the first %1$d of %2$d lines are shown. The total and the CSV export "
@@ -7591,6 +8081,7 @@ msgid ""
 msgstr ""
 
 #: templates/supportcost.html.twig templates/supporttime.html.twig
+#: templates/supportuncovered.html.twig
 msgid "Tasks"
 msgstr ""
 
@@ -7642,7 +8133,9 @@ msgid ""
 msgstr ""
 
 #: templates/supporttime.html.twig
-msgid "Amount to bill"
+msgid ""
+"A time credit is shown only for the entity of its contract, never for its "
+"child entities."
 msgstr ""
 
 #: templates/supporttime.html.twig
@@ -7650,6 +8143,12 @@ msgid ""
 "Amount: duration entered in the task, multiplied by the rate of its "
 "technician or by the default rate, rounded to the cent on each line. "
 "Different currencies are never added up."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid ""
+"Balance of the time credits and tasks of the month, one part per entity, "
+"without technician names or amounts."
 msgstr ""
 
 #: templates/supporttime.html.twig
@@ -7673,7 +8172,11 @@ msgid ""
 msgstr ""
 
 #: templates/supporttime.html.twig
-msgid "Customer (entity)"
+msgid "Closing the month keeps these balances with the lines."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "Customer statement (PDF)"
 msgstr ""
 
 #: templates/supporttime.html.twig
@@ -7681,15 +8184,9 @@ msgid "Export the statement (CSV)"
 msgstr ""
 
 #: templates/supporttime.html.twig
-msgid "Hours covered by a time credit"
-msgstr ""
-
-#: templates/supporttime.html.twig
-msgid "Hours not billed"
-msgstr ""
-
-#: templates/supporttime.html.twig
-msgid "Hours to bill"
+msgid ""
+"Flat fees are added to the amount to bill in the month of their date, "
+"whatever the time spent and the time credits."
 msgstr ""
 
 #: templates/supporttime.html.twig
@@ -7697,21 +8194,17 @@ msgid "No rate"
 msgstr ""
 
 #: templates/supporttime.html.twig
-msgid "No task for this customer and this month"
-msgstr ""
-
-#: templates/supporttime.html.twig
 msgid "Not closed"
-msgstr ""
-
-#: templates/supporttime.html.twig
-msgid "Not entered"
 msgstr ""
 
 #: templates/supporttime.html.twig
 msgid ""
 "Only the tasks of the tickets are listed: problems, changes and deleted "
 "tickets are not."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "PDF with rates and amounts"
 msgstr ""
 
 #: templates/supporttime.html.twig
@@ -7737,10 +8230,6 @@ msgstr ""
 msgid "Set the rates"
 msgstr ""
 
-#: templates/supporttime.html.twig templates/timecredits.html.twig
-msgid "Statement"
-msgstr ""
-
 #: templates/supporttime.html.twig
 msgid "Summary by customer"
 msgstr ""
@@ -7750,10 +8239,6 @@ msgstr ""
 msgid ""
 "Tasks added after the closing, not billed: %d. Reopen the month to include "
 "them."
-msgstr ""
-
-#: templates/supporttime.html.twig
-msgid "Tasks of the month"
 msgstr ""
 
 #: templates/supporttime.html.twig
@@ -7788,14 +8273,77 @@ msgid ""
 "ticket task, with what is to be billed."
 msgstr ""
 
-#: templates/supporttime.html.twig
+#: templates/supporttime.html.twig templates/supportuncovered.html.twig
 msgid "With the child entities"
 msgstr ""
 
-#: templates/supporttime.html.twig
+#: templates/supporttime.html.twig templates/supportuncovered.html.twig
 msgid ""
 "Your GLPI rights do not let you read the tasks of the tickets: ask your "
 "administrator for the rights on tickets and tasks."
+msgstr ""
+
+#: templates/supporttime.html.twig
+msgid "including flat fees:"
+msgstr ""
+
+#: templates/supportuncovered.html.twig
+msgid ""
+"A time credit set on the contract of a parent entity never applies by itself "
+"to the child entities: the ticket must be linked to that contract."
+msgstr ""
+
+#: templates/supportuncovered.html.twig
+msgid ""
+"Every task with a duration, for this customer and these months, is covered "
+"by a time credit or already set aside."
+msgstr ""
+
+#: templates/supportuncovered.html.twig
+msgid ""
+"For each ticket: link it to the right contract (Contracts tab of the "
+"ticket), add a time credit to its contract, or bill the time from the Time "
+"spent by customer page."
+msgstr ""
+
+#: templates/supportuncovered.html.twig
+msgid "No time outside the time credits"
+msgstr ""
+
+#: templates/supportuncovered.html.twig
+msgid ""
+"Only the tasks with a duration that no active time credit covers on their "
+"date are counted: a ticket can be partly covered."
+msgstr ""
+
+#: templates/supportuncovered.html.twig
+msgid "Partial list: it contains only the tasks you can read in GLPI."
+msgstr ""
+
+#: templates/supportuncovered.html.twig
+#, php-format
+msgid "Tasks already in a closed statement: %d"
+msgstr ""
+
+#: templates/supportuncovered.html.twig
+msgid ""
+"The tasks marked as not counted and those of a category not billed are left "
+"out: their case is already decided."
+msgstr ""
+
+#: templates/supportuncovered.html.twig
+msgid ""
+"The tickets whose time is covered by no time credit, so that you can decide "
+"what to do with it."
+msgstr ""
+
+#: templates/supportuncovered.html.twig
+#, php-format
+msgid "Tickets: %1$d, hours: %2$s"
+msgstr ""
+
+#: templates/supportuncovered.html.twig
+msgid "parent entity"
 msgstr ""
 
 #: templates/ticket_budget.html.twig
@@ -7844,10 +8392,6 @@ msgstr ""
 
 #: templates/timecredit_contract_tab.html.twig
 msgid "All the time credits"
-msgstr ""
-
-#: templates/timecredit_contract_tab.html.twig templates/timecredits.html.twig
-msgid "Balance"
 msgstr ""
 
 #: templates/timecredit_contract_tab.html.twig
@@ -7948,10 +8492,6 @@ msgstr ""
 #: templates/timecredits.html.twig
 #, php-format
 msgid "Total counted: %s hours"
-msgstr ""
-
-#: templates/timecredits.html.twig
-msgid "Value of the consumed time"
 msgstr ""
 
 #: templates/timecredits.html.twig
@@ -8319,197 +8859,4 @@ msgstr ""
 
 #: templates/virtualtags.html.twig
 msgid "then assign"
-msgstr ""
-
-#: templates/supporttime.html.twig
-msgid ""
-"Balance of the time credits and tasks of the month, one part per entity, "
-"without technician names or amounts."
-msgstr ""
-
-#: templates/supporttime.html.twig
-msgid "Customer statement (PDF)"
-msgstr ""
-
-#: templates/supporttime.html.twig
-msgid "PDF with rates and amounts"
-msgstr ""
-
-#: templates/supporttime.html.twig templates/pdf/supportstatement.html.twig
-msgid "Time credits at the end of the month"
-msgstr ""
-
-#: templates/supporttime.html.twig templates/pdf/supportstatement.html.twig
-#: templates/customercredits.html.twig
-msgid "Used this month"
-msgstr ""
-
-#: templates/supporttime.html.twig templates/pdf/supportstatement.html.twig
-#: templates/customercredits.html.twig
-msgid "Used in total"
-msgstr ""
-
-#: templates/supporttime.html.twig
-msgid "Closing the month keeps these balances with the lines."
-msgstr ""
-
-#: templates/pdf/supportstatement.html.twig
-#, php-format
-msgid "Closed on %s"
-msgstr ""
-
-#: templates/pdf/supportstatement.html.twig
-msgid "Provisional: the month is not closed, the figures can still change"
-msgstr ""
-
-#: templates/pdf/supportstatement.html.twig
-msgid ""
-"This month was closed by an earlier version, which did not keep the balance "
-"of the time credits."
-msgstr ""
-
-#: templates/pdf/supportstatement.html.twig
-msgid ""
-"The balance of a time credit counts each task rounded by the rule of the "
-"credit; the list shows the duration entered."
-msgstr ""
-
-#: templates/pdf/supportstatement.html.twig
-msgid "Each amount is rounded to the cent, then added up."
-msgstr ""
-
-#: templates/_timecredit.html.twig
-msgid ""
-"Values the consumed time and the overrun, for the task categories without "
-"their own rate. Leave empty to show only times."
-msgstr ""
-
-#: templates/_config_support.html.twig
-msgid "Customer view of the time credits"
-msgstr ""
-
-#: templates/_config_support.html.twig
-msgid ""
-"Customers can follow their own time credits in the simplified interface: "
-"balance, tasks of the tickets they can read, closed months, never a rate or "
-"an amount. Turned off by default. To turn it on: Administration > Profiles, "
-"open the profile of the customers, FinOps tab, tick Read on the customer "
-"view line."
-msgstr ""
-
-#: templates/_timecredit_rates.html.twig
-msgid "Rates by task category"
-msgstr ""
-
-#: templates/_timecredit_rates.html.twig
-msgid ""
-"A task is valued at the rate in force on its date: the rate of its category, "
-"else of the closest parent category, else of all categories, else the hourly "
-"rate of the time credit. A new rate does not change the tasks done before "
-"its first day."
-msgstr ""
-
-#: templates/_timecredit_rates.html.twig
-#, php-format
-msgid "%1$s hours at %2$s: %3$s"
-msgstr ""
-
-#: templates/_timecredit_rates.html.twig
-msgid ""
-"The hours of each rate are added up, then the amount is rounded to the cent."
-msgstr ""
-
-#: templates/_timecredit_rates.html.twig
-#, php-format
-msgid "Hours without a rate, missing from the value: %s."
-msgstr ""
-
-#: templates/_timecredit_rates.html.twig
-msgid "From"
-msgstr ""
-
-#: templates/_timecredit_rates.html.twig
-msgid "All the other categories"
-msgstr ""
-
-#: templates/_timecredit_rates.html.twig
-msgid "In force"
-msgstr ""
-
-#: templates/_timecredit_rates.html.twig
-msgid "Replaced"
-msgstr ""
-
-#: templates/_timecredit_rates.html.twig
-msgid ""
-"Applies to its subcategories too. Empty: all the categories without their "
-"own rate."
-msgstr ""
-
-#: templates/customercredits.html.twig
-msgid ""
-"The hours or days your organisation bought for support, what was used and "
-"what remains."
-msgstr ""
-
-#: templates/customercredits.html.twig
-msgid ""
-"Pick a time credit and a month to see the work done on your tickets. For any "
-"question, open a ticket."
-msgstr ""
-
-#: templates/customercredits.html.twig
-msgid "No time credit for this entity"
-msgstr ""
-
-#: templates/customercredits.html.twig
-msgid ""
-"If you have access to several entities, choose another one at the top of the "
-"page."
-msgstr ""
-
-#: templates/customercredits.html.twig
-#, php-format
-msgid "Including %s carried over"
-msgstr ""
-
-#: templates/customercredits.html.twig
-msgid "No task you can read for this month."
-msgstr ""
-
-#: templates/customercredits.html.twig
-#, php-format
-msgid "Other tasks counted this month, that you cannot read: %s hours."
-msgstr ""
-
-#: templates/customercredits.html.twig
-msgid ""
-"The figures of a closed month no longer change, even if a task is changed "
-"afterwards."
-msgstr ""
-
-#: front/timecredit.php:91
-msgid "Give an hourly rate of zero or more and its first day."
-msgstr ""
-
-#: src/Profile.php:68
-msgid "Customer view of the time credits (own entity, read only)"
-msgstr ""
-
-#: src/SupportPdf.php:46
-msgid ""
-"The PDF statement needs the right to see all tickets and private tasks: no "
-"task may be missing."
-msgstr ""
-
-#: src/SupportPdf.php:53
-#, php-format
-msgid ""
-"Too many tasks for a PDF (%d at most): choose one entity, or use the CSV "
-"export."
-msgstr ""
-
-#: src/SupportPdf.php:121
-#, php-format
-msgid "Time spent statement, %s"
 msgstr ""

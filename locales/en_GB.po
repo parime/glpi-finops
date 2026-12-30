@@ -7215,3 +7215,207 @@ msgstr "Used this month"
 
 msgid "Values the consumed time and the overrun, for the task categories without their own rate. Leave empty to show only times."
 msgstr "Values the consumed time and the overrun, for the task categories without their own rate. Leave empty to show only times."
+
+msgid "Flat fee saved."
+msgstr "Flat fee saved."
+
+msgid "Flat fee deleted."
+msgstr "Flat fee deleted."
+
+msgid "Another writing is in progress: try again."
+msgstr "Another writing is in progress: try again."
+
+#, php-format
+msgid "Ticket costs added: %1$d, updated: %2$d, removed: %3$d."
+msgstr "Ticket costs added: %1$d, updated: %2$d, removed: %3$d."
+
+#, php-format
+msgid "Costs left out because your GLPI rights on the ticket or its costs do not allow it: %d."
+msgstr "Costs left out because your GLPI rights on the ticket or its costs do not allow it: %d."
+
+msgid "Writing the ticket costs is turned off in the configuration of the plugin."
+msgstr "Writing the ticket costs is turned off in the configuration of the plugin."
+
+msgid "Travel"
+msgstr "Travel"
+
+msgid "Setup fee"
+msgstr "Setup fee"
+
+msgid "Other flat fee"
+msgstr "Other flat fee"
+
+msgid "Choose a customer you can see."
+msgstr "Choose a customer you can see."
+
+msgid "Give the date of the fee, an amount above zero and a three-letter currency."
+msgstr "Give the date of the fee, an amount above zero and a three-letter currency."
+
+msgid "The ticket must be one you can read, in the entity of the customer."
+msgstr "The ticket must be one you can read, in the entity of the customer."
+
+msgid "This month is closed for this customer: reopen it to change its fees."
+msgstr "This month is closed for this customer: reopen it to change its fees."
+
+msgid "Flat fee"
+msgstr "Flat fee"
+
+msgid "No contract linked to the ticket"
+msgstr "No contract linked to the ticket"
+
+msgid "Contract without a time credit on these dates"
+msgstr "Contract without a time credit on these dates"
+
+msgid "First task"
+msgstr "First task"
+
+msgid "Last task"
+msgstr "Last task"
+
+msgid "Tasks already in a closed statement"
+msgstr "Tasks already in a closed statement"
+
+msgid "Reason"
+msgstr "Reason"
+
+msgid "Time credits that could apply"
+msgstr "Time credits that could apply"
+
+#, php-format
+msgid "GLPI costs have no currency, read as %1$s: a time credit in %2$s cannot be written."
+msgstr "GLPI costs have no currency, read as %1$s: a time credit in %2$s cannot be written."
+
+msgid "Give an hourly rate to this time credit first."
+msgstr "Give an hourly rate to this time credit first."
+
+#, php-format
+msgid "Time credit: %s"
+msgstr "Time credit: %s"
+
+msgid "Written by FinOps from the tasks of a time credit. Once changed by hand, FinOps leaves it as is."
+msgstr "Written by FinOps from the tasks of a time credit. Once changed by hand, FinOps leaves it as is."
+
+msgid "Turned off by default. Adds a button to the page of each time credit, which writes the counted time to the Costs tab of the tickets. Costs entered by hand are never changed."
+msgstr "Turned off by default. Adds a button to the page of each time credit, which writes the counted time to the Costs tab of the tickets. Costs entered by hand are never changed."
+
+msgid "Write ticket costs from the time credits"
+msgstr "Write ticket costs from the time credits"
+
+msgid "A ticket of this customer. The fee then follows the cost center of the assets of the ticket."
+msgstr "A ticket of this customer. The fee then follows the cost center of the assets of the ticket."
+
+msgid "Add a flat fee"
+msgstr "Add a flat fee"
+
+msgid "Add the fee"
+msgstr "Add the fee"
+
+msgid "Flat fees of the month"
+msgstr "Flat fees of the month"
+
+msgid "Shown to the customer in the PDF statement."
+msgstr "Shown to the customer in the PDF statement."
+
+msgid "Ticket number (optional)"
+msgstr "Ticket number (optional)"
+
+msgid "Travel, setup or any other amount billed on top of the time. It is added to the amount to bill, the customer statement and the accounting export of this month, then kept as is once the month is closed."
+msgstr "Travel, setup or any other amount billed on top of the time. It is added to the amount to bill, the customer statement and the accounting export of this month, then kept as is once the month is closed."
+
+msgid "Tickets outside any contract"
+msgstr "Tickets outside any contract"
+
+msgid "This time credit is for the entity of its contract only, not for its child entities. A ticket of a child entity uses it only if it is linked to this contract, and the balance never appears in the statement or the customer view of a child entity. To give a child entity its own hours, create a contract and a time credit in it."
+msgstr "This time credit is for the entity of its contract only, not for its child entities. A ticket of a child entity uses it only if it is linked to this contract, and the balance never appears in the statement or the customer view of a child entity. To give a child entity its own hours, create a contract and a time credit in it."
+
+#, php-format
+msgid "Costs already up to date: %d"
+msgstr "Costs already up to date: %d"
+
+#, php-format
+msgid "Costs to add: %d"
+msgstr "Costs to add: %d"
+
+#, php-format
+msgid "Costs to remove, their time being no longer counted: %d"
+msgstr "Costs to remove, their time being no longer counted: %d"
+
+#, php-format
+msgid "Costs to update: %d"
+msgstr "Costs to update: %d"
+
+msgid "GLPI rights apply: you need those on the tickets and their costs. Whoever reads the costs of a ticket in GLPI sees these amounts. All the time credits of these tickets are taken into account, so that a task is written only once. Remove the costs before deleting the time credit."
+msgstr "GLPI rights apply: you need those on the tickets and their costs. Whoever reads the costs of a ticket in GLPI sees these amounts. All the time credits of these tickets are taken into account, so that a task is written only once. Remove the costs before deleting the time credit."
+
+msgid "Remove from the tickets the costs written for this time credit?"
+msgstr "Remove from the tickets the costs written for this time credit?"
+
+#, php-format
+msgid "Remove the costs written: %d"
+msgstr "Remove the costs written: %d"
+
+msgid "Ticket costs in GLPI"
+msgstr "Ticket costs in GLPI"
+
+#, php-format
+msgid "Tickets left as they are, because a cost with a duration was entered or changed by hand: %d. Their time would otherwise be counted twice."
+msgstr "Tickets left as they are, because a cost with a duration was entered or changed by hand: %d. Their time would otherwise be counted twice."
+
+msgid "Write the costs in the tickets"
+msgstr "Write the costs in the tickets"
+
+msgid "Writes the time counted in this credit to the Costs tab of its tickets: one cost per month and per rate, without a budget. Nothing is written until you ask for it. Run it again after a change: the costs are updated, never doubled."
+msgstr "Writes the time counted in this credit to the Costs tab of its tickets: one cost per month and per rate, without a budget. Nothing is written until you ask for it. Run it again after a change: the costs are updated, never doubled."
+
+msgid "The ticket costs written from a time credit are left out when its contract is marked as counted or already imported (Contracts and licenses page), so as not to count it twice."
+msgstr "The ticket costs written from a time credit are left out when its contract is marked as counted or already imported (Contracts and licenses page), so as not to count it twice."
+
+msgid "Fee"
+msgstr "Fee"
+
+msgid "Flat fees"
+msgstr "Flat fees"
+
+msgid "A time credit is shown only for the entity of its contract, never for its child entities."
+msgstr "A time credit is shown only for the entity of its contract, never for its child entities."
+
+msgid "Flat fees are added to the amount to bill in the month of their date, whatever the time spent and the time credits."
+msgstr "Flat fees are added to the amount to bill in the month of their date, whatever the time spent and the time credits."
+
+msgid "including flat fees:"
+msgstr "including flat fees:"
+
+msgid "A time credit set on the contract of a parent entity never applies by itself to the child entities: the ticket must be linked to that contract."
+msgstr "A time credit set on the contract of a parent entity never applies by itself to the child entities: the ticket must be linked to that contract."
+
+msgid "Every task with a duration, for this customer and these months, is covered by a time credit or already set aside."
+msgstr "Every task with a duration, for this customer and these months, is covered by a time credit or already set aside."
+
+msgid "For each ticket: link it to the right contract (Contracts tab of the ticket), add a time credit to its contract, or bill the time from the Time spent by customer page."
+msgstr "For each ticket: link it to the right contract (Contracts tab of the ticket), add a time credit to its contract, or bill the time from the Time spent by customer page."
+
+msgid "No time outside the time credits"
+msgstr "No time outside the time credits"
+
+msgid "Only the tasks with a duration that no active time credit covers on their date are counted: a ticket can be partly covered."
+msgstr "Only the tasks with a duration that no active time credit covers on their date are counted: a ticket can be partly covered."
+
+msgid "Partial list: it contains only the tasks you can read in GLPI."
+msgstr "Partial list: it contains only the tasks you can read in GLPI."
+
+#, php-format
+msgid "Tasks already in a closed statement: %d"
+msgstr "Tasks already in a closed statement: %d"
+
+msgid "The tasks marked as not counted and those of a category not billed are left out: their case is already decided."
+msgstr "The tasks marked as not counted and those of a category not billed are left out: their case is already decided."
+
+msgid "The tickets whose time is covered by no time credit, so that you can decide what to do with it."
+msgstr "The tickets whose time is covered by no time credit, so that you can decide what to do with it."
+
+#, php-format
+msgid "Tickets: %1$d, hours: %2$s"
+msgstr "Tickets: %1$d, hours: %2$s"
+
+msgid "parent entity"
+msgstr "parent entity"
