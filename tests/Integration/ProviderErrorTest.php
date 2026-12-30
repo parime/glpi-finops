@@ -22,6 +22,7 @@ namespace GlpiPlugin\Finops\Tests\Integration;
 use GlpiPlugin\Finops\Ai\AiException;
 use GlpiPlugin\Finops\Aws\AwsException;
 use GlpiPlugin\Finops\Compat\Http;
+use GlpiPlugin\Finops\Gcp\GcpException;
 use GlpiPlugin\Finops\Ovh\OvhException;
 use GlpiPlugin\Finops\Sangfor\ScpException;
 use GlpiPlugin\Finops\Scaleway\ScalewayException;
@@ -47,11 +48,12 @@ final class ProviderErrorTest extends TestCase
             'AWS'         => [AwsException::class],
             'IA'          => [AiException::class],
             'Scaleway'    => [ScalewayException::class],
+            'Google'      => [GcpException::class],
         ];
     }
 
     /**
-     * @param class-string<ScpException|OvhException|AwsException|AiException|ScalewayException> $class
+     * @param class-string<ScpException|OvhException|AwsException|AiException|ScalewayException|GcpException> $class
      * @return list<string>
      */
     private static function reasons(string $class): array
@@ -67,7 +69,7 @@ final class ProviderErrorTest extends TestCase
     }
 
     /**
-     * @param class-string<ScpException|OvhException|AwsException|AiException|ScalewayException> $class
+     * @param class-string<ScpException|OvhException|AwsException|AiException|ScalewayException|GcpException> $class
      */
     #[DataProvider('exceptions')]
     public function testEachReasonHasItsOwnLabelWithoutTheDetail(string $class): void

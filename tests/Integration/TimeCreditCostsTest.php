@@ -298,7 +298,10 @@ final class TimeCreditCostsTest extends TestCase
             Config::saveNative(['native_currency' => 'EUR', 'native_contracts' => 1]);
             $this->assertSame(15.0, $total());
         } finally {
-            Config::saveNative(['native_currency' => Config::nativeCurrency()] + $native);
+            \Config::setConfigurationValues('plugin:finops', array_intersect_key(
+                $native,
+                array_flip(['native_contracts', 'native_licenses', 'native_currency'])
+            ));
         }
     }
 }

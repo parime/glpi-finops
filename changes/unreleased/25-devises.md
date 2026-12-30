@@ -9,3 +9,8 @@
     total est marqué partiel.
   - Les taux d'un mois clos ne changent plus tant que le mois n'est pas rouvert.
   - Rien n'est cherché sur Internet.
+
+### Fixed
+
+- Sur GLPI 12, les encadrés d'aide des sources de coûts (AWS, Azure, OVHcloud, Scaleway, Sangfor SCP et IA)
+  ne s'affichent plus en colonnes étroites.

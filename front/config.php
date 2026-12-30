@@ -24,6 +24,7 @@ use GlpiPlugin\Finops\AzureSubscription;
 use GlpiPlugin\Finops\ChargebackRule;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
+use GlpiPlugin\Finops\GcpAccount;
 use GlpiPlugin\Finops\M365Tenant;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
@@ -143,6 +144,10 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     // Locataires Microsoft 365 (issue #172), sans leur secret.
     'm365_tenants' => $tab === ConfigPage::TAB_SOURCES ? M365Tenant::listing() : [],
     'm365_action'  => Menu::url(Menu::TAB_M365),
+    // Exports de facturation Google Cloud (issue #5), sans leur clé.
+    'gcp_accounts' => $tab === ConfigPage::TAB_SOURCES ? GcpAccount::listing() : [],
+    'gcp_action'   => Menu::url('gcp'),
+    'gcp_limits'   => GcpAccount::limits(),
     // Organisations Scaleway (issue #27), sans leur clé.
     'scaleway_accounts' => $tab === ConfigPage::TAB_SOURCES ? ScalewayAccount::listing() : [],
     'scaleway_action'   => Menu::url('scaleway'),

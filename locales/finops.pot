@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 20:23+0000\n"
+"POT-Creation-Date: 2026-12-30 20:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -49,7 +49,7 @@ msgstr ""
 msgid "AI provider read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/allocation.php:47 front/budget.php:42 front/import.php:50
+#: front/allocation.php:47 front/budget.php:42 front/import.php:51
 #: front/unitcost.php:58 src/CostView.php:190 src/VirtualTag.php:225
 msgid "Choose an entity you have access to."
 msgstr ""
@@ -206,27 +206,27 @@ msgstr ""
 msgid "A contract already exists for this commitment."
 msgstr ""
 
-#: front/config.php:46 front/config.php:54 front/config.php:76
+#: front/config.php:47 front/config.php:55 front/config.php:77
 msgid "Settings saved."
 msgstr ""
 
-#: front/config.php:63 front/timecredit.php:91
+#: front/config.php:64 front/timecredit.php:91
 msgid "Rate saved."
 msgstr ""
 
-#: front/config.php:64
+#: front/config.php:65
 msgid "Choose a technician and give an hourly rate of zero or more."
 msgstr ""
 
-#: front/config.php:68 front/timecredit.php:82
+#: front/config.php:69 front/timecredit.php:82
 msgid "Rate deleted."
 msgstr ""
 
-#: front/config.php:77 src/M365License.php:138
+#: front/config.php:78 src/M365License.php:138
 msgid "Give the currency as a three-letter code (EUR, USD...)."
 msgstr ""
 
-#: front/config.php:90
+#: front/config.php:91
 msgid "Unknown action."
 msgstr ""
 
@@ -322,45 +322,85 @@ msgid_plural "%d rates imported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/import.php:54
+#: front/gcp.php:39 front/gcp.php:50
+msgid "Google Cloud connection saved."
+msgstr ""
+
+#: front/gcp.php:57
+msgid "Google Cloud connection deleted; the costs already read are kept."
+msgstr ""
+
+#: front/gcp.php:65
+#, php-format
+msgid "Connection to Google Cloud works. %s"
+msgstr ""
+
+#: front/gcp.php:68
+#, php-format
+msgid "Connection to Google Cloud failed: %s"
+msgstr ""
+
+#: front/gcp.php:80
+#, php-format
+msgid "Google Cloud estimate failed: %s"
+msgstr ""
+
+#: front/gcp.php:88
+msgid ""
+"Estimate the volume first: a BigQuery query is billed by the volume it reads."
+msgstr ""
+
+#: front/gcp.php:98
+#, php-format
+msgid "Google Cloud read failed, the costs already read are kept: %s"
+msgstr ""
+
+#: front/import.php:55
 msgid "Choose a CSV file."
 msgstr ""
 
-#: front/import.php:56
+#: front/import.php:57
 msgid "Only .csv, .txt, .csv.gz and .txt.gz files are accepted."
 msgstr ""
 
-#: front/import.php:74
+#: front/import.php:75
 msgid "No valid cost line in the file."
 msgstr ""
 
-#: front/import.php:78 src/Import/CostImporter.php:309
+#: front/import.php:79 src/Import/CostImporter.php:408
 msgid "The file cannot be read."
 msgstr ""
 
-#: front/import.php:108
+#: front/import.php:116
 msgid "The preview has expired: upload the file again."
 msgstr ""
 
-#: front/import.php:121
+#: front/import.php:129
 #, php-format
 msgid "Import done: %1$d new lines, %2$d already known, %3$d rejected."
 msgstr ""
 
-#: front/import.php:130
+#: front/import.php:136
+#, php-format
+msgid "%d amount corrected."
+msgid_plural "%d amounts corrected."
+msgstr[0] ""
+msgstr[1] ""
+
+#: front/import.php:151 src/GcpAccount.php:349
 #, php-format
 msgid "%d line belongs to a closed month and was not imported."
 msgid_plural "%d lines belong to a closed month and were not imported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/import.php:152
+#: front/import.php:173
 msgid ""
 "This import contains costs of a closed month: reopen the month before "
 "deleting it."
 msgstr ""
 
-#: front/import.php:161
+#: front/import.php:182
 msgid "Import deleted with its cost lines."
 msgstr ""
 
@@ -821,7 +861,7 @@ msgid_plural "Generative AI accounts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AiAccount.php:104 src/AwsAccount.php:122 src/OvhAccount.php:119
+#: src/AiAccount.php:104 src/AwsAccount.php:121 src/OvhAccount.php:119
 #: src/ScalewayAccount.php:74
 msgid "Give the account a name."
 msgstr ""
@@ -855,7 +895,7 @@ msgstr ""
 msgid "Lines the provider gives without an API key: %d."
 msgstr ""
 
-#: src/AiAccount.php:191 src/ScalewayAccount.php:173
+#: src/AiAccount.php:191 src/GcpAccount.php:356 src/ScalewayAccount.php:173
 #, php-format
 msgid "Unreadable lines left out: %d."
 msgstr ""
@@ -896,7 +936,7 @@ msgid "Total"
 msgstr ""
 
 #: src/Allocation.php:263 src/ApplianceCost.php:60 src/CostViewReport.php:151
-#: src/DashboardCards.php:308 src/NotificationTargetBusinessMetric.php:89
+#: src/DashboardCards.php:309 src/NotificationTargetBusinessMetric.php:89
 #: src/NotificationTargetCostView.php:163 templates/_unitcost_table.html.twig
 #: templates/allocation.html.twig templates/costviews.html.twig
 #: templates/forecast.html.twig templates/import.html.twig
@@ -1027,42 +1067,42 @@ msgstr ""
 msgid "AWS sent an unexpected answer."
 msgstr ""
 
-#: src/AwsAccount.php:90
+#: src/AwsAccount.php:89
 msgid "AWS account"
 msgid_plural "AWS accounts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AwsAccount.php:135
+#: src/AwsAccount.php:134
 msgid "The access key ID and the secret access key are required."
 msgstr ""
 
-#: src/AwsAccount.php:141
+#: src/AwsAccount.php:140
 msgid "An access key ID has 16 to 128 letters, digits or underscores."
 msgstr ""
 
-#: src/AwsAccount.php:142
+#: src/AwsAccount.php:141
 msgid "A secret access key has at least 16 characters, without spaces."
 msgstr ""
 
-#: src/AwsAccount.php:334
+#: src/AwsAccount.php:310
 msgid ""
 "Reads the AWS costs (Cost Explorer, paid calls) of the accounts marked for it"
 msgstr ""
 
-#: src/AwsAccount.php:385
+#: src/AwsAccount.php:361
 #, php-format
 msgid "AWS read: %1$d new lines, %2$d already known."
 msgstr ""
 
-#: src/AwsAccount.php:389
+#: src/AwsAccount.php:365
 #, php-format
 msgid "%d paid call made."
 msgid_plural "%d paid calls made."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AwsAccount.php:393
+#: src/AwsAccount.php:369
 #, php-format
 msgid ""
 "%d line left out: its month is already imported from a cost file for the "
@@ -1073,7 +1113,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AwsAccount.php:401
+#: src/AwsAccount.php:377
 #, php-format
 msgid "%d day still estimated by AWS will be read later."
 msgid_plural "%d days still estimated by AWS will be read later."
@@ -1135,35 +1175,35 @@ msgstr ""
 msgid "Azure sent an unexpected answer."
 msgstr ""
 
-#: src/AzureSubscription.php:101
+#: src/AzureSubscription.php:100
 msgid "Azure subscription"
 msgid_plural "Azure subscriptions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AzureSubscription.php:139
+#: src/AzureSubscription.php:138
 msgid "Give the subscription a name."
 msgstr ""
 
-#: src/AzureSubscription.php:146
+#: src/AzureSubscription.php:145
 msgid ""
 "The subscription ID is a GUID, for example "
 "00000000-0000-0000-0000-000000000000."
 msgstr ""
 
-#: src/AzureSubscription.php:420
+#: src/AzureSubscription.php:390
 msgid ""
 "Reads the Azure costs (Cost Details API) of the subscriptions marked for it"
 msgstr ""
 
-#: src/AzureSubscription.php:478
+#: src/AzureSubscription.php:448
 #, php-format
 msgid "Azure read: %1$d month, %2$d new lines, %3$d already known."
 msgid_plural "Azure read: %1$d months, %2$d new lines, %3$d already known."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AzureSubscription.php:490
+#: src/AzureSubscription.php:460
 #, php-format
 msgid ""
 "%d line left out: its month is already imported from a cost file for the "
@@ -1174,12 +1214,12 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AzureSubscription.php:498
+#: src/AzureSubscription.php:468
 #, php-format
 msgid "Azure is preparing the cost report: read again after %s."
 msgstr ""
 
-#: src/AzureSubscription.php:503
+#: src/AzureSubscription.php:473
 #, php-format
 msgid ""
 "The number of calls allowed is reached: %d month remains, read again to "
@@ -1190,7 +1230,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AzureSubscription.php:509 src/M365Tenant.php:283
+#: src/AzureSubscription.php:479 src/M365Tenant.php:283
 #: src/ProviderRecommendation.php:792
 #, php-format
 msgid "%d call made."
@@ -1743,126 +1783,126 @@ msgstr ""
 msgid "Not sent: no email address, or notification turned off"
 msgstr ""
 
-#: src/DashboardCards.php:67 src/Menu.php:80
+#: src/DashboardCards.php:68 src/Menu.php:80
 msgid "FinOps"
 msgstr ""
 
-#: src/DashboardCards.php:70
+#: src/DashboardCards.php:71
 msgid "FinOps: cost of the last imported month"
 msgstr ""
 
-#: src/DashboardCards.php:71
+#: src/DashboardCards.php:72
 msgid "FinOps: change from the previous month (%)"
 msgstr ""
 
-#: src/DashboardCards.php:72
+#: src/DashboardCards.php:73
 msgid "FinOps: main providers of the month"
 msgstr ""
 
-#: src/DashboardCards.php:73
+#: src/DashboardCards.php:74
 msgid "FinOps: main services of the month"
 msgstr ""
 
-#: src/DashboardCards.php:74
+#: src/DashboardCards.php:75
 msgid "FinOps: resources not linked to an asset"
 msgstr ""
 
-#: src/DashboardCards.php:75
+#: src/DashboardCards.php:76
 msgid "FinOps: budgets compared with costs"
 msgstr ""
 
-#: src/DashboardCards.php:76
+#: src/DashboardCards.php:77
 msgid "FinOps: unit costs of the last complete month"
 msgstr ""
 
-#: src/DashboardCards.php:77
+#: src/DashboardCards.php:78
 msgid "FinOps: cost sources in error"
 msgstr ""
 
-#: src/DashboardCards.php:79
+#: src/DashboardCards.php:80
 #, php-format
 msgid "FinOps: cost anomalies of the last %d days"
 msgstr ""
 
-#: src/DashboardCards.php:82
+#: src/DashboardCards.php:83
 msgid "FinOps: projected cost at the end of the month"
 msgstr ""
 
-#: src/DashboardCards.php:85
+#: src/DashboardCards.php:86
 msgid "FinOps: costs of the last months and forecast"
 msgstr ""
 
-#: src/DashboardCards.php:89
+#: src/DashboardCards.php:90
 msgid "FinOps: identified and achieved savings (provider recommendations)"
 msgstr ""
 
-#: src/DashboardCards.php:139 src/DashboardCards.php:259
+#: src/DashboardCards.php:140 src/DashboardCards.php:260
 #: templates/overview.html.twig
 msgid "No cost imported yet"
 msgstr ""
 
-#: src/DashboardCards.php:144 src/DashboardCards.php:265
+#: src/DashboardCards.php:145 src/DashboardCards.php:266
 #, php-format
 msgid "Cost of %1$s (%2$s)"
 msgstr ""
 
-#: src/DashboardCards.php:163
+#: src/DashboardCards.php:164
 msgid "No previous month to compare with"
 msgstr ""
 
-#: src/DashboardCards.php:169
+#: src/DashboardCards.php:170
 #, php-format
 msgid "Change from %1$s to %2$s, in %% (%3$s)"
 msgstr ""
 
-#: src/DashboardCards.php:218 templates/overview.html.twig
+#: src/DashboardCards.php:219 templates/overview.html.twig
 #: templates/resource_tab.html.twig
 msgid "Resources not linked to an asset"
 msgstr ""
 
-#: src/DashboardCards.php:239
+#: src/DashboardCards.php:240
 #, php-format
 msgid "Sudden cost increases in the last %d days"
 msgstr ""
 
-#: src/DashboardCards.php:274
+#: src/DashboardCards.php:275
 #, php-format
 msgid "Projected end of %1$s (%2$s), range %3$s to %4$s"
 msgstr ""
 
-#: src/DashboardCards.php:309 templates/forecast.html.twig
+#: src/DashboardCards.php:310 templates/forecast.html.twig
 msgid "Forecast"
 msgstr ""
 
-#: src/DashboardCards.php:344
+#: src/DashboardCards.php:345
 #, php-format
 msgid "%1$s: %2$s per %3$s, %4$s (%5$s / %6$s)"
 msgstr ""
 
-#: src/DashboardCards.php:357
+#: src/DashboardCards.php:358
 #, php-format
 msgid "%1$s (%2$d not computable)"
 msgstr ""
 
-#: src/DashboardCards.php:392
+#: src/DashboardCards.php:393
 msgid "Threshold reached or projection above budget"
 msgstr ""
 
-#: src/DashboardCards.php:430
+#: src/DashboardCards.php:431
 #, php-format
 msgid "Identified per month (%s)"
 msgstr ""
 
-#: src/DashboardCards.php:435
+#: src/DashboardCards.php:436
 #, php-format
 msgid "Achieved per month (%s)"
 msgstr ""
 
-#: src/DashboardCards.php:477
+#: src/DashboardCards.php:479
 msgid "Cost sources whose last reading failed"
 msgstr ""
 
-#: src/DashboardCards.php:516 templates/forecast.html.twig
+#: src/DashboardCards.php:518 templates/forecast.html.twig
 msgid "Not specified"
 msgstr ""
 
@@ -1885,6 +1925,149 @@ msgstr ""
 #: src/EntraPrincipalInput.php:68
 msgid "A client secret has at least 8 characters, without spaces."
 msgstr ""
+
+#: src/Gcp/GcpException.php:106
+msgid "Google Cloud cannot be reached (network, proxy or firewall)."
+msgstr ""
+
+#: src/Gcp/GcpException.php:107
+msgid "The service account key of this connection is missing or unreadable."
+msgstr ""
+
+#: src/Gcp/GcpException.php:109
+msgid ""
+"Google refuses the service account key: it is deleted, disabled or expired, "
+"or the clock of the GLPI server is wrong."
+msgstr ""
+
+#: src/Gcp/GcpException.php:114
+msgid ""
+"The service account lacks a right: BigQuery Data Viewer on the billing "
+"export dataset and BigQuery Job User on the project that runs the queries."
+msgstr ""
+
+#: src/Gcp/GcpException.php:118
+msgid "Google finds no such project, dataset or table: check the table."
+msgstr ""
+
+#: src/Gcp/GcpException.php:119
+msgid "Billing is not enabled on the project that runs the queries."
+msgstr ""
+
+#: src/Gcp/GcpException.php:120
+msgid "The BigQuery quota of the project is used up: try again later."
+msgstr ""
+
+#: src/Gcp/GcpException.php:121
+msgid "Google limits the number of calls: try again in a few minutes."
+msgstr ""
+
+#: src/Gcp/GcpException.php:123
+msgid ""
+"The query would read more than the limit of this connection: it was not run "
+"and nothing is billed. Reduce the number of months or raise the limit."
+msgstr ""
+
+#: src/Gcp/GcpException.php:128
+msgid ""
+"This table is not partitioned by arrival date (for example a view or a "
+"copy): each read would scan it entirely. Enter the table that Cloud Billing "
+"exports."
+msgstr ""
+
+#: src/Gcp/GcpException.php:132
+msgid "The query is not finished yet: try again in a few minutes."
+msgstr ""
+
+#: src/Gcp/GcpException.php:134
+msgid ""
+"Too many cost lines to read at once: reduce the number of months, or use the "
+"standard export."
+msgstr ""
+
+#: src/Gcp/GcpException.php:137
+msgid "Google refused the query: check the table."
+msgstr ""
+
+#: src/Gcp/GcpException.php:138
+msgid "Google Cloud is unavailable: try again later."
+msgstr ""
+
+#: src/Gcp/GcpException.php:140
+msgid "Google Cloud sent an unexpected answer."
+msgstr ""
+
+#: src/GcpAccount.php:65
+msgid "Google Cloud connection"
+msgid_plural "Google Cloud connections"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/GcpAccount.php:113
+msgid "Give the connection a name."
+msgstr ""
+
+#: src/GcpAccount.php:122
+msgid ""
+"Enter the full name of the table that Cloud Billing exports: "
+"project.dataset.gcp_billing_export_v1_... (standard) or "
+"project.dataset.gcp_billing_export_resource_v1_... (detailed)."
+msgstr ""
+
+#: src/GcpAccount.php:137
+msgid ""
+"A project ID has 6 to 30 characters: lowercase letters, digits and hyphens."
+msgstr ""
+
+#: src/GcpAccount.php:179
+msgid ""
+"This is not a service account key: paste the whole content of the JSON file "
+"downloaded from Google Cloud."
+msgstr ""
+
+#: src/GcpAccount.php:190
+msgid "The service account key is required."
+msgstr ""
+
+#: src/GcpAccount.php:195
+msgid ""
+"Not saved: the table or the project changed. Enter the service account key "
+"again."
+msgstr ""
+
+#: src/GcpAccount.php:322
+#, php-format
+msgid ""
+"A read would scan %1$s, more than the limit of %2$s: it will be refused."
+msgstr ""
+
+#: src/GcpAccount.php:323
+#, php-format
+msgid "A read would scan %1$s (limit: %2$s). Nothing was read or billed."
+msgstr ""
+
+#: src/GcpAccount.php:337
+#, php-format
+msgid ""
+"Google Cloud read: %1$d new lines, %2$d already known, %3$d amounts "
+"corrected."
+msgstr ""
+
+#: src/GcpAccount.php:342
+#, php-format
+msgid "Volume billed by BigQuery: %s."
+msgstr ""
+
+#: src/GcpAccount.php:366
+#, php-format
+msgid ""
+"%d line left out: its month is already imported from another source for the "
+"same project."
+msgid_plural ""
+"%d lines left out: their month is already imported from another source for "
+"the same project."
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Graph/GraphErrors.php:36
 msgid ""
@@ -1924,56 +2107,56 @@ msgid ""
 "Disabled accounts not counted: this tenant has too many of them for one read."
 msgstr ""
 
-#: src/Import/CostImporter.php:288
+#: src/Import/CostImporter.php:387
 msgid "The file is larger than the size allowed in the settings."
 msgstr ""
 
-#: src/Import/CostImporter.php:291
+#: src/Import/CostImporter.php:390
 msgid "The file is empty."
 msgstr ""
 
-#: src/Import/CostImporter.php:292
+#: src/Import/CostImporter.php:391
 msgid "The file is not a text file."
 msgstr ""
 
-#: src/Import/CostImporter.php:293
+#: src/Import/CostImporter.php:392
 msgid "The file contains program code and was refused."
 msgstr ""
 
-#: src/Import/CostImporter.php:295
+#: src/Import/CostImporter.php:394
 #, php-format
 msgid "Required columns missing: %s."
 msgstr ""
 
-#: src/Import/CostImporter.php:298
+#: src/Import/CostImporter.php:397
 msgid "The file has too many columns."
 msgstr ""
 
-#: src/Import/CostImporter.php:299
+#: src/Import/CostImporter.php:398
 msgid "The file has too many lines."
 msgstr ""
 
-#: src/Import/CostImporter.php:300
+#: src/Import/CostImporter.php:399
 msgid "Invalid date (expected YYYY-MM-DD or DD/MM/YYYY)."
 msgstr ""
 
-#: src/Import/CostImporter.php:301
+#: src/Import/CostImporter.php:400
 msgid "Missing or invalid provider."
 msgstr ""
 
-#: src/Import/CostImporter.php:302
+#: src/Import/CostImporter.php:401
 msgid "Invalid cost (expected a number)."
 msgstr ""
 
-#: src/Import/CostImporter.php:303
+#: src/Import/CostImporter.php:402
 msgid "Invalid currency (expected a three-letter code)."
 msgstr ""
 
-#: src/Import/CostImporter.php:304
+#: src/Import/CostImporter.php:403
 msgid "Too many cells on the line."
 msgstr ""
 
-#: src/Import/CostImporter.php:306
+#: src/Import/CostImporter.php:405
 msgid ""
 "Ambiguous date: the file does not show whether the day or the month comes "
 "first."
@@ -2987,6 +3170,24 @@ msgid ""
 "recognised from its columns: the billed cost of each line is imported."
 msgstr ""
 
+#: src/Source/GcpBigQuerySource.php:42
+msgid ""
+"Daily costs, credits, taxes and adjustments per project, service and "
+"resource, read on request from the BigQuery billing export, within a volume "
+"limit."
+msgstr ""
+
+#: src/Source/GcpBillingFileSource.php:37
+msgid "Google Cloud billing export file"
+msgstr ""
+
+#: src/Source/GcpBillingFileSource.php:43
+msgid ""
+"Result, in CSV, of the query shown on the import page, run in the BigQuery "
+"console on the standard or detailed billing export: costs, credits, taxes "
+"and adjustments."
+msgstr ""
+
 #: src/Source/GenericCsvSource.php:35
 msgid "Generic CSV file"
 msgstr ""
@@ -3823,15 +4024,16 @@ msgid "Generative AI accounts"
 msgstr ""
 
 #: templates/_ai_accounts.html.twig templates/_aws_accounts.html.twig
-#: templates/_azure_subscriptions.html.twig templates/_m365_tenants.html.twig
-#: templates/_ovh_accounts.html.twig templates/_sangfor_accounts.html.twig
-#: templates/_scaleway_accounts.html.twig
+#: templates/_azure_subscriptions.html.twig templates/_gcp_accounts.html.twig
+#: templates/_m365_tenants.html.twig templates/_ovh_accounts.html.twig
+#: templates/_sangfor_accounts.html.twig templates/_scaleway_accounts.html.twig
 msgid "Incomplete"
 msgstr ""
 
 #: templates/_ai_accounts.html.twig templates/_ai_read.html.twig
 #: templates/_aws_accounts.html.twig templates/_aws_read.html.twig
 #: templates/_azure_read.html.twig templates/_azure_subscriptions.html.twig
+#: templates/_gcp_accounts.html.twig templates/_gcp_read.html.twig
 #: templates/_opencost_clusters.html.twig templates/_opencost_read.html.twig
 #: templates/_ovh_accounts.html.twig templates/_ovh_read.html.twig
 #: templates/_sangfor_accounts.html.twig templates/_sangfor_read.html.twig
@@ -3843,6 +4045,7 @@ msgstr ""
 #: templates/_ai_accounts.html.twig templates/_ai_read.html.twig
 #: templates/_aws_accounts.html.twig templates/_aws_read.html.twig
 #: templates/_azure_read.html.twig templates/_azure_subscriptions.html.twig
+#: templates/_gcp_accounts.html.twig templates/_gcp_read.html.twig
 #: templates/_ovh_accounts.html.twig templates/_ovh_read.html.twig
 #: templates/_scaleway_accounts.html.twig templates/_scaleway_read.html.twig
 msgid "Months read"
@@ -3854,21 +4057,22 @@ msgid ""
 "in the console of the provider."
 msgstr ""
 
-#: templates/_ai_accounts.html.twig templates/_scaleway_accounts.html.twig
+#: templates/_ai_accounts.html.twig templates/_gcp_accounts.html.twig
+#: templates/_scaleway_accounts.html.twig
 msgid "Nothing is read until someone clicks Read now on the import page."
 msgstr ""
 
 #: templates/_ai_accounts.html.twig templates/_aws_accounts.html.twig
-#: templates/_azure_subscriptions.html.twig templates/_m365_tenants.html.twig
-#: templates/_ovh_accounts.html.twig templates/_sangfor_accounts.html.twig
-#: templates/_scaleway_accounts.html.twig
+#: templates/_azure_subscriptions.html.twig templates/_gcp_accounts.html.twig
+#: templates/_m365_tenants.html.twig templates/_ovh_accounts.html.twig
+#: templates/_sangfor_accounts.html.twig templates/_scaleway_accounts.html.twig
 msgid "Saved, encrypted"
 msgstr ""
 
 #: templates/_ai_accounts.html.twig templates/_aws_accounts.html.twig
-#: templates/_entra_principal.html.twig templates/_opencost_clusters.html.twig
-#: templates/_ovh_accounts.html.twig templates/_sangfor_accounts.html.twig
-#: templates/_scaleway_accounts.html.twig
+#: templates/_entra_principal.html.twig templates/_gcp_accounts.html.twig
+#: templates/_opencost_clusters.html.twig templates/_ovh_accounts.html.twig
+#: templates/_sangfor_accounts.html.twig templates/_scaleway_accounts.html.twig
 msgid "Saved, unchanged if left empty"
 msgstr ""
 
@@ -3884,8 +4088,8 @@ msgid ""
 msgstr ""
 
 #: templates/_ai_accounts.html.twig templates/_aws_accounts.html.twig
-#: templates/_azure_subscriptions.html.twig templates/_ovh_accounts.html.twig
-#: templates/_scaleway_accounts.html.twig
+#: templates/_azure_subscriptions.html.twig templates/_gcp_accounts.html.twig
+#: templates/_ovh_accounts.html.twig templates/_scaleway_accounts.html.twig
 msgid "The cost lines read belong to this entity."
 msgstr ""
 
@@ -3905,16 +4109,16 @@ msgid "Which key?"
 msgstr ""
 
 #: templates/_ai_read.html.twig templates/_aws_read.html.twig
-#: templates/_azure_read.html.twig templates/_opencost_read.html.twig
-#: templates/_ovh_read.html.twig templates/_sangfor_read.html.twig
-#: templates/_scaleway_read.html.twig
+#: templates/_azure_read.html.twig templates/_gcp_read.html.twig
+#: templates/_opencost_read.html.twig templates/_ovh_read.html.twig
+#: templates/_sangfor_read.html.twig templates/_scaleway_read.html.twig
 msgid "Add one in the settings (Cost sources tab)"
 msgstr ""
 
 #: templates/_ai_read.html.twig templates/_aws_read.html.twig
-#: templates/_azure_read.html.twig templates/_opencost_read.html.twig
-#: templates/_ovh_read.html.twig templates/_sangfor_read.html.twig
-#: templates/_scaleway_read.html.twig
+#: templates/_azure_read.html.twig templates/_gcp_read.html.twig
+#: templates/_opencost_read.html.twig templates/_ovh_read.html.twig
+#: templates/_sangfor_read.html.twig templates/_scaleway_read.html.twig
 msgid "An administrator adds them in the settings of the plugin."
 msgstr ""
 
@@ -3931,10 +4135,10 @@ msgid "Read from a generative AI provider"
 msgstr ""
 
 #: templates/_ai_read.html.twig templates/_aws_read.html.twig
-#: templates/_azure_read.html.twig templates/_opencost_read.html.twig
-#: templates/_ovh_read.html.twig templates/_sangfor_read.html.twig
-#: templates/_scaleway_read.html.twig templates/opencost_costs.html.twig
-#: templates/sangfor_inventory.html.twig
+#: templates/_azure_read.html.twig templates/_gcp_read.html.twig
+#: templates/_opencost_read.html.twig templates/_ovh_read.html.twig
+#: templates/_sangfor_read.html.twig templates/_scaleway_read.html.twig
+#: templates/opencost_costs.html.twig templates/sangfor_inventory.html.twig
 msgid "Read now"
 msgstr ""
 
@@ -4055,7 +4259,8 @@ msgid ""
 msgstr ""
 
 #: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
-#: templates/_m365_tenants.html.twig templates/_scaleway_accounts.html.twig
+#: templates/_gcp_accounts.html.twig templates/_m365_tenants.html.twig
+#: templates/_scaleway_accounts.html.twig
 msgid "Test the connection"
 msgstr ""
 
@@ -4631,6 +4836,190 @@ msgstr ""
 #: templates/_exchange_rates.html.twig
 #, php-format
 msgid "Value of 1 unit, in %s"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid ""
+"A query that would read more is refused before it runs and is not billed."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "Add a Google Cloud connection"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "BigQuery Data Viewer on the export dataset;"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "BigQuery Job User on the project that runs the queries."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid ""
+"Create a service account with only these two roles, then a JSON key for it:"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "Delete this Google Cloud connection? The costs already read are kept."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "Export table"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "Full name, copied from the BigQuery console."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "Google Cloud connections (BigQuery)"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid ""
+"Google bills a query by the volume it reads. The volume is estimated first, "
+"for free."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid ""
+"In Google Cloud, turn on the standard or detailed billing export to BigQuery."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "Invoice months: the current one and the previous ones."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid ""
+"It runs and pays for the queries. Empty: the one of the service account."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "Query project"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "Service account"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "Service account key (JSON)"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid ""
+"The detailed export adds the cost of each resource and reads a larger volume."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid ""
+"The plugin only reads. The key is encrypted by GLPI and never shown again."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "Volume limit per read (GiB)"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "What does a read cost?"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "Which rights?"
+msgstr ""
+
+#: templates/_gcp_queries.html.twig
+msgid ""
+"Google Cloud: run one of these queries in the BigQuery console, then save "
+"its result as CSV."
+msgstr ""
+
+#: templates/_gcp_queries.html.twig
+msgid ""
+"Importing whole invoice months again corrects the amounts revised by Google."
+msgstr ""
+
+#: templates/_gcp_queries.html.twig
+msgid "Query for the detailed export (cost of each resource)"
+msgstr ""
+
+#: templates/_gcp_queries.html.twig
+msgid "Query for the standard export"
+msgstr ""
+
+#: templates/_gcp_queries.html.twig
+msgid "Replace the name of the table and, if needed, the two dates."
+msgstr ""
+
+#: templates/_gcp_read.html.twig
+msgid "A closed month never changes."
+msgstr ""
+
+#: templates/_gcp_read.html.twig
+msgid "BigQuery bills each read by its volume: estimate it first, for free."
+msgstr ""
+
+#: templates/_gcp_read.html.twig
+msgid "Detailed export"
+msgstr ""
+
+#: templates/_gcp_read.html.twig
+msgid "Estimate"
+msgstr ""
+
+#: templates/_gcp_read.html.twig
+#, php-format
+msgid "Estimate: %s"
+msgstr ""
+
+#: templates/_gcp_read.html.twig
+#, php-format
+msgid "Last read: %s billed"
+msgstr ""
+
+#: templates/_gcp_read.html.twig
+msgid "Late lines correct the amounts already read, without duplicates."
+msgstr ""
+
+#: templates/_gcp_read.html.twig
+#, php-format
+msgid "Limit: %s GiB"
+msgstr ""
+
+#: templates/_gcp_read.html.twig
+msgid "Manage the Google Cloud connections"
+msgstr ""
+
+#: templates/_gcp_read.html.twig
+msgid "No Google Cloud connection yet."
+msgstr ""
+
+#: templates/_gcp_read.html.twig
+msgid "Read from Google Cloud"
+msgstr ""
+
+#: templates/_gcp_read.html.twig
+msgid ""
+"Reads whole invoice months in the BigQuery billing export, by day, project "
+"and service:"
+msgstr ""
+
+#: templates/_gcp_read.html.twig
+msgid "Standard export"
+msgstr ""
+
+#: templates/_gcp_read.html.twig
+msgid "To be estimated"
+msgstr ""
+
+#: templates/_gcp_read.html.twig
+msgid "Volume"
+msgstr ""
+
+#: templates/_gcp_read.html.twig
+msgid "costs, credits, taxes and adjustments."
 msgstr ""
 
 #: templates/_m365_tenants.html.twig
@@ -6643,12 +7032,6 @@ msgstr ""
 
 #: templates/config.html.twig
 msgid ""
-"Google Cloud, Proxmox, Hyper-V and VMware are planned: see the roadmap "
-"issues of the project."
-msgstr ""
-
-#: templates/config.html.twig
-msgid ""
 "How the amounts are written. With the comma as column separator, the point "
 "is always used."
 msgstr ""
@@ -6751,6 +7134,12 @@ msgid ""
 "Proposed when a chargeback rule is created: how the shared and unallocated "
 "costs are spread between the recipients. The rules themselves are managed in "
 "Management > FinOps > Allocation."
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Proxmox, Hyper-V and VMware are planned: see the roadmap issues of the "
+"project."
 msgstr ""
 
 #: templates/config.html.twig
@@ -7303,6 +7692,11 @@ msgid ""
 msgstr ""
 
 #: templates/import.html.twig
+#, php-format
+msgid "Amounts to correct: %s"
+msgstr ""
+
+#: templates/import.html.twig
 msgid ""
 "Azure Cost Management exports (cost and usage details, actual or amortized "
 "cost, CSV file, gzip-compressed or not) are recognised from their columns: "
@@ -7339,10 +7733,18 @@ msgid "CSV or text file, %s MB at most."
 msgstr ""
 
 #: templates/import.html.twig
+msgid "Corrections"
+msgstr ""
+
+#: templates/import.html.twig
 msgid ""
 "Cost in billing currency (CostInBillingCurrency) of each line, before "
 "credits and taxes. Do not import both the actual and the amortized export of "
 "the same period."
+msgstr ""
+
+#: templates/import.html.twig
+msgid "Costs, credits and taxes, in the month of their invoice."
 msgstr ""
 
 #: templates/import.html.twig
@@ -7383,6 +7785,18 @@ msgstr ""
 
 #: templates/import.html.twig
 msgid "First new lines"
+msgstr ""
+
+#: templates/import.html.twig
+msgid "Google Cloud, detailed export"
+msgstr ""
+
+#: templates/import.html.twig
+msgid "Google Cloud, standard export"
+msgstr ""
+
+#: templates/import.html.twig
+msgid "Import and correct"
 msgstr ""
 
 #: templates/import.html.twig

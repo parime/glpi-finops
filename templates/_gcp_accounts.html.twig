@@ -1,0 +1,189 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Exports de facturation Google Cloud (issue #5), onglet « Sources de coûts » de la configuration : liste,
+   ajout, modification, suppression. La clé n'est jamais réaffichée : un champ vide la garde. #}
+
+{% macro account_form(account, gcp_action, gcp_limits, entity) %}
+   {% import 'components/form/fields_macros.html.twig' as fields %}
+   {% set creation = account is null %}
+   {% set suffix = creation ? 'new' : account.id %}
+   {% set entity_hint = __('The cost lines read belong to this entity.', 'finops') %}
+   {% set months_hint = __('Invoice months: the current one and the previous ones.', 'finops') %}
+   {% set limit_hint = __('A query that would read more is refused before it runs and is not billed.', 'finops') %}
+   {% set project_hint = __('It runs and pays for the queries. Empty: the one of the service account.', 'finops') %}
+   {% set months_label = __('Months read', 'finops') %}
+   {% set months_value = creation ? gcp_limits.default_months : account.months %}
+   {% set limit_label = __('Volume limit per read (GiB)', 'finops') %}
+   {% set limit_value = creation ? gcp_limits.default_gib : account.max_gib %}
+   {% set table_hint = __('Full name, copied from the BigQuery console.', 'finops') %}
+   <form method="post" action="{{ gcp_action }}" autocomplete="off">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+      {% if not creation %}<input type="hidden" name="id" value="{{ account.id }}" />{% endif %}
+      {{ fields.textField('name', creation ? '' : account.name, __('Name'), {'required': true}) }}
+      {{ fields.dropdownField('Entity', 'entities_id', creation ? entity : account.entities_id, __('Entity'), {
+         'add_field_html': '<div class="form-hint">' ~ entity_hint|e ~ '</div>',
+      }) }}
+      {{ fields.textField('billing_table', creation ? '' : account.billing_table, __('Export table', 'finops'), {
+         'required': true,
+         'additional_attributes': {
+            'maxlength': 255,
+            'placeholder': 'my-project.my_dataset.gcp_billing_export_v1_XXXXXX_XXXXXX_XXXXXX',
+         },
+         'add_field_html': '<div class="form-hint">' ~ table_hint|e ~ '</div>',
+      }) }}
+      {{ fields.textField('job_project', creation ? '' : account.job_project, __('Query project', 'finops'), {
+         'additional_attributes': {'maxlength': 30},
+         'add_field_html': '<div class="form-hint">' ~ project_hint|e ~ '</div>',
+      }) }}
+      <div class="form-field row col-12 mb-2">
+         <label class="col-form-label col-xxl-5 text-xxl-end" for="finops-gcp-key-{{ suffix }}">
+            {{ __('Service account key (JSON)', 'finops') }}
+         </label>
+         <div class="col-xxl-7 field-container">
+            <textarea class="form-control font-monospace" name="service_key" rows="4" autocomplete="off"
+                      spellcheck="false" id="finops-gcp-key-{{ suffix }}" {{ creation ? 'required' : '' }}
+                      placeholder="{{ creation ? '' : __('Saved, unchanged if left empty', 'finops') }}"></textarea>
+         </div>
+      </div>
+      {{ fields.numberField('months', months_value, months_label, {
+         'min': gcp_limits.min_months,
+         'max': gcp_limits.max_months,
+         'step': 1,
+         'add_field_html': '<div class="form-hint">' ~ months_hint|e ~ '</div>',
+      }) }}
+      {{ fields.numberField('max_gib', limit_value, limit_label, {
+         'min': gcp_limits.min_gib,
+         'max': gcp_limits.max_gib,
+         'step': 1,
+         'add_field_html': '<div class="form-hint">' ~ limit_hint|e ~ '</div>',
+      }) }}
+      <button type="submit" name="{{ creation ? 'add' : 'update' }}" value="1" class="btn btn-primary">
+         <i class="ti ti-device-floppy me-1"></i>{{ creation ? __('Add') : __('Save') }}
+      </button>
+   </form>
+{% endmacro %}
+
+{% set delete_question = __('Delete this Google Cloud connection? The costs already read are kept.', 'finops') %}
+<div class="card mt-3" style="max-width: 1100px;">
+   <div class="card-header">
+      <h3 class="card-title">
+         <i class="ti ti-brand-google me-2"></i>{{ __('Google Cloud connections (BigQuery)', 'finops') }}
+      </h3>
+   </div>
+   <div class="card-body">
+      {% set billing_hint = __(
+         'Google bills a query by the volume it reads. The volume is estimated first, for free.',
+         'finops'
+      ) %}
+      <div class="alert alert-info">
+         {# Un seul bloc : les alertes de GLPI 12 placent leurs enfants côte à côte. #}
+         <div>
+            <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which rights?', 'finops') }}</h4>
+            <ul>
+               <li>
+                  {{ __('In Google Cloud, turn on the standard or detailed billing export to BigQuery.', 'finops') }}
+               </li>
+               <li>
+                  {{ __('The detailed export adds the cost of each resource and reads a larger volume.', 'finops') }}
+               </li>
+               <li>
+                  {{ __('Create a service account with only these two roles, then a JSON key for it:', 'finops') }}
+                  <ul>
+                     <li>{{ __('BigQuery Data Viewer on the export dataset;', 'finops') }}</li>
+                     <li>{{ __('BigQuery Job User on the project that runs the queries.', 'finops') }}</li>
+                  </ul>
+               </li>
+               <li>{{ __('The plugin only reads. The key is encrypted by GLPI and never shown again.', 'finops') }}</li>
+            </ul>
+            <h4 class="alert-title"><i class="ti ti-coin me-1"></i>{{ __('What does a read cost?', 'finops') }}</h4>
+            <p class="mb-0">
+               {{ billing_hint }}
+               {{ __('Nothing is read until someone clicks Read now on the import page.', 'finops') }}
+            </p>
+         </div>
+      </div>
+      {% if gcp_accounts is not empty %}
+         <div class="table-responsive mb-3">
+            <table class="table table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Name') }}</th>
+                     <th>{{ __('Entity') }}</th>
+                     <th>{{ __('Export table', 'finops') }}</th>
+                     <th>{{ __('Service account', 'finops') }}</th>
+                     <th>{{ __('Last read', 'finops') }}</th>
+                     <th></th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for account in gcp_accounts %}
+                     <tr>
+                        <td><strong>{{ account.name }}</strong></td>
+                        <td>{{ account.entity }}</td>
+                        <td class="text-break"><code>{{ account.billing_table }}</code></td>
+                        <td class="text-break">
+                           {% if account.keys_set %}
+                              {% include '@finops/_badge.html.twig' with {
+                                 kind: 'ok',
+                                 label: __('Saved, encrypted', 'finops'),
+                              } %}
+                           {% else %}
+                              {% include '@finops/_badge.html.twig' with {
+                                 kind: 'warning',
+                                 label: __('Incomplete', 'finops'),
+                              } %}
+                           {% endif %}
+                           <div class="small text-muted">{{ account.client_email }}</div>
+                        </td>
+                        <td>{% include '@finops/_ovh_status.html.twig' with {account: account} %}</td>
+                        <td class="text-end text-nowrap">
+                           <form method="post" action="{{ gcp_action }}" class="d-inline">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                              <input type="hidden" name="id" value="{{ account.id }}" />
+                              <button type="submit" name="test" value="1" class="btn btn-sm btn-outline-secondary"
+                                      {{ account.keys_set ? '' : 'disabled' }}>
+                                 <i class="ti ti-plug-connected me-1"></i>{{ __('Test the connection', 'finops') }}
+                              </button>
+                           </form>
+                           <form method="post" action="{{ gcp_action }}" class="d-inline"
+                                 onsubmit="return confirm('{{ delete_question|e('js') }}');">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                              <input type="hidden" name="id" value="{{ account.id }}" />
+                              <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger">
+                                 <i class="ti ti-trash me-1"></i>{{ __('Delete') }}
+                              </button>
+                           </form>
+                        </td>
+                     </tr>
+                     <tr>
+                        <td colspan="6" class="border-top-0 pt-0">
+                           <details>
+                              <summary class="small"><i class="ti ti-pencil me-1"></i>{{ __('Edit') }}</summary>
+                              <div class="mt-2">{{ _self.account_form(account, gcp_action, gcp_limits, entity) }}</div>
+                           </details>
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+      <details {{ gcp_accounts is empty ? 'open' : '' }}>
+         <summary><i class="ti ti-plus me-1"></i>{{ __('Add a Google Cloud connection', 'finops') }}</summary>
+         <div class="mt-2">{{ _self.account_form(null, gcp_action, gcp_limits, entity) }}</div>
+      </details>
+   </div>
+</div>

@@ -95,23 +95,26 @@
    </div>
    <div class="card-body">
       <div class="alert alert-info">
-         <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which access key?', 'finops') }}</h4>
-         <p>{{ __('In the AWS IAM console, create a user for GLPI only, attach to it a policy that allows nothing but reading the costs, then create an access key for it. The plugin never changes anything at AWS. The keys are encrypted by GLPI and never shown again.', 'finops') }}</p>
-         <pre class="mb-2" tabindex="0"><code>{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": [
-        "ce:GetCostAndUsage",
-        "cost-optimization-hub:ListRecommendations"
-      ],
-      "Resource": "*"
-    }
-  ]
-}</code></pre>
-         <p class="mb-0">{{ __('With the management account of an AWS organisation, the costs of all member accounts are read.', 'finops') }}</p>
-         <p class="mb-0 mt-2 small">{{ __('The cost-optimization-hub:ListRecommendations action is needed only to read the savings recommendations; it changes nothing at AWS.', 'finops') }}</p>
+         {# Un seul bloc : les alertes de GLPI 12 placent leurs enfants côte à côte. #}
+         <div>
+            <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which access key?', 'finops') }}</h4>
+            <p>{{ __('In the AWS IAM console, create a user for GLPI only, attach to it a policy that allows nothing but reading the costs, then create an access key for it. The plugin never changes anything at AWS. The keys are encrypted by GLPI and never shown again.', 'finops') }}</p>
+            <pre class="mb-2" tabindex="0"><code>{
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Effect": "Allow",
+         "Action": [
+           "ce:GetCostAndUsage",
+           "cost-optimization-hub:ListRecommendations"
+         ],
+         "Resource": "*"
+       }
+     ]
+   }</code></pre>
+            <p class="mb-0">{{ __('With the management account of an AWS organisation, the costs of all member accounts are read.', 'finops') }}</p>
+            <p class="mb-0 mt-2 small">{{ __('The cost-optimization-hub:ListRecommendations action is needed only to read the savings recommendations; it changes nothing at AWS.', 'finops') }}</p>
+         </div>
       </div>
       <div class="alert alert-warning">
          <h4 class="alert-title"><i class="ti ti-coin me-1"></i>{{ __('Each call is billed by AWS', 'finops') }}</h4>

@@ -66,7 +66,7 @@ if (isset($_POST['purge'])) {
             __('Rate saved for %1$s: 1 %2$s = %3$s %4$s.', 'finops'),
             $input['month'],
             strtoupper($input['currency']),
-            ConversionMath::display((string) ConversionMath::rate($input['rate'])),
+            ConversionMath::format((string) ConversionMath::rate($input['rate'])),
             $reference
         )),
         ExchangeRate::LOCKED => $back(sprintf($lockedMessage, $input['month']), ERROR),

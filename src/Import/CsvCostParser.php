@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Import;
 
+use GlpiPlugin\Finops\Gcp\BillingLines;
+
 /**
  * Lecture sûre d'un fichier de coûts au format CSV commun (source « csv ») : date, fournisseur,
  * compte ou abonnement, service, ressource, coût, devise, étiquettes.
@@ -35,6 +37,10 @@ namespace GlpiPlugin\Finops\Import;
  * Un export Azure Cost Management « Cost and usage details » (coût réel ou amorti) est reconnu de
  * même et lu d'après la documentation de Microsoft (voir AzureCostFormat) ; le résultat porte alors
  * le format « azure-cost » et, quand le fichier permet de le dire, le type d'export (« variant »).
+ *
+ * Le résultat de la requête du plugin sur l'export de facturation de Google Cloud (voir Gcp\BillingQuery)
+ * est reconnu de même (voir Gcp\BillingLines) ; le résultat porte alors le format « gcp-billing » et, comme
+ * variante, l'export standard ou détaillé.
  *
  * Un fichier compressé en gzip (.csv.gz, forme de livraison du CUR) est décompressé en mémoire, avec
  * la même limite de taille appliquée au contenu décompressé (protection contre les bombes gzip).
@@ -92,6 +98,7 @@ final class CsvCostParser
     public const FORMAT_FOCUS = 'focus';
     public const FORMAT_AWS_CUR = 'aws-cur';
     public const FORMAT_AZURE = 'azure-cost';
+    public const FORMAT_GCP = 'gcp-billing';
 
     public function __construct(
         private readonly string $defaultCurrency = 'EUR',
@@ -218,6 +225,9 @@ final class CsvCostParser
             fclose($stream);
             return self::fatal(self::E_TOO_MANY_COLUMNS);
         }
+        if ($format === self::FORMAT_GCP) {
+            return self::readGcp($stream, $delimiter, $header);
+        }
         $map = match ($format) {
             self::FORMAT_FOCUS   => FocusFormat::mapHeader($header),
             self::FORMAT_AWS_CUR => AwsCurFormat::mapHeader($header),
@@ -290,6 +300,39 @@ final class CsvCostParser
     }
 
     /**
+     * Résultat de la requête sur l'export de Google Cloud : ses lignes gardent leur clé quand un montant
+     * est révisé.
+     *
+     * @param resource $stream
+     * @param list<string|null> $header
+     * @return array{rows: list<array<string, string>>, errors: list<array{line: int, code: string}>,
+     *     rejected: int, fatal: ?string, missing: list<string>, format: string,
+     *     variant: string}
+     */
+    private static function readGcp($stream, string $delimiter, array $header): array
+    {
+        $lines = new BillingLines();
+        $line = 1;
+        while (($cells = fgetcsv($stream, null, $delimiter, '"', '')) !== false) {
+            if (++$line > self::MAX_LINES + 1) {
+                fclose($stream);
+                return self::fatal(self::E_TOO_MANY_LINES);
+            }
+            if ($cells !== [null]) {
+                $lines->add(BillingLines::named($header, $cells), $line);
+            }
+        }
+        fclose($stream);
+
+        return $lines->result() + [
+            'fatal'   => null,
+            'missing' => [],
+            'format'  => self::FORMAT_GCP,
+            'variant' => BillingLines::kindOf($header),
+        ];
+    }
+
+    /**
      * Premier passage sur un export Azure (lignes bornées par MAX_LINES) : ordre jour/mois des dates
      * à barres et type d'export (réel ou amorti), puis retour au début des données.
      *
@@ -333,7 +376,7 @@ final class CsvCostParser
     }
 
     /**
-     * Format reconnu d'après l'en-tête : FOCUS, AWS CUR, sinon CSV commun.
+     * Format reconnu d'après l'en-tête : FOCUS, AWS CUR, Azure, Google Cloud, sinon CSV commun.
      *
      * @param list<string|null> $header
      */
@@ -347,6 +390,9 @@ final class CsvCostParser
         }
         if (count($header) <= AzureCostFormat::MAX_COLUMNS && AzureCostFormat::detect($header)) {
             return self::FORMAT_AZURE;
+        }
+        if (BillingLines::detect($header)) {
+            return self::FORMAT_GCP;
         }
 
         return self::FORMAT_CSV;

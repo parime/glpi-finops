@@ -112,7 +112,7 @@ final class ConversionMath
     }
 
     /** Taux affiché sans zéros inutiles : 0.9200000000 donne 0.92. */
-    public static function display(float|string $rate): string
+    public static function format(float|string $rate): string
     {
         $text = is_float($rate) ? number_format($rate, self::DECIMALS, '.', '') : $rate;
 

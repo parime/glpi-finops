@@ -28,9 +28,12 @@ use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\CostReport;
 use GlpiPlugin\Finops\ExchangeRate;
 use GlpiPlugin\Finops\GrcBridge;
+use GlpiPlugin\Finops\Import\CostImporter;
+use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Install\ExchangeRateTables;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\Tests\Fake\FakeBigQuery;
 use PHPUnit\Framework\TestCase;
 use Session;
 
@@ -75,6 +78,7 @@ final class ExchangeRateTest extends TestCase
         Session::changeActiveEntities(0, true);
         $DB->delete(ExchangeRateTables::RATES, ['reference_currency' => 'XXX']);
         $DB->delete(CostTables::LINES, ['entities_id' => $this->entity]);
+        $DB->delete(CostTables::IMPORTS, ['entities_id' => $this->entity]);
         $DB->delete(CostTables::RESOURCES, ['entities_id' => $this->entity]);
         (new Appliance())->delete(['id' => $this->appliance], true);
         (new Entity())->delete(['id' => $this->entity], true);
@@ -188,6 +192,31 @@ final class ExchangeRateTest extends TestCase
         $this->assertStringContainsString('<bdi>1 XTS = 0.5 XXX</bdi>', $html);
         $this->assertStringContainsString('57.00 XXX', $html);
         $this->assertStringContainsString('40.00 XTS', $html);
+    }
+
+    /**
+     * Lignes de Google Cloud (issue #5) : crédits et taxes compris, au taux du mois de la facture, et le total
+     * suit un montant révisé.
+     */
+    public function testConvertedTotalOfGoogleCloudLines(): void
+    {
+        $total = function (array $rows): float {
+            $parsed = (new CsvCostParser())->parseString(FakeBigQuery::csv($rows));
+            (new CostImporter())->importFile($parsed, $this->entity, 'gcp.csv');
+            $converted = ExchangeRate::convertTables(CostReport::byProviderAndMonth());
+            $this->assertNotNull($converted);
+            $this->assertSame([], $converted['missing'], 'taux du mois de la facture, pas du jour');
+
+            return $converted['total'];
+        };
+        Session::changeActiveEntities(0, true);
+        $this->assertSame(ExchangeRate::SAVED, ExchangeRate::save('2026-09', 'EUR', '2'));
+        Session::changeActiveEntities($this->entity, false);
+        $rows = FakeBigQuery::month();
+        $sum = array_sum(array_map(floatval(...), array_column($rows, 'amount')));
+        $this->assertSame(round(2 * $sum, 2), $total($rows));
+        $rows[0]['amount'] = (string) ((float) $rows[0]['amount'] + 1);
+        $this->assertSame(round(2 * $sum + 2, 2), $total($rows));
     }
 
     public function testConvertedTotalOfApplications(): void

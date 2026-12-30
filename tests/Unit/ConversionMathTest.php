@@ -130,10 +130,10 @@ final class ConversionMathTest extends TestCase
 
     public function testDisplay(): void
     {
-        $this->assertSame('0.92', ConversionMath::display('0.9200000000'));
-        $this->assertSame('100', ConversionMath::display('100.0000000000'));
-        $this->assertSame('0.000057', ConversionMath::display(0.000057));
-        $this->assertSame('100', ConversionMath::display('100'));
+        $this->assertSame('0.92', ConversionMath::format('0.9200000000'));
+        $this->assertSame('100', ConversionMath::format('100.0000000000'));
+        $this->assertSame('0.000057', ConversionMath::format(0.000057));
+        $this->assertSame('100', ConversionMath::format('100'));
     }
 
     public function testCsv(): void

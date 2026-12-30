@@ -24,6 +24,7 @@ use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\ExchangeRate;
+use GlpiPlugin\Finops\GcpAccount;
 use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Import\PendingUpload;
@@ -77,7 +78,9 @@ if (isset($_POST['upload'])) {
                 if ($pending === null) {
                     $error = __('The file cannot be read.', 'finops');
                 } else {
-                    $preview = (new CostImporter())->preview($parsed, $entity) + $pending + [
+                    $importer = new CostImporter();
+                    $parsed = $importer->prepare($parsed, $entity);
+                    $preview = $importer->preview($parsed, $entity) + $pending + [
                         'errors'      => array_map(
                             static fn (array $e): array => [
                                 'line'    => $e['line'],
@@ -93,6 +96,11 @@ if (isset($_POST['upload'])) {
                         // Export Azure Cost Management, réel ou amorti si le fichier le dit (issue #4).
                         'azure'         => $parsed['format'] === CsvCostParser::FORMAT_AZURE,
                         'azure_variant' => $parsed['variant'],
+                        // Export de facturation Google Cloud, standard ou détaillé (issue #5).
+                        'gcp'             => $parsed['format'] === CsvCostParser::FORMAT_GCP ? $parsed['variant'] : '',
+                        'skipped_message' => $parsed['skipped'] > 0
+                            ? GcpAccount::skippedMessage($parsed['skipped'])
+                            : '',
                     ];
                 }
             }
@@ -116,13 +124,26 @@ if (isset($_POST['upload'])) {
         Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
         Html::redirect($pageUrl);
     }
-    $result = (new CostImporter())->import($parsed, $pending['entity'], $pending['filename'], $parsed['format']);
+    $result = (new CostImporter())->importFile($parsed, $pending['entity'], $pending['filename']);
     Session::addMessageAfterRedirect(htmlescape(sprintf(
         __('Import done: %1$d new lines, %2$d already known, %3$d rejected.', 'finops'),
         $result['created'],
         $result['known'],
         $result['rejected']
     )), false, INFO);
+    if ($result['corrected'] > 0) {
+        Session::addMessageAfterRedirect(htmlescape(sprintf(
+            _n('%d amount corrected.', '%d amounts corrected.', $result['corrected'], 'finops'),
+            $result['corrected']
+        )), false, INFO);
+    }
+    if ($result['skipped'] > 0) {
+        Session::addMessageAfterRedirect(
+            htmlescape(GcpAccount::skippedMessage($result['skipped'])),
+            false,
+            WARNING
+        );
+    }
     if ($result['frozen'] > 0) {
         // Mois clos (issue #22) : lignes non importées.
         Session::addMessageAfterRedirect(htmlescape(sprintf(
@@ -195,6 +216,11 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'azure_subscriptions' => AzureSubscription::listing(),
     'azure_url'           => Menu::url('azure'),
     'azure_config'        => AzureSubscription::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    // Lecture de l'export de facturation Google Cloud dans BigQuery (issue #5).
+    'gcp_accounts'  => GcpAccount::listing(),
+    'gcp_url'       => Menu::url('gcp'),
+    'gcp_config'    => GcpAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    'gcp_queries'   => GcpAccount::exampleQueries(),
     // Lecture des comptes OVHcloud (issue #26).
     'ovh_accounts'  => OvhAccount::listing(),
     'ovh_url'       => Menu::url('ovh'),

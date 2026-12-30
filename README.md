@@ -13,12 +13,13 @@ dans GLPI et les relie aux actifs qu'ils financent.
 
 **Tous vos fournisseurs au même endroit**
 
-- **Imports** des rapports AWS Cost and Usage (CUR), des exports Azure Cost Management, des fichiers
-  FOCUS et d'un format CSV générique : aperçu avant écriture, réimport sans doublon, journal des
+- **Imports** des rapports AWS Cost and Usage (CUR), des exports Azure Cost Management, de l'export
+  de facturation Google Cloud, des fichiers FOCUS et d'un format CSV générique : aperçu avant écriture, réimport sans doublon, journal des
   imports.
 - **Connexions directes en lecture seule** : AWS Cost Explorer (coûts quotidiens par compte et par
   service, appels payants bornés), API Azure Cost Management (détail des coûts d'un abonnement, un
-  rapport par mois terminé, principal de service en lecture seule), OVHcloud (factures et consommation Public Cloud),
+  rapport par mois terminé, principal de service en lecture seule), Google Cloud
+  (export de facturation lu dans BigQuery, volume estimé puis borné), OVHcloud (factures et consommation Public Cloud),
   Scaleway (consommation mensuelle par projet et catégorie de produit),
   IA générative (coûts OpenAI et Anthropic par projet, modèle et clé d'API) et Sangfor SCP
   (machines virtuelles chiffrées selon votre grille de prix).

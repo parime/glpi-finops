@@ -261,7 +261,7 @@ final class ExchangeRate
             'id'       => (int) $row['id'],
             'month'    => (string) $row['usage_month'],
             'currency' => (string) $row['currency'],
-            'rate'     => ConversionMath::display((string) $row['rate']),
+            'rate'     => ConversionMath::format((string) $row['rate']),
             'user'     => getUserName((int) $row['users_id']),
             'date'     => (string) $row['date_mod'],
             'closed'   => isset($closed[$row['usage_month']]),

@@ -211,13 +211,14 @@
                </table>
             </div>
             <p class="small text-muted mt-3 mb-0">
-               <i class="ti ti-map me-1"></i>{{ __('Google Cloud, Proxmox, Hyper-V and VMware are planned: see the roadmap issues of the project.', 'finops') }}
+               <i class="ti ti-map me-1"></i>{{ __('Proxmox, Hyper-V and VMware are planned: see the roadmap issues of the project.', 'finops') }}
             </p>
          </div>
       </div>
       {% include '@finops/_ai_accounts.html.twig' %}
       {% include '@finops/_aws_accounts.html.twig' %}
       {% include '@finops/_azure_subscriptions.html.twig' %}
+      {% include '@finops/_gcp_accounts.html.twig' %}
       {% include '@finops/_m365_tenants.html.twig' %}
       {% include '@finops/_ovh_accounts.html.twig' %}
       {% include '@finops/_scaleway_accounts.html.twig' %}
