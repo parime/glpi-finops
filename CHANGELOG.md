@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [0.19.0] - 2026-12-30
 
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
+
 ### Added
 
 - **Vues de coûts enregistrées** (issue #169), dans **Gestion > FinOps > Coûts > Vues enregistrées** :

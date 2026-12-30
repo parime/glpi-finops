@@ -85,11 +85,14 @@ final class ClosedMonth
     {
         global $DB;
 
+        $open = array_values(array_filter(
+            array_unique($entities),
+            static fn (int $entity): bool => !self::isClosed($entity, $month)
+        ));
+        // Étiquettes virtuelles (issue #168) : règles du moment gardées avec le mois, avant de le clore.
+        VirtualTagResolver::freeze($open, $month, $now);
         $closed = 0;
-        foreach (array_unique($entities) as $entity) {
-            if (self::isClosed($entity, $month)) {
-                continue;
-            }
+        foreach ($open as $entity) {
             $DB->insert(AccountingExportTables::CLOSED_MONTHS, [
                 'entities_id'                        => $entity,
                 'usage_month'                        => $month,
@@ -119,6 +122,7 @@ final class ClosedMonth
         $where = ['entities_id' => array_values(array_unique($entities)), 'usage_month' => $month];
         $count = countElementsInTable(AccountingExportTables::CLOSED_MONTHS, $where);
         $DB->delete(AccountingExportTables::CLOSED_MONTHS, $where);
+        VirtualTagResolver::release($where['entities_id'], $month);
 
         return $count;
     }

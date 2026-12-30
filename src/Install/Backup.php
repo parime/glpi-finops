@@ -95,6 +95,8 @@ final class Backup
         UnitCostTables::METRICS,
         UnitCostTables::VALUES,
         UnitCostTables::ALERTS,
+        VirtualTagTables::TAGS,
+        VirtualTagTables::FROZEN,
     ];
 
 

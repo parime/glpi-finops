@@ -135,6 +135,7 @@ final class CostImporter
                     'account'                      => $row['account'],
                     'service'                      => $row['service'],
                     'resource'                     => $row['resource'],
+                    'region'                       => $row['region'] ?? '',
                     'cost'                         => $row['cost'],
                     'currency'                     => $row['currency'],
                     'tags'                         => $row['tags'],
@@ -191,6 +192,7 @@ final class CostImporter
                 'account'       => $row['account'],
                 'service'       => $row['service'],
                 'tags'          => $row['tags'],
+                'region'        => $row['region'] ?? '',
                 'first_seen'    => $first,
                 'last_seen'     => $last,
                 'date_creation' => $now,
@@ -206,7 +208,7 @@ final class CostImporter
             // Étiquettes de la ligne la plus récente (issue #19) : une étiquette corrigée chez le
             // fournisseur apparaît au prochain import.
             $update += ['last_seen' => $last, 'account' => $row['account'], 'service' => $row['service'],
-                'tags' => $row['tags']];
+                'tags' => $row['tags'], 'region' => $row['region'] ?? ''];
         }
         $DB->update(CostTables::RESOURCES, $update, ['id' => (int) $existing['id']]);
     }

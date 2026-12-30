@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 09:35+0000\n"
+"POT-Creation-Date: 2026-12-30 09:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -36,32 +36,32 @@ msgstr ""
 msgid "Month %s is not closed in your entities."
 msgstr ""
 
-#: front/allocation.php:44 front/budget.php:42 front/import.php:46
-#: front/unitcost.php:58 src/CostView.php:190
+#: front/allocation.php:45 front/budget.php:42 front/import.php:46
+#: front/unitcost.php:58 src/CostView.php:190 src/VirtualTag.php:225
 msgid "Choose an entity you have access to."
 msgstr ""
 
-#: front/allocation.php:51 front/allocation.php:63
+#: front/allocation.php:52 front/allocation.php:64
 msgid "Chargeback rule saved."
 msgstr ""
 
-#: front/allocation.php:70
+#: front/allocation.php:71
 msgid "Chargeback rule deleted."
 msgstr ""
 
-#: front/allocation.php:106
+#: front/allocation.php:107
 msgid "Chargeback"
 msgstr ""
 
-#: front/allocation.php:106
+#: front/allocation.php:107
 msgid "Report"
 msgstr ""
 
-#: front/allocation.php:106
+#: front/allocation.php:107
 msgid "Showback"
 msgstr ""
 
-#: front/allocation.php:107 src/NotificationTargetCostBudget.php:118
+#: front/allocation.php:108 src/NotificationTargetCostBudget.php:118
 #: templates/budgets.html.twig templates/costviews.html.twig
 #: templates/ticket_budget.html.twig
 #: templates/timecredit_contract_tab.html.twig
@@ -69,30 +69,30 @@ msgstr ""
 msgid "Period"
 msgstr ""
 
-#: front/allocation.php:108 templates/allocation.html.twig
+#: front/allocation.php:109 templates/allocation.html.twig
 msgid "Allocated by"
 msgstr ""
 
-#: front/allocation.php:114
+#: front/allocation.php:115
 msgid "Included"
 msgstr ""
 
-#: front/allocation.php:114 templates/_support_nav.html.twig
+#: front/allocation.php:115 templates/_support_nav.html.twig
 #: templates/overview.html.twig templates/supportcost.html.twig
 msgid "Support costs"
 msgstr ""
 
-#: front/allocation.php:117 src/ChargebackRule.php:44
+#: front/allocation.php:118 src/ChargebackRule.php:44
 msgid "Chargeback rule"
 msgid_plural "Chargeback rules"
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/allocation.php:118 templates/allocation.html.twig
+#: front/allocation.php:119 templates/allocation.html.twig
 msgid "Shared costs"
 msgstr ""
 
-#: front/allocation.php:120 templates/allocation.html.twig
+#: front/allocation.php:121 templates/allocation.html.twig
 msgid "Allocation key"
 msgstr ""
 
@@ -237,7 +237,7 @@ msgstr ""
 msgid "No valid cost line in the file."
 msgstr ""
 
-#: front/import.php:74 src/Import/CostImporter.php:269
+#: front/import.php:74 src/Import/CostImporter.php:271
 msgid "The file cannot be read."
 msgstr ""
 
@@ -469,6 +469,14 @@ msgstr ""
 msgid "%1$d metrics checked, %2$d new alerts"
 msgstr ""
 
+#: front/virtualtag.php:48
+msgid "Virtual tag deleted."
+msgstr ""
+
+#: front/virtualtag.php:63
+msgid "Virtual tag saved."
+msgstr ""
+
 #: hook.php:40
 #, php-format
 msgid "The backup before the update failed, so the update was not run: %s"
@@ -510,16 +518,16 @@ msgstr ""
 msgid "Time spent statement reopened"
 msgstr ""
 
-#: src/AccountingExport.php:282 src/SupportStatement.php:580
+#: src/AccountingExport.php:285 src/SupportStatement.php:580
 #: templates/_accounting_export.html.twig
 msgid "Entity"
 msgstr ""
 
-#: src/AccountingExport.php:282
+#: src/AccountingExport.php:285
 msgid "Entity ID"
 msgstr ""
 
-#: src/AccountingExport.php:282 src/CostView.php:140
+#: src/AccountingExport.php:285 src/CostView.php:140
 #: src/NotificationTargetBusinessMetric.php:87 src/SupportCost.php:550
 #: templates/_accounting_export.html.twig templates/_unitcost_table.html.twig
 #: templates/forecast.html.twig templates/overview.html.twig
@@ -528,18 +536,18 @@ msgstr ""
 msgid "Month"
 msgstr ""
 
-#: src/AccountingExport.php:283 src/SupportStatement.php:583
+#: src/AccountingExport.php:286 src/SupportStatement.php:583
 #: templates/supporttime.html.twig
 msgid "Amount"
 msgstr ""
 
-#: src/AccountingExport.php:283 src/ChargebackRule.php:76
+#: src/AccountingExport.php:286 src/ChargebackRule.php:76
 #: src/ChargebackRule.php:111 src/CostBudget.php:94
 #: src/SupportStatement.php:583
 msgid "Cost center"
 msgstr ""
 
-#: src/AccountingExport.php:283 src/Allocation.php:243 src/Allocation.php:255
+#: src/AccountingExport.php:286 src/Allocation.php:250 src/Allocation.php:262
 #: src/CostViewReport.php:151 src/NotificationTargetBusinessMetric.php:91
 #: src/NotificationTargetCostAnomaly.php:81
 #: src/NotificationTargetCostBudget.php:122
@@ -551,59 +559,60 @@ msgstr ""
 msgid "Currency"
 msgstr ""
 
-#: src/AccountingExport.php:284
+#: src/AccountingExport.php:287
 msgid "Number of cost lines"
 msgstr ""
 
-#: src/AccountingExport.php:344
+#: src/AccountingExport.php:347
 msgid "Semicolon (;)"
 msgstr ""
 
-#: src/AccountingExport.php:345
+#: src/AccountingExport.php:348
 msgid "Comma (,)"
 msgstr ""
 
-#: src/AccountingExport.php:346
+#: src/AccountingExport.php:349
 msgid "Tab"
 msgstr ""
 
-#: src/AccountingExport.php:347
+#: src/AccountingExport.php:350
 msgid "Vertical bar (|)"
 msgstr ""
 
-#: src/AccountingExport.php:350
+#: src/AccountingExport.php:353
 msgid "Comma (1234,56)"
 msgstr ""
 
-#: src/AccountingExport.php:351
+#: src/AccountingExport.php:354
 msgid "Point (1234.56)"
 msgstr ""
 
-#: src/AccountingExport.php:354
+#: src/AccountingExport.php:357
 msgid "UTF-8 with byte order mark (Excel)"
 msgstr ""
 
-#: src/Allocation.php:237 templates/allocation.html.twig
+#: src/Allocation.php:244 templates/allocation.html.twig
+#: templates/virtualtags.html.twig
 msgid "Unallocated"
 msgstr ""
 
-#: src/Allocation.php:242 templates/allocation.html.twig
+#: src/Allocation.php:249 templates/allocation.html.twig
 msgid "Direct costs"
 msgstr ""
 
-#: src/Allocation.php:242 src/Allocation.php:254 templates/allocation.html.twig
+#: src/Allocation.php:249 src/Allocation.php:261 templates/allocation.html.twig
 msgid "Recipient"
 msgstr ""
 
-#: src/Allocation.php:242 templates/allocation.html.twig
+#: src/Allocation.php:249 templates/allocation.html.twig
 msgid "Share of the shared costs"
 msgstr ""
 
-#: src/Allocation.php:243 src/Allocation.php:255 templates/allocation.html.twig
+#: src/Allocation.php:250 src/Allocation.php:262 templates/allocation.html.twig
 msgid "Share (%)"
 msgstr ""
 
-#: src/Allocation.php:243 src/Allocation.php:263 src/Allocation.php:264
+#: src/Allocation.php:250 src/Allocation.php:270 src/Allocation.php:271
 #: src/NotificationTargetCostView.php:159 src/SupportCost.php:551
 #: src/SupportStatement.php:576 src/TimeCredit.php:574
 #: templates/allocation.html.twig templates/costviews.html.twig
@@ -612,12 +621,12 @@ msgstr ""
 msgid "Total"
 msgstr ""
 
-#: src/Allocation.php:254 src/CostViewReport.php:151 src/DashboardCards.php:305
+#: src/Allocation.php:261 src/CostViewReport.php:151 src/DashboardCards.php:305
 #: src/NotificationTargetBusinessMetric.php:89
 #: src/NotificationTargetCostView.php:163 templates/_unitcost_table.html.twig
 #: templates/allocation.html.twig templates/costviews.html.twig
 #: templates/forecast.html.twig templates/import.html.twig
-#: templates/unitcosts.html.twig
+#: templates/unitcosts.html.twig templates/virtualtags.html.twig
 msgid "Cost"
 msgstr ""
 
@@ -1011,22 +1020,23 @@ msgstr ""
 msgid "Tag (application, team...)"
 msgstr ""
 
-#: src/ChargebackRule.php:78 src/ChargebackRule.php:110
+#: src/ChargebackRule.php:78 src/ChargebackRule.php:110 src/VirtualTag.php:102
 msgid "Provider service"
 msgstr ""
 
 #: src/ChargebackRule.php:79 src/ChargebackRule.php:108 src/CostBudget.php:92
 #: src/CostView.php:135 src/NotificationTargetCostAnomaly.php:75
-#: templates/costviews.html.twig templates/import.html.twig
-#: templates/recommendations.html.twig templates/resource_tab.html.twig
-#: templates/resources.html.twig templates/ticket_recommendation.html.twig
+#: src/VirtualTag.php:100 templates/costviews.html.twig
+#: templates/import.html.twig templates/recommendations.html.twig
+#: templates/resource_tab.html.twig templates/resources.html.twig
+#: templates/ticket_recommendation.html.twig
 #: templates/ticket_underused.html.twig
 #: templates/underused_ticket_tab.html.twig
 msgid "Provider"
 msgstr ""
 
 #: src/ChargebackRule.php:80 src/ChargebackRule.php:109 src/CostBudget.php:93
-#: src/CostView.php:137 templates/costviews.html.twig
+#: src/CostView.php:137 src/VirtualTag.php:101 templates/costviews.html.twig
 #: templates/import.html.twig templates/resources.html.twig
 #: templates/ticket_recommendation.html.twig
 #: templates/ticket_underused.html.twig
@@ -1401,7 +1411,7 @@ msgstr ""
 msgid "Not sent: no email address, or notification turned off"
 msgstr ""
 
-#: src/DashboardCards.php:64 src/Menu.php:68
+#: src/DashboardCards.php:64 src/Menu.php:70
 msgid "FinOps"
 msgstr ""
 
@@ -1582,56 +1592,56 @@ msgid ""
 "Disabled accounts not counted: this tenant has too many of them for one read."
 msgstr ""
 
-#: src/Import/CostImporter.php:248
+#: src/Import/CostImporter.php:250
 msgid "The file is larger than the size allowed in the settings."
 msgstr ""
 
-#: src/Import/CostImporter.php:251
+#: src/Import/CostImporter.php:253
 msgid "The file is empty."
 msgstr ""
 
-#: src/Import/CostImporter.php:252
+#: src/Import/CostImporter.php:254
 msgid "The file is not a text file."
 msgstr ""
 
-#: src/Import/CostImporter.php:253
+#: src/Import/CostImporter.php:255
 msgid "The file contains program code and was refused."
 msgstr ""
 
-#: src/Import/CostImporter.php:255
+#: src/Import/CostImporter.php:257
 #, php-format
 msgid "Required columns missing: %s."
 msgstr ""
 
-#: src/Import/CostImporter.php:258
+#: src/Import/CostImporter.php:260
 msgid "The file has too many columns."
 msgstr ""
 
-#: src/Import/CostImporter.php:259
+#: src/Import/CostImporter.php:261
 msgid "The file has too many lines."
 msgstr ""
 
-#: src/Import/CostImporter.php:260
+#: src/Import/CostImporter.php:262
 msgid "Invalid date (expected YYYY-MM-DD or DD/MM/YYYY)."
 msgstr ""
 
-#: src/Import/CostImporter.php:261
+#: src/Import/CostImporter.php:263
 msgid "Missing or invalid provider."
 msgstr ""
 
-#: src/Import/CostImporter.php:262
+#: src/Import/CostImporter.php:264
 msgid "Invalid cost (expected a number)."
 msgstr ""
 
-#: src/Import/CostImporter.php:263
+#: src/Import/CostImporter.php:265
 msgid "Invalid currency (expected a three-letter code)."
 msgstr ""
 
-#: src/Import/CostImporter.php:264
+#: src/Import/CostImporter.php:266
 msgid "Too many cells on the line."
 msgstr ""
 
-#: src/Import/CostImporter.php:266
+#: src/Import/CostImporter.php:268
 msgid ""
 "Ambiguous date: the file does not show whether the day or the month comes "
 "first."
@@ -1745,23 +1755,23 @@ msgstr[1] ""
 msgid "Reads the Microsoft 365 licenses of the tenants marked for it"
 msgstr ""
 
-#: src/Menu.php:135 templates/forecast.html.twig
+#: src/Menu.php:137 templates/forecast.html.twig
 msgid "Costs"
 msgstr ""
 
-#: src/Menu.php:151
+#: src/Menu.php:153
 msgid "Anomalies"
 msgstr ""
 
-#: src/Menu.php:157 src/SetupWizard.php:148
+#: src/Menu.php:159 src/SetupWizard.php:148
 msgid "Allocation"
 msgstr ""
 
-#: src/Menu.php:163
+#: src/Menu.php:165
 msgid "Optimization"
 msgstr ""
 
-#: src/Menu.php:170
+#: src/Menu.php:172
 msgid "Import"
 msgstr ""
 
@@ -2784,6 +2794,130 @@ msgstr ""
 
 #: src/UnderusedTicket.php:268
 msgid "FinOps optimization"
+msgstr ""
+
+#: src/VirtualTag.php:50
+msgid "Virtual tag"
+msgid_plural "Virtual tags"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/VirtualTag.php:103 templates/ticket_recommendation.html.twig
+msgid "Region"
+msgstr ""
+
+#: src/VirtualTag.php:104
+msgid "Resource name or ID"
+msgstr ""
+
+#: src/VirtualTag.php:105
+msgid "Provider tag"
+msgstr ""
+
+#: src/VirtualTag.php:106
+msgid "Name of the linked asset"
+msgstr ""
+
+#: src/VirtualTag.php:107
+msgid "Group of the linked asset"
+msgstr ""
+
+#: src/VirtualTag.php:108
+msgid "Location of the linked asset"
+msgstr ""
+
+#: src/VirtualTag.php:118
+msgid "is one of"
+msgstr ""
+
+#: src/VirtualTag.php:119
+msgid "contains"
+msgstr ""
+
+#: src/VirtualTag.php:120
+msgid "starts with"
+msgstr ""
+
+#: src/VirtualTag.php:121
+msgid "ends with"
+msgstr ""
+
+#: src/VirtualTag.php:122
+msgid "is empty"
+msgstr ""
+
+#: src/VirtualTag.php:123
+msgid "is filled in"
+msgstr ""
+
+#: src/VirtualTag.php:133
+msgid "this value"
+msgstr ""
+
+#: src/VirtualTag.php:134
+msgid "the value of the provider tag"
+msgstr ""
+
+#: src/VirtualTag.php:144
+msgid "Leave the cost unallocated"
+msgstr ""
+
+#: src/VirtualTag.php:145
+msgid "Keep the provider tag of the same name"
+msgstr ""
+
+#: src/VirtualTag.php:146
+msgid "Use a default value"
+msgstr ""
+
+#: src/VirtualTag.php:154
+#, php-format
+msgid "A virtual tag has %d rules at most."
+msgstr ""
+
+#: src/VirtualTag.php:158
+#, php-format
+msgid "Rule %1$d: a condition has %2$d values at most."
+msgstr ""
+
+#: src/VirtualTag.php:163
+#, php-format
+msgid "Rule %d: choose at least one condition."
+msgstr ""
+
+#: src/VirtualTag.php:167
+#, php-format
+msgid "Rule %d: give the name of the provider tag."
+msgstr ""
+
+#: src/VirtualTag.php:170
+#, php-format
+msgid "Rule %d: give the value to compare."
+msgstr ""
+
+#: src/VirtualTag.php:171
+#, php-format
+msgid "Rule %d: give the value to assign."
+msgstr ""
+
+#: src/VirtualTag.php:172
+msgid "Add at least one rule."
+msgstr ""
+
+#: src/VirtualTag.php:224
+msgid "You need access to the child entities to apply a virtual tag to them."
+msgstr ""
+
+#: src/VirtualTag.php:229
+msgid "Give the tag a name, without the = sign (for example team)."
+msgstr ""
+
+#: src/VirtualTag.php:237
+msgid "This entity already has a virtual tag with this name."
+msgstr ""
+
+#: src/VirtualTag.php:258
+msgid "Give the default value."
 msgstr ""
 
 #: templates/_accounting_export.html.twig
@@ -3917,6 +4051,7 @@ msgstr ""
 
 #: templates/_timecredit.html.twig templates/_unitcost_table.html.twig
 #: templates/allocation.html.twig templates/budgets.html.twig
+#: templates/virtualtags.html.twig
 msgid "Inactive"
 msgstr ""
 
@@ -4026,6 +4161,7 @@ msgid "Chargeback statement"
 msgstr ""
 
 #: templates/allocation.html.twig templates/supportcost.html.twig
+#: templates/virtualtags.html.twig
 #, php-format
 msgid "Costs in %s"
 msgstr ""
@@ -4169,7 +4305,12 @@ msgid ""
 msgstr ""
 
 #: templates/allocation.html.twig templates/supportcost.html.twig
+#: templates/virtualtags.html.twig
 msgid "To (month)"
+msgstr ""
+
+#: templates/allocation.html.twig templates/virtualtags.html.twig
+msgid "Virtual tags"
 msgstr ""
 
 #: templates/allocation.html.twig
@@ -5736,7 +5877,7 @@ msgid ""
 "Amounts in different currencies are never added up: one table per currency."
 msgstr ""
 
-#: templates/overview.html.twig
+#: templates/overview.html.twig templates/virtualtags.html.twig
 msgid "Cost lines"
 msgstr ""
 
@@ -5908,6 +6049,11 @@ msgstr ""
 
 #: templates/resource_tab.html.twig templates/resources.html.twig
 msgid "Total cost"
+msgstr ""
+
+#: templates/resources.html.twig
+#, php-format
+msgid "%1$s more completed by virtual tags (%2$s in total)"
 msgstr ""
 
 #: templates/resources.html.twig
@@ -6538,10 +6684,6 @@ msgid "Open the recommendations"
 msgstr ""
 
 #: templates/ticket_recommendation.html.twig
-msgid "Region"
-msgstr ""
-
-#: templates/ticket_recommendation.html.twig
 msgid ""
 "Ticket proposed by the FinOps plugin and created by the requester. The "
 "plugin changes nothing at the provider: make the change, then write the "
@@ -6847,4 +6989,212 @@ msgstr ""
 msgid ""
 "Your session does not see all the entities of this metric: its costs, values "
 "and unit costs are not shown. Switch to an entity that includes them."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid ""
+"Also for the costs of the child entities. A child entity can have its own "
+"virtual tag with the same name: it wins there."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Assigned value, or name of the provider tag"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Back to the allocation"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Choose a field"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Closed months, not changed"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Comparison"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Default value"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid ""
+"Delete this virtual tag? The imported costs and the closed months do not "
+"change."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Edit the virtual tag"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Effect on the costs"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Field to read"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid ""
+"Fill in or tidy up the tags of the costs with your own rules, when the tags "
+"of the provider are missing or written in several ways (prod, PRD, "
+"Production)."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+#, php-format
+msgid ""
+"For example team or environment. With the name of a provider tag, it "
+"replaces that tag in the plugin. The name %s sets the cost center."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+#, php-format
+msgid "More empty rules appear after a preview or a save, up to %d rules."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid ""
+"Name the tag, write the rules in order, check their effect with Preview, "
+"then save. The first rule that fits wins. Nothing changes at the provider or "
+"in the imported costs, and closed months keep their figures."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "New rule"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "New virtual tag"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "No cost imported for these months in the entities of this tag."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "No other condition"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid ""
+"No virtual tag yet. Example: the tag \"environment\" is \"Production\" when "
+"the provider tag env is prod, PRD or production."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Only with \"Use a default value\"."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Order"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Origin of the assigned value"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Other conditions, all required"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Preview from (month)"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Preview, without saving"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Production"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Provider tag kept"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Rule"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+#, php-format
+msgid "Rule %d"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Rules"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Rules, in order"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Set by the virtual tag of the same name in a child entity"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Show the costs allocated by this tag"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Tag name"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Tag name, only for a provider tag"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid ""
+"The first rule that fits gives the value. Separate several values with "
+"semicolons. Upper case and accents do not matter. To delete a rule, empty "
+"its field and its assigned value."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "The rules only read the costs imported in this entity."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "This virtual tag is inactive: this is what it would do once active."
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Total, equal to the imported costs"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Value"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Values to compare"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "When no rule fits"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "and"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "no rule fits"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "prod; PRD; production"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "then assign"
 msgstr ""

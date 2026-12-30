@@ -66,6 +66,7 @@ final class CsvCostParser
         'cost'     => ['cost', 'amount', 'total', 'cost_amount', 'unblended_cost'],
         'currency' => ['currency', 'currency_code', 'billing_currency'],
         'tags'     => ['tags', 'labels'],
+        'region'   => ['region', 'region_id', 'region_code'],
     ];
     public const REQUIRED = ['date', 'provider', 'cost'];
 
@@ -267,6 +268,8 @@ final class CsvCostParser
             $base = hash('sha256', implode("\x1F", $result));
             $occurrences[$base] = ($occurrences[$base] ?? 0) + 1;
             $result['source_key'] = hash('sha256', $base . '#' . $occurrences[$base]);
+            // Région (issue #168) : hors de la clé, pour qu'un fichier déjà importé reste reconnu.
+            $result['region'] = $this->region($cells, $map, $format);
             $result['line'] = (string) $line;
             $rows[] = $result;
         }
@@ -438,6 +441,25 @@ final class CsvCostParser
                 default => $raw('tags'),
             }),
         ];
+    }
+
+    /**
+     * Région de la ligne (issue #168), vide quand le fichier ne la donne pas.
+     *
+     * @param list<string|null> $cells
+     * @param array<string, list<int>> $map
+     */
+    private function region(array $cells, array $map, string $format): string
+    {
+        foreach ($map['region'] ?? [] as $position) {
+            $value = (string) ($cells[$position] ?? '');
+            $value = self::clean($format === self::FORMAT_FOCUS ? FocusFormat::value($value) : $value);
+            if ($value !== '') {
+                return $value;
+            }
+        }
+
+        return '';
     }
 
     /**

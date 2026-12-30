@@ -4247,6 +4247,256 @@ msgstr "Udostępniony grupie"
 msgid "You are the first recipient. Add or remove people once the view is saved."
 msgstr "Jesteś pierwszym odbiorcą. Dodaj lub usuń osoby po zapisaniu widoku."
 
+msgid "Virtual tag deleted."
+msgstr "Etykieta wirtualna usunięta."
+
+msgid "Virtual tag saved."
+msgstr "Etykieta wirtualna zapisana."
+
+msgid "Virtual tag"
+msgid_plural "Virtual tags"
+msgstr[0] "Etykieta wirtualna"
+msgstr[1] "Etykiety wirtualne"
+msgstr[2] "Etykiet wirtualnych"
+
+msgid "Resource name or ID"
+msgstr "Nazwa lub identyfikator zasobu"
+
+msgid "Provider tag"
+msgstr "Etykieta dostawcy"
+
+msgid "Name of the linked asset"
+msgstr "Nazwa powiązanego elementu"
+
+msgid "Group of the linked asset"
+msgstr "Grupa powiązanego elementu"
+
+msgid "Location of the linked asset"
+msgstr "Lokalizacja powiązanego elementu"
+
+msgid "is one of"
+msgstr "jest jednym z"
+
+msgid "contains"
+msgstr "zawiera"
+
+msgid "starts with"
+msgstr "zaczyna się od"
+
+msgid "ends with"
+msgstr "kończy się na"
+
+msgid "is empty"
+msgstr "jest puste"
+
+msgid "is filled in"
+msgstr "jest wypełnione"
+
+msgid "this value"
+msgstr "tę wartość"
+
+msgid "the value of the provider tag"
+msgstr "wartość etykiety dostawcy"
+
+msgid "Leave the cost unallocated"
+msgstr "Pozostaw koszt nieprzypisany"
+
+msgid "Keep the provider tag of the same name"
+msgstr "Zachowaj etykietę dostawcy o tej samej nazwie"
+
+msgid "Use a default value"
+msgstr "Użyj wartości domyślnej"
+
+#, php-format
+msgid "A virtual tag has %d rules at most."
+msgstr "Etykieta wirtualna może mieć najwyżej %d reguł."
+
+#, php-format
+msgid "Rule %1$d: a condition has %2$d values at most."
+msgstr "Reguła %1$d: warunek może mieć najwyżej %2$d wartości."
+
+#, php-format
+msgid "Rule %d: choose at least one condition."
+msgstr "Reguła %d: wybierz co najmniej jeden warunek."
+
+#, php-format
+msgid "Rule %d: give the name of the provider tag."
+msgstr "Reguła %d: podaj nazwę etykiety dostawcy."
+
+#, php-format
+msgid "Rule %d: give the value to compare."
+msgstr "Reguła %d: podaj wartość do porównania."
+
+#, php-format
+msgid "Rule %d: give the value to assign."
+msgstr "Reguła %d: podaj wartość do przypisania."
+
+msgid "Add at least one rule."
+msgstr "Dodaj co najmniej jedną regułę."
+
+msgid "You need access to the child entities to apply a virtual tag to them."
+msgstr "Aby zastosować etykietę wirtualną do jednostek podrzędnych, musisz mieć do nich dostęp."
+
+msgid "Give the tag a name, without the = sign (for example team)."
+msgstr "Podaj nazwę etykiety bez znaku = (na przykład zespół)."
+
+msgid "This entity already has a virtual tag with this name."
+msgstr "Ta jednostka ma już etykietę wirtualną o tej nazwie."
+
+msgid "Give the default value."
+msgstr "Podaj wartość domyślną."
+
+msgid "Virtual tags"
+msgstr "Etykiety wirtualne"
+
+#, php-format
+msgid "%1$s more completed by virtual tags (%2$s in total)"
+msgstr "Kolejne uzupełnione etykietami wirtualnymi: %1$s (łącznie %2$s)"
+
+msgid "Also for the costs of the child entities. A child entity can have its own virtual tag with the same name: it wins there."
+msgstr "Także dla kosztów jednostek podrzędnych. Jednostka podrzędna może mieć własną etykietę wirtualną o tej samej nazwie: u niej ma ona pierwszeństwo."
+
+msgid "Assigned value, or name of the provider tag"
+msgstr "Przypisana wartość lub nazwa etykiety dostawcy"
+
+msgid "Back to the allocation"
+msgstr "Powrót do podziału kosztów"
+
+msgid "Choose a field"
+msgstr "Wybierz pole"
+
+msgid "Closed months, not changed"
+msgstr "Zamknięte miesiące, bez zmian"
+
+msgid "Comparison"
+msgstr "Porównanie"
+
+msgid "Default value"
+msgstr "Wartość domyślna"
+
+msgid "Delete this virtual tag? The imported costs and the closed months do not change."
+msgstr "Usunąć tę etykietę wirtualną? Zaimportowane koszty i zamknięte miesiące się nie zmienią."
+
+msgid "Edit the virtual tag"
+msgstr "Edytuj etykietę wirtualną"
+
+msgid "Effect on the costs"
+msgstr "Wpływ na koszty"
+
+msgid "Field to read"
+msgstr "Pole do odczytu"
+
+msgid "Fill in or tidy up the tags of the costs with your own rules, when the tags of the provider are missing or written in several ways (prod, PRD, Production)."
+msgstr "Uzupełnij lub uporządkuj etykiety kosztów własnymi regułami, gdy etykiet dostawcy brakuje lub są zapisane na kilka sposobów (prod, PRD, Production)."
+
+#, php-format
+msgid "For example team or environment. With the name of a provider tag, it replaces that tag in the plugin. The name %s sets the cost center."
+msgstr "Na przykład zespół lub środowisko. Z nazwą etykiety dostawcy zastępuje ją we wtyczce. Nazwa %s ustala centrum kosztów."
+
+#, php-format
+msgid "More empty rules appear after a preview or a save, up to %d rules."
+msgstr "Kolejne puste reguły pojawiają się po podglądzie lub zapisie, do %d reguł."
+
+msgid "Name the tag, write the rules in order, check their effect with Preview, then save. The first rule that fits wins. Nothing changes at the provider or in the imported costs, and closed months keep their figures."
+msgstr "Nazwij etykietę, zapisz reguły po kolei, sprawdź ich działanie w podglądzie, a potem zapisz. Obowiązuje pierwsza pasująca reguła. Nic się nie zmienia u dostawcy ani w zaimportowanych kosztach, a zamknięte miesiące zachowują swoje kwoty."
+
+msgid "New rule"
+msgstr "Nowa reguła"
+
+msgid "New virtual tag"
+msgstr "Nowa etykieta wirtualna"
+
+msgid "No cost imported for these months in the entities of this tag."
+msgstr "Brak zaimportowanych kosztów za te miesiące w jednostkach tej etykiety."
+
+msgid "No other condition"
+msgstr "Bez innego warunku"
+
+msgid "No virtual tag yet. Example: the tag \"environment\" is \"Production\" when the provider tag env is prod, PRD or production."
+msgstr "Nie ma jeszcze etykiet wirtualnych. Przykład: etykieta „środowisko” ma wartość „Production”, gdy etykieta env dostawcy to prod, PRD lub production."
+
+msgid "Only with \"Use a default value\"."
+msgstr "Tylko z opcją „Użyj wartości domyślnej”."
+
+msgid "Order"
+msgstr "Kolejność"
+
+msgid "Origin of the assigned value"
+msgstr "Pochodzenie przypisanej wartości"
+
+msgid "Other conditions, all required"
+msgstr "Inne warunki, wszystkie wymagane"
+
+msgid "Preview from (month)"
+msgstr "Podgląd od (miesiąc)"
+
+msgid "Preview, without saving"
+msgstr "Podgląd, bez zapisywania"
+
+msgid "Production"
+msgstr "Production"
+
+msgid "Provider tag kept"
+msgstr "Zachowana etykieta dostawcy"
+
+msgid "Rule"
+msgstr "Reguła"
+
+#, php-format
+msgid "Rule %d"
+msgstr "Reguła %d"
+
+msgid "Rules"
+msgstr "Reguły"
+
+msgid "Rules, in order"
+msgstr "Reguły, po kolei"
+
+msgid "Set by the virtual tag of the same name in a child entity"
+msgstr "Ustalone przez etykietę wirtualną o tej samej nazwie w jednostce podrzędnej"
+
+msgid "Show the costs allocated by this tag"
+msgstr "Pokaż koszty podzielone według tej etykiety"
+
+msgid "Tag name"
+msgstr "Nazwa etykiety"
+
+msgid "Tag name, only for a provider tag"
+msgstr "Nazwa etykiety, tylko dla etykiety dostawcy"
+
+msgid "The first rule that fits gives the value. Separate several values with semicolons. Upper case and accents do not matter. To delete a rule, empty its field and its assigned value."
+msgstr "Wartość podaje pierwsza pasująca reguła. Kilka wartości rozdziel średnikami. Wielkość liter i znaki diakrytyczne nie mają znaczenia. Aby usunąć regułę, opróżnij jej pole i przypisaną wartość."
+
+msgid "The rules only read the costs imported in this entity."
+msgstr "Reguły odczytują tylko koszty zaimportowane w tej jednostce."
+
+msgid "This virtual tag is inactive: this is what it would do once active."
+msgstr "Ta etykieta wirtualna jest nieaktywna: tak działałaby po włączeniu."
+
+msgid "Total, equal to the imported costs"
+msgstr "Suma, równa zaimportowanym kosztom"
+
+msgid "Value"
+msgstr "Wartość"
+
+msgid "Values to compare"
+msgstr "Wartości do porównania"
+
+msgid "When no rule fits"
+msgstr "Gdy żadna reguła nie pasuje"
+
+msgid "and"
+msgstr "i"
+
+msgid "no rule fits"
+msgstr "żadna reguła nie pasuje"
+
+msgid "prod; PRD; production"
+msgstr "prod; PRD; production"
+
+msgid "then assign"
+msgstr "wtedy przypisz"
+
 msgid "Microsoft 365 tenant saved."
 msgstr "Dzierżawa Microsoft 365 zapisana."
 
@@ -4481,6 +4731,9 @@ msgstr "Z umowy: jej bieżące pozycje kosztów, przeliczone na jeden miesiąc i
 msgid "Give the price"
 msgstr "Podaj cenę"
 
+msgid "Licenses available"
+msgstr "Dostępne"
+
 msgid "Licenses bought"
 msgstr "Kupione licencje"
 
@@ -4553,6 +4806,9 @@ msgstr "Ta cena jest podana"
 msgid "Where the price comes from"
 msgstr "Skąd pochodzi cena"
 
+msgid "including %d more than bought"
+msgstr "w tym %d ponad kupione"
+
 msgid "Microsoft 365 licenses"
 msgstr "Licencje Microsoft 365"
 
@@ -4561,9 +4817,3 @@ msgstr "Opłacone i nieużywane licencje Microsoft 365, szacowana miesięczna os
 
 msgid "Microsoft 365 licenses: find those paid for and not used."
 msgstr "Licencje Microsoft 365: znajdź opłacone i nieużywane."
-
-msgid "Licenses available"
-msgstr "Dostępne"
-
-msgid "including %d more than bought"
-msgstr "w tym %d ponad kupione"
