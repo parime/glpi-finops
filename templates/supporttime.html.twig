@@ -222,7 +222,7 @@
                         <tr>
                            <td class="text-nowrap">{{ line.date }}</td>
                            <td>{{ line.entity }}</td>
-                           <td><a href="{{ path('/front/ticket.form.php') }}?id={{ line.tickets_id }}">#{{ line.tickets_id }}</a> {{ line.ticket }}</td>
+                           <td><a class="text-decoration-underline" href="{{ path('/front/ticket.form.php') }}?id={{ line.tickets_id }}">#{{ line.tickets_id }}</a> {{ line.ticket }}</td>
                            <td>{% if line.technician %}{{ line.technician }}{% else %}<span class="text-muted">{{ __('Without technician', 'finops') }}</span>{% endif %}</td>
                            <td>{% if line.category %}{{ line.category }}{% else %}<span class="text-muted">-</span>{% endif %}</td>
                            <td class="text-end">{% if line.seconds > 0 %}{{ (line.seconds / 3600)|number_format(2, '.', ' ') }}{% else %}<span class="text-muted">{{ __('Not entered', 'finops') }}</span>{% endif %}</td>

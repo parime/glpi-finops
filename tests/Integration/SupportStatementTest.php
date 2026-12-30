@@ -280,6 +280,18 @@ final class SupportStatementTest extends TestCase
         $this->assertSame(0, SupportStatement::reopen($this->clientA, true, self::MONTH));
     }
 
+    public function testSettingsShowTheChosenCategories(): void
+    {
+        // GLPI 11 lit la sélection multiple dans « value », GLPI 12 aussi dans « values » : sans elle,
+        // enregistrer l'onglet effacerait les catégories choisies.
+        $category = $this->make(\TaskCategory::class, ['name' => 'Trajet fictif 166', 'entities_id' => 0]);
+        $html = \Glpi\Application\View\TemplateRenderer::getInstance()->render('@finops/_config_support.html.twig', [
+            'values' => ['support_rate' => ''], 'currency' => 'EUR', 'support_rates' => [],
+            'support_categories' => [$category],
+        ]);
+        $this->assertStringContainsString('Trajet fictif 166', $html);
+    }
+
     public function testFiltersAndUrl(): void
     {
         $this->assertSame(

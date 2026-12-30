@@ -27,7 +27,7 @@
             'maxlength': 12,
             'add_field_html': '<div class="form-hint">' ~ __('Used for the technicians without their own rate below. Leave empty for no rate: their tasks are listed without amount. 0 means free of charge.', 'finops')|e ~ '</div>',
          }) }}
-         {{ fields.dropdownField('TaskCategory', 'support_free_categories', 0, __('Task categories not billed', 'finops'), {
+         {{ fields.dropdownField('TaskCategory', 'support_free_categories', support_categories, __('Task categories not billed', 'finops'), {
             'multiple': true,
             'values': support_categories,
             'add_field_html': '<div class="form-hint">' ~ __('For example travel or internal training. The tasks of these categories and of their subcategories stay in the statement, marked as not billed.', 'finops')|e ~ '</div>',
