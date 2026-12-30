@@ -34,7 +34,7 @@ Bon à savoir :
   importée, et la même licence compterait deux fois.
 - Un compte désactivé peut garder sa licence volontairement (préavis, boîte partagée) : vérifier avant
   d'agir.
-- Pour une lecture chaque jour, cocher **Lecture planifiée**, puis activer la tâche `m365licenses` dans
+- Pour une lecture chaque jour, cocher **Lu par la tâche planifiée**, puis activer la tâche `m365licenses` dans
   **Configuration > Actions automatiques**.
 - Seul le service Microsoft mondial est lu (`login.microsoftonline.com` et `graph.microsoft.com`), pas
   les clouds nationaux.
