@@ -22,6 +22,7 @@ use GlpiPlugin\Finops\CostAnomaly;
 use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\CostLine;
+use GlpiPlugin\Finops\CostView;
 use GlpiPlugin\Finops\DashboardCards;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\Profile;
@@ -63,6 +64,8 @@ function plugin_init_finops(): void
     Plugin::registerClass(CostAnomaly::class, ['notificationtemplates_types' => true]);
     // Métriques métier des coûts unitaires (issue #167) : modèle de notification réglable.
     Plugin::registerClass(BusinessMetric::class, ['notificationtemplates_types' => true]);
+    // Vues de coûts enregistrées (issue #169) : modèle de notification réglable.
+    Plugin::registerClass(CostView::class, ['notificationtemplates_types' => true]);
     // Forfaits de temps (issue #138) : onglet des contrats (périodes de crédit) et des tickets liés
     // à un contrat qui a un forfait (solde, tâches décomptées), modèle de notification réglable.
     Plugin::registerClass(TimeCredit::class, [

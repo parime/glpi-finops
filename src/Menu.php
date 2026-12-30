@@ -52,6 +52,8 @@ class Menu extends MenuBase
     public const TAB_UNITCOSTS = 'unitcost';
     /** Étiquettes virtuelles (issue #168) : sous-page de l'onglet Répartition. */
     public const TAB_VIRTUAL_TAGS = 'virtualtag';
+    /** Vues de coûts enregistrées (issue #169) : sous-page de l'onglet Coûts. */
+    public const TAB_VIEWS = 'costview';
     /** Coûts du support et relevé du temps passé (issue #166) : sous-pages de l'onglet Coûts. */
     public const TAB_SUPPORT = 'supportcost';
     public const TAB_SUPPORT_TIME = 'supporttime';

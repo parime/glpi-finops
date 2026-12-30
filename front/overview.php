@@ -40,6 +40,8 @@ TemplateRenderer::getInstance()->display('@finops/overview.html.twig', [
         static fn (array $m): bool => $m['is_active']
     )),
     'unitcost_url' => Menu::url(Menu::TAB_UNITCOSTS),
+    // Vues enregistrées (issue #169).
+    'views_url' => Menu::url(Menu::TAB_VIEWS),
     // Coûts du support et relevé du temps passé (issue #166).
     'support_url' => Menu::url(Menu::TAB_SUPPORT),
     // Prévisions et tendances (issue #17).

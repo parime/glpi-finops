@@ -4041,6 +4041,174 @@ msgstr "Non enregistré : l'adresse du serveur ou la vérification du certificat
 msgid "Not saved: the API region changed. Enter the three OVHcloud keys again: saved keys are only used with the region they were entered for."
 msgstr "Non enregistré : la région de l'API a changé. Saisissez de nouveau les trois clés OVHcloud : les clés enregistrées ne servent qu'à la région pour laquelle elles ont été saisies."
 
+msgid "View saved."
+msgstr "Vue enregistrée."
+
+msgid "View deleted."
+msgstr "Vue supprimée."
+
+msgid "Recipient added."
+msgstr "Destinataire ajouté."
+
+msgid "Not added: choose a group, or a person with the right to read these costs."
+msgstr "Non ajouté : choisissez un groupe, ou une personne qui a le droit de lire ces coûts."
+
+msgid "Recipient removed."
+msgstr "Destinataire retiré."
+
+msgid "Saved cost view"
+msgid_plural "Saved cost views"
+msgstr[0] "Vue de coûts enregistrée"
+msgstr[1] "Vues de coûts enregistrées"
+
+msgid "Current month"
+msgstr "Mois en cours"
+
+msgid "Previous month"
+msgstr "Mois précédent"
+
+msgid "Last 12 months"
+msgstr "12 derniers mois"
+
+msgid "Every week"
+msgstr "Chaque semaine"
+
+msgid "Every month"
+msgstr "Chaque mois"
+
+msgid "When the previous month is closed"
+msgstr "À la clôture du mois précédent"
+
+msgid "Give the view a name."
+msgstr "Donnez un nom à la vue."
+
+msgid "You cannot share a view with this group."
+msgstr "Vous ne pouvez pas partager une vue avec ce groupe."
+
+msgid "Sends each saved cost view with the rights of its recipients"
+msgstr "Envoie chaque vue de coûts enregistrée avec les droits de ses destinataires"
+
+msgid "Nothing sent: the notifications of GLPI are turned off."
+msgstr "Rien d'envoyé : les notifications de GLPI sont désactivées."
+
+#, php-format
+msgid "%1$d messages sent, %2$d not sent"
+msgstr "%1$d messages envoyés, %2$d non envoyés"
+
+msgid "Sent"
+msgstr "Envoyé"
+
+msgid "Interrupted, not sent again"
+msgstr "Interrompu, non renvoyé"
+
+msgid "Not sent: account disabled or no right on these costs"
+msgstr "Non envoyé : compte désactivé ou aucun droit sur ces coûts"
+
+msgid "Not sent: the author of the view no longer has the right to send it"
+msgstr "Non envoyé : l'auteur de la vue n'a plus le droit de l'envoyer"
+
+msgid "Not sent: no cost in the period"
+msgstr "Non envoyé : aucun coût sur la période"
+
+msgid "Not sent: no email address, or notification turned off"
+msgstr "Non envoyé : pas d'adresse de courriel, ou notification désactivée"
+
+msgid "Recipient of the view"
+msgstr "Destinataire de la vue"
+
+msgid "First month"
+msgstr "Premier mois"
+
+msgid "Last month"
+msgstr "Dernier mois"
+
+msgid "Other lines, to read in GLPI"
+msgstr "Autres lignes, à lire dans GLPI"
+
+msgid "Open the view in GLPI"
+msgstr "Ouvrir la vue dans GLPI"
+
+msgid "Line of the view"
+msgstr "Ligne de la vue"
+
+msgid "Lines of the view"
+msgstr "Lignes de la vue"
+
+msgid "Add this group"
+msgstr "Ajouter ce groupe"
+
+msgid "Add this person"
+msgstr "Ajouter cette personne"
+
+msgid "Create a view, open it when you need it, then choose how often to send it and to whom."
+msgstr "Créez une vue, ouvrez-la quand vous en avez besoin, puis choisissez à quelle fréquence l'envoyer et à qui."
+
+msgid "Delete this view, its recipients and its sending log?"
+msgstr "Supprimer cette vue, ses destinataires et son journal des envois ?"
+
+msgid "Each person only sees the costs of the entities they may read."
+msgstr "Chaque personne ne voit que les coûts des entités qu'elle peut lire."
+
+msgid "Each person receives only the costs they may read, and nothing without the right to read them."
+msgstr "Chaque personne reçoit seulement les coûts qu'elle peut lire, et rien si elle n'a pas le droit de les lire."
+
+msgid "Edit the view"
+msgstr "Modifier la vue"
+
+msgid "Empty: a personal view, seen by you and its recipients only."
+msgstr "Vide : vue personnelle, visible par vous et ses destinataires seulement."
+
+msgid "Export (CSV)"
+msgstr "Exporter (CSV)"
+
+msgid "Keep the cost views you look at often, and receive them by email."
+msgstr "Gardez les vues de coûts que vous consultez souvent, et recevez-les par courriel."
+
+msgid "Moves forward by itself: the view always shows the right months."
+msgstr "Avance toute seule : la vue montre toujours les bons mois."
+
+msgid "New view"
+msgstr "Nouvelle vue"
+
+msgid "No cost to show for this period with your rights."
+msgstr "Aucun coût à montrer pour cette période avec vos droits."
+
+msgid "No recipient."
+msgstr "Aucun destinataire."
+
+msgid "No saved view yet."
+msgstr "Aucune vue enregistrée pour le moment."
+
+msgid "Nothing is sent for now: an administrator must turn on the notifications and the automatic action \"costviewreports\" in the Setup menu."
+msgstr "Rien n'est envoyé pour l'instant : un administrateur doit activer les notifications et l'action automatique « costviewreports » dans le menu Configuration."
+
+msgid "Receives nothing: no right on these costs"
+msgstr "Ne reçoit rien : aucun droit sur ces coûts"
+
+msgid "Remove this recipient"
+msgstr "Retirer ce destinataire"
+
+msgid "Saved views"
+msgstr "Vues enregistrées"
+
+msgid "Send by email"
+msgstr "Envoyer par courriel"
+
+msgid "Send it to me"
+msgstr "Me l'envoyer"
+
+msgid "Sending by email"
+msgstr "Envoi par courriel"
+
+msgid "Sending log"
+msgstr "Journal des envois"
+
+msgid "Shared with the group"
+msgstr "Partagée avec le groupe"
+
+msgid "You are the first recipient. Add or remove people once the view is saved."
+msgstr "Vous êtes le premier destinataire. Ajoutez ou retirez des personnes une fois la vue enregistrée."
+
 msgid "Virtual tag deleted."
 msgstr "Étiquette virtuelle supprimée."
 

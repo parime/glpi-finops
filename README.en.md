@@ -33,6 +33,8 @@ they pay for.
 
 - **Unit costs**: cost per user, computer, solved ticket or business metric, month by month, with
   optional alerts.
+- **Saved views**: filters and grouping kept, shared with a group, sent weekly or monthly by GLPI
+  notification, each person with their own rights.
 - **Support costs**: ticket costs and time by entity, technician or category, monthly time-spent
   statement per customer, valued, exportable and frozen once closed.
 - **Budgets** per entity, provider, account, cost centre or tag: alert thresholds, end-of-period
