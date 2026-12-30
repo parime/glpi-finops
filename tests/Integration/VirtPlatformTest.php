@@ -202,7 +202,7 @@ final class VirtPlatformTest extends TestCase
             $platform->read(new FakeProxmox(), $day);
         }
         [$december, $november] = $platform->inventory('2026-12-11')['coverage'];
-        $this->assertSame(['2026-11', 1, ['2026-11-30']], array_values($november));
+        $this->assertSame(['2026-11', '', 1, ['2026-11-30']], array_values($november));
         $this->assertSame(1, $december['read']);
         $this->assertCount(10, $december['missing']);
         $this->assertNotContains(self::DAY, $december['missing']);

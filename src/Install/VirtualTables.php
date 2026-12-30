@@ -110,9 +110,10 @@ final class VirtualTables implements FeatureTables
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
                 `plugin_finops_virtplatforms_id` int {$keySign} NOT NULL DEFAULT '0',
                 `plugin_finops_costimports_id` int {$keySign} NOT NULL DEFAULT '0',
+                `host` varchar(255) NOT NULL DEFAULT '',
                 `usage_date` date NOT NULL,
                 PRIMARY KEY (`id`),
-                UNIQUE KEY `unicity` (`plugin_finops_virtplatforms_id`, `usage_date`),
+                UNIQUE KEY `unicity` (`plugin_finops_virtplatforms_id`, `host`, `usage_date`),
                 KEY `plugin_finops_costimports_id` (`plugin_finops_costimports_id`)
             ) {$options}");
         }

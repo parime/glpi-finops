@@ -24,4 +24,9 @@ pveum user token add glpi@pve finops -privsep 1
 pveum acl modify /vms -token 'glpi@pve!finops' -role PVEAuditor</pre>
       <p class="mb-0">{{ __('Proxmox shows the secret of the token only once. The plugin only reads (virtual machines and LXC containers, without the templates). The token and its secret are encrypted by GLPI and never shown again.', 'finops') }}</p>
    </div>
+{% elseif kind == 'hyperv' %}
+   <div class="alert alert-info">
+      <h4 class="alert-title"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('No account, a file', 'finops') }}</h4>
+      <p class="mb-0">{{ __('Hyper-V is read from a CSV file: add the platform with its prices here, then find the PowerShell command and the file to choose in Management > FinOps > Import.', 'finops') }}</p>
+   </div>
 {% endif %}

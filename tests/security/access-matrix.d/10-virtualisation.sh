@@ -38,6 +38,14 @@ if [ "$ROLE" = admin ]; then
   contains "configuration : aucun secret en clair" "securiteVirtSecret" non "$conf"
 fi
 
+# Import d'un inventaire CSV : mêmes droits que la lecture ; aucun fichier envoyé, rien n'est importé.
+case $ROLE in none|reader)
+  expect "front/virtualization.php : import sur la plateforme de A" 403 \
+    "$(code -d "import=1&id=$(id virt_A)&_glpi_csrf_token=$(csrf)" "$P/virtualization.php")" ;;
+esac
+[ "$ROLE" != admin ] && expect "front/virtualization.php : import sur la plateforme de B" 403 \
+  "$(code -d "import=1&id=$(id virt_B)&_glpi_csrf_token=$(csrf)" "$P/virtualization.php")"
+
 # Lecture : droit d'import du plugin et entité de la plateforme.
 case $ROLE in none|reader)
   expect "front/virtualization.php : lecture de la plateforme de A" 403 \

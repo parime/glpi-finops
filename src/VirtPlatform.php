@@ -35,6 +35,7 @@ use GlpiPlugin\Finops\Virtual\ProxmoxReader;
 use GlpiPlugin\Finops\Virtual\VirtException;
 use GlpiPlugin\Finops\Virtual\VirtReader;
 use GlpiPlugin\Finops\Virtual\VirtTransport;
+use GlpiPlugin\Finops\Virtual\VmCsv;
 
 /**
  * Plateforme de virtualisation sur site (issue #10) : coût = allocation x prix unitaire, une ligne par
@@ -49,7 +50,7 @@ use GlpiPlugin\Finops\Virtual\VirtTransport;
  * @phpstan-import-type Vm from Machines
  * @phpstan-import-type PricedVm from Machines
  * @phpstan-type Result array{ok: bool, message: string, day: string, vms: int, created: int, known: int,
- *     corrected: int, frozen: int, unpriced: int, unread: int}
+ *     corrected: int, frozen: int, unpriced: int, unread: int, rejected: int}
  */
 class VirtPlatform extends RecordBase
 {
@@ -62,6 +63,7 @@ class VirtPlatform extends RecordBase
 
     /** Types de plateforme : aussi le fournisseur des lignes de coût et la clé de la source. */
     public const KIND_PROXMOX = 'proxmox';
+    public const KIND_HYPERV = 'hyperv';
 
     public const SCOPE_HOST = 'host';
     public const SCOPE_CLUSTER = 'cluster';
@@ -84,25 +86,31 @@ class VirtPlatform extends RecordBase
     }
 
     /**
-     * Description de chaque type : nom du produit (invariable), lecture par API ou par fichier, port par
-     * défaut, notion de cluster (un cluster Proxmox VE est la plateforme entière).
+     * Description de chaque type : nom du produit (invariable), lecture par API, par fichier CSV, port par
+     * défaut, notion de cluster (un cluster Proxmox VE est la plateforme entière), et un fichier par hôte ou
+     * pour toute la plateforme.
      *
-     * @return array<string, array{label: string, api: bool, port: string, clusters: bool}>
+     * @return array<string, array{label: string, api: bool, file: bool, port: string, clusters: bool,
+     *     per_host: bool}>
      */
     public static function kinds(): array
     {
         return [
-            self::KIND_PROXMOX => ['label' => 'Proxmox VE', 'api' => true, 'port' => '8006', 'clusters' => false],
+            self::KIND_PROXMOX => ['label' => 'Proxmox VE', 'api' => true, 'file' => false, 'port' => '8006',
+                'clusters' => false, 'per_host' => false],
+            self::KIND_HYPERV  => ['label' => 'Hyper-V', 'api' => false, 'file' => true, 'port' => '',
+                'clusters' => true, 'per_host' => true],
         ];
     }
 
     /**
-     * @return array{label: string, api: bool, port: string, clusters: bool}
+     * @return array{label: string, api: bool, file: bool, port: string, clusters: bool, per_host: bool}
      */
     private function kind(): array
     {
         return self::kinds()[(string) $this->fields['kind']]
-            ?? ['label' => '', 'api' => false, 'port' => '', 'clusters' => false];
+            ?? ['label' => '', 'api' => false, 'file' => false, 'port' => '', 'clusters' => false,
+                'per_host' => false];
     }
 
     public function prepareInputForUpdate($input)
@@ -397,11 +405,46 @@ class VirtPlatform extends RecordBase
                 'last_read' => self::now(), 'last_status' => self::STATUS_ERROR, 'last_message' => $e->reason,
             ]);
 
-            return ['ok' => false, 'message' => $e->label(), 'day' => $day, 'vms' => 0, 'created' => 0, 'known' => 0,
-                'corrected' => 0, 'frozen' => 0, 'unpriced' => 0, 'unread' => 0];
+            return self::failed($e->label(), $day);
         }
 
         return $this->store($vms, $day, null, (string) $this->fields['name']);
+    }
+
+    /**
+     * Lit un inventaire CSV déposé (déjà contrôlé par UploadedCsv), produit par la commande donnée à l'écran.
+     * Le coût est celui du jour où la commande a été lancée. Un fichier refusé n'écrit rien.
+     *
+     * @param string|null $today Jour courant (tests).
+     * @return Result
+     */
+    public function importFile(string $path, string $filename, ?string $today = null): array
+    {
+        if (!$this->kind()['file']) {
+            return self::failed((new VirtException(VirtException::R_CONFIG))->label(), '');
+        }
+        $file = VmCsv::parseFile($path, Config::maxUploadBytes(), $today ?? substr(self::now(), 0, 10));
+        if ($file['error'] !== '') {
+            return self::failed($file['error'], '');
+        }
+        $result = $this->store(
+            $file['vms'],
+            $file['day'],
+            $this->kind()['per_host'] ? $file['hosts'] : null,
+            CsvCostParser::clean($filename)
+        );
+        $result['rejected'] = $file['rejected'];
+
+        return $result;
+    }
+
+    /**
+     * @return Result
+     */
+    private static function failed(string $message, string $day): array
+    {
+        return ['ok' => false, 'message' => $message, 'day' => $day, 'vms' => 0, 'created' => 0, 'known' => 0,
+            'corrected' => 0, 'frozen' => 0, 'unpriced' => 0, 'unread' => 0, 'rejected' => 0];
     }
 
     /**
@@ -433,7 +476,12 @@ class VirtPlatform extends RecordBase
         $preview = $importer->preview($parsed, $entity);
         $import = $preview['new'] > 0 ? $importer->import($parsed, $entity, $label, $kind) : null;
         if ($rows !== [] && $preview['frozen'] === 0) {
-            $this->markDay($day, $import['import'] ?? 0);
+            $costed = array_values(array_filter($priced, static fn (array $vm): bool => $vm['monthly'] !== null));
+            $keys = [];
+            foreach ($rows as $i => $row) {
+                $keys[$hosts === null ? '' : $costed[$i]['host']] = $row['source_key'];
+            }
+            $this->markDay($day, $keys);
         }
         $this->storeInventory($priced, $day, $hosts);
         $this->writeStatus([
@@ -453,28 +501,46 @@ class VirtPlatform extends RecordBase
             'frozen'    => $preview['frozen'],
             'unpriced'  => count($priced) - count($rows) - $unread,
             'unread'    => $unread,
+            'rejected'  => 0,
         ];
     }
 
     /**
      * Retient qu'un jour a été lu, avec l'import qui porte ses lignes : si cet import est supprimé, le jour
      * redevient un jour sans coût.
+     *
+     * @param array<string, string> $keys Clé d'une ligne de coût du jour, par hôte lu ('' : plateforme entière).
      */
-    private function markDay(string $day, int $importId): void
+    private function markDay(string $day, array $keys): void
     {
         global $DB;
 
-        if ($importId === 0 || in_array($day, $this->daysRead(), true)) {
-            return;
+        $read = $this->daysRead();
+        foreach ($keys as $host => $key) {
+            if (in_array($day, $read[$host] ?? [], true)) {
+                continue;
+            }
+            $line = $DB->request([
+                'SELECT' => ['plugin_finops_costimports_id'],
+                'FROM'   => CostTables::LINES,
+                'WHERE'  => ['entities_id' => (int) $this->fields['entities_id'], 'source_key' => $key],
+                'LIMIT'  => 1,
+            ])->current();
+            $where = [
+                VirtualTables::FOREIGN_KEY => (int) $this->getID(), 'host' => (string) $host, 'usage_date' => $day,
+            ];
+            $DB->updateOrInsert(
+                VirtualTables::DAYS,
+                ['plugin_finops_costimports_id' => (int) ($line['plugin_finops_costimports_id'] ?? 0)] + $where,
+                $where
+            );
         }
-        $where = [VirtualTables::FOREIGN_KEY => (int) $this->getID(), 'usage_date' => $day];
-        $DB->updateOrInsert(VirtualTables::DAYS, ['plugin_finops_costimports_id' => $importId] + $where, $where);
     }
 
     /**
-     * Jours lus dont l'import existe toujours, dans l'ordre.
+     * Jours lus de chaque hôte ('' : plateforme entière) dont l'import existe toujours, dans l'ordre.
      *
-     * @return list<string>
+     * @return array<string, list<string>>
      */
     private function daysRead(): array
     {
@@ -482,16 +548,21 @@ class VirtPlatform extends RecordBase
 
         $days = VirtualTables::DAYS;
         $iterator = $DB->request([
-            'SELECT'     => [$days . '.usage_date'],
+            'SELECT'     => [$days . '.usage_date', $days . '.host'],
             'FROM'       => $days,
             'INNER JOIN' => [CostTables::IMPORTS => [
                 'ON' => [$days => 'plugin_finops_costimports_id', CostTables::IMPORTS => 'id'],
             ]],
             'WHERE'      => [$days . '.' . VirtualTables::FOREIGN_KEY => (int) $this->getID()],
-            'ORDER'      => $days . '.usage_date',
+            'ORDER'      => [$days . '.host', $days . '.usage_date'],
         ]);
 
-        return array_map('strval', array_column(array_values(iterator_to_array($iterator)), 'usage_date'));
+        $read = [];
+        foreach ($iterator as $row) {
+            $read[(string) $row['host']][] = (string) $row['usage_date'];
+        }
+
+        return $read;
     }
 
     /**
@@ -590,6 +661,14 @@ class VirtPlatform extends RecordBase
                 'finops'
             ), $result['unread']);
         }
+        if ($result['rejected'] > 0) {
+            $parts[] = sprintf(_n(
+                '%d line of the file was rejected (invalid date, no host, no identifier or duplicate).',
+                '%d lines of the file were rejected (invalid date, no host, no identifier or duplicate).',
+                $result['rejected'],
+                'finops'
+            ), $result['rejected']);
+        }
         if ($result['frozen'] > 0) {
             $parts[] = sprintf(_n(
                 '%d line belongs to a closed month and was not imported.',
@@ -644,6 +723,7 @@ class VirtPlatform extends RecordBase
             'kind'              => (string) $row['kind'],
             'product'           => $kind['label'],
             'api'               => $kind['api'],
+            'file'              => $kind['file'],
             'clusters'          => $kind['clusters'],
             'name'              => (string) $row['name'],
             'entities_id'       => (int) $row['entities_id'],
@@ -671,7 +751,7 @@ class VirtPlatform extends RecordBase
      *
      * @param string|null $today Jour courant (tests).
      * @return array{vms: list<array<string, mixed>>, totals: array<string, float|int>, day: string,
-     *     coverage: list<array{month: string, read: int, missing: list<string>}>}
+     *     coverage: list<array{month: string, host: string, read: int, missing: list<string>}>}
      */
     public function inventory(?string $today = null): array
     {
@@ -705,26 +785,29 @@ class VirtPlatform extends RecordBase
     }
 
     /**
-     * Jours lus et jours sans lecture du mois courant et du mois précédent, à partir du premier jour lu.
+     * Jours avec un coût et jours sans coût du mois courant et du mois précédent, à partir du premier jour lu.
+     * Avec un fichier par hôte, chaque hôte a ses jours : le jour d'un hôte oublié n'est pas passé sous silence.
      *
-     * @return list<array{month: string, read: int, missing: list<string>}>
+     * @return list<array{month: string, host: string, read: int, missing: list<string>}>
      */
     private function coverage(string $today): array
     {
-        $read = $this->daysRead();
         $coverage = [];
         $current = new \DateTimeImmutable(substr($today, 0, 7) . '-01');
-        foreach ([$current, $current->modify('-1 month')] as $date) {
-            $month = $date->format('Y-m');
-            if ($read !== [] && substr($read[0], 0, 7) <= $month) {
-                $coverage[] = [
-                    'month'   => $month,
-                    'read'    => count(array_filter(
-                        $read,
-                        static fn (string $day): bool => str_starts_with($day, $month)
-                    )),
-                    'missing' => Machines::missingDays($read, $month, $read[0], $today),
-                ];
+        foreach ($this->daysRead() as $host => $read) {
+            foreach ([$current, $current->modify('-1 month')] as $date) {
+                $month = $date->format('Y-m');
+                if (substr($read[0], 0, 7) <= $month) {
+                    $coverage[] = [
+                        'month'   => $month,
+                        'host'    => (string) $host,
+                        'read'    => count(array_filter(
+                            $read,
+                            static fn (string $day): bool => str_starts_with($day, $month)
+                        )),
+                        'missing' => Machines::missingDays($read, $month, $read[0], $today),
+                    ];
+                }
             }
         }
 

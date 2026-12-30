@@ -1,0 +1,57 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Commande à lancer pour obtenir l'inventaire CSV d'une plateforme (issue #10). Rien n'est modifié sur l'hôte.
+   Hyper-V : https://learn.microsoft.com/en-us/powershell/module/hyper-v/get-vm, get-vmharddiskdrive, get-vhd et
+   get-vmreplication ; UUID du BIOS :
+   https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/msvm-virtualsystemsettingdata. #}
+{% if kind == 'hyperv' %}
+   <p class="mb-2">{{ __('On each Hyper-V host, in a PowerShell window opened as administrator. The command only reads, and writes one CSV file to import here. The plugin never connects to the host.', 'finops') }}</p>
+   <pre class="mb-2"><code>$day = Get-Date -Format 'yyyy-MM-dd'
+$cluster = ''
+if (Get-Command Get-Cluster -ErrorAction SilentlyContinue) {
+  $cluster = (Get-Cluster -ErrorAction SilentlyContinue).Name
+}
+$uuid = @{}
+Get-CimInstance -Namespace root\virtualization\v2 -ClassName Msvm_VirtualSystemSettingData |
+  Where-Object { $_.VirtualSystemType -eq 'Microsoft:Hyper-V:System:Realized' } |
+  ForEach-Object { $uuid[$_.VirtualSystemIdentifier] = $_.BIOSGUID }
+Get-VM | ForEach-Object {
+  $vm = $_
+  $size = 0
+  $unread = 0
+  foreach ($disk in @(Get-VMHardDiskDrive -VM $vm)) {
+    try { $size += (Get-VHD -Path $disk.Path -ErrorAction Stop).Size } catch { $unread++ }
+  }
+  $id = "$($vm.Id)"
+  $bios = $uuid[$id]
+  if (Get-VMReplication -VMName $vm.Name -ReplicationMode Replica -ErrorAction SilentlyContinue) {
+    $id = "$id-replica"
+    $bios = ''
+  }
+  [pscustomobject]@{
+    collected_on = $day; host = $env:COMPUTERNAME; cluster = $cluster
+    vm_id = $id; uuid = $bios; name = $vm.Name; state = "$($vm.State)"
+    vcpu = $vm.ProcessorCount; memory_mb = [math]::Round($vm.MemoryStartup / 1MB)
+    disk_mb = [math]::Round($size / 1MB); unread_disks = $unread
+  }
+} | Export-Csv -NoTypeInformation -Encoding UTF8 -Path ".\finops-hyperv-$env:COMPUTERNAME.csv"</code></pre>
+   <ul class="mb-0">
+      <li>{{ __('Memory is the startup memory: with dynamic memory, the memory really used can be higher or lower.', 'finops') }}</li>
+      <li>{{ __('Disk is the maximum size of the virtual disks. A physical disk, or a disk that cannot be read from this host, is counted apart and reported.', 'finops') }}</li>
+      <li>{{ __('Run it every day, for example with the task scheduler: a day without a file has no cost.', 'finops') }}</li>
+      <li>{{ __('A replica (Hyper-V Replica) is a separate machine, not linked by its UUID: it reserves its own disk.', 'finops') }}</li>
+   </ul>
+{% endif %}

@@ -27,6 +27,7 @@ use GlpiPlugin\Finops\GcpAccount;
 use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Import\PendingUpload;
+use GlpiPlugin\Finops\Import\UploadedCsv;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
 use GlpiPlugin\Finops\OvhAccount;
@@ -49,25 +50,9 @@ if (isset($_POST['upload'])) {
     $error = '';
     if (!Session::haveAccessToEntity($entity)) {
         $error = __('Choose an entity you have access to.', 'finops');
-    } elseif (!is_array($file) || (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
-        $error = in_array((int) ($file['error'] ?? 0), [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)
-            ? CostImporter::errorLabel(CsvCostParser::E_TOO_LARGE)
-            : __('Choose a CSV file.', 'finops');
-    } elseif (!CsvCostParser::isAllowedName((string) $file['name'])) {
-        $error = __('Only .csv, .txt, .csv.gz and .txt.gz files are accepted.', 'finops');
-    } elseif ((int) $file['size'] > Config::maxUploadBytes()) {
-        $error = CostImporter::errorLabel(CsvCostParser::E_TOO_LARGE);
     } else {
-        $mime = (string) (new finfo(FILEINFO_MIME_TYPE))->file((string) $file['tmp_name']);
-        $textMime = str_starts_with($mime, 'text/')
-            || in_array($mime, ['application/csv', 'application/vnd.ms-excel'], true)
-            // CSV compressé en gzip (.csv.gz, livraison du CUR AWS, issue #3) : contenu vérifié
-            // après décompression bornée par CsvCostParser::parseFile.
-            || (CsvCostParser::isGzipName((string) $file['name'])
-                && in_array($mime, ['application/gzip', 'application/x-gzip'], true));
-        if (!$textMime) {
-            $error = CostImporter::errorLabel(CsvCostParser::E_BINARY);
-        } else {
+        $error = UploadedCsv::error($file);
+        if ($error === '') {
             $parsed = $parser->parseFile((string) $file['tmp_name']);
             if ($parsed['fatal'] !== null) {
                 $error = CostImporter::errorLabel($parsed['fatal'], $parsed['missing']);

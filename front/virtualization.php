@@ -17,6 +17,7 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\ConfigPage;
+use GlpiPlugin\Finops\Import\UploadedCsv;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\Resource;
 use GlpiPlugin\Finops\VirtPlatform;
@@ -25,6 +26,7 @@ use GlpiPlugin\Finops\VirtPlatform;
 // - ajout, modification, suppression, prix et test depuis l'onglet « Sources de coûts » de la configuration
 //   (droit de configuration de GLPI et entité de la plateforme) ;
 // - lecture sur clic depuis la page d'import (droit d'import du plugin et entité) ;
+// - import d'un inventaire CSV depuis la page d'import (mêmes droits) ;
 // - inventaire (GET ?id=) : droit de lecture du plugin et entité ; rattacher une machine à un ordinateur :
 //   droit de modifier les ressources et de lire l'ordinateur (Resource::link).
 // CSRF contrôlé par GLPI sur chaque POST (jeton sous GLPI 11, en-têtes Origin et Sec-Fetch-Site sous GLPI 12).
@@ -38,6 +40,29 @@ $input = array_diff_key($_POST, ['add' => true, 'update' => true]);
 $configUrl = ConfigPage::url(ConfigPage::TAB_SOURCES);
 $saved = __('Virtualization platform saved.', 'finops');
 $configActions = ['add', 'update', 'purge', 'test', 'price_save', 'price_delete'];
+
+/**
+ * Résultat d'une lecture ou d'un import : inventaire si elle a réussi, sinon page d'import.
+ *
+ * @param array<string, mixed> $result
+ */
+$showResult = static function (array $result) use ($platform): void {
+    if ($result['ok']) {
+        $complete = $result['unpriced'] + $result['unread'] + $result['frozen'] + $result['rejected'] === 0;
+        Session::addMessageAfterRedirect(
+            htmlescape(VirtPlatform::summary($result)),
+            false,
+            $complete ? INFO : WARNING
+        );
+        Html::redirect(Menu::url('virtualization', ['id' => (int) $platform->getID()]));
+    }
+    $message = sprintf(
+        __('The platform was not read, the inventory and the costs already read are kept: %s', 'finops'),
+        $result['message']
+    );
+    Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
+    Html::redirect(Menu::url(Menu::TAB_IMPORT));
+};
 
 if (array_intersect($configActions, array_keys($_POST)) !== []) {
     Session::checkRight('config', UPDATE);
@@ -82,21 +107,20 @@ if (array_intersect($configActions, array_keys($_POST)) !== []) {
     // Une requête par machine : la lecture d'une grande plateforme dépasse le délai habituel d'une page.
     set_time_limit(900);
     $result = $platform->read();
-    if ($result['ok']) {
-        $complete = $result['unpriced'] + $result['unread'] + $result['frozen'] === 0;
-        Session::addMessageAfterRedirect(
-            htmlescape(VirtPlatform::summary($result)),
-            false,
-            $complete ? INFO : WARNING
-        );
-        Html::redirect(Menu::url('virtualization', ['id' => $id]));
+    $showResult($result);
+} elseif (isset($_POST['import'])) {
+    // Inventaire CSV d'une plateforme (Hyper-V) : droit d'import du plugin et entité, comme la lecture.
+    Session::checkRight(Menu::RIGHTNAME, CREATE);
+    $platform->check($id, READ);
+    $error = UploadedCsv::error($_FILES['vm_file'] ?? null);
+    if ($error !== '') {
+        Session::addMessageAfterRedirect(htmlescape($error), false, ERROR);
+        Html::redirect(Menu::url(Menu::TAB_IMPORT));
     }
-    $message = sprintf(
-        __('The platform was not read, the inventory and the costs already read are kept: %s', 'finops'),
-        $result['message']
-    );
-    Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
-    Html::redirect(Menu::url(Menu::TAB_IMPORT));
+    $showResult($platform->importFile(
+        (string) $_FILES['vm_file']['tmp_name'],
+        basename((string) $_FILES['vm_file']['name'])
+    ));
 } elseif (isset($_POST['link'])) {
     Session::checkRight(Menu::RIGHTNAME, UPDATE);
     $platform->check($id, READ);

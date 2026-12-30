@@ -60,9 +60,9 @@
             <ul class="mb-0">
                {% for month in inventory.coverage %}
                   <li>
-                     <strong>{{ month.month }}</strong>{{ __(': %s days with a cost.', 'finops')|format(month.read) }}
+                     <strong>{{ month.month }}{{ month.host ? ', ' ~ month.host : '' }}</strong>{{ __(': %s days with a cost.', 'finops')|format(month.read) }}
                      {% if month.missing is not empty %}
-                        <span class="text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Without a reading, so without a cost: %s.', 'finops')|format(month.missing|map(day => day|slice(8, 2))|join(', ')) }}</span>
+                        <span class="text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Days without a cost (not read, price missing or month closed): %s.', 'finops')|format(month.missing|map(day => day|slice(8, 2))|join(', ')) }}</span>
                      {% endif %}
                   </li>
                {% endfor %}
@@ -103,6 +103,7 @@
                            <strong class="text-break">{{ vm.name }}</strong>
                            {% if vm.type == 'lxc' %}{% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('LXC container', 'finops')} %}{% endif %}
                            <div class="small text-muted text-break">{{ vm.ref }}{% if vm.uuid %}, {{ vm.uuid }}{% endif %}</div>
+                           {% if vm.usage_date != inventory.day %}<div class="small text-warning-emphasis"><i class="ti ti-clock me-1"></i>{{ __('Read on %s', 'finops')|format(vm.usage_date|formatted_date) }}</div>{% endif %}
                         </td>
                         <td>{% include '@finops/_vm_power.html.twig' with {power: vm.power} %}</td>
                         <td>{{ vm.host }}{% if vm.cluster %}<div class="small text-muted">{{ vm.cluster }}</div>{% endif %}</td>

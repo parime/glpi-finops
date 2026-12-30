@@ -70,12 +70,35 @@
                                  </button>
                               </form>
                            {% endif %}
+                           {% if platform.file %}
+                              <form method="post" action="{{ virt_url }}" enctype="multipart/form-data" class="mt-1">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                                 <input type="hidden" name="id" value="{{ platform.id }}" />
+                                 <div class="input-group input-group-sm justify-content-end">
+                                    <input type="file" class="form-control" style="max-width: 20rem;" name="vm_file" required
+                                           accept=".csv,.txt,.gz" aria-label="{{ __('CSV file of %s', 'finops')|format(platform.name) }}" />
+                                    <button type="submit" name="import" value="1" class="btn btn-primary">
+                                       <i class="ti ti-file-upload me-1"></i>{{ __('Import the file', 'finops') }}
+                                    </button>
+                                 </div>
+                              </form>
+                           {% endif %}
                         </td>
                      </tr>
                   {% endfor %}
                </tbody>
             </table>
          </div>
+         {% set shown = [] %}
+         {% for platform in virt_platforms|filter(p => p.file) %}
+            {% if platform.kind not in shown %}
+               {% set shown = shown|merge([platform.kind]) %}
+               <details class="mt-2">
+                  <summary class="small"><i class="ti ti-terminal-2 me-1"></i>{{ __('PowerShell command that makes the CSV file (%s)', 'finops')|format(platform.product) }}</summary>
+                  <div class="small mt-2">{% include '@finops/_virt_command.html.twig' with {kind: platform.kind} %}</div>
+               </details>
+            {% endif %}
+         {% endfor %}
          {% if virt_config %}
             <p class="small mt-2 mb-0"><a href="{{ virt_config }}"><i class="ti ti-settings me-1"></i>{{ __('Manage the virtualization platforms and their prices', 'finops') }}</a></p>
          {% endif %}
