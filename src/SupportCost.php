@@ -563,6 +563,22 @@ final class SupportCost
      */
     public static function showbackLines(string $from, string $to): array
     {
+        // Étiquettes virtuelles (issue #168) : un mois clos se calcule à part, avec ses propres règles.
+        $virtual = VirtualTagResolver::forPeriod([Allocation::costCenterTag()], $from, $to);
+        $lines = [];
+        foreach ($virtual->segments($from, $to) as $segment) {
+            array_push($lines, ...self::segmentLines($segment, $virtual));
+        }
+
+        return $lines;
+    }
+
+    /**
+     * @param array{from: string, to: string, month: string} $segment
+     * @return list<array{currency: string, entities_id: int, tags: string, total: float}>
+     */
+    private static function segmentLines(array $segment, VirtualTagResolver $virtual): array
+    {
         global $DB;
 
         $tag = Allocation::costCenterTag();
@@ -573,7 +589,7 @@ final class SupportCost
                 continue;
             }
             $table = SupportAccess::table($itemtype, 'cost');
-            $where[] = self::between($table, 'cost', $from . '-01', SupportMath::lastDay($to));
+            $where[] = self::between($table, 'cost', $segment['from'] . '-01', SupportMath::lastDay($segment['to']));
             $key = $itemtype::getForeignKeyField();
             $rows = iterator_to_array($DB->request([
                 'SELECT'     => [
@@ -609,7 +625,7 @@ final class SupportCost
             $centers = self::costCenters(array_map(
                 static fn (array $row): string => (string) ($row['resources'] ?? ''),
                 $rows
-            ), $tag);
+            ), $tag, $virtual, $segment['month']);
             foreach ($rows as $row) {
                 $center = $centers[(string) ($row['resources'] ?? '')];
                 $lines[] = [
@@ -654,19 +670,29 @@ final class SupportCost
      * n'en portent aucun ou plusieurs différents (le coût reste alors « non affecté »).
      *
      * @param list<string> $lists
+     * @param string $closedMonth Mois clos dont les règles s'appliquent, vide pour les règles en cours.
      * @return array<string, string>
      */
-    private static function costCenters(array $lists, string $tag): array
-    {
+    private static function costCenters(
+        array $lists,
+        string $tag,
+        VirtualTagResolver $virtual,
+        string $closedMonth = ''
+    ): array {
         global $DB;
 
         $centers = [];
         $ids = SupportRates::ids(explode(',', implode(',', $lists)));
         if ($ids !== []) {
             $rows = $DB->request([
-                'SELECT' => ['id', 'tags'], 'FROM' => CostTables::RESOURCES, 'WHERE' => ['id' => $ids],
+                'SELECT' => [
+                    'id', 'entities_id', 'provider', 'account', 'service', 'region', 'resource', 'tags',
+                    new QueryExpression($DB::quoteValue($closedMonth), 'usage_month'),
+                ],
+                'FROM'   => CostTables::RESOURCES,
+                'WHERE'  => ['id' => $ids],
             ]);
-            foreach ($rows as $row) {
+            foreach ($virtual->apply($rows) as $row) {
                 $centers[(int) $row['id']] = AllocationMath::dimensionValue(
                     $row,
                     AllocationMath::DIMENSION_COST_CENTER,
@@ -710,7 +736,8 @@ final class SupportCost
             $lists[(int) $row['tickets_id']][] = (int) $row['id'];
         }
         $lists = array_map(static fn (array $ids): string => implode(',', $ids), $lists);
-        $centers = self::costCenters(array_values($lists), Allocation::costCenterTag());
+        $tag = Allocation::costCenterTag();
+        $centers = self::costCenters(array_values($lists), $tag, VirtualTagResolver::forResources([$tag]));
 
         return array_map(static fn (string $list): string => $centers[$list], $lists);
     }

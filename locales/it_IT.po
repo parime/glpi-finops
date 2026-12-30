@@ -4208,3 +4208,252 @@ msgstr "Condivisa con il gruppo"
 
 msgid "You are the first recipient. Add or remove people once the view is saved."
 msgstr "Siete il primo destinatario. Aggiungere o rimuovere persone dopo aver salvato la vista."
+
+msgid "Virtual tag deleted."
+msgstr "Etichetta virtuale eliminata."
+
+msgid "Virtual tag saved."
+msgstr "Etichetta virtuale salvata."
+
+msgid "Virtual tag"
+msgid_plural "Virtual tags"
+msgstr[0] "Etichetta virtuale"
+msgstr[1] "Etichette virtuali"
+
+msgid "Resource name or ID"
+msgstr "Nome o identificativo della risorsa"
+
+msgid "Provider tag"
+msgstr "Etichetta del fornitore"
+
+msgid "Name of the linked asset"
+msgstr "Nome dell'asset collegato"
+
+msgid "Group of the linked asset"
+msgstr "Gruppo dell'asset collegato"
+
+msgid "Location of the linked asset"
+msgstr "Luogo dell'asset collegato"
+
+msgid "is one of"
+msgstr "è uno tra"
+
+msgid "contains"
+msgstr "contiene"
+
+msgid "starts with"
+msgstr "inizia con"
+
+msgid "ends with"
+msgstr "termina con"
+
+msgid "is empty"
+msgstr "è vuoto"
+
+msgid "is filled in"
+msgstr "è compilato"
+
+msgid "this value"
+msgstr "questo valore"
+
+msgid "the value of the provider tag"
+msgstr "il valore dell'etichetta del fornitore"
+
+msgid "Leave the cost unallocated"
+msgstr "Lasciare il costo non assegnato"
+
+msgid "Keep the provider tag of the same name"
+msgstr "Mantenere l'etichetta del fornitore con lo stesso nome"
+
+msgid "Use a default value"
+msgstr "Usare un valore predefinito"
+
+#, php-format
+msgid "A virtual tag has %d rules at most."
+msgstr "Un'etichetta virtuale ha al massimo %d regole."
+
+#, php-format
+msgid "Rule %1$d: a condition has %2$d values at most."
+msgstr "Regola %1$d: una condizione ha al massimo %2$d valori."
+
+#, php-format
+msgid "Rule %d: choose at least one condition."
+msgstr "Regola %d: scegliere almeno una condizione."
+
+#, php-format
+msgid "Rule %d: give the name of the provider tag."
+msgstr "Regola %d: indicare il nome dell'etichetta del fornitore."
+
+#, php-format
+msgid "Rule %d: give the value to compare."
+msgstr "Regola %d: indicare il valore da confrontare."
+
+#, php-format
+msgid "Rule %d: give the value to assign."
+msgstr "Regola %d: indicare il valore da assegnare."
+
+msgid "Add at least one rule."
+msgstr "Aggiungere almeno una regola."
+
+msgid "You need access to the child entities to apply a virtual tag to them."
+msgstr "Serve l'accesso alle entità figlie per applicare loro un'etichetta virtuale."
+
+msgid "Give the tag a name, without the = sign (for example team)."
+msgstr "Dare un nome all'etichetta, senza il segno = (ad esempio team)."
+
+msgid "This entity already has a virtual tag with this name."
+msgstr "Questa entità ha già un'etichetta virtuale con questo nome."
+
+msgid "Give the default value."
+msgstr "Indicare il valore predefinito."
+
+msgid "Virtual tags"
+msgstr "Etichette virtuali"
+
+#, php-format
+msgid "%1$s more completed by virtual tags (%2$s in total)"
+msgstr "Altre %1$s completate da etichette virtuali (%2$s in totale)"
+
+msgid "Also for the costs of the child entities. A child entity can have its own virtual tag with the same name: it wins there."
+msgstr "Anche per i costi delle entità figlie. Un'entità figlia può avere una propria etichetta virtuale con lo stesso nome: lì prevale."
+
+msgid "Assigned value, or name of the provider tag"
+msgstr "Valore assegnato, o nome dell'etichetta del fornitore"
+
+msgid "Back to the allocation"
+msgstr "Torna alla ripartizione"
+
+msgid "Choose a field"
+msgstr "Scegliere un campo"
+
+msgid "Closed months, not changed"
+msgstr "Mesi chiusi, invariati"
+
+msgid "Comparison"
+msgstr "Confronto"
+
+msgid "Default value"
+msgstr "Valore predefinito"
+
+msgid "Delete this virtual tag? The imported costs and the closed months do not change."
+msgstr "Eliminare questa etichetta virtuale? I costi importati e i mesi chiusi non cambiano."
+
+msgid "Edit the virtual tag"
+msgstr "Modificare l'etichetta virtuale"
+
+msgid "Effect on the costs"
+msgstr "Effetto sui costi"
+
+msgid "Field to read"
+msgstr "Campo da leggere"
+
+msgid "Fill in or tidy up the tags of the costs with your own rules, when the tags of the provider are missing or written in several ways (prod, PRD, Production)."
+msgstr "Completare o riordinare le etichette dei costi con regole proprie, quando quelle del fornitore mancano o sono scritte in più modi (prod, PRD, Production)."
+
+#, php-format
+msgid "For example team or environment. With the name of a provider tag, it replaces that tag in the plugin. The name %s sets the cost center."
+msgstr "Ad esempio team o ambiente. Con il nome di un'etichetta del fornitore, la sostituisce nel plugin. Il nome %s stabilisce il centro di costo."
+
+#, php-format
+msgid "More empty rules appear after a preview or a save, up to %d rules."
+msgstr "Altre regole vuote compaiono dopo un'anteprima o un salvataggio, fino a %d regole."
+
+msgid "Name the tag, write the rules in order, check their effect with Preview, then save. The first rule that fits wins. Nothing changes at the provider or in the imported costs, and closed months keep their figures."
+msgstr "Dare un nome all'etichetta, scrivere le regole in ordine, verificarne l'effetto con l'anteprima, poi salvare. Prevale la prima regola adatta. Nulla cambia presso il fornitore né nei costi importati, e i mesi chiusi mantengono le loro cifre."
+
+msgid "New rule"
+msgstr "Nuova regola"
+
+msgid "New virtual tag"
+msgstr "Nuova etichetta virtuale"
+
+msgid "No cost imported for these months in the entities of this tag."
+msgstr "Nessun costo importato per questi mesi nelle entità di questa etichetta."
+
+msgid "No other condition"
+msgstr "Nessun'altra condizione"
+
+msgid "No virtual tag yet. Example: the tag \"environment\" is \"Production\" when the provider tag env is prod, PRD or production."
+msgstr "Ancora nessuna etichetta virtuale. Esempio: l'etichetta «ambiente» vale «Production» quando l'etichetta env del fornitore è prod, PRD o production."
+
+msgid "Only with \"Use a default value\"."
+msgstr "Solo con «Usare un valore predefinito»."
+
+msgid "Order"
+msgstr "Ordine"
+
+msgid "Origin of the assigned value"
+msgstr "Origine del valore assegnato"
+
+msgid "Other conditions, all required"
+msgstr "Altre condizioni, tutte necessarie"
+
+msgid "Preview from (month)"
+msgstr "Anteprima da (mese)"
+
+msgid "Preview, without saving"
+msgstr "Anteprima, senza salvare"
+
+msgid "Production"
+msgstr "Production"
+
+msgid "Provider tag kept"
+msgstr "Etichetta del fornitore mantenuta"
+
+msgid "Rule"
+msgstr "Regola"
+
+#, php-format
+msgid "Rule %d"
+msgstr "Regola %d"
+
+msgid "Rules"
+msgstr "Regole"
+
+msgid "Rules, in order"
+msgstr "Regole, in ordine"
+
+msgid "Set by the virtual tag of the same name in a child entity"
+msgstr "Stabilito dall'etichetta virtuale con lo stesso nome di un'entità figlia"
+
+msgid "Show the costs allocated by this tag"
+msgstr "Mostrare i costi ripartiti per questa etichetta"
+
+msgid "Tag name"
+msgstr "Nome dell'etichetta"
+
+msgid "Tag name, only for a provider tag"
+msgstr "Nome dell'etichetta, solo per un'etichetta del fornitore"
+
+msgid "The first rule that fits gives the value. Separate several values with semicolons. Upper case and accents do not matter. To delete a rule, empty its field and its assigned value."
+msgstr "La prima regola adatta dà il valore. Separare più valori con punti e virgola. Maiuscole e accenti non contano. Per eliminare una regola, svuotare il suo campo e il valore assegnato."
+
+msgid "The rules only read the costs imported in this entity."
+msgstr "Le regole leggono solo i costi importati in questa entità."
+
+msgid "This virtual tag is inactive: this is what it would do once active."
+msgstr "Questa etichetta virtuale è inattiva: ecco cosa farebbe una volta attivata."
+
+msgid "Total, equal to the imported costs"
+msgstr "Totale, uguale ai costi importati"
+
+msgid "Value"
+msgstr "Valore"
+
+msgid "Values to compare"
+msgstr "Valori da confrontare"
+
+msgid "When no rule fits"
+msgstr "Quando nessuna regola è adatta"
+
+msgid "and"
+msgstr "e"
+
+msgid "no rule fits"
+msgstr "nessuna regola è adatta"
+
+msgid "prod; PRD; production"
+msgstr "prod; PRD; production"
+
+msgid "then assign"
+msgstr "allora assegnare"

@@ -41,6 +41,8 @@ they pay for.
   projection, notifications, proposed ticket when a budget is overrun.
 - **Cost anomalies** per provider and service, method explained on screen.
 - **Forecasts and trends**: month-end projection, three-month forecast with a confidence range.
+- **Virtual tags**: your own rules fill in or group the provider tags, with a preview, without changing
+  anything at the provider or in the imported costs.
 - **Showback and chargeback**: allocation per entity, cost centre or tag, chargeback rules with
   shared costs, **accounting export** and frozen closed months.
 - **Under-used resources**: stopped but billed VMs, unattached disks, unused reserved IPs, low CPU,

@@ -65,6 +65,7 @@ final class CostTables implements FeatureTables
                 `account` varchar(255) NOT NULL DEFAULT '',
                 `service` varchar(255) NOT NULL DEFAULT '',
                 `resource` varchar(255) NOT NULL DEFAULT '',
+                `region` varchar(255) NOT NULL DEFAULT '',
                 `cost` decimal(20,6) NOT NULL DEFAULT '0.000000',
                 `currency` char(3) NOT NULL DEFAULT 'EUR',
                 `tags` text,
@@ -83,6 +84,7 @@ final class CostTables implements FeatureTables
                 `resource` varchar(255) NOT NULL DEFAULT '',
                 `account` varchar(255) NOT NULL DEFAULT '',
                 `service` varchar(255) NOT NULL DEFAULT '',
+                `region` varchar(255) NOT NULL DEFAULT '',
                 `itemtype` varchar(100) DEFAULT NULL,
                 `items_id` int {$keySign} NOT NULL DEFAULT '0',
                 `users_id_link` int {$keySign} NOT NULL DEFAULT '0',
@@ -114,6 +116,13 @@ final class CostTables implements FeatureTables
             $migration->addField(self::RESOURCES, 'tags', 'text', ['after' => 'last_seen']);
             $migration->migrationOneTable(self::RESOURCES);
             self::copyTagsFromLines();
+        }
+        // Issue #168 : région des coûts importés à partir de cette version ; vide pour les anciens.
+        foreach ([self::LINES => 'resource', self::RESOURCES => 'service'] as $table => $after) {
+            if (!$DB->fieldExists($table, 'region')) {
+                $migration->addField($table, 'region', "varchar(255) NOT NULL DEFAULT ''", ['after' => $after]);
+                $migration->migrationOneTable($table);
+            }
         }
     }
 
