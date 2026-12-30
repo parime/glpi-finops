@@ -355,7 +355,7 @@ final class TimeCreditCosts
      */
     private static function fingerprint(array $cost): string
     {
-        return sha1((string) json_encode(array_map(
+        return hash('sha256', (string) json_encode(array_map(
             static fn (string $field): string => (string) ($cost[$field] ?? ''),
             self::FIELDS
         )));
