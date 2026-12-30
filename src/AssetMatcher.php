@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops;
 
+use Appliance;
 use CommonDBTM;
 use DbUtils;
 use ItemVirtualMachine;
@@ -221,6 +222,23 @@ final class AssetMatcher
         }
 
         return ['linked' => $linked, 'skipped' => $skipped];
+    }
+
+    /**
+     * Application qui porte ce nom dans l'entité (issue #131 : l'Inventaire Docker crée une application
+     * du nom de chaque namespace) ; null s'il n'y en a pas, ou plusieurs.
+     *
+     * @return array{id: int, name: string}|null
+     */
+    public static function applianceNamed(string $name, int $entity): ?array
+    {
+        $found = $name === '' ? [] : self::byField(['Appliance'], 'name', [$name], $entity);
+        $appliance = new Appliance();
+        if (count($found) !== 1 || !$appliance->can((int) explode(':', $found[0])[1], READ)) {
+            return null;
+        }
+
+        return ['id' => (int) $appliance->getID(), 'name' => (string) $appliance->getName()];
     }
 
     /**

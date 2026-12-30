@@ -22,7 +22,7 @@ namespace GlpiPlugin\Finops;
 use Session;
 
 /**
- * Comptes des sources lues par API (AWS, Azure, OVHcloud, Sangfor) : seuls les administrateurs de
+ * Comptes des sources lues par API (AWS, Azure, OVHcloud, Sangfor, OpenCost) : seuls les administrateurs de
  * la configuration de GLPI les créent, les modifient et les suppriment, car ils portent des secrets.
  */
 trait ConfigManagedRights

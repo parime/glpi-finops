@@ -33,7 +33,7 @@ use InvalidArgumentException;
  * refusée, le plugin reste installé : ses tâches sont réenregistrées (réglages par défaut), sans
  * que ce réenregistrement puisse masquer le refus (aucune exception).
  *
- * FinOps : les tâches de ses fonctionnalités (AWS, Azure, budgets, anomalies, forfaits de
+ * FinOps : les tâches de ses fonctionnalités (AWS, Azure, OpenCost, budgets, anomalies, forfaits de
  * temps). Valeurs littérales (fréquences en secondes, états et modes de CronTask) : les tests
  * unitaires lisent TASKS sans GLPI ; BackupTest vérifie les noms (CRON_NAME des classes) et les
  * constantes du cœur.
@@ -64,6 +64,18 @@ final class CronTasks
             'frequency' => 3600, // HOUR_TIMESTAMP
             'options'   => [
                 'comment' => 'Reads the Azure costs of the subscriptions marked for the scheduled read',
+                'mode'    => 1, // CronTask::MODE_INTERNAL
+                'state'   => 0, // CronTask::STATE_DISABLE
+            ],
+        ],
+        // Coûts Kubernetes lus par OpenCost (issue #131), une fois par jour, désactivée : l'administrateur
+        // l'active et coche les clusters.
+        [
+            'itemtype'  => \GlpiPlugin\Finops\OpenCostCluster::class,
+            'name'      => 'opencostallocation',
+            'frequency' => 86400, // DAY_TIMESTAMP
+            'options'   => [
+                'comment' => 'Reads the Kubernetes costs of the OpenCost clusters marked for the scheduled read',
                 'mode'    => 1, // CronTask::MODE_INTERNAL
                 'state'   => 0, // CronTask::STATE_DISABLE
             ],

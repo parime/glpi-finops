@@ -23,6 +23,7 @@ use DbUtils;
 use GlpiPlugin\Finops\Install\AwsTables;
 use GlpiPlugin\Finops\Install\AzureTables;
 use GlpiPlugin\Finops\Install\CostTables;
+use GlpiPlugin\Finops\Install\OpenCostTables;
 use GlpiPlugin\Finops\Install\OvhTables;
 use GlpiPlugin\Finops\Install\SangforTables;
 use Session;
@@ -438,7 +439,7 @@ final class DashboardCards
     }
 
     /**
-     * Comptes AWS, abonnements Azure, comptes OVHcloud et Sangfor des entités de la session dont la
+     * Comptes AWS, abonnements Azure, comptes OVHcloud et Sangfor, clusters OpenCost des entités de la session dont la
      * dernière lecture a échoué. Le lien vers leur réglage n'est donné qu'à qui peut les modifier.
      *
      * @param array<string, mixed> $params
@@ -450,7 +451,10 @@ final class DashboardCards
             return [];
         }
         $count = 0;
-        $tables = [AwsTables::ACCOUNTS, AzureTables::SUBSCRIPTIONS, OvhTables::ACCOUNTS, SangforTables::ACCOUNTS];
+        $tables = [
+            AwsTables::ACCOUNTS, AzureTables::SUBSCRIPTIONS, OvhTables::ACCOUNTS, SangforTables::ACCOUNTS,
+            OpenCostTables::CLUSTERS,
+        ];
         foreach ($tables as $table) {
             $count += countElementsInTable(
                 $table,
