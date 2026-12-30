@@ -18,6 +18,7 @@
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
+use GlpiPlugin\Finops\ExchangeRate;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\NativeCost;
 use GlpiPlugin\Finops\NativeCostMath;
@@ -46,6 +47,7 @@ $today = date('Y-m-d');
 $enabled = NativeCost::enabledTypes();
 $items = NativeCost::items($today);
 $rows = NativeCostReport::rows($items, $filters, $today);
+$tables = $enabled === [] ? [] : NativeCostMonths::tables($items, $today);
 
 Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_OVERVIEW);
 TemplateRenderer::getInstance()->display('@finops/nativecosts.html.twig', [
@@ -55,7 +57,10 @@ TemplateRenderer::getInstance()->display('@finops/nativecosts.html.twig', [
     'config_url' => Session::haveRight('config', UPDATE) ? ConfigPage::url(ConfigPage::TAB_NATIVE) : '',
     'enabled'    => $enabled,
     'hidden'     => array_values(array_diff($enabled, NativeCost::types())),
-    'tables'     => $enabled === [] ? [] : NativeCostMonths::tables($items, $today),
+    'tables'     => $tables,
+    // Total dans la devise de référence (issue #25).
+    'converted'  => ExchangeRate::convertTables($tables),
+    'rates_url'  => ExchangeRate::canManage() ? Menu::url(Menu::TAB_IMPORT) . '#finops-rates' : '',
     'rows'       => array_slice($rows, 0, NativeCostReport::MAX_ROWS),
     'count'      => count($rows),
     'filters'    => $filters,

@@ -23,6 +23,7 @@ use GlpiPlugin\Finops\ClosedMonth;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\CostImport;
+use GlpiPlugin\Finops\ExchangeRate;
 use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Import\PendingUpload;
@@ -173,6 +174,15 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'required'   => CsvCostParser::REQUIRED,
     'imports'    => CostImport::recent(),
     'can_purge'  => CostImport::canPurge(),
+    // Taux de change mensuels (issue #25), si une devise de référence est choisie.
+    'reference'     => ExchangeRate::reference(),
+    'rates'         => ExchangeRate::reference() === '' ? [] : ExchangeRate::listing(),
+    'rates_missing' => ExchangeRate::missing(date('Y-m-d')),
+    'rates_url'     => Menu::url('exchangerate'),
+    'rates_limit'   => ExchangeRate::MAX_ROWS,
+    'rates_month'   => (new DateTimeImmutable('first day of last month'))->format('Y-m'),
+    'can_rate'        => ExchangeRate::canManage(),
+    'can_delete_rate' => ExchangeRate::canManage(PURGE),
     // Lecture des fournisseurs d'IA générative (issue #171).
     'ai_accounts'   => AiAccount::listing(),
     'ai_url'        => Menu::url('aiprovider'),

@@ -1,0 +1,81 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Un mois par ligne : montant d'origine et taux de chaque devise, total converti (issue #25). #}
+{% import '@finops/_rate_macros.html.twig' as rates %}
+<div class="table-responsive">
+   <table class="table table-sm table-vcenter card-table table-striped">
+      <thead>
+         <tr>
+            <th scope="col">{{ __('Month', 'finops') }}</th>
+            <th scope="col">{{ __('Original amounts', 'finops') }}</th>
+            <th scope="col">{{ __('Rate of the month', 'finops') }}</th>
+            <th scope="col" class="text-end">{{ __('Converted total', 'finops') }}</th>
+         </tr>
+      </thead>
+      <tbody>
+         {% for row in converted.rows %}
+            <tr>
+               <td class="text-nowrap">{{ row.month }}</td>
+               <td class="text-nowrap">
+                  {% for part in row.amounts %}
+                     <div>{{ part.amount|number_format(2, '.', ' ') }} {{ part.currency }}</div>
+                  {% endfor %}
+               </td>
+               <td class="text-nowrap">
+                  {% for part in row.amounts %}
+                     <div>
+                        {% if part.currency == converted.reference %}
+                           <span class="text-muted">-</span>
+                        {% elseif part.rate is null %}
+                           <span class="badge bg-warning-subtle text-warning-emphasis">
+                              <i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>
+                              {{- __('No rate for %s: not converted', 'finops')|format(part.currency) -}}
+                           </span>
+                        {% else %}
+                           {{ rates.sentence(part.currency, part.rate, converted.reference) }}
+                        {% endif %}
+                     </div>
+                  {% endfor %}
+               </td>
+               <td class="text-end text-nowrap fw-bold">
+                  {% if row.partial and row.total is not null %}
+                     <span class="badge bg-warning-subtle text-warning-emphasis me-1">
+                        {{- __('Partial', 'finops') -}}
+                     </span>
+                  {% endif %}
+                  {{ row.total is null ? '-' : row.total|number_format(2, '.', ' ') }}
+               </td>
+            </tr>
+         {% endfor %}
+      </tbody>
+      <tfoot>
+         <tr class="fw-bold">
+            <td colspan="3">{{ __('Total', 'finops') }}</td>
+            <td class="text-end text-nowrap">
+               {% if converted.missing is not empty and converted.total is not null %}
+                  <span class="badge bg-warning-subtle text-warning-emphasis me-1">{{ __('Partial', 'finops') }}</span>
+               {% endif %}
+               {% if converted.total is null %}-{% else %}
+                  {{ converted.total|number_format(2, '.', ' ') }} {{ converted.reference }}
+               {% endif %}
+            </td>
+         </tr>
+      </tfoot>
+   </table>
+</div>
+<div class="card-footer small text-muted">
+   {{ __('Each amount is multiplied by the rate of its own month. Only the totals are rounded: the total can differ from the sum of the months by a few cents.', 'finops') }}
+</div>

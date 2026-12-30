@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\BudgetMonitor;
 use GlpiPlugin\Finops\BusinessMetric;
 use GlpiPlugin\Finops\CostReport;
+use GlpiPlugin\Finops\ExchangeRate;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\NativeCost;
 use GlpiPlugin\Finops\NativeCostMonths;
@@ -26,10 +27,17 @@ use GlpiPlugin\Finops\NativeCostMonths;
 // Page d'accueil du plugin, seule entrée de menu (Gestion > FinOps) : droit de lecture du plugin.
 Session::checkRight(Menu::RIGHTNAME, READ);
 
+$tables = CostReport::byProviderAndMonth();
+$nativeTables = NativeCost::types() === [] ? [] : NativeCostMonths::tables(NativeCost::items(date('Y-m-d')));
+
 Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_OVERVIEW);
 TemplateRenderer::getInstance()->display('@finops/overview.html.twig', [
     'tabs'       => Menu::tabs(Menu::TAB_OVERVIEW),
-    'tables'     => CostReport::byProviderAndMonth(),
+    'tables'     => $tables,
+    // Totaux dans la devise de référence (issue #25), null sans devise de référence.
+    'converted'        => ExchangeRate::convertTables($tables),
+    'native_converted' => ExchangeRate::convertTables($nativeTables),
+    'rates_url'        => ExchangeRate::canManage() ? Menu::url(Menu::TAB_IMPORT) . '#finops-rates' : '',
     'summary'    => CostReport::summary(),
     'import_url' => Session::haveRight(Menu::RIGHTNAME, CREATE) ? Menu::url(Menu::TAB_IMPORT) : '',
     'resources_url' => Menu::url(Menu::TAB_RESOURCES),
@@ -44,7 +52,7 @@ TemplateRenderer::getInstance()->display('@finops/overview.html.twig', [
     'unitcost_url' => Menu::url(Menu::TAB_UNITCOSTS),
     // Contrats et licences de GLPI (issue #15) : à côté des coûts importés, s'ils sont activés.
     'native_url'    => Menu::url(Menu::TAB_NATIVE),
-    'native_tables' => NativeCost::types() === [] ? [] : NativeCostMonths::tables(NativeCost::items(date('Y-m-d'))),
+    'native_tables' => $nativeTables,
     // Dépendance aux fournisseurs (issue #14).
     'dependency_url' => Menu::url(Menu::TAB_DEPENDENCY),
     // Coût des applications (issue #16).

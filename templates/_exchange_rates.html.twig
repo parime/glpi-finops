@@ -1,0 +1,152 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Taux de change mensuels (issue #25), dans Gestion > FinOps > Import quand une devise de référence est
+   choisie : saisie d'un taux, import CSV, taux manquants et taux enregistrés. #}
+{% import '@finops/_rate_macros.html.twig' as macros %}
+<div class="card mb-3" id="finops-rates">
+   <div class="card-header">
+      <h3 class="card-title">
+         <i class="ti ti-transform me-2" aria-hidden="true"></i>{{ __('Monthly exchange rates', 'finops') }}
+         <span class="badge bg-info-subtle text-info-emphasis ms-2">
+            {{ __('Reference currency: %s', 'finops')|format(reference) }}
+         </span>
+      </h3>
+   </div>
+   <div class="card-body">
+      <div class="alert alert-info d-block">
+         <strong>
+            <i class="ti ti-arrows-exchange me-1" aria-hidden="true"></i>
+            {{ __('The rate is the value of 1 unit of the other currency, in %s.', 'finops')|format(reference) }}
+         </strong>
+         <div>
+            {{ __('Example: if 1 USD is worth 0.92 %s, enter 0.92. If your source gives the opposite (1 %s = 1.087 USD), enter 1 divided by that number.', 'finops')|format(reference, reference) }}
+         </div>
+         <div class="mt-1">
+            {{ __('The rates are the same for all the entities. Nothing is fetched from the Internet. Once a month is closed, its rates can no longer be changed or deleted; a rate still missing can be added.', 'finops') }}
+         </div>
+      </div>
+      {% if rates_missing is not empty %}
+         <div class="alert alert-warning d-block" role="status">
+            <strong>
+               <i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>
+               {{ __('Rates missing for imported costs of the last 12 months:', 'finops') }}
+            </strong>
+            <ul class="mb-0">
+               {% for currency, months in rates_missing %}<li>{{ currency }}: {{ months|join(', ') }}</li>{% endfor %}
+            </ul>
+         </div>
+      {% endif %}
+      {% if can_rate %}
+         <div class="row g-4">
+            <form method="post" action="{{ rates_url }}" class="col-lg-6">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+               <h4 class="subheader">{{ __('Enter a rate', 'finops') }}</h4>
+               <div class="row g-2 align-items-end">
+                  <div class="col-sm-4">
+                     <label class="form-label" for="finops-rate-month">{{ __('Month', 'finops') }}</label>
+                     <input type="month" class="form-control" id="finops-rate-month" name="month" required
+                        placeholder="YYYY-MM" value="{{ rates_month }}" />
+                  </div>
+                  <div class="col-sm-3">
+                     <label class="form-label" for="finops-rate-currency">{{ __('Currency', 'finops') }}</label>
+                     <input type="text" class="form-control" id="finops-rate-currency" name="currency" required
+                        maxlength="3" pattern="[A-Za-z]{3}" placeholder="USD"
+                        value="{{ rates_missing|keys|first|default('') }}" />
+                  </div>
+                  <div class="col-sm-5">
+                     <label class="form-label" for="finops-rate-value">
+                        {{ __('Value of 1 unit, in %s', 'finops')|format(reference) }}
+                     </label>
+                     <input type="text" class="form-control" id="finops-rate-value" name="rate" required
+                        inputmode="decimal" maxlength="24" placeholder="0.92" />
+                  </div>
+                  <div class="col-12">
+                     <button type="submit" name="save" value="1" class="btn btn-primary">
+                        <i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save the rate', 'finops') }}
+                     </button>
+                  </div>
+               </div>
+            </form>
+            <form method="post" action="{{ rates_url }}" class="col-lg-6" enctype="multipart/form-data">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+               <h4 class="subheader">{{ __('Import rates from a CSV file', 'finops') }}</h4>
+               <label class="form-label" for="finops-rate-file">{{ __('CSV file', 'finops') }}</label>
+               <input type="file" class="form-control" id="finops-rate-file" name="file" required
+                  accept=".csv,.txt,text/csv,text/plain" />
+               <div class="form-hint">
+                  {{ __('First line: month, currency, rate. A reference_currency column is optional; when present, it must contain %s. If one line is wrong, nothing is imported.', 'finops')|format(reference) }}
+                  <br /><code>month;currency;reference_currency;rate</code>
+                  <br /><code>{{ rates_month }};{{ reference == 'USD' ? 'GBP' : 'USD' }};{{ reference }};0.92</code>
+               </div>
+               <button type="submit" name="import" value="1" class="btn btn-primary mt-2">
+                  <i class="ti ti-file-import me-1" aria-hidden="true"></i>{{ __('Import the rates', 'finops') }}
+               </button>
+            </form>
+         </div>
+      {% else %}
+         <p class="text-muted mb-0">
+            <i class="ti ti-lock me-1" aria-hidden="true"></i>
+            {{ __('To enter rates, make the root entity active: they apply to every entity.', 'finops') }}
+         </p>
+      {% endif %}
+   </div>
+   {% if rates is not empty %}
+      <div class="table-responsive">
+         <table class="table table-sm table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th scope="col">{{ __('Month', 'finops') }}</th>
+                  <th scope="col">{{ __('Rate', 'finops') }}</th>
+                  <th scope="col">{{ __('By', 'finops') }}</th>
+                  <th scope="col">{{ __('Last update') }}</th>
+                  <th scope="col"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for rate in rates %}
+                  <tr>
+                     <td class="text-nowrap">{{ rate.month }}</td>
+                     <td class="text-nowrap">{{ macros.sentence(rate.currency, rate.rate, reference) }}</td>
+                     <td>{{ rate.user }}</td>
+                     <td class="text-nowrap">{{ rate.date|formatted_datetime }}</td>
+                     <td class="text-end">
+                        {% if rate.closed %}
+                           <span class="badge bg-secondary-subtle text-secondary-emphasis">
+                              <i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Closed month', 'finops') }}
+                           </span>
+                        {% elseif can_delete_rate %}
+                           <form method="post" action="{{ rates_url }}"
+                              onsubmit="return confirm('{{ __('Delete this rate? The amounts of this month will no longer be converted.', 'finops')|e('js') }}');">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                              <input type="hidden" name="id" value="{{ rate.id }}" />
+                              <button type="submit" name="purge" value="1" class="btn btn-sm btn-outline-danger">
+                                 <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Delete', 'finops') }}
+                              </button>
+                           </form>
+                        {% endif %}
+                     </td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+      {% if rates|length >= rates_limit %}
+         <div class="card-footer small text-muted">
+            {{ __('Only the %d most recent rates are listed; the older ones are still used.', 'finops')|format(rates_limit) }}
+         </div>
+      {% endif %}
+   {% endif %}
+</div>
