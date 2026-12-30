@@ -144,13 +144,6 @@ msgstr "Cosa ci si aspetta:"
 msgid "What is this page for?"
 msgstr "A cosa serve questa pagina?"
 
-msgid ""
-"Google Cloud, Proxmox, Hyper-V and VMware are planned: see the roadmap "
-"issues of the project."
-msgstr ""
-"Google Cloud, Proxmox, Hyper-V e VMware sono previsti: vedere le issue della "
-"roadmap del progetto."
-
 msgid "All the settings of the FinOps plugin, and only here."
 msgstr "Tutte le impostazioni del plugin FinOps, e solo qui."
 
@@ -2213,11 +2206,6 @@ msgstr ""
 
 msgid "Power state"
 msgstr "Stato di accensione"
-
-msgid ""
-"Read automatically from Sangfor SCP; in a CSV file, a tag such as power=off."
-msgstr ""
-"Letto automaticamente da Sangfor SCP; in un file CSV, un tag come power=off."
 
 msgid "Attachment of disks and IP addresses"
 msgstr "Collegamento di dischi e indirizzi IP"
@@ -6288,17 +6276,6 @@ msgstr "Mesi da leggere la prima volta"
 
 msgid "Never count the same cost twice"
 msgstr "Non contare mai due volte lo stesso costo"
-
-msgid ""
-"Nodes come from AWS, Azure, OVHcloud, Sangfor or a cost file: keep the first "
-"choice, no total changes. With the second one, the costs are added once each "
-"month is over. You can change your mind: the months that are not closed are "
-"computed again."
-msgstr ""
-"I nodi provengono da AWS, Azure, OVHcloud, Sangfor o da un file di costi: "
-"mantenere la prima scelta, nessun totale cambia. Con la seconda, i costi si "
-"aggiungono al termine di ogni mese. È possibile cambiare idea: i mesi non "
-"chiusi sono ricalcolati."
 
 msgid ""
 "Off by default: the identity of the server is then no longer checked. "
