@@ -7005,116 +7005,116 @@ msgid ""
 "nodes split between the namespaces. Detail per workload:"
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 #, php-format
 msgid "%1$s of %2$s days read"
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 #, php-format
 msgid "%d workload"
 msgid_plural "%d workloads"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 msgid "Application in GLPI"
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 msgid ""
 "Check the split of the month, then link each namespace to its application. "
 "Nothing is linked without your click."
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 msgid "Cost according to OpenCost"
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 #, php-format
 msgid "Cost according to OpenCost: %s"
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 #, php-format
 msgid "Idle capacity: %1$s (%2$s %%)"
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 #, php-format
 msgid "Link all the proposals (%d)"
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 msgid "Namespace"
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 msgid "Namespaces and workloads"
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 msgid "No cost read yet."
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 #, php-format
 msgid ""
 "No imported cost matches \"%1$s: %2$s\" for this month: there is nothing to "
 "split yet."
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 msgid "OpenCost gave no cost for this month."
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 msgid "Paid but used by no workload."
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 msgid "Pods without a controller"
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 msgid "See the split in the allocation"
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 msgid ""
 "See which namespace and workload uses the money of a Kubernetes cluster, and "
 "what is paid without being used."
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 msgid "Settings"
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 msgid "Share of the billed cost"
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 #, php-format
 msgid ""
 "The costs already imported for \"%1$s: %2$s\" are split according to "
 "OpenCost. No total changes."
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 msgid ""
 "These figures are an estimate, added to no total. To split the real cost, an "
 "administrator chooses the costs that pay for the nodes in the settings."
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 msgid ""
 "This cluster is billed nowhere else: the costs of this month are added to "
 "the totals of FinOps."
 msgstr ""
 
-#: templates/opencost.html.twig
+#: templates/opencost_costs.html.twig
 msgid ""
 "This cluster is billed nowhere else: the costs of this month will be added "
 "to the totals once the month is over."

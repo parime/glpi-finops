@@ -4571,7 +4571,7 @@ msgid "Give the cluster a name."
 msgstr "Podaj nazwę klastra."
 
 msgid "The address of OpenCost is https:// followed by its name or IP address, and an optional port, without path."
-msgstr "Adres OpenCost to https://, po nim nazwa lub adres IP i opcjonalny port, bez ścieżki."
+msgstr "Adres OpenCost to https:// i po nim nazwa lub adres IP i opcjonalny port, bez ścieżki."
 
 msgid "Give the currency of OpenCost as a three-letter code (EUR, USD...)."
 msgstr "Podaj walutę OpenCost jako kod trzyliterowy (EUR, USD...)."

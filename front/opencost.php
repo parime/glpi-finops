@@ -107,7 +107,7 @@ foreach (OpenCostCluster::listing() as $row) {
 $options = OpenCostCluster::options();
 
 Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_ALLOCATION);
-TemplateRenderer::getInstance()->display('@finops/opencost.html.twig', [
+TemplateRenderer::getInstance()->display('@finops/opencost_costs.html.twig', [
     'tabs'           => Menu::tabs(Menu::TAB_ALLOCATION),
     'cluster'        => $summary,
     'scopes'         => $options['scopes'],

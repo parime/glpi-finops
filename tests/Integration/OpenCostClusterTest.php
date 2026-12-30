@@ -104,7 +104,8 @@ final class OpenCostClusterTest extends TestCase
     {
         $line = [
             'provider' => 'finops-test-cloud', 'account' => self::NODES, 'service' => 'nodes', 'resource' => '',
-            'usage_date' => $month . '-01', 'usage_month' => $month, 'cost' => (string) $cost, 'currency' => 'EUR', 'tags' => '',
+            'usage_date' => $month . '-01', 'usage_month' => $month,
+            'cost' => (string) $cost, 'currency' => 'EUR', 'tags' => '',
             'source_key' => hash('sha256', self::NODES . $month . $cost),
         ];
         $result = (new CostImporter())->import(['rows' => [$line], 'rejected' => 0], 0, self::NODES, 'csv');
