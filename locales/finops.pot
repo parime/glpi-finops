@@ -6677,6 +6677,7 @@ msgstr ""
 msgid "then assign"
 msgstr ""
 
+
 #: front/opencost.php:40
 msgid "Kubernetes cluster saved."
 msgstr ""
@@ -7129,3 +7130,4 @@ msgid ""
 "These amounts are already counted with the nodes of the cluster: do not add "
 "them to the costs above."
 msgstr ""
+
