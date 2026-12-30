@@ -189,10 +189,7 @@ class Resource extends RecordBase
                 $asset = [
                     'type'     => $item::getTypeName(1),
                     'icon'     => $item::getIcon(),
-                    'name'     => $item->getName(),
-                    // Lien seulement vers un actif que l'utilisateur peut lire.
-                    'url'      => $item->canViewItem() ? $item->getLinkURL() : '',
-                ];
+                ] + LinkedItem::present($item);
             }
         }
 

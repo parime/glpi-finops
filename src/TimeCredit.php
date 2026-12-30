@@ -440,14 +440,14 @@ class TimeCredit extends RecordBase
             if ($user->getFromDB((int) $row['users_id'])) {
                 $manager = [
                     'name' => $user->getFriendlyName(),
-                    'url'  => $user->canViewItem() ? $user->getLinkURL() : '',
+                    'url'  => $user->can((int) $user->getID(), READ) ? $user->getLinkURL() : '',
                 ];
             }
         }
         $contract = null;
         $item = new Contract();
         if ($item->getFromDB((int) $row['contracts_id'])) {
-            $contract = ['name' => $item->getName(), 'url' => $item->canViewItem() ? $item->getLinkURL() : ''];
+            $contract = LinkedItem::present($item);
         }
 
         return [

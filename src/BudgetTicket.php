@@ -224,15 +224,13 @@ class BudgetTicket extends RecordBase
                 'period_key' => (string) $row['period_key'],
                 'level'      => (string) $row['level'],
                 'date'       => (string) $row['date_creation'],
-                'name'       => (string) $ticket->fields['name'],
                 'status'     => (string) Ticket::getStatus($status),
                 'is_open'    => empty($ticket->fields['is_deleted']) && !in_array(
                     $status,
                     array_merge(Ticket::getSolvedStatusArray(), Ticket::getClosedStatusArray()),
                     true
                 ),
-                'url'        => $ticket->canViewItem() ? Ticket::getFormURLWithID((int) $row['tickets_id']) : '',
-            ];
+            ] + LinkedItem::present($ticket);
         }
 
         return $rows;

@@ -266,7 +266,10 @@ final class TagCompliance
                 if (!isset($users[$id])) {
                     $user = new User();
                     $users[$id] = $user->getFromDB($id)
-                        ? ['name' => $user->getFriendlyName(), 'url' => $user->canViewItem() ? $user->getLinkURL() : '']
+                        ? [
+                            'name' => $user->getFriendlyName(),
+                            'url'  => $user->can((int) $user->getID(), READ) ? $user->getLinkURL() : '',
+                        ]
                         : ['name' => '', 'url' => ''];
                 }
                 $owner = array_merge($owner, $users[$id]);

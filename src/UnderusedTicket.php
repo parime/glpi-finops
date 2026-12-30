@@ -204,15 +204,13 @@ class UnderusedTicket extends RecordBase
             $rows[(int) $row['plugin_finops_resources_id']][] = [
                 'tickets_id' => (int) $row['tickets_id'],
                 'detection'  => (string) $row['detection'],
-                'name'       => (string) $ticket->fields['name'],
                 'status'     => (string) Ticket::getStatus($status),
                 'is_open'    => empty($ticket->fields['is_deleted']) && !in_array(
                     $status,
                     array_merge(Ticket::getSolvedStatusArray(), Ticket::getClosedStatusArray()),
                     true
                 ),
-                'url'        => $ticket->canViewItem() ? Ticket::getFormURLWithID((int) $row['tickets_id']) : '',
-            ];
+            ] + LinkedItem::present($ticket);
         }
 
         return $rows;
