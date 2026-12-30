@@ -77,22 +77,31 @@ final class Allocation
 
     /**
      * Showback : coût de chaque valeur de l'axe sur la période, par devise, du plus cher au moins
-     * cher, la ligne « non affecté » à part.
+     * cher, la ligne « non affecté » à part. $extra ajoute des lignes au même format que les coûts
+     * importés (coûts du support, issue #166).
      *
+     * @param iterable<array<string, mixed>> $extra
      * @return list<array{currency: string, rows: list<array{key: string, label: string, cost: float,
      *     share: float}>, unallocated: float, unallocated_share: float, total: float}>
      */
-    public static function showback(string $from, string $to, string $dimension, string $tagKey = ''): array
-    {
+    public static function showback(
+        string $from,
+        string $to,
+        string $dimension,
+        string $tagKey = '',
+        iterable $extra = []
+    ): array {
         $tagKey = self::tagKey($dimension, $tagKey);
         $sums = [];
         $labels = [];
-        foreach (self::lines($from, $to) as $line) {
-            $value = AllocationMath::dimensionValue($line, $dimension, $tagKey);
-            $key = AllocationMath::groupKey($value);
-            $currency = (string) $line['currency'];
-            $sums[$currency][$key] = ($sums[$currency][$key] ?? 0.0) + (float) $line['total'];
-            $labels[$key] ??= $value;
+        foreach ([self::lines($from, $to), $extra] as $lines) {
+            foreach ($lines as $line) {
+                $value = AllocationMath::dimensionValue($line, $dimension, $tagKey);
+                $key = AllocationMath::groupKey($value);
+                $currency = (string) $line['currency'];
+                $sums[$currency][$key] = ($sums[$currency][$key] ?? 0.0) + (float) $line['total'];
+                $labels[$key] ??= $value;
+            }
         }
         ksort($sums);
         $tables = [];

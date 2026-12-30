@@ -134,6 +134,16 @@ final class InstallerTest extends TestCase
             $this->assertSame(Config::DEFAULTS['budget_warning'], $saved['budget_warning']);
             $this->assertSame(Config::DEFAULTS['cost_center_tag'], $saved['cost_center_tag']);
 
+            // Relevé du temps passé (issue #166) : enregistré à part (onglet Support), jamais remis à zéro
+            // par l'onglet Général.
+            $this->assertSame(
+                ['support_rate' => '80', 'support_free_categories' => ''],
+                Config::saveSupport(['support_rate' => ' 80 ', 'support_free_categories' => ['-1', '99999999']])
+            );
+            $this->assertArrayNotHasKey('support_rate', Config::save([]));
+            $this->assertSame('80', Config::load()['support_rate']);
+            $this->assertSame('', Config::saveSupport(['support_rate' => '-5'])['support_rate']);
+
             // Répartition (issue #7) : règle connue seulement.
             $this->assertSame('even', Config::save(['allocation_method' => 'even'])['allocation_method']);
             $saved = Config::save(['allocation_method' => 'bogus']);
