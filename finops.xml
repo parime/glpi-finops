@@ -33,6 +33,7 @@ Compatible with GLPI 11 and 12, PHP 8.2 and later.
 - Month-end projection and three-month forecast with a confidence range, trend per provider and service.
 - Showback per entity, cost centre or tag, chargeback rules with shared costs, accounting export and closed months that can no longer change.
 - Under-used resources: stopped but billed VMs, unattached disks, unused reserved IPs, low CPU, with a review ticket.
+- Microsoft 365 licenses paid for and not used (read only, no name stored), with the estimated monthly saving and a review ticket.
 - GLPI dashboard cards.
 
 **With our other plugins**
@@ -67,6 +68,7 @@ Compatible GLPI 11 et 12, PHP 8.2 et plus.
 - Projection de fin de mois et prévision à trois mois avec une fourchette, tendance par fournisseur et par service.
 - Showback par entité, centre de coût ou étiquette, règles de refacturation avec coûts partagés, export comptable et mois clos qui ne bougent plus.
 - Ressources sous-utilisées : VM arrêtées mais facturées, disques non attachés, adresses IP réservées inutilisées, CPU faible, avec un ticket de revue.
+- Licences Microsoft 365 payées et non utilisées (lecture seule, aucun nom enregistré), avec l’économie mensuelle estimée et un ticket de revue.
 - Cartes pour le tableau de bord de GLPI.
 
 **Avec nos autres plugins**

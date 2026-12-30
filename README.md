@@ -20,6 +20,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
   service, appels payants bornés), API Azure Cost Management (détail des coûts d'un abonnement, un
   rapport par mois terminé, principal de service en lecture seule), OVHcloud (factures et consommation Public Cloud) et Sangfor SCP
   (machines virtuelles chiffrées selon votre grille de prix).
+- **Licences Microsoft 365** achetées, attribuées et inutilisées (Microsoft Graph, lecture seule) :
+  économie mensuelle estimée et ticket de revue ; aucun nom enregistré, rien d'ajouté aux totaux.
 - **Coûts par fournisseur et par mois**, une table par devise : le plugin n'additionne jamais deux
   devises.
 
