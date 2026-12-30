@@ -659,7 +659,75 @@ s'additionnent donc pas. Relier un fournisseur demande le droit de modifier de F
 l'entité de la fiche. Vous ne voyez que les fournisseurs et les processus que GLPI et GRC Manager vous
 laissent lire ; rien n'est modifié dans GRC Manager.
 
-### Étape 26 : Sauvegarder et restaurer les données du plugin
+### Étape 26 : Connaître le coût complet d'une application
+
+1. Dans GLPI, **Gestion > Applicatifs**, ouvrez une application et ajoutez ses serveurs et ses logiciels dans
+   l'onglet **Éléments**, ses contrats dans l'onglet **Contrats**.
+2. Dans FinOps, rattachez les ressources facturées à ces serveurs ou à l'application (onglet **Ressources**),
+   puis choisissez les contrats et les licences à compter (**Coûts > Contrats et licences**).
+3. L'onglet **Coût** de l'application donne le total des 12 derniers mois terminés, le détail par nature et
+   par mois, puis chaque élément avec la part comptée. **Aucun coût connu** signale ce qui manque au total.
+4. **Gestion > FinOps > Coûts**, bouton **Coût des applications** : le total de chaque application sur 1, 3, 6
+   ou 12 mois, une table par monnaie.
+
+La règle : chaque coût n'est compté qu'une fois, et ce que partagent plusieurs éléments ou applications est
+divisé en parts égales entre eux. Exemple : un serveur à 100 € par mois utilisé par deux applications compte
+pour 50 € dans chacune ; un contrat qui couvre quatre serveurs, dont un seul dans l'application, y compte pour
+un quart.
+
+À savoir : le total est marqué **partiel** si vos droits ou vos entités vous cachent un élément. Les liens
+d'aujourd'hui s'appliquent à tous les mois affichés, même clos. Le prix d'achat du matériel n'est pas compté.
+Si le plugin GRC Manager est actif, les processus métier qui dépendent de l'application s'affichent aussi.
+
+### Étape 27 : Facturer un forfait par catégorie, remettre un relevé et ouvrir la vue client
+
+1. **Gestion > FinOps > Budgets**, bouton **Forfaits de temps**, ouvrir un forfait. Dans **Tarifs par
+   catégorie de tâche**, choisir une catégorie (vide : toutes celles qui n'ont pas de tarif propre), le
+   tarif horaire et son premier jour. Pour une hausse, ajouter un nouveau tarif avec sa date : les tâches
+   plus anciennes gardent l'ancien. La valeur du temps consommé s'affiche par tarif ; le montant est
+   arrondi au centième pour chaque tarif, sur le total de ses heures.
+2. **Gestion > FinOps > Coûts > Coûts du support > Temps passé par client** : choisir le client et le
+   mois. **Forfaits de temps à la fin du mois** donne le crédit, le temps consommé et le reste de chaque
+   forfait. **Clore le mois** garde ces chiffres avec les lignes.
+3. **Relevé client (PDF)** produit un document par client, sans nom de technicien ni montant ; **PDF avec
+   tarifs et montants** les ajoute. Un mois non clos est marqué « Provisoire ». Il faut le droit de voir
+   tous les tickets et les tâches privées, pour qu'aucune tâche ne manque.
+4. Pour que les clients suivent eux-mêmes leur solde : **Administration > Profils**, ouvrir le profil de
+   vos clients (interface simplifiée), onglet **FinOps**, cocher **Lecture** sur la ligne **Vue client des
+   forfaits de temps**. À leur prochaine connexion, ils trouvent **Plugins > FinOps** dans leur menu.
+
+La vue client montre les forfaits de l'entité active, le nom donné à chaque forfait, et le détail des seuls
+tickets et tâches que la personne peut lire dans GLPI ; le temps des autres tâches est donné en un total.
+Elle ne montre jamais de tarif, de montant, de commentaire ni de motif de tâche non décomptée. Un forfait
+posé sur un contrat de l'entité parente n'y figure pas, car son solde est partagé entre plusieurs clients.
+
+### Étape 28 : Facturer un déplacement, traiter les tickets hors contrat et écrire les coûts dans les tickets
+
+1. **Gestion > FinOps > Coûts > Coûts du support > Temps passé par client**, choisir le client et le mois.
+   Dans **Frais forfaitaires du mois**, ouvrir **Ajouter un frais forfaitaire** : date, type (déplacement,
+   mise en route, autre), description, montant et, si besoin, numéro du ticket. Le frais s'ajoute au
+   montant à facturer, au **PDF avec tarifs et montants** et à l'export comptable du relevé. Une fois le mois
+   clos, il ne change plus : rouvrir le mois pour le corriger.
+2. Bouton **Tickets hors contrat** de la même page : les tickets dont le temps n'est couvert par aucun
+   forfait, avec la raison (aucun contrat lié, ou contrat sans forfait à ces dates) et les forfaits qui
+   pourraient convenir. Lier le ticket au bon contrat (onglet **Contrats** du ticket), ajouter un forfait au
+   contrat, ou facturer le temps à part.
+3. Pour retrouver le temps décompté dans l'onglet **Coûts** des tickets : page de configuration du plugin,
+   onglet **Support**, cocher **Écrire les coûts de ticket à partir des forfaits de temps** (désactivé par
+   défaut). Ouvrir ensuite un forfait : la carte **Coûts des tickets dans GLPI** annonce ce qui sera ajouté,
+   mis à jour ou retiré, puis **Écrire les coûts dans les tickets** le fait. Relancer après un changement met
+   les coûts à jour, sans doublon.
+
+Un coût saisi ou modifié à la main n'est jamais touché. Un ticket qui porte déjà un tel coût avec une durée est
+laissé tel quel, pour ne pas compter son temps deux fois. Il faut les droits de GLPI sur les tickets et leurs
+coûts. Retirer les coûts avant de supprimer un forfait ou de désinstaller le plugin : sinon ils restent dans
+les tickets et sont ensuite considérés comme saisis à la main.
+
+Un forfait posé sur le contrat d'une entité parente ne vaut pas de lui-même pour les entités filles : un ticket
+d'une entité fille ne le consomme que s'il est lié à ce contrat. Pour donner ses propres heures à une entité
+fille, y créer un contrat et un forfait.
+
+### Étape 29 : Sauvegarder et restaurer les données du plugin
 
 Le plugin sauvegarde ses données avant de les modifier ou de les supprimer : une désinstallation
 faite par erreur ou une mise à jour qui échoue à mi-chemin ne coûte pas les données. Composant
@@ -736,7 +804,7 @@ forfaits). Traiter ces fichiers comme la base de GLPI : accès limité, mention 
 traitements, durée de conservation de votre politique. Le plugin ne supprime jamais une
 sauvegarde : retirer à la main celles qui ne servent plus.
 
-### Étape 27 : Enregistrer une vue des coûts et la recevoir par courriel
+### Étape 30 : Enregistrer une vue des coûts et la recevoir par courriel
 
 1. Ouvrez **Gestion > FinOps > Coûts**, puis **Vues enregistrées**, et cliquez sur **Nouvelle vue**.
 2. Donnez un nom, choisissez la période (mois en cours, mois précédent ou 12 derniers mois), le
@@ -1390,7 +1458,73 @@ Good to know: an item shared by several processes counts in each of them, so do 
 Linking a supplier requires the FinOps update right and access to the entity of the supplier. You only see
 the suppliers and the processes that GLPI and GRC Manager let you read; nothing is changed in GRC Manager.
 
-### Step 26: Back up and restore the plugin data
+### Step 26: Know the full cost of an application
+
+1. In GLPI, **Management > Appliances**, open an application and add its servers and software in the **Items**
+   tab, its contracts in the **Contracts** tab.
+2. In FinOps, link the billed resources to these servers or to the application (**Resources** tab), then choose
+   the contracts and licenses to count (**Costs > Contracts and licenses**).
+3. The **Cost** tab of the application gives the total of the last 12 complete months, the detail by nature and
+   by month, then each item with the share that is counted. **No known cost** shows what the total is missing.
+4. **Management > FinOps > Costs**, **Application costs** button: the total of each application over 1, 3, 6 or
+   12 months, one table per currency.
+
+The rule: each cost is counted only once, and what several items or applications share is divided equally
+between them. Example: a server at 100 € per month used by two applications counts for 50 € in each; a contract
+covering four servers, only one of them in the application, counts for a quarter.
+
+Good to know: the total is marked **partial** if your rights or entities hide an item from you. The links of
+today apply to every month shown, even closed ones. The purchase price of the equipment is not counted. If the
+GRC Manager plugin is active, the business processes that depend on the application are shown too.
+
+### Step 27: Rate a credit by category, hand over a statement and open the customer view
+
+1. **Management > FinOps > Budgets**, **Time credits** button, open a credit. In **Rates by task
+   category**, choose a category (empty: all those without their own rate), the hourly rate and its first
+   day. For an increase, add a new rate with its date: older tasks keep the old one. The value of the
+   consumed time is shown by rate; the amount is rounded to the cent for each rate, on the total of its
+   hours.
+2. **Management > FinOps > Costs > Support costs > Time spent by customer**: choose the customer and the
+   month. **Time credits at the end of the month** gives the credit, the time used and the time left of
+   each credit. **Close the month** keeps these figures with the lines.
+3. **Customer statement (PDF)** produces a document per customer, without technician names or amounts;
+   **PDF with rates and amounts** adds the rates and amounts. A month that is not closed is marked
+   "Provisional". You need the right to see all tickets and private tasks, so that no task is missing.
+4. To let customers follow their own balance: **Administration > Profiles**, open the profile of your
+   customers (simplified interface), **FinOps** tab, tick **Read** on the **Customer view of the time
+   credits** line. At their next login they find **Plugins > FinOps** in their menu.
+
+The customer view shows the credits of the active entity, the name given to each credit, and the detail of
+only the tickets and tasks the person can read in GLPI; the time of the other tasks is given as one total.
+It never shows a rate, an amount, a comment or the reason why a task is not counted. A credit set on a
+contract of the parent entity is not listed, because its balance is shared between several customers.
+
+### Step 28: Bill a trip, handle tickets outside any contract and write the costs in the tickets
+
+1. **Management > FinOps > Costs > Support costs > Time spent by customer**, choose the customer and the
+   month. In **Flat fees of the month**, open **Add a flat fee**: date, type (travel, setup, other),
+   description, amount and, if needed, the ticket number. The fee is added to the amount to bill, to the
+   **PDF with rates and amounts** and to the accounting export of the statement. Once the month is closed it
+   no longer changes: reopen the month to correct it.
+2. **Tickets outside any contract** button on the same page: the tickets whose time is covered by no time
+   credit, with the reason (no linked contract, or a contract without a credit on these dates) and the
+   credits that could apply. Link the ticket to the right contract (**Contracts** tab of the ticket), add a
+   credit to the contract, or bill the time separately.
+3. To find the counted time in the **Costs** tab of the tickets: configuration page of the plugin, **Support**
+   tab, tick **Write ticket costs from the time credits** (off by default). Then open a credit: the **Ticket
+   costs in GLPI** card tells what will be added, updated or removed, and **Write the costs in the tickets**
+   does it. Running it again after a change updates the costs, without duplicates.
+
+A cost entered or changed by hand is never touched. A ticket that already has such a cost with a duration is
+left as it is, so that its time is not counted twice. You need the GLPI rights on the tickets and their costs.
+Remove the costs before deleting a credit or uninstalling the plugin: otherwise they stay in the tickets and
+are then treated as entered by hand.
+
+A credit set on the contract of a parent entity does not apply by itself to the child entities: a ticket of a
+child entity uses it only if it is linked to that contract. To give a child entity its own hours, create a
+contract and a credit in it.
+
+### Step 29: Back up and restore the plugin data
 
 The plugin backs up its data before changing or deleting it: an uninstallation made by mistake or
 an update that fails halfway does not lose the data. Common component of all our plugins
@@ -1462,7 +1596,7 @@ key. A value whose name suggests a secret without being encrypted is never copie
 access, entry in the record of processing activities, retention period of your policy. The plugin
 never deletes a backup: remove the ones no longer needed by hand.
 
-### Step 27: Save a cost view and receive it by email
+### Step 30: Save a cost view and receive it by email
 
 1. Open **Management > FinOps > Costs**, then **Saved views**, and click **New view**.
 2. Give a name, choose the period (current month, previous month or last 12 months), the grouping and,
