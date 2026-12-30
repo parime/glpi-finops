@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Tests\Integration;
 
+use GlpiPlugin\Finops\Ai\AiException;
 use GlpiPlugin\Finops\Aws\AwsException;
 use GlpiPlugin\Finops\Compat\Http;
 use GlpiPlugin\Finops\Ovh\OvhException;
@@ -43,11 +44,12 @@ final class ProviderErrorTest extends TestCase
             'Sangfor SCP' => [ScpException::class],
             'OVHcloud'    => [OvhException::class],
             'AWS'         => [AwsException::class],
+            'IA'          => [AiException::class],
         ];
     }
 
     /**
-     * @param class-string<ScpException|OvhException|AwsException> $class
+     * @param class-string<ScpException|OvhException|AwsException|AiException> $class
      * @return list<string>
      */
     private static function reasons(string $class): array
@@ -63,7 +65,7 @@ final class ProviderErrorTest extends TestCase
     }
 
     /**
-     * @param class-string<ScpException|OvhException|AwsException> $class
+     * @param class-string<ScpException|OvhException|AwsException|AiException> $class
      */
     #[DataProvider('exceptions')]
     public function testEachReasonHasItsOwnLabelWithoutTheDetail(string $class): void

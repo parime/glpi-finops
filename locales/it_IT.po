@@ -4457,3 +4457,193 @@ msgstr "prod; PRD; production"
 
 msgid "then assign"
 msgstr "allora assegnare"
+
+msgid "Generative AI account saved."
+msgstr "Account di IA generativa salvato."
+
+msgid "Generative AI account deleted; the costs already read are kept."
+msgstr ""
+"Account di IA generativa eliminato; i costi già letti sono conservati."
+
+#, php-format
+msgid "AI provider read failed, the costs already read are kept: %s"
+msgstr ""
+"Lettura del fornitore di IA non riuscita, i costi già letti sono conservati:"
+" %s"
+
+msgid "The AI provider cannot be reached (network, proxy or firewall)."
+msgstr "Il fornitore di IA non è raggiungibile (rete, proxy o firewall)."
+
+msgid ""
+"The AI provider refused the key: an administration key of the organization "
+"is needed."
+msgstr ""
+"Il fornitore di IA ha rifiutato la chiave: serve una chiave di "
+"amministrazione dell'organizzazione."
+
+msgid ""
+"The AI provider refused the request: check that this organization has access"
+" to the cost API."
+msgstr ""
+"Il fornitore di IA ha rifiutato la richiesta: verificare che questa "
+"organizzazione abbia accesso all'API dei costi."
+
+msgid "The AI provider refreshed its data during the read: read again."
+msgstr ""
+"Il fornitore di IA ha aggiornato i dati durante la lettura: ripetere la "
+"lettura."
+
+msgid ""
+"The AI provider limits the number of calls: try again in a few minutes."
+msgstr ""
+"Il fornitore di IA limita il numero di chiamate: riprovare tra qualche "
+"minuto."
+
+msgid "The AI provider is unavailable: try again later."
+msgstr "Il fornitore di IA non è disponibile: riprovare più tardi."
+
+msgid "The key of this account is missing."
+msgstr "Manca la chiave di questo account."
+
+msgid "The AI provider sent an unexpected answer."
+msgstr "Il fornitore di IA ha inviato una risposta inattesa."
+
+msgid "Generative AI account"
+msgid_plural "Generative AI accounts"
+msgstr[0] "Account di IA generativa"
+msgstr[1] "Account di IA generativa"
+
+msgid "Choose an AI provider of the list."
+msgstr "Scegliere un fornitore di IA dall'elenco."
+
+msgid ""
+"An administration key only contains letters, digits, hyphens and "
+"underscores."
+msgstr ""
+"Una chiave di amministrazione contiene solo lettere, cifre, trattini e "
+"trattini bassi."
+
+msgid "The administration key is required."
+msgstr "La chiave di amministrazione è obbligatoria."
+
+msgid ""
+"Not saved: the provider changed. Enter the administration key of the new "
+"one."
+msgstr ""
+"Non salvato: il fornitore è cambiato. Inserire la chiave di amministrazione "
+"di quello nuovo."
+
+#, php-format
+msgid ""
+"AI provider read: %1$d new lines, %2$d already known, %3$d amounts "
+"corrected."
+msgstr ""
+"Fornitore di IA letto: %1$d righe nuove, %2$d già note, %3$d importi "
+"corretti."
+
+#, php-format
+msgid "Lines the provider gives without an API key: %d."
+msgstr "Righe che il fornitore fornisce senza chiave API: %d."
+
+#, php-format
+msgid "Unreadable lines left out: %d."
+msgstr "Righe illeggibili scartate: %d."
+
+msgid "Generative AI (OpenAI, Anthropic)"
+msgstr "IA generativa (OpenAI, Anthropic)"
+
+msgid ""
+"Daily costs per project, model and API key, read on request from the cost "
+"API of the provider. Prompts and answers are never read."
+msgstr ""
+"Costi giornalieri per progetto, modello e chiave API, letti su richiesta "
+"dall'API dei costi del fornitore. Le richieste e le risposte non vengono mai"
+" lette."
+
+msgid "Add a generative AI account"
+msgstr "Aggiungere un account di IA generativa"
+
+msgid "Administration key"
+msgstr "Chiave di amministrazione"
+
+msgid ""
+"An administration key of the organization, created by an owner in the "
+"console of the provider: Admin keys at OpenAI, Admin API keys at Anthropic. "
+"An ordinary API key does not give access to the costs. The plugin only calls"
+" the cost API: it changes nothing and never reads prompts or answers. The "
+"key is encrypted by GLPI and never shown again."
+msgstr ""
+"Una chiave di amministrazione dell'organizzazione, creata da un proprietario"
+" nella console del fornitore: Admin keys su OpenAI, Admin API keys su "
+"Anthropic. Una normale chiave API non dà accesso ai costi. Il plugin chiama "
+"solo l'API dei costi: non modifica nulla e non legge mai richieste o "
+"risposte. La chiave è cifrata da GLPI e non viene più mostrata."
+
+msgid ""
+"Anthropic: amounts are in US dollars, after discounts and before credits, "
+"from 1 January 2026; an Enterprise organization gets neither the workspace "
+"nor the API key."
+msgstr ""
+"Anthropic: gli importi sono in dollari USA, dopo gli sconti e prima dei "
+"crediti, dal 1º gennaio 2026; un'organizzazione Enterprise non ottiene né lo"
+" spazio di lavoro né la chiave API."
+
+msgid "Delete this generative AI account? The costs already read are kept."
+msgstr ""
+"Eliminare questo account di IA generativa? I costi già letti sono "
+"conservati."
+
+msgid "For another provider, import its costs in the FOCUS or CSV format."
+msgstr "Per un altro fornitore, importare i costi in formato FOCUS o CSV."
+
+msgid "Generative AI accounts"
+msgstr "Account di IA generativa"
+
+msgid ""
+"Names: projects, workspaces and API keys arrive as identifiers, the same as "
+"in the console of the provider."
+msgstr ""
+"I nomi: progetti, spazi di lavoro e chiavi API arrivano come identificatori,"
+" gli stessi della console del fornitore."
+
+msgid "Nothing is read until someone clicks Read now on the import page."
+msgstr ""
+"Non viene letto nulla finché qualcuno non fa clic su «Leggi ora» nella "
+"pagina di importazione."
+
+msgid ""
+"Shown in the import journal, for example the organization or the department."
+msgstr ""
+"Mostrato nel registro delle importazioni, ad esempio l'organizzazione o il "
+"reparto."
+
+msgid ""
+"The API key of some costs (console use, sign-in without a key): these costs "
+"stay attached to their project."
+msgstr ""
+"La chiave API di alcuni costi (uso della console, accesso senza chiave): "
+"questi costi restano associati al loro progetto."
+
+msgid "What the providers do not give"
+msgstr "Ciò che i fornitori non forniscono"
+
+msgid "Which key?"
+msgstr "Quale chiave?"
+
+msgid "Manage the generative AI accounts"
+msgstr "Gestire gli account di IA generativa"
+
+msgid "No generative AI account yet."
+msgstr "Ancora nessun account di IA generativa."
+
+msgid "Read from a generative AI provider"
+msgstr "Leggere da un fornitore di IA generativa"
+
+msgid ""
+"Reads the daily costs of finished days (UTC) per project, model and API key."
+" An amount revised by the provider is corrected, except in a closed month. A"
+" failed read writes nothing."
+msgstr ""
+"Legge i costi giornalieri dei giorni conclusi (UTC) per progetto, modello e "
+"chiave API. Un importo rivisto dal fornitore viene corretto, tranne in un "
+"mese chiuso. Una lettura non riuscita non scrive nulla."

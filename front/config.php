@@ -17,6 +17,7 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\AccountingExport;
+use GlpiPlugin\Finops\AiAccount;
 use GlpiPlugin\Finops\AssetMatcher;
 use GlpiPlugin\Finops\AwsAccount;
 use GlpiPlugin\Finops\AzureSubscription;
@@ -115,6 +116,10 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'version'   => PLUGIN_FINOPS_VERSION,
     // Encadré « Version du plugin » (issue #38), null hors de l'onglet Général.
     'plugin_version' => $pluginVersion,
+    // Fournisseurs d'IA générative (issue #171), sans leur clé.
+    'ai_accounts'  => $tab === ConfigPage::TAB_SOURCES ? AiAccount::listing() : [],
+    'ai_action'    => Menu::url('aiprovider'),
+    'ai_providers' => AiAccount::providerNames(),
     // Comptes AWS lus par Cost Explorer (issue #3), sans leurs clés.
     'aws_accounts' => $tab === ConfigPage::TAB_SOURCES ? AwsAccount::listing() : [],
     'aws_action'   => Menu::url('aws'),

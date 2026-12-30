@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Finops;
 
 use DbUtils;
+use GlpiPlugin\Finops\Install\AiTables;
 use GlpiPlugin\Finops\Install\AwsTables;
 use GlpiPlugin\Finops\Install\AzureTables;
 use GlpiPlugin\Finops\Install\CostTables;
@@ -451,7 +452,7 @@ final class DashboardCards
         }
         $count = 0;
         $tables = [AwsTables::ACCOUNTS, AzureTables::SUBSCRIPTIONS, OvhTables::ACCOUNTS, SangforTables::ACCOUNTS];
-        foreach ($tables as $table) {
+        foreach ([...$tables, AiTables::ACCOUNTS] as $table) {
             $count += countElementsInTable(
                 $table,
                 self::entityWhere($table) + ['last_status' => OvhAccount::STATUS_ERROR]

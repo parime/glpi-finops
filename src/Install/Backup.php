@@ -65,6 +65,7 @@ final class Backup
     public const TABLES = [
         AccountingExportTables::EXPORTS,
         AccountingExportTables::CLOSED_MONTHS,
+        AiTables::ACCOUNTS,
         AllocationTables::RULES,
         AnomalyTables::ANOMALIES,
         AwsTables::ACCOUNTS,

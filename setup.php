@@ -81,6 +81,7 @@ function plugin_init_finops(): void
     // Clés AWS, secret Azure, clés OVHcloud et identifiants Sangfor, chiffrés par GLPIKey : déclarés
     // pour que la commande de changement de clé de GLPI (security:change_key) les rechiffre.
     $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['finops'] = array_merge(
+        \GlpiPlugin\Finops\AiAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\AwsAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\AzureSubscription::SECURED_FIELDS,
         \GlpiPlugin\Finops\OvhAccount::SECURED_FIELDS,

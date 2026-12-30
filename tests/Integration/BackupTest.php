@@ -570,8 +570,8 @@ final class BackupTest extends TestCase
     }
 
     /**
-     * Aller-retour comme après une désinstallation, sur des copies de structure des quatre tables
-     * de comptes (AWS, Azure, OVHcloud, Sangfor) avec leurs vrais champs chiffrés : aucune valeur
+     * Aller-retour comme après une désinstallation, sur des copies de structure des cinq tables
+     * de comptes (IA, AWS, Azure, OVHcloud, Sangfor) avec leurs vrais champs chiffrés : aucune valeur
      * en clair dans le fichier, toutes relues après suppression puis restauration. Les vraies
      * tables ne sont jamais écrites.
      */
@@ -591,7 +591,7 @@ final class BackupTest extends TestCase
             $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['finops'][] = $copy . '.' . $column;
             $clear[$copy][$column] = 'cle-fictive-' . $column . '-' . bin2hex(random_bytes(6));
         }
-        $this->assertCount(4, $copies);
+        $this->assertCount(5, $copies);
 
         try {
             foreach ($copies as $copy => $table) {

@@ -16,6 +16,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Finops\AiAccount;
 use GlpiPlugin\Finops\AwsAccount;
 use GlpiPlugin\Finops\AzureSubscription;
 use GlpiPlugin\Finops\ClosedMonth;
@@ -170,6 +171,10 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'required'   => CsvCostParser::REQUIRED,
     'imports'    => CostImport::recent(),
     'can_purge'  => CostImport::canPurge(),
+    // Lecture des fournisseurs d'IA générative (issue #171).
+    'ai_accounts'   => AiAccount::listing(),
+    'ai_url'        => Menu::url('aiprovider'),
+    'ai_config'     => AiAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
     // Lecture des comptes AWS par Cost Explorer (issue #3).
     'aws_accounts'  => AwsAccount::listing(),
     'aws_url'       => Menu::url('aws'),
