@@ -61,7 +61,13 @@ if (isset($_POST['purge'])) {
         $saved = $id > 0 ? $tag->update($input) : $tag->add($input);
         if ($saved !== false) {
             Session::addMessageAfterRedirect(htmlescape(__('Virtual tag saved.', 'finops')), false, INFO);
-            Html::redirect($pageUrl . '?' . http_build_query(['id' => $id > 0 ? $id : (int) $saved]));
+            // La fiche rouvre sur les mois choisis pour l'aperçu.
+            Html::redirect($pageUrl . '?' . http_build_query(
+                ['id' => $id > 0 ? $id : (int) $saved] + array_filter(
+                    array_intersect_key($_POST, ['from' => true, 'to' => true]),
+                    is_string(...)
+                )
+            ));
         }
         if ($id > 0) {
             $tag->getFromDB($id);
