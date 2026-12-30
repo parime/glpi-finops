@@ -60,7 +60,7 @@
             <ul class="mb-0">
                {% for month in inventory.coverage %}
                   <li>
-                     <strong>{{ month.month }}{{ month.host ? ', ' ~ month.host : '' }}</strong>{{ __(': %s days with a cost.', 'finops')|format(month.read) }}
+                     <strong>{{ month.month }}{{ month.host ? ', ' ~ month.host : '' }}</strong>{{ _n(': %s day with a cost.', ': %s days with a cost.', month.read, 'finops')|format(month.read) }}
                      {% if month.missing is not empty %}
                         <span class="text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Days without a cost (not read, price missing or month closed): %s.', 'finops')|format(month.missing|map(day => day|slice(8, 2))|join(', ')) }}</span>
                      {% endif %}
@@ -112,7 +112,7 @@
                         <td class="text-end">
                            {{ (vm.disk_mb / 1024)|round(1) }}
                            {% if vm.unknown_disks %}
-                              <div>{% include '@finops/_badge.html.twig' with {kind: 'warning', label: _n('%s disk of unknown size, not counted', '%s disks of unknown size, not counted', vm.unknown_disks, 'finops')|format(vm.unknown_disks)} %}</div>
+                              <div><span class="small text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ _n('%s disk of unknown size, not counted', '%s disks of unknown size, not counted', vm.unknown_disks, 'finops')|format(vm.unknown_disks) }}</span></div>
                            {% endif %}
                         </td>
                         <td class="text-end">

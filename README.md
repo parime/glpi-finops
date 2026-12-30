@@ -23,6 +23,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
   Scaleway (consommation mensuelle par projet et catégorie de produit),
   IA générative (coûts OpenAI et Anthropic par projet, modèle et clé d'API) et Sangfor SCP
   (machines virtuelles chiffrées selon votre grille de prix).
+- **Virtualisation sur site** : coût par machine et par jour sous Proxmox VE et VMware vSphere (API en lecture
+  seule) et Hyper-V (fichier CSV produit par PowerShell), d'après vos prix par plateforme, cluster ou hôte.
 - **Kubernetes** : le coût d'un cluster par namespace et par charge de travail, lu dans OpenCost, avec la
   capacité inutilisée à part. Il répartit le coût des nœuds déjà importé, sans jamais gonfler un total.
 - **Licences Microsoft 365** achetées, attribuées et inutilisées (Microsoft Graph, lecture seule) :

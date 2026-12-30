@@ -75,7 +75,7 @@
                                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
                                  <input type="hidden" name="id" value="{{ platform.id }}" />
                                  <div class="input-group input-group-sm justify-content-end">
-                                    <input type="file" class="form-control" style="max-width: 20rem;" name="vm_file" required
+                                    <input type="file" class="form-control" style="min-width: 11rem; max-width: 20rem;" name="vm_file" required
                                            accept=".csv,.txt,.gz" aria-label="{{ __('CSV file of %s', 'finops')|format(platform.name) }}" />
                                     <button type="submit" name="import" value="1" class="btn btn-primary">
                                        <i class="ti ti-file-upload me-1"></i>{{ __('Import the file', 'finops') }}

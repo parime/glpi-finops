@@ -64,7 +64,8 @@ $clusters = @{}
 Get-View -ViewType ClusterComputeResource -Property Name | ForEach-Object { $clusters[$_.MoRef.Value] = $_.Name }
 $hosts = @{}
 Get-View -ViewType HostSystem -Property Name, Parent | ForEach-Object { $hosts[$_.MoRef.Value] = $_ }
-Get-View -ViewType VirtualMachine -Property Name, Config, Runtime | Where-Object { -not $_.Config.Template } | ForEach-Object {
+Get-View -ViewType VirtualMachine -Property Name, Config, Runtime |
+  Where-Object { -not $_.Config.Template } | ForEach-Object {
   $server = $hosts[$_.Runtime.Host.Value]
   $disks = @($_.Config.Hardware.Device | Where-Object { $_ -is [VMware.Vim.VirtualDisk] })
   $size = ($disks | Measure-Object -Property CapacityInBytes -Sum).Sum
