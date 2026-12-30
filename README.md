@@ -16,6 +16,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
 - **Imports** des rapports AWS Cost and Usage (CUR), des exports Azure Cost Management, de l'export
   de facturation Google Cloud, des fichiers FOCUS et d'un format CSV générique : aperçu avant écriture, réimport sans doublon, journal des
   imports.
+- **Import planifié**, désactivé par défaut : les nouveaux fichiers d'un dossier du serveur, d'un stockage S3
+  (Amazon et compatibles) ou d'un conteneur Azure Blob, lus une seule fois et jamais modifiés.
 - **Connexions directes en lecture seule** : AWS Cost Explorer (coûts quotidiens par compte et par
   service, appels payants bornés), API Azure Cost Management (détail des coûts d'un abonnement, un
   rapport par mois terminé, principal de service en lecture seule), Google Cloud

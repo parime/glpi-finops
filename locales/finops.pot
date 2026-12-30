@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 20:41+0000\n"
+"POT-Creation-Date: 2026-12-30 22:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -49,7 +49,7 @@ msgstr ""
 msgid "AI provider read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/allocation.php:47 front/budget.php:42 front/import.php:51
+#: front/allocation.php:47 front/budget.php:42 front/import.php:53
 #: front/unitcost.php:58 src/CostView.php:190 src/VirtualTag.php:225
 msgid "Choose an entity you have access to."
 msgstr ""
@@ -206,27 +206,27 @@ msgstr ""
 msgid "A contract already exists for this commitment."
 msgstr ""
 
-#: front/config.php:47 front/config.php:55 front/config.php:77
+#: front/config.php:49 front/config.php:57 front/config.php:79
 msgid "Settings saved."
 msgstr ""
 
-#: front/config.php:64 front/timecredit.php:91
+#: front/config.php:66 front/timecredit.php:91
 msgid "Rate saved."
 msgstr ""
 
-#: front/config.php:65
+#: front/config.php:67
 msgid "Choose a technician and give an hourly rate of zero or more."
 msgstr ""
 
-#: front/config.php:69 front/timecredit.php:82
+#: front/config.php:71 front/timecredit.php:82
 msgid "Rate deleted."
 msgstr ""
 
-#: front/config.php:78 src/M365License.php:138
+#: front/config.php:80 src/M365License.php:138
 msgid "Give the currency as a three-letter code (EUR, USD...)."
 msgstr ""
 
-#: front/config.php:91
+#: front/config.php:93
 msgid "Unknown action."
 msgstr ""
 
@@ -355,53 +355,84 @@ msgstr ""
 msgid "Google Cloud read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/import.php:55
+#: front/import.php:57
 msgid "Choose a CSV file."
 msgstr ""
 
-#: front/import.php:57
+#: front/import.php:59
 msgid "Only .csv, .txt, .csv.gz and .txt.gz files are accepted."
 msgstr ""
 
-#: front/import.php:75
+#: front/import.php:70 src/Files/FileLog.php:287
 msgid "No valid cost line in the file."
 msgstr ""
 
-#: front/import.php:79 src/Import/CostImporter.php:408
+#: front/import.php:74 src/Import/CostImporter.php:408
 msgid "The file cannot be read."
 msgstr ""
 
-#: front/import.php:116
+#: front/import.php:111
 msgid "The preview has expired: upload the file again."
 msgstr ""
 
-#: front/import.php:129
+#: front/import.php:124
 #, php-format
 msgid "Import done: %1$d new lines, %2$d already known, %3$d rejected."
 msgstr ""
 
-#: front/import.php:136
+#: front/import.php:131
 #, php-format
 msgid "%d amount corrected."
 msgid_plural "%d amounts corrected."
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/import.php:151 src/GcpAccount.php:349
+#: front/import.php:146 src/GcpAccount.php:349
 #, php-format
 msgid "%d line belongs to a closed month and was not imported."
 msgid_plural "%d lines belong to a closed month and were not imported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/import.php:173
+#: front/import.php:168
 msgid ""
 "This import contains costs of a closed month: reopen the month before "
 "deleting it."
 msgstr ""
 
-#: front/import.php:182
+#: front/import.php:177
 msgid "Import deleted with its cost lines."
+msgstr ""
+
+#: front/importsource.php:41
+msgid "Source saved. Click \"Test\" to check that GLPI can read it."
+msgstr ""
+
+#: front/importsource.php:49
+msgid "Source saved."
+msgstr ""
+
+#: front/importsource.php:56
+msgid "Source deleted; the costs already imported are kept."
+msgstr ""
+
+#: front/importsource.php:64
+#, php-format
+msgid "%1$s: the test failed. %2$s"
+msgstr ""
+
+#: front/importsource.php:64
+#, php-format
+msgid "%1$s: the test works. %2$s"
+msgstr ""
+
+#: front/importsource.php:75
+#, php-format
+msgid "Read failed, the costs already imported are kept: %s"
+msgstr ""
+
+#: front/importsource.php:82
+msgid "This file will be read again at the next read."
 msgstr ""
 
 #: front/m365.php:43
@@ -936,7 +967,7 @@ msgid "Total"
 msgstr ""
 
 #: src/Allocation.php:263 src/ApplianceCost.php:60 src/CostViewReport.php:151
-#: src/DashboardCards.php:309 src/NotificationTargetBusinessMetric.php:89
+#: src/DashboardCards.php:310 src/NotificationTargetBusinessMetric.php:89
 #: src/NotificationTargetCostView.php:163 templates/_unitcost_table.html.twig
 #: templates/allocation.html.twig templates/costviews.html.twig
 #: templates/forecast.html.twig templates/import.html.twig
@@ -1783,126 +1814,126 @@ msgstr ""
 msgid "Not sent: no email address, or notification turned off"
 msgstr ""
 
-#: src/DashboardCards.php:68 src/Menu.php:80
+#: src/DashboardCards.php:69 src/Menu.php:80
 msgid "FinOps"
 msgstr ""
 
-#: src/DashboardCards.php:71
+#: src/DashboardCards.php:72
 msgid "FinOps: cost of the last imported month"
 msgstr ""
 
-#: src/DashboardCards.php:72
+#: src/DashboardCards.php:73
 msgid "FinOps: change from the previous month (%)"
 msgstr ""
 
-#: src/DashboardCards.php:73
+#: src/DashboardCards.php:74
 msgid "FinOps: main providers of the month"
 msgstr ""
 
-#: src/DashboardCards.php:74
+#: src/DashboardCards.php:75
 msgid "FinOps: main services of the month"
 msgstr ""
 
-#: src/DashboardCards.php:75
+#: src/DashboardCards.php:76
 msgid "FinOps: resources not linked to an asset"
 msgstr ""
 
-#: src/DashboardCards.php:76
+#: src/DashboardCards.php:77
 msgid "FinOps: budgets compared with costs"
 msgstr ""
 
-#: src/DashboardCards.php:77
+#: src/DashboardCards.php:78
 msgid "FinOps: unit costs of the last complete month"
 msgstr ""
 
-#: src/DashboardCards.php:78
+#: src/DashboardCards.php:79
 msgid "FinOps: cost sources in error"
 msgstr ""
 
-#: src/DashboardCards.php:80
+#: src/DashboardCards.php:81
 #, php-format
 msgid "FinOps: cost anomalies of the last %d days"
 msgstr ""
 
-#: src/DashboardCards.php:83
+#: src/DashboardCards.php:84
 msgid "FinOps: projected cost at the end of the month"
 msgstr ""
 
-#: src/DashboardCards.php:86
+#: src/DashboardCards.php:87
 msgid "FinOps: costs of the last months and forecast"
 msgstr ""
 
-#: src/DashboardCards.php:90
+#: src/DashboardCards.php:91
 msgid "FinOps: identified and achieved savings (provider recommendations)"
 msgstr ""
 
-#: src/DashboardCards.php:140 src/DashboardCards.php:260
+#: src/DashboardCards.php:141 src/DashboardCards.php:261
 #: templates/overview.html.twig
 msgid "No cost imported yet"
 msgstr ""
 
-#: src/DashboardCards.php:145 src/DashboardCards.php:266
+#: src/DashboardCards.php:146 src/DashboardCards.php:267
 #, php-format
 msgid "Cost of %1$s (%2$s)"
 msgstr ""
 
-#: src/DashboardCards.php:164
+#: src/DashboardCards.php:165
 msgid "No previous month to compare with"
 msgstr ""
 
-#: src/DashboardCards.php:170
+#: src/DashboardCards.php:171
 #, php-format
 msgid "Change from %1$s to %2$s, in %% (%3$s)"
 msgstr ""
 
-#: src/DashboardCards.php:219 templates/overview.html.twig
+#: src/DashboardCards.php:220 templates/overview.html.twig
 #: templates/resource_tab.html.twig
 msgid "Resources not linked to an asset"
 msgstr ""
 
-#: src/DashboardCards.php:240
+#: src/DashboardCards.php:241
 #, php-format
 msgid "Sudden cost increases in the last %d days"
 msgstr ""
 
-#: src/DashboardCards.php:275
+#: src/DashboardCards.php:276
 #, php-format
 msgid "Projected end of %1$s (%2$s), range %3$s to %4$s"
 msgstr ""
 
-#: src/DashboardCards.php:310 templates/forecast.html.twig
+#: src/DashboardCards.php:311 templates/forecast.html.twig
 msgid "Forecast"
 msgstr ""
 
-#: src/DashboardCards.php:345
+#: src/DashboardCards.php:346
 #, php-format
 msgid "%1$s: %2$s per %3$s, %4$s (%5$s / %6$s)"
 msgstr ""
 
-#: src/DashboardCards.php:358
+#: src/DashboardCards.php:359
 #, php-format
 msgid "%1$s (%2$d not computable)"
 msgstr ""
 
-#: src/DashboardCards.php:393
+#: src/DashboardCards.php:394
 msgid "Threshold reached or projection above budget"
 msgstr ""
 
-#: src/DashboardCards.php:431
+#: src/DashboardCards.php:432
 #, php-format
 msgid "Identified per month (%s)"
 msgstr ""
 
-#: src/DashboardCards.php:436
+#: src/DashboardCards.php:437
 #, php-format
 msgid "Achieved per month (%s)"
 msgstr ""
 
-#: src/DashboardCards.php:479
+#: src/DashboardCards.php:481
 msgid "Cost sources whose last reading failed"
 msgstr ""
 
-#: src/DashboardCards.php:518 templates/forecast.html.twig
+#: src/DashboardCards.php:520 templates/forecast.html.twig
 msgid "Not specified"
 msgstr ""
 
@@ -1924,6 +1955,111 @@ msgstr ""
 
 #: src/EntraPrincipalInput.php:68
 msgid "A client secret has at least 8 characters, without spaces."
+msgstr ""
+
+#: src/Files/FileLog.php:267
+#, php-format
+msgid ""
+"This file was replaced, and %d line already imported is no longer in it. "
+"Importing it would count revised costs twice: delete its previous import in "
+"the import log, then click \"Read again\"."
+msgid_plural ""
+"This file was replaced, and %d lines already imported are no longer in it. "
+"Importing it would count revised costs twice: delete its previous import in "
+"the import log, then click \"Read again\"."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Files/FileLog.php:279
+#, php-format
+msgid "First rejected line: %1$d. %2$s"
+msgstr ""
+
+#: src/Files/FileLog.php:284
+msgid "Same content as a file already read: nothing to import."
+msgstr ""
+
+#: src/Files/FileSourceException.php:127
+msgid "This folder is not in the list of folders allowed on the GLPI server."
+msgstr ""
+
+#: src/Files/FileSourceException.php:131
+msgid "This folder does not exist on the GLPI server, or GLPI may not open it."
+msgstr ""
+
+#: src/Files/FileSourceException.php:135
+msgid ""
+"GLPI may not read this folder or one of its subfolders: give read access to "
+"the account of the web server."
+msgstr ""
+
+#: src/Files/FileSourceException.php:140
+#, php-format
+msgid "More than %d files here: choose a more precise folder or prefix."
+msgstr ""
+
+#: src/Files/FileSourceException.php:144
+msgid ""
+"The storage cannot be reached: check its address, the network, the proxy and "
+"its certificate."
+msgstr ""
+
+#: src/Files/FileSourceException.php:148
+msgid ""
+"The storage refused the identifiers: check the key or the application, and "
+"its secret."
+msgstr ""
+
+#: src/Files/FileSourceException.php:152
+msgid ""
+"The identifiers are known, but may not list or read these files: give them "
+"read access."
+msgstr ""
+
+#: src/Files/FileSourceException.php:155
+msgid "The bucket or container does not exist at this address."
+msgstr ""
+
+#: src/Files/FileSourceException.php:157
+msgid "The bucket is in another region: correct the region or the address."
+msgstr ""
+
+#: src/Files/FileSourceException.php:161
+msgid ""
+"The clock of the GLPI server is wrong: the storage refuses its requests."
+msgstr ""
+
+#: src/Files/FileSourceException.php:164
+msgid "The storage limits the number of calls: try again later."
+msgstr ""
+
+#: src/Files/FileSourceException.php:165
+msgid "The storage is unavailable: try again later."
+msgstr ""
+
+#: src/Files/FileSourceException.php:167
+msgid "The settings of this source are incomplete."
+msgstr ""
+
+#: src/Files/FileSourceException.php:168
+msgid "This source is already being read: try again in a few minutes."
+msgstr ""
+
+#: src/Files/FileSourceException.php:170
+msgid ""
+"GLPI could not save the costs of a file: it will be read again next time."
+msgstr ""
+
+#: src/Files/FileSourceException.php:173
+msgid "GLPI may not open this file: check its access rights."
+msgstr ""
+
+#: src/Files/FileSourceException.php:175
+msgid "This file is in an archive tier: restore it in the storage first."
+msgstr ""
+
+#: src/Files/FileSourceException.php:178
+msgid "The storage sent an unexpected answer."
 msgstr ""
 
 #: src/Gcp/GcpException.php:106
@@ -2162,6 +2298,146 @@ msgid ""
 "first."
 msgstr ""
 
+#: src/ImportSource.php:70
+msgid "Automatic file source"
+msgid_plural "Automatic file sources"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ImportSource.php:87
+msgid "Server folder"
+msgstr ""
+
+#: src/ImportSource.php:88
+msgid "S3 storage"
+msgstr ""
+
+#: src/ImportSource.php:89
+msgid "Azure Blob"
+msgstr ""
+
+#: src/ImportSource.php:115
+msgid "Give the source a name."
+msgstr ""
+
+#: src/ImportSource.php:123
+msgid ""
+"Not saved: you need the right to import costs in this entity, because the "
+"source will create costs in it."
+msgstr ""
+
+#: src/ImportSource.php:130
+msgid ""
+"The entity cannot change once files have been read: add another source "
+"instead."
+msgstr ""
+
+#: src/ImportSource.php:146
+msgid "Choose a type of source."
+msgstr ""
+
+#: src/ImportSource.php:193
+msgid ""
+"The address of the storage is its name or IP address, with an optional port, "
+"without path."
+msgstr ""
+
+#: src/ImportSource.php:200
+msgid "Give the region, for example eu-west-3."
+msgstr ""
+
+#: src/ImportSource.php:204
+msgid ""
+"Give the exact name of the bucket (lowercase letters, digits, dots and "
+"hyphens)."
+msgstr ""
+
+#: src/ImportSource.php:230
+msgid ""
+"Give the access key ID and the secret access key as shown by the storage, "
+"without spaces."
+msgstr ""
+
+#: src/ImportSource.php:238
+msgid ""
+"Not saved: the storage address or the certificate check changed. Enter the "
+"secret access key again: a saved key is only used with the storage it was "
+"entered for."
+msgstr ""
+
+#: src/ImportSource.php:270
+msgid "A storage account name has 3 to 24 lowercase letters and digits."
+msgstr ""
+
+#: src/ImportSource.php:274
+msgid "A container name has 3 to 63 lowercase letters, digits and hyphens."
+msgstr ""
+
+#: src/ImportSource.php:293
+msgid "The prefix is too long or contains forbidden characters."
+msgstr ""
+
+#: src/ImportSource.php:352
+msgid ""
+"GLPI can open it, but it has no cost file yet (.csv or .txt, compressed or "
+"not)."
+msgstr ""
+
+#: src/ImportSource.php:355
+#, php-format
+msgid "%1$d cost file found, %2$d to read."
+msgid_plural "%1$d cost files found, %2$d to read."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ImportSource.php:364
+#, php-format
+msgid "First one: %s."
+msgstr ""
+
+#: src/ImportSource.php:369
+#, php-format
+msgid "%d other file ignored."
+msgid_plural "%d other files ignored."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ImportSource.php:430
+msgid "No new file imported."
+msgstr ""
+
+#: src/ImportSource.php:433
+#, php-format
+msgid "%1$d file imported, %2$d new cost lines."
+msgid_plural "%1$d files imported, %2$d new cost lines."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ImportSource.php:443
+#, php-format
+msgid "%d file not imported, to check."
+msgid_plural "%d files not imported, to check."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ImportSource.php:451
+#, php-format
+msgid "%d more file will be read next time."
+msgid_plural "%d more files will be read next time."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ImportSource.php:467
+#, php-format
+msgid "%d file still being written: it will be read next time."
+msgid_plural "%d files still being written: they will be read next time."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ImportSource.php:491
+msgid "Reads the new cost files of the folders and storages set for it"
+msgstr ""
+
 #: src/M365License.php:47
 msgid "Microsoft 365 license"
 msgid_plural "Microsoft 365 licenses"
@@ -2303,7 +2579,7 @@ msgid "Expired"
 msgstr ""
 
 #: src/NativeCostReport.php:53 src/NativeCostReport.php:224
-#: templates/nativecosts.html.twig
+#: templates/_files_read.html.twig templates/nativecosts.html.twig
 msgid "To check"
 msgstr ""
 
@@ -3118,6 +3394,17 @@ msgid ""
 "API of the provider. Prompts and answers are never read."
 msgstr ""
 
+#: src/Source/AutomaticFileSource.php:35 templates/_file_sources.html.twig
+#: templates/_files_read.html.twig
+msgid "Files read automatically"
+msgstr ""
+
+#: src/Source/AutomaticFileSource.php:41
+msgid ""
+"Cost files dropped in a folder of the GLPI server, an S3 bucket or an Azure "
+"Blob container, in any of the file formats listed here."
+msgstr ""
+
 #: src/Source/AwsCostExplorerSource.php:39
 msgid "AWS Cost Explorer"
 msgstr ""
@@ -3765,7 +4052,8 @@ msgid_plural "Virtual tags"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/VirtualTag.php:103 templates/ticket_recommendation.html.twig
+#: src/VirtualTag.php:103 templates/_file_sources.html.twig
+#: templates/ticket_recommendation.html.twig
 msgid "Region"
 msgstr ""
 
@@ -3932,7 +4220,8 @@ msgid ""
 "apostrophe."
 msgstr ""
 
-#: templates/_accounting_export.html.twig templates/import.html.twig
+#: templates/_accounting_export.html.twig templates/_files_read.html.twig
+#: templates/import.html.twig
 msgid "Date"
 msgstr ""
 
@@ -3976,7 +4265,8 @@ msgid ""
 "deleted again."
 msgstr ""
 
-#: templates/_accounting_export.html.twig templates/import.html.twig
+#: templates/_accounting_export.html.twig templates/_files_read.html.twig
+#: templates/import.html.twig
 msgid "Result"
 msgstr ""
 
@@ -4033,12 +4323,12 @@ msgstr ""
 #: templates/_ai_accounts.html.twig templates/_ai_read.html.twig
 #: templates/_aws_accounts.html.twig templates/_aws_read.html.twig
 #: templates/_azure_read.html.twig templates/_azure_subscriptions.html.twig
-#: templates/_gcp_accounts.html.twig templates/_gcp_read.html.twig
-#: templates/_opencost_clusters.html.twig templates/_opencost_read.html.twig
-#: templates/_ovh_accounts.html.twig templates/_ovh_read.html.twig
-#: templates/_sangfor_accounts.html.twig templates/_sangfor_read.html.twig
-#: templates/_scaleway_accounts.html.twig templates/_scaleway_read.html.twig
-#: templates/recommendations.html.twig
+#: templates/_file_sources.html.twig templates/_gcp_accounts.html.twig
+#: templates/_gcp_read.html.twig templates/_opencost_clusters.html.twig
+#: templates/_opencost_read.html.twig templates/_ovh_accounts.html.twig
+#: templates/_ovh_read.html.twig templates/_sangfor_accounts.html.twig
+#: templates/_sangfor_read.html.twig templates/_scaleway_accounts.html.twig
+#: templates/_scaleway_read.html.twig templates/recommendations.html.twig
 msgid "Last read"
 msgstr ""
 
@@ -4070,9 +4360,10 @@ msgid "Saved, encrypted"
 msgstr ""
 
 #: templates/_ai_accounts.html.twig templates/_aws_accounts.html.twig
-#: templates/_entra_principal.html.twig templates/_gcp_accounts.html.twig
-#: templates/_opencost_clusters.html.twig templates/_ovh_accounts.html.twig
-#: templates/_sangfor_accounts.html.twig templates/_scaleway_accounts.html.twig
+#: templates/_entra_principal.html.twig templates/_file_sources.html.twig
+#: templates/_gcp_accounts.html.twig templates/_opencost_clusters.html.twig
+#: templates/_ovh_accounts.html.twig templates/_sangfor_accounts.html.twig
+#: templates/_scaleway_accounts.html.twig
 msgid "Saved, unchanged if left empty"
 msgstr ""
 
@@ -4109,16 +4400,18 @@ msgid "Which key?"
 msgstr ""
 
 #: templates/_ai_read.html.twig templates/_aws_read.html.twig
-#: templates/_azure_read.html.twig templates/_gcp_read.html.twig
-#: templates/_opencost_read.html.twig templates/_ovh_read.html.twig
-#: templates/_sangfor_read.html.twig templates/_scaleway_read.html.twig
+#: templates/_azure_read.html.twig templates/_files_read.html.twig
+#: templates/_gcp_read.html.twig templates/_opencost_read.html.twig
+#: templates/_ovh_read.html.twig templates/_sangfor_read.html.twig
+#: templates/_scaleway_read.html.twig
 msgid "Add one in the settings (Cost sources tab)"
 msgstr ""
 
 #: templates/_ai_read.html.twig templates/_aws_read.html.twig
-#: templates/_azure_read.html.twig templates/_gcp_read.html.twig
-#: templates/_opencost_read.html.twig templates/_ovh_read.html.twig
-#: templates/_sangfor_read.html.twig templates/_scaleway_read.html.twig
+#: templates/_azure_read.html.twig templates/_files_read.html.twig
+#: templates/_gcp_read.html.twig templates/_opencost_read.html.twig
+#: templates/_ovh_read.html.twig templates/_sangfor_read.html.twig
+#: templates/_scaleway_read.html.twig
 msgid "An administrator adds them in the settings of the plugin."
 msgstr ""
 
@@ -4135,10 +4428,11 @@ msgid "Read from a generative AI provider"
 msgstr ""
 
 #: templates/_ai_read.html.twig templates/_aws_read.html.twig
-#: templates/_azure_read.html.twig templates/_gcp_read.html.twig
-#: templates/_opencost_read.html.twig templates/_ovh_read.html.twig
-#: templates/_sangfor_read.html.twig templates/_scaleway_read.html.twig
-#: templates/opencost_costs.html.twig templates/sangfor_inventory.html.twig
+#: templates/_azure_read.html.twig templates/_files_read.html.twig
+#: templates/_gcp_read.html.twig templates/_opencost_read.html.twig
+#: templates/_ovh_read.html.twig templates/_sangfor_read.html.twig
+#: templates/_scaleway_read.html.twig templates/opencost_costs.html.twig
+#: templates/sangfor_inventory.html.twig
 msgid "Read now"
 msgstr ""
 
@@ -4180,7 +4474,7 @@ msgid ""
 "would need more calls stops without importing anything."
 msgstr ""
 
-#: templates/_aws_accounts.html.twig
+#: templates/_aws_accounts.html.twig templates/_file_sources.html.twig
 msgid "Access key ID"
 msgstr ""
 
@@ -4229,7 +4523,7 @@ msgid "Paid calls per read, at most"
 msgstr ""
 
 #: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
-#: templates/_m365_tenants.html.twig
+#: templates/_file_sources.html.twig templates/_m365_tenants.html.twig
 msgid "Read by the scheduled task"
 msgstr ""
 
@@ -4244,11 +4538,12 @@ msgid ""
 msgstr ""
 
 #: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
-#: templates/_m365_tenants.html.twig templates/_opencost_clusters.html.twig
+#: templates/_file_sources.html.twig templates/_m365_tenants.html.twig
+#: templates/_opencost_clusters.html.twig
 msgid "Scheduled read"
 msgstr ""
 
-#: templates/_aws_accounts.html.twig
+#: templates/_aws_accounts.html.twig templates/_file_sources.html.twig
 msgid "Secret access key"
 msgstr ""
 
@@ -4719,7 +5014,7 @@ msgstr ""
 msgid "To know"
 msgstr ""
 
-#: templates/_entra_principal.html.twig
+#: templates/_entra_principal.html.twig templates/_file_sources.html.twig
 msgid "Application (client) ID"
 msgstr ""
 
@@ -4730,7 +5025,7 @@ msgid ""
 "then."
 msgstr ""
 
-#: templates/_entra_principal.html.twig
+#: templates/_entra_principal.html.twig templates/_file_sources.html.twig
 msgid "Client secret"
 msgstr ""
 
@@ -4836,6 +5131,271 @@ msgstr ""
 #: templates/_exchange_rates.html.twig
 #, php-format
 msgid "Value of 1 unit, in %s"
+msgstr ""
+
+#: templates/_file_sources.html.twig templates/_opencost_clusters.html.twig
+#: templates/_sangfor_accounts.html.twig
+msgid "Accept a self-signed certificate"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Add a server folder"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Add an Azure Blob container"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Add an S3 storage"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Allowed folder"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Automatic action disabled"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Bucket"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Container"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid ""
+"Create an access key for GLPI only, limited to listing the bucket and "
+"reading its files:"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid ""
+"Delete this source? The costs already imported are kept, but the list of "
+"files already read is lost."
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid ""
+"Files encrypted with a customer KMS key also need the kms:Decrypt action on "
+"this key."
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Files in its subfolders are read too."
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid ""
+"For safety, the folders GLPI may read are listed on the server, in the file "
+"config/local_define.php of GLPI, for example:"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid ""
+"GLPI takes the new cost files from the places below, in the same formats as "
+"on the import page, and never changes them. The results are shown in "
+"Management > FinOps > Import."
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Give access to a container, Microsoft documentation"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid ""
+"Google Cloud Storage: address storage.googleapis.com, with an HMAC key of a "
+"service account that has the Storage Object Viewer role (not tested on a "
+"real account)."
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "HMAC keys"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid ""
+"Leave empty for Amazon S3. For another storage (MinIO, OVHcloud, "
+"Scaleway...), the address given by the provider, without the bucket name."
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "No folder is allowed on this server."
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid ""
+"Only for a storage of your own network: the identity of the server is no "
+"longer checked."
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Place"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid ""
+"Prefer an export of a finished month. An export remade every day under a new "
+"name can hold the same costs with revised amounts: they would be counted "
+"twice, as with an import by hand. A file replaced under the same name is "
+"safe: if lines already imported have changed, it is set aside for someone to "
+"check."
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Prefix (optional)"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Reads only the files whose path starts with this text."
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid ""
+"Register an application in Microsoft Entra ID for GLPI only, create a client "
+"secret for it, then give it the Storage Blob Data Reader role on the "
+"container, and nothing else."
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "S3 policies, AWS documentation"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Shown on the import page, for example the provider and the customer."
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Storage account"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Storage address"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Subfolder (optional)"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Tenant ID"
+msgstr ""
+
+#: templates/_file_sources.html.twig templates/_files_read.html.twig
+msgid "Test"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid ""
+"The costs of the files are created in this entity. You need the right to "
+"import costs in it."
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "The region of the bucket. MinIO uses us-east-1 unless set otherwise."
+msgstr ""
+
+#: templates/_file_sources.html.twig
+#, php-format
+msgid ""
+"The scheduled task \"%s\" is disabled when the plugin is installed: enable "
+"it in Setup > Automatic actions."
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "This list is set on the server, not here: see the explanation above."
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid "Which exports to choose?"
+msgstr ""
+
+#: templates/_file_sources.html.twig
+msgid ""
+"Without this line, only the folder files/_plugins/finops/import of GLPI is "
+"allowed: create it, then drop the files in it. The account of the web server "
+"only needs to read them."
+msgstr ""
+
+#: templates/_files_read.html.twig
+#, php-format
+msgid "%d file to check"
+msgid_plural "%d files to check"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_files_read.html.twig templates/import.html.twig
+#, php-format
+msgid "%s already imported"
+msgstr ""
+
+#: templates/_files_read.html.twig templates/import.html.twig
+#, php-format
+msgid "%s in a closed month"
+msgstr ""
+
+#: templates/_files_read.html.twig templates/import.html.twig
+#, php-format
+msgid "%s new lines"
+msgstr ""
+
+#: templates/_files_read.html.twig templates/import.html.twig
+#, php-format
+msgid "%s rejected"
+msgstr ""
+
+#: templates/_files_read.html.twig
+msgid "Already read"
+msgstr ""
+
+#: templates/_files_read.html.twig templates/import.html.twig
+msgid "File"
+msgstr ""
+
+#: templates/_files_read.html.twig
+msgid ""
+"GLPI takes the new cost files from a server folder or an online storage, "
+"with the same checks as a file uploaded by hand. A file is read only once, "
+"and is never moved, changed or deleted."
+msgstr ""
+
+#: templates/_files_read.html.twig
+msgid "Import deleted"
+msgstr ""
+
+#: templates/_files_read.html.twig
+msgid "Last files read"
+msgstr ""
+
+#: templates/_files_read.html.twig
+msgid "Manage the folders and storages"
+msgstr ""
+
+#: templates/_files_read.html.twig
+msgid "No folder or storage yet."
+msgstr ""
+
+#: templates/_files_read.html.twig
+#, php-format
+msgid ""
+"Nothing is read by itself for now: an administrator must turn on the "
+"automatic action \"%s\" (Setup > Automatic actions). \"Read now\" works "
+"without it."
+msgstr ""
+
+#: templates/_files_read.html.twig
+msgid "Read again"
+msgstr ""
+
+#: templates/_files_read.html.twig
+msgid "Read only when someone clicks \"Read now\"."
+msgstr ""
+
+#: templates/_files_read.html.twig
+msgid "Refused"
 msgstr ""
 
 #: templates/_gcp_accounts.html.twig
@@ -5100,10 +5660,6 @@ msgstr ""
 #: templates/_native_months.html.twig templates/nativecosts.html.twig
 #: templates/overview.html.twig
 msgid "Imported costs, contracts and licenses"
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig templates/_sangfor_accounts.html.twig
-msgid "Accept a self-signed certificate"
 msgstr ""
 
 #: templates/_opencost_clusters.html.twig
@@ -7228,6 +7784,12 @@ msgid "Version"
 msgstr ""
 
 #: templates/costviews.html.twig
+msgid ""
+"A view keeps a question you ask often, for example the cost of each service "
+"last month."
+msgstr ""
+
+#: templates/costviews.html.twig
 msgid "Add this group"
 msgstr ""
 
@@ -7239,6 +7801,10 @@ msgstr ""
 msgid ""
 "Create a view, open it when you need it, then choose how often to send it "
 "and to whom."
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Create your first view"
 msgstr ""
 
 #: templates/costviews.html.twig
@@ -7265,6 +7831,12 @@ msgstr ""
 
 #: templates/costviews.html.twig templates/nativecosts.html.twig
 msgid "Export (CSV)"
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid ""
+"Give it a name, a period and a grouping: it is then one click away, or sent "
+"to you."
 msgstr ""
 
 #: templates/costviews.html.twig
@@ -7298,6 +7870,10 @@ msgid ""
 msgstr ""
 
 #: templates/costviews.html.twig
+msgid "Personal"
+msgstr ""
+
+#: templates/costviews.html.twig
 msgid "Receives nothing: no right on these costs"
 msgstr ""
 
@@ -7326,7 +7902,15 @@ msgid "Sending log"
 msgstr ""
 
 #: templates/costviews.html.twig
+msgid "Shared"
+msgstr ""
+
+#: templates/costviews.html.twig
 msgid "Shared with the group"
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Sharing"
 msgstr ""
 
 #: templates/costviews.html.twig
@@ -7660,26 +8244,6 @@ msgid "in progress"
 msgstr ""
 
 #: templates/import.html.twig
-#, php-format
-msgid "%s already imported"
-msgstr ""
-
-#: templates/import.html.twig
-#, php-format
-msgid "%s in a closed month"
-msgstr ""
-
-#: templates/import.html.twig
-#, php-format
-msgid "%s new lines"
-msgstr ""
-
-#: templates/import.html.twig
-#, php-format
-msgid "%s rejected"
-msgstr ""
-
-#: templates/import.html.twig
 msgid "AWS CUR format"
 msgstr ""
 
@@ -7771,10 +8335,6 @@ msgstr ""
 
 #: templates/import.html.twig
 msgid "FOCUS format"
-msgstr ""
-
-#: templates/import.html.twig
-msgid "File"
 msgstr ""
 
 #: templates/import.html.twig

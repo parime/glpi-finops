@@ -25,6 +25,7 @@ use GlpiPlugin\Finops\Install\AwsTables;
 use GlpiPlugin\Finops\Install\AzureTables;
 use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Install\GcpTables;
+use GlpiPlugin\Finops\Install\ImportSourceTables;
 use GlpiPlugin\Finops\Install\M365Tables;
 use GlpiPlugin\Finops\Install\OpenCostTables;
 use GlpiPlugin\Finops\Install\OvhTables;
@@ -461,6 +462,7 @@ final class DashboardCards
             AwsTables::ACCOUNTS,
             AzureTables::SUBSCRIPTIONS,
             GcpTables::ACCOUNTS,
+            ImportSourceTables::SOURCES,
             M365Tables::TENANTS,
             OvhTables::ACCOUNTS,
             SangforTables::ACCOUNTS,

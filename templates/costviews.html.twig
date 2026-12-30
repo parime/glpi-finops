@@ -209,7 +209,16 @@
          <h3 class="card-title"><i class="ti ti-list me-2"></i>{{ __('Saved views', 'finops') }}</h3>
       </div>
       {% if rows is empty %}
-         <div class="card-body"><p class="text-muted mb-0">{{ __('No saved view yet.', 'finops') }}</p></div>
+         <div class="card-body">
+            <p class="mb-2"><i class="ti ti-info-circle me-1"></i>{{ __('No saved view yet.', 'finops') }}</p>
+            <p class="text-muted">
+               {{ __('A view keeps a question you ask often, for example the cost of each service last month.', 'finops') }}
+               {{ __('Give it a name, a period and a grouping: it is then one click away, or sent to you.', 'finops') }}
+            </p>
+            <a href="{{ page_url }}?new=1" class="btn btn-outline-primary">
+               <i class="ti ti-plus me-1"></i>{{ __('Create your first view', 'finops') }}
+            </a>
+         </div>
       {% else %}
          <div class="table-responsive">
             <table class="table table-vcenter card-table table-striped">
@@ -220,20 +229,43 @@
                      <th>{{ __('Grouped by', 'finops') }}</th>
                      <th>{{ __('Entity') }}</th>
                      <th>{{ __('Created by') }}</th>
-                     <th>{{ __('Group') }}</th>
+                     <th>{{ __('Sharing', 'finops') }}</th>
                      <th>{{ __('Send by email', 'finops') }}</th>
                   </tr>
                </thead>
                <tbody>
                   {% for row in rows %}
                      <tr>
-                        <td><a href="{{ page_url }}?id={{ row.id }}"><i class="ti ti-bookmark me-1"></i>{{ row.name }}</a></td>
+                        <td>
+                           <i class="ti ti-bookmark me-1"></i>
+                           <a href="{{ page_url }}?id={{ row.id }}" class="text-decoration-underline">
+                              {{- row.name -}}
+                           </a>
+                        </td>
                         <td>{{ row.period_label }}</td>
                         <td>{{ row.grouping_label }}</td>
                         <td>{{ row.entity }}</td>
                         <td>{{ row.owner }}</td>
-                        <td>{{ row.group ?: '-' }}</td>
-                        <td>{{ row.frequency_label }}</td>
+                        <td>
+                           {% if row.groups_id > 0 %}
+                              <span class="badge bg-info-subtle text-info-emphasis">
+                                 <i class="ti ti-users-group me-1"></i>{{ __('Shared', 'finops') }}
+                              </span>
+                              <span class="ms-1">{{ row.group }}</span>
+                           {% else %}
+                              <span class="badge bg-secondary-subtle text-secondary-emphasis">
+                                 <i class="ti ti-user me-1"></i>{{ __('Personal', 'finops') }}
+                              </span>
+                           {% endif %}
+                        </td>
+                        <td>
+                           {% set sent = row.frequency != 'none' %}
+                           <span class="badge {{ sent
+                              ? 'bg-success-subtle text-success-emphasis'
+                              : 'bg-secondary-subtle text-secondary-emphasis' }}">
+                              <i class="ti {{ sent ? 'ti-mail' : 'ti-mail-off' }} me-1"></i>{{ row.frequency_label }}
+                           </span>
+                        </td>
                      </tr>
                   {% endfor %}
                </tbody>
