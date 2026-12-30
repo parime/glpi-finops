@@ -30,6 +30,7 @@ use GlpiPlugin\Finops\Install\OpenCostTables;
 use GlpiPlugin\Finops\Install\OvhTables;
 use GlpiPlugin\Finops\Install\SangforTables;
 use GlpiPlugin\Finops\Install\ScalewayTables;
+use GlpiPlugin\Finops\Install\VirtualTables;
 use Session;
 
 /**
@@ -444,8 +445,8 @@ final class DashboardCards
 
     /**
      * Comptes AWS, abonnements Azure, connexions Google Cloud, locataires Microsoft 365, comptes
-     * OVHcloud et Sangfor, clusters OpenCost des entités de la session dont la dernière lecture a
-     * échoué. Le lien vers leur réglage n'est donné qu'à qui peut les modifier.
+     * OVHcloud et Sangfor, clusters OpenCost, plateformes de virtualisation des entités de la session dont
+     * la dernière lecture a échoué. Le lien vers leur réglage n'est donné qu'à qui peut les modifier.
      *
      * @param array<string, mixed> $params
      * @return array<string, mixed>
@@ -466,6 +467,7 @@ final class DashboardCards
             SangforTables::ACCOUNTS,
             ScalewayTables::ACCOUNTS,
             OpenCostTables::CLUSTERS,
+            VirtualTables::PLATFORMS,
         ];
         foreach ($tables as $table) {
             $count += countElementsInTable(

@@ -157,6 +157,18 @@ final class CronTasks
                 'mode'    => 1, // CronTask::MODE_INTERNAL
             ],
         ],
+        // Plateformes de virtualisation sur site (issue #10), une fois par jour, désactivée : un coût par
+        // jour demande une lecture par jour ; l'administrateur l'active et coche les plateformes.
+        [
+            'itemtype'  => \GlpiPlugin\Finops\VirtPlatform::class,
+            'name'      => 'virtplatforms',
+            'frequency' => 86400, // DAY_TIMESTAMP
+            'options'   => [
+                'comment' => 'Reads the virtual machines of the platforms marked for the scheduled read',
+                'mode'    => 1, // CronTask::MODE_INTERNAL
+                'state'   => 0, // CronTask::STATE_DISABLE
+            ],
+        ],
     ];
 
     /**

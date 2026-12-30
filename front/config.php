@@ -35,6 +35,7 @@ use GlpiPlugin\Finops\ScalewayAccount;
 use GlpiPlugin\Finops\SetupWizard;
 use GlpiPlugin\Finops\Source\SourceRegistry;
 use GlpiPlugin\Finops\SupportRates;
+use GlpiPlugin\Finops\VirtPlatform;
 
 // Page de configuration du plugin (Configuration > Plugins > FinOps) : le seul endroit où le plugin
 // se règle (charte commune, section 9), en onglets. Droit de configuration de GLPI.
@@ -161,6 +162,10 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'sangfor_accounts' => $tab === ConfigPage::TAB_SOURCES ? SangforAccount::listing() : [],
     'sangfor_action'   => Menu::url('sangfor'),
     'currency'         => Config::defaultCurrency(),
+    // Plateformes de virtualisation sur site (issue #10), sans identifiant ni secret.
+    'virt_platforms' => $tab === ConfigPage::TAB_SOURCES ? VirtPlatform::listing() : [],
+    'virt_action'    => Menu::url('virtualization'),
+    'virt_kinds'     => VirtPlatform::kinds(),
     // Clusters Kubernetes lus par OpenCost (issue #131), sans leur jeton.
     'opencost_clusters' => $tab === ConfigPage::TAB_SOURCES ? OpenCostCluster::listing() : [],
     'opencost_action'   => Menu::url('opencost'),

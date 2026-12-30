@@ -407,7 +407,8 @@ final class SetupWizard
     {
         $classes = [
             AiAccount::class, AwsAccount::class, AzureSubscription::class, GcpAccount::class, OvhAccount::class,
-            SangforAccount::class, ScalewayAccount::class, OpenCostCluster::class, CostImport::class,
+            SangforAccount::class, ScalewayAccount::class, OpenCostCluster::class, VirtPlatform::class,
+            CostImport::class,
         ];
         foreach ($classes as $class) {
             if (countElementsInTable($class::getTable()) > 0) {
