@@ -1,0 +1,137 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Coût des applications (issue #16), Gestion > FinOps > Coûts : une table par monnaie, puis les
+   applications dont aucun coût n'est connu. #}
+
+{# Total partiel pour cette personne, éléments sans coût connu. #}
+{% macro notes(row) %}
+   {% if row.hidden > 0 or row.hidden_resources > 0 %}<span class="badge bg-warning-subtle text-warning-emphasis" title="{{ __('Partial total: part of this cost is not visible to you', 'finops') }}"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Partial for you', 'finops') }}</span>{% endif %}
+   {% if row.unknown > 0 %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-help me-1" aria-hidden="true"></i>{{ _n('%d without a known cost', '%d without a known cost', row.unknown, 'finops')|format(row.unknown) }}</span>{% endif %}
+{% endmacro %}
+
+{% macro processes(list) %}
+   {% for process in list %}<div><i class="ti ti-building-factory-2 me-1 text-muted" aria-hidden="true"></i>{% if process.url %}<a href="{{ process.url }}">{{ process.name }}</a>{% else %}{{ process.name }}{% endif %}</div>{% else %}<span class="text-muted">-</span>{% endfor %}
+{% endmacro %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'servicecost',
+      purpose: __('This page shows what each GLPI application costs: its servers, containers, contracts and licenses.', 'finops'),
+      expected: __('Look at the most expensive applications, then open one to see its detail and what has no known cost.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   {% if not can_view %}
+      <div class="alert alert-warning" style="max-width: 1100px;"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('The applications are not shown: your profile cannot read them in GLPI.', 'finops') }}</div>
+   {% else %}
+      <form method="get" action="{{ page_url }}" class="row g-2 align-items-end mb-3">
+         <div class="col-auto">
+            <label class="form-label" for="finops-service-months">{{ __('Complete months', 'finops') }}</label>
+            <select class="form-select" id="finops-service-months" name="months">
+               {% for value in periods %}<option value="{{ value }}"{{ value == months ? ' selected' }}>{{ value }}</option>{% endfor %}
+            </select>
+         </div>
+         <div class="col-auto">
+            <label class="form-label" for="finops-service-search">{{ __('Name') }}</label>
+            <input class="form-control" id="finops-service-search" type="search" name="search" maxlength="100" value="{{ search }}" />
+         </div>
+         <div class="col-auto">
+            <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Filter', 'finops') }}</button>
+         </div>
+         <div class="col-auto text-muted pb-2"><i class="ti ti-calendar me-1" aria-hidden="true"></i><bdi>{{ from }}</bdi> <i class="ti ti-arrow-right" aria-hidden="true"></i> <bdi>{{ to }}</bdi></div>
+      </form>
+
+      {% include '@finops/_service_rules.html.twig' with {disabled: disabled, native_url: native_url} only %}
+
+      {% for table in tables %}
+         <div class="card mb-3">
+            <div class="card-header">
+               <h3 class="card-title">
+                  <i class="ti ti-versions me-2" aria-hidden="true"></i>{{ __('Application costs', 'finops') }}
+                  <span class="badge bg-info-subtle text-info-emphasis ms-2"><i class="ti ti-currency me-1" aria-hidden="true"></i>{{ table.currency }}</span>
+               </h3>
+            </div>
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ _n('Appliance', 'Appliances', 1) }}</th>
+                        {% for label in natures %}<th scope="col" class="text-end">{{ label }}</th>{% endfor %}
+                        <th scope="col" class="text-end">{{ __('Total', 'finops') }}</th>
+                        <th scope="col">{{ __('To know', 'finops') }}</th>
+                        {% if grc %}<th scope="col">{{ __('Business processes', 'finops') }}</th>{% endif %}
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for row in table.rows %}
+                        <tr>
+                           <td><a href="{{ row.url }}">{{ row.name }}</a><div class="small text-muted">{{ row.entity }}</div></td>
+                           {% for nature, label in natures %}<td class="text-end text-nowrap">{{ row.values[nature] is defined ? row.values[nature]|number_format(2, '.', ' ') : '-' }}</td>{% endfor %}
+                           <td class="text-end text-nowrap fw-bold">{{ row.total|number_format(2, '.', ' ') }}</td>
+                           <td>{{ _self.notes(row) }}</td>
+                           {% if grc %}<td>{{ _self.processes(processes[row.id]|default([])) }}</td>{% endif %}
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+                  <tfoot>
+                     <tr class="fw-bold">
+                        <td colspan="{{ 1 + natures|length }}">{{ __('Total', 'finops') }}</td>
+                        <td class="text-end text-nowrap">{{ table.total|number_format(2, '.', ' ') }} {{ table.currency }}</td>
+                        <td colspan="{{ grc ? 2 : 1 }}"></td>
+                     </tr>
+                  </tfoot>
+               </table>
+            </div>
+            {% if table.count > max_rows %}<div class="card-footer small text-muted">{{ __('Only the first %1$d of %2$d applications are listed; the total includes them all. Search by name to find another one.', 'finops')|format(max_rows, table.count) }}</div>{% endif %}
+         </div>
+      {% endfor %}
+
+      {% if unknown is not empty %}
+         <div class="card mb-3">
+            <div class="card-header"><h3 class="card-title"><i class="ti ti-help me-2" aria-hidden="true"></i>{{ __('Applications without a known cost', 'finops') }}<span class="badge bg-warning-subtle text-warning-emphasis ms-2">{{ unknown_count }}</span></h3></div>
+            <div class="card-body py-2 text-muted">{{ __('This does not mean that they are free: link their billed resources, contracts or licenses to see their cost.', 'finops') }}</div>
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ _n('Appliance', 'Appliances', 1) }}</th>
+                        <th scope="col">{{ __('To know', 'finops') }}</th>
+                        {% if grc %}<th scope="col">{{ __('Business processes', 'finops') }}</th>{% endif %}
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for row in unknown %}
+                        <tr>
+                           <td><a href="{{ row.url }}">{{ row.name }}</a><div class="small text-muted">{{ row.entity }}</div></td>
+                           <td>{{ _self.notes(row) }}</td>
+                           {% if grc %}<td>{{ _self.processes(processes[row.id]|default([])) }}</td>{% endif %}
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+            {% if unknown_count > max_rows %}<div class="card-footer small text-muted">{{ __('Only the first %1$d of %2$d applications are listed; the total includes them all. Search by name to find another one.', 'finops')|format(max_rows, unknown_count) }}</div>{% endif %}
+         </div>
+      {% endif %}
+
+      {% if count == 0 %}
+         <div class="alert alert-info d-block" style="max-width: 1100px;"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ search ? __('No application of your entities matches this name.', 'finops') : __('No application in your entities yet.', 'finops') }}
+            <a href="{{ appliance_url }}" class="text-decoration-underline">{{ __('Open the applications of GLPI', 'finops') }}</a>
+         </div>
+      {% endif %}
+   {% endif %}
+</div>

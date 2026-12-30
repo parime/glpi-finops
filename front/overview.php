@@ -47,6 +47,8 @@ TemplateRenderer::getInstance()->display('@finops/overview.html.twig', [
     'native_tables' => NativeCost::types() === [] ? [] : NativeCostMonths::tables(NativeCost::items(date('Y-m-d'))),
     // Dépendance aux fournisseurs (issue #14).
     'dependency_url' => Menu::url(Menu::TAB_DEPENDENCY),
+    // Coût des applications (issue #16).
+    'services_url' => Menu::url(Menu::TAB_SERVICES),
     // Vues enregistrées (issue #169).
     'views_url' => Menu::url(Menu::TAB_VIEWS),
     // Coûts du support et relevé du temps passé (issue #166).

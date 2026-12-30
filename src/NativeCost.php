@@ -112,6 +112,20 @@ final class NativeCost
     }
 
     /**
+     * Contrats ou licences donnés que la session peut lire, y compris ceux d'une entité parente partagés
+     * avec ses sous-entités (coût d'une application, issue #16).
+     *
+     * @param class-string<CommonDBTM> $itemtype
+     * @param list<int> $ids
+     * @return list<Item>
+     */
+    public static function itemsById(string $itemtype, array $ids, string $today): array
+    {
+        return $ids === [] || !in_array($itemtype, self::types(), true)
+            ? [] : self::load($itemtype, [$itemtype::getTable() . '.id' => $ids], $today, true);
+    }
+
+    /**
      * Objets des entités données, sans contrôle des droits : calcul interne d'un mois à clore.
      *
      * @param list<int> $entities
@@ -145,10 +159,10 @@ final class NativeCost
             'WHERE' => [$table . '.is_deleted' => 0, $table . '.is_template' => 0] + $where,
             'ORDER' => [$table . '.name', $table . '.id'],
         ]);
-        foreach ($iterator as $row) {
+        $rows = array_column(iterator_to_array($iterator, false), null, 'id');
+        foreach ($checkRights ? ItemLoader::withGroups($itemtype, $rows) : $rows as $id => $row) {
             $item = new $itemtype();
             $item->getFromResultSet($row);
-            $id = (int) $row['id'];
             if (!$checkRights || $item->can($id, READ)) {
                 $fields[$id] = $row;
                 $names[$id] = $checkRights ? LinkedItem::present($item) : ['name' => '', 'url' => ''];
