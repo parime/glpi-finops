@@ -134,19 +134,13 @@ final class VmLinks
         global $DB;
 
         $found = ['uuid' => [], 'name' => []];
-        $restrict = (new DbUtils())->getEntitiesRestrictCriteria('glpi_computers', '', '', true);
-        $base = ['is_deleted' => 0, 'is_template' => 0] + $restrict;
         foreach (array_chunk($vms, 500) as $chunk) {
             // Comparaison sans casse : interclassement de GLPI (utf8mb4_unicode_ci).
             $uuids = array_merge(...array_map(self::uuids(...), array_column($chunk, 'uuid')));
-            $or = ['name' => array_values(array_unique(array_column($chunk, 'name')))];
-            if ($uuids !== []) {
-                $or['uuid'] = $uuids;
-            }
             $iterator = $DB->request([
                 'SELECT' => ['id', 'name', 'uuid'],
                 'FROM'   => 'glpi_computers',
-                'WHERE'  => $base + ['OR' => $or],
+                'WHERE'  => self::criteria(array_values(array_unique(array_column($chunk, 'name'))), $uuids),
             ]);
             foreach ($iterator as $row) {
                 $computer = ['id' => (int) $row['id'], 'name' => (string) $row['name']];
@@ -160,5 +154,23 @@ final class VmLinks
         $found['name'] = array_map('array_values', $found['name']);
 
         return $found;
+    }
+
+    /**
+     * Ordinateurs visibles portant un de ces noms ou un de ces UUID. Critères groupés : celui des entités
+     * peut lui aussi avoir une clé « OR » (entité fille).
+     *
+     * @param list<string> $names
+     * @param list<string> $uuids
+     * @return array<int|string, mixed>
+     */
+    public static function criteria(array $names, array $uuids): array
+    {
+        return [
+            'is_deleted'  => 0,
+            'is_template' => 0,
+            (new DbUtils())->getEntitiesRestrictCriteria('glpi_computers', '', '', true),
+            ['OR' => ['name' => $names] + ($uuids === [] ? [] : ['uuid' => $uuids])],
+        ];
     }
 }

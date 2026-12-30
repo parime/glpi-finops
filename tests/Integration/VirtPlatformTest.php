@@ -28,6 +28,7 @@ use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Install\VirtualTables;
 use GlpiPlugin\Finops\Tests\Fake\FakeProxmox;
 use GlpiPlugin\Finops\VirtPlatform;
+use GlpiPlugin\Finops\VmLinks;
 use PHPUnit\Framework\TestCase;
 
 final class VirtPlatformTest extends TestCase
@@ -313,6 +314,34 @@ final class VirtPlatformTest extends TestCase
         $this->assertFalse(VirtPlatform::linkVm(0, $byUuid));
         $this->assertSame('finops-test-autre-nom', $this->machines($platform)['web-fictif-01']['linked']);
         $this->assertSame(1, $platform->inventory(self::DAY)['totals']['linked']);
+    }
+
+    public function testOnlyMatchingComputersAreReadFromAChildEntity(): void
+    {
+        global $DB;
+
+        $entity = new \Entity();
+        $child = (int) $entity->add(['name' => self::NAME . '-' . bin2hex(random_bytes(4)), 'entities_id' => 0]);
+        $this->assertGreaterThan(0, $child);
+        try {
+            foreach (['dns-fictif-01', 'finops-test-sans-rapport'] as $name) {
+                $this->computers[] = (int) (new Computer())->add(['name' => $name, 'entities_id' => $child]);
+            }
+            $this->assertTrue(\Session::changeActiveEntities($child, false));
+            $rows = $DB->request([
+                'SELECT' => ['id'],
+                'FROM'   => 'glpi_computers',
+                'WHERE'  => VmLinks::criteria(['dns-fictif-01'], []),
+            ]);
+            $ids = array_column(iterator_to_array($rows, false), 'id');
+            $this->assertSame([$this->computers[0]], array_map('intval', $ids));
+        } finally {
+            foreach ($this->computers as $id) {
+                (new Computer())->delete(['id' => $id], true);
+            }
+            $this->computers = [];
+            $entity->delete(['id' => $child], true);
+        }
     }
 
     public function testRightsAndEntity(): void
