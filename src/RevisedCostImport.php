@@ -22,7 +22,8 @@ namespace GlpiPlugin\Finops;
 use GlpiPlugin\Finops\Import\CostImporter;
 
 /**
- * Fin commune d'une lecture par API dont les montants peuvent être révisés (IA générative, Scaleway) :
+ * Fin commune d'une lecture par API dont les montants peuvent être révisés (IA générative, Scaleway,
+ * Google Cloud) :
  * corrige les lignes déjà importées, importe les nouvelles et enregistre l'état du compte. Les mois
  * clos ne changent jamais. La classe qui l'utilise est un compte (entities_id, name, last_*).
  */
@@ -31,7 +32,8 @@ trait RevisedCostImport
     /**
      * @param array{rows: list<array<string, string>>, rejected: int, ...} $parsed Coûts nuls compris :
      *     un montant corrigé peut devenir nul.
-     * @return array{ok: true, message: string, created: int, known: int, corrected: int, rejected: int}
+     * @return array{ok: true, message: string, created: int, known: int, corrected: int, rejected: int,
+     *     frozen: int}
      */
     private function importRevised(array $parsed, string $source, string $now): array
     {
@@ -54,7 +56,7 @@ trait RevisedCostImport
         ]);
 
         return ['ok' => true, 'message' => '', 'created' => $import['created'], 'known' => $import['known'],
-            'corrected' => $corrected, 'rejected' => $parsed['rejected']];
+            'corrected' => $corrected, 'rejected' => $parsed['rejected'], 'frozen' => $import['frozen']];
     }
 
     /** Échec : aucune ligne écrite, la date de la dernière lecture réussie est gardée. */

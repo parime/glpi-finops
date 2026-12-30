@@ -79,6 +79,7 @@ final class Backup
         CostViewTables::VIEWS,
         CostViewTables::RECIPIENTS,
         CostViewTables::SENDINGS,
+        GcpTables::ACCOUNTS,
         OpenCostTables::CLUSTERS,
         OpenCostTables::MONTHS,
         OpenCostTables::ALLOCATIONS,

@@ -30,7 +30,6 @@ use GlpiPlugin\Finops\Azure\GuzzleAzureTransport;
 use GlpiPlugin\Finops\Compat\Base\RecordBase;
 use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Install\AzureTables;
-use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Source\AzureCostApiSource;
 
 /**
@@ -361,36 +360,7 @@ class AzureSubscription extends RecordBase
      */
     public static function withoutFileMonths(array $rows, int $entity): array
     {
-        global $DB;
-
-        if ($rows === []) {
-            return [];
-        }
-        $lines = CostTables::LINES;
-        $imports = CostTables::IMPORTS;
-        $covered = [];
-        $accounts = array_values(array_unique(array_column($rows, 'account')));
-        $months = array_values(array_unique(array_column($rows, 'usage_month')));
-        $iterator = $DB->request([
-            'SELECT'     => [$lines . '.account', $lines . '.usage_month'],
-            'DISTINCT'   => true,
-            'FROM'       => $lines,
-            'INNER JOIN' => [$imports => ['ON' => [$lines => 'plugin_finops_costimports_id', $imports => 'id']]],
-            'WHERE'      => [
-                $lines . '.entities_id' => $entity,
-                $lines . '.account'     => $accounts,
-                $lines . '.usage_month' => $months,
-                'NOT'                   => [$imports . '.source' => AzureCostApiSource::KEY],
-            ],
-        ]);
-        foreach ($iterator as $row) {
-            $covered[$row['account'] . '|' . $row['usage_month']] = true;
-        }
-
-        return array_values(array_filter(
-            $rows,
-            static fn (array $row): bool => !isset($covered[$row['account'] . '|' . $row['usage_month']])
-        ));
+        return CostImporter::withoutOtherSources($rows, $entity, [AzureCostApiSource::KEY]);
     }
 
     /**

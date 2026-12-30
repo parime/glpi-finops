@@ -24,6 +24,7 @@ use GlpiPlugin\Finops\Install\AiTables;
 use GlpiPlugin\Finops\Install\AwsTables;
 use GlpiPlugin\Finops\Install\AzureTables;
 use GlpiPlugin\Finops\Install\CostTables;
+use GlpiPlugin\Finops\Install\GcpTables;
 use GlpiPlugin\Finops\Install\M365Tables;
 use GlpiPlugin\Finops\Install\OpenCostTables;
 use GlpiPlugin\Finops\Install\OvhTables;
@@ -442,7 +443,7 @@ final class DashboardCards
     }
 
     /**
-     * Comptes AWS, abonnements Azure, locataires Microsoft 365, comptes OVHcloud et Sangfor, clusters
+     * Comptes AWS, abonnements Azure, connexions Google Cloud, locataires Microsoft 365, comptes OVHcloud et Sangfor, clusters
      * OpenCost des entités de la session dont la dernière lecture a échoué. Le lien vers leur réglage
      * n'est donné qu'à qui peut les modifier.
      *
@@ -459,6 +460,7 @@ final class DashboardCards
             AiTables::ACCOUNTS,
             AwsTables::ACCOUNTS,
             AzureTables::SUBSCRIPTIONS,
+            GcpTables::ACCOUNTS,
             M365Tables::TENANTS,
             OvhTables::ACCOUNTS,
             SangforTables::ACCOUNTS,
