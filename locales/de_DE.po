@@ -8168,3 +8168,223 @@ msgstr ""
 
 msgid "GLPI supplier"
 msgstr "GLPI-Lieferant"
+
+msgid "Application costs"
+msgstr "Anwendungskosten"
+
+msgid "Containers"
+msgstr "Container"
+
+msgid "Not read: turned off in the settings"
+msgstr "Nicht gelesen: in den Einstellungen deaktiviert"
+
+msgid "Cost in an entity you cannot see"
+msgstr "Kosten in einer für Sie nicht sichtbaren Entität"
+
+msgid "Paid by a contract or a license"
+msgstr "Durch einen Vertrag oder eine Lizenz bezahlt"
+
+msgid "Has its own cost, not added"
+msgstr "Hat eigene Kosten, nicht addiert"
+
+msgid "No known cost"
+msgstr "Keine bekannten Kosten"
+
+msgid "Amount or date missing in GLPI"
+msgstr "Betrag oder Datum fehlt in GLPI"
+
+msgid ""
+"A license assigned to no equipment follows its software. A person who uses a"
+" license or a contract takes a share, like an item."
+msgstr ""
+"Eine Lizenz, die keinem Gerät zugewiesen ist, folgt ihrer Software. Eine "
+"Person, die eine Lizenz oder einen Vertrag nutzt, erhält einen Anteil wie "
+"ein Element."
+
+msgid ""
+"An application linked to another one keeps its own cost. The purchase price "
+"of the equipment is not counted."
+msgstr ""
+"Eine mit einer anderen verknüpfte Anwendung behält ihre eigenen Kosten. Der "
+"Kaufpreis der Geräte wird nicht gezählt."
+
+msgid ""
+"Containers: the share of a Kubernetes namespace linked to the application; "
+"it is taken off the cost of the nodes."
+msgstr ""
+"Container: der Anteil eines mit der Anwendung verknüpften Kubernetes-"
+"Namespace; er wird von den Kosten der Knoten abgezogen."
+
+msgid ""
+"Contracts and licenses: those linked to the application or to its items and "
+"that were ticked as counted. A license covered by a contract, or an invoice "
+"already imported, is not added again."
+msgstr ""
+"Verträge und Lizenzen: diejenigen, die mit der Anwendung oder ihren "
+"Elementen verknüpft und als gezählt markiert sind. Eine durch einen Vertrag "
+"abgedeckte Lizenz oder eine bereits importierte Rechnung wird nicht noch "
+"einmal addiert."
+
+msgid ""
+"Each cost is counted only once: what several items or applications share is "
+"divided equally between them."
+msgstr ""
+"Alle Kosten werden nur einmal gezählt: Was mehrere Elemente oder Anwendungen"
+" gemeinsam nutzen, wird zu gleichen Teilen unter ihnen aufgeteilt."
+
+msgid ""
+"Imported costs: the billed resources linked to the application or to its "
+"items."
+msgstr ""
+"Importierte Kosten: die abgerechneten Ressourcen, die mit der Anwendung oder"
+" ihren Elementen verknüpft sind."
+
+msgid ""
+"The contracts and licenses of GLPI are not counted: they are turned off in "
+"the plugin configuration."
+msgstr ""
+"Die Verträge und Lizenzen von GLPI werden nicht gezählt: Sie sind in der "
+"Plugin-Konfiguration deaktiviert."
+
+msgid ""
+"The contracts of GLPI are not counted: they are turned off in the plugin "
+"configuration."
+msgstr ""
+"Die Verträge von GLPI werden nicht gezählt: Sie sind in der Plugin-"
+"Konfiguration deaktiviert."
+
+msgid ""
+"The licenses of GLPI are not counted: they are turned off in the plugin "
+"configuration."
+msgstr ""
+"Die Lizenzen von GLPI werden nicht gezählt: Sie sind in der Plugin-"
+"Konfiguration deaktiviert."
+
+msgid ""
+"The links and contracts of today are applied to every month, even closed "
+"ones. The current month, incomplete, is left out."
+msgstr ""
+"Die heutigen Verknüpfungen und Verträge gelten für jeden Monat, auch für "
+"abgeschlossene. Der laufende, unvollständige Monat wird weggelassen."
+
+msgid "What is counted, and what is not"
+msgstr "Was gezählt wird und was nicht"
+
+#, php-format
+msgid "%d billed resource belongs to an entity you cannot see."
+msgid_plural "%d billed resources belong to entities you cannot see."
+msgstr[0] ""
+"%d abgerechnete Ressource gehört zu einer für Sie nicht sichtbaren Entität."
+msgstr[1] ""
+"%d abgerechnete Ressourcen gehören zu für Sie nicht sichtbaren Entitäten."
+
+#, php-format
+msgid ""
+"%d linked item, contract or license cannot be read with your rights and "
+"active entities."
+msgid_plural ""
+"%d linked items, contracts or licenses cannot be read with your rights and "
+"active entities."
+msgstr[0] ""
+"%d verknüpftes Element, Vertrag oder Lizenz ist mit Ihren Rechten und "
+"aktiven Entitäten nicht lesbar."
+msgstr[1] ""
+"%d verknüpfte Elemente, Verträge oder Lizenzen sind mit Ihren Rechten und "
+"aktiven Entitäten nicht lesbar."
+
+msgid "Business processes that depend on this application"
+msgstr "Geschäftsprozesse, die von dieser Anwendung abhängen"
+
+msgid "Compare the cost of all applications"
+msgstr "Kosten aller Anwendungen vergleichen"
+
+#, php-format
+msgid "From %1$s to %2$s"
+msgstr "Von %1$s bis %2$s"
+
+msgid "Items, contracts and licenses of the application"
+msgstr "Elemente, Verträge und Lizenzen der Anwendung"
+
+msgid ""
+"No business process of GRC Manager that you can read is linked to this "
+"application."
+msgstr ""
+"Kein für Sie lesbarer Geschäftsprozess von GRC Manager ist mit dieser "
+"Anwendung verknüpft."
+
+msgid ""
+"Nothing is linked to this application yet: add its servers and software in "
+"the Items tab, its contracts in the Contracts tab."
+msgstr ""
+"Mit dieser Anwendung ist noch nichts verknüpft: Fügen Sie ihre Server und "
+"Software im Reiter Elemente hinzu, ihre Verträge im Reiter Verträge."
+
+msgid "Partial total: part of this cost is not visible to you"
+msgstr "Teilsumme: Ein Teil dieser Kosten ist für Sie nicht sichtbar"
+
+msgid "Share of this application"
+msgstr "Anteil dieser Anwendung"
+
+msgid "Without a known cost: missing from the total"
+msgstr "Ohne bekannte Kosten: fehlt in der Summe"
+
+#, php-format
+msgid "%d without a known cost"
+msgid_plural "%d without a known cost"
+msgstr[0] "%d ohne bekannte Kosten"
+msgstr[1] "%d ohne bekannte Kosten"
+
+msgid "Application"
+msgstr "Anwendung"
+
+msgid "Applications without a known cost"
+msgstr "Anwendungen ohne bekannte Kosten"
+
+msgid ""
+"Look at the most expensive applications, then open one to see its detail and"
+" what has no known cost."
+msgstr ""
+"Sehen Sie sich die teuersten Anwendungen an und öffnen Sie dann eine, um "
+"ihre Einzelheiten und das zu sehen, was keine bekannten Kosten hat."
+
+msgid "No application in your entities yet."
+msgstr "Noch keine Anwendung in Ihren Entitäten."
+
+msgid "No application of your entities matches this name."
+msgstr "Keine Anwendung Ihrer Entitäten entspricht diesem Namen."
+
+#, php-format
+msgid ""
+"Only the first %1$d of %2$d applications are listed; the total includes them"
+" all. Search by name to find another one."
+msgstr ""
+"Nur die ersten %1$d von %2$d Anwendungen sind aufgeführt; die Summe umfasst "
+"alle. Suchen Sie nach dem Namen, um eine andere zu finden."
+
+msgid "Open the applications of GLPI"
+msgstr "Die Anwendungen von GLPI öffnen"
+
+msgid "Partial for you"
+msgstr "Für Sie unvollständig"
+
+msgid "The applications are not shown: your profile cannot read them in GLPI."
+msgstr ""
+"Die Anwendungen werden nicht angezeigt: Ihr Profil darf sie in GLPI nicht "
+"lesen."
+
+msgid ""
+"This does not mean that they are free: link their billed resources, "
+"contracts or licenses to see their cost."
+msgstr ""
+"Das heißt nicht, dass sie kostenlos sind: Verknüpfen Sie ihre abgerechneten "
+"Ressourcen, Verträge oder Lizenzen, um ihre Kosten zu sehen."
+
+msgid ""
+"This page shows what each GLPI application costs: its servers, containers, "
+"contracts and licenses."
+msgstr ""
+"Diese Seite zeigt, was jede GLPI-Anwendung kostet: ihre Server, Container, "
+"Verträge und Lizenzen."
+
+msgid "To know"
+msgstr "Zu wissen"

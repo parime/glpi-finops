@@ -7856,3 +7856,218 @@ msgstr "Nothing saved: choose a provider and a GLPI supplier of your entities."
 
 msgid "GLPI supplier"
 msgstr "GLPI supplier"
+
+msgid "Application costs"
+msgstr "Application costs"
+
+msgid "Containers"
+msgstr "Containers"
+
+msgid "Not read: turned off in the settings"
+msgstr "Not read: turned off in the settings"
+
+msgid "Cost in an entity you cannot see"
+msgstr "Cost in an entity you cannot see"
+
+msgid "Paid by a contract or a license"
+msgstr "Paid by a contract or a license"
+
+msgid "Has its own cost, not added"
+msgstr "Has its own cost, not added"
+
+msgid "No known cost"
+msgstr "No known cost"
+
+msgid "Amount or date missing in GLPI"
+msgstr "Amount or date missing in GLPI"
+
+msgid ""
+"A license assigned to no equipment follows its software. A person who uses a"
+" license or a contract takes a share, like an item."
+msgstr ""
+"A license assigned to no equipment follows its software. A person who uses a"
+" license or a contract takes a share, like an item."
+
+msgid ""
+"An application linked to another one keeps its own cost. The purchase price "
+"of the equipment is not counted."
+msgstr ""
+"An application linked to another one keeps its own cost. The purchase price "
+"of the equipment is not counted."
+
+msgid ""
+"Containers: the share of a Kubernetes namespace linked to the application; "
+"it is taken off the cost of the nodes."
+msgstr ""
+"Containers: the share of a Kubernetes namespace linked to the application; "
+"it is taken off the cost of the nodes."
+
+msgid ""
+"Contracts and licenses: those linked to the application or to its items and "
+"that were ticked as counted. A license covered by a contract, or an invoice "
+"already imported, is not added again."
+msgstr ""
+"Contracts and licenses: those linked to the application or to its items and "
+"that were ticked as counted. A license covered by a contract, or an invoice "
+"already imported, is not added again."
+
+msgid ""
+"Each cost is counted only once: what several items or applications share is "
+"divided equally between them."
+msgstr ""
+"Each cost is counted only once: what several items or applications share is "
+"divided equally between them."
+
+msgid ""
+"Imported costs: the billed resources linked to the application or to its "
+"items."
+msgstr ""
+"Imported costs: the billed resources linked to the application or to its "
+"items."
+
+msgid ""
+"The contracts and licenses of GLPI are not counted: they are turned off in "
+"the plugin configuration."
+msgstr ""
+"The contracts and licenses of GLPI are not counted: they are turned off in "
+"the plugin configuration."
+
+msgid ""
+"The contracts of GLPI are not counted: they are turned off in the plugin "
+"configuration."
+msgstr ""
+"The contracts of GLPI are not counted: they are turned off in the plugin "
+"configuration."
+
+msgid ""
+"The licenses of GLPI are not counted: they are turned off in the plugin "
+"configuration."
+msgstr ""
+"The licenses of GLPI are not counted: they are turned off in the plugin "
+"configuration."
+
+msgid ""
+"The links and contracts of today are applied to every month, even closed "
+"ones. The current month, incomplete, is left out."
+msgstr ""
+"The links and contracts of today are applied to every month, even closed "
+"ones. The current month, incomplete, is left out."
+
+msgid "What is counted, and what is not"
+msgstr "What is counted, and what is not"
+
+#, php-format
+msgid "%d billed resource belongs to an entity you cannot see."
+msgid_plural "%d billed resources belong to entities you cannot see."
+msgstr[0] "%d billed resource belongs to an entity you cannot see."
+msgstr[1] "%d billed resources belong to entities you cannot see."
+
+#, php-format
+msgid ""
+"%d linked item, contract or license cannot be read with your rights and "
+"active entities."
+msgid_plural ""
+"%d linked items, contracts or licenses cannot be read with your rights and "
+"active entities."
+msgstr[0] ""
+"%d linked item, contract or license cannot be read with your rights and "
+"active entities."
+msgstr[1] ""
+"%d linked items, contracts or licenses cannot be read with your rights and "
+"active entities."
+
+msgid "Business processes that depend on this application"
+msgstr "Business processes that depend on this application"
+
+msgid "Compare the cost of all applications"
+msgstr "Compare the cost of all applications"
+
+#, php-format
+msgid "From %1$s to %2$s"
+msgstr "From %1$s to %2$s"
+
+msgid "Items, contracts and licenses of the application"
+msgstr "Items, contracts and licenses of the application"
+
+msgid ""
+"No business process of GRC Manager that you can read is linked to this "
+"application."
+msgstr ""
+"No business process of GRC Manager that you can read is linked to this "
+"application."
+
+msgid ""
+"Nothing is linked to this application yet: add its servers and software in "
+"the Items tab, its contracts in the Contracts tab."
+msgstr ""
+"Nothing is linked to this application yet: add its servers and software in "
+"the Items tab, its contracts in the Contracts tab."
+
+msgid "Partial total: part of this cost is not visible to you"
+msgstr "Partial total: part of this cost is not visible to you"
+
+msgid "Share of this application"
+msgstr "Share of this application"
+
+msgid "Without a known cost: missing from the total"
+msgstr "Without a known cost: missing from the total"
+
+#, php-format
+msgid "%d without a known cost"
+msgid_plural "%d without a known cost"
+msgstr[0] "%d without a known cost"
+msgstr[1] "%d without a known cost"
+
+msgid "Application"
+msgstr "Application"
+
+msgid "Applications without a known cost"
+msgstr "Applications without a known cost"
+
+msgid ""
+"Look at the most expensive applications, then open one to see its detail and"
+" what has no known cost."
+msgstr ""
+"Look at the most expensive applications, then open one to see its detail and"
+" what has no known cost."
+
+msgid "No application in your entities yet."
+msgstr "No application in your entities yet."
+
+msgid "No application of your entities matches this name."
+msgstr "No application of your entities matches this name."
+
+#, php-format
+msgid ""
+"Only the first %1$d of %2$d applications are listed; the total includes them"
+" all. Search by name to find another one."
+msgstr ""
+"Only the first %1$d of %2$d applications are listed; the total includes them"
+" all. Search by name to find another one."
+
+msgid "Open the applications of GLPI"
+msgstr "Open the applications of GLPI"
+
+msgid "Partial for you"
+msgstr "Partial for you"
+
+msgid "The applications are not shown: your profile cannot read them in GLPI."
+msgstr ""
+"The applications are not shown: your profile cannot read them in GLPI."
+
+msgid ""
+"This does not mean that they are free: link their billed resources, "
+"contracts or licenses to see their cost."
+msgstr ""
+"This does not mean that they are free: link their billed resources, "
+"contracts or licenses to see their cost."
+
+msgid ""
+"This page shows what each GLPI application costs: its servers, containers, "
+"contracts and licenses."
+msgstr ""
+"This page shows what each GLPI application costs: its servers, containers, "
+"contracts and licenses."
+
+msgid "To know"
+msgstr "To know"

@@ -15,22 +15,42 @@
 
 {# Règle de calcul du coût des applications (issue #16) : une phrase, puis le détail replié. #}
 <div class="alert alert-info d-block" style="max-width: 1100px;">
-   <div><i class="ti ti-scale me-1" aria-hidden="true"></i><strong>{{ __('Each cost is counted only once: what several items or applications share is divided equally between them.', 'finops') }}</strong></div>
+   <div>
+      <i class="ti ti-scale me-1" aria-hidden="true"></i>
+      <strong>{{ __('Each cost is counted only once: what several items or applications share is divided equally between them.', 'finops') }}</strong>
+   </div>
    <details class="mt-2">
       <summary>{{ __('What is counted, and what is not', 'finops') }}</summary>
       <ul class="mb-0 mt-2">
          <li>{{ __('Imported costs: the billed resources linked to the application or to its items.', 'finops') }}</li>
-         <li>{{ __('Containers: the share of a Kubernetes namespace linked to the application; it is taken off the cost of the nodes.', 'finops') }}</li>
-         <li>{{ __('Contracts and licenses: those linked to the application or to its items and that were ticked as counted. A license covered by a contract, or an invoice already imported, is not added again.', 'finops') }}</li>
-         <li>{{ __('A license assigned to no equipment follows its software. A person who uses a license or a contract takes a share, like an item.', 'finops') }}</li>
-         <li>{{ __('An application linked to another one keeps its own cost. The purchase price of the equipment is not counted.', 'finops') }}</li>
-         <li>{{ __('The links and contracts of today are applied to every month, even closed ones. The current month, incomplete, is left out.', 'finops') }}</li>
+         <li>
+            {{ __('Containers: the share of a Kubernetes namespace linked to the application; it is taken off the cost of the nodes.', 'finops') }}
+         </li>
+         <li>
+            {{ __('Contracts and licenses: those linked to the application or to its items and that were ticked as counted. A license covered by a contract, or an invoice already imported, is not added again.', 'finops') }}
+         </li>
+         <li>
+            {{ __('A license assigned to no equipment follows its software. A person who uses a license or a contract takes a share, like an item.', 'finops') }}
+         </li>
+         <li>
+            {{ __('An application linked to another one keeps its own cost. The purchase price of the equipment is not counted.', 'finops') }}
+         </li>
+         <li>
+            {{ __('The links and contracts of today are applied to every month, even closed ones. The current month, incomplete, is left out.', 'finops') }}
+         </li>
       </ul>
    </details>
 </div>
 {% if disabled is not empty %}
    <div class="alert alert-info d-block" style="max-width: 1100px;">
-      <i class="ti ti-settings me-1" aria-hidden="true"></i>{{ disabled|length == 2 ? __('The contracts and licenses of GLPI are not counted: they are turned off in the plugin configuration.', 'finops') : ('Contract' in disabled ? __('The contracts of GLPI are not counted: they are turned off in the plugin configuration.', 'finops') : __('The licenses of GLPI are not counted: they are turned off in the plugin configuration.', 'finops')) }}
+      <i class="ti ti-settings me-1" aria-hidden="true"></i>
+      {% if disabled|length == 2 %}
+         {{ __('The contracts and licenses of GLPI are not counted: they are turned off in the plugin configuration.', 'finops') }}
+      {% elseif 'Contract' in disabled %}
+         {{ __('The contracts of GLPI are not counted: they are turned off in the plugin configuration.', 'finops') }}
+      {% else %}
+         {{ __('The licenses of GLPI are not counted: they are turned off in the plugin configuration.', 'finops') }}
+      {% endif %}
       <a href="{{ native_url }}" class="text-decoration-underline">{{ __('Contracts and licenses', 'finops') }}</a>
    </div>
 {% endif %}
