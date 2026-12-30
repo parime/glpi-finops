@@ -1,0 +1,135 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Tickets hors contrat (issue #156), Gestion > FinOps > Coûts > Tickets hors contrat : temps d'aucun forfait. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'supportuncovered',
+      purpose: __('The tickets whose time is covered by no time credit, so that you can decide what to do with it.', 'finops'),
+      expected: __('For each ticket: link it to the right contract (Contracts tab of the ticket), add a time credit to its contract, or bill the time from the Time spent by customer page.', 'finops'),
+   } %}
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+   {% include '@finops/_support_nav.html.twig' with {current: 'uncovered'} %}
+
+   {% set query = {'entity': filters.entity, 'recursive': filters.recursive ? 1 : 0, 'from': filters.from, 'to': filters.to} %}
+   <form method="get" action="{{ page_url }}" class="card mb-3">
+      <div class="card-body row g-2 align-items-end">
+         {{ fields.dropdownField('Entity', 'entity', filters.entity, __('Customer (entity)', 'finops')) }}
+         <div class="col-sm-6 col-lg-2">
+            <label class="form-label" for="finops-uncovered-from">{{ __('From', 'finops') }}</label>
+            <input type="month" class="form-control" id="finops-uncovered-from" name="from" value="{{ filters.from }}" />
+         </div>
+         <div class="col-sm-6 col-lg-2">
+            <label class="form-label" for="finops-uncovered-to">{{ __('To', 'finops') }}</label>
+            <input type="month" class="form-control" id="finops-uncovered-to" name="to" value="{{ filters.to }}" />
+         </div>
+         <div class="col-sm-6 col-lg-3">
+            <input type="hidden" name="recursive" value="0" />
+            <label class="form-check mb-2">
+               <input type="checkbox" class="form-check-input" name="recursive" value="1"{{ filters.recursive ? ' checked' : '' }} />
+               <span class="form-check-label">{{ __('With the child entities', 'finops') }}</span>
+            </label>
+         </div>
+         <div class="col-12 col-lg-auto d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Show', 'finops') }}</button>
+            {% if report.rows is not empty %}
+               <a class="btn btn-outline-secondary" href="{{ page_url }}?{{ query|merge({'export': 'csv'})|url_encode }}"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export CSV', 'finops') }}</a>
+            {% endif %}
+         </div>
+      </div>
+   </form>
+
+   {% if report.level == 'none' %}
+      <div class="alert alert-warning" role="status">
+         <i class="ti ti-eye-off me-2"></i>{{ __('Your GLPI rights do not let you read the tasks of the tickets: ask your administrator for the rights on tickets and tasks.', 'finops') }}
+      </div>
+   {% else %}
+      {% if report.level == 'partial' %}
+         <div class="alert alert-info" role="status">
+            <i class="ti ti-info-circle me-2"></i>{{ __('Partial list: it contains only the tasks you can read in GLPI.', 'finops') }}
+         </div>
+      {% endif %}
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-file-off me-2"></i>{{ __('Tickets outside any contract', 'finops') }}</h3>
+            {% if report.rows is not empty %}
+               <div class="card-actions text-muted">{{ __('Tickets: %1$d, hours: %2$s', 'finops')|format(report.rows|length, report.hours|number_format(2, '.', ' ')) }}</div>
+            {% endif %}
+         </div>
+         {% if report.rows is empty %}
+            <div class="card-body">
+               <div class="empty">
+                  <div class="empty-icon"><i class="ti ti-circle-check"></i></div>
+                  <p class="empty-title">{{ __('No time outside the time credits', 'finops') }}</p>
+                  <p class="empty-subtitle text-muted">{{ __('Every task with a duration, for this customer and these months, is covered by a time credit or already set aside.', 'finops') }}</p>
+               </div>
+            </div>
+         {% else %}
+            <div class="table-responsive">
+               <table class="table table-sm table-hover table-vcenter card-table mb-0" id="finops-uncovered">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ _n('Ticket', 'Tickets', 1) }}</th>
+                        <th scope="col">{{ __('Customer (entity)', 'finops') }}</th>
+                        <th scope="col">{{ __('Tasks', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Duration (hours)', 'finops') }}</th>
+                        <th scope="col">{{ __('Reason', 'finops') }}</th>
+                        <th scope="col">{{ __('Time credits that could apply', 'finops') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for row in report.rows|slice(0, max_rows) %}
+                        <tr>
+                           <td><a class="text-decoration-underline" href="{{ row.url }}">#{{ row.id }}</a> {{ row.name }}</td>
+                           <td>{{ row.entity }}</td>
+                           <td>{{ row.tasks }}<div class="small text-muted text-nowrap">{{ row.first }}{% if row.last != row.first %} - {{ row.last }}{% endif %}</div></td>
+                           <td class="text-end fw-bold">{{ row.hours|number_format(2, '.', ' ') }}</td>
+                           <td>
+                              {% include '@finops/_badge.html.twig' with reasons[row.reason] %}
+                              {% for contract in row.contracts %}<div class="small">{% if contract.url %}<a class="text-decoration-underline" href="{{ contract.url }}">{{ contract.name }}</a>{% else %}{{ contract.name }}{% endif %}</div>{% endfor %}
+                              {% if row.billed > 0 %}<div class="small text-muted"><i class="ti ti-lock me-1"></i>{{ __('Tasks already in a closed statement: %d', 'finops')|format(row.billed) }}</div>{% endif %}
+                           </td>
+                           <td>
+                              {% for credit in row.suggestions %}
+                                 <div><a class="text-decoration-underline" href="{{ credit.url }}">{{ credit.name }}</a>{% if credit.parent %} <span class="small text-muted">({{ __('parent entity', 'finops') }})</span>{% endif %}</div>
+                              {% else %}
+                                 <span class="text-muted">-</span>
+                              {% endfor %}
+                           </td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+            {% if report.rows|length > max_rows %}
+               <div class="card-body text-muted">{{ __('Only the first %1$d of %2$d lines are shown. The total and the CSV export contain them all.', 'finops')|format(max_rows, report.rows|length) }}</div>
+            {% endif %}
+         {% endif %}
+      </div>
+   {% endif %}
+
+   <div class="card mb-3">
+      <div class="card-body small text-muted">
+         <h4><i class="ti ti-math-symbols me-1"></i>{{ __('How the figures are computed', 'finops') }}</h4>
+         <ul class="mb-0">
+            <li>{{ __('Only the tasks with a duration that no active time credit covers on their date are counted: a ticket can be partly covered.', 'finops') }}</li>
+            <li>{{ __('The tasks marked as not counted and those of a category not billed are left out: their case is already decided.', 'finops') }}</li>
+            <li>{{ __('A time credit set on the contract of a parent entity never applies by itself to the child entities: the ticket must be linked to that contract.', 'finops') }}</li>
+         </ul>
+      </div>
+   </div>
+</div>

@@ -68,6 +68,7 @@ trait SupportFixtures
             $DB->delete(SupportTables::CREDITS, ['plugin_finops_supportstatements_id' => $statements]);
             $DB->delete(SupportTables::STATEMENTS, ['id' => $statements]);
         }
+        $DB->delete(SupportTables::FEES, ['entities_id' => $entities]);
         $DB->delete(AccountingExportTables::EXPORTS, ['entities_id' => $entities]);
         foreach (array_reverse($this->created) as [$class, $id]) {
             (new $class())->delete(['id' => $id], true);

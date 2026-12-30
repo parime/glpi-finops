@@ -19,7 +19,7 @@
    couleur mal écrite et la complète en « #510000 ». Une cellule vide laisse un trait parasite : tiret. #}
 {% macro text(value) %}{% if value is empty %}-{% endif %}{% for part in value|split('#') %}{% if not loop.first %}#<b></b>{% endif %}{{ part }}{% endfor %}{% endmacro %}
 {% macro number(value) %}{{ value|number_format(2, '.', ' ') }}{% endmacro %}
-{# block : head (en-tête et soldes), lines (tableau de tâches), foot (totaux). #}
+{# block : head (en-tête et soldes), lines (tableau de tâches), foot (frais forfaitaires et totaux). #}
 {% set head = 'background-color:#e6e9ef;font-weight:bold' %}
 {% if block == 'head' %}
 <h1 style="font-size:14pt">{{ __('Time spent statement', 'finops') }}</h1>
@@ -96,7 +96,31 @@
       </tbody>
    </table>
 {% else %}
-   {% if lines is not empty %}
+   {% if fees|default([]) is not empty %}
+   <h2 style="font-size:11pt">{{ __('Flat fees', 'finops') }}</h2>
+   {% set wide = with_amounts ? '44%' : '60%' %}
+   <table border="1" cellpadding="3">
+      <thead>
+         <tr style="{{ head }}">
+            <th width="11%">{{ __('Date') }}</th>
+            <th width="{{ wide }}">{{ __('Fee', 'finops') }}</th>
+            <th width="29%">{{ _n('Ticket', 'Tickets', 1) }}</th>
+            {% if with_amounts %}<th width="16%" align="right">{{ __('Amount', 'finops') }}</th>{% endif %}
+         </tr>
+      </thead>
+      <tbody>
+         {% for fee in fees %}
+            <tr nobr="true">
+               <td width="11%">{{ fee.date }}</td>
+               <td width="{{ wide }}">{{ ui.text(fee.label) }}</td>
+               <td width="29%">{% if fee.tickets_id %}#<b></b>{{ fee.tickets_id }} {{ fee.ticket ? ui.text(fee.ticket) }}{% else %}-{% endif %}</td>
+               {% if with_amounts %}<td width="16%" align="right">{{ ui.number(fee.amount) }} {{ fee.currency }}</td>{% endif %}
+            </tr>
+         {% endfor %}
+      </tbody>
+   </table>
+   {% endif %}
+   {% if lines is not empty or fees|default([]) is not empty %}
    <p>{{ __('Hours to bill', 'finops') }} : <b>{{ ui.number(hours.billable ?? 0) }}</b><br />
       {{ __('Hours covered by a time credit', 'finops') }} : <b>{{ ui.number(hours.credit ?? 0) }}</b><br />
       {{ __('Hours not billed', 'finops') }} : <b>{{ ui.number((hours.not_billable ?? 0) + (hours.excluded ?? 0) + (hours.already_billed ?? 0)) }}</b>

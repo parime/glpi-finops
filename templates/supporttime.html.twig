@@ -54,12 +54,12 @@
          </div>
          <div class="col-12 col-lg-auto d-flex flex-wrap gap-2">
             <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Show', 'finops') }}</button>
-            {% if statement.lines is not empty %}
+            {% if statement.lines is not empty or statement.fees is not empty %}
                <a class="btn btn-outline-secondary" href="{{ export_url }}?{{ {'entity': filters.entity, 'recursive': filters.recursive ? 1 : 0, 'month': filters.month}|url_encode }}">
                   <i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export the statement (CSV)', 'finops') }}
                </a>
             {% endif %}
-            {% if pdf_refusal == '' and (statement.lines is not empty or credits is not empty) %}
+            {% if pdf_refusal == '' and (statement.lines is not empty or statement.fees is not empty or credits is not empty) %}
                {% set pdf = {'entity': filters.entity, 'recursive': filters.recursive ? 1 : 0, 'month': filters.month, 'format': 'pdf'} %}
                <a class="btn btn-outline-secondary" href="{{ export_url }}?{{ pdf|url_encode }}" title="{{ __('Balance of the time credits and tasks of the month, one part per entity, without technician names or amounts.', 'finops') }}">
                   <i class="ti ti-file-type-pdf me-1"></i>{{ __('Customer statement (PDF)', 'finops') }}
@@ -137,7 +137,7 @@
                            <td class="text-end">{{ ui.hours(client.hours.billable) }}</td>
                            <td class="text-end">{{ ui.hours(client.hours.credit) }}</td>
                            <td class="text-end">{{ ui.hours(client.hours.not_billable + client.hours.excluded + client.hours.already_billed) }}</td>
-                           <td class="text-end">{{ ui.amounts(client.amounts) }}</td>
+                           <td class="text-end">{{ ui.amounts(client.amounts) }}{% if client.fees is not empty %}<div class="small text-muted">{{ __('including flat fees:', 'finops') }} {{ ui.amounts(client.fees) }}</div>{% endif %}</td>
                            <td>
                               {% if client.closed %}
                                  {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Closed', 'finops')} %}
@@ -166,6 +166,10 @@
                </table>
             </div>
          </div>
+      {% endif %}
+
+      {% if statement.fees is not empty or (can_manage and statement.open is not empty) %}
+         {% include '@finops/_support_fees.html.twig' %}
       {% endif %}
 
       {% if credits is not empty %}
@@ -201,7 +205,7 @@
                   </tbody>
                </table>
             </div>
-            <div class="card-body small text-muted">{{ __('Closing the month keeps these balances with the lines.', 'finops') }}</div>
+            <div class="card-body small text-muted">{{ __('Closing the month keeps these balances with the lines.', 'finops') }} {{ __('A time credit is shown only for the entity of its contract, never for its child entities.', 'finops') }}</div>
          </div>
       {% endif %}
 
@@ -295,6 +299,7 @@
             <li>{{ __('Amount: duration entered in the task, multiplied by the rate of its technician or by the default rate, rounded to the cent on each line. Different currencies are never added up.', 'finops') }}</li>
             <li>{{ __('A task of a ticket linked to a contract with an active time credit at that date is already paid: it is flagged and not billed. A credit used up is followed in Budgets > Time credits.', 'finops') }}</li>
             <li>{{ __('Only the tasks of the tickets are listed: problems, changes and deleted tickets are not.', 'finops') }}</li>
+            <li>{{ __('Flat fees are added to the amount to bill in the month of their date, whatever the time spent and the time credits.', 'finops') }}</li>
          </ul>
       </div>
    </div>

@@ -56,16 +56,20 @@ final class TimeCreditMonitor
     /**
      * Tâches décomptées d'un forfait : une ligne par tâche datée dans la période, avec sa durée
      * réelle et sa durée décomptée (arrondie, ou 0 si la tâche est marquée « non décomptée »).
-     * $ticketId restreint à un ticket, $until aux tâches datées de ce jour au plus tard.
+     * $ticketId restreint à un ou plusieurs tickets, $until aux tâches datées de ce jour au plus tard.
      *
      * @param array<string, mixed> $credit Ligne de la table des forfaits.
+     * @param int|list<int> $ticketId
      * @return list<array{id: int, tickets_id: int, ticket: string, date: string, users_id_tech: int,
      *     taskcategories_id: int, seconds: int, counted: int, excluded: bool, reason: string}>
      */
-    public static function tasks(array $credit, int $ticketId = 0, ?string $until = null): array
+    public static function tasks(array $credit, int|array $ticketId = 0, ?string $until = null): array
     {
         global $DB;
 
+        if ($ticketId === []) {
+            return [];
+        }
         $tasks = TicketTask::getTable();
         $tickets = Ticket::getTable();
         $links = Ticket_Contract::getTable();
@@ -78,7 +82,7 @@ final class TimeCreditMonitor
             ["$tasks.date" => ['>=', $credit['begin_date'] . ' 00:00:00']],
             ["$tasks.date" => ['<=', $last . ' 23:59:59']],
         ];
-        if ($ticketId > 0) {
+        if ($ticketId !== 0) {
             $where["$tasks.tickets_id"] = $ticketId;
         }
         $iterator = $DB->request([

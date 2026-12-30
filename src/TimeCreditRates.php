@@ -149,26 +149,40 @@ final class TimeCreditRates
      */
     public static function value(array $credit, array $tasks, float $availableHours): ?array
     {
+        $rates = self::ofTasks($credit, $tasks);
+        if ($rates === null) {
+            return null;
+        }
+        $rated = [];
+        foreach ($tasks as $index => $task) {
+            $rated[] = ['seconds' => (int) $task['counted'], 'rate' => $rates[$index]];
+        }
+
+        return TimeCreditMath::valuation($rated, $availableHours);
+    }
+
+    /**
+     * Tarif de chaque tâche, dans le même ordre ; null si le forfait n'a aucun tarif.
+     *
+     * @param array<string, mixed> $credit Ligne de la table des forfaits.
+     * @param list<array<string, mixed>> $tasks Tâches de TimeCreditMonitor::tasks().
+     * @return list<float|null>|null
+     */
+    public static function ofTasks(array $credit, array $tasks): ?array
+    {
         $rates = self::byCategory((int) ($credit['id'] ?? 0));
         $default = (float) $credit['hourly_rate'] > 0 ? (float) $credit['hourly_rate'] : null;
         if ($rates === [] && $default === null) {
             return null;
         }
         $parents = $rates === [] ? [] : self::parents();
-        $rated = [];
-        foreach ($tasks as $task) {
-            $rated[] = [
-                'seconds' => (int) $task['counted'],
-                'rate'    => TimeCreditMath::rateAt(
-                    $rates,
-                    TimeCreditMath::lineage((int) $task['taskcategories_id'], $parents),
-                    substr((string) $task['date'], 0, 10),
-                    $default
-                ),
-            ];
-        }
 
-        return TimeCreditMath::valuation($rated, $availableHours);
+        return array_map(static fn (array $task): ?float => TimeCreditMath::rateAt(
+            $rates,
+            TimeCreditMath::lineage((int) $task['taskcategories_id'], $parents),
+            substr((string) $task['date'], 0, 10),
+            $default
+        ), $tasks);
     }
 
     /**

@@ -57,6 +57,8 @@ class Menu extends MenuBase
     /** Coûts du support et relevé du temps passé (issue #166) : sous-pages de l'onglet Coûts. */
     public const TAB_SUPPORT = 'supportcost';
     public const TAB_SUPPORT_TIME = 'supporttime';
+    /** Tickets hors contrat (issue #156) : à côté du relevé du temps passé. */
+    public const TAB_SUPPORT_UNCOVERED = 'supportuncovered';
     /**
      * Recommandations d'économies des fournisseurs (issue #132) : sous-page de l'onglet
      * Optimisation, ouverte depuis la page d'optimisation et la carte du tableau de bord.

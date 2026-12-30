@@ -589,6 +589,10 @@ final class SupportCost
                 continue;
             }
             $table = SupportAccess::table($itemtype, 'cost');
+            if ($itemtype === Ticket::class) {
+                // Coûts écrits depuis un forfait dont le contrat est déjà compté (issue #156).
+                $where[] = ['NOT' => [$table . '.id' => TimeCreditCosts::alreadyPaid()]];
+            }
             $where[] = self::between($table, 'cost', $segment['from'] . '-01', SupportMath::lastDay($segment['to']));
             $key = $itemtype::getForeignKeyField();
             $rows = iterator_to_array($DB->request([

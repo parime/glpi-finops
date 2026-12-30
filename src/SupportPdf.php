@@ -24,7 +24,7 @@ use GLPIPDF;
 
 /**
  * Relevé du temps passé en PDF, à remettre au client (issue #156) : une partie par entité, avec les
- * soldes de ses forfaits à la fin du mois et ses tâches. Mêmes données que l'écran
+ * soldes de ses forfaits à la fin du mois, ses tâches et ses frais forfaitaires. Mêmes données que l'écran
  * (SupportStatement::build(), SupportCredits::rows()) : un mois clos relit sa copie. Bibliothèque PDF
  * de GLPI, police choisie par l'utilisateur dans ses préférences. Montants seulement s'ils sont
  * demandés ; ni nom de technicien, ni centre de coût, ni contenu des tâches.
@@ -77,6 +77,10 @@ final class SupportPdf
         foreach ($names as $id => $name) {
             $clients[$id] = ['id' => $id, 'entity' => $name, 'closed' => null, 'hours' => [], 'amounts' => []];
         }
+        $fees = [];
+        foreach ($statement['fees'] as $fee) {
+            $fees[$fee['entities_id']][] = ['label' => SupportFees::label($fee)] + $fee;
+        }
         $lines = [];
         foreach ($statement['lines'] as $line) {
             $lines[$line['entities_id']][] = $line;
@@ -90,6 +94,7 @@ final class SupportPdf
                 'amounts' => $client['amounts'],
                 'credits' => $credits[$id] ?? [],
                 'lines'   => $lines[$id] ?? [],
+                'fees'    => $fees[$id] ?? [],
             ];
         }
         usort($sections, static fn (array $a, array $b): int => strnatcasecmp($a['entity'], $b['entity']));

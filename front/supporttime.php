@@ -17,9 +17,11 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
+use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\SupportCredits;
+use GlpiPlugin\Finops\SupportFees;
 use GlpiPlugin\Finops\SupportPdf;
 use GlpiPlugin\Finops\SupportStatement;
 
@@ -40,12 +42,15 @@ TemplateRenderer::getInstance()->display('@finops/supporttime.html.twig', [
     'page_url'      => Menu::url(Menu::TAB_SUPPORT_TIME),
     'costs_url'     => Menu::url(Menu::TAB_SUPPORT),
     'time_url'      => Menu::url(Menu::TAB_SUPPORT_TIME),
+    'uncovered_url' => Menu::url(Menu::TAB_SUPPORT_UNCOVERED),
     'export_url'    => Menu::url('supporttime.export'),
     'form_url'      => Menu::url('supporttime.form'),
     'filters'       => $filters,
     'statement'     => $statement,
     'credits'       => SupportCredits::rows($statement['open'], $statement['closed'], $filters['month']),
     'entities'      => SupportStatement::names($statement),
+    'fee_types'     => SupportFees::types(),
+    'currency'      => Config::defaultCurrency(),
     'pdf_refusal'   => SupportPdf::refusal($statement),
     'statuses'      => SupportStatement::statuses(),
     'max_lines'     => SupportStatement::MAX_LINES,

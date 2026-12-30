@@ -19,6 +19,9 @@
 {# Quantité dans l'unité du forfait (« 12.50 heures »). #}
 {% macro qty(value, row) %}{{ value|number_format(2, '.', ' ') }} {{ row.unit_suffix }}{% endmacro %}
 
+{# Forfait d'une entité qui a des entités filles (issue #156). #}
+{% macro children() %}{{ __('This time credit is for the entity of its contract only, not for its child entities. A ticket of a child entity uses it only if it is linked to this contract, and the balance never appears in the statement or the customer view of a child entity. To give a child entity its own hours, create a contract and a time credit in it.', 'finops') }}{% endmacro %}
+
 {# Statut du forfait et situation de sa période, en badges de la charte. #}
 {% macro badges(row, statuses, period_states) %}
    {% set s = statuses[row.status] ?? {'label': row.status, 'kind': 'neutral'} %}

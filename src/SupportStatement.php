@@ -36,7 +36,8 @@ use TicketTask;
  *
  * Une tâche compte en entier dans le mois de sa date. Elle n'est facturée qu'une fois : couverte par
  * un forfait de temps (issue #138) ou déjà figée dans un autre relevé clos, elle est signalée et ne
- * compte pas dans le montant.
+ * compte pas dans le montant. Les frais forfaitaires du mois (issue #156, SupportFees) s'ajoutent aux
+ * montants, sous leur propre total.
  */
 final class SupportStatement
 {
@@ -84,10 +85,11 @@ final class SupportStatement
     }
 
     /**
-     * Relevé : lignes, totaux et une ligne par client ; null si l'entité n'est pas accessible.
+     * Relevé : lignes, frais, totaux et une ligne par client ; null si l'entité n'est pas accessible.
      *
-     * @return array{level: string, lines: list<array<string, mixed>>, clients: list<array<string, mixed>>,
-     *     total: array<string, mixed>, open: list<int>, closed: list<int>, undated: int}|null
+     * @return array{level: string, lines: list<array<string, mixed>>, fees: list<array<string, mixed>>,
+     *     clients: list<array<string, mixed>>, total: array<string, mixed>, open: list<int>,
+     *     closed: list<int>, undated: int}|null
      */
     public static function build(int $entity, bool $recursive, string $month): ?array
     {
@@ -98,7 +100,7 @@ final class SupportStatement
         $level = SupportAccess::level(Ticket::class, 'task');
         if ($level === SupportAccess::NONE) {
             return [
-                'level' => $level, 'lines' => [], 'clients' => [], 'total' => self::totals([]),
+                'level' => $level, 'lines' => [], 'fees' => [], 'clients' => [], 'total' => self::totals([], []),
                 'open'  => $scope, 'closed' => [], 'undated' => 0,
             ];
         }
@@ -129,12 +131,22 @@ final class SupportStatement
             mb_strtolower($b['entity']), $b['entities_id'], $b['date'], $b['id'],
         ]);
 
+        $open = array_values(array_diff($scope, array_keys($closed)));
+        $fees = SupportFees::rows(
+            $open,
+            array_map(static fn (array $statement): int => $statement['id'], $closed),
+            $month,
+            $names,
+            $level === SupportAccess::FULL
+        );
+
         return [
             'level'   => $level,
             'lines'   => $lines,
-            'clients' => self::clients($lines, $names, $closed, $late),
-            'total'   => self::totals($lines),
-            'open'    => array_values(array_diff($scope, array_keys($closed))),
+            'fees'    => $fees,
+            'clients' => self::clients($lines, $fees, $names, $closed, $late),
+            'total'   => self::totals($lines, $fees),
+            'open'    => $open,
             'closed'  => array_keys($closed),
             'undated' => self::undated($scope),
         ];
@@ -172,7 +184,7 @@ final class SupportStatement
         $selected = new QuerySubQuery([
             'SELECT' => $tasks . '.id', 'FROM' => $tasks, 'INNER JOIN' => $join, 'WHERE' => $where,
         ]);
-        $credits = self::credits($selected);
+        $credits = self::covered($selected);
         $billed = self::alreadyBilled($selected);
         $rows = iterator_to_array($DB->request([
             'SELECT'     => [
@@ -240,7 +252,7 @@ final class SupportStatement
      *
      * @return array<int, true>
      */
-    private static function credits(QuerySubQuery $selected): array
+    public static function covered(QuerySubQuery $selected): array
     {
         global $DB;
 
@@ -276,7 +288,7 @@ final class SupportStatement
      *
      * @return array<int, true>
      */
-    private static function alreadyBilled(QuerySubQuery $selected): array
+    public static function alreadyBilled(QuerySubQuery $selected): array
     {
         global $DB;
 
@@ -405,17 +417,19 @@ final class SupportStatement
     }
 
     /**
-     * Totaux : heures par état, montants à facturer par devise (jamais additionnés entre elles), et
-     * ce qui manque au montant (tâches sans durée ou sans tarif).
+     * Totaux : heures par état, montants à facturer par devise (jamais additionnés entre elles), frais
+     * compris, part des frais, et ce qui manque au montant (tâches sans durée ou sans tarif).
      *
      * @param list<array<string, mixed>> $lines
-     * @return array{tasks: int, hours: array<string, float>, amounts: array<string, float>, untimed: int,
-     *     unrated: int}
+     * @param list<array<string, mixed>> $fees
+     * @return array{tasks: int, hours: array<string, float>, amounts: array<string, float>,
+     *     fees: array<string, float>, untimed: int, unrated: int}
      */
-    private static function totals(array $lines): array
+    private static function totals(array $lines, array $fees): array
     {
         $seconds = array_fill_keys(SupportMath::STATUSES, 0);
-        $amounts = [];
+        $feeTotals = SupportFees::totals($fees);
+        $amounts = $feeTotals;
         $untimed = 0;
         $unrated = 0;
         foreach ($lines as $line) {
@@ -435,25 +449,32 @@ final class SupportStatement
             'tasks'   => count($lines),
             'hours'   => array_map(SupportMath::hours(...), $seconds),
             'amounts' => $amounts,
+            'fees'    => $feeTotals,
             'untimed' => $untimed,
             'unrated' => $unrated,
         ];
     }
 
     /**
-     * Une ligne par client qui a des tâches ce mois ou un relevé clos.
+     * Une ligne par client qui a des tâches ou des frais ce mois, ou un relevé clos.
      *
      * @param list<array<string, mixed>> $lines
+     * @param list<array<string, mixed>> $fees
      * @param array<int, string> $names
      * @param array<int, array{id: int, user: string, date: string, entity: string}> $closed
      * @param array<int, int> $late
      * @return list<array<string, mixed>>
      */
-    private static function clients(array $lines, array $names, array $closed, array $late): array
+    private static function clients(array $lines, array $fees, array $names, array $closed, array $late): array
     {
         $byEntity = array_fill_keys(array_keys($closed), []);
         foreach ($lines as $line) {
             $byEntity[$line['entities_id']][] = $line;
+        }
+        $feesByEntity = [];
+        foreach ($fees as $fee) {
+            $feesByEntity[$fee['entities_id']][] = $fee;
+            $byEntity[$fee['entities_id']] ??= [];
         }
         $clients = [];
         foreach ($byEntity as $entity => $own) {
@@ -462,7 +483,7 @@ final class SupportStatement
                 'entity' => $names[$entity],
                 'closed' => $closed[$entity] ?? null,
                 'late'   => $late[$entity] ?? 0,
-            ] + self::totals($own);
+            ] + self::totals($own, $feesByEntity[$entity] ?? []);
         }
         usort($clients, static fn (array $a, array $b): int => strnatcasecmp($a['entity'], $b['entity']));
 
@@ -486,7 +507,8 @@ final class SupportStatement
 
     /**
      * Clôt le mois pour le client : les lignes de chaque entité encore ouverte et les soldes de ses
-     * forfaits sont copiés tels quels. L'appelant a vérifié le droit UPDATE et closeRefusal().
+     * forfaits sont copiés tels quels, ses frais forfaitaires rattachés au relevé. L'appelant a vérifié le
+     * droit UPDATE et closeRefusal().
      *
      * @return int Nombre d'entités closes.
      */
@@ -536,6 +558,7 @@ final class SupportStatement
                 ]);
                 $rows++;
             }
+            SupportFees::freeze($statement['fees'], $ids);
             AccountingExport::record(AccountingExport::ACTION_SUPPORT_CLOSE, $entity, $recursive, $month, $rows);
             $DB->commit();
         } catch (\Throwable $error) {
@@ -564,6 +587,7 @@ final class SupportStatement
         foreach ([SupportTables::LINES, SupportTables::CREDITS] as $table) {
             $DB->delete($table, ['plugin_finops_supportstatements_id' => $ids]);
         }
+        SupportFees::release($ids);
         $DB->delete(SupportTables::STATEMENTS, ['id' => $ids]);
         AccountingExport::record(
             AccountingExport::ACTION_SUPPORT_REOPEN,
@@ -577,7 +601,7 @@ final class SupportStatement
     }
 
     /**
-     * Relevé CSV pour facturer : une ligne par tâche, puis un total par devise. Durée en minutes et
+     * Relevé CSV pour facturer : une ligne par tâche et par frais, puis un total par devise. Durée en minutes et
      * en heures ; cellule vide pour une durée ou un montant inconnu.
      *
      * @param array<string, mixed> $statement Résultat de build().
@@ -595,6 +619,12 @@ final class SupportStatement
                 $line['rate'] ?? '', $line['amount'] ?? '', $line['currency'], $line['cost_center'],
             ];
         }
+        foreach ($statement['fees'] as $fee) {
+            $rows[] = [
+                $fee['entity'], $fee['date'], $fee['tickets_id'] ?: '', $fee['ticket'], '', SupportFees::label($fee),
+                '', '', __('Flat fee', 'finops'), '', $fee['amount'], $fee['currency'], $fee['cost_center'],
+            ];
+        }
         foreach ($statement['total']['amounts'] as $currency => $amount) {
             $rows[] = [__('Total', 'finops'), '', '', '', '', '', '', '', '', '', $amount, (string) $currency, ''];
         }
@@ -608,7 +638,7 @@ final class SupportStatement
     }
 
     /**
-     * Montants à facturer par entité, centre de coût et devise, au format de l'export comptable
+     * Montants à facturer, frais compris, par entité, centre de coût et devise, au format de l'export comptable
      * (AccountingExport::csv()).
      *
      * @param array<string, mixed> $statement Résultat de build().
@@ -618,7 +648,7 @@ final class SupportStatement
     public static function accountingRows(array $statement): array
     {
         $rows = [];
-        foreach ($statement['lines'] as $line) {
+        foreach ([...$statement['lines'], ...$statement['fees']] as $line) {
             if ($line['amount'] === null) {
                 continue;
             }

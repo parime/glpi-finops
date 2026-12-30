@@ -1,0 +1,58 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Coûts de ticket de GLPI écrits à partir d'un forfait (issue #156), dans la fiche du forfait : ce que l'écriture
+   ferait, les tickets laissés tels quels, boutons d'écriture et de retrait. #}
+<div class="card mb-3" style="max-width: 1200px;" id="finops-timecredit-costs">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-receipt-2 me-2"></i>{{ __('Ticket costs in GLPI', 'finops') }}</h3>
+   </div>
+   <div class="card-body">
+      <p class="text-muted">{{ __('Writes the time counted in this credit to the Costs tab of its tickets: one cost per month and per rate, without a budget. Nothing is written until you ask for it. Run it again after a change: the costs are updated, never doubled.', 'finops') }}</p>
+      {% if costs.refusal %}
+         <div class="alert alert-info" role="status"><i class="ti ti-info-circle me-2"></i>{{ costs.refusal }}</div>
+      {% elseif costs.plan %}
+         <ul class="mb-3">
+            <li>{{ __('Costs to add: %d', 'finops')|format(costs.plan.create|length) }}</li>
+            <li>{{ __('Costs to update: %d', 'finops')|format(costs.plan.update|length) }}</li>
+            <li>{{ __('Costs to remove, their time being no longer counted: %d', 'finops')|format(costs.plan.remove|length) }}</li>
+            <li>{{ __('Costs already up to date: %d', 'finops')|format(costs.plan.kept) }}</li>
+         </ul>
+         {% if costs.plan.manual is not empty %}
+            <div class="alert alert-warning" role="status">
+               <i class="ti ti-hand-stop me-2"></i>{{ __('Tickets left as they are, because a cost with a duration was entered or changed by hand: %d. Their time would otherwise be counted twice.', 'finops')|format(costs.plan.manual|length) }}
+               {% for id in costs.plan.manual|slice(0, 20) %}<a class="text-decoration-underline" href="{{ path('/front/ticket.form.php') }}?id={{ id }}">#{{ id }}</a>{{ loop.last ? '' : ', ' }}{% endfor %}{% if costs.plan.manual|length > 20 %}...{% endif %}
+            </div>
+         {% endif %}
+      {% endif %}
+      <div class="d-flex flex-wrap gap-2">
+         {% if costs.plan and (costs.plan.create is not empty or costs.plan.update is not empty or costs.plan.remove is not empty) %}
+            <form method="post" action="{{ page_url }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+               <input type="hidden" name="id" value="{{ selected.id }}" />
+               <button type="submit" name="write_costs" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Write the costs in the tickets', 'finops') }}</button>
+            </form>
+         {% endif %}
+         {% if costs.written > 0 %}
+            <form method="post" action="{{ page_url }}" onsubmit="return confirm('{{ __('Remove from the tickets the costs written for this time credit?', 'finops')|e('js') }}');">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+               <input type="hidden" name="id" value="{{ selected.id }}" />
+               <button type="submit" name="withdraw_costs" value="1" class="btn btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Remove the costs written: %d', 'finops')|format(costs.written) }}</button>
+            </form>
+         {% endif %}
+      </div>
+      <p class="small text-muted mt-3 mb-0">{{ __('GLPI rights apply: you need those on the tickets and their costs. Whoever reads the costs of a ticket in GLPI sees these amounts. All the time credits of these tickets are taken into account, so that a task is written only once. Remove the costs before deleting the time credit.', 'finops') }}</p>
+   </div>
+</div>

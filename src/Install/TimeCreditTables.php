@@ -29,7 +29,8 @@ use Notification;
 /**
  * Forfaits de temps (issue #138) : périodes de crédit posées sur un contrat GLPI, tâches marquées
  * « non décomptées », historique des alertes ; tâche automatique quotidienne et notification GLPI.
- * Tarifs d'un forfait par catégorie de tâche, chacun à partir d'une date (issue #156).
+ * Tarifs d'un forfait par catégorie de tâche, chacun à partir d'une date, et repères des coûts de ticket
+ * écrits par le plugin (issue #156).
  * Le temps consommé n'est jamais recopié : il est lu à chaque fois dans la durée des tâches des
  * tickets liés au contrat (glpi_tickettasks, glpi_tickets_contracts).
  */
@@ -39,6 +40,7 @@ final class TimeCreditTables implements FeatureTables
     public const EXCLUSIONS = 'glpi_plugin_finops_timecreditexclusions';
     public const ALERTS = 'glpi_plugin_finops_timecreditalerts';
     public const RATES = 'glpi_plugin_finops_timecreditrates';
+    public const COSTS = 'glpi_plugin_finops_timecreditcosts';
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
@@ -112,6 +114,23 @@ final class TimeCreditTables implements FeatureTables
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `unicity` (`plugin_finops_timecredits_id`, `taskcategories_id`, `begin_date`),
                 KEY `taskcategories_id` (`taskcategories_id`)",
+            // Coûts de ticket de GLPI écrits par le plugin (TimeCreditCosts), avec l'empreinte de leur
+            // contenu : un coût changé à la main depuis ne la porte plus et n'est plus touché.
+            self::COSTS => "
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `ticketcosts_id` int {$keySign} NOT NULL DEFAULT '0',
+                `tickets_id` int {$keySign} NOT NULL DEFAULT '0',
+                `plugin_finops_timecredits_id` int {$keySign} NOT NULL DEFAULT '0',
+                `contracts_id` int {$keySign} NOT NULL DEFAULT '0',
+                `month` char(7) NOT NULL DEFAULT '',
+                `hourly_rate` decimal(20,4) NOT NULL DEFAULT '0.0000',
+                `fingerprint` char(40) NOT NULL DEFAULT '',
+                `date_mod` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                UNIQUE KEY `ticketcosts_id` (`ticketcosts_id`),
+                UNIQUE KEY `unicity` (`tickets_id`, `plugin_finops_timecredits_id`, `month`, `hourly_rate`),
+                KEY `plugin_finops_timecredits_id` (`plugin_finops_timecredits_id`),
+                KEY `contracts_id` (`contracts_id`)",
         ];
         foreach ($tables as $table => $columns) {
             if (!$DB->tableExists($table)) {
@@ -148,7 +167,7 @@ final class TimeCreditTables implements FeatureTables
     {
         CronTask::unregister('finops');
         NotificationSeeder::remove(TimeCredit::class);
-        foreach ([self::RATES, self::ALERTS, self::EXCLUSIONS, self::CREDITS] as $table) {
+        foreach ([self::COSTS, self::RATES, self::ALERTS, self::EXCLUSIONS, self::CREDITS] as $table) {
             $migration->dropTable($table);
         }
     }

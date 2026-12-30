@@ -26,6 +26,7 @@ use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
 use GlpiPlugin\Finops\SupportCost;
+use GlpiPlugin\Finops\TimeCreditCosts;
 use GlpiPlugin\Finops\VirtualTag;
 
 // Showback et chargeback (issue #7), Gestion > FinOps > Répartition. Lecture et export CSV : droit
@@ -143,6 +144,7 @@ TemplateRenderer::getInstance()->display('@finops/allocation.html.twig', [
     'tag_key'     => $tagKey,
     'query'       => $query,
     'support'     => $support,
+    'credit_costs' => TimeCreditCosts::isEnabled(),
     'showback'    => $showback,
     'rules'       => ChargebackRule::listing(),
     // Étiquettes virtuelles (issue #168) : sous-page, et noms proposés pour l'axe « étiquette ».
