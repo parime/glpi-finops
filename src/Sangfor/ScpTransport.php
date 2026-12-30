@@ -25,7 +25,7 @@ namespace GlpiPlugin\Finops\Sangfor;
 interface ScpTransport
 {
     /**
-     * @param 'GET'|'POST'          $method  POST ne sert qu'à l'authentification (/janus/authenticate).
+     * @param 'GET'|'POST'|'DELETE' $method POST : authentification ; DELETE : fin de session (vSphere).
      * @param array<string, string> $headers
      * @return array{0: int, 1: string} Code HTTP et corps de la réponse.
      * @throws ScpException Réseau injoignable ou certificat refusé.

@@ -1,0 +1,23 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Règles de calcul des machines virtuelles sur site (issue #10), les mêmes sur les trois pages. #}
+<ul class="mb-0">
+   <li>{{ __('Cost of a day = (vCPU, memory and disk allocated x your monthly prices) / number of days in the month, with one line per machine and per day read.', 'finops') }}</li>
+   <li>{{ __('A machine powered off, saved or suspended when it is read only costs its disk, which stays reserved.', 'finops') }}</li>
+   <li>{{ __('A day without a reading has no cost: it is listed in the inventory, never estimated. Reading the same day again corrects its amounts, except in a closed month.', 'finops') }}</li>
+   <li>{{ __('A missing price is not a zero price: the machine is reported and gets no cost. Write 0 for what is free.', 'finops') }}</li>
+   <li><strong>{{ __('Never count the same cost twice', 'finops') }}</strong>{{ __(': the plugin does not add the purchase price of the hosts, so include its amortization in your prices. Leave out the support contracts and the licenses already counted in the Contracts and licenses page. If a Kubernetes cluster read by OpenCost runs on these machines, keep the choice "only split them" for this cluster.', 'finops') }}</li>
+</ul>

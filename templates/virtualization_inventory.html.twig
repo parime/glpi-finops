@@ -1,0 +1,136 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Dernier inventaire d'une plateforme de virtualisation (issue #10) : machines et allocations, coût, jours
+   lus et jours sans lecture, rattachement de chaque machine à un ordinateur de GLPI. #}
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'virtualization',
+      purpose: __('See the machines of a virtualization platform and what they cost, and link each one to its computer in GLPI.', 'finops'),
+      expected: __('Check the machines without a cost and the days without a reading, then confirm the proposed links one by one. Nothing is linked without your click.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-stack-2 me-2"></i>{{ platform.name }} <span class="text-muted ms-2">{{ platform.product }}</span></h3>
+         <div class="card-actions d-flex flex-wrap gap-2 align-items-center">
+            {% include '@finops/_ovh_status.html.twig' with {account: platform} %}
+            {% if can_read and platform.api and platform.url %}
+               <form method="post" action="{{ page_url }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                  <input type="hidden" name="id" value="{{ platform.id }}" />
+                  <button type="submit" name="read" value="1" class="btn btn-sm btn-primary">
+                     <i class="ti ti-refresh me-1"></i>{{ __('Read now', 'finops') }}
+                  </button>
+               </form>
+            {% endif %}
+         </div>
+      </div>
+      <div class="card-body">
+         <div class="d-flex flex-wrap gap-2">
+            {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s virtual machines', 'finops')|format(inventory.vms|length)} %}
+            {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s vCPU allocated', 'finops')|format(inventory.totals.vcpu)} %}
+            {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s GB of memory allocated', 'finops')|format((inventory.totals.memory_mb / 1024)|round(1))} %}
+            {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s GB of disk allocated', 'finops')|format((inventory.totals.disk_mb / 1024)|round(1))} %}
+            {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Cost of a full month in this state: %s', 'finops')|format(inventory.totals.cost|number_format(2, '.', ' ') ~ ' ' ~ platform.currency)} %}
+            {% if inventory.totals.without_cost %}
+               {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('%s without a cost', 'finops')|format(inventory.totals.without_cost)} %}
+            {% endif %}
+            {% include '@finops/_badge.html.twig' with {
+               kind: inventory.totals.linked == inventory.vms|length ? 'ok' : 'warning',
+               label: __('%1$s of %2$s linked to an asset', 'finops')|format(inventory.totals.linked, inventory.vms|length)
+            } %}
+         </div>
+         {% if inventory.coverage is not empty %}
+            <h4 class="subheader mt-3">{{ __('Days read', 'finops') }}</h4>
+            <ul class="mb-0">
+               {% for month in inventory.coverage %}
+                  <li>
+                     <strong>{{ month.month }}{{ month.host ? ', ' ~ month.host : '' }}</strong>{{ _n(': %s day with a cost.', ': %s days with a cost.', month.read, 'finops')|format(month.read) }}
+                     {% if month.missing is not empty %}
+                        <span class="text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Days without a cost (not read, price missing or month closed): %s.', 'finops')|format(month.missing|map(day => day|slice(8, 2))|join(', ')) }}</span>
+                     {% endif %}
+                  </li>
+               {% endfor %}
+            </ul>
+         {% endif %}
+         <details class="mt-3">
+            <summary class="small"><i class="ti ti-calculator me-1"></i>{{ __('How is the cost computed?', 'finops') }}</summary>
+            <div class="small mt-2">{% include '@finops/_virt_rules.html.twig' %}</div>
+         </details>
+      </div>
+   </div>
+
+   <div class="card">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-device-desktop-analytics me-2"></i>{{ __('Virtual machines', 'finops') }}</h3>
+      </div>
+      {% if inventory.vms is empty %}
+         <div class="card-body text-muted">{{ __('No virtual machine read yet.', 'finops') }}</div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Name') }}</th>
+                     <th>{{ __('Power', 'finops') }}</th>
+                     <th>{{ __('Host', 'finops') }}</th>
+                     <th class="text-end">{{ __('vCPU', 'finops') }}</th>
+                     <th class="text-end">{{ __('Memory (GB)', 'finops') }}</th>
+                     <th class="text-end">{{ __('Disk (GB)', 'finops') }}</th>
+                     <th class="text-end">{{ __('Cost per month', 'finops') }}</th>
+                     <th>{{ __('Asset in GLPI', 'finops') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for vm in inventory.vms %}
+                     <tr>
+                        <td>
+                           <strong class="text-break">{{ vm.name }}</strong>
+                           {% if vm.type == 'lxc' %}{% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('LXC container', 'finops')} %}{% endif %}
+                           <div class="small text-muted text-break">{{ vm.ref }}{% if vm.uuid %}, {{ vm.uuid }}{% endif %}</div>
+                           {% if vm.usage_date != inventory.day %}<div class="small text-warning-emphasis"><i class="ti ti-clock me-1"></i>{{ __('Read on %s', 'finops')|format(vm.usage_date|formatted_date) }}</div>{% endif %}
+                        </td>
+                        <td>{% include '@finops/_vm_power.html.twig' with {power: vm.power} %}</td>
+                        <td>{{ vm.host }}{% if vm.cluster %}<div class="small text-muted">{{ vm.cluster }}</div>{% endif %}</td>
+                        <td class="text-end">{{ vm.vcpu }}</td>
+                        <td class="text-end">{{ (vm.memory_mb / 1024)|round(1) }}</td>
+                        <td class="text-end">
+                           {{ (vm.disk_mb / 1024)|round(1) }}
+                           {% if vm.unknown_disks %}
+                              <div><span class="small text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ _n('%s disk of unknown size, not counted', '%s disks of unknown size, not counted', vm.unknown_disks, 'finops')|format(vm.unknown_disks) }}</span></div>
+                           {% endif %}
+                        </td>
+                        <td class="text-end">
+                           {% if vm.monthly_cost is not null %}
+                              {{ vm.monthly_cost|number_format(2, '.', ' ') }} {{ platform.currency }}
+                           {% elseif vm.is_readable %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Price missing', 'finops')} %}
+                              {% if config_url %}<div class="small mt-1"><a class="text-decoration-underline" href="{{ config_url }}">{{ __('Set the prices', 'finops') }}</a></div>{% endif %}
+                           {% else %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Allocations not read', 'finops')} %}
+                           {% endif %}
+                        </td>
+                        <td>{% include '@finops/_vm_link.html.twig' with {account_id: platform.id} %}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>

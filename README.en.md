@@ -24,6 +24,8 @@ they pay for.
   Scaleway (monthly consumption per project and product category),
   generative AI (OpenAI and Anthropic costs per project, model and API key) and Sangfor SCP (virtual
   machines costed from a price grid you set).
+- **On-premises virtualization**: cost per machine and per day on Proxmox VE and VMware vSphere (read-only API)
+  and Hyper-V (CSV file made by PowerShell), from your prices per platform, cluster or host.
 - **Kubernetes**: the cost of a cluster per namespace and workload, read from OpenCost, with idle capacity
   shown apart. It splits the cost of the nodes already imported and never inflates a total.
 - **Microsoft 365 licenses** bought, assigned and unused (Microsoft Graph, read only): estimated

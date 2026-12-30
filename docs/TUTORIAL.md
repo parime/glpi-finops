@@ -58,6 +58,15 @@ suivi des coûts. Toutes les données citées sont fictives.
    `Provider`), le compte `SubscriptionId`, la ressource `ResourceId`, les étiquettes `Tags` (objet
    JSON). Pour une période, importez l'export du coût réel **ou** celui du coût amorti, pas les
    deux : les engagements (réservations, plans d'économies) seraient comptés deux fois.
+
+   L'**export de facturation Google Cloud** vers BigQuery ne se télécharge pas directement en CSV, car il
+   contient des données imbriquées. La page d'import donne la requête à lancer dans la console BigQuery
+   (**Google Cloud : lancez l'une de ces requêtes**) : y mettre le nom de votre table, la lancer, puis
+   **Enregistrer les résultats** en CSV et déposer ce fichier. L'aperçu affiche le badge **Google Cloud,
+   export standard** (ou **détaillé**). Un nouveau fichier du même mois corrige les montants révisés
+   sans créer de doublon ; l'aperçu annonce ces corrections et le bouton devient
+   **Importer et corriger**. Voir aussi « Lire les coûts Google Cloud
+   dans BigQuery ».
 2. **Gestion > FinOps > Import** : choisir l'entité, déposer le fichier, cliquer sur **Aperçu**.
    L'aperçu compte les lignes nouvelles, déjà importées et rejetées (avec le numéro de ligne et la
    raison) ; rien n'est encore écrit.
@@ -69,7 +78,85 @@ suivi des coûts. Toutes les données citées sont fictives.
    le type d'actif (ordinateur, application, matériel réseau) et l'actif, puis **Rattacher**.
    L'ordinateur reçoit un onglet **FinOps** avec ses ressources et leur coût par mois.
 
-### Étape 3 : Lire les coûts d'un compte OVHcloud
+### Étape 3 : Lire les fichiers de coûts sans les déposer à la main
+
+GLPI peut prendre lui-même les nouveaux fichiers dans un dossier du serveur, un stockage S3 (Amazon, MinIO,
+OVHcloud, Scaleway...) ou un conteneur Azure Blob. Les formats et les contrôles sont ceux de l'import manuel.
+
+1. **Configuration > Plugins > FinOps**, onglet **Sources de coûts**, bloc **Fichiers lus automatiquement** :
+   ajoutez un dossier, un stockage S3 ou un conteneur Azure. Choisissez l'entité qui recevra les coûts ; il faut
+   le droit d'importer dans cette entité.
+2. Cliquez sur **Tester** : GLPI dit combien de fichiers il voit et ouvre le plus petit. Rien n'est importé.
+3. **Gestion > FinOps > Import**, **Lire maintenant** : la première lecture montre le résultat de chaque fichier.
+4. Quand le résultat convient, activez **costfiles** dans **Configuration > Actions automatiques**. GLPI lit
+   ensuite les nouveaux fichiers chaque heure.
+
+**Quel export choisir ?** L'export d'un mois terminé. Un export refait chaque jour sous un nouveau nom peut
+contenir les mêmes coûts avec des montants révisés : ils seraient comptés deux fois.
+
+**Dossier du serveur.** Par sécurité, les dossiers permis sont écrits sur le serveur, dans
+`config/local_define.php` de GLPI :
+
+```php
+define('PLUGIN_FINOPS_IMPORT_DIRS', ['/srv/finops']);
+```
+
+Sans cette ligne, seul `files/_plugins/finops/import` est permis. Le compte du serveur web a seulement besoin de
+lire les fichiers. Les liens symboliques ne sont pas suivis.
+
+**Droits à donner, et rien de plus.**
+
+| Stockage | Droits | Documentation officielle |
+|---|---|---|
+| S3 | `s3:ListBucket` sur le compartiment, `s3:GetObject` sur ses fichiers | [Exemples de politiques S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html) |
+| Azure Blob | rôle **Storage Blob Data Reader** sur le conteneur | [Donner accès à un conteneur](https://learn.microsoft.com/fr-fr/azure/storage/blobs/assign-azure-role-data-access) |
+| Google Cloud Storage | type S3, adresse `storage.googleapis.com`, clé HMAC d'un compte de service avec le rôle **Storage Object Viewer** (non essayé sur un vrai compte) | [Clés HMAC](https://docs.cloud.google.com/storage/docs/authentication/hmackeys) |
+
+**Ce que dit le résultat d'un fichier :**
+
+- **Refusé** : la raison est écrite à côté. Remplacez le fichier par une version corrigée, elle sera lue.
+- **À vérifier** : le fichier a été remplacé et des lignes déjà importées ont changé. Supprimez l'ancien import
+  dans le journal, puis cliquez sur **Relire**.
+- **Déjà lu** : le même contenu existe sous un autre nom, rien n'est ajouté.
+
+À savoir :
+
+- Un fichier modifié depuis moins de deux minutes attend la lecture suivante : il est peut-être en cours de copie.
+- Une lecture prend 50 nouveaux fichiers au plus ; les autres suivent à la lecture suivante.
+- Un mois clos ne change jamais.
+- Les fichiers `.csv` et `.csv.gz` sont lus ; Parquet ne l'est pas.
+
+### Étape 4 : Voir un total quand les coûts sont en plusieurs devises
+
+1. **Configuration > Plugins > FinOps**, champ **Devise de référence** : indiquez un code, par exemple `EUR`. Vide,
+   rien n'est converti.
+2. **Gestion > FinOps > Import**, bloc **Taux de change mensuels** : saisissez le taux de chaque mois, ou importez un
+   fichier CSV. Il faut pouvoir importer des coûts dans l'entité racine, car les taux servent à toutes les entités.
+3. **Gestion > FinOps > Coûts** affiche alors le **Total converti** à côté des montants d'origine, avec les taux
+   utilisés. **Contrats et licences**, **Coût des applications** et l'onglet **Coût** d'une application aussi.
+
+**Le sens du taux** : c'est la valeur de 1 unité de l'autre devise, dans votre devise de référence. Si 1 USD vaut
+0,92 EUR et que votre référence est l'euro, saisissez `0.92`.
+
+Exemple de fichier CSV :
+
+```csv
+month,currency,rate,reference_currency
+2026-01,USD,0.92,EUR
+2026-01,GBP,1.15,EUR
+```
+
+La colonne `reference_currency` est facultative : elle évite d'importer un fichier fait dans l'autre sens. Si une
+ligne est fausse, rien n'est importé.
+
+À savoir :
+
+- Il manque un taux ? Le montant de ce mois n'est pas converti, il est signalé et le total est marqué **partiel**.
+- Une fois un mois clos, ses taux ne changent plus. Rouvrez le mois pour les corriger ; un taux manquant peut
+  être ajouté.
+- L'export comptable, les tableaux de bord, les budgets et les vues enregistrées restent dans la devise d'origine.
+
+### Étape 5 : Lire les coûts d'un compte OVHcloud
 
 1. Sur l'API OVHcloud de votre région (Europe ou Canada), créer une application et une consumer key
    avec seulement des droits **GET** sur `/me`, `/me/bill/*` et `/cloud/project/*/usage/*`. Le plugin
@@ -84,7 +171,7 @@ suivi des coûts. Toutes les données citées sont fictives.
 4. Si la lecture échoue (clés refusées, réseau, OVHcloud indisponible), rien n'est écrit : les coûts
    déjà lus restent, la carte affiche le motif et la date de la dernière réussite.
 
-### Étape 4 : Lire les coûts AWS par Cost Explorer
+### Étape 6 : Lire les coûts AWS par Cost Explorer
 
 1. Dans la console AWS IAM, créer un utilisateur réservé à GLPI, lui attacher une stratégie qui
    n'autorise que l'action `ce:GetCostAndUsage` (le modèle est affiché dans la carte), puis lui créer
@@ -106,7 +193,7 @@ suivi des coûts. Toutes les données citées sont fictives.
    **Configuration > Actions automatiques** (désactivée à l'installation). Elle n'appelle AWS que
    lorsqu'un nouveau mois peut être définitif.
 
-### Étape 5 : Lire les coûts Azure par l'API Cost Management
+### Étape 7 : Lire les coûts Azure par l'API Cost Management
 
 1. Dans le centre d'administration Microsoft Entra, **Inscriptions d'applications** : inscrire une
    application réservée à GLPI, puis lui créer un secret client (**Certificats et secrets**, colonne
@@ -134,7 +221,39 @@ suivi des coûts. Toutes les données citées sont fictives.
    **Configuration > Actions automatiques** (désactivée à l'installation). Elle n'appelle Azure que
    pour un mois terminé pas encore lu, ou pour suivre un rapport en préparation.
 
-### Étape 6 : Lire les coûts d'IA générative (OpenAI, Anthropic)
+### Étape 8 : Lire les coûts Google Cloud dans BigQuery
+
+1. Dans la console Google Cloud, **Facturation > Exportation Billing** : activer l'export **standard**
+   (coûts par projet et par service) ou **détaillé** (coût de chaque ressource) vers un jeu de données
+   BigQuery (https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-setup). Les premières
+   données peuvent mettre plusieurs heures à arriver ; les mois antérieurs ne sont pas tous repris.
+2. Créer un **compte de service** réservé à GLPI, avec deux rôles seulement : **Lecteur de données
+   BigQuery** (BigQuery Data Viewer) sur ce jeu de données, et **Utilisateur de tâche BigQuery** (BigQuery
+   Job User) sur le projet qui lance les requêtes. Lui créer une clé au format **JSON**.
+3. **Configuration > Plugins > FinOps**, onglet **Sources de coûts**, carte **Connexions Google Cloud
+   (BigQuery)** : **Ajouter une connexion Google Cloud**, donner un nom, l'entité, le nom complet de la
+   table (`projet.jeu.gcp_billing_export_v1_...`), le nombre de mois et le plafond de volume, puis coller
+   tout le contenu du fichier JSON. La clé est chiffrée par GLPI et n'est plus jamais affichée ; un champ
+   vide la garde. **Tester la connexion** vérifie la clé et les droits, sans rien importer. Supprimer
+   ensuite le fichier JSON de votre poste.
+4. **Gestion > FinOps > Import**, carte **Lire depuis Google Cloud** : cliquer sur **Estimer**. Google
+   facture une requête au volume lu (https://cloud.google.com/bigquery/pricing) ; l'estimation est
+   gratuite et affiche ce volume. Cliquer ensuite sur **Lire maintenant**. Une lecture qui dépasserait le
+   plafond (10 Gio au départ) est refusée avant d'être lancée, et n'est pas facturée.
+5. Les coûts arrivent par jour, projet et service. Les crédits et remises sont des lignes négatives à
+   part ; les taxes, ajustements et arrondis sont importés aussi, pour retrouver le total de la facture.
+   Les étiquettes Google sont reprises, avec `gcp:credit_type`, `gcp:cost_type` ou
+   `gcp:adjustment_type` pour ces lignes particulières.
+6. À savoir : le mois d'une ligne est celui de sa **facture**, qui peut différer du jour d'usage (un usage
+   de la fin août peut être facturé en septembre). Les tableaux par mois et l'export comptable suivent la
+   facture ; les budgets, les anomalies et les prévisions suivent le jour d'usage, à l'heure du Pacifique
+   comme chez Google.
+7. Google peut ajouter des lignes tardives après coup : relancer la lecture corrige les montants
+   déjà importés, sans doublon. Un mois clos ne change jamais. Un mois déjà importé d'une autre source
+   pour le même projet (fichier FOCUS, autre type d'export) est écarté, pour ne pas compter deux fois les
+   mêmes coûts.
+
+### Étape 9 : Lire les coûts d'IA générative (OpenAI, Anthropic)
 
 1. Dans la console du fournisseur, un propriétaire de l'organisation crée une **clé
    d'administration** (Admin keys chez OpenAI, Admin API keys chez Anthropic). Une clé d'API ordinaire ne
@@ -154,7 +273,7 @@ suivi des coûts. Toutes les données citées sont fictives.
    fournisseur est corrigé à la lecture suivante, sauf dans un mois clos. Pour un autre fournisseur,
    importer ses coûts au format FOCUS ou CSV.
 
-### Étape 7 : Lire la consommation Scaleway
+### Étape 10 : Lire la consommation Scaleway
 
 1. Dans la console Scaleway, créer une **application IAM** avec une politique qui ne contient que le
    droit `BillingReadOnly`, au niveau de l'organisation, puis une **clé d'API** pour cette application.
@@ -171,7 +290,7 @@ suivi des coûts. Toutes les données citées sont fictives.
    chaque lecture ; un mois clos ne change jamais. Les remises (données en un seul total) et les taxes ne
    sont pas importées : la facture peut différer. Ces cumuls sont écartés de la détection d'anomalies.
 
-### Étape 8 : Lire une plateforme Sangfor HCI (SCP)
+### Étape 11 : Lire une plateforme Sangfor HCI (SCP)
 
 1. Sur Sangfor SCP (6.3.0 ou plus, la console qui voit tous les nœuds), créer un compte
    d'opérateur avec seulement la **lecture** des machines virtuelles et des hôtes. Le plugin ne
@@ -192,7 +311,50 @@ suivi des coûts. Toutes les données citées sont fictives.
 6. Si la lecture échoue (connexion refusée, certificat, réseau), rien n'est écrit : l'inventaire et
    les coûts déjà lus restent, la carte affiche le motif et la date de la dernière réussite.
 
-### Étape 9 : Répartir le coût d'un cluster Kubernetes (OpenCost)
+### Étape 12 : Chiffrer la virtualisation sur site (Proxmox VE, Hyper-V, VMware vSphere)
+
+Le plugin lit les machines virtuelles et leurs allocations (vCPU, mémoire, disque), puis calcule leur
+coût d'après vos prix. Il ne démarre, n'arrête et ne modifie jamais rien.
+
+1. **Configuration > Plugins > FinOps**, onglet **Sources de coûts**, carte **Virtualisation sur site** :
+   ajouter une plateforme, avec un nom, une entité et une **grille de prix par mois** (un vCPU, 1 Go de
+   mémoire, 1 Go de disque). Un champ vide est un prix absent : les machines qui en ont besoin sont
+   signalées et n'ont pas de coût. Écrire 0 pour ce qui est gratuit.
+   - **Proxmox VE** : un jeton d'API avec le rôle **PVEAuditor** (les commandes `pveum` sont à l'écran).
+     Machines virtuelles et conteneurs LXC sont lus, pas les modèles.
+   - **VMware vSphere** (vCenter 7.0 ou plus) : un compte avec le rôle prédéfini **Lecture seule**. L'API
+     de vCenter ne dit pas quelles machines sont des modèles : si l'inventaire en montre, retirer au
+     compte le droit de les lire, ou importer le fichier CSV de la commande PowerCLI, qui les écarte.
+   - **Hyper-V** : aucun compte. Un fichier CSV est importé (étape 3).
+2. Cliquer sur **Tester la connexion**. L'identifiant et le secret sont chiffrés par GLPI et jamais
+   réaffichés ; changer d'adresse oblige à les saisir de nouveau. Laisser **Accepter un certificat
+   auto-signé** décoché si possible : installer l'autorité du certificat sur le serveur GLPI est plus sûr.
+3. **Gestion > FinOps > Import**, carte **Lire la virtualisation sur site** :
+   - **Lire maintenant** pour Proxmox VE et vSphere ;
+   - pour Hyper-V, ouvrir **Commande PowerShell qui produit le fichier CSV**, la lancer sur chaque hôte
+     en administrateur, puis choisir le fichier et **Importer le fichier**. Le coût est celui du jour où
+     la commande a été lancée. La mémoire comptée est la mémoire de démarrage.
+4. Pour un coût **chaque jour**, cocher **La lire chaque jour** et activer l'action automatique
+   `virtplatforms` (**Configuration > Actions automatiques**, désactivée au départ). Pour un fichier CSV,
+   planifier la commande et importer un fichier par jour.
+5. Dans l'inventaire, vérifier les machines **sans coût** et les **jours sans coût**, puis rattacher
+   chaque machine à l'ordinateur proposé (même UUID, sinon même nom).
+6. Au besoin, donner des **prix par hôte ou par cluster** (carte de l'étape 1) : l'hôte passe en premier,
+   puis le cluster, puis la plateforme.
+
+**Règles de calcul**
+
+- Coût d'un jour = allocations x prix par mois / nombre de jours du mois. Une ligne par machine et par jour lu.
+- Une machine éteinte, enregistrée ou suspendue au moment de la lecture ne coûte que son disque.
+- Un jour sans lecture n'a pas de coût : il est annoncé, jamais estimé.
+- Relire le même jour corrige les montants sans doublon ; un mois clos ne change pas.
+
+**Ne pas compter deux fois** : le prix d'achat des hôtes n'est pas ajouté par le plugin, leur
+amortissement est donc à mettre dans vos prix. Laisser de côté les contrats de support et les licences
+déjà comptés dans **Contrats et licences**. Si un cluster Kubernetes lu par OpenCost tourne sur ces
+machines, garder pour lui le choix « seulement les répartir ».
+
+### Étape 13 : Répartir le coût d'un cluster Kubernetes (OpenCost)
 
 [OpenCost](https://opencost.io) est un outil gratuit installé dans le cluster. Il calcule ce que
 coûtent chaque namespace et chaque charge de travail. Le plugin lit seulement son
@@ -234,7 +396,7 @@ Bon à savoir :
   nouveau, supprimer ses imports dans **Gestion > FinOps > Import**, sinon ses coûts compteraient deux
   fois.
 
-### Étape 10 : Vérifier l'étiquetage obligatoire et les propriétaires
+### Étape 14 : Vérifier l'étiquetage obligatoire et les propriétaires
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : saisir les **étiquettes obligatoires**
    séparées par des virgules (par défaut `owner, cost-center, env`) et l'**étiquette du
@@ -254,7 +416,7 @@ Bon à savoir :
 4. Activer **Étiquetage à corriger seulement** pour lister les ressources à reprendre. Les étiquettes
    se corrigent chez le fournisseur : elles sont relues au prochain import.
 
-### Étape 11 : Valider les rattachements proposés aux actifs de GLPI
+### Étape 15 : Valider les rattachements proposés aux actifs de GLPI
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : le champ **Règles de correspondance
    des actifs** donne l'ordre des règles (par défaut
@@ -277,7 +439,7 @@ Bon à savoir :
    vérifier l'actif avec **Ouvrir l'actif proposé**, puis **Confirmer la proposition**.
 5. La carte **Ressources non rattachées** de la page Coûts donne ce qui reste à traiter.
 
-### Étape 12 : Suivre un budget et être prévenu avant le dépassement
+### Étape 16 : Suivre un budget et être prévenu avant le dépassement
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : les champs **Seuil d'alerte par défaut**
    (80 %) et **Seuil de dépassement par défaut** (100 %) sont proposés à chaque nouveau budget ;
@@ -313,7 +475,7 @@ Bon à savoir :
    ticket reçoit un onglet **FinOps** qui ramène au budget. Un ticket encore ouvert pour la même
    période est réutilisé au lieu d'en créer un second.
 
-### Étape 13 : Suivre le coût d'un utilisateur, d'un poste ou d'un ticket
+### Étape 17 : Suivre le coût d'un utilisateur, d'un poste ou d'un ticket
 
 1. Ouvrez **Gestion > FinOps > Coûts**, puis **Coûts unitaires**, et cliquez sur **Nouvelle métrique**.
 2. Donnez un nom (« Cloud par utilisateur »), l'unité, l'entité, les coûts à diviser (toute l'entité,
@@ -331,7 +493,7 @@ Bon à savoir :
 
 Les chiffres ne sont montrés qu'aux personnes qui voient toutes les entités de la métrique.
 
-### Étape 14 : Répartir les coûts et préparer les relevés de refacturation
+### Étape 18 : Répartir les coûts et préparer les relevés de refacturation
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : la **Clé de répartition par défaut**
    (au prorata des coûts directs) est proposée à chaque nouvelle règle de refacturation ;
@@ -362,7 +524,7 @@ Les chiffres ne sont montrés qu'aux personnes qui voient toutes les entités de
    25 EUR à CC-COM. Ce qui n'est pas réparti reste affiché en **Non affecté**. Le relevé s'exporte
    en CSV pour être transmis : rien n'est comptabilisé dans GLPI.
 
-### Étape 15 : Compléter ou regrouper les étiquettes avec vos propres règles
+### Étape 19 : Compléter ou regrouper les étiquettes avec vos propres règles
 
 Quand les étiquettes du fournisseur manquent ou s'écrivent de plusieurs façons (`prod`, `PRD`,
 `Production`), une **étiquette virtuelle** donne la bonne valeur dans le plugin. Rien ne change chez le
@@ -396,7 +558,7 @@ ressources elle complète pour les étiquettes obligatoires.
 - La région est lue dans les fichiers importés à partir de cette version (CSV avec une colonne `region`,
   FOCUS, AWS, Azure). Les coûts déjà importés n'ont pas de région et ne sont pas modifiés.
 
-### Étape 16 : Repérer les ressources sous-utilisées (VM zombies)
+### Étape 20 : Repérer les ressources sous-utilisées (VM zombies)
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : **Seuil de CPU faible** (5 %),
    **Fenêtre d'observation** (14 jours) et **Économie estimée d'une taille plus petite** (50 % du
@@ -432,7 +594,7 @@ ressources elle complète pour les étiquettes obligatoires.
    cette date, puis revient dans la liste avec le badge **À revoir**. **Retirer la justification**
    le remet aussitôt à traiter.
 
-### Étape 17 : Lire les recommandations d'économies d'Azure Advisor et d'AWS Cost Optimization Hub
+### Étape 21 : Lire les recommandations d'économies d'Azure Advisor et d'AWS Cost Optimization Hub
 
 1. Prérequis : un compte AWS (chapitre « Lire les coûts AWS par Cost Explorer ») ou un abonnement
    Azure (chapitre « Lire les coûts Azure par l'API Cost Management ») déjà réglé. Côté AWS,
@@ -460,7 +622,7 @@ ressources elle complète pour les étiquettes obligatoires.
    (recommandations des fournisseurs)**. Le plugin n'applique, ne reporte et n'écarte jamais rien
    chez le fournisseur.
 
-### Étape 18 : Trouver les licences Microsoft 365 payées et non utilisées
+### Étape 22 : Trouver les licences Microsoft 365 payées et non utilisées
 
 1. Dans le centre d'administration Microsoft Entra, **Inscriptions d'applications** : inscrire une
    application réservée à GLPI, puis lui créer un secret client (**Certificats et secrets**, colonne
@@ -501,7 +663,7 @@ Bon à savoir :
 - Seul le service Microsoft mondial est lu (`login.microsoftonline.com` et `graph.microsoft.com`), pas
   les clouds nationaux.
 
-### Étape 19 : Repérer les hausses brutales de coût (anomalies)
+### Étape 23 : Repérer les hausses brutales de coût (anomalies)
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : **Seuil d'anomalie** (3 écarts
    habituels), **Fenêtre de référence des anomalies** (28 jours), **Hausse minimale d'une anomalie**
@@ -530,7 +692,27 @@ Bon à savoir :
 5. Sur le tableau de bord de GLPI, la carte **FinOps : anomalies de coût des 30 derniers jours**
    donne leur nombre et ouvre cette page.
 
-### Étape 20 : Prévoir les coûts et suivre leurs tendances
+### Étape 24 : Suivre les réservations et les plans d'économies
+
+1. Importez dans **Gestion > FinOps > Import** un **AWS Cost and Usage Report**, un export de coûts **Azure**
+   ou un export **FOCUS**. Un fichier importé avant la version qui apporte cette page est à supprimer du
+   journal des imports, puis à importer de nouveau.
+2. Ouvrez **Gestion > FinOps > Optimisation**, puis **Engagements**.
+3. Regardez dans l'ordre :
+   - **Échéances** : les engagements qui se terminent bientôt. **Créer le contrat dans GLPI** prépare un contrat
+     qui porte la date de fin ; il faut avoir le droit de créer un contrat. Rien n'est créé sans ce clic.
+   - **Utilisation** : ce que vous avez réservé et qui a servi. Un montant inutilisé élevé est de l'argent perdu.
+   - **Couverture** : la part de votre usage qui passe par un engagement, service par service.
+
+À savoir :
+
+- **Absent de l'export** veut dire que le fichier ne donne pas l'information, pas que la valeur est nulle. Pour
+  Azure, l'utilisation demande l'export des coûts **amortis**.
+- Seul l'export AWS donne la date de fin. Pour Azure et FOCUS, vérifiez-la auprès du fournisseur.
+- La couverture compte tout l'usage d'un service, même ce qu'aucun engagement ne peut couvrir : elle peut être
+  plus basse que dans la console du fournisseur.
+
+### Étape 25 : Prévoir les coûts et suivre leurs tendances
 
 1. **Gestion > FinOps > Coûts**, bouton **Prévisions et tendances** : une section par devise. La carte de gauche projette la fin du
    mois en cours (coût consommé, nombre de jours connus et fourchette probable) ; les suivantes
@@ -553,7 +735,7 @@ Bon à savoir :
 5. Sur le tableau de bord de GLPI, les cartes **FinOps : coût projeté en fin de mois** et **FinOps :
    coûts des derniers mois et prévision** reprennent ces chiffres dans la devise principale.
 
-### Étape 21 : Exporter les coûts d'un mois pour la comptabilité
+### Étape 26 : Exporter les coûts d'un mois pour la comptabilité
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : choisir le format que votre logiciel
    de comptabilité importe. **Export comptable : séparateur de colonnes** (point-virgule par
@@ -578,7 +760,7 @@ Bon à savoir :
 L'export comptable demande le droit de modification sur FinOps : il est journalisé et peut clore
 le mois. Avec le seul droit de lecture, le relevé de showback reste exportable en CSV.
 
-### Étape 22 : Suivre un forfait de temps sur un contrat
+### Étape 27 : Suivre un forfait de temps sur un contrat
 
 1. **Gestion > Contrats**, ouvrir le contrat du client (par exemple « Support Démo SA 2027 »), onglet
    **Forfaits de temps**, **Ajouter une période de crédit** : premier et dernier jour, unité (heures
@@ -598,7 +780,7 @@ le mois. Avec le seul droit de lecture, le relevé de showback reste exportable 
    notification GLPI** est cochée. La tâche automatique **timecreditalerts** vérifie chaque jour ;
    **Vérifier maintenant** fait de même tout de suite.
 
-### Étape 23 : Suivre les coûts du support et facturer le temps passé
+### Étape 28 : Suivre les coûts du support et facturer le temps passé
 
 1. **Configuration > Plugins > FinOps**, onglet **Support** : indiquez le tarif horaire par défaut, le
    tarif propre à certains techniciens et les catégories de tâches non facturées (déplacements,
@@ -620,7 +802,7 @@ le mois. Avec le seul droit de lecture, le relevé de showback reste exportable 
 Vous ne voyez que ce que vos droits GLPI laissent lire : un relevé partiel est signalé et ne peut être
 ni clos ni envoyé en comptabilité.
 
-### Étape 24 : Compter les contrats et les licences à côté du cloud
+### Étape 29 : Compter les contrats et les licences à côté du cloud
 
 1. **Configuration > Plugins > FinOps**, onglet **Contrats et licences** : activez les contrats, les
    licences ou les deux, et indiquez la monnaie de ces montants (GLPI n'en enregistre pas).
@@ -641,7 +823,7 @@ mois clos garde les montants de sa clôture. Vous ne voyez que ce que vos droits
 être prévenu par courriel avant une échéance, activez les alarmes de GLPI sur les contrats et les
 licences (**Administration > Entités**, onglet **Notifications**).
 
-### Étape 25 : Mesurer la dépendance à un fournisseur
+### Étape 30 : Mesurer la dépendance à un fournisseur
 
 1. **Gestion > FinOps > Coûts**, bouton **Dépendance aux fournisseurs** : chaque fournisseur apparaît avec
    sa part de la dépense, son coût sur la période et celui du dernier mois terminé. Choisissez 1, 3, 6 ou
@@ -659,7 +841,7 @@ s'additionnent donc pas. Relier un fournisseur demande le droit de modifier de F
 l'entité de la fiche. Vous ne voyez que les fournisseurs et les processus que GLPI et GRC Manager vous
 laissent lire ; rien n'est modifié dans GRC Manager.
 
-### Étape 26 : Connaître le coût complet d'une application
+### Étape 31 : Connaître le coût complet d'une application
 
 1. Dans GLPI, **Gestion > Applicatifs**, ouvrez une application et ajoutez ses serveurs et ses logiciels dans
    l'onglet **Éléments**, ses contrats dans l'onglet **Contrats**.
@@ -679,7 +861,7 @@ un quart.
 d'aujourd'hui s'appliquent à tous les mois affichés, même clos. Le prix d'achat du matériel n'est pas compté.
 Si le plugin GRC Manager est actif, les processus métier qui dépendent de l'application s'affichent aussi.
 
-### Étape 27 : Facturer un forfait par catégorie, remettre un relevé et ouvrir la vue client
+### Étape 32 : Facturer un forfait par catégorie, remettre un relevé et ouvrir la vue client
 
 1. **Gestion > FinOps > Budgets**, bouton **Forfaits de temps**, ouvrir un forfait. Dans **Tarifs par
    catégorie de tâche**, choisir une catégorie (vide : toutes celles qui n'ont pas de tarif propre), le
@@ -701,7 +883,7 @@ tickets et tâches que la personne peut lire dans GLPI ; le temps des autres tâ
 Elle ne montre jamais de tarif, de montant, de commentaire ni de motif de tâche non décomptée. Un forfait
 posé sur un contrat de l'entité parente n'y figure pas, car son solde est partagé entre plusieurs clients.
 
-### Étape 28 : Facturer un déplacement, traiter les tickets hors contrat et écrire les coûts dans les tickets
+### Étape 33 : Facturer un déplacement, traiter les tickets hors contrat et écrire les coûts dans les tickets
 
 1. **Gestion > FinOps > Coûts > Coûts du support > Temps passé par client**, choisir le client et le mois.
    Dans **Frais forfaitaires du mois**, ouvrir **Ajouter un frais forfaitaire** : date, type (déplacement,
@@ -727,7 +909,7 @@ Un forfait posé sur le contrat d'une entité parente ne vaut pas de lui-même p
 d'une entité fille ne le consomme que s'il est lié à ce contrat. Pour donner ses propres heures à une entité
 fille, y créer un contrat et un forfait.
 
-### Étape 29 : Sauvegarder et restaurer les données du plugin
+### Étape 34 : Sauvegarder et restaurer les données du plugin
 
 Le plugin sauvegarde ses données avant de les modifier ou de les supprimer : une désinstallation
 faite par erreur ou une mise à jour qui échoue à mi-chemin ne coûte pas les données. Composant
@@ -804,7 +986,7 @@ forfaits). Traiter ces fichiers comme la base de GLPI : accès limité, mention 
 traitements, durée de conservation de votre politique. Le plugin ne supprime jamais une
 sauvegarde : retirer à la main celles qui ne servent plus.
 
-### Étape 30 : Enregistrer une vue des coûts et la recevoir par courriel
+### Étape 35 : Enregistrer une vue des coûts et la recevoir par courriel
 
 1. Ouvrez **Gestion > FinOps > Coûts**, puis **Vues enregistrées**, et cliquez sur **Nouvelle vue**.
 2. Donnez un nom, choisissez la période (mois en cours, mois précédent ou 12 derniers mois), le
@@ -877,6 +1059,13 @@ then cost tracking. All the data quoted is fictitious.
    column), the account `SubscriptionId`, the resource `ResourceId`, the tags `Tags` (JSON object).
    For a period, import the actual **or** the amortized export, not both: commitments
    (reservations, savings plans) would be counted twice.
+
+   The **Google Cloud billing export** to BigQuery cannot be downloaded directly as CSV, because it holds
+   nested data. The import page gives the query to run in the BigQuery console (**Google Cloud: run one
+   of these queries**): put the name of your table in it, run it, then **Save results** as CSV and upload
+   that file. The preview shows the **Google Cloud, standard export** (or **detailed**) badge. A new file
+   for the same month corrects the revised amounts without creating duplicates; the preview announces
+   these corrections and the button becomes **Import and correct**. See also "Read the Google Cloud costs in BigQuery".
 2. **Management > FinOps > Import**: choose the entity, upload the file, click **Preview**. The
    preview counts the new, already imported and rejected lines (with the line number and the
    reason); nothing is written yet.
@@ -888,7 +1077,84 @@ then cost tracking. All the data quoted is fictitious.
    (computer, appliance, network device) and the asset, then **Link**. The computer gets a
    **FinOps** tab with its resources and their cost by month.
 
-### Step 3: Read the costs of an OVHcloud account
+### Step 3: Read the cost files without uploading them by hand
+
+GLPI can take the new files by itself from a server folder, an S3 storage (Amazon, MinIO, OVHcloud, Scaleway...)
+or an Azure Blob container. The formats and the checks are those of the import by hand.
+
+1. **Setup > Plugins > FinOps**, **Cost sources** tab, **Files read automatically** block: add a folder, an S3
+   storage or an Azure container. Choose the entity that receives the costs; you need the right to import in it.
+2. Click **Test**: GLPI says how many files it sees and opens the smallest one. Nothing is imported.
+3. **Management > FinOps > Import**, **Read now**: the first read shows the result of each file.
+4. When the result is right, turn on **costfiles** in **Setup > Automatic actions**. GLPI then reads the new
+   files every hour.
+
+**Which export to choose?** The export of a finished month. An export remade every day under a new name can hold
+the same costs with revised amounts: they would be counted twice.
+
+**Server folder.** For safety, the allowed folders are written on the server, in `config/local_define.php` of
+GLPI:
+
+```php
+define('PLUGIN_FINOPS_IMPORT_DIRS', ['/srv/finops']);
+```
+
+Without this line, only `files/_plugins/finops/import` is allowed. The account of the web server only needs to
+read the files. Symbolic links are not followed.
+
+**Rights to give, and nothing more.**
+
+| Storage | Rights | Official documentation |
+|---|---|---|
+| S3 | `s3:ListBucket` on the bucket, `s3:GetObject` on its files | [S3 policy examples](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html) |
+| Azure Blob | **Storage Blob Data Reader** role on the container | [Give access to a container](https://learn.microsoft.com/en-us/azure/storage/blobs/assign-azure-role-data-access) |
+| Google Cloud Storage | S3 type, address `storage.googleapis.com`, HMAC key of a service account with the **Storage Object Viewer** role (not tested on a real account) | [HMAC keys](https://docs.cloud.google.com/storage/docs/authentication/hmackeys) |
+
+**What the result of a file says:**
+
+- **Refused**: the reason is written next to it. Replace the file with a corrected version, it will be read.
+- **To check**: the file was replaced and lines already imported have changed. Delete the old import in the log,
+  then click **Read again**.
+- **Already read**: the same content exists under another name, nothing is added.
+
+Good to know:
+
+- A file changed less than two minutes ago waits for the next read: it may still be being copied.
+- A read takes at most 50 new files; the others follow at the next read.
+- A closed month never changes.
+- `.csv` and `.csv.gz` files are read; Parquet is not.
+
+### Step 4: See one total when costs are in several currencies
+
+1. **Setup > Plugins > FinOps**, **Reference currency** field: enter a code, for example `EUR`. When empty, nothing
+   is converted.
+2. **Management > FinOps > Import**, **Monthly exchange rates** block: enter the rate of each month, or import a CSV
+   file. You must be allowed to import costs in the root entity, because the rates serve every entity.
+3. **Management > FinOps > Costs** then shows the **Converted total** next to the original amounts, with the rates
+   used. So do **Contracts and licenses**, **Application costs** and the **Cost** tab of an application.
+
+**Direction of the rate**: it is the value of 1 unit of the other currency, in your reference currency. If 1 USD is
+worth 0.92 EUR and your reference is the euro, enter `0.92`.
+
+Example of a CSV file:
+
+```csv
+month,currency,rate,reference_currency
+2026-01,USD,0.92,EUR
+2026-01,GBP,1.15,EUR
+```
+
+The `reference_currency` column is optional: it prevents importing a file made the other way round. If one line is
+wrong, nothing is imported.
+
+Good to know:
+
+- A rate is missing? The amount of that month is not converted, it is flagged and the total is marked **partial**.
+- Once a month is closed, its rates no longer change. Reopen the month to correct them; a missing rate can be
+  added.
+- The accounting export, dashboards, budgets and saved views stay in the original currency.
+
+### Step 5: Read the costs of an OVHcloud account
 
 1. On the OVHcloud API of your region (Europe or Canada), create an application and a consumer key
    with only **GET** rights on `/me`, `/me/bill/*` and `/cloud/project/*/usage/*`. The plugin never
@@ -903,7 +1169,7 @@ then cost tracking. All the data quoted is fictitious.
 4. If the read fails (keys refused, network, OVHcloud unavailable), nothing is written: the costs
    already read stay, the card shows the reason and the date of the last success.
 
-### Step 4: Read the AWS costs through Cost Explorer
+### Step 6: Read the AWS costs through Cost Explorer
 
 1. In the AWS IAM console, create a user for GLPI only, attach to it a policy that allows only the
    `ce:GetCostAndUsage` action (the template is shown in the card), then create an access key for it.
@@ -925,7 +1191,7 @@ then cost tracking. All the data quoted is fictitious.
    Automatic actions** (disabled when the plugin is installed). It calls AWS only when a new month
    may be final.
 
-### Step 5: Read the Azure costs through the Cost Management API
+### Step 7: Read the Azure costs through the Cost Management API
 
 1. In the Microsoft Entra admin center, **App registrations**: register an application for GLPI
    only, then create a client secret for it (**Certificates & secrets**, **Value** column, shown
@@ -951,7 +1217,36 @@ then cost tracking. All the data quoted is fictitious.
    **Setup > Automatic actions** (disabled when installed). It calls Azure only for a finished month
    not read yet, or to follow a report being prepared.
 
-### Step 6: Read generative AI costs (OpenAI, Anthropic)
+### Step 8: Read the Google Cloud costs in BigQuery
+
+1. In the Google Cloud console, **Billing > Billing export**: turn on the **standard** export (costs per
+   project and service) or the **detailed** one (cost of each resource) to a BigQuery dataset
+   (https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-setup). The first data can take
+   several hours to arrive; earlier months are not all filled in.
+2. Create a **service account** for GLPI only, with just two roles: **BigQuery Data Viewer** on this
+   dataset, and **BigQuery Job User** on the project that runs the queries. Create a **JSON** key for it.
+3. **Setup > Plugins > FinOps**, **Cost sources** tab, **Google Cloud connections (BigQuery)** card: **Add
+   a Google Cloud connection**, give a name, the entity, the full name of the table
+   (`project.dataset.gcp_billing_export_v1_...`), the number of months and the volume limit, then paste
+   the whole content of the JSON file. The key is encrypted by GLPI and never shown again; an empty field
+   keeps it. **Test the connection** checks the key and the rights, and imports nothing. Then delete the
+   JSON file from your computer.
+4. **Management > FinOps > Import**, **Read from Google Cloud** card: click **Estimate**. Google bills a
+   query by the volume it reads (https://cloud.google.com/bigquery/pricing); the estimate is free and
+   shows that volume. Then click **Read now**. A read that would exceed the limit (10 GiB at first) is
+   refused before it runs, and is not billed.
+5. The costs arrive by day, project and service. Credits and discounts are separate negative lines; taxes,
+   adjustments and rounding errors are imported too, so that the total matches the invoice. The Google
+   labels are kept, with `gcp:credit_type`, `gcp:cost_type` or `gcp:adjustment_type` on these lines.
+6. Good to know: the month of a line is the month of its **invoice**, which can differ from the day of use
+   (usage at the end of August may be invoiced in September). The monthly tables and the accounting export
+   follow the invoice; budgets, anomalies and forecasts follow the day of use, in Pacific time as at
+   Google.
+7. Google can add late lines afterwards: reading again corrects the amounts already imported, without
+   duplicates. A closed month never changes. A month already imported from another source for the same
+   project (FOCUS file, other type of export) is left out, so as not to count the same costs twice.
+
+### Step 9: Read generative AI costs (OpenAI, Anthropic)
 
 1. In the console of the provider, an owner of the organization creates an **administration key**
    (Admin keys at OpenAI, Admin API keys at Anthropic). An ordinary API key does not give access to the
@@ -969,7 +1264,7 @@ then cost tracking. All the data quoted is fictitious.
    and stay attached to their project. An amount revised by the provider is corrected at the next read,
    except in a closed month. For another provider, import its costs in the FOCUS or CSV format.
 
-### Step 7: Read the Scaleway consumption
+### Step 10: Read the Scaleway consumption
 
 1. In the Scaleway console, create an **IAM application** with a policy that only contains the
    `BillingReadOnly` permission set, at Organization level, then an **API key** for this application.
@@ -986,7 +1281,7 @@ then cost tracking. All the data quoted is fictitious.
    corrected at each read; a closed month never changes. Discounts (given as a single total) and taxes are
    not imported: the invoice may differ. These totals are left out of the anomaly detection.
 
-### Step 8: Read a Sangfor HCI platform (SCP)
+### Step 11: Read a Sangfor HCI platform (SCP)
 
 1. On Sangfor SCP (6.3.0 or later, the console that sees all the nodes), create an operator
    account with only **read** rights on the virtual machines and the hosts. The plugin never
@@ -1007,7 +1302,50 @@ then cost tracking. All the data quoted is fictitious.
 6. If the read fails (login refused, certificate, network), nothing is written: the inventory and
    the costs already read stay, the card shows the reason and the date of the last success.
 
-### Step 9: Split the cost of a Kubernetes cluster (OpenCost)
+### Step 12: Cost the on-premises virtualization (Proxmox VE, Hyper-V, VMware vSphere)
+
+The plugin reads the virtual machines and their allocations (vCPU, memory, disk), then computes their
+cost from your prices. It never starts, stops or changes anything.
+
+1. **Setup > Plugins > FinOps**, **Cost sources** tab, **On-premises virtualization** card: add a
+   platform with a name, an entity and a **price grid per month** (one vCPU, 1 GB of memory, 1 GB of
+   disk). An empty field is a missing price: the machines that need it are reported and get no cost.
+   Write 0 for what is free.
+   - **Proxmox VE**: an API token with the **PVEAuditor** role (the `pveum` commands are on the screen).
+     Virtual machines and LXC containers are read, templates are not.
+   - **VMware vSphere** (vCenter 7.0 or later): an account with the predefined role **Read-only**. The
+     vCenter API does not say which machines are templates: if the inventory shows some, remove the read
+     right of the account on them, or import the CSV file of the PowerCLI command, which leaves them out.
+   - **Hyper-V**: no account. A CSV file is imported (step 3).
+2. Click **Test the connection**. The login and the secret are encrypted by GLPI and never shown again;
+   changing the address requires entering them again. Leave **Accept a self-signed certificate** off if
+   you can: installing the authority of the certificate on the GLPI server is safer.
+3. **Management > FinOps > Import**, **Read the on-premises virtualization** card:
+   - **Read now** for Proxmox VE and vSphere;
+   - for Hyper-V, open **PowerShell command that makes the CSV file**, run it on each host as
+     administrator, then choose the file and **Import the file**. The cost is that of the day the command
+     was run. The memory counted is the startup memory.
+4. For a cost **every day**, tick **Read it every day** and enable the automatic action `virtplatforms`
+   (**Setup > Automatic actions**, disabled at first). For a CSV file, schedule the command and import one
+   file per day.
+5. In the inventory, check the machines **without a cost** and the **days without a cost**, then link each
+   machine to the computer proposed (same UUID, otherwise same name).
+6. If needed, set **prices per host or cluster** (card of step 1): the host comes first, then the cluster,
+   then the platform.
+
+**Computation rules**
+
+- Cost of a day = allocations x monthly prices / number of days in the month. One line per machine and per day read.
+- A machine powered off, saved or suspended when it is read only costs its disk.
+- A day without a reading has no cost: it is listed, never estimated.
+- Reading the same day again corrects the amounts without duplicates; a closed month does not change.
+
+**Do not count twice**: the plugin does not add the purchase price of the hosts, so their amortization
+belongs in your prices. Leave out the support contracts and the licenses already counted in **Contracts
+and licenses**. If a Kubernetes cluster read by OpenCost runs on these machines, keep the choice "only
+split them" for it.
+
+### Step 13: Split the cost of a Kubernetes cluster (OpenCost)
 
 [OpenCost](https://opencost.io) is a free tool installed in the cluster. It computes what each
 namespace and workload costs. The plugin only reads its
@@ -1049,7 +1387,7 @@ Good to know:
 - Deleting a cluster keeps the cost lines already added to the totals. Before adding it again, delete
   its imports in **Management > FinOps > Import**, otherwise its costs would count twice.
 
-### Step 10: Check mandatory tags and owners
+### Step 14: Check mandatory tags and owners
 
 1. **Setup > Plugins > FinOps**, **General** tab: enter the **mandatory tags** separated by commas
    (by default `owner, cost-center, env`) and the **owner tag** (by default `owner`), then
@@ -1068,7 +1406,7 @@ Good to know:
 4. Turn on **Tagging to fix only** to list the resources to rework. Tags are fixed on the provider
    side: they are read again at the next import.
 
-### Step 11: Confirm the proposed links to GLPI assets
+### Step 15: Confirm the proposed links to GLPI assets
 
 1. **Setup > Plugins > FinOps**, **General** tab: the **Matching rules for assets** field gives the
    order of the rules (by default `instance_id, vm_uuid, serial, name, glpi_id_tag`). Removing a rule
@@ -1090,7 +1428,7 @@ Good to know:
    asset with **Open the proposed asset**, then **Confirm the proposal**.
 5. The **Resources not linked to an asset** card of the Costs page shows what is left to do.
 
-### Step 12: Follow a budget and be warned before it is exceeded
+### Step 16: Follow a budget and be warned before it is exceeded
 
 1. **Setup > Plugins > FinOps**, **General** tab: the **Default warning threshold** (80 %) and
    **Default exceeded threshold** (100 %) fields are proposed for every new budget; the **Cost center
@@ -1124,7 +1462,7 @@ Good to know:
    them and the ticket gets a **FinOps** tab that leads back to the budget. A ticket still open for
    the same period is reused instead of creating a second one.
 
-### Step 13: Follow the cost of a user, a computer or a ticket
+### Step 17: Follow the cost of a user, a computer or a ticket
 
 1. Open **Management > FinOps > Costs**, then **Unit costs**, and click **New metric**.
 2. Give a name ("Cloud per user"), the unit, the entity, the costs to divide (whole entity, provider,
@@ -1141,7 +1479,7 @@ Good to know:
 
 The figures are only shown to people who see all the entities of the metric.
 
-### Step 14: Allocate the costs and prepare the chargeback statements
+### Step 18: Allocate the costs and prepare the chargeback statements
 
 1. **Setup > Plugins > FinOps**, **General** tab: the **Default allocation key** (pro rata of the
    direct costs) is proposed for every new chargeback rule; the **Cost center tag** (`cost-center`)
@@ -1171,7 +1509,7 @@ The figures are only shown to people who see all the entities of the metric.
    Whatever is not spread stays shown as **Unallocated**. The statement is exported in CSV to be
    sent: nothing is booked in GLPI.
 
-### Step 15: Fill in or group the tags with your own rules
+### Step 19: Fill in or group the tags with your own rules
 
 When the tags of the provider are missing or written in several ways (`prod`, `PRD`, `Production`), a
 **virtual tag** gives the right value in the plugin. Nothing changes at the provider, nor in the imported
@@ -1204,7 +1542,7 @@ Good to know:
 - The region is read from the files imported from this version on (CSV with a `region` column, FOCUS, AWS,
   Azure). Costs already imported have no region and are not modified.
 
-### Step 16: Find the under-used resources (zombie VMs)
+### Step 20: Find the under-used resources (zombie VMs)
 
 1. **Setup > Plugins > FinOps**, **General** tab: **Low CPU threshold** (5 %), **Observation
    window** (14 days) and **Estimated saving of a smaller size** (50 % of the monthly cost) tune the
@@ -1240,7 +1578,7 @@ Good to know:
    in the list with the **Review due** badge. **Remove the justification** puts it back to review at
    once.
 
-### Step 17: Read the savings recommendations of Azure Advisor and AWS Cost Optimization Hub
+### Step 21: Read the savings recommendations of Azure Advisor and AWS Cost Optimization Hub
 
 1. Prerequisite: an AWS account (chapter "Read the AWS costs through Cost Explorer") or an Azure
    subscription (chapter "Read the Azure costs through the Cost Management API") already set. On
@@ -1266,7 +1604,7 @@ Good to know:
 7. GLPI dashboard: add the card **FinOps: identified and achieved savings (provider
    recommendations)**. The plugin never applies, postpones or dismisses anything at the provider.
 
-### Step 18: Find the Microsoft 365 licenses paid for and not used
+### Step 22: Find the Microsoft 365 licenses paid for and not used
 
 1. In the Microsoft Entra admin center, **App registrations**: register an application for GLPI only,
    then create a client secret for it (**Certificates & secrets**, **Value** column, shown only once).
@@ -1306,7 +1644,7 @@ Good to know:
 - Only the worldwide Microsoft service is read (`login.microsoftonline.com` and `graph.microsoft.com`),
   not the national clouds.
 
-### Step 19: Spot sudden cost increases (anomalies)
+### Step 23: Spot sudden cost increases (anomalies)
 
 1. **Setup > Plugins > FinOps**, **General** tab: **Anomaly threshold** (3 times the usual spread),
    **Anomaly reference window** (28 days), **Minimum increase of an anomaly** (10, in the currency of
@@ -1332,7 +1670,27 @@ Good to know:
 5. On the GLPI dashboard, the **FinOps: cost anomalies of the last 30 days** card gives their number
    and opens this page.
 
-### Step 20: Forecast the costs and follow their trends
+### Step 24: Follow reservations and savings plans
+
+1. In **Management > FinOps > Import**, import an **AWS Cost and Usage Report**, an **Azure** cost export or a
+   **FOCUS** export. A file imported before the version that brings this page must be deleted from the import
+   log, then imported again.
+2. Open **Management > FinOps > Optimization**, then **Commitments**.
+3. Look, in this order, at:
+   - **End dates**: the commitments that end soon. **Create the contract in GLPI** prepares a contract that
+     carries the end date; you need the right to create a contract. Nothing is created without this click.
+   - **Utilization**: how much of what you reserved was used. A large unused amount is money lost.
+   - **Coverage**: the share of your usage that goes through a commitment, service by service.
+
+Good to know:
+
+- **Not in the export** means that the file does not give the information, not that the value is zero. For
+  Azure, utilization needs the **amortized** cost export.
+- Only the AWS export gives the end date. For Azure and FOCUS, check it with the provider.
+- Coverage counts all the usage of a service, even what no commitment can cover: it can be lower than in the
+  console of the provider.
+
+### Step 25: Forecast the costs and follow their trends
 
 1. **Management > FinOps > Costs**, **Forecast and trends** button: one section per currency. The left card projects the end of
    the current month (cost consumed, number of days known and likely range); the next ones forecast
@@ -1355,7 +1713,7 @@ Good to know:
 5. On the GLPI dashboard, the **FinOps: projected cost at the end of the month** and **FinOps: costs
    of the last months and forecast** cards show these figures in the main currency.
 
-### Step 21: Export the costs of a month for accounting
+### Step 26: Export the costs of a month for accounting
 
 1. **Setup > Plugins > FinOps**, **General** tab: choose the format your accounting software
    imports. **Accounting export: column separator** (semicolon by default), **decimal separator**
@@ -1379,7 +1737,7 @@ Good to know:
 The accounting export needs the update right on FinOps: it is recorded and can close the month.
 With the read right only, the showback statement can still be exported in CSV.
 
-### Step 22: Follow a time credit on a contract
+### Step 27: Follow a time credit on a contract
 
 1. **Management > Contracts**, open the contract of the customer (for example "Support Demo SA
    2027"), tab **Time credits**, **Add a credit period**: first and last day, unit (hours or days,
@@ -1399,7 +1757,7 @@ With the read right only, the showback statement can still be exported in CSV.
    notification** box is ticked. The automatic action **timecreditalerts** checks every day; **Check
    now** does the same at once.
 
-### Step 23: Follow the support costs and bill the time spent
+### Step 28: Follow the support costs and bill the time spent
 
 1. **Setup > Plugins > FinOps**, **Support** tab: give the default hourly rate, the own rate of some
    technicians and the task categories not billed (travel, internal training...). Empty rate: the task
@@ -1421,7 +1779,7 @@ With the read right only, the showback statement can still be exported in CSV.
 You only see what your GLPI rights let you read: a partial statement is flagged and can be neither
 closed nor sent to accounting.
 
-### Step 24: Count the contracts and licenses next to the cloud
+### Step 29: Count the contracts and licenses next to the cloud
 
 1. **Setup > Plugins > FinOps**, **Contracts and licenses** tab: turn on the contracts, the licenses or
    both, and give the currency of these amounts (GLPI stores none).
@@ -1442,7 +1800,7 @@ amounts of its closing. You only see what your GLPI rights let you read. To be w
 end date, turn on the alarms of GLPI on contracts and licenses (**Administration > Entities**,
 **Notifications** tab).
 
-### Step 25: Measure how much you depend on a provider
+### Step 30: Measure how much you depend on a provider
 
 1. **Management > FinOps > Costs**, **Provider dependency** button: each provider is listed with its share
    of the spending, its cost over the period and its cost in the last complete month. Choose 1, 3, 6 or 12
@@ -1458,7 +1816,7 @@ Good to know: an item shared by several processes counts in each of them, so do 
 Linking a supplier requires the FinOps update right and access to the entity of the supplier. You only see
 the suppliers and the processes that GLPI and GRC Manager let you read; nothing is changed in GRC Manager.
 
-### Step 26: Know the full cost of an application
+### Step 31: Know the full cost of an application
 
 1. In GLPI, **Management > Appliances**, open an application and add its servers and software in the **Items**
    tab, its contracts in the **Contracts** tab.
@@ -1477,7 +1835,7 @@ Good to know: the total is marked **partial** if your rights or entities hide an
 today apply to every month shown, even closed ones. The purchase price of the equipment is not counted. If the
 GRC Manager plugin is active, the business processes that depend on the application are shown too.
 
-### Step 27: Rate a credit by category, hand over a statement and open the customer view
+### Step 32: Rate a credit by category, hand over a statement and open the customer view
 
 1. **Management > FinOps > Budgets**, **Time credits** button, open a credit. In **Rates by task
    category**, choose a category (empty: all those without their own rate), the hourly rate and its first
@@ -1499,7 +1857,7 @@ only the tickets and tasks the person can read in GLPI; the time of the other ta
 It never shows a rate, an amount, a comment or the reason why a task is not counted. A credit set on a
 contract of the parent entity is not listed, because its balance is shared between several customers.
 
-### Step 28: Bill a trip, handle tickets outside any contract and write the costs in the tickets
+### Step 33: Bill a trip, handle tickets outside any contract and write the costs in the tickets
 
 1. **Management > FinOps > Costs > Support costs > Time spent by customer**, choose the customer and the
    month. In **Flat fees of the month**, open **Add a flat fee**: date, type (travel, setup, other),
@@ -1524,7 +1882,7 @@ A credit set on the contract of a parent entity does not apply by itself to the 
 child entity uses it only if it is linked to that contract. To give a child entity its own hours, create a
 contract and a credit in it.
 
-### Step 29: Back up and restore the plugin data
+### Step 34: Back up and restore the plugin data
 
 The plugin backs up its data before changing or deleting it: an uninstallation made by mistake or
 an update that fails halfway does not lose the data. Common component of all our plugins
@@ -1596,7 +1954,7 @@ key. A value whose name suggests a secret without being encrypted is never copie
 access, entry in the record of processing activities, retention period of your policy. The plugin
 never deletes a backup: remove the ones no longer needed by hand.
 
-### Step 30: Save a cost view and receive it by email
+### Step 35: Save a cost view and receive it by email
 
 1. Open **Management > FinOps > Costs**, then **Saved views**, and click **New view**.
 2. Give a name, choose the period (current month, previous month or last 12 months), the grouping and,

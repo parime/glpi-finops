@@ -113,6 +113,10 @@ final class Backup
         UnitCostTables::METRICS,
         UnitCostTables::VALUES,
         UnitCostTables::ALERTS,
+        VirtualTables::PLATFORMS,
+        VirtualTables::PRICES,
+        VirtualTables::VMS,
+        VirtualTables::DAYS,
         VirtualTagTables::TAGS,
         VirtualTagTables::FROZEN,
     ];

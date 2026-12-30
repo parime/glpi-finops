@@ -210,9 +210,6 @@
                   </tbody>
                </table>
             </div>
-            <p class="small text-muted mt-3 mb-0">
-               <i class="ti ti-map me-1"></i>{{ __('Proxmox, Hyper-V and VMware are planned: see the roadmap issues of the project.', 'finops') }}
-            </p>
          </div>
       </div>
       {% include '@finops/_file_sources.html.twig' %}
@@ -224,6 +221,7 @@
       {% include '@finops/_ovh_accounts.html.twig' %}
       {% include '@finops/_scaleway_accounts.html.twig' %}
       {% include '@finops/_sangfor_accounts.html.twig' %}
+      {% include '@finops/_virt_platforms.html.twig' %}
       {% include '@finops/_opencost_clusters.html.twig' %}
    {% else %}
       <div class="card" style="max-width: 1100px;">
