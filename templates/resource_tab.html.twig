@@ -89,5 +89,29 @@
             </div>
          </div>
       </div>
+      {% if kubernetes|default([]) is not empty %}
+         <div class="card mb-3">
+            <div class="card-header">
+               <h3 class="card-title"><i class="ti ti-topology-star-3 me-2"></i>{{ __('Share of the Kubernetes cluster by month', 'finops') }}</h3>
+            </div>
+            <div class="card-body py-2 text-muted">{{ __('These amounts are already counted with the nodes of the cluster: do not add them to the costs above.', 'finops') }}</div>
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table">
+                  <tbody>
+                     {% for month in kubernetes %}
+                        <tr>
+                           <td>{{ month.month }}</td>
+                           <td class="text-end">
+                              {% for currency, cost in month.costs %}
+                                 <div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>
+                              {% endfor %}
+                           </td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         </div>
+      {% endif %}
    {% endif %}
 </div>

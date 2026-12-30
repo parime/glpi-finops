@@ -402,11 +402,12 @@ final class SetupWizard
         return $tasks;
     }
 
-    /** Au moins un compte de fournisseur (AWS, Azure, OVHcloud, Sangfor) ou un fichier importé. */
+    /** Au moins un compte de fournisseur (AWS, Azure, OVHcloud, Sangfor, OpenCost) ou un fichier importé. */
     private static function hasCostSource(): bool
     {
         $classes = [
-            AwsAccount::class, AzureSubscription::class, OvhAccount::class, SangforAccount::class, CostImport::class,
+            AwsAccount::class, AzureSubscription::class, OvhAccount::class, SangforAccount::class,
+            OpenCostCluster::class, CostImport::class,
         ];
         foreach ($classes as $class) {
             if (countElementsInTable($class::getTable()) > 0) {

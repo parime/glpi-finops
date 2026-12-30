@@ -1,0 +1,24 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+
+{# Effet d'un cluster OpenCost sur les totaux (issue #131). Usage : mode, scope. #}
+{% if mode == 'count' %}
+   {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Added to the totals', 'finops')} %}
+{% elseif scope == 'none' %}
+   {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Estimate only', 'finops')} %}
+{% else %}
+   {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Splits costs already imported', 'finops')} %}
+{% endif %}

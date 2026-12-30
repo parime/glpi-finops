@@ -24,6 +24,7 @@ use GlpiPlugin\Finops\ClosedMonth;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\OpenCostCluster;
 use GlpiPlugin\Finops\SupportCost;
 use GlpiPlugin\Finops\VirtualTag;
 
@@ -147,6 +148,9 @@ TemplateRenderer::getInstance()->display('@finops/allocation.html.twig', [
     // Étiquettes virtuelles (issue #168) : sous-page, et noms proposés pour l'axe « étiquette ».
     'virtual_url' => Menu::url(Menu::TAB_VIRTUAL_TAGS),
     'virtual_tags' => array_values(array_unique(array_column(VirtualTag::listing(), 'name'))),
+    // Clusters Kubernetes (issue #131) : page de chaque cluster.
+    'clusters'    => OpenCostCluster::listing(),
+    'cluster_url' => Menu::url('opencost'),
     'selected'    => $selected,
     'chargeback'  => $chargeback,
     'creating'    => $selected === null && !empty($_GET['new']) && ChargebackRule::canCreate(),

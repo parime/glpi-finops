@@ -32,7 +32,6 @@ use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Install\AwsTables;
 use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Source\AwsCostExplorerSource;
-use Session;
 
 /**
  * Compte AWS lu par l'API Cost Explorer (issue #3, seconde phase). L'identifiant de clé d'accès et
@@ -146,13 +145,6 @@ class AwsAccount extends RecordBase
         }
 
         return $clean;
-    }
-
-    private function refuse(string $message): false
-    {
-        Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
-
-        return false;
     }
 
     private function client(?CeTransport $transport): CostExplorerClient

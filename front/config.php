@@ -23,7 +23,9 @@ use GlpiPlugin\Finops\AzureSubscription;
 use GlpiPlugin\Finops\ChargebackRule;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
+use GlpiPlugin\Finops\M365Tenant;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\OpenCostCluster;
 use GlpiPlugin\Finops\OvhAccount;
 use GlpiPlugin\Finops\PluginVersion;
 use GlpiPlugin\Finops\SangforAccount;
@@ -123,6 +125,9 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'azure_subscriptions' => $tab === ConfigPage::TAB_SOURCES ? AzureSubscription::listing() : [],
     'azure_action'        => Menu::url('azure'),
     'azure_limits'        => AzureSubscription::limits(),
+    // Locataires Microsoft 365 (issue #172), sans leur secret.
+    'm365_tenants' => $tab === ConfigPage::TAB_SOURCES ? M365Tenant::listing() : [],
+    'm365_action'  => Menu::url(Menu::TAB_M365),
     // Comptes OVHcloud (issue #26), sans leurs clés.
     'ovh_accounts' => $tab === ConfigPage::TAB_SOURCES ? OvhAccount::listing() : [],
     'ovh_action'   => Menu::url('ovh'),
@@ -133,6 +138,10 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'sangfor_accounts' => $tab === ConfigPage::TAB_SOURCES ? SangforAccount::listing() : [],
     'sangfor_action'   => Menu::url('sangfor'),
     'currency'         => Config::defaultCurrency(),
+    // Clusters Kubernetes lus par OpenCost (issue #131), sans leur jeton.
+    'opencost_clusters' => $tab === ConfigPage::TAB_SOURCES ? OpenCostCluster::listing() : [],
+    'opencost_action'   => Menu::url('opencost'),
+    'opencost_options'  => OpenCostCluster::options(),
     // Relevé du temps passé (issue #166).
     'support_rates'      => $tab === ConfigPage::TAB_SUPPORT ? SupportRates::listing() : [],
     'support_categories' => SupportRates::freeCategories(),

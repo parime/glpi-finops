@@ -33,7 +33,7 @@ use InvalidArgumentException;
  * refusée, le plugin reste installé : ses tâches sont réenregistrées (réglages par défaut), sans
  * que ce réenregistrement puisse masquer le refus (aucune exception).
  *
- * FinOps : les tâches de ses fonctionnalités (AWS, Azure, budgets, anomalies, forfaits de
+ * FinOps : les tâches de ses fonctionnalités (AWS, Azure, OpenCost, budgets, anomalies, forfaits de
  * temps). Valeurs littérales (fréquences en secondes, états et modes de CronTask) : les tests
  * unitaires lisent TASKS sans GLPI ; BackupTest vérifie les noms (CRON_NAME des classes) et les
  * constantes du cœur.
@@ -96,6 +96,30 @@ final class CronTasks
             'frequency' => 86400, // DAY_TIMESTAMP
             'options'   => [
                 'comment' => 'Sends the saved FinOps cost views to their recipients, each with their own rights',
+                'mode'    => 1, // CronTask::MODE_INTERNAL
+                'state'   => 0, // CronTask::STATE_DISABLE
+            ],
+        ],
+        // Licences Microsoft 365 (issue #172), une fois par jour, désactivée : l'administrateur l'active et
+        // coche les locataires.
+        [
+            'itemtype'  => \GlpiPlugin\Finops\M365Tenant::class,
+            'name'      => 'm365licenses',
+            'frequency' => 86400, // DAY_TIMESTAMP
+            'options'   => [
+                'comment' => 'Reads the Microsoft 365 licenses of the tenants marked for the scheduled read',
+                'mode'    => 1, // CronTask::MODE_INTERNAL
+                'state'   => 0, // CronTask::STATE_DISABLE
+            ],
+        ],
+        // Coûts Kubernetes lus par OpenCost (issue #131), une fois par jour, désactivée : l'administrateur
+        // l'active et coche les clusters.
+        [
+            'itemtype'  => \GlpiPlugin\Finops\OpenCostCluster::class,
+            'name'      => 'opencostallocation',
+            'frequency' => 86400, // DAY_TIMESTAMP
+            'options'   => [
+                'comment' => 'Reads the Kubernetes costs of the OpenCost clusters marked for the scheduled read',
                 'mode'    => 1, // CronTask::MODE_INTERNAL
                 'state'   => 0, // CronTask::STATE_DISABLE
             ],

@@ -62,6 +62,8 @@ class Menu extends MenuBase
      * Optimisation, ouverte depuis la page d'optimisation et la carte du tableau de bord.
      */
     public const TAB_RECOMMENDATIONS = 'recommendation';
+    /** Licences Microsoft 365 (issue #172) : sous-page de l'onglet Optimisation. */
+    public const TAB_M365 = 'm365';
 
     public static function getTypeName($nb = 0)
     {
