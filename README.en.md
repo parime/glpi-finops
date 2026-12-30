@@ -18,6 +18,7 @@ they pay for.
 - **Direct read-only connections**: AWS Cost Explorer (daily costs per account and service, paid
   calls kept within a limit), Azure Cost Management API (cost details of a subscription, one report
   per finished month, read-only service principal), OVHcloud (invoices and Public Cloud usage),
+  Scaleway (monthly consumption per project and product category),
   generative AI (OpenAI and Anthropic costs per project, model and API key) and Sangfor SCP (virtual
   machines costed from a price grid you set).
 - **Kubernetes**: the cost of a cluster per namespace and workload, read from OpenCost, with idle capacity

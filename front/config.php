@@ -30,6 +30,7 @@ use GlpiPlugin\Finops\OpenCostCluster;
 use GlpiPlugin\Finops\OvhAccount;
 use GlpiPlugin\Finops\PluginVersion;
 use GlpiPlugin\Finops\SangforAccount;
+use GlpiPlugin\Finops\ScalewayAccount;
 use GlpiPlugin\Finops\SetupWizard;
 use GlpiPlugin\Finops\Source\SourceRegistry;
 use GlpiPlugin\Finops\SupportRates;
@@ -133,6 +134,9 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     // Locataires Microsoft 365 (issue #172), sans leur secret.
     'm365_tenants' => $tab === ConfigPage::TAB_SOURCES ? M365Tenant::listing() : [],
     'm365_action'  => Menu::url(Menu::TAB_M365),
+    // Organisations Scaleway (issue #27), sans leur clé.
+    'scaleway_accounts' => $tab === ConfigPage::TAB_SOURCES ? ScalewayAccount::listing() : [],
+    'scaleway_action'   => Menu::url('scaleway'),
     // Comptes OVHcloud (issue #26), sans leurs clés.
     'ovh_accounts' => $tab === ConfigPage::TAB_SOURCES ? OvhAccount::listing() : [],
     'ovh_action'   => Menu::url('ovh'),

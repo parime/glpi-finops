@@ -19,6 +19,7 @@ dans GLPI et les relie aux actifs qu'ils financent.
 - **Connexions directes en lecture seule** : AWS Cost Explorer (coûts quotidiens par compte et par
   service, appels payants bornés), API Azure Cost Management (détail des coûts d'un abonnement, un
   rapport par mois terminé, principal de service en lecture seule), OVHcloud (factures et consommation Public Cloud),
+  Scaleway (consommation mensuelle par projet et catégorie de produit),
   IA générative (coûts OpenAI et Anthropic par projet, modèle et clé d'API) et Sangfor SCP
   (machines virtuelles chiffrées selon votre grille de prix).
 - **Kubernetes** : le coût d'un cluster par namespace et par charge de travail, lu dans OpenCost, avec la

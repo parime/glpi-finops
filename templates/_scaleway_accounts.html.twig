@@ -1,0 +1,135 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Organisations Scaleway (issue #27), onglet « Sources de coûts » de la configuration : liste, ajout,
+   modification, suppression. La clé n'est jamais réaffichée : un champ vide la garde. #}
+
+{% macro account_form(account, scaleway_action, entity) %}
+   {% import 'components/form/fields_macros.html.twig' as fields %}
+   {% set creation = account is null %}
+   <form method="post" action="{{ scaleway_action }}" autocomplete="off">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+      {% if not creation %}<input type="hidden" name="id" value="{{ account.id }}" />{% endif %}
+      {{ fields.textField('name', creation ? '' : account.name, __('Name'), {
+         'required': true,
+         'add_field_html': '<div class="form-hint">' ~ __('Shown in the import journal, for example the organization or the department.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.dropdownField('Entity', 'entities_id', creation ? entity : account.entities_id, __('Entity'), {
+         'add_field_html': '<div class="form-hint">' ~ __('The cost lines read belong to this entity.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.textField('organization', creation ? '' : account.organization, __('Organization ID', 'finops'), {
+         'required': true,
+         'additional_attributes': {'maxlength': 36},
+         'add_field_html': '<div class="form-hint">' ~ __('Given by the Scaleway console. Changing it requires entering the secret key again.', 'finops')|e ~ '</div>',
+      }) }}
+      <div class="form-field row col-12 mb-2">
+         <label class="col-form-label col-xxl-5 text-xxl-end" for="finops-scaleway-key-{{ creation ? 'new' : account.id }}">{{ __('Secret key', 'finops') }}</label>
+         <div class="col-xxl-7 field-container">
+            <input type="password" class="form-control" name="secret_key" value="" autocomplete="new-password"
+                   id="finops-scaleway-key-{{ creation ? 'new' : account.id }}" {{ creation ? 'required' : '' }}
+                   placeholder="{{ creation ? '' : __('Saved, unchanged if left empty', 'finops') }}" />
+         </div>
+      </div>
+      {{ fields.numberField('months', creation ? 3 : account.months, __('Months read', 'finops'), {
+         'min': 1,
+         'max': 12,
+         'step': 1,
+         'add_field_html': '<div class="form-hint">' ~ __('The current month and the previous ones. Lines already read are never duplicated.', 'finops')|e ~ '</div>',
+      }) }}
+      <button type="submit" name="{{ creation ? 'add' : 'update' }}" value="1" class="btn btn-primary">
+         <i class="ti ti-device-floppy me-1"></i>{{ creation ? __('Add') : __('Save') }}
+      </button>
+   </form>
+{% endmacro %}
+
+<div class="card mt-3" style="max-width: 1100px;">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-cloud-computing me-2"></i>{{ __('Scaleway accounts', 'finops') }}</h3>
+   </div>
+   <div class="card-body">
+      <div class="alert alert-info">
+         <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which key?', 'finops') }}</h4>
+         <p>{{ __('In the Scaleway console, create an IAM application with a policy that only contains the BillingReadOnly permission set, at Organization level, then an API key for this application. Enter its secret key here; the access key is not needed. The plugin only reads the consumption: it changes nothing at Scaleway. The key is encrypted by GLPI and never shown again.', 'finops') }}</p>
+         <p>{{ __('Nothing is read until someone clicks Read now on the import page.', 'finops') }}</p>
+         <h4 class="alert-title"><i class="ti ti-info-circle me-1"></i>{{ __('What Scaleway does not give', 'finops') }}</h4>
+         <ul class="mb-0">
+            <li>{{ __('A detail per day: the Billing API gives one total per month, project and category. These costs are therefore left out of the anomaly detection.', 'finops') }}</li>
+            <li>{{ __('Discounts per project: only their total is given, so they are not imported. Taxes are not read either: the invoice may differ from the imported costs.', 'finops') }}</li>
+         </ul>
+      </div>
+      {% if scaleway_accounts is not empty %}
+         <div class="table-responsive mb-3">
+            <table class="table table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Name') }}</th>
+                     <th>{{ __('Entity') }}</th>
+                     <th>{{ __('Organization ID', 'finops') }}</th>
+                     <th>{{ __('Secret key', 'finops') }}</th>
+                     <th>{{ __('Last read', 'finops') }}</th>
+                     <th></th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for account in scaleway_accounts %}
+                     <tr>
+                        <td><strong>{{ account.name }}</strong></td>
+                        <td>{{ account.entity }}</td>
+                        <td><code>{{ account.organization }}</code></td>
+                        <td>
+                           {% if account.keys_set %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Saved, encrypted', 'finops')} %}
+                           {% else %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Incomplete', 'finops')} %}
+                           {% endif %}
+                        </td>
+                        <td>{% include '@finops/_ovh_status.html.twig' with {account: account} %}</td>
+                        <td class="text-end text-nowrap">
+                           <form method="post" action="{{ scaleway_action }}" class="d-inline">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                              <input type="hidden" name="id" value="{{ account.id }}" />
+                              <button type="submit" name="test" value="1" class="btn btn-sm btn-outline-secondary" {{ account.keys_set ? '' : 'disabled' }}>
+                                 <i class="ti ti-plug-connected me-1"></i>{{ __('Test the connection', 'finops') }}
+                              </button>
+                           </form>
+                           <form method="post" action="{{ scaleway_action }}" class="d-inline"
+                                 onsubmit="return confirm('{{ __('Delete this Scaleway account? The costs already read are kept.', 'finops')|e('js') }}');">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                              <input type="hidden" name="id" value="{{ account.id }}" />
+                              <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger">
+                                 <i class="ti ti-trash me-1"></i>{{ __('Delete') }}
+                              </button>
+                           </form>
+                        </td>
+                     </tr>
+                     <tr>
+                        <td colspan="6" class="border-top-0 pt-0">
+                           <details>
+                              <summary class="small"><i class="ti ti-pencil me-1"></i>{{ __('Edit') }}</summary>
+                              <div class="mt-2">{{ _self.account_form(account, scaleway_action, entity) }}</div>
+                           </details>
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+      <details {{ scaleway_accounts is empty ? 'open' : '' }}>
+         <summary><i class="ti ti-plus me-1"></i>{{ __('Add a Scaleway account', 'finops') }}</summary>
+         <div class="mt-2">{{ _self.account_form(null, scaleway_action, entity) }}</div>
+      </details>
+   </div>
+</div>

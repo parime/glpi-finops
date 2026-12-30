@@ -30,6 +30,12 @@ crawl orphan front/aws.php : point d'action POST sans écran propre, renvoie ver
 # (issue #171).
 crawl orphan front/aiprovider.php : point d'action POST sans écran propre, renvoie vers Gestion > FinOps > Import
 
+# front/scaleway.php ne reçoit que des formulaires POST (enregistrer, tester, supprimer ou lire une
+# organisation Scaleway, depuis Configuration > Plugins > FinOps > Sources de coût ou Gestion > FinOps >
+# Import) ; ouvert sans formulaire, il renvoie vers Gestion > FinOps > Import. Ce n'est pas un écran
+# (issue #27).
+crawl orphan front/scaleway.php : point d'action POST sans écran propre, renvoie vers Gestion > FinOps > Import
+
 # front/accountingexport.php ne reçoit que des formulaires POST (export comptable, réouverture d'un mois
 # clos, depuis Gestion > FinOps > Répartition) ; ouvert sans formulaire, il renvoie vers la Répartition.
 # Ce n'est pas un écran (issue #22).

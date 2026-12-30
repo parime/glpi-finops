@@ -30,6 +30,7 @@ use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
 use GlpiPlugin\Finops\OvhAccount;
 use GlpiPlugin\Finops\SangforAccount;
+use GlpiPlugin\Finops\ScalewayAccount;
 
 // Import d'un fichier de coûts (Gestion > FinOps > Import) : dépôt, aperçu, confirmation, journal.
 // Droit d'import du plugin (CREATE) ; supprimer un import exige PURGE. CSRF contrôlé par GLPI
@@ -192,6 +193,10 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'sangfor_accounts' => SangforAccount::listing(),
     'sangfor_url'      => Menu::url('sangfor'),
     'sangfor_config'   => SangforAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    // Lecture des organisations Scaleway par l'API Billing (issue #27).
+    'scaleway_accounts' => ScalewayAccount::listing(),
+    'scaleway_url'      => Menu::url('scaleway'),
+    'scaleway_config'   => ScalewayAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
     // Lecture des clusters Kubernetes par OpenCost (issue #131).
     'opencost_clusters' => OpenCostCluster::listing(),
     'opencost_url'      => Menu::url('opencost'),

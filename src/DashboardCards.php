@@ -28,6 +28,7 @@ use GlpiPlugin\Finops\Install\M365Tables;
 use GlpiPlugin\Finops\Install\OpenCostTables;
 use GlpiPlugin\Finops\Install\OvhTables;
 use GlpiPlugin\Finops\Install\SangforTables;
+use GlpiPlugin\Finops\Install\ScalewayTables;
 use Session;
 
 /**
@@ -461,6 +462,7 @@ final class DashboardCards
             M365Tables::TENANTS,
             OvhTables::ACCOUNTS,
             SangforTables::ACCOUNTS,
+            ScalewayTables::ACCOUNTS,
             OpenCostTables::CLUSTERS,
         ];
         foreach ($tables as $table) {

@@ -88,6 +88,7 @@ final class Backup
         RecommendationTables::RECOMMENDATIONS,
         SangforTables::ACCOUNTS,
         SangforTables::VMS,
+        ScalewayTables::ACCOUNTS,
         SupportTables::RATES,
         SupportTables::STATEMENTS,
         SupportTables::LINES,

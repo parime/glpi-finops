@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 09:49+0000\n"
+"POT-Creation-Date: 2026-12-30 12:38+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -36,32 +36,45 @@ msgstr ""
 msgid "Month %s is not closed in your entities."
 msgstr ""
 
-#: front/allocation.php:45 front/budget.php:42 front/import.php:46
+#: front/aiprovider.php:39 front/aiprovider.php:50
+msgid "Generative AI account saved."
+msgstr ""
+
+#: front/aiprovider.php:57
+msgid "Generative AI account deleted; the costs already read are kept."
+msgstr ""
+
+#: front/aiprovider.php:69
+#, php-format
+msgid "AI provider read failed, the costs already read are kept: %s"
+msgstr ""
+
+#: front/allocation.php:46 front/budget.php:42 front/import.php:49
 #: front/unitcost.php:58 src/CostView.php:190 src/VirtualTag.php:225
 msgid "Choose an entity you have access to."
 msgstr ""
 
-#: front/allocation.php:52 front/allocation.php:64
+#: front/allocation.php:53 front/allocation.php:65
 msgid "Chargeback rule saved."
 msgstr ""
 
-#: front/allocation.php:71
+#: front/allocation.php:72
 msgid "Chargeback rule deleted."
 msgstr ""
 
-#: front/allocation.php:107
+#: front/allocation.php:108
 msgid "Chargeback"
 msgstr ""
 
-#: front/allocation.php:107
+#: front/allocation.php:108
 msgid "Report"
 msgstr ""
 
-#: front/allocation.php:107
+#: front/allocation.php:108
 msgid "Showback"
 msgstr ""
 
-#: front/allocation.php:108 src/NotificationTargetCostBudget.php:118
+#: front/allocation.php:109 src/NotificationTargetCostBudget.php:118
 #: templates/budgets.html.twig templates/costviews.html.twig
 #: templates/ticket_budget.html.twig
 #: templates/timecredit_contract_tab.html.twig
@@ -69,30 +82,30 @@ msgstr ""
 msgid "Period"
 msgstr ""
 
-#: front/allocation.php:109 templates/allocation.html.twig
+#: front/allocation.php:110 templates/allocation.html.twig
 msgid "Allocated by"
 msgstr ""
 
-#: front/allocation.php:115
+#: front/allocation.php:116
 msgid "Included"
 msgstr ""
 
-#: front/allocation.php:115 templates/_support_nav.html.twig
+#: front/allocation.php:116 templates/_support_nav.html.twig
 #: templates/overview.html.twig templates/supportcost.html.twig
 msgid "Support costs"
 msgstr ""
 
-#: front/allocation.php:118 src/ChargebackRule.php:44
+#: front/allocation.php:119 src/ChargebackRule.php:44
 msgid "Chargeback rule"
 msgid_plural "Chargeback rules"
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/allocation.php:119 templates/allocation.html.twig
+#: front/allocation.php:120 templates/allocation.html.twig
 msgid "Shared costs"
 msgstr ""
 
-#: front/allocation.php:121 templates/allocation.html.twig
+#: front/allocation.php:122 templates/allocation.html.twig
 msgid "Allocation key"
 msgstr ""
 
@@ -184,23 +197,23 @@ msgstr ""
 msgid "%1$d budgets checked, %2$d new alerts"
 msgstr ""
 
-#: front/config.php:43 front/config.php:51
+#: front/config.php:46 front/config.php:54
 msgid "Settings saved."
 msgstr ""
 
-#: front/config.php:60
+#: front/config.php:63
 msgid "Rate saved."
 msgstr ""
 
-#: front/config.php:61
+#: front/config.php:64
 msgid "Choose a technician and give an hourly rate of zero or more."
 msgstr ""
 
-#: front/config.php:65
+#: front/config.php:68
 msgid "Rate deleted."
 msgstr ""
 
-#: front/config.php:78
+#: front/config.php:81
 msgid "Unknown action."
 msgstr ""
 
@@ -225,45 +238,45 @@ msgstr ""
 msgid "Recipient removed."
 msgstr ""
 
-#: front/import.php:50
+#: front/import.php:53
 msgid "Choose a CSV file."
 msgstr ""
 
-#: front/import.php:52
+#: front/import.php:55
 msgid "Only .csv, .txt, .csv.gz and .txt.gz files are accepted."
 msgstr ""
 
-#: front/import.php:70
+#: front/import.php:73
 msgid "No valid cost line in the file."
 msgstr ""
 
-#: front/import.php:74 src/Import/CostImporter.php:271
+#: front/import.php:77 src/Import/CostImporter.php:305
 msgid "The file cannot be read."
 msgstr ""
 
-#: front/import.php:104
+#: front/import.php:107
 msgid "The preview has expired: upload the file again."
 msgstr ""
 
-#: front/import.php:117
+#: front/import.php:120
 #, php-format
 msgid "Import done: %1$d new lines, %2$d already known, %3$d rejected."
 msgstr ""
 
-#: front/import.php:126
+#: front/import.php:129
 #, php-format
 msgid "%d line belongs to a closed month and was not imported."
 msgid_plural "%d lines belong to a closed month and were not imported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/import.php:148
+#: front/import.php:151
 msgid ""
 "This import contains costs of a closed month: reopen the month before "
 "deleting it."
 msgstr ""
 
-#: front/import.php:157
+#: front/import.php:160
 msgid "Import deleted with its cost lines."
 msgstr ""
 
@@ -292,6 +305,27 @@ msgstr ""
 #: front/m365.php:92
 msgid "Price saved."
 msgstr ""
+
+#: front/opencost.php:40
+msgid "Kubernetes cluster saved."
+msgstr ""
+
+#: front/opencost.php:70
+msgid ""
+"This cluster has costs in a closed month: reopen the month before deleting "
+"it."
+msgstr ""
+
+#: front/opencost.php:76
+msgid "Kubernetes cluster deleted; the cost lines already created are kept."
+msgstr ""
+
+#: front/opencost.php:93
+#, php-format
+msgid "%d namespace linked."
+msgid_plural "%d namespaces linked."
+msgstr[0] ""
+msgstr[1] ""
 
 #: front/optimization.php:49
 msgid "An open ticket already exists for this resource and this finding."
@@ -384,6 +418,28 @@ msgstr ""
 msgid ""
 "Sangfor SCP read failed, the inventory and the costs already read are kept: "
 "%s"
+msgstr ""
+
+#: front/scaleway.php:39 front/scaleway.php:50
+msgid "Scaleway account saved."
+msgstr ""
+
+#: front/scaleway.php:57
+msgid "Scaleway account deleted; the costs already read are kept."
+msgstr ""
+
+#: front/scaleway.php:65
+msgid "Connection to Scaleway works: the key may read the billing."
+msgstr ""
+
+#: front/scaleway.php:68
+#, php-format
+msgid "Connection to Scaleway failed: %s"
+msgstr ""
+
+#: front/scaleway.php:82
+#, php-format
+msgid "Scaleway read failed, the costs already read are kept: %s"
 msgstr ""
 
 #: front/supporttime.export.php:43
@@ -530,9 +586,10 @@ msgstr ""
 #: src/AccountingExport.php:285 src/CostView.php:140
 #: src/NotificationTargetBusinessMetric.php:87 src/SupportCost.php:550
 #: templates/_accounting_export.html.twig templates/_unitcost_table.html.twig
-#: templates/forecast.html.twig templates/overview.html.twig
-#: templates/supportcost.html.twig templates/supporttime.html.twig
-#: templates/timecredits.html.twig templates/unitcosts.html.twig
+#: templates/forecast.html.twig templates/opencost_costs.html.twig
+#: templates/overview.html.twig templates/supportcost.html.twig
+#: templates/supporttime.html.twig templates/timecredits.html.twig
+#: templates/unitcosts.html.twig
 msgid "Month"
 msgstr ""
 
@@ -547,7 +604,7 @@ msgstr ""
 msgid "Cost center"
 msgstr ""
 
-#: src/AccountingExport.php:286 src/Allocation.php:250 src/Allocation.php:262
+#: src/AccountingExport.php:286 src/Allocation.php:252 src/Allocation.php:264
 #: src/CostViewReport.php:151 src/NotificationTargetBusinessMetric.php:91
 #: src/NotificationTargetCostAnomaly.php:81
 #: src/NotificationTargetCostBudget.php:122
@@ -591,37 +648,124 @@ msgstr ""
 msgid "UTF-8 with byte order mark (Excel)"
 msgstr ""
 
-#: src/Allocation.php:244 templates/allocation.html.twig
+#: src/Ai/AiException.php:64
+msgid "The AI provider cannot be reached (network, proxy or firewall)."
+msgstr ""
+
+#: src/Ai/AiException.php:66
+msgid ""
+"The AI provider refused the key: an administration key of the organization "
+"is needed."
+msgstr ""
+
+#: src/Ai/AiException.php:70
+msgid ""
+"The AI provider refused the request: check that this organization has access "
+"to the cost API."
+msgstr ""
+
+#: src/Ai/AiException.php:73
+msgid "The AI provider refreshed its data during the read: read again."
+msgstr ""
+
+#: src/Ai/AiException.php:75
+msgid "The AI provider limits the number of calls: try again in a few minutes."
+msgstr ""
+
+#: src/Ai/AiException.php:78
+msgid "The AI provider is unavailable: try again later."
+msgstr ""
+
+#: src/Ai/AiException.php:79 src/Ovh/OvhException.php:61
+#: src/Scaleway/ScalewayException.php:74
+msgid "Too much data to read at once: reduce the number of months."
+msgstr ""
+
+#: src/Ai/AiException.php:80 src/Scaleway/ScalewayException.php:75
+msgid "The key of this account is missing."
+msgstr ""
+
+#: src/Ai/AiException.php:82
+msgid "The AI provider sent an unexpected answer."
+msgstr ""
+
+#: src/AiAccount.php:55
+msgid "Generative AI account"
+msgid_plural "Generative AI accounts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/AiAccount.php:104 src/AwsAccount.php:122 src/OvhAccount.php:119
+#: src/ScalewayAccount.php:74
+msgid "Give the account a name."
+msgstr ""
+
+#: src/AiAccount.php:112
+msgid "Choose an AI provider of the list."
+msgstr ""
+
+#: src/AiAccount.php:118
+msgid ""
+"An administration key only contains letters, digits, hyphens and underscores."
+msgstr ""
+
+#: src/AiAccount.php:122
+msgid "The administration key is required."
+msgstr ""
+
+#: src/AiAccount.php:125
+msgid ""
+"Not saved: the provider changed. Enter the administration key of the new one."
+msgstr ""
+
+#: src/AiAccount.php:179
+#, php-format
+msgid ""
+"AI provider read: %1$d new lines, %2$d already known, %3$d amounts corrected."
+msgstr ""
+
+#: src/AiAccount.php:186
+#, php-format
+msgid "Lines the provider gives without an API key: %d."
+msgstr ""
+
+#: src/AiAccount.php:191 src/ScalewayAccount.php:173
+#, php-format
+msgid "Unreadable lines left out: %d."
+msgstr ""
+
+#: src/Allocation.php:246 templates/allocation.html.twig
 #: templates/virtualtags.html.twig
 msgid "Unallocated"
 msgstr ""
 
-#: src/Allocation.php:249 templates/allocation.html.twig
+#: src/Allocation.php:251 templates/allocation.html.twig
 msgid "Direct costs"
 msgstr ""
 
-#: src/Allocation.php:249 src/Allocation.php:261 templates/allocation.html.twig
+#: src/Allocation.php:251 src/Allocation.php:263 templates/allocation.html.twig
 msgid "Recipient"
 msgstr ""
 
-#: src/Allocation.php:249 templates/allocation.html.twig
+#: src/Allocation.php:251 templates/allocation.html.twig
 msgid "Share of the shared costs"
 msgstr ""
 
-#: src/Allocation.php:250 src/Allocation.php:262 templates/allocation.html.twig
+#: src/Allocation.php:252 src/Allocation.php:264 templates/allocation.html.twig
+#: templates/opencost_costs.html.twig
 msgid "Share (%)"
 msgstr ""
 
-#: src/Allocation.php:250 src/Allocation.php:270 src/Allocation.php:271
+#: src/Allocation.php:252 src/Allocation.php:272 src/Allocation.php:273
 #: src/NotificationTargetCostView.php:159 src/SupportCost.php:551
 #: src/SupportStatement.php:576 src/TimeCredit.php:574
 #: templates/allocation.html.twig templates/costviews.html.twig
-#: templates/overview.html.twig templates/supportcost.html.twig
-#: templates/supporttime.html.twig
+#: templates/opencost_costs.html.twig templates/overview.html.twig
+#: templates/supportcost.html.twig templates/supporttime.html.twig
 msgid "Total"
 msgstr ""
 
-#: src/Allocation.php:261 src/CostViewReport.php:151 src/DashboardCards.php:305
+#: src/Allocation.php:263 src/CostViewReport.php:151 src/DashboardCards.php:308
 #: src/NotificationTargetBusinessMetric.php:89
 #: src/NotificationTargetCostView.php:163 templates/_unitcost_table.html.twig
 #: templates/allocation.html.twig templates/costviews.html.twig
@@ -630,23 +774,23 @@ msgstr ""
 msgid "Cost"
 msgstr ""
 
-#: src/AssetMatcher.php:68
+#: src/AssetMatcher.php:69
 msgid "Instance ID = UUID of the asset"
 msgstr ""
 
-#: src/AssetMatcher.php:69
+#: src/AssetMatcher.php:70
 msgid "UUID of a virtual machine = host of the virtual machine"
 msgstr ""
 
-#: src/AssetMatcher.php:70
+#: src/AssetMatcher.php:71
 msgid "Serial number"
 msgstr ""
 
-#: src/AssetMatcher.php:71
+#: src/AssetMatcher.php:72
 msgid "Name"
 msgstr ""
 
-#: src/AssetMatcher.php:72
+#: src/AssetMatcher.php:73
 msgid "glpi_id tag"
 msgstr ""
 
@@ -706,10 +850,6 @@ msgid "AWS account"
 msgid_plural "AWS accounts"
 msgstr[0] ""
 msgstr[1] ""
-
-#: src/AwsAccount.php:122 src/OvhAccount.php:119
-msgid "Give the account a name."
-msgstr ""
 
 #: src/AwsAccount.php:135
 msgid "The access key ID and the secret access key are required."
@@ -1026,10 +1166,10 @@ msgstr ""
 
 #: src/ChargebackRule.php:79 src/ChargebackRule.php:108 src/CostBudget.php:92
 #: src/CostView.php:135 src/NotificationTargetCostAnomaly.php:75
-#: src/VirtualTag.php:100 templates/costviews.html.twig
-#: templates/import.html.twig templates/recommendations.html.twig
-#: templates/resource_tab.html.twig templates/resources.html.twig
-#: templates/ticket_recommendation.html.twig
+#: src/VirtualTag.php:100 templates/_ai_accounts.html.twig
+#: templates/costviews.html.twig templates/import.html.twig
+#: templates/recommendations.html.twig templates/resource_tab.html.twig
+#: templates/resources.html.twig templates/ticket_recommendation.html.twig
 #: templates/ticket_underused.html.twig
 #: templates/underused_ticket_tab.html.twig
 msgid "Provider"
@@ -1218,21 +1358,21 @@ msgstr ""
 msgid "No copy taken before an update."
 msgstr ""
 
-#: src/CostAnomaly.php:57
+#: src/CostAnomaly.php:58
 msgid "Cost anomaly"
 msgid_plural "Cost anomalies"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/CostAnomaly.php:93
+#: src/CostAnomaly.php:94
 msgid "Sudden cost increase"
 msgstr ""
 
-#: src/CostAnomaly.php:279
+#: src/CostAnomaly.php:282
 msgid "Detects the sudden cost increases in the imported costs"
 msgstr ""
 
-#: src/CostAnomaly.php:291
+#: src/CostAnomaly.php:294
 #, php-format
 msgid "%1$d cost series checked, %2$d new anomalies"
 msgstr ""
@@ -1411,126 +1551,126 @@ msgstr ""
 msgid "Not sent: no email address, or notification turned off"
 msgstr ""
 
-#: src/DashboardCards.php:64 src/Menu.php:70
+#: src/DashboardCards.php:67 src/Menu.php:70
 msgid "FinOps"
 msgstr ""
 
-#: src/DashboardCards.php:67
+#: src/DashboardCards.php:70
 msgid "FinOps: cost of the last imported month"
 msgstr ""
 
-#: src/DashboardCards.php:68
+#: src/DashboardCards.php:71
 msgid "FinOps: change from the previous month (%)"
 msgstr ""
 
-#: src/DashboardCards.php:69
+#: src/DashboardCards.php:72
 msgid "FinOps: main providers of the month"
 msgstr ""
 
-#: src/DashboardCards.php:70
+#: src/DashboardCards.php:73
 msgid "FinOps: main services of the month"
 msgstr ""
 
-#: src/DashboardCards.php:71
+#: src/DashboardCards.php:74
 msgid "FinOps: resources not linked to an asset"
 msgstr ""
 
-#: src/DashboardCards.php:72
+#: src/DashboardCards.php:75
 msgid "FinOps: budgets compared with costs"
 msgstr ""
 
-#: src/DashboardCards.php:73
+#: src/DashboardCards.php:76
 msgid "FinOps: unit costs of the last complete month"
 msgstr ""
 
-#: src/DashboardCards.php:74
+#: src/DashboardCards.php:77
 msgid "FinOps: cost sources in error"
 msgstr ""
 
-#: src/DashboardCards.php:76
+#: src/DashboardCards.php:79
 #, php-format
 msgid "FinOps: cost anomalies of the last %d days"
 msgstr ""
 
-#: src/DashboardCards.php:79
+#: src/DashboardCards.php:82
 msgid "FinOps: projected cost at the end of the month"
 msgstr ""
 
-#: src/DashboardCards.php:82
+#: src/DashboardCards.php:85
 msgid "FinOps: costs of the last months and forecast"
 msgstr ""
 
-#: src/DashboardCards.php:86
+#: src/DashboardCards.php:89
 msgid "FinOps: identified and achieved savings (provider recommendations)"
 msgstr ""
 
-#: src/DashboardCards.php:136 src/DashboardCards.php:256
+#: src/DashboardCards.php:139 src/DashboardCards.php:259
 #: templates/overview.html.twig
 msgid "No cost imported yet"
 msgstr ""
 
-#: src/DashboardCards.php:141 src/DashboardCards.php:262
+#: src/DashboardCards.php:144 src/DashboardCards.php:265
 #, php-format
 msgid "Cost of %1$s (%2$s)"
 msgstr ""
 
-#: src/DashboardCards.php:160
+#: src/DashboardCards.php:163
 msgid "No previous month to compare with"
 msgstr ""
 
-#: src/DashboardCards.php:166
+#: src/DashboardCards.php:169
 #, php-format
 msgid "Change from %1$s to %2$s, in %% (%3$s)"
 msgstr ""
 
-#: src/DashboardCards.php:215 templates/overview.html.twig
+#: src/DashboardCards.php:218 templates/overview.html.twig
 #: templates/resource_tab.html.twig
 msgid "Resources not linked to an asset"
 msgstr ""
 
-#: src/DashboardCards.php:236
+#: src/DashboardCards.php:239
 #, php-format
 msgid "Sudden cost increases in the last %d days"
 msgstr ""
 
-#: src/DashboardCards.php:271
+#: src/DashboardCards.php:274
 #, php-format
 msgid "Projected end of %1$s (%2$s), range %3$s to %4$s"
 msgstr ""
 
-#: src/DashboardCards.php:306 templates/forecast.html.twig
+#: src/DashboardCards.php:309 templates/forecast.html.twig
 msgid "Forecast"
 msgstr ""
 
-#: src/DashboardCards.php:341
+#: src/DashboardCards.php:344
 #, php-format
 msgid "%1$s: %2$s per %3$s, %4$s (%5$s / %6$s)"
 msgstr ""
 
-#: src/DashboardCards.php:354
+#: src/DashboardCards.php:357
 #, php-format
 msgid "%1$s (%2$d not computable)"
 msgstr ""
 
-#: src/DashboardCards.php:389
+#: src/DashboardCards.php:392
 msgid "Threshold reached or projection above budget"
 msgstr ""
 
-#: src/DashboardCards.php:427
+#: src/DashboardCards.php:430
 #, php-format
 msgid "Identified per month (%s)"
 msgstr ""
 
-#: src/DashboardCards.php:432
+#: src/DashboardCards.php:435
 #, php-format
 msgid "Achieved per month (%s)"
 msgstr ""
 
-#: src/DashboardCards.php:470
+#: src/DashboardCards.php:477
 msgid "Cost sources whose last reading failed"
 msgstr ""
 
-#: src/DashboardCards.php:509 templates/forecast.html.twig
+#: src/DashboardCards.php:516 templates/forecast.html.twig
 msgid "Not specified"
 msgstr ""
 
@@ -1592,56 +1732,56 @@ msgid ""
 "Disabled accounts not counted: this tenant has too many of them for one read."
 msgstr ""
 
-#: src/Import/CostImporter.php:250
+#: src/Import/CostImporter.php:284
 msgid "The file is larger than the size allowed in the settings."
 msgstr ""
 
-#: src/Import/CostImporter.php:253
+#: src/Import/CostImporter.php:287
 msgid "The file is empty."
 msgstr ""
 
-#: src/Import/CostImporter.php:254
+#: src/Import/CostImporter.php:288
 msgid "The file is not a text file."
 msgstr ""
 
-#: src/Import/CostImporter.php:255
+#: src/Import/CostImporter.php:289
 msgid "The file contains program code and was refused."
 msgstr ""
 
-#: src/Import/CostImporter.php:257
+#: src/Import/CostImporter.php:291
 #, php-format
 msgid "Required columns missing: %s."
 msgstr ""
 
-#: src/Import/CostImporter.php:260
+#: src/Import/CostImporter.php:294
 msgid "The file has too many columns."
 msgstr ""
 
-#: src/Import/CostImporter.php:261
+#: src/Import/CostImporter.php:295
 msgid "The file has too many lines."
 msgstr ""
 
-#: src/Import/CostImporter.php:262
+#: src/Import/CostImporter.php:296
 msgid "Invalid date (expected YYYY-MM-DD or DD/MM/YYYY)."
 msgstr ""
 
-#: src/Import/CostImporter.php:263
+#: src/Import/CostImporter.php:297
 msgid "Missing or invalid provider."
 msgstr ""
 
-#: src/Import/CostImporter.php:264
+#: src/Import/CostImporter.php:298
 msgid "Invalid cost (expected a number)."
 msgstr ""
 
-#: src/Import/CostImporter.php:265
+#: src/Import/CostImporter.php:299
 msgid "Invalid currency (expected a three-letter code)."
 msgstr ""
 
-#: src/Import/CostImporter.php:266
+#: src/Import/CostImporter.php:300
 msgid "Too many cells on the line."
 msgstr ""
 
-#: src/Import/CostImporter.php:268
+#: src/Import/CostImporter.php:302
 msgid ""
 "Ambiguous date: the file does not show whether the day or the month comes "
 "first."
@@ -1899,6 +2039,146 @@ msgstr ""
 msgid "Remaining"
 msgstr ""
 
+#: src/OpenCost/OpenCostException.php:52
+msgid "OpenCost cannot be reached (address, network, proxy or firewall)."
+msgstr ""
+
+#: src/OpenCost/OpenCostException.php:54
+msgid ""
+"The certificate of OpenCost is not trusted: install its authority on the "
+"GLPI server, or allow self-signed certificates for this cluster."
+msgstr ""
+
+#: src/OpenCost/OpenCostException.php:58
+msgid "OpenCost refused the access: check the token."
+msgstr ""
+
+#: src/OpenCost/OpenCostException.php:60
+msgid ""
+"This address does not answer like OpenCost (/allocation not found). Give the "
+"address of the API, not the one of the web interface."
+msgstr ""
+
+#: src/OpenCost/OpenCostException.php:64
+msgid "Too many calls to OpenCost: try again in a few minutes."
+msgstr ""
+
+#: src/OpenCost/OpenCostException.php:66
+msgid ""
+"OpenCost could not compute the costs: check its connection to Prometheus, "
+"then try again."
+msgstr ""
+
+#: src/OpenCost/OpenCostException.php:69
+msgid "Too many workloads to read at once."
+msgstr ""
+
+#: src/OpenCost/OpenCostException.php:70
+msgid "The address of this cluster is incomplete."
+msgstr ""
+
+#: src/OpenCost/OpenCostException.php:71
+msgid "Another read of this cluster is running: try again later."
+msgstr ""
+
+#: src/OpenCost/OpenCostException.php:73
+msgid "OpenCost sent an unexpected answer."
+msgstr ""
+
+#: src/OpenCostCluster.php:80
+msgid "Kubernetes cluster (OpenCost)"
+msgid_plural "Kubernetes clusters (OpenCost)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/OpenCostCluster.php:102
+msgid "Its nodes are already in the imported costs: only split them"
+msgstr ""
+
+#: src/OpenCostCluster.php:105
+msgid "It is billed nowhere else: add its costs to the totals"
+msgstr ""
+
+#: src/OpenCostCluster.php:108
+msgid "Shown separately"
+msgstr ""
+
+#: src/OpenCostCluster.php:110
+msgid "Shared between the namespaces, in proportion to their cost"
+msgstr ""
+
+#: src/OpenCostCluster.php:115
+msgid "Not chosen yet"
+msgstr ""
+
+#: src/OpenCostCluster.php:195
+msgid ""
+"The entity cannot change once costs have been read: add another cluster "
+"instead."
+msgstr ""
+
+#: src/OpenCostCluster.php:203
+msgid "Give the cluster a name."
+msgstr ""
+
+#: src/OpenCostCluster.php:214
+msgid ""
+"The address of OpenCost is https:// followed by its name or IP address, and "
+"an optional port, without path."
+msgstr ""
+
+#: src/OpenCostCluster.php:233
+msgid "Give the currency of OpenCost as a three-letter code (EUR, USD...)."
+msgstr ""
+
+#: src/OpenCostCluster.php:240
+msgid "The token is too long or contains spaces."
+msgstr ""
+
+#: src/OpenCostCluster.php:248
+msgid ""
+"Not saved: the server address or the certificate check changed. Enter the "
+"token again, or delete it: a saved token is only used with the server it was "
+"entered for."
+msgstr ""
+
+#: src/OpenCostCluster.php:286
+msgid "Write the provider, account, service or tag that pays for the nodes."
+msgstr ""
+
+#: src/OpenCostCluster.php:289
+msgid "Write the tag as key=value."
+msgstr ""
+
+#: src/OpenCostCluster.php:629
+msgid "Reads the Kubernetes costs of the OpenCost clusters marked for it"
+msgstr ""
+
+#: src/OpenCostCluster.php:667
+#, php-format
+msgid "OpenCost read failed, the days already read are kept: %s"
+msgstr ""
+
+#: src/OpenCostCluster.php:669
+#, php-format
+msgid "OpenCost read: %1$d days with costs, %2$d new cost lines."
+msgstr ""
+
+#: src/OpenCostCluster.php:675
+#, php-format
+msgid "%d unreadable cost left out."
+msgid_plural "%d unreadable costs left out."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/OpenCostMath.php:217 templates/_opencost_clusters.html.twig
+msgid "Idle capacity"
+msgstr ""
+
+#: src/OpenCostMath.php:218
+msgid "Volumes and load balancers without a pod"
+msgstr ""
+
 #: src/Ovh/OvhException.php:50
 msgid "OVHcloud cannot be reached (network, proxy or firewall)."
 msgstr ""
@@ -1919,10 +2199,6 @@ msgstr ""
 
 #: src/Ovh/OvhException.php:60
 msgid "OVHcloud is unavailable: try again later."
-msgstr ""
-
-#: src/Ovh/OvhException.php:61
-msgid "Too much data to read at once: reduce the number of months."
 msgstr ""
 
 #: src/Ovh/OvhException.php:62
@@ -2208,6 +2484,69 @@ msgid ""
 "it was entered for."
 msgstr ""
 
+#: src/Scaleway/ScalewayException.php:62
+msgid "Scaleway cannot be reached (network, proxy or firewall)."
+msgstr ""
+
+#: src/Scaleway/ScalewayException.php:64
+msgid ""
+"Scaleway does not recognise the secret key: it is wrong, expired or deleted."
+msgstr ""
+
+#: src/Scaleway/ScalewayException.php:68
+msgid ""
+"This key may not read the billing: give it the BillingReadOnly permission "
+"set."
+msgstr ""
+
+#: src/Scaleway/ScalewayException.php:71
+msgid "Scaleway refused the request: check the Organization ID."
+msgstr ""
+
+#: src/Scaleway/ScalewayException.php:72
+msgid "Scaleway limits the number of calls: try again in a few minutes."
+msgstr ""
+
+#: src/Scaleway/ScalewayException.php:73
+msgid "Scaleway is unavailable: try again later."
+msgstr ""
+
+#: src/Scaleway/ScalewayException.php:77
+msgid "Scaleway sent an unexpected answer."
+msgstr ""
+
+#: src/ScalewayAccount.php:52
+msgid "Scaleway account"
+msgid_plural "Scaleway accounts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ScalewayAccount.php:85
+msgid ""
+"The Organization ID has 36 characters: digits, letters a to f and hyphens."
+msgstr ""
+
+#: src/ScalewayAccount.php:93
+msgid ""
+"This is not a Scaleway secret key: enter the secret key, not the access key "
+"that starts with SCW."
+msgstr ""
+
+#: src/ScalewayAccount.php:99
+msgid "The secret key is required."
+msgstr ""
+
+#: src/ScalewayAccount.php:102
+msgid ""
+"Not saved: the organization changed. Enter the secret key of the new one."
+msgstr ""
+
+#: src/ScalewayAccount.php:165
+#, php-format
+msgid ""
+"Scaleway read: %1$d new lines, %2$d already known, %3$d amounts corrected."
+msgstr ""
+
 #: src/SetupWizard.php:92
 msgid "Setup > Plugins > FinOps"
 msgstr ""
@@ -2300,6 +2639,16 @@ msgstr ""
 msgid "Administration > Profiles > (profile) > FinOps"
 msgstr ""
 
+#: src/Source/AiProviderSource.php:36
+msgid "Generative AI (OpenAI, Anthropic)"
+msgstr ""
+
+#: src/Source/AiProviderSource.php:42
+msgid ""
+"Daily costs per project, model and API key, read on request from the cost "
+"API of the provider. Prompts and answers are never read."
+msgstr ""
+
 #: src/Source/AwsCostExplorerSource.php:39
 msgid "AWS Cost Explorer"
 msgstr ""
@@ -2372,6 +2721,17 @@ msgid ""
 "line is created: the totals never change."
 msgstr ""
 
+#: src/Source/OpenCostSource.php:38
+msgid "OpenCost (Kubernetes)"
+msgstr ""
+
+#: src/Source/OpenCostSource.php:44
+msgid ""
+"Costs of a Kubernetes cluster per namespace and workload: they split the "
+"cost of the nodes already imported, or are added if the cluster is billed "
+"nowhere else."
+msgstr ""
+
 #: src/Source/OvhCloudSource.php:36
 msgid "OVHcloud"
 msgstr ""
@@ -2390,6 +2750,12 @@ msgstr ""
 msgid ""
 "Virtual machines, nodes and allocations read on request from the Sangfor "
 "Cloud Platform OpenAPI, with a monthly cost from your own price grid."
+msgstr ""
+
+#: src/Source/ScalewaySource.php:42
+msgid ""
+"Monthly consumption per project and product category, read on request from "
+"the Billing API."
 msgstr ""
 
 #: src/SupportCost.php:61 templates/supportcost.html.twig
@@ -3023,6 +3389,165 @@ msgid ""
 "in CSV."
 msgstr ""
 
+#: templates/_ai_accounts.html.twig
+msgid "Add a generative AI account"
+msgstr ""
+
+#: templates/_ai_accounts.html.twig
+msgid "Administration key"
+msgstr ""
+
+#: templates/_ai_accounts.html.twig
+msgid ""
+"An administration key of the organization, created by an owner in the "
+"console of the provider: Admin keys at OpenAI, Admin API keys at Anthropic. "
+"An ordinary API key does not give access to the costs. The plugin only calls "
+"the cost API: it changes nothing and never reads prompts or answers. The key "
+"is encrypted by GLPI and never shown again."
+msgstr ""
+
+#: templates/_ai_accounts.html.twig
+msgid ""
+"Anthropic: amounts are in US dollars, after discounts and before credits, "
+"from 1 January 2026; an Enterprise organization gets neither the workspace "
+"nor the API key."
+msgstr ""
+
+#: templates/_ai_accounts.html.twig
+msgid "Delete this generative AI account? The costs already read are kept."
+msgstr ""
+
+#: templates/_ai_accounts.html.twig
+msgid "For another provider, import its costs in the FOCUS or CSV format."
+msgstr ""
+
+#: templates/_ai_accounts.html.twig
+msgid "Generative AI accounts"
+msgstr ""
+
+#: templates/_ai_accounts.html.twig templates/_aws_accounts.html.twig
+#: templates/_azure_subscriptions.html.twig templates/_m365_tenants.html.twig
+#: templates/_ovh_accounts.html.twig templates/_sangfor_accounts.html.twig
+#: templates/_scaleway_accounts.html.twig
+msgid "Incomplete"
+msgstr ""
+
+#: templates/_ai_accounts.html.twig templates/_ai_read.html.twig
+#: templates/_aws_accounts.html.twig templates/_aws_read.html.twig
+#: templates/_azure_read.html.twig templates/_azure_subscriptions.html.twig
+#: templates/_opencost_clusters.html.twig templates/_opencost_read.html.twig
+#: templates/_ovh_accounts.html.twig templates/_ovh_read.html.twig
+#: templates/_sangfor_accounts.html.twig templates/_sangfor_read.html.twig
+#: templates/_scaleway_accounts.html.twig templates/_scaleway_read.html.twig
+#: templates/recommendations.html.twig
+msgid "Last read"
+msgstr ""
+
+#: templates/_ai_accounts.html.twig templates/_ai_read.html.twig
+#: templates/_aws_accounts.html.twig templates/_aws_read.html.twig
+#: templates/_azure_read.html.twig templates/_azure_subscriptions.html.twig
+#: templates/_ovh_accounts.html.twig templates/_ovh_read.html.twig
+#: templates/_scaleway_accounts.html.twig templates/_scaleway_read.html.twig
+msgid "Months read"
+msgstr ""
+
+#: templates/_ai_accounts.html.twig
+msgid ""
+"Names: projects, workspaces and API keys arrive as identifiers, the same as "
+"in the console of the provider."
+msgstr ""
+
+#: templates/_ai_accounts.html.twig templates/_scaleway_accounts.html.twig
+msgid "Nothing is read until someone clicks Read now on the import page."
+msgstr ""
+
+#: templates/_ai_accounts.html.twig templates/_aws_accounts.html.twig
+#: templates/_azure_subscriptions.html.twig templates/_m365_tenants.html.twig
+#: templates/_ovh_accounts.html.twig templates/_sangfor_accounts.html.twig
+#: templates/_scaleway_accounts.html.twig
+msgid "Saved, encrypted"
+msgstr ""
+
+#: templates/_ai_accounts.html.twig templates/_aws_accounts.html.twig
+#: templates/_entra_principal.html.twig templates/_opencost_clusters.html.twig
+#: templates/_ovh_accounts.html.twig templates/_sangfor_accounts.html.twig
+#: templates/_scaleway_accounts.html.twig
+msgid "Saved, unchanged if left empty"
+msgstr ""
+
+#: templates/_ai_accounts.html.twig templates/_scaleway_accounts.html.twig
+msgid ""
+"Shown in the import journal, for example the organization or the department."
+msgstr ""
+
+#: templates/_ai_accounts.html.twig
+msgid ""
+"The API key of some costs (console use, sign-in without a key): these costs "
+"stay attached to their project."
+msgstr ""
+
+#: templates/_ai_accounts.html.twig templates/_aws_accounts.html.twig
+#: templates/_azure_subscriptions.html.twig templates/_ovh_accounts.html.twig
+#: templates/_scaleway_accounts.html.twig
+msgid "The cost lines read belong to this entity."
+msgstr ""
+
+#: templates/_ai_accounts.html.twig templates/_ovh_accounts.html.twig
+#: templates/_scaleway_accounts.html.twig
+msgid ""
+"The current month and the previous ones. Lines already read are never "
+"duplicated."
+msgstr ""
+
+#: templates/_ai_accounts.html.twig
+msgid "What the providers do not give"
+msgstr ""
+
+#: templates/_ai_accounts.html.twig templates/_scaleway_accounts.html.twig
+msgid "Which key?"
+msgstr ""
+
+#: templates/_ai_read.html.twig templates/_aws_read.html.twig
+#: templates/_azure_read.html.twig templates/_opencost_read.html.twig
+#: templates/_ovh_read.html.twig templates/_sangfor_read.html.twig
+#: templates/_scaleway_read.html.twig
+msgid "Add one in the settings (Cost sources tab)"
+msgstr ""
+
+#: templates/_ai_read.html.twig templates/_aws_read.html.twig
+#: templates/_azure_read.html.twig templates/_opencost_read.html.twig
+#: templates/_ovh_read.html.twig templates/_sangfor_read.html.twig
+#: templates/_scaleway_read.html.twig
+msgid "An administrator adds them in the settings of the plugin."
+msgstr ""
+
+#: templates/_ai_read.html.twig
+msgid "Manage the generative AI accounts"
+msgstr ""
+
+#: templates/_ai_read.html.twig
+msgid "No generative AI account yet."
+msgstr ""
+
+#: templates/_ai_read.html.twig
+msgid "Read from a generative AI provider"
+msgstr ""
+
+#: templates/_ai_read.html.twig templates/_aws_read.html.twig
+#: templates/_azure_read.html.twig templates/_opencost_read.html.twig
+#: templates/_ovh_read.html.twig templates/_sangfor_read.html.twig
+#: templates/_scaleway_read.html.twig templates/opencost_costs.html.twig
+#: templates/sangfor_inventory.html.twig
+msgid "Read now"
+msgstr ""
+
+#: templates/_ai_read.html.twig
+msgid ""
+"Reads the daily costs of finished days (UTC) per project, model and API key. "
+"An amount revised by the provider is corrected, except in a closed month. A "
+"failed read writes nothing."
+msgstr ""
+
 #: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
 #, php-format
 msgid "%d month"
@@ -3082,28 +3607,8 @@ msgid ""
 "never shown again."
 msgstr ""
 
-#: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
-#: templates/_m365_tenants.html.twig templates/_ovh_accounts.html.twig
-#: templates/_sangfor_accounts.html.twig
-msgid "Incomplete"
-msgstr ""
-
 #: templates/_aws_accounts.html.twig templates/_ovh_accounts.html.twig
 msgid "Keys"
-msgstr ""
-
-#: templates/_aws_accounts.html.twig templates/_aws_read.html.twig
-#: templates/_azure_read.html.twig templates/_azure_subscriptions.html.twig
-#: templates/_ovh_accounts.html.twig templates/_ovh_read.html.twig
-#: templates/_sangfor_accounts.html.twig templates/_sangfor_read.html.twig
-#: templates/recommendations.html.twig
-msgid "Last read"
-msgstr ""
-
-#: templates/_aws_accounts.html.twig templates/_aws_read.html.twig
-#: templates/_azure_read.html.twig templates/_azure_subscriptions.html.twig
-#: templates/_ovh_accounts.html.twig templates/_ovh_read.html.twig
-msgid "Months read"
 msgstr ""
 
 #: templates/_aws_accounts.html.twig
@@ -3138,18 +3643,7 @@ msgid ""
 msgstr ""
 
 #: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
-#: templates/_m365_tenants.html.twig templates/_ovh_accounts.html.twig
-#: templates/_sangfor_accounts.html.twig
-msgid "Saved, encrypted"
-msgstr ""
-
-#: templates/_aws_accounts.html.twig templates/_entra_principal.html.twig
-#: templates/_ovh_accounts.html.twig templates/_sangfor_accounts.html.twig
-msgid "Saved, unchanged if left empty"
-msgstr ""
-
-#: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
-#: templates/_m365_tenants.html.twig
+#: templates/_m365_tenants.html.twig templates/_opencost_clusters.html.twig
 msgid "Scheduled read"
 msgstr ""
 
@@ -3164,13 +3658,8 @@ msgid ""
 msgstr ""
 
 #: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
-#: templates/_m365_tenants.html.twig
+#: templates/_m365_tenants.html.twig templates/_scaleway_accounts.html.twig
 msgid "Test the connection"
-msgstr ""
-
-#: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
-#: templates/_ovh_accounts.html.twig
-msgid "The cost lines read belong to this entity."
 msgstr ""
 
 #: templates/_aws_accounts.html.twig
@@ -3215,16 +3704,6 @@ msgid ""
 "now\" asks only for the days not read yet."
 msgstr ""
 
-#: templates/_aws_read.html.twig templates/_azure_read.html.twig
-#: templates/_ovh_read.html.twig templates/_sangfor_read.html.twig
-msgid "Add one in the settings (Cost sources tab)"
-msgstr ""
-
-#: templates/_aws_read.html.twig templates/_azure_read.html.twig
-#: templates/_ovh_read.html.twig templates/_sangfor_read.html.twig
-msgid "An administrator adds them in the settings of the plugin."
-msgstr ""
-
 #: templates/_aws_read.html.twig
 #, php-format
 msgid "Final days before %s"
@@ -3244,12 +3723,6 @@ msgstr ""
 
 #: templates/_aws_read.html.twig
 msgid "Read from AWS Cost Explorer"
-msgstr ""
-
-#: templates/_aws_read.html.twig templates/_azure_read.html.twig
-#: templates/_ovh_read.html.twig templates/_sangfor_read.html.twig
-#: templates/sangfor_inventory.html.twig
-msgid "Read now"
 msgstr ""
 
 #: templates/_aws_read.html.twig templates/_azure_read.html.twig
@@ -3585,6 +4058,168 @@ msgstr ""
 msgid "Who sees these licenses: the users of this entity."
 msgstr ""
 
+#: templates/_opencost_clusters.html.twig templates/_sangfor_accounts.html.twig
+msgid "Accept a self-signed certificate"
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid "Add a Kubernetes cluster"
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid "Address of the OpenCost API"
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid "Costs that pay for the nodes"
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid "Currency of OpenCost"
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid ""
+"Current month included. OpenCost only knows the days that Prometheus still "
+"keeps (15 by default)."
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid "Delete the saved token"
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid ""
+"Delete this cluster and its split? The cost lines already created are kept."
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig templates/_opencost_read.html.twig
+msgid "Effect on the totals"
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid ""
+"Exactly as written in the cost lines, or key=value for a tag (for example "
+"cluster=production)."
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid ""
+"First choice only. The imported costs of the same entity to split between "
+"the namespaces. Without it, only the estimate of OpenCost is shown."
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid "How is this cluster billed?"
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid "Kubernetes clusters (OpenCost)"
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid "Months to read the first time"
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid "Never count the same cost twice"
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid ""
+"Nodes come from AWS, Azure, OVHcloud, Sangfor or a cost file: keep the first "
+"choice, no total changes. With the second one, the costs are added once each "
+"month is over. You can change your mind: the months that are not closed are "
+"computed again."
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid ""
+"Off by default: the identity of the server is then no longer checked. "
+"Installing the authority of the certificate on the GLPI server is safer."
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid ""
+"Only if your reverse proxy asks for a \"Bearer\" token. It is encrypted by "
+"GLPI and never shown again."
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid ""
+"OpenCost does not send it: give the one of its price settings (often USD)."
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid ""
+"OpenCost, a free tool installed in the cluster, computes what each namespace "
+"and workload costs. The plugin only reads it, once per finished day."
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid "Reading"
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid ""
+"Recommended, so that no day is lost. Also enable the automatic action "
+"opencostallocation in Setup > Automatic actions."
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig templates/_sangfor_accounts.html.twig
+msgid "Self-signed certificate accepted"
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid ""
+"The entity that already receives the cost of the nodes. It cannot change "
+"after the first read."
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid ""
+"The only address called by the plugin. OpenCost has no HTTPS of its own: "
+"publish its API (port 9003) behind an ingress or a reverse proxy."
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid "Token (optional)"
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig templates/virtualtags.html.twig
+msgid "Value"
+msgstr ""
+
+#: templates/_opencost_clusters.html.twig
+msgid "What the cluster costs without being used by any workload."
+msgstr ""
+
+#: templates/_opencost_mode.html.twig
+msgid "Added to the totals"
+msgstr ""
+
+#: templates/_opencost_mode.html.twig
+msgid "Estimate only"
+msgstr ""
+
+#: templates/_opencost_mode.html.twig
+msgid "Splits costs already imported"
+msgstr ""
+
+#: templates/_opencost_read.html.twig
+msgid "No Kubernetes cluster yet."
+msgstr ""
+
+#: templates/_opencost_read.html.twig
+msgid "Read from OpenCost (Kubernetes)"
+msgstr ""
+
+#: templates/_opencost_read.html.twig
+msgid ""
+"Reads the finished days not read yet, per namespace and workload. A failed "
+"read keeps the days already read, and the next one continues from there."
+msgstr ""
+
 #: templates/_ovh_accounts.html.twig
 msgid "API region"
 msgstr ""
@@ -3637,12 +4272,6 @@ msgstr ""
 msgid ""
 "Region where the OVHcloud account was created: Europe (ovh.com) or Canada "
 "(ovh.ca)."
-msgstr ""
-
-#: templates/_ovh_accounts.html.twig
-msgid ""
-"The current month and the previous ones. Lines already read are never "
-"duplicated."
 msgstr ""
 
 #: templates/_ovh_accounts.html.twig
@@ -3791,10 +4420,6 @@ msgid "the check is turned off in the settings below"
 msgstr ""
 
 #: templates/_sangfor_accounts.html.twig
-msgid "Accept a self-signed certificate"
-msgstr ""
-
-#: templates/_sangfor_accounts.html.twig
 msgid "Add a Sangfor SCP platform"
 msgstr ""
 
@@ -3859,10 +4484,6 @@ msgid ""
 msgstr ""
 
 #: templates/_sangfor_accounts.html.twig
-msgid "Self-signed certificate accepted"
-msgstr ""
-
-#: templates/_sangfor_accounts.html.twig
 msgid "Shown in the import journal, for example the site or the cluster."
 msgstr ""
 
@@ -3914,6 +4535,77 @@ msgstr ""
 
 #: templates/_sangfor_read.html.twig templates/sangfor_inventory.html.twig
 msgid "Virtual machines"
+msgstr ""
+
+#: templates/_scaleway_accounts.html.twig
+msgid ""
+"A detail per day: the Billing API gives one total per month, project and "
+"category. These costs are therefore left out of the anomaly detection."
+msgstr ""
+
+#: templates/_scaleway_accounts.html.twig
+msgid "Add a Scaleway account"
+msgstr ""
+
+#: templates/_scaleway_accounts.html.twig
+msgid "Delete this Scaleway account? The costs already read are kept."
+msgstr ""
+
+#: templates/_scaleway_accounts.html.twig
+msgid ""
+"Discounts per project: only their total is given, so they are not imported. "
+"Taxes are not read either: the invoice may differ from the imported costs."
+msgstr ""
+
+#: templates/_scaleway_accounts.html.twig
+msgid ""
+"Given by the Scaleway console. Changing it requires entering the secret key "
+"again."
+msgstr ""
+
+#: templates/_scaleway_accounts.html.twig
+msgid ""
+"In the Scaleway console, create an IAM application with a policy that only "
+"contains the BillingReadOnly permission set, at Organization level, then an "
+"API key for this application. Enter its secret key here; the access key is "
+"not needed. The plugin only reads the consumption: it changes nothing at "
+"Scaleway. The key is encrypted by GLPI and never shown again."
+msgstr ""
+
+#: templates/_scaleway_accounts.html.twig
+msgid "Organization ID"
+msgstr ""
+
+#: templates/_scaleway_accounts.html.twig
+msgid "Scaleway accounts"
+msgstr ""
+
+#: templates/_scaleway_accounts.html.twig
+msgid "Secret key"
+msgstr ""
+
+#: templates/_scaleway_accounts.html.twig
+msgid "What Scaleway does not give"
+msgstr ""
+
+#: templates/_scaleway_read.html.twig
+msgid "Manage the Scaleway accounts"
+msgstr ""
+
+#: templates/_scaleway_read.html.twig
+msgid "No Scaleway account yet."
+msgstr ""
+
+#: templates/_scaleway_read.html.twig
+msgid "Read from Scaleway"
+msgstr ""
+
+#: templates/_scaleway_read.html.twig
+msgid ""
+"Reads the monthly consumption per project and product category. Scaleway "
+"gives one total per month, without a detail per day. The current month is "
+"corrected at each read; a closed month never changes. A failed read writes "
+"nothing."
 msgstr ""
 
 #: templates/_setup_wizard.html.twig templates/_setup_wizard_summary.html.twig
@@ -4212,6 +4904,12 @@ msgid "Import a cost file"
 msgstr ""
 
 #: templates/allocation.html.twig
+msgid ""
+"Kubernetes: choose \"Tag\" with the key \"namespace\" to see the cost of the "
+"nodes split between the namespaces. Detail per workload:"
+msgstr ""
+
+#: templates/allocation.html.twig
 msgid "Manual key"
 msgstr ""
 
@@ -4271,9 +4969,10 @@ msgstr ""
 msgid "Shared costs value"
 msgstr ""
 
-#: templates/allocation.html.twig templates/optimization.html.twig
-#: templates/recommendations.html.twig templates/supportcost.html.twig
-#: templates/supporttime.html.twig templates/timecredits.html.twig
+#: templates/allocation.html.twig templates/opencost_costs.html.twig
+#: templates/optimization.html.twig templates/recommendations.html.twig
+#: templates/supportcost.html.twig templates/supporttime.html.twig
+#: templates/timecredits.html.twig
 msgid "Show"
 msgstr ""
 
@@ -5315,7 +6014,7 @@ msgstr ""
 msgid "CSV or text file, %s MB at most."
 msgstr ""
 
-#: templates/import.html.twig
+#: templates/import.html.twig templates/opencost_costs.html.twig
 msgid "Closed month"
 msgstr ""
 
@@ -5673,6 +6372,143 @@ msgstr ""
 #: templates/m365_licenses.html.twig
 #, php-format
 msgid "including %d more than bought"
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+#, php-format
+msgid "%1$s of %2$s days read"
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+#, php-format
+msgid "%d workload"
+msgid_plural "%d workloads"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/opencost_costs.html.twig
+msgid "Application in GLPI"
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+msgid ""
+"Check the split of the month, then link each namespace to its application. "
+"Nothing is linked without your click."
+msgstr ""
+
+#: templates/opencost_costs.html.twig templates/sangfor_inventory.html.twig
+msgid "Choose an asset"
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+msgid "Cost according to OpenCost"
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+#, php-format
+msgid "Cost according to OpenCost: %s"
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+#, php-format
+msgid "Idle capacity: %1$s (%2$s %%)"
+msgstr ""
+
+#: templates/opencost_costs.html.twig templates/resources.html.twig
+#: templates/sangfor_inventory.html.twig
+msgid "Link"
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+#, php-format
+msgid "Link all the proposals (%d)"
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+msgid "Namespace"
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+msgid "Namespaces and workloads"
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+msgid "No cost read yet."
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+#, php-format
+msgid ""
+"No imported cost matches \"%1$s: %2$s\" for this month: there is nothing to "
+"split yet."
+msgstr ""
+
+#: templates/opencost_costs.html.twig templates/resources.html.twig
+msgid "None"
+msgstr ""
+
+#: templates/opencost_costs.html.twig templates/resources.html.twig
+#: templates/sangfor_inventory.html.twig
+msgid "Not linked"
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+msgid "OpenCost gave no cost for this month."
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+msgid "Paid but used by no workload."
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+msgid "Pods without a controller"
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+msgid "See the split in the allocation"
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+msgid ""
+"See which namespace and workload uses the money of a Kubernetes cluster, and "
+"what is paid without being used."
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+msgid "Settings"
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+msgid "Share of the billed cost"
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+#, php-format
+msgid ""
+"The costs already imported for \"%1$s: %2$s\" are split according to "
+"OpenCost. No total changes."
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+msgid ""
+"These figures are an estimate, added to no total. To split the real cost, an "
+"administrator chooses the costs that pay for the nodes in the settings."
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+msgid ""
+"This cluster is billed nowhere else: the costs of this month are added to "
+"the totals of FinOps."
+msgstr ""
+
+#: templates/opencost_costs.html.twig
+msgid ""
+"This cluster is billed nowhere else: the costs of this month will be added "
+"to the totals once the month is over."
+msgstr ""
+
+#: templates/opencost_costs.html.twig templates/sangfor_inventory.html.twig
+msgid "same name"
 msgstr ""
 
 #: templates/optimization.html.twig
@@ -6047,6 +6883,16 @@ msgstr ""
 msgid "No billed resource is linked to this asset"
 msgstr ""
 
+#: templates/resource_tab.html.twig
+msgid "Share of the Kubernetes cluster by month"
+msgstr ""
+
+#: templates/resource_tab.html.twig
+msgid ""
+"These amounts are already counted with the nodes of the cluster: do not add "
+"them to the costs above."
+msgstr ""
+
 #: templates/resource_tab.html.twig templates/resources.html.twig
 msgid "Total cost"
 msgstr ""
@@ -6122,10 +6968,6 @@ msgstr ""
 msgid "Last seen"
 msgstr ""
 
-#: templates/resources.html.twig templates/sangfor_inventory.html.twig
-msgid "Link"
-msgstr ""
-
 #: templates/resources.html.twig
 #, php-format
 msgid "Link %1$s to %2$s"
@@ -6166,14 +7008,6 @@ msgstr ""
 
 #: templates/resources.html.twig
 msgid "No resource yet: the rate appears after the first import."
-msgstr ""
-
-#: templates/resources.html.twig
-msgid "None"
-msgstr ""
-
-#: templates/resources.html.twig templates/sangfor_inventory.html.twig
-msgid "Not linked"
 msgstr ""
 
 #: templates/resources.html.twig
@@ -6302,10 +7136,6 @@ msgid ""
 msgstr ""
 
 #: templates/sangfor_inventory.html.twig
-msgid "Choose an asset"
-msgstr ""
-
-#: templates/sangfor_inventory.html.twig
 msgid "Cores"
 msgstr ""
 
@@ -6370,10 +7200,6 @@ msgstr ""
 
 #: templates/sangfor_inventory.html.twig
 msgid "same UUID"
-msgstr ""
-
-#: templates/sangfor_inventory.html.twig
-msgid "same name"
 msgstr ""
 
 #: templates/sangfor_inventory.html.twig
@@ -7172,10 +7998,6 @@ msgid "Total, equal to the imported costs"
 msgstr ""
 
 #: templates/virtualtags.html.twig
-msgid "Value"
-msgstr ""
-
-#: templates/virtualtags.html.twig
 msgid "Values to compare"
 msgstr ""
 
@@ -7198,645 +8020,3 @@ msgstr ""
 #: templates/virtualtags.html.twig
 msgid "then assign"
 msgstr ""
-
-
-#: front/opencost.php:40
-msgid "Kubernetes cluster saved."
-msgstr ""
-
-#: front/opencost.php:70
-msgid ""
-"This cluster has costs in a closed month: reopen the month before deleting "
-"it."
-msgstr ""
-
-#: front/opencost.php:76
-msgid "Kubernetes cluster deleted; the cost lines already created are kept."
-msgstr ""
-
-#: front/opencost.php:93
-#, php-format
-msgid "%d namespace linked."
-msgid_plural "%d namespaces linked."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/OpenCost/OpenCostException.php:52
-msgid "OpenCost cannot be reached (address, network, proxy or firewall)."
-msgstr ""
-
-#: src/OpenCost/OpenCostException.php:54
-msgid ""
-"The certificate of OpenCost is not trusted: install its authority on the "
-"GLPI server, or allow self-signed certificates for this cluster."
-msgstr ""
-
-#: src/OpenCost/OpenCostException.php:58
-msgid "OpenCost refused the access: check the token."
-msgstr ""
-
-#: src/OpenCost/OpenCostException.php:60
-msgid ""
-"This address does not answer like OpenCost (/allocation not found). Give the "
-"address of the API, not the one of the web interface."
-msgstr ""
-
-#: src/OpenCost/OpenCostException.php:64
-msgid "Too many calls to OpenCost: try again in a few minutes."
-msgstr ""
-
-#: src/OpenCost/OpenCostException.php:66
-msgid ""
-"OpenCost could not compute the costs: check its connection to Prometheus, "
-"then try again."
-msgstr ""
-
-#: src/OpenCost/OpenCostException.php:69
-msgid "Too many workloads to read at once."
-msgstr ""
-
-#: src/OpenCost/OpenCostException.php:70
-msgid "The address of this cluster is incomplete."
-msgstr ""
-
-#: src/OpenCost/OpenCostException.php:71
-msgid "Another read of this cluster is running: try again later."
-msgstr ""
-
-#: src/OpenCost/OpenCostException.php:73
-msgid "OpenCost sent an unexpected answer."
-msgstr ""
-
-#: src/OpenCostCluster.php:80
-msgid "Kubernetes cluster (OpenCost)"
-msgid_plural "Kubernetes clusters (OpenCost)"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/OpenCostCluster.php:102
-msgid "Its nodes are already in the imported costs: only split them"
-msgstr ""
-
-#: src/OpenCostCluster.php:105
-msgid "It is billed nowhere else: add its costs to the totals"
-msgstr ""
-
-#: src/OpenCostCluster.php:108
-msgid "Shown separately"
-msgstr ""
-
-#: src/OpenCostCluster.php:110
-msgid "Shared between the namespaces, in proportion to their cost"
-msgstr ""
-
-#: src/OpenCostCluster.php:115
-msgid "Not chosen yet"
-msgstr ""
-
-#: src/OpenCostCluster.php:195
-msgid ""
-"The entity cannot change once costs have been read: add another cluster "
-"instead."
-msgstr ""
-
-#: src/OpenCostCluster.php:203
-msgid "Give the cluster a name."
-msgstr ""
-
-#: src/OpenCostCluster.php:214
-msgid ""
-"The address of OpenCost is https:// followed by its name or IP address, and "
-"an optional port, without path."
-msgstr ""
-
-#: src/OpenCostCluster.php:233
-msgid "Give the currency of OpenCost as a three-letter code (EUR, USD...)."
-msgstr ""
-
-#: src/OpenCostCluster.php:240
-msgid "The token is too long or contains spaces."
-msgstr ""
-
-#: src/OpenCostCluster.php:248
-msgid ""
-"Not saved: the server address or the certificate check changed. Enter the "
-"token again, or delete it: a saved token is only used with the server it was "
-"entered for."
-msgstr ""
-
-#: src/OpenCostCluster.php:286
-msgid "Write the provider, account, service or tag that pays for the nodes."
-msgstr ""
-
-#: src/OpenCostCluster.php:289
-msgid "Write the tag as key=value."
-msgstr ""
-
-#: src/OpenCostCluster.php:629
-msgid "Reads the Kubernetes costs of the OpenCost clusters marked for it"
-msgstr ""
-
-#: src/OpenCostCluster.php:667
-#, php-format
-msgid "OpenCost read failed, the days already read are kept: %s"
-msgstr ""
-
-#: src/OpenCostCluster.php:669
-#, php-format
-msgid "OpenCost read: %1$d days with costs, %2$d new cost lines."
-msgstr ""
-
-#: src/OpenCostCluster.php:675
-#, php-format
-msgid "%d unreadable cost left out."
-msgid_plural "%d unreadable costs left out."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/OpenCostMath.php:217 templates/_opencost_clusters.html.twig
-msgid "Idle capacity"
-msgstr ""
-
-#: src/OpenCostMath.php:218
-msgid "Volumes and load balancers without a pod"
-msgstr ""
-
-#: src/Source/OpenCostSource.php:38
-msgid "OpenCost (Kubernetes)"
-msgstr ""
-
-#: src/Source/OpenCostSource.php:44
-msgid ""
-"Costs of a Kubernetes cluster per namespace and workload: they split the "
-"cost of the nodes already imported, or are added if the cluster is billed "
-"nowhere else."
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid "Add a Kubernetes cluster"
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid "Address of the OpenCost API"
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid "Costs that pay for the nodes"
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid "Currency of OpenCost"
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid ""
-"Current month included. OpenCost only knows the days that Prometheus still "
-"keeps (15 by default)."
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid "Delete the saved token"
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid ""
-"Delete this cluster and its split? The cost lines already created are kept."
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig templates/_opencost_read.html.twig
-msgid "Effect on the totals"
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid ""
-"Exactly as written in the cost lines, or key=value for a tag (for example "
-"cluster=production)."
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid ""
-"First choice only. The imported costs of the same entity to split between "
-"the namespaces. Without it, only the estimate of OpenCost is shown."
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid "How is this cluster billed?"
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid "Kubernetes clusters (OpenCost)"
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid "Months to read the first time"
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid "Never count the same cost twice"
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid ""
-"Nodes come from AWS, Azure, OVHcloud, Sangfor or a cost file: keep the first "
-"choice, no total changes. With the second one, the costs are added once each "
-"month is over. You can change your mind: the months that are not closed are "
-"computed again."
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid ""
-"Off by default: the identity of the server is then no longer checked. "
-"Installing the authority of the certificate on the GLPI server is safer."
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid ""
-"Only if your reverse proxy asks for a \"Bearer\" token. It is encrypted by "
-"GLPI and never shown again."
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid ""
-"OpenCost does not send it: give the one of its price settings (often USD)."
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid ""
-"OpenCost, a free tool installed in the cluster, computes what each namespace "
-"and workload costs. The plugin only reads it, once per finished day."
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid "Reading"
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid ""
-"Recommended, so that no day is lost. Also enable the automatic action "
-"opencostallocation in Setup > Automatic actions."
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid ""
-"The entity that already receives the cost of the nodes. It cannot change "
-"after the first read."
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid ""
-"The only address called by the plugin. OpenCost has no HTTPS of its own: "
-"publish its API (port 9003) behind an ingress or a reverse proxy."
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid "Token (optional)"
-msgstr ""
-
-#: templates/_opencost_clusters.html.twig
-msgid "What the cluster costs without being used by any workload."
-msgstr ""
-
-#: templates/_opencost_mode.html.twig
-msgid "Added to the totals"
-msgstr ""
-
-#: templates/_opencost_mode.html.twig
-msgid "Estimate only"
-msgstr ""
-
-#: templates/_opencost_mode.html.twig
-msgid "Splits costs already imported"
-msgstr ""
-
-#: templates/_opencost_read.html.twig
-msgid "No Kubernetes cluster yet."
-msgstr ""
-
-#: templates/_opencost_read.html.twig
-msgid "Read from OpenCost (Kubernetes)"
-msgstr ""
-
-#: templates/_opencost_read.html.twig
-msgid ""
-"Reads the finished days not read yet, per namespace and workload. A failed "
-"read keeps the days already read, and the next one continues from there."
-msgstr ""
-
-#: templates/allocation.html.twig
-msgid ""
-"Kubernetes: choose \"Tag\" with the key \"namespace\" to see the cost of the "
-"nodes split between the namespaces. Detail per workload:"
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-#, php-format
-msgid "%1$s of %2$s days read"
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-#, php-format
-msgid "%d workload"
-msgid_plural "%d workloads"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/opencost_costs.html.twig
-msgid "Application in GLPI"
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-msgid ""
-"Check the split of the month, then link each namespace to its application. "
-"Nothing is linked without your click."
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-msgid "Cost according to OpenCost"
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-#, php-format
-msgid "Cost according to OpenCost: %s"
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-#, php-format
-msgid "Idle capacity: %1$s (%2$s %%)"
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-#, php-format
-msgid "Link all the proposals (%d)"
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-msgid "Namespace"
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-msgid "Namespaces and workloads"
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-msgid "No cost read yet."
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-#, php-format
-msgid ""
-"No imported cost matches \"%1$s: %2$s\" for this month: there is nothing to "
-"split yet."
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-msgid "OpenCost gave no cost for this month."
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-msgid "Paid but used by no workload."
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-msgid "Pods without a controller"
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-msgid "See the split in the allocation"
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-msgid ""
-"See which namespace and workload uses the money of a Kubernetes cluster, and "
-"what is paid without being used."
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-msgid "Settings"
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-msgid "Share of the billed cost"
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-#, php-format
-msgid ""
-"The costs already imported for \"%1$s: %2$s\" are split according to "
-"OpenCost. No total changes."
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-msgid ""
-"These figures are an estimate, added to no total. To split the real cost, an "
-"administrator chooses the costs that pay for the nodes in the settings."
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-msgid ""
-"This cluster is billed nowhere else: the costs of this month are added to "
-"the totals of FinOps."
-msgstr ""
-
-#: templates/opencost_costs.html.twig
-msgid ""
-"This cluster is billed nowhere else: the costs of this month will be added "
-"to the totals once the month is over."
-msgstr ""
-
-#: templates/resource_tab.html.twig
-msgid "Share of the Kubernetes cluster by month"
-msgstr ""
-
-#: templates/resource_tab.html.twig
-msgid ""
-"These amounts are already counted with the nodes of the cluster: do not add "
-"them to the costs above."
-msgstr ""
-
-#: front/aiprovider.php
-msgid "Generative AI account saved."
-msgstr ""
-
-#: front/aiprovider.php
-msgid "Generative AI account deleted; the costs already read are kept."
-msgstr ""
-
-#: front/aiprovider.php
-#, php-format
-msgid "AI provider read failed, the costs already read are kept: %s"
-msgstr ""
-
-#: src/Ai/AiException.php
-msgid "The AI provider cannot be reached (network, proxy or firewall)."
-msgstr ""
-
-#: src/Ai/AiException.php
-msgid ""
-"The AI provider refused the key: an administration key of the organization "
-"is needed."
-msgstr ""
-
-#: src/Ai/AiException.php
-msgid ""
-"The AI provider refused the request: check that this organization has access"
-" to the cost API."
-msgstr ""
-
-#: src/Ai/AiException.php
-msgid "The AI provider refreshed its data during the read: read again."
-msgstr ""
-
-#: src/Ai/AiException.php
-msgid ""
-"The AI provider limits the number of calls: try again in a few minutes."
-msgstr ""
-
-#: src/Ai/AiException.php
-msgid "The AI provider is unavailable: try again later."
-msgstr ""
-
-#: src/Ai/AiException.php
-msgid "The key of this account is missing."
-msgstr ""
-
-#: src/Ai/AiException.php
-msgid "The AI provider sent an unexpected answer."
-msgstr ""
-
-#: src/AiAccount.php
-msgid "Generative AI account"
-msgid_plural "Generative AI accounts"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/AiAccount.php
-msgid "Choose an AI provider of the list."
-msgstr ""
-
-#: src/AiAccount.php
-msgid ""
-"An administration key only contains letters, digits, hyphens and "
-"underscores."
-msgstr ""
-
-#: src/AiAccount.php
-msgid "The administration key is required."
-msgstr ""
-
-#: src/AiAccount.php
-msgid ""
-"Not saved: the provider changed. Enter the administration key of the new "
-"one."
-msgstr ""
-
-#: src/AiAccount.php
-#, php-format
-msgid ""
-"AI provider read: %1$d new lines, %2$d already known, %3$d amounts "
-"corrected."
-msgstr ""
-
-#: src/AiAccount.php
-#, php-format
-msgid "Lines the provider gives without an API key: %d."
-msgstr ""
-
-#: src/AiAccount.php
-#, php-format
-msgid "Unreadable lines left out: %d."
-msgstr ""
-
-#: src/Source/AiProviderSource.php
-msgid "Generative AI (OpenAI, Anthropic)"
-msgstr ""
-
-#: src/Source/AiProviderSource.php
-msgid ""
-"Daily costs per project, model and API key, read on request from the cost "
-"API of the provider. Prompts and answers are never read."
-msgstr ""
-
-#: templates/_ai_accounts.html.twig
-msgid "Add a generative AI account"
-msgstr ""
-
-#: templates/_ai_accounts.html.twig
-msgid "Administration key"
-msgstr ""
-
-#: templates/_ai_accounts.html.twig
-msgid ""
-"An administration key of the organization, created by an owner in the "
-"console of the provider: Admin keys at OpenAI, Admin API keys at Anthropic. "
-"An ordinary API key does not give access to the costs. The plugin only calls"
-" the cost API: it changes nothing and never reads prompts or answers. The "
-"key is encrypted by GLPI and never shown again."
-msgstr ""
-
-#: templates/_ai_accounts.html.twig
-msgid ""
-"Anthropic: amounts are in US dollars, after discounts and before credits, "
-"from 1 January 2026; an Enterprise organization gets neither the workspace "
-"nor the API key."
-msgstr ""
-
-#: templates/_ai_accounts.html.twig
-msgid "Delete this generative AI account? The costs already read are kept."
-msgstr ""
-
-#: templates/_ai_accounts.html.twig
-msgid "For another provider, import its costs in the FOCUS or CSV format."
-msgstr ""
-
-#: templates/_ai_accounts.html.twig
-msgid "Generative AI accounts"
-msgstr ""
-
-#: templates/_ai_accounts.html.twig
-msgid ""
-"Names: projects, workspaces and API keys arrive as identifiers, the same as "
-"in the console of the provider."
-msgstr ""
-
-#: templates/_ai_accounts.html.twig
-msgid "Nothing is read until someone clicks Read now on the import page."
-msgstr ""
-
-#: templates/_ai_accounts.html.twig
-msgid ""
-"Shown in the import journal, for example the organization or the department."
-msgstr ""
-
-#: templates/_ai_accounts.html.twig
-msgid ""
-"The API key of some costs (console use, sign-in without a key): these costs "
-"stay attached to their project."
-msgstr ""
-
-#: templates/_ai_accounts.html.twig
-msgid "What the providers do not give"
-msgstr ""
-
-#: templates/_ai_accounts.html.twig
-msgid "Which key?"
-msgstr ""
-
-#: templates/_ai_read.html.twig
-msgid "Manage the generative AI accounts"
-msgstr ""
-
-#: templates/_ai_read.html.twig
-msgid "No generative AI account yet."
-msgstr ""
-
-#: templates/_ai_read.html.twig
-msgid "Read from a generative AI provider"
-msgstr ""
-
-#: templates/_ai_read.html.twig
-msgid ""
-"Reads the daily costs of finished days (UTC) per project, model and API key."
-" An amount revised by the provider is corrected, except in a closed month. A"
-" failed read writes nothing."
-msgstr ""
-

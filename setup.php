@@ -87,7 +87,8 @@ function plugin_init_finops(): void
         \GlpiPlugin\Finops\OpenCostCluster::SECURED_FIELDS,
         \GlpiPlugin\Finops\M365Tenant::SECURED_FIELDS,
         \GlpiPlugin\Finops\OvhAccount::SECURED_FIELDS,
-        \GlpiPlugin\Finops\SangforAccount::SECURED_FIELDS
+        \GlpiPlugin\Finops\SangforAccount::SECURED_FIELDS,
+        \GlpiPlugin\Finops\ScalewayAccount::SECURED_FIELDS
     );
 
     // Cartes du tableau de bord natif de GLPI (issue #23), proposées avec le droit de lecture du plugin.

@@ -6938,3 +6938,108 @@ msgstr ""
 
 msgid "Microsoft 365 licenses: find those paid for and not used."
 msgstr "Licencje Microsoft 365: znajdź opłacone i nieużywane."
+
+msgid "Scaleway account"
+msgid_plural "Scaleway accounts"
+msgstr[0] "Konto Scaleway"
+msgstr[1] "Konta Scaleway"
+msgstr[2] "Kont Scaleway"
+
+msgid "Scaleway account saved."
+msgstr "Konto Scaleway zapisane."
+
+msgid "Scaleway account deleted; the costs already read are kept."
+msgstr "Konto Scaleway usunięte; odczytane już koszty zostają zachowane."
+
+msgid "Connection to Scaleway works: the key may read the billing."
+msgstr "Połączenie ze Scaleway działa: klucz może odczytywać rozliczenia."
+
+#, php-format
+msgid "Connection to Scaleway failed: %s"
+msgstr "Połączenie ze Scaleway nie powiodło się: %s"
+
+#, php-format
+msgid "Scaleway read failed, the costs already read are kept: %s"
+msgstr "Odczyt ze Scaleway nie powiódł się, odczytane już koszty zostają zachowane: %s"
+
+msgid "Scaleway cannot be reached (network, proxy or firewall)."
+msgstr "Scaleway jest nieosiągalny (sieć, proxy lub zapora)."
+
+msgid "Scaleway does not recognise the secret key: it is wrong, expired or deleted."
+msgstr "Scaleway nie rozpoznaje tajnego klucza: jest błędny, wygasł lub został usunięty."
+
+msgid "This key may not read the billing: give it the BillingReadOnly permission set."
+msgstr "Ten klucz nie może odczytywać rozliczeń: nadaj mu zestaw uprawnień BillingReadOnly."
+
+msgid "Scaleway refused the request: check the Organization ID."
+msgstr "Scaleway odrzucił żądanie: sprawdź identyfikator organizacji."
+
+msgid "Scaleway limits the number of calls: try again in a few minutes."
+msgstr "Scaleway ogranicza liczbę wywołań: spróbuj ponownie za kilka minut."
+
+msgid "Scaleway is unavailable: try again later."
+msgstr "Scaleway jest niedostępny: spróbuj ponownie później."
+
+msgid "Scaleway sent an unexpected answer."
+msgstr "Scaleway przesłał nieoczekiwaną odpowiedź."
+
+msgid "The Organization ID has 36 characters: digits, letters a to f and hyphens."
+msgstr "Identyfikator organizacji ma 36 znaków: cyfry, litery od a do f i łączniki."
+
+msgid "This is not a Scaleway secret key: enter the secret key, not the access key that starts with SCW."
+msgstr "To nie jest tajny klucz Scaleway: wpisz tajny klucz, a nie klucz dostępu zaczynający się od SCW."
+
+msgid "The secret key is required."
+msgstr "Tajny klucz jest wymagany."
+
+msgid "Not saved: the organization changed. Enter the secret key of the new one."
+msgstr "Nie zapisano: zmieniono organizację. Wpisz tajny klucz nowej organizacji."
+
+#, php-format
+msgid "Scaleway read: %1$d new lines, %2$d already known, %3$d amounts corrected."
+msgstr "Odczytano Scaleway: nowe wiersze: %1$d, już znane: %2$d, poprawione kwoty: %3$d."
+
+msgid "Monthly consumption per project and product category, read on request from the Billing API."
+msgstr "Miesięczne zużycie według projektu i kategorii produktu, odczytywane na żądanie przez API Billing."
+
+msgid "A detail per day: the Billing API gives one total per month, project and category. These costs are therefore left out of the anomaly detection."
+msgstr "Szczegóły dzienne: API Billing podaje jedną sumę na miesiąc, projekt i kategorię. Dlatego te koszty są pomijane w wykrywaniu anomalii."
+
+msgid "Add a Scaleway account"
+msgstr "Dodaj konto Scaleway"
+
+msgid "Delete this Scaleway account? The costs already read are kept."
+msgstr "Usunąć to konto Scaleway? Odczytane już koszty zostają zachowane."
+
+msgid "Discounts per project: only their total is given, so they are not imported. Taxes are not read either: the invoice may differ from the imported costs."
+msgstr "Rabaty na projekt: podawana jest tylko ich suma, więc nie są importowane. Podatki również nie są odczytywane: faktura może różnić się od zaimportowanych kosztów."
+
+msgid "Given by the Scaleway console. Changing it requires entering the secret key again."
+msgstr "Podany w konsoli Scaleway. Jego zmiana wymaga ponownego wpisania tajnego klucza."
+
+msgid "In the Scaleway console, create an IAM application with a policy that only contains the BillingReadOnly permission set, at Organization level, then an API key for this application. Enter its secret key here; the access key is not needed. The plugin only reads the consumption: it changes nothing at Scaleway. The key is encrypted by GLPI and never shown again."
+msgstr "W konsoli Scaleway utwórz aplikację IAM z polityką zawierającą wyłącznie zestaw uprawnień BillingReadOnly na poziomie organizacji, a następnie klucz API dla tej aplikacji. Wpisz tutaj jego tajny klucz; klucz dostępu nie jest potrzebny. Wtyczka tylko odczytuje zużycie: niczego nie zmienia w Scaleway. Klucz jest szyfrowany przez GLPI i nigdy więcej nie jest wyświetlany."
+
+msgid "Organization ID"
+msgstr "Identyfikator organizacji"
+
+msgid "Scaleway accounts"
+msgstr "Konta Scaleway"
+
+msgid "Secret key"
+msgstr "Tajny klucz"
+
+msgid "What Scaleway does not give"
+msgstr "Czego Scaleway nie podaje"
+
+msgid "Manage the Scaleway accounts"
+msgstr "Zarządzaj kontami Scaleway"
+
+msgid "No Scaleway account yet."
+msgstr "Brak konta Scaleway."
+
+msgid "Read from Scaleway"
+msgstr "Odczyt ze Scaleway"
+
+msgid "Reads the monthly consumption per project and product category. Scaleway gives one total per month, without a detail per day. The current month is corrected at each read; a closed month never changes. A failed read writes nothing."
+msgstr "Odczytuje miesięczne zużycie według projektu i kategorii produktu. Scaleway podaje jedną sumę na miesiąc, bez szczegółów dziennych. Bieżący miesiąc jest korygowany przy każdym odczycie; zamknięty miesiąc nigdy się nie zmienia. Nieudany odczyt niczego nie zapisuje."

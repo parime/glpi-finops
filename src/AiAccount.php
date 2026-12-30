@@ -29,10 +29,8 @@ use GlpiPlugin\Finops\Ai\AnthropicProvider;
 use GlpiPlugin\Finops\Ai\HttpAiTransport;
 use GlpiPlugin\Finops\Ai\OpenAiProvider;
 use GlpiPlugin\Finops\Compat\Base\RecordBase;
-use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Install\AiTables;
-use GlpiPlugin\Finops\Install\CostTables;
 use Session;
 
 /**
@@ -43,6 +41,7 @@ use Session;
 class AiAccount extends RecordBase
 {
     use ConfigManagedRights;
+    use RevisedCostImport;
 
     public const RIGHTNAME = Menu::RIGHTNAME;
 
@@ -50,7 +49,6 @@ class AiAccount extends RecordBase
     public const SECURED_FIELDS = [AiTables::ACCOUNTS . '.admin_key'];
     public const MIN_MONTHS = 1;
     public const MAX_MONTHS = 12;
-    private const CHUNK = 500;
 
     public static function getTypeName($nb = 0)
     {
@@ -160,73 +158,13 @@ class AiAccount extends RecordBase
                 (string) (new GLPIKey())->decrypt((string) $this->fields['admin_key'])
             ))->read($start, $today, (string) $this->getID());
         } catch (AiException $e) {
-            $this->writeStatus([
-                'last_read' => $now, 'last_status' => OvhAccount::STATUS_ERROR, 'last_message' => $e->reason,
-            ]);
+            $this->readFailed($e->reason, $now);
 
             return ['message' => $e->label()] + $result;
         }
-        $entity = (int) $this->fields['entities_id'];
-        $corrected = $this->correct($parsed['rows'], $entity);
-        $parsed['rows'] = array_values(array_filter(
-            $parsed['rows'],
-            static fn (array $row): bool => (float) $row['cost'] !== 0.0
-        ));
-        $import = (new CostImporter())->import(
-            ['rows' => $parsed['rows'], 'rejected' => $parsed['rejected']],
-            $entity,
-            (string) $this->fields['name'],
-            $provider->key()
-        );
-        $this->writeStatus([
-            'last_read' => $now, 'last_success' => $now, 'last_status' => OvhAccount::STATUS_OK,
-            'last_message' => '', 'plugin_finops_costimports_id' => $import['import'],
-        ]);
 
-        return ['ok' => true, 'created' => $import['created'], 'known' => $import['known'],
-            'corrected' => $corrected, 'without_key' => $parsed['without_key'],
-            'rejected' => $parsed['rejected']] + $result;
-    }
-
-    /**
-     * Met à jour le montant des lignes déjà importées que le fournisseur a révisé (les mois clos ne
-     * bougent pas).
-     *
-     * @param list<array<string, string>> $rows
-     */
-    private function correct(array $rows, int $entity): int
-    {
-        global $DB;
-
-        $closed = ClosedMonth::months($entity);
-        $corrected = 0;
-        foreach (array_chunk(array_column($rows, 'cost', 'source_key'), self::CHUNK, true) as $costs) {
-            $iterator = $DB->request([
-                'SELECT' => ['id', 'source_key', 'usage_month', 'cost'],
-                'FROM'   => CostTables::LINES,
-                'WHERE'  => ['entities_id' => $entity, 'source_key' => array_keys($costs)],
-            ]);
-            foreach ($iterator as $line) {
-                $cost = $costs[$line['source_key']];
-                if ((string) $line['cost'] !== $cost && !isset($closed[$line['usage_month']])) {
-                    $DB->update(CostTables::LINES, ['cost' => $cost], ['id' => (int) $line['id']]);
-                    $corrected++;
-                }
-            }
-        }
-
-        return $corrected;
-    }
-
-    /**
-     * @param array<string, mixed> $values
-     */
-    private function writeStatus(array $values): void
-    {
-        global $DB;
-
-        $DB->update(AiTables::ACCOUNTS, $values, ['id' => (int) $this->getID()]);
-        $this->fields = $values + $this->fields;
+        return ['without_key' => $parsed['without_key']]
+            + $this->importRevised($parsed, $provider->key(), $now) + $result;
     }
 
     /**
