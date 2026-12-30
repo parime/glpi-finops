@@ -8,7 +8,51 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-30
+
+### Added
+
+- **Dépendance aux fournisseurs** (issue #14), dans **Gestion > FinOps > Coûts > Dépendance aux
+  fournisseurs** : part de chaque fournisseur dans la dépense des 1, 3, 6 ou 12 derniers mois terminés,
+  une table par monnaie. Chaque fournisseur de coûts se relie à la main à un ou plusieurs fournisseurs de
+  GLPI. Si GRC Manager est actif, la page montre aussi leur criticité, leurs risques ouverts, les processus
+  métier qui en dépendent et le coût de ces processus ; GRC Manager est seulement lu, avec ses propres
+  droits. Sans lui, les parts restent complètes et la page le signale.
+- **API de lecture des coûts pour les autres plugins** (issue #14) : la classe
+  `GlpiPlugin\Finops\CostApi`, versionnée, donne le coût mensuel par fournisseur, par compte, par élément
+  de GLPI et par fournisseur de GLPI, dans les droits et les entités de la session. Voir
+  `docs/cost-api.md`.
+
+- **Contrats et licences de GLPI à côté des coûts importés** (issue #15), dans **Gestion > FinOps >
+  Coûts > Contrats et licences**. Les lignes de coût des contrats et la valeur des licences sont lues
+  dans GLPI, jamais modifiées, et réparties par jour sur leur période ; la règle appliquée est affichée
+  pour chaque montant. Désactivé par défaut (onglet **Contrats et licences** de la configuration, avec
+  la monnaie des montants), et rien n'est compté sans une décision par contrat ou licence : une facture
+  déjà importée ou une licence déjà suivie dans la page Microsoft 365 s'écarte du total, et une licence
+  liée à un contrat qui porte un coût n'est jamais comptée en plus. Filtres des éléments expirés ou à
+  échéance, contrôles de cohérence entre contrats et abonnements, export CSV. Les droits de GLPI sur les
+  contrats, les licences et les informations financières s'appliquent ; un mois clos garde ses montants.
+
+- **Coûts de l'IA générative** (issue #171). Nouvelle source en lecture seule : les coûts quotidiens
+  d'OpenAI (API Costs) et d'Anthropic (Usage and Cost Analytics API, en bêta) arrivent par projet,
+  modèle et clé d'API, dans la monnaie du fournisseur. Rien n'est lu sans un clic sur **Lire
+  maintenant** ; aucune requête ni réponse d'IA n'est lue. La clé d'administration est chiffrée par
+  GLPI, jamais réaffichée. Relire ne crée pas de doublon et corrige un montant révisé par le
+  fournisseur, sauf dans un mois clos. Chaque clé d'API ou projet se rattache à une application de
+  GLPI ; budgets, anomalies, prévisions et centres de coût s'appliquent comme pour le cloud. L'écran dit
+  ce que le fournisseur ne donne pas (noms, clé de certains coûts).
+
+- **Consommation Scaleway** (issue #27). Nouvelle source en lecture seule par l'API Billing : la
+  consommation mensuelle arrive par projet et catégorie de produit, dans la monnaie de Scaleway. Rien
+  n'est lu sans un clic sur **Lire maintenant**. La clé d'API n'a besoin que du droit
+  `BillingReadOnly` ; sa clé secrète est chiffrée par GLPI, jamais réaffichée, et à ressaisir si
+  l'organisation change. Relire ne crée pas de doublon et corrige le mois en cours ; un mois clos ne
+  change jamais. Scaleway ne donne ni détail par jour ni remises par projet : l'écran le dit, et ces
+  cumuls mensuels sont écartés de la détection d'anomalies.
+
 ## [0.21.0] - 2026-12-30
+
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
 
 ### Added
 
