@@ -149,7 +149,7 @@ final class FileSourceException extends \RuntimeException
                 'finops'
             ),
             self::R_DENIED            => __(
-                'The identifiers are known, but may not list or read these files: give them read access.',
+                'The storage refused access: check the key or application, then its right to list and read files.',
                 'finops'
             ),
             self::R_NOT_FOUND         => __('The bucket or container does not exist at this address.', 'finops'),

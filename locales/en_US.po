@@ -8690,3 +8690,367 @@ msgstr "Reservations and savings plans: check that they are used, and see when t
 
 msgid "Amounts in different currencies are added up only once converted into the reference currency, at the rate of their month."
 msgstr "Amounts in different currencies are added up only once converted into the reference currency, at the rate of their month."
+
+msgid "Source saved. Click \"Test\" to check that GLPI can read it."
+msgstr "Source saved. Click \"Test\" to check that GLPI can read it."
+
+msgid "Source saved."
+msgstr "Source saved."
+
+msgid "Source deleted; the costs already imported are kept."
+msgstr "Source deleted; the costs already imported are kept."
+
+#, php-format
+msgid "%1$s: the test failed. %2$s"
+msgstr "%1$s: the test failed. %2$s"
+
+#, php-format
+msgid "%1$s: the test works. %2$s"
+msgstr "%1$s: the test works. %2$s"
+
+#, php-format
+msgid "Read failed, the costs already imported are kept: %s"
+msgstr "Read failed, the costs already imported are kept: %s"
+
+msgid "This file will be read again at the next read."
+msgstr "This file will be read again at the next read."
+
+#, php-format
+msgid "This file was replaced, and %d line already imported is no longer in it. Importing it would count revised costs twice: delete its previous import in the import log, then click \"Read again\"."
+msgid_plural "This file was replaced, and %d lines already imported are no longer in it. Importing it would count revised costs twice: delete its previous import in the import log, then click \"Read again\"."
+msgstr[0] "This file was replaced, and %d line already imported is no longer in it. Importing it would count revised costs twice: delete its previous import in the import log, then click \"Read again\"."
+msgstr[1] "This file was replaced, and %d lines already imported are no longer in it. Importing it would count revised costs twice: delete its previous import in the import log, then click \"Read again\"."
+
+#, php-format
+msgid "First rejected line: %1$d. %2$s"
+msgstr "First rejected line: %1$d. %2$s"
+
+msgid "Same content as a file already read: nothing to import."
+msgstr "Same content as a file already read: nothing to import."
+
+msgid "This folder is not in the list of folders allowed on the GLPI server."
+msgstr "This folder is not in the list of folders allowed on the GLPI server."
+
+msgid "This folder does not exist on the GLPI server, or GLPI may not open it."
+msgstr "This folder does not exist on the GLPI server, or GLPI may not open it."
+
+msgid "GLPI may not read this folder or one of its subfolders: give read access to the account of the web server."
+msgstr "GLPI may not read this folder or one of its subfolders: give read access to the account of the web server."
+
+#, php-format
+msgid "More than %d files here: choose a more precise folder or prefix."
+msgstr "More than %d files here: choose a more precise folder or prefix."
+
+msgid "The storage cannot be reached: check its address, the network, the proxy and its certificate."
+msgstr "The storage cannot be reached: check its address, the network, the proxy and its certificate."
+
+msgid "The storage refused the identifiers: check the key or the application, and its secret."
+msgstr "The storage refused the identifiers: check the key or the application, and its secret."
+
+msgid "The storage refused access: check the key or application, then its right to list and read files."
+msgstr "The storage refused access: check the key or application, then its right to list and read files."
+
+msgid "The bucket or container does not exist at this address."
+msgstr "The bucket or container does not exist at this address."
+
+msgid "The bucket is in another region: correct the region or the address."
+msgstr "The bucket is in another region: correct the region or the address."
+
+msgid "The clock of the GLPI server is wrong: the storage refuses its requests."
+msgstr "The clock of the GLPI server is wrong: the storage refuses its requests."
+
+msgid "The storage limits the number of calls: try again later."
+msgstr "The storage limits the number of calls: try again later."
+
+msgid "The storage is unavailable: try again later."
+msgstr "The storage is unavailable: try again later."
+
+msgid "The settings of this source are incomplete."
+msgstr "The settings of this source are incomplete."
+
+msgid "This source is already being read: try again in a few minutes."
+msgstr "This source is already being read: try again in a few minutes."
+
+msgid "GLPI could not save the costs of a file: it will be read again next time."
+msgstr "GLPI could not save the costs of a file: it will be read again next time."
+
+msgid "GLPI may not open this file: check its access rights."
+msgstr "GLPI may not open this file: check its access rights."
+
+msgid "This file is in an archive tier: restore it in the storage first."
+msgstr "This file is in an archive tier: restore it in the storage first."
+
+msgid "The storage sent an unexpected answer."
+msgstr "The storage sent an unexpected answer."
+
+msgid "Automatic file source"
+msgid_plural "Automatic file sources"
+msgstr[0] "Automatic file source"
+msgstr[1] "Automatic file sources"
+
+msgid "Server folder"
+msgstr "Server folder"
+
+msgid "S3 storage"
+msgstr "S3 storage"
+
+msgid "Azure Blob"
+msgstr "Azure Blob"
+
+msgid "Give the source a name."
+msgstr "Give the source a name."
+
+msgid "Not saved: you need the right to import costs in this entity, because the source will create costs in it."
+msgstr "Not saved: you need the right to import costs in this entity, because the source will create costs in it."
+
+msgid "The entity cannot change once files have been read: add another source instead."
+msgstr "The entity cannot change once files have been read: add another source instead."
+
+msgid "Choose a type of source."
+msgstr "Choose a type of source."
+
+msgid "The address of the storage is its name or IP address, with an optional port, without path."
+msgstr "The address of the storage is its name or IP address, with an optional port, without path."
+
+msgid "Give the region, for example eu-west-3."
+msgstr "Give the region, for example eu-west-3."
+
+msgid "Give the exact name of the bucket (lowercase letters, digits, dots and hyphens)."
+msgstr "Give the exact name of the bucket (lowercase letters, digits, dots and hyphens)."
+
+msgid "Give the access key ID and the secret access key as shown by the storage, without spaces."
+msgstr "Give the access key ID and the secret access key as shown by the storage, without spaces."
+
+msgid "Not saved: the storage address or the certificate check changed. Enter the secret access key again: a saved key is only used with the storage it was entered for."
+msgstr "Not saved: the storage address or the certificate check changed. Enter the secret access key again: a saved key is only used with the storage it was entered for."
+
+msgid "A storage account name has 3 to 24 lowercase letters and digits."
+msgstr "A storage account name has 3 to 24 lowercase letters and digits."
+
+msgid "A container name has 3 to 63 lowercase letters, digits and hyphens."
+msgstr "A container name has 3 to 63 lowercase letters, digits and hyphens."
+
+msgid "The prefix is too long or contains forbidden characters."
+msgstr "The prefix is too long or contains forbidden characters."
+
+msgid "GLPI can open it, but it has no cost file yet (.csv or .txt, compressed or not)."
+msgstr "GLPI can open it, but it has no cost file yet (.csv or .txt, compressed or not)."
+
+#, php-format
+msgid "%1$d cost file found, %2$d to read."
+msgid_plural "%1$d cost files found, %2$d to read."
+msgstr[0] "%1$d cost file found, %2$d to read."
+msgstr[1] "%1$d cost files found, %2$d to read."
+
+#, php-format
+msgid "First one: %s."
+msgstr "First one: %s."
+
+#, php-format
+msgid "%d other file ignored."
+msgid_plural "%d other files ignored."
+msgstr[0] "%d other file ignored."
+msgstr[1] "%d other files ignored."
+
+msgid "No new file imported."
+msgstr "No new file imported."
+
+#, php-format
+msgid "%1$d file imported, %2$d new cost lines."
+msgid_plural "%1$d files imported, %2$d new cost lines."
+msgstr[0] "%1$d file imported, %2$d new cost lines."
+msgstr[1] "%1$d files imported, %2$d new cost lines."
+
+#, php-format
+msgid "%d file not imported, to check."
+msgid_plural "%d files not imported, to check."
+msgstr[0] "%d file not imported, to check."
+msgstr[1] "%d files not imported, to check."
+
+#, php-format
+msgid "%d more file will be read next time."
+msgid_plural "%d more files will be read next time."
+msgstr[0] "%d more file will be read next time."
+msgstr[1] "%d more files will be read next time."
+
+#, php-format
+msgid "%d file still being written: it will be read next time."
+msgid_plural "%d files still being written: they will be read next time."
+msgstr[0] "%d file still being written: it will be read next time."
+msgstr[1] "%d files still being written: they will be read next time."
+
+msgid "Reads the new cost files of the folders and storages set for it"
+msgstr "Reads the new cost files of the folders and storages set for it"
+
+msgid "Files read automatically"
+msgstr "Files read automatically"
+
+msgid "Cost files dropped in a folder of the GLPI server, an S3 bucket or an Azure Blob container, in any of the file formats listed here."
+msgstr "Cost files dropped in a folder of the GLPI server, an S3 bucket or an Azure Blob container, in any of the file formats listed here."
+
+msgid "Add a server folder"
+msgstr "Add a server folder"
+
+msgid "Add an Azure Blob container"
+msgstr "Add an Azure Blob container"
+
+msgid "Add an S3 storage"
+msgstr "Add an S3 storage"
+
+msgid "Allowed folder"
+msgstr "Allowed folder"
+
+msgid "Automatic action disabled"
+msgstr "Automatic action disabled"
+
+msgid "Bucket"
+msgstr "Bucket"
+
+msgid "Container"
+msgstr "Container"
+
+msgid "Create an access key for GLPI only, limited to listing the bucket and reading its files:"
+msgstr "Create an access key for GLPI only, limited to listing the bucket and reading its files:"
+
+msgid "Delete this source? The costs already imported are kept, but the list of files already read is lost."
+msgstr "Delete this source? The costs already imported are kept, but the list of files already read is lost."
+
+msgid "Files encrypted with a customer KMS key also need the kms:Decrypt action on this key."
+msgstr "Files encrypted with a customer KMS key also need the kms:Decrypt action on this key."
+
+msgid "Files in its subfolders are read too."
+msgstr "Files in its subfolders are read too."
+
+msgid "For safety, the folders GLPI may read are listed on the server, in the file config/local_define.php of GLPI, for example:"
+msgstr "For safety, the folders GLPI may read are listed on the server, in the file config/local_define.php of GLPI, for example:"
+
+msgid "GLPI takes the new cost files from the places below, in the same formats as on the import page, and never changes them. The results are shown in Management > FinOps > Import."
+msgstr "GLPI takes the new cost files from the places below, in the same formats as on the import page, and never changes them. The results are shown in Management > FinOps > Import."
+
+msgid "Give access to a container, Microsoft documentation"
+msgstr "Give access to a container, Microsoft documentation"
+
+msgid "Google Cloud Storage: address storage.googleapis.com, with an HMAC key of a service account that has the Storage Object Viewer role (not tested on a real account)."
+msgstr "Google Cloud Storage: address storage.googleapis.com, with an HMAC key of a service account that has the Storage Object Viewer role (not tested on a real account)."
+
+msgid "HMAC keys"
+msgstr "HMAC keys"
+
+msgid "Leave empty for Amazon S3. For another storage (MinIO, OVHcloud, Scaleway...), the address given by the provider, without the bucket name."
+msgstr "Leave empty for Amazon S3. For another storage (MinIO, OVHcloud, Scaleway...), the address given by the provider, without the bucket name."
+
+msgid "No folder is allowed on this server."
+msgstr "No folder is allowed on this server."
+
+msgid "Only for a storage of your own network: the identity of the server is no longer checked."
+msgstr "Only for a storage of your own network: the identity of the server is no longer checked."
+
+msgid "Place"
+msgstr "Place"
+
+msgid "Prefer an export of a finished month. An export remade every day under a new name can hold the same costs with revised amounts: they would be counted twice, as with an import by hand. A file replaced under the same name is safe: if lines already imported have changed, it is set aside for someone to check."
+msgstr "Prefer an export of a finished month. An export remade every day under a new name can hold the same costs with revised amounts: they would be counted twice, as with an import by hand. A file replaced under the same name is safe: if lines already imported have changed, it is set aside for someone to check."
+
+msgid "Prefix (optional)"
+msgstr "Prefix (optional)"
+
+msgid "Reads only the files whose path starts with this text."
+msgstr "Reads only the files whose path starts with this text."
+
+msgid "Register an application in Microsoft Entra ID for GLPI only, create a client secret for it, then give it the Storage Blob Data Reader role on the container, and nothing else."
+msgstr "Register an application in Microsoft Entra ID for GLPI only, create a client secret for it, then give it the Storage Blob Data Reader role on the container, and nothing else."
+
+msgid "S3 policies, AWS documentation"
+msgstr "S3 policies, AWS documentation"
+
+msgid "Shown on the import page, for example the provider and the customer."
+msgstr "Shown on the import page, for example the provider and the customer."
+
+msgid "Storage account"
+msgstr "Storage account"
+
+msgid "Storage address"
+msgstr "Storage address"
+
+msgid "Subfolder (optional)"
+msgstr "Subfolder (optional)"
+
+msgid "Tenant ID"
+msgstr "Tenant ID"
+
+msgid "Test"
+msgstr "Test"
+
+msgid "The costs of the files are created in this entity. You need the right to import costs in it."
+msgstr "The costs of the files are created in this entity. You need the right to import costs in it."
+
+msgid "The region of the bucket. MinIO uses us-east-1 unless set otherwise."
+msgstr "The region of the bucket. MinIO uses us-east-1 unless set otherwise."
+
+#, php-format
+msgid "The scheduled task \"%s\" is disabled when the plugin is installed: enable it in Setup > Automatic actions."
+msgstr "The scheduled task \"%s\" is disabled when the plugin is installed: enable it in Setup > Automatic actions."
+
+msgid "This list is set on the server, not here: see the explanation above."
+msgstr "This list is set on the server, not here: see the explanation above."
+
+msgid "Which exports to choose?"
+msgstr "Which exports to choose?"
+
+msgid "Without this line, only the folder files/_plugins/finops/import of GLPI is allowed: create it, then drop the files in it. The account of the web server only needs to read them."
+msgstr "Without this line, only the folder files/_plugins/finops/import of GLPI is allowed: create it, then drop the files in it. The account of the web server only needs to read them."
+
+#, php-format
+msgid "%d file to check"
+msgid_plural "%d files to check"
+msgstr[0] "%d file to check"
+msgstr[1] "%d files to check"
+
+msgid "Already read"
+msgstr "Already read"
+
+msgid "GLPI takes the new cost files from a server folder or an online storage, with the same checks as a file uploaded by hand. A file is read only once, and is never moved, changed or deleted."
+msgstr "GLPI takes the new cost files from a server folder or an online storage, with the same checks as a file uploaded by hand. A file is read only once, and is never moved, changed or deleted."
+
+msgid "Import deleted"
+msgstr "Import deleted"
+
+msgid "Last files read"
+msgstr "Last files read"
+
+msgid "Manage the folders and storages"
+msgstr "Manage the folders and storages"
+
+msgid "No folder or storage yet."
+msgstr "No folder or storage yet."
+
+#, php-format
+msgid "Nothing is read by itself for now: an administrator must turn on the automatic action \"%s\" (Setup > Automatic actions). \"Read now\" works without it."
+msgstr "Nothing is read by itself for now: an administrator must turn on the automatic action \"%s\" (Setup > Automatic actions). \"Read now\" works without it."
+
+msgid "Read again"
+msgstr "Read again"
+
+msgid "Read only when someone clicks \"Read now\"."
+msgstr "Read only when someone clicks \"Read now\"."
+
+msgid "Refused"
+msgstr "Refused"
+
+msgid "A view keeps a question you ask often, for example the cost of each service last month."
+msgstr "A view keeps a question you ask often, for example the cost of each service last month."
+
+msgid "Create your first view"
+msgstr "Create your first view"
+
+msgid "Give it a name, a period and a grouping: it is then one click away, or sent to you."
+msgstr "Give it a name, a period and a grouping: it is then one click away, or sent to you."
+
+msgid "Personal"
+msgstr "Personal"
+
+msgid "Shared"
+msgstr "Shared"
+
+msgid "Sharing"
+msgstr "Sharing"

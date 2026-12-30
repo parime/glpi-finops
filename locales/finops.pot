@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 22:00+0000\n"
+"POT-Creation-Date: 2026-12-30 22:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -363,7 +363,7 @@ msgstr ""
 msgid "Only .csv, .txt, .csv.gz and .txt.gz files are accepted."
 msgstr ""
 
-#: front/import.php:70 src/Files/FileLog.php:287
+#: front/import.php:70 src/Files/FileLog.php:286
 msgid "No valid cost line in the file."
 msgstr ""
 
@@ -1957,7 +1957,7 @@ msgstr ""
 msgid "A client secret has at least 8 characters, without spaces."
 msgstr ""
 
-#: src/Files/FileLog.php:267
+#: src/Files/FileLog.php:266
 #, php-format
 msgid ""
 "This file was replaced, and %d line already imported is no longer in it. "
@@ -1970,12 +1970,12 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Files/FileLog.php:279
+#: src/Files/FileLog.php:278
 #, php-format
 msgid "First rejected line: %1$d. %2$s"
 msgstr ""
 
-#: src/Files/FileLog.php:284
+#: src/Files/FileLog.php:283
 msgid "Same content as a file already read: nothing to import."
 msgstr ""
 
@@ -2012,8 +2012,8 @@ msgstr ""
 
 #: src/Files/FileSourceException.php:152
 msgid ""
-"The identifiers are known, but may not list or read these files: give them "
-"read access."
+"The storage refused access: check the key or application, then its right to "
+"list and read files."
 msgstr ""
 
 #: src/Files/FileSourceException.php:155

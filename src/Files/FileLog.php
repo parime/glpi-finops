@@ -22,7 +22,6 @@ namespace GlpiPlugin\Finops\Files;
 use GlpiPlugin\Finops\ClosedMonth;
 use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\Import\CostImporter;
-use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Install\ImportSourceTables;
 

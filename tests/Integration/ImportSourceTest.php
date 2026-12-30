@@ -469,7 +469,7 @@ final class ImportSourceTest extends TestCase
     public function testAFailedImportIsReadAgain(): void
     {
         $source = $this->folderSource();
-        $store = new class implements FileStore {
+        $store = new class () implements FileStore {
             public function location(): string
             {
                 return 'fictif';
