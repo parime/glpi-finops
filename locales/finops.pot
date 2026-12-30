@@ -6100,3 +6100,234 @@ msgid ""
 "user name and the password again: a saved login is only used with the server "
 "it was entered for."
 msgstr ""
+
+#: front/costview.php:48 front/costview.php:52
+msgid "View saved."
+msgstr ""
+
+#: front/costview.php:56
+msgid "View deleted."
+msgstr ""
+
+#: front/costview.php:66
+msgid "Recipient added."
+msgstr ""
+
+#: front/costview.php:67
+msgid ""
+"Not added: choose a group, or a person with the right to read these costs."
+msgstr ""
+
+#: front/costview.php:74
+msgid "Recipient removed."
+msgstr ""
+
+#: src/CostView.php:45 src/NotificationTargetCostView.php:46
+msgid "Saved cost view"
+msgid_plural "Saved cost views"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/CostView.php:123
+msgid "Current month"
+msgstr ""
+
+#: src/CostView.php:124
+msgid "Previous month"
+msgstr ""
+
+#: src/CostView.php:125
+msgid "Last 12 months"
+msgstr ""
+
+#: src/CostView.php:151
+msgid "Every week"
+msgstr ""
+
+#: src/CostView.php:152
+msgid "Every month"
+msgstr ""
+
+#: src/CostView.php:153
+msgid "When the previous month is closed"
+msgstr ""
+
+#: src/CostView.php:184
+msgid "Give the view a name."
+msgstr ""
+
+#: src/CostView.php:202
+msgid "You cannot share a view with this group."
+msgstr ""
+
+#: src/CostView.php:327
+msgid "Sends each saved cost view with the rights of its recipients"
+msgstr ""
+
+#: src/CostView.php:334
+msgid "Nothing sent: the notifications of GLPI are turned off."
+msgstr ""
+
+#: src/CostView.php:344
+#, php-format
+msgid "%1$d messages sent, %2$d not sent"
+msgstr ""
+
+#: src/CostViewSender.php:198
+msgid "Sent"
+msgstr ""
+
+#: src/CostViewSender.php:199
+msgid "Interrupted, not sent again"
+msgstr ""
+
+#: src/CostViewSender.php:201
+msgid "Not sent: account disabled or no right on these costs"
+msgstr ""
+
+#: src/CostViewSender.php:205
+msgid "Not sent: the author of the view no longer has the right to send it"
+msgstr ""
+
+#: src/CostViewSender.php:209
+msgid "Not sent: no cost in the period"
+msgstr ""
+
+#: src/CostViewSender.php:213
+msgid "Not sent: no email address, or notification turned off"
+msgstr ""
+
+#: src/NotificationTargetCostView.php:63
+msgid "Recipient of the view"
+msgstr ""
+
+#: src/NotificationTargetCostView.php:153
+msgid "First month"
+msgstr ""
+
+#: src/NotificationTargetCostView.php:154
+msgid "Last month"
+msgstr ""
+
+#: src/NotificationTargetCostView.php:156
+msgid "Other lines, to read in GLPI"
+msgstr ""
+
+#: src/NotificationTargetCostView.php:157
+msgid "Open the view in GLPI"
+msgstr ""
+
+#: src/NotificationTargetCostView.php:158
+msgid "Line of the view"
+msgstr ""
+
+#: src/NotificationTargetCostView.php:166
+msgid "Lines of the view"
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Add this group"
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Add this person"
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid ""
+"Create a view, open it when you need it, then choose how often to send it "
+"and to whom."
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Delete this view, its recipients and its sending log?"
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Each person only sees the costs of the entities they may read."
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid ""
+"Each person receives only the costs they may read, and nothing without the "
+"right to read them."
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Edit the view"
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Empty: a personal view, seen by you and its recipients only."
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Export (CSV)"
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Keep the cost views you look at often, and receive them by email."
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Moves forward by itself: the view always shows the right months."
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "New view"
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "No cost to show for this period with your rights."
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "No recipient."
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "No saved view yet."
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid ""
+"Nothing is sent for now: an administrator must turn on the notifications and "
+"the automatic action \"costviewreports\" in the Setup menu."
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Receives nothing: no right on these costs"
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Remove this recipient"
+msgstr ""
+
+#: templates/costviews.html.twig templates/overview.html.twig
+msgid "Saved views"
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Send by email"
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Send it to me"
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Sending by email"
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Sending log"
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid "Shared with the group"
+msgstr ""
+
+#: templates/costviews.html.twig
+msgid ""
+"You are the first recipient. Add or remove people once the view is saved."
+msgstr ""

@@ -1,0 +1,244 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Vues de coûts enregistrées (issue #169), Gestion > FinOps > Coûts > Vues enregistrées : liste,
+   résultat d'une vue, destinataires, journal des envois, création et modification. #}
+{% import _self as ui %}
+
+{# Formulaire d'une vue (création : view null). #}
+{% macro form(view, page_url, entity, can_share, choices, groupings, periods, frequencies) %}
+   {% import 'components/form/fields_macros.html.twig' as fields %}
+   {% set creation = view is null %}
+   <form method="post" action="{{ page_url }}" autocomplete="off">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+      {% if not creation %}<input type="hidden" name="id" value="{{ view.id }}" />{% endif %}
+      {{ fields.textField('name', creation ? '' : view.name, __('Name'), {'required': true, 'maxlength': 255}) }}
+      {{ fields.dropdownArrayField('period', creation ? 'previous_month' : view.period, periods, __('Period', 'finops'), {
+         'add_field_html': '<div class="form-hint">' ~ __('Moves forward by itself: the view always shows the right months.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.dropdownArrayField('group_by', creation ? 'provider' : view.group_by, groupings, __('Grouped by', 'finops')) }}
+      {% for field, label in {'provider': __('Provider', 'finops'), 'account': __('Account', 'finops'), 'service': __('Service', 'finops')} %}
+         {% set value = creation ? '' : view[field] %}
+         {% set options = {'': __('All')} + choices[field]|default({}) %}
+         {% if value and options[value] is not defined %}{% set options = options + {(value): value} %}{% endif %}
+         {{ fields.dropdownArrayField(field, value, options, label) }}
+      {% endfor %}
+      {{ fields.dropdownField('Entity', 'entities_id', creation ? entity : view.entities_id, __('Entity')) }}
+      {{ fields.sliderField('is_recursive', creation or view.is_recursive ? 1 : 0, __('Child entities'), {
+         'add_field_html': '<div class="form-hint">' ~ __('Each person only sees the costs of the entities they may read.', 'finops')|e ~ '</div>',
+      }) }}
+      {% if can_share %}
+         {{ fields.dropdownField('Group', 'groups_id', creation ? 0 : view.groups_id, __('Shared with the group', 'finops'), {
+            'add_field_html': '<div class="form-hint">' ~ __('Empty: a personal view, seen by you and its recipients only.', 'finops')|e ~ '</div>',
+         }) }}
+      {% endif %}
+      {{ fields.dropdownArrayField('frequency', creation ? 'none' : view.frequency, frequencies, __('Send by email', 'finops'), {
+         'add_field_html': '<div class="form-hint">' ~ __('You are the first recipient. Add or remove people once the view is saved.', 'finops')|e ~ '</div>',
+      }) }}
+      <button type="submit" name="{{ creation ? 'add' : 'update' }}" value="1" class="btn btn-primary">
+         <i class="ti ti-device-floppy me-1"></i>{{ creation ? __('Add') : __('Save') }}
+      </button>
+   </form>
+{% endmacro %}
+
+{% import 'components/form/fields_macros.html.twig' as fields %}
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'costview',
+      purpose: __('Keep the cost views you look at often, and receive them by email.', 'finops'),
+      expected: __('Create a view, open it when you need it, then choose how often to send it and to whom.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   <div class="mb-3">
+      <a href="{{ page_url }}?new=1" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('New view', 'finops') }}</a>
+   </div>
+
+   {% if creating %}
+      <div class="card mb-3" style="max-width: 1100px;">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-plus me-2"></i>{{ __('New view', 'finops') }}</h3>
+            <div class="card-actions"><a href="{{ page_url }}" class="btn btn-sm btn-ghost-secondary">{{ __('Cancel') }}</a></div>
+         </div>
+         <div class="card-body">
+            {{ ui.form(null, page_url, entity, can_share, choices, groupings, periods, frequencies) }}
+         </div>
+      </div>
+   {% endif %}
+
+   {% if selected %}
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title">
+               <i class="ti ti-bookmark me-2"></i>{{ selected.name }}
+               <span class="badge bg-info-subtle text-info-emphasis ms-2"><i class="ti ti-calendar-month me-1"></i>{{ selected.period_label }} ({{ report.from }}{{ report.from != report.to ? ' - ' ~ report.to : '' }})</span>
+            </h3>
+            <div class="card-actions">
+               {% if report.rows is not empty %}
+                  <a href="{{ export_url }}?id={{ selected.id }}" class="btn btn-sm btn-outline-primary"><i class="ti ti-file-download me-1"></i>{{ __('Export (CSV)', 'finops') }}</a>
+               {% endif %}
+               <a href="{{ page_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-x me-1"></i>{{ __('Close') }}</a>
+            </div>
+         </div>
+         <div class="card-body">
+            <p class="mb-0">
+               <i class="ti ti-stack me-1"></i>{{ selected.entity }}{% if selected.is_recursive %} <span class="text-muted small">({{ __('Child entities') }})</span>{% endif %}
+               {% for value in [selected.provider, selected.account, selected.service]|filter(v => v != '') %}
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1"><i class="ti ti-filter me-1"></i>{{ value }}</span>
+               {% endfor %}
+            </p>
+         </div>
+         {% if report.rows is empty %}
+            <div class="card-body">
+               <p class="text-muted mb-0">{{ __('No cost to show for this period with your rights.', 'finops') }}</p>
+            </div>
+         {% else %}
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table table-striped">
+                  <thead>
+                     <tr>
+                        <th>{{ selected.grouping_label }}</th>
+                        <th class="text-end">{{ __('Cost', 'finops') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for row in report.rows %}
+                        <tr>
+                           <td>{{ row.label ?: '-' }}</td>
+                           <td class="text-end">{{ row.amount|number_format(2, '.', ' ') }} {{ row.currency }}</td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+                  <tfoot>
+                     {% for currency, total in report.totals %}
+                        <tr class="fw-bold">
+                           <td>{{ __('Total', 'finops') }}</td>
+                           <td class="text-end">{{ total|number_format(2, '.', ' ') }} {{ currency }}</td>
+                        </tr>
+                     {% endfor %}
+                  </tfoot>
+               </table>
+            </div>
+         {% endif %}
+
+         {% if editable %}
+            <div class="card-body">
+               <h4><i class="ti ti-mail me-1"></i>{{ __('Sending by email', 'finops') }}</h4>
+               <p>{{ selected.frequency_label }}. <span class="text-muted">{{ __('Each person receives only the costs they may read, and nothing without the right to read them.', 'finops') }}</span></p>
+               {% if selected.frequency != 'none' and not sending_on %}
+                  <div class="alert alert-warning" role="status">
+                     <i class="ti ti-alert-triangle me-1"></i>{{ __('Nothing is sent for now: an administrator must turn on the notifications and the automatic action "costviewreports" in the Setup menu.', 'finops') }}
+                  </div>
+               {% endif %}
+               {% if recipients is empty %}
+                  <p class="text-muted">{{ __('No recipient.', 'finops') }}</p>
+               {% else %}
+                  <ul class="list-unstyled">
+                     {% for recipient in recipients %}
+                        <li class="d-flex align-items-center gap-2">
+                           <span><i class="ti {{ recipient.is_group ? 'ti-users-group' : 'ti-user' }} me-1"></i>{{ recipient.name }}</span>
+                           {% if not recipient.reads %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Receives nothing: no right on these costs', 'finops')} %}
+                           {% endif %}
+                           <form method="post" action="{{ page_url }}" class="d-inline">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                              <input type="hidden" name="id" value="{{ selected.id }}" />
+                              <button type="submit" name="remove_recipient" value="{{ recipient.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove this recipient', 'finops') }}" aria-label="{{ __('Remove this recipient', 'finops') }}"><i class="ti ti-trash"></i></button>
+                           </form>
+                        </li>
+                     {% endfor %}
+                  </ul>
+               {% endif %}
+               <form method="post" action="{{ page_url }}" style="max-width: 1100px;">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                  <input type="hidden" name="id" value="{{ selected.id }}" />
+                  {% if can_share %}
+                     {{ fields.dropdownField('User', 'users_id', 0, __('User'), {'right': 'all', 'entity': selected.entities_id, 'entity_sons': selected.is_recursive}) }}
+                     {{ fields.dropdownField('Group', 'groups_id', 0, __('Group')) }}
+                     <button type="submit" name="add_user" value="1" class="btn btn-outline-primary"><i class="ti ti-user-plus me-1"></i>{{ __('Add this person', 'finops') }}</button>
+                     <button type="submit" name="add_group" value="1" class="btn btn-outline-primary"><i class="ti ti-users-plus me-1"></i>{{ __('Add this group', 'finops') }}</button>
+                  {% else %}
+                     <button type="submit" name="add_me" value="1" class="btn btn-outline-primary"><i class="ti ti-user-plus me-1"></i>{{ __('Send it to me', 'finops') }}</button>
+                  {% endif %}
+               </form>
+            </div>
+            {% if history is not empty %}
+               <div class="card-body">
+                  <h4><i class="ti ti-history me-1"></i>{{ __('Sending log', 'finops') }}</h4>
+                  <ul class="list-unstyled mb-0">
+                     {% for sending in history %}
+                        <li>
+                           {{ sending.date|date('Y-m-d H:i') }} : {{ sending.user }} ({{ sending.period }})
+                           {% set status = statuses[sending.status]|default({kind: 'neutral', label: sending.status}) %}
+                           {% include '@finops/_badge.html.twig' with {kind: status.kind, label: status.label} %}
+                        </li>
+                     {% endfor %}
+                  </ul>
+               </div>
+            {% endif %}
+            <div class="card-body">
+               <h4><i class="ti ti-settings me-1"></i>{{ __('Edit the view', 'finops') }}</h4>
+               <div style="max-width: 1100px;">{{ ui.form(selected, page_url, entity, can_share, choices, groupings, periods, frequencies) }}</div>
+            </div>
+            <div class="card-footer">
+               <form method="post" action="{{ page_url }}" onsubmit="return confirm('{{ __('Delete this view, its recipients and its sending log?', 'finops')|e('js') }}');">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                  <input type="hidden" name="id" value="{{ selected.id }}" />
+                  <button type="submit" name="purge" value="1" class="btn btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Delete permanently') }}</button>
+               </form>
+            </div>
+         {% endif %}
+      </div>
+   {% endif %}
+
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-list me-2"></i>{{ __('Saved views', 'finops') }}</h3>
+      </div>
+      {% if rows is empty %}
+         <div class="card-body"><p class="text-muted mb-0">{{ __('No saved view yet.', 'finops') }}</p></div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table table-striped">
+               <thead>
+                  <tr>
+                     <th>{{ __('Name') }}</th>
+                     <th>{{ __('Period', 'finops') }}</th>
+                     <th>{{ __('Grouped by', 'finops') }}</th>
+                     <th>{{ __('Entity') }}</th>
+                     <th>{{ __('Created by') }}</th>
+                     <th>{{ __('Group') }}</th>
+                     <th>{{ __('Send by email', 'finops') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in rows %}
+                     <tr>
+                        <td><a href="{{ page_url }}?id={{ row.id }}"><i class="ti ti-bookmark me-1"></i>{{ row.name }}</a></td>
+                        <td>{{ row.period_label }}</td>
+                        <td>{{ row.grouping_label }}</td>
+                        <td>{{ row.entity }}</td>
+                        <td>{{ row.owner }}</td>
+                        <td>{{ row.group ?: '-' }}</td>
+                        <td>{{ row.frequency_label }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>
