@@ -101,7 +101,8 @@ final class NativeCostTest extends TestCase
     private function contract(array $input = [], float $cost = 365.0): int
     {
         $id = $this->add(new Contract(), $input + [
-            'name' => 'Support contract', 'entities_id' => $this->entity, 'begin_date' => '2019-01-01', 'duration' => 12,
+            'name' => 'Support contract', 'entities_id' => $this->entity, 'begin_date' => '2019-01-01',
+            'duration' => 12,
         ]);
         $this->add(new ContractCost(), [
             'contracts_id' => $id, 'name' => 'year', 'begin_date' => '2019-01-01', 'end_date' => '2019-12-31',
@@ -309,7 +310,8 @@ final class NativeCostTest extends TestCase
     public function testFiltersAndLabels(): void
     {
         $this->assertSame(['view' => 'all', 'days' => 60], NativeCostReport::filters(['view' => ['x'], 'days' => 'x']));
-        $this->assertSame(['view' => 'due', 'days' => 730], NativeCostReport::filters(['view' => 'due', 'days' => 9999]));
+        $filters = NativeCostReport::filters(['view' => 'due', 'days' => 9999]);
+        $this->assertSame(['view' => 'due', 'days' => 730], $filters);
         $this->assertSame(NativeCost::DECISIONS, array_keys(NativeCostReport::decisions()));
         $this->assertCount(4, NativeCostReport::rules());
     }

@@ -103,7 +103,8 @@ final class NativeCostReport
      */
     public static function rows(array $items, array $filters, string $today): array
     {
-        $entities = SupportNames::tree('glpi_entities', array_values(array_unique(array_column($items, 'entities_id'))));
+        $entityIds = array_values(array_unique(array_column($items, 'entities_id')));
+        $entities = SupportNames::tree('glpi_entities', $entityIds);
         $users = SupportNames::users(array_values(array_filter(array_unique(array_column($items, 'decided_by')))));
         $products = self::m365Products();
         $rows = [];

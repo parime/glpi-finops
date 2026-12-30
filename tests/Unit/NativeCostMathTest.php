@@ -85,7 +85,8 @@ final class NativeCostMathTest extends TestCase
         $this->assertEqualsWithDelta(1000.01, $total, 0.0001);
         $this->assertSame(0.0, NativeCostMath::share(1000.01, $period, '2025-10'));
         $this->assertSame(0.0, NativeCostMath::share(1000.01, $period, '2026-12'));
-        $this->assertSame(-31.0, NativeCostMath::share(-365.0, ['from' => '2026-01-01', 'to' => '2026-12-31'], '2026-03'));
+        $year = ['from' => '2026-01-01', 'to' => '2026-12-31'];
+        $this->assertSame(-31.0, NativeCostMath::share(-365.0, $year, '2026-03'));
         $this->assertSame(50.0, NativeCostMath::share(50.0, ['from' => '2026-03-31', 'to' => '2026-03-31'], '2026-03'));
     }
 

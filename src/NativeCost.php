@@ -373,7 +373,8 @@ final class NativeCost
         $saved = 0;
         foreach (array_unique($keys) as $key) {
             [$itemtype, $id] = explode(':', $key, 2) + [1 => '0'];
-            if (!in_array($itemtype, $types, true)) {
+            // Pour GLPI, l'identifiant 0 est un nouvel objet, que can() accepterait.
+            if (!in_array($itemtype, $types, true) || (int) $id <= 0) {
                 continue;
             }
             $item = new $itemtype();
