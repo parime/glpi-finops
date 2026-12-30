@@ -84,25 +84,36 @@
       </h3>
    </div>
    <div class="card-body">
+      {% set billing_hint = __(
+         'Google bills a query by the volume it reads. The volume is estimated first, for free.',
+         'finops'
+      ) %}
       <div class="alert alert-info">
-         <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which rights?', 'finops') }}</h4>
-         <ul>
-            <li>{{ __('In Google Cloud, turn on the standard or detailed billing export to BigQuery.', 'finops') }}</li>
-            <li>{{ __('The detailed export adds the cost of each resource and reads a larger volume.', 'finops') }}</li>
-            <li>
-               {{ __('Create a service account with only these two roles, then a JSON key for it:', 'finops') }}
-               <ul>
-                  <li>{{ __('BigQuery Data Viewer on the export dataset;', 'finops') }}</li>
-                  <li>{{ __('BigQuery Job User on the project that runs the queries.', 'finops') }}</li>
-               </ul>
-            </li>
-            <li>{{ __('The plugin only reads. The key is encrypted by GLPI and never shown again.', 'finops') }}</li>
-         </ul>
-         <h4 class="alert-title"><i class="ti ti-coin me-1"></i>{{ __('What does a read cost?', 'finops') }}</h4>
-         <p class="mb-0">
-            {{ __('Google bills a query by the volume it reads. The volume is estimated first, for free.', 'finops') }}
-            {{ __('Nothing is read until someone clicks Read now on the import page.', 'finops') }}
-         </p>
+         {# Un seul bloc : les alertes de GLPI 12 placent leurs enfants côte à côte. #}
+         <div>
+            <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which rights?', 'finops') }}</h4>
+            <ul>
+               <li>
+                  {{ __('In Google Cloud, turn on the standard or detailed billing export to BigQuery.', 'finops') }}
+               </li>
+               <li>
+                  {{ __('The detailed export adds the cost of each resource and reads a larger volume.', 'finops') }}
+               </li>
+               <li>
+                  {{ __('Create a service account with only these two roles, then a JSON key for it:', 'finops') }}
+                  <ul>
+                     <li>{{ __('BigQuery Data Viewer on the export dataset;', 'finops') }}</li>
+                     <li>{{ __('BigQuery Job User on the project that runs the queries.', 'finops') }}</li>
+                  </ul>
+               </li>
+               <li>{{ __('The plugin only reads. The key is encrypted by GLPI and never shown again.', 'finops') }}</li>
+            </ul>
+            <h4 class="alert-title"><i class="ti ti-coin me-1"></i>{{ __('What does a read cost?', 'finops') }}</h4>
+            <p class="mb-0">
+               {{ billing_hint }}
+               {{ __('Nothing is read until someone clicks Read now on the import page.', 'finops') }}
+            </p>
+         </div>
       </div>
       {% if gcp_accounts is not empty %}
          <div class="table-responsive mb-3">
