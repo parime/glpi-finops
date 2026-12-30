@@ -27,6 +27,7 @@ use GlpiPlugin\Finops\CustomerCredits;
 use GlpiPlugin\Finops\DashboardCards;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\Profile;
+use GlpiPlugin\Finops\ProviderSupplier;
 use GlpiPlugin\Finops\Resource;
 use GlpiPlugin\Finops\TimeCredit;
 use GlpiPlugin\Finops\UnderusedTicket;
@@ -101,6 +102,9 @@ function plugin_init_finops(): void
         \GlpiPlugin\Finops\SangforAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\ScalewayAccount::SECURED_FIELDS
     );
+
+    // Fournisseur de GLPI supprimé : ses liens avec les fournisseurs de coûts aussi (issue #14).
+    $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['finops'] = [Supplier::class => [ProviderSupplier::class, 'forget']];
 
     // Cartes du tableau de bord natif de GLPI (issue #23), proposées avec le droit de lecture du plugin.
     $PLUGIN_HOOKS[Hooks::DASHBOARD_CARDS]['finops'] = [DashboardCards::class, 'cards'];

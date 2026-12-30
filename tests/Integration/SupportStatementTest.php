@@ -363,6 +363,7 @@ final class SupportStatementTest extends TestCase
                 'export_url' => '/x', 'form_url' => '/form', 'filters' => $this->filters(),
                 'statement' => $statement, 'statuses' => SupportStatement::statuses(), 'max_lines' => 1,
                 'can_manage' => true, 'can_reopen' => true, 'close_refusal' => $refusal, 'config_url' => '/config',
+                'credits' => [], 'entities' => SupportStatement::names($statement), 'pdf_refusal' => '',
             ]
         );
         $html = $render($statement);
