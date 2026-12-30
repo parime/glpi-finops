@@ -4034,3 +4034,9 @@ msgstr "Your GLPI rights do not let you read the tasks of the tickets: ask your 
 
 msgid "Not closed"
 msgstr "Not closed"
+
+msgid "Not saved: the server address or the certificate check changed. Enter the user name and the password again: a saved login is only used with the server it was entered for."
+msgstr "Not saved: the server address or the certificate check changed. Enter the user name and the password again: a saved login is only used with the server it was entered for."
+
+msgid "Not saved: the API region changed. Enter the three OVHcloud keys again: saved keys are only used with the region they were entered for."
+msgstr "Not saved: the API region changed. Enter the three OVHcloud keys again: saved keys are only used with the region they were entered for."

@@ -152,8 +152,32 @@ class SangforAccount extends RecordBase
             }
             $clean[$field] = (new GLPIKey())->encrypt($field === 'username' ? trim($value) : $value);
         }
+        if (!$creation && !$this->keepsLogin($clean)) {
+            return $this->refuse(__(
+                'Not saved: the server address or the certificate check changed. Enter the user name and the '
+                . 'password again: a saved login is only used with the server it was entered for.',
+                'finops'
+            ));
+        }
 
         return $clean;
+    }
+
+    /**
+     * L'identifiant et le mot de passe enregistrés restent liés à leur serveur : même adresse et
+     * certificat toujours vérifié, ou les deux saisis de nouveau.
+     *
+     * @param array<string, mixed> $clean valeurs à enregistrer
+     */
+    private function keepsLogin(array $clean): bool
+    {
+        if (isset($clean['username'], $clean['password'])) {
+            return true;
+        }
+        $saved = (string) ($this->fields['url'] ?? '');
+        $unchecked = !empty($clean['allow_self_signed']) && empty($this->fields['allow_self_signed']);
+
+        return !$unchecked && SecretBinding::sameServer($saved, (string) ($clean['url'] ?? $saved));
     }
 
     private function refuse(string $message): false
