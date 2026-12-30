@@ -4371,11 +4371,6 @@ msgstr "Which application and which permissions?"
 msgid "Who sees these licenses: the users of this entity."
 msgstr "Who sees these licenses: the users of this entity."
 
-msgid "%d assigned beyond the licenses bought"
-msgid_plural "%d assigned beyond the licenses bought"
-msgstr[0] "%d assigned beyond the licenses bought"
-msgstr[1] "%d assigned beyond the licenses bought"
-
 msgid "%d license"
 msgid_plural "%d licenses"
 msgstr[0] "%d license"
@@ -4520,3 +4515,9 @@ msgstr "Microsoft 365 licenses paid for and not used, estimated monthly saving:"
 
 msgid "Microsoft 365 licenses: find those paid for and not used."
 msgstr "Microsoft 365 licenses: find those paid for and not used."
+
+msgid "Licenses available"
+msgstr "Licenses available"
+
+msgid "including %d more than bought"
+msgstr "including %d more than bought"

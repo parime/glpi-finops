@@ -196,7 +196,7 @@
                      <th>{{ __('Product', 'finops') }}</th>
                      <th class="text-end">{{ __('Bought', 'finops') }}</th>
                      <th class="text-end">{{ __('Assigned', 'finops') }}</th>
-                     <th class="text-end">{{ __('Available', 'finops') }}</th>
+                     <th class="text-end">{{ __('Licenses available', 'finops') }}</th>
                      <th class="text-end">{{ __('Suspended', 'finops') }}</th>
                      <th>{{ __('Monthly price of one license', 'finops') }}</th>
                      <th>{{ __('Assigned to nobody, per month', 'finops') }}</th>
@@ -210,15 +210,15 @@
                         <td>
                            <strong>{{ row.name }}</strong>
                            <div class="small text-muted text-break">{% if row.part_number and row.part_number != row.name %}{{ row.part_number }} · {% endif %}{{ row.tenant }}</div>
-                           {% if row.over_assigned > 0 %}
-                              {% include '@finops/_badge.html.twig' with {kind: 'warning', label: _n('%d assigned beyond the licenses bought', '%d assigned beyond the licenses bought', row.over_assigned, 'finops')|format(row.over_assigned)} %}
-                           {% endif %}
                         </td>
                         <td class="text-end">
                            {{ ui.units(row.enabled) }}
                            {% if row.warning > 0 %}<div class="small text-warning-emphasis">{{ __('+ %d expired, still usable', 'finops')|format(row.warning) }}</div>{% endif %}
                         </td>
-                        <td class="text-end">{{ ui.units(row.consumed) }}</td>
+                        <td class="text-end">
+                           {{ ui.units(row.consumed) }}
+                           {% if row.over_assigned > 0 %}<div class="small text-warning-emphasis">{{ __('including %d more than bought', 'finops')|format(row.over_assigned) }}</div>{% endif %}
+                        </td>
                         <td class="text-end">{% if row.assignable %}{{ ui.units(row.unassigned) }}{% else %}<span class="small text-muted">{{ __('For the whole organization', 'finops') }}</span>{% endif %}</td>
                         <td class="text-end">
                            {{ ui.units(row.suspended) }}
@@ -239,7 +239,9 @@
                               <div><a href="{{ page_url }}?price={{ row.id }}#finops-m365-price" class="small text-decoration-underline"><i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ row.monthly_price is null ? __('Give the price', 'finops') : __('Change the price', 'finops') }}</a></div>
                            {% endif %}
                         </td>
-                        <td>{% if row.assignable %}{{ ui.finding(row, row.unassigned_cost, followed[row.sku_id ~ ':unassigned'] ?? null, states, reco_url, can_ticket) }}{% endif %}</td>
+                        <td>{% if row.assignable %}
+                           {{ row.unassigned is null ? ui.units(null) : _n('%d license', '%d licenses', row.unassigned, 'finops')|format(row.unassigned) }}
+                           {{ ui.finding(row, row.unassigned_cost, followed[row.sku_id ~ ':unassigned'] ?? null, states, reco_url, can_ticket) }}{% endif %}</td>
                         <td>
                            {{ row.disabled is null ? ui.units(null) : _n('%d license', '%d licenses', row.disabled, 'finops')|format(row.disabled) }}
                            {{ ui.finding(row, row.disabled_cost, followed[row.sku_id ~ ':disabled'] ?? null, states, reco_url, can_ticket) }}

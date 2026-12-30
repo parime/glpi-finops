@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 09:11+0000\n"
+"POT-Creation-Date: 2026-12-30 09:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1881,7 +1881,7 @@ msgid "Time credit manager"
 msgstr ""
 
 #: src/NotificationTargetTimeCredit.php:121 templates/config.html.twig
-#: templates/m365_licenses.html.twig templates/timecredits.html.twig
+#: templates/timecredits.html.twig
 msgid "Available"
 msgstr ""
 
@@ -5294,13 +5294,6 @@ msgstr ""
 
 #: templates/m365_licenses.html.twig
 #, php-format
-msgid "%d assigned beyond the licenses bought"
-msgid_plural "%d assigned beyond the licenses bought"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/m365_licenses.html.twig
-#, php-format
 msgid "%d license"
 msgid_plural "%d licenses"
 msgstr[0] ""
@@ -5422,6 +5415,10 @@ msgid "Give the price"
 msgstr ""
 
 #: templates/m365_licenses.html.twig
+msgid "Licenses available"
+msgstr ""
+
+#: templates/m365_licenses.html.twig
 msgid "Licenses bought"
 msgstr ""
 
@@ -5530,6 +5527,11 @@ msgstr ""
 
 #: templates/m365_licenses.html.twig
 msgid "Where the price comes from"
+msgstr ""
+
+#: templates/m365_licenses.html.twig
+#, php-format
+msgid "including %d more than bought"
 msgstr ""
 
 #: templates/optimization.html.twig
