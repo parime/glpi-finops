@@ -146,6 +146,32 @@ final class SupportAccess
     }
 
     /**
+     * Éléments lisibles parmi ces identifiants, en une seule requête, quelle que soit la longueur de
+     * la liste.
+     *
+     * @param class-string<CommonITILObject> $itemtype
+     * @param list<int> $ids
+     * @return array<int, true> Identifiants lisibles, en clés.
+     */
+    public static function readable(string $itemtype, array $ids): array
+    {
+        global $DB;
+
+        $where = $ids === [] ? null : self::items($itemtype);
+        if ($where === null) {
+            return [];
+        }
+        $table = $itemtype::getTable();
+        $where[] = [$table . '.id' => array_values(array_unique($ids))];
+        $readable = [];
+        foreach ($DB->request(['SELECT' => $table . '.id', 'FROM' => $table, 'WHERE' => $where]) as $row) {
+            $readable[(int) $row['id']] = true;
+        }
+
+        return $readable;
+    }
+
+    /**
      * Tickets lisibles sans le droit « Voir tous les tickets » (Ticket::canViewItem()).
      *
      * @return list<array<mixed>>
