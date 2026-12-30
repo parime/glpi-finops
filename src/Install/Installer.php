@@ -21,6 +21,7 @@ namespace GlpiPlugin\Finops\Install;
 
 use DBConnection;
 use GlpiPlugin\Finops\Config;
+use GlpiPlugin\Finops\CustomerCredits;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\PluginVersion;
 use GlpiPlugin\Finops\SetupWizard;
@@ -52,13 +53,17 @@ final class Installer
             ProfileRight::addProfileRights([Menu::RIGHTNAME]);
             $this->grantToAdministrators(READ | CREATE | UPDATE | PURGE);
         }
+        // Vue client des forfaits (issue #156) : donnée à aucun profil, l'administrateur choisit.
+        if (countElementsInTable('glpi_profilerights', ['name' => CustomerCredits::RIGHTNAME]) === 0) {
+            ProfileRight::addProfileRights([CustomerCredits::RIGHTNAME]);
+        }
 
         return true;
     }
 
     public function uninstall(Migration $migration): bool
     {
-        ProfileRight::deleteProfileRights([Menu::RIGHTNAME]);
+        ProfileRight::deleteProfileRights([Menu::RIGHTNAME, CustomerCredits::RIGHTNAME]);
         Config::uninstall();
         PluginVersion::uninstall('finops');
         SetupWizard::uninstall();

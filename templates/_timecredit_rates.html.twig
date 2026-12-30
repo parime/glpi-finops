@@ -1,0 +1,85 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Tarifs d'un forfait de temps par catégorie de tâche (issue #156, TimeCreditRates), fiche du forfait :
+   valeur du temps décompté par tarif, tarifs et leur date de début, ajout et suppression. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+<div class="card mb-3" style="max-width: 1200px;" id="finops-timecredit-rates">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-coins me-2"></i>{{ __('Rates by task category', 'finops') }}</h3>
+   </div>
+   <div class="card-body">
+      <p class="text-muted">{{ __('A task is valued at the rate in force on its date: the rate of its category, else of the closest parent category, else of all categories, else the hourly rate of the time credit. A new rate does not change the tasks done before its first day.', 'finops') }}</p>
+      {% if selected.value_by_rate is not empty %}
+         <h4>{{ __('Value of the consumed time', 'finops') }}</h4>
+         <ul class="mb-2">
+            {% for line in selected.value_by_rate %}
+               <li>{{ __('%1$s hours at %2$s: %3$s', 'finops')|format(line.hours|number_format(2, '.', ' '), line.rate|number_format(2, '.', ' ') ~ ' ' ~ selected.currency, line.amount|number_format(2, '.', ' ') ~ ' ' ~ selected.currency) }}</li>
+            {% endfor %}
+         </ul>
+         <p class="small text-muted">{{ __('The hours of each rate are added up, then the amount is rounded to the cent.', 'finops') }}</p>
+      {% endif %}
+      {% if selected.unrated_hours > 0 %}
+         <div class="alert alert-warning" role="status"><i class="ti ti-coin-off me-2"></i>{{ __('Hours without a rate, missing from the value: %s.', 'finops')|format(selected.unrated_hours|number_format(2, '.', ' ')) }}</div>
+      {% endif %}
+   </div>
+   {% if rates is not empty %}
+      <div class="table-responsive">
+         <table class="table table-sm table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th scope="col">{{ __('Task category', 'finops') }}</th>
+                  <th scope="col">{{ __('From', 'finops') }}</th>
+                  <th scope="col" class="text-end">{{ __('Hourly rate', 'finops') }}</th>
+                  <th scope="col">{{ __('Status', 'finops') }}</th>
+                  <th scope="col"><span class="visually-hidden">{{ __('Delete') }}</span></th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for rate in rates %}
+                  <tr>
+                     <td>{{ rate.category ?: __('All the other categories', 'finops') }}</td>
+                     <td>{{ rate.begin_date }}</td>
+                     <td class="text-end">{{ rate.rate|number_format(2, '.', ' ') }} {{ selected.currency }}</td>
+                     <td>{% if rate.current %}{% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('In force', 'finops')} %}{% else %}{% include '@finops/_badge.html.twig' with {kind: 'neutral', label: rate.begin_date > 'now'|date('Y-m-d') ? __('Upcoming', 'finops') : __('Replaced', 'finops')} %}{% endif %}</td>
+                     <td class="text-end">
+                        {% if can_manage %}
+                           <form method="post" action="{{ page_url }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                              <input type="hidden" name="id" value="{{ selected.id }}" />
+                              <button type="submit" name="delete_rate" value="{{ rate.id }}" class="btn btn-sm btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Delete') }}</button>
+                           </form>
+                        {% endif %}
+                     </td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+   {% if can_manage %}
+      <div class="card-body">
+         <form method="post" action="{{ page_url }}" autocomplete="off">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+            <input type="hidden" name="id" value="{{ selected.id }}" />
+            {{ fields.dropdownField('TaskCategory', 'taskcategories_id', 0, __('Task category', 'finops'), {
+               'add_field_html': '<div class="form-hint">' ~ __('Applies to its subcategories too. Empty: all the categories without their own rate.', 'finops')|e ~ '</div>',
+            }) }}
+            {{ fields.textField('category_rate', '', __('Hourly rate', 'finops') ~ ' (' ~ selected.currency ~ ')', {'required': true, 'maxlength': 12}) }}
+            {{ fields.dateField('rate_begin', selected.begin_date, __('First day', 'finops'), {'required': true}) }}
+            <button type="submit" name="add_rate" value="1" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('Save the rate', 'finops') }}</button>
+         </form>
+      </div>
+   {% endif %}
+</div>

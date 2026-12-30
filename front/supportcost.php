@@ -37,6 +37,7 @@ TemplateRenderer::getInstance()->display('@finops/supportcost.html.twig', [
     'page_url'   => Menu::url(Menu::TAB_SUPPORT),
     'costs_url'  => Menu::url(Menu::TAB_SUPPORT),
     'time_url'   => Menu::url(Menu::TAB_SUPPORT_TIME),
+    'uncovered_url' => Menu::url(Menu::TAB_SUPPORT_UNCOVERED),
     'export_url' => Menu::url('supportcost.export'),
     'filters'    => $filters,
     'dimensions' => SupportCost::dimensions(),

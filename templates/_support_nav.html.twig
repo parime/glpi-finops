@@ -13,8 +13,10 @@
  # -------------------------------------------------------------------------
  #}
 
-{# Sous-pages des coûts du support (issue #166) : rapport des coûts, relevé du temps passé. #}
+{# Sous-pages des coûts du support (issues #166 et #156) : rapport des coûts, relevé du temps passé, tickets
+   hors contrat. #}
 <div class="mb-3 d-flex flex-wrap gap-2">
    <a href="{{ costs_url|default('') }}" class="btn {{ current|default('') == 'costs' ? 'btn-primary' : 'btn-outline-primary' }}"{% if current|default('') == 'costs' %} aria-current="page"{% endif %}><i class="ti ti-headset me-1"></i>{{ __('Support costs', 'finops') }}</a>
    <a href="{{ time_url|default('') }}" class="btn {{ current|default('') == 'time' ? 'btn-primary' : 'btn-outline-primary' }}"{% if current|default('') == 'time' %} aria-current="page"{% endif %}><i class="ti ti-clock-hour-4 me-1"></i>{{ __('Time spent by customer', 'finops') }}</a>
+   <a href="{{ uncovered_url|default('') }}" class="btn {{ current|default('') == 'uncovered' ? 'btn-primary' : 'btn-outline-primary' }}"{% if current|default('') == 'uncovered' %} aria-current="page"{% endif %}><i class="ti ti-file-off me-1"></i>{{ __('Tickets outside any contract', 'finops') }}</a>
 </div>

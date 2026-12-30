@@ -30,6 +30,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
   défaut, compté sur décision pour ne jamais additionner deux fois la même facture.
 - **Dépendance aux fournisseurs** : part de chacun dans la dépense, fournisseurs de GLPI reliés et, avec
   GRC Manager, criticité, risques et coût des processus métier.
+- **Coût des applications** : serveurs, conteneurs, contrats et licences de chaque application de GLPI, sans
+  rien compter deux fois ; ce qui n'a pas de coût connu est signalé.
 - **Coûts par fournisseur et par mois**, une table par devise : le plugin n'additionne jamais deux
   devises.
 

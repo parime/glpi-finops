@@ -124,6 +124,96 @@ final class TimeCreditMath
     }
 
     /**
+     * Tarif horaire d'une tâche le jour $day (AAAA-MM-JJ) : dernier tarif entré en vigueur pour sa
+     * catégorie, sinon pour la catégorie parente la plus proche, sinon pour toutes les catégories (0),
+     * sinon $default. null : aucun tarif connu ; 0 : gratuit.
+     *
+     * @param array<int, array<string, float>> $rates Par catégorie, puis par date de début.
+     * @param list<int> $categories Catégorie de la tâche, puis ses parentes, de la plus proche à la racine.
+     */
+    public static function rateAt(array $rates, array $categories, string $day, ?float $default): ?float
+    {
+        foreach ([...$categories, 0] as $category) {
+            $best = null;
+            foreach ($rates[$category] ?? [] as $begin => $rate) {
+                if ($begin <= $day && ($best === null || $begin > $best)) {
+                    $best = $begin;
+                }
+            }
+            if ($best !== null) {
+                return $rates[$category][$best];
+            }
+        }
+
+        return $default;
+    }
+
+    /**
+     * Catégorie et ses parentes, de la plus proche à la racine (une boucle dans l'arbre s'arrête).
+     *
+     * @param array<int, int> $parents Catégorie parente, par catégorie.
+     * @return list<int>
+     */
+    public static function lineage(int $category, array $parents): array
+    {
+        $lineage = [];
+        while ($category > 0 && !in_array($category, $lineage, true)) {
+            $lineage[] = $category;
+            $category = $parents[$category] ?? 0;
+        }
+
+        return $lineage;
+    }
+
+    /**
+     * Valeur du temps décompté et de sa part au-delà du crédit disponible, les tâches étant prises
+     * dans l'ordre. Arrondi : le temps de chaque tarif est additionné, multiplié puis arrondi au
+     * centième ; les totaux additionnent ces montants arrondis.
+     *
+     * @param list<array{seconds: int, rate: float|null}> $tasks
+     * @return array{rates: list<array{rate: float, hours: float, amount: float}>, total: float,
+     *     overrun: float, unrated: float} unrated : heures sans tarif, hors des montants.
+     */
+    public static function valuation(array $tasks, float $availableHours): array
+    {
+        $left = (int) round(max(0.0, $availableHours) * 3600);
+        $all = [];
+        $over = [];
+        $unrated = 0;
+        foreach ($tasks as $task) {
+            $beyond = max(0, $task['seconds'] - $left);
+            $left = max(0, $left - $task['seconds']);
+            if ($task['seconds'] <= 0) {
+                continue;
+            }
+            if ($task['rate'] === null) {
+                $unrated += $task['seconds'];
+                continue;
+            }
+            $key = sprintf('%015.4F', $task['rate']);
+            $all[$key] = ($all[$key] ?? 0) + $task['seconds'];
+            $over[$key] = ($over[$key] ?? 0) + $beyond;
+        }
+        krsort($all, SORT_STRING);
+        $amount = static fn (string $key, int $seconds): float => round($seconds * (float) $key / 3600, 2);
+        $rates = [];
+        $overrun = 0.0;
+        foreach ($all as $key => $seconds) {
+            $rates[] = [
+                'rate' => (float) $key, 'hours' => round($seconds / 3600, 2), 'amount' => $amount($key, $seconds),
+            ];
+            $overrun += $amount($key, $over[$key]);
+        }
+
+        return [
+            'rates'   => $rates,
+            'total'   => round(array_sum(array_column($rates, 'amount')), 2),
+            'overrun' => round($overrun, 2),
+            'unrated' => round($unrated / 3600, 2),
+        ];
+    }
+
+    /**
      * Part consommée du crédit disponible, en pour cent (arrondie à l'entier inférieur).
      */
     public static function ratio(float $available, float $consumed): int

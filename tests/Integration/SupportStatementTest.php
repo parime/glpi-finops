@@ -28,6 +28,7 @@ use GlpiPlugin\Finops\Install\SupportTables;
 use GlpiPlugin\Finops\Install\TimeCreditTables;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\SupportAccess;
+use GlpiPlugin\Finops\SupportFees;
 use GlpiPlugin\Finops\SupportMath;
 use GlpiPlugin\Finops\SupportNames;
 use GlpiPlugin\Finops\SupportRates;
@@ -89,7 +90,9 @@ final class SupportStatementTest extends TestCase
         $saved = Config::saveSupport([
             'support_rate' => '75,5', 'support_free_categories' => [(string) $category, '999999', 'x', ['1']],
         ]);
-        $this->assertSame(['support_rate' => '75.5', 'support_free_categories' => (string) $category], $saved);
+        $this->assertSame([
+            'support_rate' => '75.5', 'support_free_categories' => (string) $category, 'credit_ticket_costs' => '0',
+        ], $saved);
         $this->assertSame(75.5, SupportRates::defaultRate());
         $this->assertSame([$category], SupportRates::freeCategories());
         $this->assertSame('', Config::saveSupport(['support_rate' => 'abc'])['support_rate']);
@@ -286,7 +289,7 @@ final class SupportStatementTest extends TestCase
         // enregistrer l'onglet effacerait les catégories choisies.
         $category = $this->make(\TaskCategory::class, ['name' => 'Trajet fictif 166', 'entities_id' => 0]);
         $html = \Glpi\Application\View\TemplateRenderer::getInstance()->render('@finops/_config_support.html.twig', [
-            'values' => ['support_rate' => ''], 'currency' => 'EUR', 'support_rates' => [],
+            'values' => ['support_rate' => '', 'credit_ticket_costs' => 0], 'currency' => 'EUR', 'support_rates' => [],
             'support_categories' => [$category],
         ]);
         $this->assertStringContainsString('Trajet fictif 166', $html);
@@ -363,6 +366,8 @@ final class SupportStatementTest extends TestCase
                 'export_url' => '/x', 'form_url' => '/form', 'filters' => $this->filters(),
                 'statement' => $statement, 'statuses' => SupportStatement::statuses(), 'max_lines' => 1,
                 'can_manage' => true, 'can_reopen' => true, 'close_refusal' => $refusal, 'config_url' => '/config',
+                'fee_types' => SupportFees::types(), 'currency' => 'EUR',
+                'credits' => [], 'entities' => SupportStatement::names($statement), 'pdf_refusal' => '',
             ]
         );
         $html = $render($statement);
