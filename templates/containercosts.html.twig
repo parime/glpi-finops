@@ -47,7 +47,9 @@
 
 {% macro notes(row, reasons) %}
    {% for code in row.reasons|keys %}
-      <div>{% include '@finops/_badge.html.twig' with {kind: reasons[code].kind, label: reasons[code].label} only %}</div>
+      <div>
+         {% include '@finops/_badge.html.twig' with reasons[code]|merge({wrap: true}) only %}
+      </div>
    {% endfor %}
 {% endmacro %}
 
