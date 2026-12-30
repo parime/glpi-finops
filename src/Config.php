@@ -56,6 +56,8 @@ final class Config
         // aucun, à ne pas confondre avec 0, gratuit) et catégories de tâches non facturables.
         'support_rate'            => '',
         'support_free_categories' => '',
+        // Coûts de ticket écrits à partir des forfaits de temps (issue #156) : désactivés.
+        'credit_ticket_costs'     => '0',
         // Coûts des contrats et des licences de GLPI (issue #15) : désactivés, et monnaie des montants
         // saisis dans GLPI, qui n'en porte aucune (vide : devise par défaut).
         'native_contracts' => '0',
@@ -186,6 +188,7 @@ final class Config
                 $categories,
                 static fn (int $id): bool => countElementsInTable('glpi_taskcategories', ['id' => $id]) > 0
             )),
+            'credit_ticket_costs'     => empty($input['credit_ticket_costs']) ? '0' : '1',
         ];
         \Config::setConfigurationValues(self::CONTEXT, $values);
 

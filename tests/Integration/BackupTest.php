@@ -27,6 +27,7 @@ use GlpiPlugin\Finops\Console\BackupCreateCommand;
 use GlpiPlugin\Finops\Console\BackupListCommand;
 use GlpiPlugin\Finops\Console\BackupRestoreCommand;
 use GlpiPlugin\Finops\Console\BackupRollbackCommand;
+use GlpiPlugin\Finops\CustomerCredits;
 use GlpiPlugin\Finops\Install\Backup;
 use GlpiPlugin\Finops\Install\BackupException;
 use GlpiPlugin\Finops\Install\BackupFile;
@@ -543,7 +544,7 @@ final class BackupTest extends TestCase
         $declared = Backup::TABLES;
         sort($declared);
         $this->assertSame($tables, $declared);
-        $this->assertSame([Menu::RIGHTNAME], Backup::RIGHTS);
+        $this->assertSame([Menu::RIGHTNAME, CustomerCredits::RIGHTNAME], Backup::RIGHTS);
         $this->assertSame(Backup::TABLES, Backup::forPlugin()->tables);
     }
 

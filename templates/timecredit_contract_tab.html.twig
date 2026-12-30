@@ -27,6 +27,9 @@
       <p class="text-muted small mb-2">
          <i class="ti ti-info-circle me-1"></i>{{ __('A time credit counts the duration of the tasks of the tickets linked to this contract (Contracts tab of the ticket), dated in its period. Nothing is copied: changing a task duration changes the balance.', 'finops') }}
       </p>
+      {% if has_children|default(false) %}
+         <div class="alert alert-info mb-3" role="note"><i class="ti ti-sitemap me-2"></i>{{ tc.children() }}</div>
+      {% endif %}
    </div>
    {% if rows is empty %}
       <div class="card-body pt-0">

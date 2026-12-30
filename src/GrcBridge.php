@@ -126,6 +126,40 @@ final class GrcBridge
     }
 
     /**
+     * Processus métier lisibles qui dépendent directement d'éléments d'un type.
+     *
+     * @param list<int> $ids Éléments que la session peut lire (à vérifier avant).
+     * @return array<int, list<array{name: string, url: string, rto: string}>> Par élément.
+     */
+    public function processesOf(string $itemtype, array $ids): array
+    {
+        if ($ids === [] || !$this->canReadProcesses()) {
+            return [];
+        }
+        $class = $this->classes['dependency'];
+        $finder = new $class();
+        $where = ['itemtype' => $itemtype, 'items_id' => $ids];
+        $elements = [];
+        foreach ($finder instanceof CommonDBTM ? $finder->find($where) : [] as $link) {
+            $elements[(int) $link['plugin_grcmanager_businessprocesses_id']][] = (int) $link['items_id'];
+        }
+        $durations = $this->classes['process']::getDurationOptions();
+        $processes = [];
+        $where = ['id' => array_keys($elements)];
+        $found = $elements === [] ? [] : $this->readable('process', $where, ['name ASC', 'id ASC']);
+        foreach ($found as $id => $process) {
+            $row = LinkedItem::present($process) + [
+                'rto' => (string) ($durations[(int) ($process->fields['rto_hours'] ?? 0)] ?? ''),
+            ];
+            foreach (array_unique($elements[$id]) as $element) {
+                $processes[$element][] = $row;
+            }
+        }
+
+        return $processes;
+    }
+
+    /**
      * @return array{tier: string, tier_level: string}
      */
     private function tier(int $suppliersId): array
@@ -175,8 +209,12 @@ final class GrcBridge
         foreach ($finder instanceof CommonDBTM ? $finder->find($criteria, $order) : [] as $row) {
             $id = (int) $row['id'];
             $item = new $class();
-            if ($item instanceof CommonDBTM && $id > 0 && $item->can($id, READ)) {
-                yield $id => $item;
+            if ($item instanceof CommonDBTM && $id > 0) {
+                // Déjà lu : can() ne relit pas chaque objet en base.
+                $item->getFromResultSet($row);
+                if ($item->can($id, READ)) {
+                    yield $id => $item;
+                }
             }
         }
     }

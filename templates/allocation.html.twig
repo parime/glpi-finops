@@ -145,6 +145,7 @@
       {% if support|default(false) %}
          <div class="card-body py-2 border-bottom small text-muted">
             <i class="ti ti-headset me-1"></i>{{ __('Support costs included. They have no currency in GLPI: the default currency of the plugin is used.', 'finops') }}
+            {% if credit_costs|default(false) %}{{ __('The ticket costs written from a time credit are left out when its contract is marked as counted or already imported (Contracts and licenses page), so as not to count it twice.', 'finops') }}{% endif %}
          </div>
       {% endif %}
       {% if showback is empty %}

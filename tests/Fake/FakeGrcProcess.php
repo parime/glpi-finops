@@ -28,6 +28,39 @@ final class FakeGrcProcess extends FakeGrcRecord
     public static array $links = [];
 
     /**
+     * Like the real classes: links of items when the criteria name items, else processes.
+     *
+     * @param array<string, mixed> $condition
+     * @param list<string> $order
+     * @param int|null $limit
+     * @return array<int, array<string, mixed>>
+     */
+    public function find($condition = [], $order = [], $limit = null)
+    {
+        if (isset($condition['id'])) {
+            $rows = self::$rows[self::class] ?? [];
+
+            return array_filter($rows, static fn (array $row): bool => in_array($row['id'], $condition['id'], true));
+        }
+        if (!isset($condition['items_id'])) {
+            return parent::find($condition, $order, $limit);
+        }
+        $rows = [];
+        foreach (self::$links as $process => $links) {
+            foreach ($links as $link) {
+                if (
+                    $link['itemtype'] === $condition['itemtype']
+                    && in_array($link['items_id'], $condition['items_id'], true)
+                ) {
+                    $rows[] = $link + ['plugin_grcmanager_businessprocesses_id' => $process];
+                }
+            }
+        }
+
+        return $rows;
+    }
+
+    /**
      * @return array<int, string>
      */
     public static function getDurationOptions(): array

@@ -278,7 +278,9 @@ class TimeCredit extends RecordBase
     {
         global $DB;
 
-        $DB->delete(TimeCreditTables::ALERTS, ['plugin_finops_timecredits_id' => $this->getID()]);
+        foreach ([TimeCreditTables::ALERTS, TimeCreditTables::RATES] as $table) {
+            $DB->delete($table, ['plugin_finops_timecredits_id' => $this->getID()]);
+        }
     }
 
     /**
@@ -461,6 +463,7 @@ class TimeCredit extends RecordBase
             'id'                 => (int) $row['id'],
             'entities_id'        => (int) $row['entities_id'],
             'entity'             => Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
+            'has_children'       => self::hasChildren((int) $row['entities_id']),
             'contracts_id'       => (int) $row['contracts_id'],
             'contract'           => $contract,
             'name'               => (string) $row['name'],
@@ -484,6 +487,14 @@ class TimeCredit extends RecordBase
             'last_check'         => (string) ($row['last_check'] ?? ''),
             'url'                => Menu::url(self::PAGE, ['id' => (int) $row['id']]),
         ] + TimeCreditMonitor::evaluate($row, $today);
+    }
+
+    /**
+     * L'entité a-t-elle des entités filles ? L'écran dit alors que le forfait ne vaut pas pour elles.
+     */
+    private static function hasChildren(int $entity): bool
+    {
+        return countElementsInTable('glpi_entities', ['entities_id' => $entity]) > 0;
     }
 
     /**
@@ -536,6 +547,7 @@ class TimeCredit extends RecordBase
             TemplateRenderer::getInstance()->display('@finops/timecredit_contract_tab.html.twig', $common + [
                 'rows'       => self::listing('', $item->getID()),
                 'contract'   => ['id' => $item->getID(), 'name' => $item->getName()],
+                'has_children' => self::hasChildren((int) $item->fields['entities_id']),
                 'can_create' => self::canCreate() && Session::haveAccessToEntity((int) $item->fields['entities_id']),
                 'defaults'   => self::defaults(),
                 'units'      => self::units(),

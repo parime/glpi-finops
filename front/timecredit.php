@@ -20,8 +20,10 @@ use Glpi\Exception\Http\AccessDeniedHttpException;
 use Glpi\Exception\Http\NotFoundHttpException;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\TimeCredit;
+use GlpiPlugin\Finops\TimeCreditCosts;
 use GlpiPlugin\Finops\TimeCreditMath;
 use GlpiPlugin\Finops\TimeCreditMonitor;
+use GlpiPlugin\Finops\TimeCreditRates;
 
 // Forfaits de temps (issue #138), Gestion > FinOps > Budgets > Forfaits de temps, et onglets des
 // contrats et des tickets. Lecture : droit READ du plugin et entité du forfait ; créer, modifier,
@@ -71,6 +73,54 @@ if (isset($_POST['add'])) {
         Session::addMessageAfterRedirect(htmlescape(__('Time credit saved.', 'finops')), false, INFO);
     }
     Html::redirect($pageUrl . '?' . http_build_query(['id' => $id]));
+} elseif (isset($_POST['add_rate']) || isset($_POST['delete_rate'])) {
+    // Tarifs du forfait par catégorie de tâche, à partir d'une date (issue #156).
+    Session::checkRight(Menu::RIGHTNAME, UPDATE);
+    $credit->check($id, UPDATE);
+    if (isset($_POST['delete_rate'])) {
+        TimeCreditRates::delete($id, (int) $_POST['delete_rate']);
+        Session::addMessageAfterRedirect(htmlescape(__('Rate deleted.', 'finops')), false, INFO);
+    } else {
+        $saved = TimeCreditRates::save(
+            $id,
+            (int) ($_POST['taskcategories_id'] ?? 0),
+            $_POST['category_rate'] ?? '',
+            $_POST['rate_begin'] ?? ''
+        );
+        Session::addMessageAfterRedirect(htmlescape($saved
+            ? __('Rate saved.', 'finops')
+            : __('Give an hourly rate of zero or more and its first day.', 'finops')), false, $saved ? INFO : ERROR);
+    }
+    Html::redirect($pageUrl . '?' . http_build_query(['id' => $id]));
+} elseif (isset($_POST['write_costs']) || isset($_POST['withdraw_costs'])) {
+    // Coûts de ticket de GLPI (issue #156) : droits de GLPI vérifiés ligne par ligne par TimeCreditCosts.
+    Session::checkRight(Menu::RIGHTNAME, UPDATE);
+    $credit->check($id, UPDATE);
+    if (isset($_POST['write_costs']) && !TimeCreditCosts::isEnabled()) {
+        throw new AccessDeniedHttpException();
+    }
+    $done = isset($_POST['write_costs'])
+        ? TimeCreditCosts::apply($credit->fields)
+        : TimeCreditCosts::withdraw($credit->fields);
+    if ($done === null) {
+        $refusal = TimeCreditCosts::refusal($credit->fields);
+        $message = $refusal !== '' ? $refusal : __('Another writing is in progress: try again.', 'finops');
+    } else {
+        $message = sprintf(
+            __('Ticket costs added: %1$d, updated: %2$d, removed: %3$d.', 'finops'),
+            $done['created'] ?? 0,
+            $done['updated'] ?? 0,
+            $done['removed']
+        );
+    }
+    Session::addMessageAfterRedirect(htmlescape($message), false, $done === null ? ERROR : INFO);
+    if (($done['denied'] ?? 0) > 0) {
+        Session::addMessageAfterRedirect(htmlescape(sprintf(
+            __('Costs left out because your GLPI rights on the ticket or its costs do not allow it: %d.', 'finops'),
+            $done['denied']
+        )), false, WARNING);
+    }
+    Html::redirect($pageUrl . '?' . http_build_query(['id' => $id]));
 } elseif (isset($_POST['purge'])) {
     Session::checkRight(Menu::RIGHTNAME, PURGE);
     $credit->check($id, PURGE);
@@ -105,6 +155,7 @@ if (isset($_POST['add'])) {
 }
 
 $selected = null;
+$costs = null;
 $tasks = [];
 $history = [];
 $months = [];
@@ -122,7 +173,7 @@ if (isset($_GET['id'])) {
             break;
         }
     }
-    $month = in_array((string) ($_GET['month'] ?? ''), $months, true) ? (string) $_GET['month'] : '';
+    $month = is_string($_GET['month'] ?? null) && in_array($_GET['month'], $months, true) ? $_GET['month'] : '';
     if ($month !== '') {
         $all = array_values(array_filter($all, static fn (array $t): bool => str_starts_with($t['date'], $month)));
     }
@@ -137,6 +188,17 @@ if (isset($_GET['id'])) {
         return;
     }
     $history = TimeCreditMonitor::history((int) $_GET['id']);
+    $written = TimeCredit::canCreate() ? TimeCreditCosts::count($selected['id']) : 0;
+    if (TimeCredit::canCreate() && (TimeCreditCosts::isEnabled() || $written > 0)) {
+        $refusal = TimeCreditCosts::isEnabled()
+            ? TimeCreditCosts::refusal($credit->fields)
+            : __('Writing the ticket costs is turned off in the configuration of the plugin.', 'finops');
+        $costs = [
+            'written' => $written,
+            'refusal' => $refusal,
+            'plan'    => $refusal === '' ? TimeCreditCosts::plan($credit->fields) : null,
+        ];
+    }
 }
 $status = (string) ($_GET['status'] ?? '');
 if (!in_array($status, array_merge([''], ['alert'], TimeCreditMath::STATUSES), true)) {
@@ -161,6 +223,8 @@ TemplateRenderer::getInstance()->display('@finops/timecredits.html.twig', [
     'statuses'      => TimeCredit::statuses(),
     'period_states' => TimeCredit::periodStates(),
     'levels'        => TimeCredit::levels(),
+    'costs'         => $costs,
+    'rates'         => $selected === null ? [] : TimeCreditRates::listing((int) $selected['id']),
     'units'         => TimeCredit::units(),
     'roundings'     => TimeCredit::roundings(),
     'defaults'      => TimeCredit::defaults(),

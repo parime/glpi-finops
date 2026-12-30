@@ -95,9 +95,13 @@ final class Backup
         SupportTables::RATES,
         SupportTables::STATEMENTS,
         SupportTables::LINES,
+        SupportTables::CREDITS,
+        SupportTables::FEES,
         TimeCreditTables::CREDITS,
         TimeCreditTables::EXCLUSIONS,
         TimeCreditTables::ALERTS,
+        TimeCreditTables::RATES,
+        TimeCreditTables::COSTS,
         UnderusedTables::REVIEWS,
         UnderusedTables::TICKETS,
         UnitCostTables::METRICS,
@@ -112,11 +116,11 @@ final class Backup
     public const CONFIG_CONTEXTS = ['plugin:finops'];
 
     /**
-     * Droits du plugin, par profil : Menu::RIGHTNAME, seul droit du plugin. Écrit en clair : Menu
-     * hérite du cœur, que les tests unitaires (sans GLPI) ne chargent pas ; BackupTest vérifie
-     * qu'il correspond.
+     * Droits du plugin, par profil : Menu::RIGHTNAME et la vue client (CustomerCredits::RIGHTNAME).
+     * Écrits en clair : Menu hérite du cœur, que les tests unitaires (sans GLPI) ne chargent pas ;
+     * BackupTest vérifie qu'ils correspondent.
      */
-    public const RIGHTS = ['plugin_finops'];
+    public const RIGHTS = ['plugin_finops', 'plugin_finops_customer'];
 
     /**
      * Colonnes « table.colonne » dont le nom évoque un secret sans en contenir, copiées malgré la

@@ -1,0 +1,146 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Vue client des forfaits de temps (issue #156, CustomerCredits), interface simplifiée, en lecture seule :
+   forfaits de l'entité active, tâches lisibles d'un mois, mois clos. Ni tarif, ni montant. #}
+{% import '@finops/_timecredit.html.twig' as tc %}
+
+<div class="container-fluid mt-2" style="max-width: 1200px;">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'customercredits',
+      purpose: __('The hours or days your organisation bought for support, what was used and what remains.', 'finops'),
+      expected: __('Pick a time credit and a month to see the work done on your tickets. For any question, open a ticket.', 'finops'),
+   } %}
+
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-hourglass me-2"></i>{{ __('Time credits', 'finops') }}</h3>
+         <div class="card-actions text-muted small"><i class="ti ti-building me-1"></i>{{ entity }}</div>
+      </div>
+      {% if rows is empty %}
+         <div class="card-body">
+            <div class="empty">
+               <div class="empty-icon"><i class="ti ti-hourglass"></i></div>
+               <p class="empty-title">{{ __('No time credit for this entity', 'finops') }}</p>
+               <p class="empty-subtitle text-muted">{{ __('If you have access to several entities, choose another one at the top of the page.', 'finops') }}</p>
+            </div>
+         </div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table" id="finops-customer-credits">
+               <thead>
+                  <tr>
+                     <th scope="col">{{ __('Name') }}</th>
+                     <th scope="col">{{ __('Period', 'finops') }}</th>
+                     <th scope="col">{{ __('Balance', 'finops') }}</th>
+                     <th scope="col">{{ __('Status', 'finops') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in rows %}
+                     <tr class="{{ selected and row.id == selected.id ? 'table-active' : '' }}">
+                        <td><a href="{{ page_url }}?id={{ row.id }}" class="text-decoration-underline">{{ row.name }}</a></td>
+                        <td>{{ row.begin_date }} - {{ row.end_date }}</td>
+                        <td>
+                           {{ tc.progress(row) }}
+                           {% if row.carried > 0 %}<div class="small text-muted">{{ __('Including %s carried over', 'finops')|format(tc.qty(row.carried, row)) }}</div>{% endif %}
+                        </td>
+                        <td>{{ tc.badges(row, statuses, period_states) }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+
+   {% if selected and detail %}
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Tasks of the month', 'finops') }}<span class="text-muted ms-2">{{ selected.name }}</span></h3>
+            <div class="card-actions">
+               <form method="get" action="{{ page_url }}" class="d-flex gap-1">
+                  <input type="hidden" name="id" value="{{ selected.id }}" />
+                  <select name="month" class="form-select form-select-sm" aria-label="{{ __('Month', 'finops') }}">
+                     {% for m in detail.months %}<option value="{{ m }}"{{ m == detail.month ? ' selected' : '' }}>{{ m }}</option>{% endfor %}
+                  </select>
+                  <button type="submit" class="btn btn-sm btn-outline-secondary">{{ __('Show', 'finops') }}</button>
+               </form>
+            </div>
+         </div>
+         {% if detail.tasks is empty %}
+            <div class="card-body text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('No task you can read for this month.', 'finops') }}</div>
+         {% else %}
+            <div class="table-responsive">
+               <table class="table table-sm table-vcenter card-table" id="finops-customer-tasks">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ __('Date') }}</th>
+                        <th scope="col">{{ _n('Ticket', 'Tickets', 1) }}</th>
+                        <th scope="col">{{ __('Task category', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Duration (hours)', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Counted (hours)', 'finops') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for task in detail.tasks %}
+                        <tr>
+                           <td class="text-nowrap">{{ task.date }}</td>
+                           <td><a href="{{ task.ticket_url }}" class="text-decoration-underline">#{{ task.tickets_id }} {{ task.ticket }}</a></td>
+                           <td>{% if task.category %}{{ task.category }}{% else %}<span class="text-muted">-</span>{% endif %}</td>
+                           <td class="text-end">{{ task.hours|number_format(2, '.', ' ') }}</td>
+                           <td class="text-end">{% if task.excluded %}{% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Not counted', 'finops')} %}{% else %}{{ task.counted|number_format(2, '.', ' ') }}{% endif %}</td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         {% endif %}
+         {% if detail.other > 0 %}
+            <div class="card-footer small text-muted"><i class="ti ti-eye-off me-1"></i>{{ __('Other tasks counted this month, that you cannot read: %s hours.', 'finops')|format(detail.other|number_format(2, '.', ' ')) }}</div>
+         {% endif %}
+      </div>
+
+      {% if detail.closed is not empty %}
+         <div class="card mb-3">
+            <div class="card-header"><h3 class="card-title"><i class="ti ti-lock me-2"></i>{{ __('Closed months', 'finops') }}</h3></div>
+            <div class="card-body pb-0"><p class="text-muted small mb-2">{{ __('The figures of a closed month no longer change, even if a task is changed afterwards.', 'finops') }}</p></div>
+            <div class="table-responsive">
+               <table class="table table-sm card-table" id="finops-customer-closed">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ __('Month', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Available', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Used this month', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Used in total', 'finops') }}</th>
+                        <th scope="col" class="text-end">{{ __('Remaining', 'finops') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for row in detail.closed %}
+                        <tr>
+                           <td>{{ row.month }}</td>
+                           <td class="text-end">{{ tc.qty(row.available, row) }}</td>
+                           <td class="text-end">{{ tc.qty(row.month_consumed, row) }}</td>
+                           <td class="text-end">{{ tc.qty(row.consumed, row) }}</td>
+                           <td class="text-end">{{ tc.qty(row.remaining, row) }}</td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         </div>
+      {% endif %}
+   {% endif %}
+</div>

@@ -137,7 +137,7 @@ final class InstallerTest extends TestCase
             // Relevé du temps passé (issue #166) : enregistré à part (onglet Support), jamais remis à zéro
             // par l'onglet Général.
             $this->assertSame(
-                ['support_rate' => '80', 'support_free_categories' => ''],
+                ['support_rate' => '80', 'support_free_categories' => '', 'credit_ticket_costs' => '0'],
                 Config::saveSupport(['support_rate' => ' 80 ', 'support_free_categories' => ['-1', '99999999']])
             );
             $this->assertArrayNotHasKey('support_rate', Config::save([]));
