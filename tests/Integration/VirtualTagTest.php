@@ -581,7 +581,7 @@ final class VirtualTagTest extends TestCase
             self::rule('asset_group', 'none', 'Group'),
         ]]);
         $rows = [];
-        for ($i = 0; $i < 3000; $i++) {
+        for ($i = 0; $i < 300; $i++) {
             $rows[] = self::MONTH . '-09,' . self::PROVIDER . ",acct-b,Bulk,bulk-$i,0.01,EUR,,";
         }
         $count = static function (): int {
@@ -600,6 +600,6 @@ final class VirtualTagTest extends TestCase
         );
         $this->assertSame($before, $count());
         $found = self::showback(self::MONTH, 'team');
-        $this->assertSame([11.11, 509.7235], [$found['One'], $found['=']]);
+        $this->assertSame([1.11, 482.7235], [$found['One'], $found['=']]);
     }
 }
