@@ -33,6 +33,8 @@ final class Config
     /** @var array<string, string> */
     public const DEFAULTS = [
         'default_currency' => 'EUR',
+        // Devise de référence (issue #25) : vide, aucune conversion.
+        'reference_currency' => '',
         'max_upload_mb'    => '5',
         // Composant « Version du plugin » (charte section 9 bis) : désactivable pour une instance
         // sans accès à Internet.
@@ -113,6 +115,11 @@ final class Config
         ];
         // Étiquettes (issue #19) : un champ absent du formulaire garde sa valeur.
         $current = self::load();
+        // Devise de référence (issue #25) : vidée, plus de conversion ; illisible, elle garde sa valeur.
+        $reference = $input['reference_currency'] ?? $current['reference_currency'];
+        $values['reference_currency'] = is_string($reference) && trim($reference) === ''
+            ? ''
+            : (RecommendationMath::currency($reference) ?: $current['reference_currency']);
         $values['mandatory_tags'] = array_key_exists('mandatory_tags', $input)
             ? implode(', ', TagPolicy::parseList((string) $input['mandatory_tags']))
             : $current['mandatory_tags'];

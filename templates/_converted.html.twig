@@ -1,0 +1,32 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Total dans la devise de référence (issue #25), mois par mois : montants d'origine, taux et total converti.
+   Rien sans conversion. Variables : converted (ConversionMath::convert), title, rates_url (vide : la personne
+   ne saisit pas les taux). #}
+{% if converted %}
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title">
+            <i class="ti ti-transform me-2" aria-hidden="true"></i>{{ title }}
+            <span class="badge bg-success-subtle text-success-emphasis ms-2">
+               {{ __('Converted into %s', 'finops')|format(converted.reference) }}
+            </span>
+         </h3>
+      </div>
+      {% include '@finops/_converted_missing.html.twig' with {converted: converted, rates_url: rates_url} only %}
+      {% include '@finops/_converted_months.html.twig' with {converted: converted} only %}
+   </div>
+{% endif %}

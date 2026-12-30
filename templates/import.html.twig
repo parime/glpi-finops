@@ -247,6 +247,10 @@
       </form>
    {% endif %}
 
+   {% if reference|default('') and not preview %}
+      {% include '@finops/_exchange_rates.html.twig' %}
+   {% endif %}
+
    {% include '@finops/_ai_read.html.twig' %}
    {% include '@finops/_aws_read.html.twig' %}
    {% include '@finops/_azure_read.html.twig' %}

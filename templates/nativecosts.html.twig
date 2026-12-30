@@ -43,6 +43,11 @@
       {% endif %}
 
       {% include '@finops/_native_months.html.twig' with {tables: tables} only %}
+      {% include '@finops/_converted.html.twig' with {
+         converted: converted|default(null),
+         title: __('Imported costs, contracts and licenses', 'finops'),
+         rates_url: rates_url|default(''),
+      } only %}
 
       <div class="card mb-3" style="max-width: 1100px;">
          <div class="card-header"><h3 class="card-title"><i class="ti ti-calendar-stats me-2"></i>{{ __('How the amounts are spread', 'finops') }}</h3></div>

@@ -57,6 +57,20 @@
             </div></div>
          </div>
       {% endfor %}
+      {# Total dans la devise de référence (issue #25). #}
+      {% if converted|default(null) and converted.total is not null %}
+         <div class="col-sm-6 col-lg-4">
+            <div class="card card-sm"><div class="card-body d-flex align-items-center">
+               <span class="bg-green-lt avatar me-3"><i class="ti ti-transform" aria-hidden="true"></i></span>
+               <div>
+                  <div class="fw-bold fs-2">{{ converted.total|number_format(2, '.', ' ') }} {{ converted.reference }}</div>
+                  <div class="text-muted small">
+                     {{ converted.missing is empty ? __('Everything converted, at the rate of each month', 'finops') : __('Converted total, partial: rates are missing', 'finops') }}
+                  </div>
+               </div>
+            </div></div>
+         </div>
+      {% endif %}
       {% if service.unknown > 0 %}
          <div class="col-sm-6 col-lg-4">
             <div class="card card-sm"><div class="card-body d-flex align-items-center">
@@ -119,6 +133,12 @@
          </div>
       </div>
    {% endfor %}
+
+   {% include '@finops/_converted.html.twig' with {
+      converted: converted|default(null),
+      title: __('Cost by month', 'finops'),
+      rates_url: rates_url|default(''),
+   } only %}
 
    <div class="card mb-3">
       <div class="card-header">

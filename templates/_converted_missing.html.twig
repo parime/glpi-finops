@@ -1,0 +1,39 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Montants non converti faute de taux pour leur mois (issue #25). Variables : converted, rates_url. #}
+{% if converted.missing is not empty %}
+   <div class="card-body py-2">
+      <div class="alert alert-warning d-block mb-0" role="status">
+         <strong>
+            <i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>
+            {{ __('Partial total: a monthly rate is missing, so these amounts are not converted and not in the total.', 'finops') }}
+         </strong>
+         <ul class="mb-0 mt-1">
+            {% for gap in converted.missing %}
+               <li>
+                  {{ gap.amount|number_format(2, '.', ' ') }} {{ gap.currency }}
+                  <span class="text-muted">({{ gap.months|join(', ') }})</span>
+               </li>
+            {% endfor %}
+         </ul>
+         {% if rates_url %}
+            <a href="{{ rates_url }}" class="text-decoration-underline">{{ __('Enter the monthly rates', 'finops') }}</a>
+         {% else %}
+            {{ __('The rates are entered in Management > FinOps > Import, by a person who may import costs in the root entity.', 'finops') }}
+         {% endif %}
+      </div>
+   </div>
+{% endif %}

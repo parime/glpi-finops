@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Finops\Import;
 
 use GlpiPlugin\Finops\ClosedMonth;
+use GlpiPlugin\Finops\CommitmentUsage;
 use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\Gcp\BillingLines;
 use GlpiPlugin\Finops\Install\CostTables;
@@ -214,6 +215,7 @@ final class CostImporter
         ]);
         $created = 0;
         $resources = [];
+        $commitments = new CommitmentUsage();
         $DB->beginTransaction();
         try {
             foreach ($parsed['rows'] as $row) {
@@ -242,6 +244,7 @@ final class CostImporter
                     'date_creation'                => $now,
                 ]);
                 $created++;
+                $commitments->add($row);
                 if ($row['resource'] !== '') {
                     $key = $row['provider'] . "\x1F" . $row['resource'];
                     $seen = $resources[$key]
@@ -256,6 +259,7 @@ final class CostImporter
             foreach ($resources as $seen) {
                 $this->upsertResource($entity, $seen['row'], $seen['first'], $seen['last'], $now);
             }
+            $commitments->save($importId, $entity, $now);
             $DB->update(CostTables::IMPORTS, [
                 'lines_created'  => $created,
                 'lines_known'    => count($parsed['rows']) - $created - $frozen,

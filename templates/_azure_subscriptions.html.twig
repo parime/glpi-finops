@@ -93,13 +93,16 @@
    </div>
    <div class="card-body">
       <div class="alert alert-info">
-         <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which service principal?', 'finops') }}</h4>
-         <ol class="mb-2">
-            <li>{{ __('In the Microsoft Entra admin center, App registrations: register an application for GLPI only, then create a client secret for it (Certificates & secrets).', 'finops') }}</li>
-            <li>{{ __('In the Azure portal, on the subscription: Access control (IAM) > Add role assignment > the "Cost Management Reader" role > assign it to this application.', 'finops') }}</li>
-            <li>{{ __('Copy here the subscription ID, the directory (tenant) ID, the application (client) ID and the secret value.', 'finops') }}</li>
-         </ol>
-         <p class="mb-0">{{ __('This role only allows reading costs: the plugin never changes anything in Azure. The secret is encrypted by GLPI and never shown again. The Cost Details API covers Enterprise Agreement and Microsoft Customer Agreement subscriptions; for the others (pay-as-you-go, Visual Studio), import the export file.', 'finops') }}</p>
+         {# Un seul bloc : les alertes de GLPI 12 placent leurs enfants côte à côte. #}
+         <div>
+            <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which service principal?', 'finops') }}</h4>
+            <ol class="mb-2">
+               <li>{{ __('In the Microsoft Entra admin center, App registrations: register an application for GLPI only, then create a client secret for it (Certificates & secrets).', 'finops') }}</li>
+               <li>{{ __('In the Azure portal, on the subscription: Access control (IAM) > Add role assignment > the "Cost Management Reader" role > assign it to this application.', 'finops') }}</li>
+               <li>{{ __('Copy here the subscription ID, the directory (tenant) ID, the application (client) ID and the secret value.', 'finops') }}</li>
+            </ol>
+            <p class="mb-0">{{ __('This role only allows reading costs: the plugin never changes anything in Azure. The secret is encrypted by GLPI and never shown again. The Cost Details API covers Enterprise Agreement and Microsoft Customer Agreement subscriptions; for the others (pay-as-you-go, Visual Studio), import the export file.', 'finops') }}</p>
+         </div>
       </div>
       {% if azure_subscriptions is not empty %}
          <div class="table-responsive mb-3">

@@ -1,0 +1,93 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Applications dans la devise de référence (issue #25) : toutes monnaies réunies, montants d'origine à
+   côté, puis les taux de chaque mois. #}
+<div class="card mb-3">
+   <div class="card-header">
+      <h3 class="card-title">
+         <i class="ti ti-transform me-2" aria-hidden="true"></i>{{ __('Application costs', 'finops') }}
+         <span class="badge bg-success-subtle text-success-emphasis ms-2">
+            {{ __('Converted into %s', 'finops')|format(converted.total.reference) }}
+         </span>
+      </h3>
+   </div>
+   {% include '@finops/_converted_missing.html.twig' with {converted: converted.total, rates_url: rates_url} only %}
+   <div class="table-responsive">
+      <table class="table table-vcenter card-table">
+         <thead>
+            <tr>
+               <th scope="col">{{ __('Application', 'finops') }}</th>
+               <th scope="col" class="text-end">{{ __('Original amounts', 'finops') }}</th>
+               <th scope="col" class="text-end">{{ __('Converted total', 'finops') }}</th>
+               <th scope="col">{{ __('To know', 'finops') }}</th>
+            </tr>
+         </thead>
+         <tbody>
+            {% for row in converted.rows %}
+               <tr>
+                  <td>
+                     <a href="{{ row.url }}" class="text-decoration-underline">{{ row.name }}</a>
+                     <div class="small text-muted">{{ row.entity }}</div>
+                  </td>
+                  <td class="text-end text-nowrap">
+                     {% for currency, amount in row.originals %}
+                        <div>{{ amount|number_format(2, '.', ' ') }} {{ currency }}</div>
+                     {% endfor %}
+                  </td>
+                  <td class="text-end text-nowrap fw-bold">
+                     {{ row.total is null ? '-' : row.total|number_format(2, '.', ' ') }}
+                  </td>
+                  <td>
+                     {% if row.hidden > 0 or row.hidden_resources > 0 %}
+                        <span class="badge bg-warning-subtle text-warning-emphasis"
+                           title="{{ __('Partial total: part of this cost is not visible to you', 'finops') }}">
+                           <i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Partial for you', 'finops') }}
+                        </span>
+                     {% endif %}
+                     {% for gap in row.missing %}
+                        <span class="badge bg-warning-subtle text-warning-emphasis" title="{{ gap.months|join(', ') }}">
+                           <i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>
+                           {% set amount = gap.amount|number_format(2, '.', ' ') ~ ' ' ~ gap.currency %}
+                           {{- __('Not converted: %s', 'finops')|format(amount) -}}
+                        </span>
+                     {% endfor %}
+                  </td>
+               </tr>
+            {% endfor %}
+         </tbody>
+         <tfoot>
+            <tr class="fw-bold">
+               <td colspan="2">{{ __('Total', 'finops') }}</td>
+               <td class="text-end text-nowrap">
+                  {% if converted.total.total is null %}-{% else %}
+                     {{ converted.total.total|number_format(2, '.', ' ') }} {{ converted.total.reference }}
+                  {% endif %}
+               </td>
+               <td></td>
+            </tr>
+         </tfoot>
+      </table>
+   </div>
+   {% if converted.count > max_rows %}
+      <div class="card-footer small text-muted">
+         {{ __('Only the first %1$d of %2$d applications are listed; the total includes them all. Search by name to find another one.', 'finops')|format(max_rows, converted.count) }}
+      </div>
+   {% endif %}
+   <details class="card-footer p-0">
+      <summary class="p-3">{{ __('Rates used, month by month', 'finops') }}</summary>
+      {% include '@finops/_converted_months.html.twig' with {converted: converted.total} only %}
+   </details>
+</div>

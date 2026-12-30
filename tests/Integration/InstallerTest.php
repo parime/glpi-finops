@@ -66,6 +66,7 @@ final class InstallerTest extends TestCase
                 'max_upload_mb'    => (string) Config::MAX_UPLOAD_MB,
                 'version_check'    => '1',
                 // Champs absents : valeurs gardées.
+                'reference_currency' => $before['reference_currency'],
                 'mandatory_tags'   => $before['mandatory_tags'],
                 'owner_tag'        => $before['owner_tag'],
                 'match_rules'      => $before['match_rules'],
