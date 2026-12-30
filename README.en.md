@@ -25,6 +25,8 @@ they pay for.
   shown apart. It splits the cost of the nodes already imported and never inflates a total.
 - **Microsoft 365 licenses** bought, assigned and unused (Microsoft Graph, read only): estimated
   monthly saving and review ticket; no name stored, nothing added to the totals.
+- **Provider dependency**: share of each provider in the spending, linked GLPI suppliers and, with GRC
+  Manager, criticality, risks and cost of the business processes.
 - **GLPI contracts and licenses** next to the imported costs, spread over time: off by default, counted
   only on decision so that the same invoice is never added twice.
 - **Costs by provider and by month**, one table per currency: the plugin never adds up two
@@ -101,6 +103,7 @@ update and retention: tutorial step "Back up and restore the plugin data"
 
 ## Documentation
 
+- [Cost reading API](docs/cost-api.md) for the other plugins.
 - [CHANGELOG.md](CHANGELOG.md): changes by version.
 - [CONTRIBUTING.md](CONTRIBUTING.md): contributing, and adding a feature without conflicts.
 - [SECURITY.md](SECURITY.md): reporting a vulnerability.

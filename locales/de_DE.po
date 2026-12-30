@@ -7365,3 +7365,135 @@ msgstr "Um vor einem Enddatum per E-Mail gewarnt zu werden, nutzen Sie die GLPI-
 
 msgid "Leave it out of the totals"
 msgstr "Nicht in die Summen aufnehmen"
+
+msgid "Provider dependency"
+msgstr "Abhängigkeit von Anbietern"
+
+msgid ""
+"This page shows how much of your spending depends on each provider, and "
+"which business processes rely on it."
+msgstr ""
+"Diese Seite zeigt, welcher Teil Ihrer Ausgaben von jedem Anbieter abhängt "
+"und welche Geschäftsprozesse auf ihn angewiesen sind."
+
+msgid ""
+"Link each provider to its supplier in GLPI, then look at the providers with "
+"the largest share: what would you do without them?"
+msgstr ""
+"Verknüpfen Sie jeden Anbieter mit seinem Lieferanten in GLPI und betrachten "
+"Sie dann die Anbieter mit dem größten Anteil: Was würden Sie ohne sie tun?"
+
+msgid ""
+"GRC Manager is not active on this GLPI: the shares are complete, only the "
+"supplier criticality, the supplier risks and the business processes are "
+"missing."
+msgstr ""
+"GRC Manager ist in diesem GLPI nicht aktiv: Die Anteile sind vollständig, es"
+" fehlen nur die Kritikalität der Lieferanten, ihre Risiken und die "
+"Geschäftsprozesse."
+
+msgid ""
+"The supplier criticality and risks are not shown: your profile cannot read "
+"them in GRC Manager, or its version is too old."
+msgstr ""
+"Kritikalität und Risiken der Lieferanten werden nicht angezeigt: Ihr Profil "
+"darf sie in GRC Manager nicht lesen, oder dessen Version ist zu alt."
+
+msgid ""
+"The business processes are not shown: your profile cannot read them in GRC "
+"Manager, or its version is too old."
+msgstr ""
+"Die Geschäftsprozesse werden nicht angezeigt: Ihr Profil darf sie in GRC "
+"Manager nicht lesen, oder dessen Version ist zu alt."
+
+msgid "Complete months"
+msgstr "Abgeschlossene Monate"
+
+msgid "Share of each provider"
+msgstr "Anteil jedes Anbieters"
+
+msgid "Share"
+msgstr "Anteil"
+
+msgid "Cost of the period"
+msgstr "Kosten des Zeitraums"
+
+msgid "GLPI suppliers"
+msgstr "GLPI-Lieferanten"
+
+msgid "Business processes"
+msgstr "Geschäftsprozesse"
+
+#, php-format
+msgid "%d account"
+msgid_plural "%d accounts"
+msgstr[0] "%d Konto"
+msgstr[1] "%d Konten"
+
+msgid "Credits exceed the costs"
+msgstr "Gutschriften übersteigen die Kosten"
+
+#, php-format
+msgid "Criticality: %s"
+msgstr "Kritikalität: %s"
+
+#, php-format
+msgid "%1$d open risk, highest level: %2$s"
+msgid_plural "%1$d open risks, highest level: %2$s"
+msgstr[0] "%1$d offenes Risiko, höchste Stufe: %2$s"
+msgstr[1] "%1$d offene Risiken, höchste Stufe: %2$s"
+
+msgid "Remove this link"
+msgstr "Diese Verknüpfung entfernen"
+
+msgid "No linked supplier"
+msgstr "Kein verknüpfter Lieferant"
+
+msgid "No imported cost for these months in your entities."
+msgstr "Keine importierten Kosten für diese Monate in Ihren Entitäten."
+
+msgid "Link a provider to a GLPI supplier"
+msgstr "Einen Anbieter mit einem GLPI-Lieferanten verknüpfen"
+
+msgid ""
+"Suppliers of your entities. The link is visible to everyone who can read the"
+" supplier."
+msgstr ""
+"Lieferanten Ihrer Entitäten. Die Verknüpfung ist für alle sichtbar, die den "
+"Lieferanten lesen dürfen."
+
+msgid "Cost of the business processes of GRC Manager"
+msgstr "Kosten der Geschäftsprozesse von GRC Manager"
+
+msgid "No business process to show in GRC Manager."
+msgstr "Kein Geschäftsprozess in GRC Manager anzuzeigen."
+
+msgid "Business process"
+msgstr "Geschäftsprozess"
+
+msgid "Recovery time objective"
+msgstr "Wiederherstellungsziel (RTO)"
+
+msgid "Assets with a cost"
+msgstr "Assets mit Kosten"
+
+msgid "None known"
+msgstr "Keiner bekannt"
+
+msgid ""
+"Cost of the assets linked to the process in GRC Manager and to a resource in"
+" FinOps. An asset shared by several processes counts in each of them: do not"
+" add these lines up. A linked GLPI supplier gives a provider, not a cost."
+msgstr ""
+"Kosten der Assets, die in GRC Manager mit dem Prozess und in FinOps mit "
+"einer Ressource verknüpft sind. Ein von mehreren Prozessen genutztes Asset "
+"zählt in jedem davon: Addieren Sie diese Zeilen nicht. Ein verknüpfter GLPI-"
+"Lieferant ergibt einen Anbieter, keine Kosten."
+
+msgid "Suppliers updated."
+msgstr "Lieferanten aktualisiert."
+
+msgid "Nothing saved: choose a provider and a GLPI supplier of your entities."
+msgstr ""
+"Nichts gespeichert: Wählen Sie einen Anbieter und einen GLPI-Lieferanten "
+"Ihrer Entitäten."

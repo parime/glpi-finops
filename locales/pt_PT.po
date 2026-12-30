@@ -7201,3 +7201,135 @@ msgstr "Para ser avisado por e-mail antes de um vencimento, use os alarmes do GL
 
 msgid "Leave it out of the totals"
 msgstr "Deixar fora dos totais"
+
+msgid "Provider dependency"
+msgstr "Dependência dos provedores"
+
+msgid ""
+"This page shows how much of your spending depends on each provider, and "
+"which business processes rely on it."
+msgstr ""
+"Esta página mostra que parte dos seus gastos depende de cada provedor e "
+"quais processos de negócio se apoiam nele."
+
+msgid ""
+"Link each provider to its supplier in GLPI, then look at the providers with "
+"the largest share: what would you do without them?"
+msgstr ""
+"Vincule cada provedor à sua ficha no GLPI e observe os que têm a maior "
+"parte: o que você faria sem eles?"
+
+msgid ""
+"GRC Manager is not active on this GLPI: the shares are complete, only the "
+"supplier criticality, the supplier risks and the business processes are "
+"missing."
+msgstr ""
+"O GRC Manager não está ativo neste GLPI: as partes estão completas, faltam "
+"apenas a criticidade dos fornecedores, seus riscos e os processos de "
+"negócio."
+
+msgid ""
+"The supplier criticality and risks are not shown: your profile cannot read "
+"them in GRC Manager, or its version is too old."
+msgstr ""
+"A criticidade e os riscos dos fornecedores não são exibidos: seu perfil não "
+"pode lê-los no GRC Manager, ou a versão dele é antiga demais."
+
+msgid ""
+"The business processes are not shown: your profile cannot read them in GRC "
+"Manager, or its version is too old."
+msgstr ""
+"Os processos de negócio não são exibidos: seu perfil não pode lê-los no GRC "
+"Manager, ou a versão dele é antiga demais."
+
+msgid "Complete months"
+msgstr "Meses completos"
+
+msgid "Share of each provider"
+msgstr "Parte de cada provedor"
+
+msgid "Share"
+msgstr "Parte"
+
+msgid "Cost of the period"
+msgstr "Custo do período"
+
+msgid "GLPI suppliers"
+msgstr "Fornecedores do GLPI"
+
+msgid "Business processes"
+msgstr "Processos de negócio"
+
+#, php-format
+msgid "%d account"
+msgid_plural "%d accounts"
+msgstr[0] "%d conta"
+msgstr[1] "%d contas"
+
+msgid "Credits exceed the costs"
+msgstr "Os créditos superam os custos"
+
+#, php-format
+msgid "Criticality: %s"
+msgstr "Criticidade: %s"
+
+#, php-format
+msgid "%1$d open risk, highest level: %2$s"
+msgid_plural "%1$d open risks, highest level: %2$s"
+msgstr[0] "%1$d risco aberto, nível mais alto: %2$s"
+msgstr[1] "%1$d riscos abertos, nível mais alto: %2$s"
+
+msgid "Remove this link"
+msgstr "Remover este vínculo"
+
+msgid "No linked supplier"
+msgstr "Nenhum fornecedor vinculado"
+
+msgid "No imported cost for these months in your entities."
+msgstr "Nenhum custo importado para esses meses nas suas entidades."
+
+msgid "Link a provider to a GLPI supplier"
+msgstr "Vincular um provedor a um fornecedor do GLPI"
+
+msgid ""
+"Suppliers of your entities. The link is visible to everyone who can read the"
+" supplier."
+msgstr ""
+"Fornecedores das suas entidades. O vínculo é visível para todos que podem "
+"ler a ficha do fornecedor."
+
+msgid "Cost of the business processes of GRC Manager"
+msgstr "Custo dos processos de negócio do GRC Manager"
+
+msgid "No business process to show in GRC Manager."
+msgstr "Nenhum processo de negócio a exibir no GRC Manager."
+
+msgid "Business process"
+msgstr "Processo de negócio"
+
+msgid "Recovery time objective"
+msgstr "Tempo objetivo de recuperação (RTO)"
+
+msgid "Assets with a cost"
+msgstr "Itens com custo"
+
+msgid "None known"
+msgstr "Nenhum conhecido"
+
+msgid ""
+"Cost of the assets linked to the process in GRC Manager and to a resource in"
+" FinOps. An asset shared by several processes counts in each of them: do not"
+" add these lines up. A linked GLPI supplier gives a provider, not a cost."
+msgstr ""
+"Custo dos itens vinculados ao processo no GRC Manager e a um recurso no "
+"FinOps. Um item compartilhado por vários processos conta em cada um: não "
+"some estas linhas. Um fornecedor do GLPI vinculado indica um provedor, não "
+"um custo."
+
+msgid "Suppliers updated."
+msgstr "Fornecedores atualizados."
+
+msgid "Nothing saved: choose a provider and a GLPI supplier of your entities."
+msgstr ""
+"Nada foi salvo: escolha um provedor de custos e um fornecedor do GLPI das "
+"suas entidades."

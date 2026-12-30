@@ -8325,3 +8325,146 @@ msgstr ""
 #: templates/virtualtags.html.twig
 msgid "then assign"
 msgstr ""
+
+#: templates/overview.html.twig
+msgid "Provider dependency"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid ""
+"This page shows how much of your spending depends on each provider, and "
+"which business processes rely on it."
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid ""
+"Link each provider to its supplier in GLPI, then look at the providers with "
+"the largest share: what would you do without them?"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid ""
+"GRC Manager is not active on this GLPI: the shares are complete, only the "
+"supplier criticality, the supplier risks and the business processes are "
+"missing."
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid ""
+"The supplier criticality and risks are not shown: your profile cannot read "
+"them in GRC Manager, or its version is too old."
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid ""
+"The business processes are not shown: your profile cannot read them in GRC "
+"Manager, or its version is too old."
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Complete months"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Share of each provider"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Share"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Cost of the period"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "GLPI suppliers"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Business processes"
+msgstr ""
+
+#: templates/dependency.html.twig
+#, php-format
+msgid "%d account"
+msgid_plural "%d accounts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/dependency.html.twig
+msgid "Credits exceed the costs"
+msgstr ""
+
+#: templates/dependency.html.twig
+#, php-format
+msgid "Criticality: %s"
+msgstr ""
+
+#: templates/dependency.html.twig
+#, php-format
+msgid "%1$d open risk, highest level: %2$s"
+msgid_plural "%1$d open risks, highest level: %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/dependency.html.twig
+msgid "Remove this link"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "No linked supplier"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "No imported cost for these months in your entities."
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Link a provider to a GLPI supplier"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid ""
+"Suppliers of your entities. The link is visible to everyone who can read the"
+" supplier."
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Cost of the business processes of GRC Manager"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "No business process to show in GRC Manager."
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Business process"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Recovery time objective"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Assets with a cost"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "None known"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid ""
+"Cost of the assets linked to the process in GRC Manager and to a resource in"
+" FinOps. An asset shared by several processes counts in each of them: do not"
+" add these lines up. A linked GLPI supplier gives a provider, not a cost."
+msgstr ""
+
+#: front/dependency.php:38
+msgid "Suppliers updated."
+msgstr ""
+
+#: front/dependency.php:39
+msgid "Nothing saved: choose a provider and a GLPI supplier of your entities."
+msgstr ""

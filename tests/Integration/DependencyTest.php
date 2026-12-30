@@ -269,10 +269,11 @@ final class DependencyTest extends TestCase
     public function testWithoutGrcManagerThePageStillShowsTheShares(): void
     {
         ProviderSupplier::add($this->cloud, $this->supplier);
-        foreach (
-            [new GrcBridge(false, self::FAKES), new GrcBridge(true, ['process' => 'No\Such\Process',
-            'dependency' => 'No\Such\Item', 'risk' => Computer::class, 'tier' => Computer::class])] as $grc
-        ) {
+        $tooOld = [
+            'process' => 'No\Such\Process', 'dependency' => 'No\Such\Item',
+            'risk' => Computer::class, 'tier' => Computer::class,
+        ];
+        foreach ([new GrcBridge(false, self::FAKES), new GrcBridge(true, $tooOld)] as $grc) {
             $page = DependencyReport::page(self::TODAY, 3, $grc);
             $this->assertSame(['2019-03', '2019-05'], [$page['from'], $page['to']]);
             $this->assertSame([175.0, 125.0, 100.0], [
