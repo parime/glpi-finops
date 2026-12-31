@@ -15,6 +15,8 @@ they pay for.
 
 - **Imports** of AWS Cost and Usage Reports (CUR), Azure Cost Management exports, the Google
   Cloud billing export, FOCUS files and a generic CSV format: preview before writing, re-import without duplicates, import log.
+- **Scheduled import**, off by default: the new files of a server folder, an S3 storage (Amazon and compatible)
+  or an Azure Blob container, read only once and never changed.
 - **Direct read-only connections**: AWS Cost Explorer (daily costs per account and service, paid
   calls kept within a limit), Azure Cost Management API (cost details of a subscription, one report
   per finished month, read-only service principal), Google Cloud (billing export read in
@@ -22,6 +24,8 @@ they pay for.
   Scaleway (monthly consumption per project and product category),
   generative AI (OpenAI and Anthropic costs per project, model and API key) and Sangfor SCP (virtual
   machines costed from a price grid you set).
+- **On-premises virtualization**: cost per machine and per day on Proxmox VE and VMware vSphere (read-only API)
+  and Hyper-V (CSV file made by PowerShell), from your prices per platform, cluster or host.
 - **Kubernetes**: the cost of a cluster per namespace and workload, read from OpenCost, with idle capacity
   shown apart. It splits the cost of the nodes already imported and never inflates a total.
 - **Microsoft 365 licenses** bought, assigned and unused (Microsoft Graph, read only): estimated

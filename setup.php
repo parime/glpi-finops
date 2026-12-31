@@ -94,18 +94,20 @@ function plugin_init_finops(): void
     }
 
     // Clés AWS, secret Azure, clé de compte de service Google, clés OVHcloud, identifiants Sangfor et
-    // jeton OpenCost, chiffrés par GLPIKey : déclarés pour que la commande de changement de clé de GLPI
-    // (security:change_key) les rechiffre.
+    // des plateformes de virtualisation, jeton OpenCost, chiffrés par GLPIKey : déclarés pour que la
+    // commande de changement de clé de GLPI (security:change_key) les rechiffre.
     $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['finops'] = array_merge(
         \GlpiPlugin\Finops\AiAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\AwsAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\AzureSubscription::SECURED_FIELDS,
         \GlpiPlugin\Finops\GcpAccount::SECURED_FIELDS,
+        \GlpiPlugin\Finops\ImportSource::SECURED_FIELDS,
         \GlpiPlugin\Finops\OpenCostCluster::SECURED_FIELDS,
         \GlpiPlugin\Finops\M365Tenant::SECURED_FIELDS,
         \GlpiPlugin\Finops\OvhAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\SangforAccount::SECURED_FIELDS,
-        \GlpiPlugin\Finops\ScalewayAccount::SECURED_FIELDS
+        \GlpiPlugin\Finops\ScalewayAccount::SECURED_FIELDS,
+        \GlpiPlugin\Finops\VirtPlatform::SECURED_FIELDS
     );
 
     // Fournisseur de GLPI supprimé : ses liens avec les fournisseurs de coûts aussi (issue #14).

@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Finops\Sangfor;
 
 use GlpiPlugin\Finops\Import\CsvCostParser;
+use GlpiPlugin\Finops\Virtual\PriceGrid;
 
 /**
  * Inventaire d'une plateforme Sangfor SCP : nœuds (GET /janus/20180725/hosts) et machines
@@ -144,35 +145,16 @@ final class ScpInventoryReader
     }
 
     /**
-     * Coût mensuel d'une VM selon la grille (prix par mois) : vCPU et mémoire comptés seulement si
-     * la VM n'est pas éteinte au moment de la lecture, disque toujours (il reste réservé).
-     *
-     * @param array{vm_id: string, power: string, vcpu: int, memory_mb: int, disk_mb: int} $vm
-     * @param array{vcpu: float, ram_gb: float, disk_gb: float}                            $grid
-     */
-    public static function monthlyCost(array $vm, array $grid): float
-    {
-        $running = $vm['power'] !== 'off';
-        $cost = $vm['disk_mb'] / 1024 * $grid['disk_gb'];
-        if ($running) {
-            $cost += $vm['vcpu'] * $grid['vcpu'] + $vm['memory_mb'] / 1024 * $grid['ram_gb'];
-        }
-
-        return round($cost, 6);
-    }
-
-    /**
      * Une ligne de coût par VM pour le mois de la lecture, au format commun de l'import CSV. La clé
      * (plateforme, VM, mois) rend la lecture rejouable : la première lecture du mois fixe le coût.
      *
      * @param list<array{vm_id: string, name: string, power: string, node: string, pool: string, os: string,
      *     vcpu: int, memory_mb: int, disk_mb: int}> $vms
-     * @param array{vcpu: float, ram_gb: float, disk_gb: float} $grid
      * @return array{rows: list<array<string, string>>, rejected: int}
      */
     public static function costRows(
         array $vms,
-        array $grid,
+        PriceGrid $grid,
         string $currency,
         string $account,
         int $accountId,
@@ -197,7 +179,7 @@ final class ScpInventoryReader
                 'account'     => CsvCostParser::clean($account),
                 'service'     => 'Sangfor HCI virtual machine',
                 'resource'    => CsvCostParser::clean($vm['vm_id']),
-                'cost'        => number_format(min(self::monthlyCost($vm, $grid), 1.0e12), 6, '.', ''),
+                'cost'        => number_format((float) $grid->monthlyCost($vm), 6, '.', ''),
                 'currency'    => $currency,
                 'tags'        => CsvCostParser::parseTags((string) json_encode($tags)),
                 'source_key'  => hash('sha256', self::PROVIDER . '|' . $accountId . '|' . $vm['vm_id'] . '|' . $month),

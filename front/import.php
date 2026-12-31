@@ -28,11 +28,14 @@ use GlpiPlugin\Finops\GcpAccount;
 use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Import\PendingUpload;
+use GlpiPlugin\Finops\Import\UploadedCsv;
+use GlpiPlugin\Finops\ImportSource;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
 use GlpiPlugin\Finops\OvhAccount;
 use GlpiPlugin\Finops\SangforAccount;
 use GlpiPlugin\Finops\ScalewayAccount;
+use GlpiPlugin\Finops\VirtPlatform;
 
 // Import d'un fichier de coûts (Gestion > FinOps > Import) : dépôt, aperçu, confirmation, journal.
 // Droit d'import du plugin (CREATE) ; supprimer un import exige PURGE. CSRF contrôlé par GLPI
@@ -49,25 +52,9 @@ if (isset($_POST['upload'])) {
     $error = '';
     if (!Session::haveAccessToEntity($entity)) {
         $error = __('Choose an entity you have access to.', 'finops');
-    } elseif (!is_array($file) || (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
-        $error = in_array((int) ($file['error'] ?? 0), [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)
-            ? CostImporter::errorLabel(CsvCostParser::E_TOO_LARGE)
-            : __('Choose a CSV file.', 'finops');
-    } elseif (!CsvCostParser::isAllowedName((string) $file['name'])) {
-        $error = __('Only .csv, .txt, .csv.gz and .txt.gz files are accepted.', 'finops');
-    } elseif ((int) $file['size'] > Config::maxUploadBytes()) {
-        $error = CostImporter::errorLabel(CsvCostParser::E_TOO_LARGE);
     } else {
-        $mime = (string) (new finfo(FILEINFO_MIME_TYPE))->file((string) $file['tmp_name']);
-        $textMime = str_starts_with($mime, 'text/')
-            || in_array($mime, ['application/csv', 'application/vnd.ms-excel'], true)
-            // CSV compressé en gzip (.csv.gz, livraison du CUR AWS, issue #3) : contenu vérifié
-            // après décompression bornée par CsvCostParser::parseFile.
-            || (CsvCostParser::isGzipName((string) $file['name'])
-                && in_array($mime, ['application/gzip', 'application/x-gzip'], true));
-        if (!$textMime) {
-            $error = CostImporter::errorLabel(CsvCostParser::E_BINARY);
-        } else {
+        $error = UploadedCsv::error($file);
+        if ($error === '') {
             $parsed = $parser->parseFile((string) $file['tmp_name']);
             if ($parsed['fatal'] !== null) {
                 $error = CostImporter::errorLabel($parsed['fatal'], $parsed['missing']);
@@ -204,6 +191,11 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'rates_month'   => (new DateTimeImmutable('first day of last month'))->format('Y-m'),
     'can_rate'        => ExchangeRate::canManage(),
     'can_delete_rate' => ExchangeRate::canManage(PURGE),
+    // Fichiers lus automatiquement d'un dossier ou d'un stockage objet (issue #24).
+    'file_sources'  => ImportSource::listing(true),
+    'file_action'   => Menu::url('importsource'),
+    'file_config'   => ImportSource::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    'file_task_on'  => ImportSource::taskIsOn(),
     // Lecture des fournisseurs d'IA générative (issue #171).
     'ai_accounts'   => AiAccount::listing(),
     'ai_url'        => Menu::url('aiprovider'),
@@ -229,6 +221,10 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'sangfor_accounts' => SangforAccount::listing(),
     'sangfor_url'      => Menu::url('sangfor'),
     'sangfor_config'   => SangforAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    // Lecture des plateformes de virtualisation sur site (issue #10).
+    'virt_platforms'   => VirtPlatform::listing(),
+    'virt_url'         => Menu::url('virtualization'),
+    'virt_config'      => VirtPlatform::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
     // Lecture des organisations Scaleway par l'API Billing (issue #27).
     'scaleway_accounts' => ScalewayAccount::listing(),
     'scaleway_url'      => Menu::url('scaleway'),

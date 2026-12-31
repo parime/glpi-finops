@@ -79,7 +79,7 @@
                   <span class="form-check-label">{{ label }}</span>
                </label>
             {% endfor %}
-            <div class="form-hint">{{ __('Nodes come from AWS, Azure, OVHcloud, Sangfor or a cost file: keep the first choice, no total changes. With the second one, the costs are added once each month is over. You can change your mind: the months that are not closed are computed again.', 'finops') }}</div>
+            <div class="form-hint">{{ __('Nodes come from AWS, Azure, OVHcloud, Sangfor, a virtualization platform or a cost file: keep the first choice, no total changes. With the second one, the costs are added once each month is over. You can change your mind: the months that are not closed are computed again.', 'finops') }}</div>
          </div>
       </fieldset>
       {{ fields.dropdownArrayField('billed_scope', creation ? 'none' : cluster.billed_scope, options.scopes, __('Costs that pay for the nodes', 'finops'), {
