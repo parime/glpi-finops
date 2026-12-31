@@ -177,10 +177,42 @@
     color: oklch(from var(--tblr-yellow) clamp(var(--finops-light-min), l, var(--finops-light-max)) c h) !important;
 }
 
+/* Texte coloré hors d'un badge (budget disponible, montant engagé) : teintes fixes, illisibles sur fond sombre. */
+[data-glpi-theme-dark="1"] :is([id^="tab-GlpiPlugin_Finops_"],
+    html:has(link[href*="/finops-page.css"]) .page-body) .text-success-emphasis:not([class*="bg-"]) {
+    color: oklch(from var(--tblr-success) clamp(var(--finops-light-min), l, var(--finops-light-max)) c h) !important;
+}
+
+[data-glpi-theme-dark="1"] :is([id^="tab-GlpiPlugin_Finops_"],
+    html:has(link[href*="/finops-page.css"]) .page-body) .text-warning-emphasis:not([class*="bg-"]) {
+    color: oklch(from var(--tblr-warning) clamp(var(--finops-light-min), l, var(--finops-light-max)) c h) !important;
+}
+
+[data-glpi-theme-dark="1"] :is([id^="tab-GlpiPlugin_Finops_"],
+    html:has(link[href*="/finops-page.css"]) .page-body) .text-danger-emphasis:not([class*="bg-"]) {
+    color: oklch(from var(--tblr-danger) clamp(var(--finops-light-min), l, var(--finops-light-max)) c h) !important;
+}
+
+[data-glpi-theme-dark="1"] :is([id^="tab-GlpiPlugin_Finops_"],
+    html:has(link[href*="/finops-page.css"]) .page-body) .text-info-emphasis:not([class*="bg-"]) {
+    color: oklch(from var(--tblr-info) clamp(var(--finops-light-min), l, var(--finops-light-max)) c h) !important;
+}
+
+[data-glpi-theme-dark="1"] :is([id^="tab-GlpiPlugin_Finops_"],
+    html:has(link[href*="/finops-page.css"]) .page-body) .text-primary-emphasis:not([class*="bg-"]) {
+    color: oklch(from var(--tblr-primary) clamp(var(--finops-light-min), l, var(--finops-light-max)) c h) !important;
+}
+
 /* Bouton vert : fond assombri sous le texte clair. */
 :is([id^="tab-GlpiPlugin_Finops_"],
     html:has(link[href*="/finops-page.css"]) .page-body) .btn-success:not(:hover, :active, .active, .show) {
     background-color: oklch(from var(--tblr-success) min(l, 0.48) c h);
+}
+
+/* Bouton orange : texte sombre sur le fond clair. */
+:is([id^="tab-GlpiPlugin_Finops_"],
+    html:has(link[href*="/finops-page.css"]) .page-body) .btn-warning {
+    color: oklch(from var(--tblr-warning) 0.2 0.02 h) !important;
 }
 
 [data-glpi-theme-dark="1"] :is([id^="tab-GlpiPlugin_Finops_"],

@@ -73,7 +73,7 @@
                      <th scope="col">{{ __('Entities', 'finops') }}</th>
                      <th scope="col">{{ __('Closed by', 'finops') }}</th>
                      <th scope="col">{{ __('Date', 'finops') }}</th>
-                     {% if accounting.can_reopen %}<th scope="col"></th>{% endif %}
+                     {% if accounting.can_reopen %}<th scope="col"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>{% endif %}
                   </tr>
                </thead>
                <tbody>

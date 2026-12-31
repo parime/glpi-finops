@@ -18,6 +18,7 @@
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\SupportAccess;
 use GlpiPlugin\Finops\SupportUncovered;
 
@@ -43,7 +44,7 @@ if ($export) {
     return;
 }
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_SUPPORT_UNCOVERED);
+Html::header(PageTitle::of('supportuncovered'), '', 'management', Menu::class, Menu::TAB_SUPPORT_UNCOVERED);
 TemplateRenderer::getInstance()->display('@finops/supportuncovered.html.twig', [
     'tabs'          => Menu::tabs(Menu::TAB_OVERVIEW),
     'page_url'      => Menu::url(Menu::TAB_SUPPORT_UNCOVERED),

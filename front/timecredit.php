@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use Glpi\Exception\Http\NotFoundHttpException;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\TimeCredit;
 use GlpiPlugin\Finops\TimeCreditCosts;
 use GlpiPlugin\Finops\TimeCreditMath;
@@ -205,7 +206,7 @@ if (!in_array($status, array_merge([''], ['alert'], TimeCreditMath::STATUSES), t
     $status = '';
 }
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_BUDGETS);
+Html::header(PageTitle::of('timecredit'), '', 'management', Menu::class, Menu::TAB_BUDGETS);
 TemplateRenderer::getInstance()->display('@finops/timecredits.html.twig', [
     'tabs'          => Menu::tabs(Menu::TAB_BUDGETS),
     'page_url'      => $pageUrl,

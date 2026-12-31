@@ -20,6 +20,7 @@ use GlpiPlugin\Finops\AnomalyMath;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\CostAnomaly;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 
 // Anomalies de coût (issue #18), Gestion > FinOps > Anomalies. Lecture : droit READ du plugin,
 // anomalies des entités de la session seulement ; « Détecter maintenant » : droit UPDATE du plugin,
@@ -47,7 +48,7 @@ if (!in_array($severity, [AnomalyMath::SEVERITY_MODERATE, AnomalyMath::SEVERITY_
 }
 $listing = CostAnomaly::listing(null, $severity);
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_ANOMALIES);
+Html::header(PageTitle::of('anomaly'), '', 'management', Menu::class, Menu::TAB_ANOMALIES);
 TemplateRenderer::getInstance()->display('@finops/anomalies.html.twig', [
     'tabs'        => Menu::tabs(Menu::TAB_ANOMALIES),
     'page_url'    => $pageUrl,

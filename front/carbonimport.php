@@ -23,6 +23,7 @@ use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Import\PendingUpload;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 
 // Import des émissions données par un fournisseur (issue #21), Gestion > FinOps > Import : dépôt, aperçu,
 // confirmation, journal. Droit d'import du plugin (CREATE) ; supprimer un import exige PURGE. CSRF contrôlé par
@@ -113,7 +114,7 @@ if (isset($_POST['upload'])) {
     $back(__('Import deleted with its carbon figures.', 'finops'), INFO);
 }
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_IMPORT);
+Html::header(PageTitle::of('carbonimport'), '', 'management', Menu::class, Menu::TAB_IMPORT);
 TemplateRenderer::getInstance()->display('@finops/carbonimport.html.twig', [
     'tabs'       => Menu::tabs(Menu::TAB_IMPORT),
     'page_url'   => $pageUrl,

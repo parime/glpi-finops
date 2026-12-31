@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\ApplianceCost;
 use GlpiPlugin\Finops\DependencyMath;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 
 // Coût des applications de GLPI (issue #16), Gestion > FinOps > Coûts > Coût des applications. Droit de
 // lecture du plugin, puis droits et entités de GLPI sur chaque application et chacun de ses éléments.
@@ -28,7 +29,7 @@ Session::checkRight(Menu::RIGHTNAME, READ);
 $months = DependencyMath::period($_GET['months'] ?? null);
 $search = is_string($_GET['search'] ?? null) ? mb_substr(trim($_GET['search']), 0, 100) : '';
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_OVERVIEW);
+Html::header(PageTitle::of('servicecost'), '', 'management', Menu::class, Menu::TAB_OVERVIEW);
 TemplateRenderer::getInstance()->display('@finops/servicecosts.html.twig', ApplianceCost::page(
     date('Y-m-d'),
     $months,

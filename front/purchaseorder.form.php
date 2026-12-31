@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\PurchaseAssets;
 use GlpiPlugin\Finops\PurchaseEntries;
 use GlpiPlugin\Finops\PurchaseException;
@@ -126,7 +127,7 @@ $entity = (int) ($_GET['entities_id'] ?? Session::getActiveEntity());
 if (!Session::haveAccessToEntity($entity)) {
     $entity = (int) Session::getActiveEntity();
 }
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_BUDGETS);
+Html::header(PageTitle::of('purchaseorder'), '', 'management', Menu::class, Menu::TAB_BUDGETS);
 $order->display([
     'id'           => $id,
     'entities_id'  => $entity,

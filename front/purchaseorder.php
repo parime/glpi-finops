@@ -20,6 +20,7 @@ declare(strict_types=1);
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\PurchaseBudget;
 use GlpiPlugin\Finops\PurchaseMath;
 use GlpiPlugin\Finops\PurchaseOrder;
@@ -37,7 +38,7 @@ $all = PurchaseReport::rows();
 $rows = array_filter($filters) === [] ? $all : PurchaseReport::rows($filters);
 $count = static fn (callable $test): int => count(array_filter($all, $test));
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_BUDGETS);
+Html::header(PageTitle::of('purchaseorder'), '', 'management', Menu::class, Menu::TAB_BUDGETS);
 TemplateRenderer::getInstance()->display('@finops/purchase_orders.html.twig', [
     'tabs'        => Menu::tabs(Menu::TAB_BUDGETS),
     'page_url'    => Menu::url(Menu::TAB_PURCHASES),

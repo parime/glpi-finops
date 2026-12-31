@@ -18,6 +18,7 @@
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\ContainerCost;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 
 // Coût des services conteneurisés de l'Inventaire Docker (issue #13), Gestion > FinOps > Coûts > Services
 // conteneurisés. Droit de lecture du plugin, puis droits et entités de GLPI et de l'Inventaire Docker sur chaque
@@ -27,7 +28,7 @@ Session::checkRight(Menu::RIGHTNAME, READ);
 $search = is_string($_GET['search'] ?? null) ? mb_substr(trim($_GET['search']), 0, 100) : '';
 $host = is_numeric($_GET['host'] ?? null) ? max(0, (int) $_GET['host']) : 0;
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_OVERVIEW);
+Html::header(PageTitle::of('containercost'), '', 'management', Menu::class, Menu::TAB_OVERVIEW);
 TemplateRenderer::getInstance()->display('@finops/containercosts.html.twig', ContainerCost::page(
     date('Y-m-d'),
     $_GET['month'] ?? null,

@@ -21,6 +21,7 @@ use GlpiPlugin\Finops\M365License;
 use GlpiPlugin\Finops\M365Savings;
 use GlpiPlugin\Finops\M365Tenant;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\ProviderRecommendation;
 
 // Licences Microsoft 365 (issue #172), Gestion > FinOps > Optimisation > Licences Microsoft 365 :
@@ -105,7 +106,7 @@ if ($price > 0) {
 }
 $rows = M365License::listing();
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_OPTIMIZATION);
+Html::header(PageTitle::of('m365'), '', 'management', Menu::class, Menu::TAB_OPTIMIZATION);
 TemplateRenderer::getInstance()->display('@finops/m365_licenses.html.twig', [
     'tabs'             => Menu::tabs(Menu::TAB_OPTIMIZATION),
     'page_url'         => $pageUrl,

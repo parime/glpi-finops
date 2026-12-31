@@ -18,6 +18,7 @@
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\Resource;
 use GlpiPlugin\Finops\SangforAccount;
 
@@ -106,7 +107,7 @@ foreach (SangforAccount::listing() as $row) {
     }
 }
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_IMPORT);
+Html::header(PageTitle::of('sangfor'), '', 'management', Menu::class, Menu::TAB_IMPORT);
 TemplateRenderer::getInstance()->display('@finops/sangfor_inventory.html.twig', [
     'tabs'        => Menu::tabs(Menu::TAB_IMPORT),
     'account'     => $summary,
