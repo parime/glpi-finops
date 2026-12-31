@@ -111,7 +111,7 @@
             {{ fields.textField('license', '', __('License', 'finops'), {'required': true, 'maxlength': 255}) }}
             <div class="form-field row col-12 mb-2">
                <label class="col-form-label col-xxl-5 text-xxl-end" for="finops-factor-file">
-                  {{ __('CSV file', 'finops') }}
+                  {{ __('CSV file', 'finops') }}<span class="required">*</span>
                </label>
                <div class="col-xxl-7 field-container">
                   <input type="file" class="form-control" id="finops-factor-file" name="factor_file" required
@@ -126,7 +126,7 @@ aws,AmazonS3,eu-west-3,USD,0.03</pre>
                   <div class="form-hint">{{ __('Example with fictitious values.', 'finops') }}</div>
                </div>
             </div>
-            <button type="submit" name="import" value="1" class="btn btn-outline-primary">
+            <button type="submit" name="import" value="1" class="btn btn-outline-secondary">
                <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add the factor set', 'finops') }}
             </button>
          </form>
