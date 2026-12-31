@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Import\UploadedCsv;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\Resource;
 use GlpiPlugin\Finops\VirtPlatform;
 
@@ -139,7 +140,7 @@ Session::checkRight(Menu::RIGHTNAME, READ);
 // Droit de lecture du plugin et entité de la plateforme.
 $platform->check($id, READ);
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_IMPORT);
+Html::header(PageTitle::of('virtualization'), '', 'management', Menu::class, Menu::TAB_IMPORT);
 TemplateRenderer::getInstance()->display('@finops/virtualization_inventory.html.twig', [
     'tabs'         => Menu::tabs(Menu::TAB_IMPORT),
     'platform'     => $platform->present(),

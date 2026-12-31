@@ -180,9 +180,9 @@
                         <tr>
                            <th>{{ __('Total', 'finops') }}</th>
                            <th class="text-end text-nowrap">{{ report.total|number_format(2, '.', ' ') }} {{ report.currency }}</th>
-                           <th></th>
+                           <td></td>
                            <th class="text-end text-nowrap">{{ ui.amounts(report.billed_totals) }}</th>
-                           <th></th>
+                           <td></td>
                         </tr>
                      </tfoot>
                   {% endif %}

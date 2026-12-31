@@ -37,7 +37,7 @@ use GlpiPlugin\Finops\TimeCredit;
 use GlpiPlugin\Finops\UnderusedAlert;
 use GlpiPlugin\Finops\UnderusedTicket;
 
-define('PLUGIN_FINOPS_VERSION', '0.29.0');
+define('PLUGIN_FINOPS_VERSION', '0.30.0');
 define('PLUGIN_FINOPS_MIN_GLPI', '11.0.0');
 // GLPI 11 et 12 depuis un seul code source (voir src/Compat/).
 define('PLUGIN_FINOPS_MAX_GLPI', '12.99.99');
@@ -95,6 +95,9 @@ function plugin_init_finops(): void
 
     // Contraste des textes (palettes sombres comprises) : écrans et onglets du plugin seulement.
     $PLUGIN_HOOKS[Hooks::ADD_CSS]['finops'][] = 'css/finops-screens.css';
+    // Accessibilité (issue #272) : focus, écrans étroits, erreurs et aides reliées aux champs.
+    $PLUGIN_HOOKS[Hooks::ADD_CSS]['finops'][] = 'css/finops-a11y.css';
+    $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['finops'][] = 'js/finops-a11y.js';
     if (str_contains((string) ($_SERVER['REQUEST_URI'] ?? ''), '/finops/front/')) {
         $PLUGIN_HOOKS[Hooks::ADD_CSS]['finops'][] = 'css/finops-page.css';
     }

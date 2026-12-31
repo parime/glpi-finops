@@ -20,6 +20,7 @@ use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\SupportCredits;
 use GlpiPlugin\Finops\SupportFees;
 use GlpiPlugin\Finops\SupportPdf;
@@ -36,7 +37,7 @@ if ($statement === null) {
     throw new AccessDeniedHttpException();
 }
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_SUPPORT_TIME);
+Html::header(PageTitle::of('supporttime'), '', 'management', Menu::class, Menu::TAB_SUPPORT_TIME);
 TemplateRenderer::getInstance()->display('@finops/supporttime.html.twig', [
     'tabs'          => Menu::tabs(Menu::TAB_OVERVIEW),
     'page_url'      => Menu::url(Menu::TAB_SUPPORT_TIME),

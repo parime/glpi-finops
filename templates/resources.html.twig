@@ -261,7 +261,10 @@
                   <input class="form-check-input" type="checkbox" name="tofix" value="1"{{ tofix ? ' checked' : '' }} onchange="this.form.submit()" />
                   <span class="form-check-label">{{ __('Tagging to fix only', 'finops') }}</span>
                </label>
-               <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="ti ti-filter"></i></button>
+               <button type="submit" class="btn btn-sm btn-outline-secondary" title="{{ __('Filter', 'finops') }}"
+                       aria-label="{{ __('Filter', 'finops') }}">
+                  <i class="ti ti-filter" aria-hidden="true"></i>
+               </button>
             </form>
          </div>
       </div>
@@ -360,13 +363,15 @@
                <span class="text-muted small">{{ __('%1$s to %2$s of %3$s', 'finops')|format(start + 1, min(start + page_size, total), total) }}</span>
                <div class="btn-group">
                   {% if start > 0 %}
-                     <a class="btn btn-sm btn-outline-secondary" href="{{ page_url }}?{{ {start: max(0, start - page_size), search: search, unlinked: unlinked ? 1 : 0, tofix: tofix ? 1 : 0}|url_encode }}">
-                        <i class="ti ti-chevron-left"></i>
+                     <a class="btn btn-sm btn-outline-secondary" href="{{ page_url }}?{{ {start: max(0, start - page_size), search: search, unlinked: unlinked ? 1 : 0, tofix: tofix ? 1 : 0}|url_encode }}"
+                        title="{{ __('Previous page') }}" aria-label="{{ __('Previous page') }}">
+                        <i class="ti ti-chevron-left" aria-hidden="true"></i>
                      </a>
                   {% endif %}
                   {% if start + page_size < total %}
-                     <a class="btn btn-sm btn-outline-secondary" href="{{ page_url }}?{{ {start: start + page_size, search: search, unlinked: unlinked ? 1 : 0, tofix: tofix ? 1 : 0}|url_encode }}">
-                        <i class="ti ti-chevron-right"></i>
+                     <a class="btn btn-sm btn-outline-secondary" href="{{ page_url }}?{{ {start: start + page_size, search: search, unlinked: unlinked ? 1 : 0, tofix: tofix ? 1 : 0}|url_encode }}"
+                        title="{{ __('Next page') }}" aria-label="{{ __('Next page') }}">
+                        <i class="ti ti-chevron-right" aria-hidden="true"></i>
                      </a>
                   {% endif %}
                </div>

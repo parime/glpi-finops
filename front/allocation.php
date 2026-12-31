@@ -25,6 +25,7 @@ use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\SupportCost;
 use GlpiPlugin\Finops\TimeCreditCosts;
 use GlpiPlugin\Finops\VirtualTag;
@@ -135,7 +136,7 @@ $query = ['from' => $period['from'], 'to' => $period['to'], 'dimension' => $dime
 if ($support) {
     $query['support'] = 1;
 }
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_ALLOCATION);
+Html::header(PageTitle::of('allocation'), '', 'management', Menu::class, Menu::TAB_ALLOCATION);
 TemplateRenderer::getInstance()->display('@finops/allocation.html.twig', [
     'tabs'        => Menu::tabs(Menu::TAB_ALLOCATION),
     'page_url'    => $pageUrl,

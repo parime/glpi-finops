@@ -20,6 +20,7 @@ use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Gcp\BillingLines;
 use GlpiPlugin\Finops\M365Savings;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\ProviderRecommendation;
 use GlpiPlugin\Finops\RecommendationMath;
 
@@ -102,7 +103,7 @@ if (!in_array($provider, ['aws', 'azure', BillingLines::PROVIDER, M365Savings::P
 }
 $rows = ProviderRecommendation::listing($view, $provider);
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_OPTIMIZATION);
+Html::header(PageTitle::of('recommendation'), '', 'management', Menu::class, Menu::TAB_OPTIMIZATION);
 TemplateRenderer::getInstance()->display('@finops/recommendations.html.twig', [
     'tabs'             => Menu::tabs(Menu::TAB_OPTIMIZATION),
     'page_url'         => $pageUrl,

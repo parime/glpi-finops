@@ -147,7 +147,7 @@
                         <th class="text-end">{{ __('Metric value', 'finops') }} ({{ selected.unit }})</th>
                         <th class="text-end">{{ __('Unit cost', 'finops') }} ({{ selected.currency }})</th>
                         <th class="text-end">{{ __('Change from the previous month', 'finops') }}</th>
-                        {% if editable and selected.source == 'manual' %}<th></th>{% endif %}
+                        {% if editable and selected.source == 'manual' %}<th scope="col"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>{% endif %}
                      </tr>
                   </thead>
                   <tbody>

@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\M365License;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\Resource;
 use GlpiPlugin\Finops\Underused;
 use GlpiPlugin\Finops\UnderusedMath;
@@ -90,7 +91,7 @@ if (!in_array($filter, UnderusedMath::DETECTIONS, true)) {
 $scan = Underused::scan();
 $rows = Underused::filter($scan['findings'], $view, $filter);
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_OPTIMIZATION);
+Html::header(PageTitle::of('optimization'), '', 'management', Menu::class, Menu::TAB_OPTIMIZATION);
 TemplateRenderer::getInstance()->display('@finops/optimization.html.twig', [
     'tabs'            => Menu::tabs(Menu::TAB_OPTIMIZATION),
     'm365_url'        => Menu::url(Menu::TAB_M365),

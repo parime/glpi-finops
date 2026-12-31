@@ -35,6 +35,7 @@ use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
 use GlpiPlugin\Finops\OutscaleAccount;
 use GlpiPlugin\Finops\OvhAccount;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\SangforAccount;
 use GlpiPlugin\Finops\ScalewayAccount;
 use GlpiPlugin\Finops\VirtPlatform;
@@ -172,7 +173,7 @@ if (isset($_POST['upload'])) {
     Html::redirect($pageUrl);
 }
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_IMPORT);
+Html::header(PageTitle::of('import'), '', 'management', Menu::class, Menu::TAB_IMPORT);
 TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'tabs'       => Menu::tabs(Menu::TAB_IMPORT),
     'page_url'   => $pageUrl,

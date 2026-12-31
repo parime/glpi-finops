@@ -23,6 +23,7 @@ use GlpiPlugin\Finops\CostViewRecipients;
 use GlpiPlugin\Finops\CostViewReport;
 use GlpiPlugin\Finops\CostViewSender;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 
 // Vues de coûts enregistrées (issue #169), Gestion > FinOps > Coûts > Vues enregistrées. Lecture du
 // plugin : ses vues personnelles ; partage et envoi à d'autres : droit UPDATE. Chaque vue est contrôlée
@@ -93,7 +94,7 @@ if (isset($_GET['id'])) {
     $editable = $view->can((int) $_GET['id'], UPDATE);
 }
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_VIEWS);
+Html::header(PageTitle::of('costview'), '', 'management', Menu::class, Menu::TAB_VIEWS);
 TemplateRenderer::getInstance()->display('@finops/costviews.html.twig', [
     'tabs'        => Menu::tabs(Menu::TAB_OVERVIEW),
     'page_url'    => $pageUrl,

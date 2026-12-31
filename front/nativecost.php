@@ -24,6 +24,7 @@ use GlpiPlugin\Finops\NativeCost;
 use GlpiPlugin\Finops\NativeCostMath;
 use GlpiPlugin\Finops\NativeCostMonths;
 use GlpiPlugin\Finops\NativeCostReport;
+use GlpiPlugin\Finops\PageTitle;
 
 // Contrats et licences de GLPI (issue #15), Gestion > FinOps > Coûts > Contrats et licences. Droit de
 // lecture du plugin, puis droits de GLPI sur les contrats, les licences et les informations financières.
@@ -49,7 +50,7 @@ $items = NativeCost::items($today);
 $rows = NativeCostReport::rows($items, $filters, $today);
 $tables = $enabled === [] ? [] : NativeCostMonths::tables($items, $today);
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_OVERVIEW);
+Html::header(PageTitle::of('nativecost'), '', 'management', Menu::class, Menu::TAB_OVERVIEW);
 TemplateRenderer::getInstance()->display('@finops/nativecosts.html.twig', [
     'tabs'       => Menu::tabs(Menu::TAB_OVERVIEW),
     'page_url'   => Menu::url(Menu::TAB_NATIVE),

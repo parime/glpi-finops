@@ -34,6 +34,7 @@ use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
 use GlpiPlugin\Finops\OutscaleAccount;
 use GlpiPlugin\Finops\OvhAccount;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\PluginVersion;
 use GlpiPlugin\Finops\SangforAccount;
 use GlpiPlugin\Finops\ScalewayAccount;
@@ -133,7 +134,7 @@ $pluginVersion = $tab === ConfigPage::TAB_GENERAL
     ? (new PluginVersion('finops', 'parime/glpi-finops', PLUGIN_FINOPS_VERSION))
         ->status($values['version_check'] === '1')
     : null;
-Html::header(Menu::getTypeName(), '', 'config', 'plugin');
+Html::header(PageTitle::of('config'), '', 'config', 'plugin');
 TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'tab'       => $tab,
     'tabs'      => ConfigPage::tabs($tab),

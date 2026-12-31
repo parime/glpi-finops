@@ -20,6 +20,7 @@ use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
 use GlpiPlugin\Finops\OpenCostReport;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\Resource;
 
 // Clusters Kubernetes lus par OpenCost (issue #131) :
@@ -106,7 +107,7 @@ foreach (OpenCostCluster::listing() as $row) {
 }
 $options = OpenCostCluster::options();
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_ALLOCATION);
+Html::header(PageTitle::of('opencost'), '', 'management', Menu::class, Menu::TAB_ALLOCATION);
 TemplateRenderer::getInstance()->display('@finops/opencost_costs.html.twig', [
     'tabs'           => Menu::tabs(Menu::TAB_ALLOCATION),
     'cluster'        => $summary,

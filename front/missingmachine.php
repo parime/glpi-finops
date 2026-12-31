@@ -18,6 +18,7 @@
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\MissingMachines;
+use GlpiPlugin\Finops\PageTitle;
 
 // Machines virtuelles facturées absentes du parc (issue #261), sous-page de Gestion > FinOps > Ressources.
 // Lecture : droit READ du plugin, entités de la session. Créer : droit UPDATE du plugin et droit de créer un
@@ -53,7 +54,7 @@ if (isset($_POST['create'])) {
     Html::redirect($pageUrl);
 }
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_RESOURCES);
+Html::header(PageTitle::of('missingmachine'), '', 'management', Menu::class, Menu::TAB_RESOURCES);
 TemplateRenderer::getInstance()->display('@finops/missingmachines.html.twig', MissingMachines::listing() + [
     'tabs'          => Menu::tabs(Menu::TAB_RESOURCES),
     'page_url'      => $pageUrl,

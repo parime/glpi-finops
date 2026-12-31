@@ -20,6 +20,7 @@ use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Finops\CommitmentContract;
 use GlpiPlugin\Finops\CommitmentReport;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 
 // Engagements (issue #20), Gestion > FinOps > Optimisation > Engagements. Lecture : droit READ du plugin,
 // entités de la session. Contrat proposé : créé sur un clic seulement, avec le droit de créer un contrat dans
@@ -55,7 +56,7 @@ $month = in_array($_GET['month'] ?? null, $months, true) ? (string) $_GET['month
 $utilization = $month === '' ? [] : CommitmentReport::utilization($month);
 $coverage = $month === '' ? [] : CommitmentReport::coverage($month);
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_OPTIMIZATION);
+Html::header(PageTitle::of('commitment'), '', 'management', Menu::class, Menu::TAB_OPTIMIZATION);
 TemplateRenderer::getInstance()->display('@finops/commitments.html.twig', [
     'tabs'              => Menu::tabs(Menu::TAB_OPTIMIZATION),
     'page_url'          => $pageUrl,

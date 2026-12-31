@@ -25,6 +25,7 @@ use GlpiPlugin\Finops\ExchangeRate;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\NativeCost;
 use GlpiPlugin\Finops\NativeCostMonths;
+use GlpiPlugin\Finops\PageTitle;
 
 // Page d'accueil du plugin, seule entrée de menu (Gestion > FinOps) : droit de lecture du plugin.
 Session::checkRight(Menu::RIGHTNAME, READ);
@@ -32,7 +33,7 @@ Session::checkRight(Menu::RIGHTNAME, READ);
 $tables = CostReport::byProviderAndMonth();
 $nativeTables = NativeCost::types() === [] ? [] : NativeCostMonths::tables(NativeCost::items(date('Y-m-d')));
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_OVERVIEW);
+Html::header(PageTitle::of('overview'), '', 'management', Menu::class, Menu::TAB_OVERVIEW);
 TemplateRenderer::getInstance()->display('@finops/overview.html.twig', [
     'tabs'       => Menu::tabs(Menu::TAB_OVERVIEW),
     'tables'     => $tables,
