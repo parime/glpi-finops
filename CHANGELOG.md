@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [0.29.0] - 2026-12-31
 
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
+
 ### Added
 
 - **Machines inactives ou trop grandes de Google Cloud** (issue #263), désactivé par défaut : lecture seule des
