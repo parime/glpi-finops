@@ -100,6 +100,7 @@ class UnderusedAlert extends RecordBase
     /**
      * Signale les nouveaux constats de toutes les entités : une notification par entité.
      *
+     * @phpstan-impure
      * @return array{found: int, added: int, notified: int}
      */
     public static function send(?string $today = null): array
