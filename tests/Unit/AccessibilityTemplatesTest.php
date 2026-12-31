@@ -103,11 +103,11 @@ final class AccessibilityTemplatesTest extends TestCase
     public static function scriptFeatures(): array
     {
         return [
-            'erreur reliée au champ'   => ["setAttribute('aria-invalid', 'true')"],
-            'aide reliée au champ'     => ["setAttribute('aria-describedby', ids.join(' '))"],
-            'tableau au clavier'       => ["box.setAttribute('tabindex', '0')"],
-            'infobulle fermée (Échap)' => ["event.key === 'Escape'"],
-            'onglets du plugin seuls'  => ['[id^="tab-GlpiPlugin_Finops_"]'],
+            'erreur sous le champ' => ["setAttribute('aria-invalid', 'true')"],
+            'aide du champ'        => ["setAttribute('aria-describedby', ids.join(' '))"],
+            'tableau au clavier'   => ["box.setAttribute('tabindex', '0')"],
+            'infobulle au clavier' => ["event.key === 'Escape'"],
+            'onglets du plugin'    => ['[id^="tab-GlpiPlugin_Finops_"]'],
         ];
     }
 
