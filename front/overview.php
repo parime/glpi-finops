@@ -18,6 +18,7 @@
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\BudgetMonitor;
 use GlpiPlugin\Finops\BusinessMetric;
+use GlpiPlugin\Finops\Carbon\FactorSets;
 use GlpiPlugin\Finops\CostReport;
 use GlpiPlugin\Finops\DockerBridge;
 use GlpiPlugin\Finops\ExchangeRate;
@@ -60,6 +61,8 @@ TemplateRenderer::getInstance()->display('@finops/overview.html.twig', [
     'services_url' => Menu::url(Menu::TAB_SERVICES),
     // Services conteneurisés (issue #13) : seulement avec l'Inventaire Docker, pour qui peut le lire.
     'containers_url' => (new DockerBridge())->canRead() ? Menu::url(Menu::TAB_CONTAINERS) : '',
+    // Empreinte carbone (issue #21), si elle est activée.
+    'carbon_url' => FactorSets::isEnabled() ? Menu::url(Menu::TAB_CARBON) : '',
     // Vues enregistrées (issue #169).
     'views_url' => Menu::url(Menu::TAB_VIEWS),
     // Coûts du support et relevé du temps passé (issue #166).

@@ -3,8 +3,8 @@
 Les données de cet exemple sont fictives. Il faut un fournisseur (Gestion > Fournisseurs) et un budget de
 Gestion > Budgets avec un montant et des dates, par exemple « Informatique » à 10 000 EUR pour l'année.
 
-1. **Configuration > Plugins > FinOps**, onglet **Commandes** : activer **Utiliser les commandes**, choisir les
-   **Montants comparés aux budgets** (hors taxes ou toutes taxes comprises, comme pour vos budgets) et
+1. **Configuration > Plugins > FinOps**, onglet **Achats** : activer **Utiliser les
+   commandes**, choisir les **Montants comparés aux budgets** (hors taxes ou toutes taxes comprises, comme pour vos budgets) et
    enregistrer.
 2. **Gestion > FinOps > Budgets**, bouton **Commandes**, puis **Nouvelle commande** : ce qui est commandé,
    le numéro du bon de commande, le fournisseur et le **Budget imputé**. **Créer le brouillon**.

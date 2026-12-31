@@ -242,6 +242,17 @@ final class PurchaseBudget
     }
 
     /**
+     * Commandes et leurs montants ; aucune tant que les commandes sont désactivées, même s'il en reste en base.
+     *
+     * @param array<mixed> $where
+     * @return list<Summary>
+     */
+    private static function orders(array $where): array
+    {
+        return PurchaseOrder::enabled() ? PurchaseReport::summaries($where) : [];
+    }
+
+    /**
      * Engagé et réalisé des commandes d'un budget, dans sa devise.
      *
      * @param array<mixed> $where
@@ -251,7 +262,7 @@ final class PurchaseBudget
     {
         $committed = [];
         $invoiced = [];
-        foreach (PurchaseReport::summaries($where + ['is_imported' => 0]) as $order) {
+        foreach (self::orders($where + ['is_imported' => 0]) as $order) {
             $own = $order['currency'];
             if ($order['committed'] > 0 && ($end === null || $order['order_date'] <= $end)) {
                 $month = substr($order['order_date'], 0, 7);
@@ -280,7 +291,7 @@ final class PurchaseBudget
      * @param array<string, array<string, float>> $amounts Devise => mois => montant.
      * @return array{total: float, uncounted: Uncounted}
      */
-    private static function converted(array $amounts, string $currency): array
+    public static function converted(array $amounts, string $currency): array
     {
         $total = array_sum($amounts[$currency] ?? []);
         unset($amounts[$currency]);
@@ -450,7 +461,7 @@ final class PurchaseBudget
     private static function countedNumbers(array $target): array
     {
         $numbers = [];
-        foreach (PurchaseReport::summaries($target + ['NOT' => ['number' => '']]) as $order) {
+        foreach (self::orders($target + ['NOT' => ['number' => '']]) as $order) {
             if (self::carries($order)) {
                 $numbers[mb_strtolower($order['number'])][] = $order['suppliers_id'];
             }
@@ -479,7 +490,7 @@ final class PurchaseBudget
         );
         $orders = array_map('intval', array_column($links, 'plugin_finops_purchaseorders_id'));
         $counted = [];
-        foreach ($orders === [] ? [] : PurchaseReport::summaries(['id' => array_unique($orders)]) as $order) {
+        foreach ($orders === [] ? [] : self::orders(['id' => array_unique($orders)]) as $order) {
             $counted[$order['id']] = self::carries($order);
         }
 

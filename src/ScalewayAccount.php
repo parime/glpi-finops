@@ -19,7 +19,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops;
 
-use DbUtils;
 use GLPIKey;
 use GlpiPlugin\Finops\Ai\AiTransport;
 use GlpiPlugin\Finops\Ai\HttpAiTransport;
@@ -36,6 +35,7 @@ use GlpiPlugin\Finops\Scaleway\ScalewayException;
 class ScalewayAccount extends RecordBase
 {
     use ApiAccountInput;
+    use ApiAccountListing;
     use RevisedCostImport;
 
     public const RIGHTNAME = Menu::RIGHTNAME;
@@ -180,26 +180,10 @@ class ScalewayAccount extends RecordBase
      */
     public static function listing(): array
     {
-        global $DB;
-
-        $rows = [];
-        $iterator = $DB->request([
-            'SELECT' => ['id', 'name', 'entities_id', 'organization', 'months', 'last_read', 'last_success',
-                'last_status AS status', 'last_message', 'secret_key'],
-            'FROM'   => ScalewayTables::ACCOUNTS,
-            'WHERE'  => (new DbUtils())->getEntitiesRestrictCriteria(ScalewayTables::ACCOUNTS, '', '', false),
-            'ORDER'  => 'name',
-        ]);
-        foreach ($iterator as $row) {
-            $row['keys_set'] = (string) $row['secret_key'] !== '';
-            $row['entity'] = \Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']);
-            $row['failure'] = $row['status'] === OvhAccount::STATUS_ERROR
-                ? (new ScalewayException((string) $row['last_message']))->label()
-                : '';
-            unset($row['secret_key'], $row['last_message']);
-            $rows[] = $row;
-        }
-
-        return $rows;
+        return self::accountRows(
+            ['organization'],
+            ['secret_key'],
+            static fn (string $reason): string => (new ScalewayException($reason))->label()
+        );
     }
 }

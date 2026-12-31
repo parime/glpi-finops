@@ -1,0 +1,562 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Onglet « Estimation FinOps » d'un ticket, d'un changement ou d'un projet (issue #170) : totaux, budget visé, coût
+   réel, lignes, puis les façons d'en ajouter (saisie, grille sur site, prix publics d'Azure, fichier d'Infracost). #}
+{% import '@finops/_purchase.html.twig' as p %}
+{% import _self as ui %}
+
+{% macro hidden(target) %}
+   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+   <input type="hidden" name="itemtype" value="{{ target.itemtype }}" />
+   <input type="hidden" name="items_id" value="{{ target.items_id }}" />
+{% endmacro %}
+
+{# Prix unitaire avec ses décimales utiles, deux au moins. #}
+{% macro price(value) %}
+   {%- set decimals = value|round(2) == value ? 2 : (value|round(4) == value ? 4 : 6) -%}
+   {{- value|number_format(decimals, '.', '') -}}
+{% endmacro %}
+
+{# Total et montants qu'aucun taux de change ne permet de compter. #}
+{% macro total(label, total, currency) %}
+   {% import '@finops/_purchase.html.twig' as p %}
+   <div class="text-muted small">{{ label }}</div>
+   <div class="h2 mb-0">{{ p.money(total.total, currency) }}</div>
+   {% if total.uncounted is not empty %}
+      {% set amounts = total.uncounted|map(r => r.amount|number_format(2, '.', ' ') ~ ' ' ~ r.currency)|join(', ') %}
+      <div class="small text-warning-emphasis">
+         <i class="ti ti-alert-triangle me-1"></i>
+         {{ __('Not converted, no exchange rate for this month: %s.', 'finops')|format(amounts) }}
+      </div>
+   {% endif %}
+{% endmacro %}
+
+{# Total trop bas : prix inconnus ou incomplets. #}
+{% macro low(summary, unpriced) %}
+   {% if summary.unknown or summary.partial or unpriced %}
+      <div class="alert alert-warning" role="note">
+         <i class="ti ti-alert-triangle me-2"></i>
+         {{ __('This estimate is too low:', 'finops') }}
+         {% if summary.unknown %}
+            {{ _n('%d line has no known price.', '%d lines have no known price.', summary.unknown, 'finops')
+               |format(summary.unknown) }}
+         {% endif %}
+         {% if summary.partial %}
+            {{ _n('%d line has an incomplete price.', '%d lines have an incomplete price.', summary.partial, 'finops')
+               |format(summary.partial) }}
+         {% endif %}
+         {% if unpriced %}
+            {{ _n('Infracost does not know %d resource of the file.', 'Infracost does not know %d resources of the file.', unpriced, 'finops')
+               |format(unpriced) }}
+         {% endif %}
+      </div>
+   {% endif %}
+{% endmacro %}
+
+{# Champ avec son étiquette visible. #}
+{% macro input(id, name, label, value, options) %}
+   <label class="form-label small mb-1" for="{{ id }}">{{ label }}</label>
+   <input type="text" id="{{ id }}" name="{{ name }}" value="{{ value }}" maxlength="{{ options.max|default(20) }}"
+          class="form-control form-control-sm" placeholder="{{ options.placeholder|default('') }}"
+          {% if options.decimal|default(false) %}inputmode="decimal"{% endif %}
+          {% if options.required|default(false) %}required{% endif %} />
+{% endmacro %}
+
+{# Champs d'une ligne : quantité, heures, durée. #}
+{% macro usage(id, line, hours, with_hours) %}
+   {% import _self as ui %}
+   <div class="col-4 col-md-2">
+      {{ ui.input(id ~ '-quantity', 'quantity', __('Quantity', 'finops'), line.quantity|default(1), {
+         'decimal': true, 'required': true,
+      }) }}
+   </div>
+   {% if with_hours %}
+      <div class="col-4 col-md-2">
+         {{ ui.input(id ~ '-hours', 'hours', __('Hours per month', 'finops'), line.hours|default(hours), {
+            'decimal': true,
+         }) }}
+      </div>
+   {% endif %}
+   <div class="col-4 col-md-2">
+      {{ ui.input(id ~ '-months', 'months', __('Duration (months)', 'finops'), line.months|default(12), {
+         'decimal': true,
+      }) }}
+   </div>
+{% endmacro %}
+
+{# Saisie ou modification d'une ligne. #}
+{% macro line(id, line, currency, hours) %}
+   {% import _self as ui %}
+   <div class="col-12 col-md-4">
+      {{ ui.input(id ~ '-name', 'name', __('Resource', 'finops'), line.name|default(''), {
+         'max': 255, 'required': true, 'placeholder': __('For example database server', 'finops'),
+      }) }}
+   </div>
+   <div class="col-4 col-md-2">
+      {{ ui.input(id ~ '-price', 'unit_price', __('Unit price', 'finops'),
+         line.unit_price is defined and line.unit_price is not null ? ui.price(line.unit_price) : '', {
+         'decimal': true,
+      }) }}
+   </div>
+   <div class="col-4 col-md-2">
+      <label class="form-label small mb-1" for="{{ id }}-unit">{{ __('Price per', 'finops') }}</label>
+      <select id="{{ id }}-unit" name="price_unit" class="form-select form-select-sm">
+         <option value="month">{{ __('Month', 'finops') }}</option>
+         <option value="hour" {{ line.price_unit|default('') == 'hour' ? 'selected' }}>{{ __('Hour', 'finops') }}</option>
+      </select>
+   </div>
+   <div class="col-4 col-md-2">
+      {{ ui.input(id ~ '-currency', 'currency', __('Currency', 'finops'), line.currency|default(currency), {
+         'max': 3, 'required': true,
+      }) }}
+   </div>
+   {{ ui.usage(id, line, hours, true) }}
+{% endmacro %}
+
+<div class="p-2" style="max-width: 1200px;">
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <h3 class="mb-0"><i class="ti ti-calculator me-2"></i>{{ __('Cost estimate before deployment', 'finops') }}</h3>
+      {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Estimate only', 'finops')} only %}
+      {% if lines is not empty %}
+         <a href="{{ export_url }}" class="btn btn-sm btn-outline-secondary ms-auto">
+            <i class="ti ti-file-download me-1"></i>{{ __('Export the estimate (CSV)', 'finops') }}
+         </a>
+      {% endif %}
+   </div>
+   <p class="text-muted">
+      {{ __('Expected cost, before anything is bought or deployed. An estimate is never added to the costs, to the committed amounts or to the budgets.', 'finops') }}
+   </p>
+
+   {% if project %}
+      {% include '@finops/_estimate_project.html.twig' with {project: project} only %}
+      <h4><i class="ti ti-layout-kanban me-2"></i>{{ __('This project', 'finops') }}</h4>
+   {% endif %}
+
+   {% if lines is empty %}
+      <div class="alert alert-info" role="note">
+         <i class="ti ti-info-circle me-2"></i>
+         {{ can_edit
+            ? __('No estimate yet. Add a first resource below.', 'finops')
+            : __('No estimate yet. Your profile can read it here once it is made.', 'finops') }}
+      </div>
+   {% else %}
+      <div class="row g-3 mb-3">
+         <div class="col-md-6">
+            <div class="card card-sm h-100"><div class="card-body">
+               {{ ui.total(__('Estimated cost per month', 'finops'), summary.month, summary.currency) }}
+            </div></div>
+         </div>
+         <div class="col-md-6">
+            <div class="card card-sm h-100"><div class="card-body">
+               {{ ui.total(__('Estimated cost over 12 months', 'finops'), summary.year, summary.currency) }}
+            </div></div>
+         </div>
+      </div>
+      {{ ui.low(summary, unpriced) }}
+
+      <div class="card mb-3">
+         <div class="card-header py-2">
+            <h4 class="card-title">
+               <i class="ti ti-wallet me-2"></i>{{ __('Budget concerned', 'finops') }}
+               {% if budget %}{{ p.link(budget) }}{% endif %}
+            </h4>
+         </div>
+         <div class="card-body py-2">
+            {% if can_edit %}
+               <form method="post" action="{{ form_url }}" class="d-flex flex-wrap gap-2 mb-2">
+                  {{ ui.hidden(target) }}
+                  <select name="target" class="form-select form-select-sm" style="max-width: 24rem;"
+                          aria-label="{{ __('Budget concerned', 'finops') }}">
+                     {% for key, choice in choices %}
+                        {% if choice is iterable %}
+                           <optgroup label="{{ key }}">
+                              {% for value, label in choice %}
+                                 <option value="{{ value }}" {{ budget and budget.key == value ? 'selected' }}>
+                                    {{ label }}
+                                 </option>
+                              {% endfor %}
+                           </optgroup>
+                        {% else %}
+                           <option value="{{ key }}" {{ budget and budget.key == key ? 'selected' }}>{{ choice }}</option>
+                        {% endif %}
+                     {% endfor %}
+                  </select>
+                  <button type="submit" name="set_budget" value="1" class="btn btn-sm btn-outline-secondary">
+                     {{ __('Compare with this budget', 'finops') }}
+                  </button>
+               </form>
+            {% endif %}
+            {% if is_project %}
+               <p class="small text-muted">
+                  {{ __('Compared with the lines of this project only, without its tickets and changes.', 'finops') }}
+               </p>
+            {% endif %}
+            {% if budget is null %}
+               <p class="text-muted mb-0">
+                  {{ __('No budget chosen: the estimate is not compared with anything.', 'finops') }}
+               </p>
+            {% elseif budget.figures is null %}
+               <p class="text-muted mb-0">{{ __('Your profile cannot read this budget.', 'finops') }}</p>
+            {% else %}
+               {{ p.figures(budget.figures) }}
+               <div class="alert {{ budget.left < 0 ? 'alert-danger' : 'alert-info' }} mt-2 mb-0" role="note">
+                  <i class="ti {{ budget.left < 0 ? 'ti-alert-octagon' : 'ti-info-circle' }} me-2"></i>
+                  {{ _n('Estimate over %1$d month: %2$s.', 'Estimate over %1$d months: %2$s.', budget.months, 'finops')
+                     |format(budget.months, budget.planned.total|number_format(2, '.', ' ') ~ ' ' ~ budget.figures.currency) }}
+                  <strong>
+                     {{ (budget.left < 0
+                        ? __('The budget would be exceeded. Left afterwards: %s.', 'finops')
+                        : __('Left on the budget afterwards: %s.', 'finops'))
+                        |format(budget.left|number_format(2, '.', ' ') ~ ' ' ~ budget.figures.currency) }}
+                  </strong>
+                  {{ p.uncounted(budget.planned.uncounted) }}
+               </div>
+            {% endif %}
+         </div>
+      </div>
+
+      {% if actual %}
+         <div class="card mb-3">
+            <div class="card-header py-2">
+               <h4 class="card-title"><i class="ti ti-scale me-2"></i>{{ __('Estimate and actual cost', 'finops') }}</h4>
+            </div>
+            <div class="card-body py-2">
+               {% set gap = actual.total - summary.month.total %}
+               <div class="row g-2 text-center">
+                  <div class="col-4">
+                     <div class="small text-muted">{{ __('Estimated cost per month', 'finops') }}</div>
+                     <div class="fw-bold">{{ p.money(summary.month.total, summary.currency) }}</div>
+                  </div>
+                  <div class="col-4">
+                     <div class="small text-muted">{{ __('Actual cost in %s', 'finops')|format(actual.month) }}</div>
+                     <div class="fw-bold">{{ p.money(actual.total, summary.currency) }}</div>
+                  </div>
+                  <div class="col-4">
+                     <div class="small text-muted">{{ __('Difference', 'finops') }}</div>
+                     <div class="fw-bold {{ gap > 0 ? 'text-danger' : 'text-success-emphasis' }}">
+                        {{ gap > 0 ? '+' }}{{ p.money(gap, summary.currency) }}
+                     </div>
+                  </div>
+               </div>
+               {{ p.uncounted(actual.uncounted) }}
+               <p class="small text-muted mt-2 mb-0">
+                  {{ __('Imported costs of the items linked to this record in its Items tab, over the last full month known. An item that already existed counts with its whole cost.', 'finops') }}
+                  {% for linked in actual.items %}{{ p.link(linked) }}{{ loop.last ? '' : ', ' }}{% endfor %}
+               </p>
+            </div>
+         </div>
+      {% endif %}
+
+      <div class="card mb-3">
+         <div class="card-header py-2">
+            <h4 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Resources of the estimate', 'finops') }}</h4>
+         </div>
+         <div class="table-responsive">
+            <table class="table table-sm table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Resource', 'finops') }}</th>
+                     <th class="text-end">{{ __('Quantity', 'finops') }}</th>
+                     <th class="text-end">{{ __('Unit price', 'finops') }}</th>
+                     <th class="text-end">{{ __('Duration (months)', 'finops') }}</th>
+                     <th class="text-end">{{ __('Estimated cost per month', 'finops') }}</th>
+                     {% if can_edit %}<th><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>{% endif %}
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for line in lines %}
+                     {% set source = sources[line.source] ?? {'label': line.source, 'icon': 'ti-pencil'} %}
+                     <tr>
+                        <td>
+                           <span class="text-break">{{ line.name }}</span>
+                           <div class="small text-muted text-break">
+                              {{ line.detail }}{{ line.detail ? ' - ' }}<i class="ti {{ source.icon }} me-1"></i>{{ source.label }}
+                              {% if line.price_date %}
+                                 ({{ __('price of %s', 'finops')|format(line.price_date|formatted_date) }})
+                              {% endif %}
+                           </div>
+                           {% if line.is_partial %}
+                              {% include '@finops/_badge.html.twig' with {
+                                 kind: 'warning', label: __('Incomplete price', 'finops'),
+                              } only %}
+                           {% endif %}
+                        </td>
+                        <td class="text-end">{{ line.quantity }}</td>
+                        <td class="text-end text-nowrap">
+                           {% if line.unit_price is null %}
+                              {% include '@finops/_badge.html.twig' with {
+                                 kind: 'warning', label: __('Unknown price', 'finops'),
+                              } only %}
+                           {% else %}
+                              {{ ui.price(line.unit_price) }} {{ line.currency }}
+                              <div class="small text-muted">
+                                 {{ line.price_unit == 'hour'
+                                    ? __('per hour, %s hours per month', 'finops')|format(line.hours)
+                                    : __('per month', 'finops') }}
+                              </div>
+                           {% endif %}
+                        </td>
+                        <td class="text-end">{{ line.months }}</td>
+                        <td class="text-end fw-bold">
+                           {% if line.monthly is null %}-{% else %}{{ p.money(line.monthly, line.currency) }}{% endif %}
+                        </td>
+                        {% if can_edit %}
+                           <td class="text-nowrap text-end">
+                              <button type="button" class="btn btn-sm btn-ghost-secondary" data-bs-toggle="collapse"
+                                      data-bs-target="#finops-estimate-{{ line.id }}" aria-expanded="false"
+                                      aria-controls="finops-estimate-{{ line.id }}" title="{{ __('Edit the line', 'finops') }}">
+                                 <i class="ti ti-pencil"></i>
+                                 <span class="visually-hidden">{{ __('Edit the line', 'finops') }}</span>
+                              </button>
+                              <form method="post" action="{{ form_url }}" class="d-inline">
+                                 {{ ui.hidden(target) }}
+                                 <button type="submit" name="delete_line" value="{{ line.id }}"
+                                         class="btn btn-sm btn-ghost-danger" title="{{ __('Remove the line', 'finops') }}">
+                                    <i class="ti ti-trash"></i>
+                                    <span class="visually-hidden">{{ __('Remove the line', 'finops') }}</span>
+                                 </button>
+                              </form>
+                           </td>
+                        {% endif %}
+                     </tr>
+                     {% if can_edit %}
+                        <tr class="collapse bg-body-tertiary" id="finops-estimate-{{ line.id }}">
+                           <td colspan="6">
+                              <form method="post" action="{{ form_url }}" class="row g-2 align-items-end">
+                                 {{ ui.hidden(target) }}
+                                 <input type="hidden" name="line" value="{{ line.id }}" />
+                                 {{ ui.line('finops-edit-' ~ line.id, line, summary.currency, hours) }}
+                                 <div class="col-12 col-md-2">
+                                    <button type="submit" name="save_line" value="1" class="btn btn-sm btn-primary">
+                                       {{ __('Save') }}
+                                    </button>
+                                 </div>
+                              </form>
+                           </td>
+                        </tr>
+                     {% endif %}
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+         <div class="card-footer py-2 d-flex flex-wrap align-items-center gap-2 small text-muted">
+            {{ __('Last change: %1$s, %2$s.', 'finops')|format(date|formatted_datetime, author) }}
+            {% if can_edit %}
+               <form method="post" action="{{ form_url }}" class="ms-auto"
+                     onsubmit="return confirm('{{ __('Delete this estimate and all its lines?', 'finops')|e('js') }}');">
+                  {{ ui.hidden(target) }}
+                  <button type="submit" name="clear" value="1" class="btn btn-sm btn-ghost-danger">
+                     <i class="ti ti-trash me-1"></i>{{ __('Delete the estimate', 'finops') }}
+                  </button>
+               </form>
+            {% endif %}
+         </div>
+      </div>
+   {% endif %}
+
+   {% if can_edit %}
+      <div class="card mb-3">
+         <div class="card-header py-2">
+            <h4 class="card-title"><i class="ti ti-plus me-2"></i>{{ __('Add a resource', 'finops') }}</h4>
+         </div>
+         <div class="card-body py-2">
+            <form method="post" action="{{ form_url }}" class="row g-2 align-items-end">
+               {{ ui.hidden(target) }}
+               {{ ui.line('finops-new', {}, summary.currency, hours) }}
+               <div class="col-12 col-md-3">
+                  <button type="submit" name="save_line" value="1" class="btn btn-sm btn-primary">
+                     <i class="ti ti-plus me-1"></i>{{ __('Add to the estimate', 'finops') }}
+                  </button>
+               </div>
+            </form>
+            <p class="form-hint mb-0 mt-2">
+               {{ __('For a price per hour, %d hours are a full month. The total over 12 months stops at the end of the duration.', 'finops')|format(hours) }}
+            </p>
+         </div>
+      </div>
+
+      {% if azure %}
+         <div class="card mb-3" id="finops-azure">
+            <div class="card-header py-2">
+               <h4 class="card-title">
+                  <i class="ti ti-brand-azure me-2"></i>{{ __('Look up an Azure public price', 'finops') }}
+               </h4>
+            </div>
+            <div class="card-body py-2">
+               <form method="post" action="{{ form_url }}" class="row g-2 align-items-end">
+                  {{ ui.hidden(target) }}
+                  <div class="col-6 col-md-3">
+                     {{ ui.input('finops-azure-region', 'region', __('Azure region', 'finops'),
+                        search ? search.query.region : '', {
+                        'max': 40, 'required': true, 'placeholder': 'westeurope',
+                     }) }}
+                  </div>
+                  <div class="col-6 col-md-4">
+                     {{ ui.input('finops-azure-sku', 'sku', __('Size (exact Azure name)', 'finops'),
+                        search ? search.query.sku : '', {
+                        'max': 100, 'required': true, 'placeholder': 'Standard_D2s_v5',
+                     }) }}
+                  </div>
+                  <div class="col-6 col-md-2">
+                     {{ ui.input('finops-azure-currency', 'currency', __('Currency', 'finops'),
+                        search ? search.query.currency : summary.currency, {'max': 3, 'required': true}) }}
+                  </div>
+                  <div class="col-6 col-md-3">
+                     <button type="submit" name="search_azure" value="1" class="btn btn-sm btn-outline-secondary">
+                        <i class="ti ti-search me-1"></i>{{ __('Look up the price', 'finops') }}
+                     </button>
+                  </div>
+               </form>
+               <p class="form-hint mt-2 mb-2">
+                  <i class="ti ti-send me-1"></i>
+                  {{ __('This button sends the region, the size and the currency to %s (Microsoft), and nothing about this record. Pay-as-you-go prices, without your discounts.', 'finops')|format(azure_host) }}
+               </p>
+               {% if search and search.offers is empty %}
+                  <div class="alert alert-warning mb-0" role="note">
+                     <i class="ti ti-zoom-exclamation me-2"></i>
+                     {{ __('Azure publishes no price for %1$s in %2$s. Check the name, with its capital letters; no price is guessed.', 'finops')|format(search.query.sku, search.query.region) }}
+                  </div>
+               {% elseif search %}
+                  <p class="small mb-1">
+                     {{ __('Public prices of %1$s in %2$s, read on %3$s.', 'finops')|format(
+                        search.query.sku, search.query.region, search.date|formatted_datetime) }}
+                     {% if not search.fresh %}
+                        {% include '@finops/_badge.html.twig' with {
+                           kind: 'warning', label: __('Older than one day', 'finops'),
+                        } only %}
+                     {% endif %}
+                  </p>
+                  <div class="table-responsive">
+                     <table class="table table-sm table-vcenter">
+                        <thead>
+                           <tr>
+                              <th>{{ __('Product', 'finops') }}</th>
+                              <th>{{ __('Billed for', 'finops') }}</th>
+                              <th class="text-end">{{ __('Public price', 'finops') }}</th>
+                              <th><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           {% for offer in search.offers %}
+                              <tr>
+                                 <td>{{ offer.product }}</td>
+                                 <td>{{ offer.meter }}</td>
+                                 <td class="text-end text-nowrap">
+                                    {{ ui.price(offer.price) }} {{ offer.currency }} / {{ offer.unit }}
+                                 </td>
+                                 <td class="text-end">
+                                    {% if offer.price_unit and not offer.tiered %}
+                                       <form method="post" action="{{ form_url }}">
+                                          {{ ui.hidden(target) }}
+                                          <input type="hidden" name="offer" value="{{ offer.key }}" />
+                                          <button type="submit" name="add_azure" value="1"
+                                                  class="btn btn-sm btn-outline-secondary">
+                                             {{ __('Add to the estimate', 'finops') }}
+                                          </button>
+                                       </form>
+                                    {% else %}
+                                       <span class="small text-muted">
+                                          {{ offer.tiered
+                                             ? __('Price in tiers: enter it by hand', 'finops')
+                                             : __('Unit not handled: enter it by hand', 'finops') }}
+                                       </span>
+                                    {% endif %}
+                                 </td>
+                              </tr>
+                           {% endfor %}
+                        </tbody>
+                     </table>
+                  </div>
+               {% endif %}
+            </div>
+         </div>
+      {% endif %}
+
+      {% if grids is not empty %}
+         <div class="card mb-3">
+            <div class="card-header py-2">
+               <h4 class="card-title">
+                  <i class="ti ti-server-2 me-2"></i>{{ __('On-premises virtual machine, with your price list', 'finops') }}
+               </h4>
+            </div>
+            <div class="card-body py-2">
+               <form method="post" action="{{ form_url }}" class="row g-2 align-items-end">
+                  {{ ui.hidden(target) }}
+                  <div class="col-6 col-md-4">
+                     {{ ui.input('finops-grid-name', 'name', __('Resource', 'finops'), '', {
+                        'max': 255, 'placeholder': __('For example database server', 'finops'),
+                     }) }}
+                  </div>
+                  <div class="col-6 col-md-4">
+                     <label class="form-label small mb-1" for="finops-grid-platform">{{ __('Platform', 'finops') }}</label>
+                     <select id="finops-grid-platform" name="platform" class="form-select form-select-sm">
+                        {% for id, name in grids %}<option value="{{ id }}">{{ name }}</option>{% endfor %}
+                     </select>
+                  </div>
+                  {% for field in [
+                     ['vcpu', __('vCPU', 'finops'), 2],
+                     ['ram', __('Memory (GB)', 'finops'), 8],
+                     ['disk', __('Disk (GB)', 'finops'), 100],
+                  ] %}
+                     <div class="col-4 col-md-2">
+                        {{ ui.input('finops-grid-' ~ field[0], field[0], field[1], field[2], {'decimal': true}) }}
+                     </div>
+                  {% endfor %}
+                  {{ ui.usage('finops-grid', {}, hours, false) }}
+                  <div class="col-12 col-md-3">
+                     <button type="submit" name="add_grid" value="1" class="btn btn-sm btn-outline-secondary">
+                        <i class="ti ti-plus me-1"></i>{{ __('Add to the estimate', 'finops') }}
+                     </button>
+                  </div>
+               </form>
+            </div>
+         </div>
+      {% endif %}
+
+      <div class="card mb-3">
+         <div class="card-header py-2">
+            <h4 class="card-title"><i class="ti ti-file-code me-2"></i>{{ __('Import an Infracost file', 'finops') }}</h4>
+         </div>
+         <div class="card-body py-2">
+            <form method="post" action="{{ form_url }}" enctype="multipart/form-data" class="row g-2 align-items-end">
+               {{ ui.hidden(target) }}
+               <div class="col-12 col-md-5">
+                  <label class="form-label small mb-1" for="finops-infracost">{{ __('JSON file', 'finops') }}</label>
+                  <input type="file" id="finops-infracost" name="infracost" accept=".json,application/json" required
+                         class="form-control form-control-sm" />
+               </div>
+               <div class="col-12 col-md-4">
+                  <label class="form-label small mb-1" for="finops-infracost-mode">{{ __('What to import', 'finops') }}</label>
+                  <select id="finops-infracost-mode" name="mode" class="form-select form-select-sm">
+                     <option value="breakdown">{{ __('The whole infrastructure', 'finops') }}</option>
+                     <option value="diff">{{ __('Only what the change adds or removes', 'finops') }}</option>
+                  </select>
+               </div>
+               <div class="col-12 col-md-3">
+                  <button type="submit" name="import_infracost" value="1" class="btn btn-sm btn-outline-secondary">
+                     <i class="ti ti-upload me-1"></i>{{ __('Import the file', 'finops') }}
+                  </button>
+               </div>
+            </form>
+            <p class="form-hint mt-2 mb-0">
+               {{ __('Infracost runs on your side; GLPI only reads the file and calls no service. A new file replaces the lines of the previous one.', 'finops') }}
+               <code>infracost scan --json &gt; infracost.json</code>
+               <code>infracost breakdown --path . --format json --out-file infracost.json</code>
+            </p>
+         </div>
+      </div>
+   {% endif %}
+</div>

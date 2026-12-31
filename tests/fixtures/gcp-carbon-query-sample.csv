@@ -1,0 +1,2 @@
+usage_month,billing_account_id,project_number,project_id,service_id,service_description,location,region,carbon_model_version,carbon_footprint_scope1,carbon_footprint_scope2_location_based,carbon_footprint_scope3,carbon_footprint_total_location_based
+2018-01-01,007GD7-15C0E6-BDE6B3,802583874831,my-project,F17B-412E-CB64,Cloud Run,us-central1-a,us-central1,1,10,400,986.8,1396.8

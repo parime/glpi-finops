@@ -39,6 +39,10 @@
       {% if containers_url|default('') %}
          <a href="{{ containers_url }}" class="btn btn-outline-primary"><i class="ti ti-box me-1"></i>{{ __('Containerized services', 'finops') }}</a>
       {% endif %}
+      {# Empreinte carbone (issue #21), sous-page des coûts, une fois activée. #}
+      {% if carbon_url|default('') %}
+         <a href="{{ carbon_url }}" class="btn btn-outline-primary"><i class="ti ti-leaf me-1"></i>{{ __('Carbon', 'finops') }}</a>
+      {% endif %}
       {# Vues de coûts enregistrées et envoyées (issue #169), sous-page des coûts. #}
       <a href="{{ views_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-bookmark me-1"></i>{{ __('Saved views', 'finops') }}</a>
    </div>
