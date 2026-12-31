@@ -26,4 +26,5 @@ for n in main 1 2; do
 done
 check "commandes du fournisseur piégé" \
   "$(tab Supplier 'GlpiPlugin%5CFinops%5CPurchaseOrder$1' "$(xid purchase_supplier)")"
+check "commandes du budget GLPI piégé" "$(tab Budget 'GlpiPlugin%5CFinops%5CCostBudget$1' "$(xid purchase_budget)")"
 check "configuration : commandes" "$P/config.php?tab=purchases"

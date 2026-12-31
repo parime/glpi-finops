@@ -10908,7 +10908,7 @@ msgid "No order for this supplier."
 msgstr "Nessun ordine per questo fornitore."
 
 msgid "A purchase needs your approval. To answer: Approvals tab of this ticket."
-msgstr "Un acquisto richiede la vostra approvazione. Per rispondere: scheda Approvazioni di questo ticket."
+msgstr "Un acquisto richiede la vostra approvazione. Per rispondere: scheda Convalide di questo ticket."
 
 msgid "Open the order in FinOps"
 msgstr "Aprire l'ordine in FinOps"

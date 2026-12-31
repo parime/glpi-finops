@@ -10822,7 +10822,7 @@ msgid "Serial numbers, one per line"
 msgstr "Números de série, um por linha"
 
 msgid "Supplier, price, order number and dates are copied to their Management tab. Nothing is created without your confirmation."
-msgstr "Fornecedor, preço, número do pedido e datas são copiados para a aba Gestão. Nada é criado sem a sua confirmação."
+msgstr "Fornecedor, preço, número do pedido e datas são copiados para a aba Gerência. Nada é criado sem a sua confirmação."
 
 msgid "What is received"
 msgstr "O que é recebido"

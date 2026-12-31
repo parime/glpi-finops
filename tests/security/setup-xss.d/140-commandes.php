@@ -16,15 +16,16 @@
  */
 
 // Issue #140 : commande piégée dans l'entité A (nom, numéro, commentaire, ligne, bon de livraison, facture,
-// fournisseur et ticket), écrite sans passer par la validation. Fragment de tests/security/setup.php xss
+// fournisseur, budget et ticket), écrite sans passer par la validation. Fragment de tests/security/setup.php xss
 // ($ids, $out, $canary, $insert).
 
 $supplier = (int) (new Supplier())->add(['name' => $canary, 'entities_id' => $ids['a'], 'is_active' => 1]);
+$budget = (int) (new Budget())->add(['name' => $canary, 'entities_id' => $ids['a'], 'value' => 100]);
 $ticket = (int) (new Ticket())->add(['name' => $canary, 'content' => $canary, 'entities_id' => $ids['a']]);
 foreach (['purchase_draft' => 'draft', 'purchase' => 'approved'] as $key => $state) {
     $out[$key] = $insert('purchaseorders', [
         'entities_id' => $ids['a'], 'name' => $canary, 'number' => $canary, 'state' => $state, 'currency' => 'EUR',
-        'suppliers_id' => $supplier, 'plugin_finops_costbudgets_id' => $out['budget'], 'tickets_id' => $ticket,
+        'suppliers_id' => $supplier, 'budgets_id' => $budget, 'tickets_id' => $ticket,
         'order_date' => date('Y-m-d'), 'expected_date' => date('Y-01-01'), 'comment' => $canary,
     ]);
     $line = $insert('purchaselines', [
@@ -41,3 +42,4 @@ $insert('purchaseinvoices', [
     'net' => '10.00', 'tax' => '2.00',
 ]);
 $out['purchase_supplier'] = $supplier;
+$out['purchase_budget'] = $budget;
