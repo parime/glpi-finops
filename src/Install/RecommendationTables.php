@@ -23,11 +23,11 @@ use GlpiPlugin\Finops\ProviderRecommendation;
 use Migration;
 
 /**
- * Recommandations d'économies des fournisseurs (issue #132) : une ligne par recommandation d'Azure
- * Advisor, d'AWS Cost Optimization Hub ou de Google Cloud Recommender (issue #263), avec son suivi dans GLPI (statut, motif, ticket proposé).
- * Les comptes AWS, abonnements Azure et connexions Google Cloud reçoivent la case « lire les recommandations » et l'état de
- * la dernière lecture (colonnes ajoutées par migrate(), après la création de leurs tables : les
- * fichiers *Tables.php sont traités dans l'ordre alphabétique).
+ * Recommandations d'économies des fournisseurs (issue #132) : une ligne par recommandation d'Azure Advisor,
+ * d'AWS Cost Optimization Hub ou de Google Cloud Recommender (issue #263), avec son suivi dans GLPI
+ * (statut, motif, ticket proposé). Les comptes AWS, abonnements Azure et connexions Google Cloud reçoivent
+ * la case « lire les recommandations » et l'état de la dernière lecture (colonnes ajoutées par migrate(),
+ * après la création de leurs tables : les fichiers *Tables.php sont traités dans l'ordre alphabétique).
  */
 final class RecommendationTables implements FeatureTables
 {

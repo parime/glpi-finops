@@ -9,7 +9,7 @@ La lecture est décochée par défaut.
 2. Dans Google Cloud, choisir le **projet où le compte de service a été créé** et activer l'**API
    Recommender** (https://docs.cloud.google.com/recommender/docs/enabling).
 3. Sur **chaque projet à contrôler**, menu **IAM**, donner au compte de service un rôle de plus :
-   **Lecteur de recommandations Compute** (Compute Recommender Viewer, `roles/recommender.computeViewer`,
+   **Compute Recommender Viewer** (identifiant `roles/recommender.computeViewer`,
    https://docs.cloud.google.com/iam/docs/roles-permissions/recommender). C'est un rôle en lecture seule.
    Ne donner ni Éditeur ni Administrateur.
 4. **Configuration > Plugins > FinOps**, onglet **Sources de coûts**, carte **Connexions Google Cloud

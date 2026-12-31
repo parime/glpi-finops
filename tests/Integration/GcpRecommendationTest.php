@@ -113,7 +113,7 @@ final class GcpRecommendationTest extends TestCase
     /**
      * @return array<string, mixed>
      */
-    private function status(GcpAccount $account): array
+    private function saved(GcpAccount $account): array
     {
         global $DB;
 
@@ -132,10 +132,11 @@ final class GcpRecommendationTest extends TestCase
 
         $id = $account->getID();
         $zones = array_map(static fn (int $n): string => 'europe-west' . $n . '-b', range(1, 21));
-        foreach (
-            [['reco_zones' => 'europe-west1'], ['reco_projects' => 'Mon Projet !'], ['reco_zones' => implode(',', $zones)]]
-            as $bad
-        ) {
+        $refused = [
+            ['reco_zones' => 'europe-west1'], ['reco_projects' => 'Mon Projet !'],
+            ['reco_zones' => implode(',', $zones)],
+        ];
+        foreach ($refused as $bad) {
             $this->assertFalse($account->update(['id' => $id, 'service_key' => FakeBigQuery::key()] + $bad));
         }
         // Cocher la case et choisir les zones ne demande pas la clé ; ajouter un projet, si.
@@ -202,7 +203,7 @@ final class GcpRecommendationTest extends TestCase
         $api = new FakeRecommender();
         $failed = ProviderRecommendation::readGcp($account, $api);
         $this->assertSame([false, 0], [$failed['ok'], $failed['calls']]);
-        $this->assertSame(GcpException::R_RECO_NO_ZONE, $this->status($account)['reco_message']);
+        $this->assertSame(GcpException::R_RECO_NO_ZONE, $this->saved($account)['reco_message']);
 
         $this->machine(self::BILLED, 'vm-web', gmdate('Y-m-d'));
         $this->assertTrue(ProviderRecommendation::readGcp($account, $api)['ok']);
@@ -222,7 +223,7 @@ final class GcpRecommendationTest extends TestCase
         $failed = ProviderRecommendation::readGcp($account, $api);
         $this->assertSame([false, 1], [$failed['ok'], $failed['calls']]);
         $this->assertCount(3, $this->rows($account));
-        $this->assertSame(ProviderRecommendation::READ_ERROR, $this->status($account)['reco_status']);
+        $this->assertSame(ProviderRecommendation::READ_ERROR, $this->saved($account)['reco_status']);
         $source = array_column(ProviderRecommendation::sources(), null, 'name')[self::NAME];
         $this->assertSame($failed['message'], $source['failure']);
         $this->assertStringContainsString(FakeRecommender::PROJECT, $source['failure']);
@@ -251,6 +252,6 @@ final class GcpRecommendationTest extends TestCase
         $task = new CronTask();
         $this->assertTrue($task->getFromDBbyName(ProviderRecommendation::class, ProviderRecommendation::CRON_NAME));
         $this->assertSame(1, ProviderRecommendation::cronProviderrecommendations($task));
-        $this->assertSame(GcpException::R_RECO_NO_ZONE, $this->status($account)['reco_message']);
+        $this->assertSame(GcpException::R_RECO_NO_ZONE, $this->saved($account)['reco_message']);
     }
 }

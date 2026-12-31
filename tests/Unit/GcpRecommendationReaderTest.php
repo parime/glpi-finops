@@ -204,7 +204,8 @@ final class GcpRecommendationReaderTest extends TestCase
 
     public function testPlacesAreCleanedAndCombined(): void
     {
-        $clean = RecommendationPlaces::clean(" Europe-West1-b,\nus-west4-ai2b ; europe-west1-b", RecommendationPlaces::ZONE);
+        $typed = " Europe-West1-b,\nus-west4-ai2b ; europe-west1-b";
+        $clean = RecommendationPlaces::clean($typed, RecommendationPlaces::ZONE);
         $this->assertSame('europe-west1-b, us-west4-ai2b', $clean);
         $this->assertSame('', RecommendationPlaces::clean(' ', RecommendationPlaces::ZONE));
         foreach (['europe-west1', 'europe-west1-b/../x', '*'] as $bad) {
@@ -212,7 +213,10 @@ final class GcpRecommendationReaderTest extends TestCase
         }
         $this->assertNull(RecommendationPlaces::clean('Mon/Projet', RecommendationPlaces::projectPattern()));
 
-        $seen = [['project' => 'projet-un', 'zone' => 'us-east1-b'], ['project' => 'projet-deux', 'zone' => 'us-east1-c']];
+        $seen = [
+            ['project' => 'projet-un', 'zone' => 'us-east1-b'],
+            ['project' => 'projet-deux', 'zone' => 'us-east1-c'],
+        ];
         $this->assertSame($seen, RecommendationPlaces::build('', '', 'projet-cle', $seen));
         $this->assertSame([$seen[1]], RecommendationPlaces::build('projet-deux', '', 'projet-cle', $seen));
         $this->assertSame(

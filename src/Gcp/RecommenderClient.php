@@ -24,7 +24,8 @@ use GlpiPlugin\Finops\Azure\AzureTransport;
 /**
  * Client en lecture seule de l'API Recommender (issue #263) : une seule méthode appelée,
  * recommendations.list. Documentation officielle suivie :
- * - https://docs.cloud.google.com/recommender/docs/reference/rest/v1/projects.locations.recommenders.recommendations/list
+ * - https://docs.cloud.google.com/recommender/docs/reference/rest/v1/projects.locations.recommenders.recommendations
+ *   (méthode « list ») ;
  * - https://docs.cloud.google.com/recommender/docs/using-api#list_recommendations
  * - quota : 100 lectures par jour et par organisation sans contrat de support
  *   (https://docs.cloud.google.com/recommender/quotas), d'où le plafond d'appels.

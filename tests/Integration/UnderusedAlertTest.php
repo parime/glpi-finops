@@ -87,7 +87,8 @@ final class UnderusedAlertTest extends TestCase
         ) {
             [$source, $key, $resource, $action, $status, $savings] = $row;
             $DB->insert(RecommendationTables::RECOMMENDATIONS, [
-                'provider_status' => $row[6] ?? '', 'entities_id' => $this->entity, 'source' => $source, 'source_id' => 987654, 'external_key' => $key,
+                'provider_status' => $row[6] ?? '',
+                'entities_id' => $this->entity, 'source' => $source, 'source_id' => 987654, 'external_key' => $key,
                 'provider' => self::PROVIDER, 'resource' => $resource, 'action' => $action, 'status' => $status,
                 'monthly_savings' => $savings, 'currency' => 'USD',
             ]);

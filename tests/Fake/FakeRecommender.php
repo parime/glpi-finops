@@ -24,9 +24,11 @@ use GlpiPlugin\Finops\Azure\AzureTransport;
 /**
  * Fausse API Recommender de Google Cloud, en lecture seule (issue #263). Adresses, champs et erreurs de la
  * documentation officielle :
- * - https://docs.cloud.google.com/recommender/docs/reference/rest/v1/projects.locations.recommenders.recommendations/list
+ * - https://docs.cloud.google.com/recommender/docs/reference/rest/v1/projects.locations.recommenders.recommendations
+ *   (méthode « list ») ;
  * - exemple de réponse : https://docs.cloud.google.com/recommender/docs/using-api#list_recommendations
- * - machine inactive : https://docs.cloud.google.com/compute/docs/instances/viewing-and-applying-idle-vm-recommendations
+ * - machine inactive :
+ *   https://docs.cloud.google.com/compute/docs/instances/viewing-and-applying-idle-vm-recommendations
  * - erreurs : https://google.aip.dev/193 et
  *   https://github.com/googleapis/googleapis/blob/master/google/api/error_reason.proto
  *
