@@ -13,7 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
-{# Onglet « Réceptions » d'une commande (issue #140) : livraison par ligne, matériels à créer, historique. #}
+{# Onglet « Réceptions » d'une commande (issue #140) : livraison par ligne, matériels à créer, historique.
+   Sur un petit écran, seuls restent le reste à recevoir et la quantité proposée. #}
 {% import '@finops/_purchase.html.twig' as p %}
 
 <div class="p-3" style="max-width: 1300px;">
@@ -29,9 +30,9 @@
             <thead>
                <tr>
                   <th>{{ __('Description') }}</th>
-                  <th>{{ __('Reference') }}</th>
-                  <th class="text-end">{{ __('Quantity ordered', 'finops') }}</th>
-                  <th class="text-end">{{ __('Quantity received', 'finops') }}</th>
+                  <th class="d-none d-sm-table-cell">{{ __('Reference') }}</th>
+                  <th class="text-end d-none d-sm-table-cell">{{ __('Quantity ordered', 'finops') }}</th>
+                  <th class="text-end d-none d-sm-table-cell">{{ __('Quantity received', 'finops') }}</th>
                   <th class="text-end">{{ __('Left to receive', 'finops') }}</th>
                   {% if entering %}<th class="text-end">{{ __('In this delivery', 'finops') }}</th>{% endif %}
                </tr>
@@ -40,9 +41,9 @@
                {% for line in lines %}
                   <tr>
                      <td>{{ line.name }}</td>
-                     <td>{{ line.reference }}</td>
-                     <td class="text-end">{{ line.quantity }}</td>
-                     <td class="text-end">{{ line.received }}</td>
+                     <td class="d-none d-sm-table-cell">{{ line.reference }}</td>
+                     <td class="text-end d-none d-sm-table-cell">{{ line.quantity }}</td>
+                     <td class="text-end d-none d-sm-table-cell">{{ line.received }}</td>
                      <td class="text-end {{ line.remaining > 0 ? 'fw-bold' : 'text-muted' }}">{{ line.remaining }}</td>
                      {% if entering %}
                         <td class="text-end">
