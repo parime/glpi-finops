@@ -1,7 +1,7 @@
 ### Added
 
 - **Commandes imputées aux budgets** (issue #140), désactivées par défaut : **Configuration > Plugins > FinOps >
-  Commandes**, puis **Gestion > FinOps > Budgets > Commandes**.
+  Commandes et estimations**, puis **Gestion > FinOps > Budgets > Commandes**.
   - **Commande** : fournisseur GLPI, lignes (quantité, prix unitaire, taxe), budget GLPI ou budget FinOps visé, devis et
     factures joints par l'onglet Documents, statuts de brouillon à soldée, historique GLPI.
   - **Réceptions** par ligne et par quantité. Les ordinateurs, écrans et autres matériels reçus peuvent être créés dans

@@ -10912,3 +10912,365 @@ msgstr "Un acquisto richiede la vostra approvazione. Per rispondere: scheda Conv
 
 msgid "Open the order in FinOps"
 msgstr "Aprire l'ordine in FinOps"
+
+msgid "Line of the estimate saved."
+msgstr "Riga della stima salvata."
+
+msgid "Line of the estimate removed."
+msgstr "Riga della stima rimossa."
+
+msgid "Estimate deleted."
+msgstr "Stima eliminata."
+
+msgid "Budget of the estimate saved. The budget itself is not changed."
+msgstr "Budget della stima salvato. Il budget stesso non viene modificato."
+
+#, php-format
+msgid "%d resource added to the estimate."
+msgid_plural "%d resources added to the estimate."
+msgstr[0] "%d risorsa aggiunta alla stima."
+msgstr[1] "%d risorse aggiunte alla stima."
+
+#, php-format
+msgid "%d resource at no cost left out."
+msgid_plural "%d resources at no cost left out."
+msgstr[0] "%d risorsa senza costo tralasciata."
+msgstr[1] "%d risorse senza costo tralasciate."
+
+#, php-format
+msgid "%d public price found."
+msgid_plural "%d public prices found."
+msgstr[0] "%d prezzo pubblico trovato."
+msgstr[1] "%d prezzi pubblici trovati."
+
+msgid "Azure publishes no price for this size in this region."
+msgstr "Azure non pubblica alcun prezzo per questa dimensione in questa regione."
+
+msgid "Orders and estimates"
+msgstr "Ordini e stime"
+
+msgid "FinOps estimate"
+msgstr "Stima FinOps"
+
+msgid "Entered by hand"
+msgstr "Inserito a mano"
+
+msgid "Infracost file"
+msgstr "File Infracost"
+
+msgid "Azure public price"
+msgstr "Prezzo pubblico Azure"
+
+msgid "Your on-premises price list"
+msgstr "Il vostro listino in sede"
+
+msgid "Details"
+msgstr "Dettagli"
+
+msgid "Quantity"
+msgstr "Quantità"
+
+msgid "Hours per month"
+msgstr "Ore al mese"
+
+msgid "Price per"
+msgstr "Prezzo per"
+
+msgid "Duration (months)"
+msgstr "Durata (mesi)"
+
+msgid "Estimated cost per month"
+msgstr "Costo stimato al mese"
+
+msgid "Estimated cost over 12 months"
+msgstr "Costo stimato su 12 mesi"
+
+msgid "Date of the price"
+msgstr "Data del prezzo"
+
+msgid "Incomplete price"
+msgstr "Prezzo incompleto"
+
+msgid "Origin of the price"
+msgstr "Origine del prezzo"
+
+msgid "Hour"
+msgstr "Ora"
+
+msgid "Unknown price"
+msgstr "Prezzo sconosciuto"
+
+msgid "Say which resource this line is about."
+msgstr "Indicare la risorsa a cui si riferisce questa riga."
+
+msgid "Give a quantity above zero."
+msgstr "Indicare una quantità superiore a zero."
+
+#, php-format
+msgid "Give the hours of use per month, from 1 to %d."
+msgstr "Indicare le ore di utilizzo al mese, da 1 a %d."
+
+#, php-format
+msgid "Give the duration as a whole number of months, from 1 to %d."
+msgstr "Indicare la durata in mesi interi, da 1 a %d."
+
+msgid "Give a price of zero or more."
+msgstr "Indicare un prezzo pari o superiore a zero."
+
+#, php-format
+msgid "An estimate holds %d lines at most."
+msgstr "Una stima contiene al massimo %d righe."
+
+msgid "This line no longer exists."
+msgstr "Questa riga non esiste più."
+
+msgid "Choose a budget that you can read and that applies to this entity."
+msgstr "Scegliere un budget che si può leggere e che si applica a questa entità."
+
+msgid "No resource with a cost in this file: nothing was changed."
+msgstr "Nessuna risorsa con un costo in questo file: non è stato modificato nulla."
+
+msgid "Choose a platform that has a price list."
+msgstr "Scegliere una piattaforma che ha un listino prezzi."
+
+msgid "Give the vCPU, memory and disk as numbers."
+msgstr "Indicare vCPU, memoria e disco in numeri."
+
+msgid "The price list of this platform lacks a price for this size: nothing was added."
+msgstr "Nel listino di questa piattaforma manca un prezzo per questa dimensione: non è stato aggiunto nulla."
+
+#, php-format
+msgid "%1$s: %2$d vCPU, %3$s GB of memory, %4$s GB of disk"
+msgstr "%1$s: %2$d vCPU, %3$s GB di memoria, %4$s GB di disco"
+
+msgid "This price is no longer known: look it up again."
+msgstr "Questo prezzo non è più noto: cercarlo di nuovo."
+
+msgid "This price cannot be used as it is: enter the monthly price by hand."
+msgstr "Questo prezzo non può essere usato così com'è: inserire a mano il prezzo mensile."
+
+msgid "This file is not readable JSON."
+msgstr "Questo file non è un JSON leggibile."
+
+#, php-format
+msgid "This version of the Infracost format is not supported: version %s is expected."
+msgstr "Questa versione del formato Infracost non è supportata: è attesa la versione %s."
+
+msgid "The file does not say its currency."
+msgstr "Il file non indica la valuta."
+
+msgid "This file holds no comparison with the current state: choose the whole infrastructure."
+msgstr "Questo file non contiene un confronto con lo stato attuale: scegliere l'intera infrastruttura."
+
+#, php-format
+msgid "Too many resources: %d at most."
+msgstr "Troppe risorse: al massimo %d."
+
+msgid "This file does not have the structure of an Infracost JSON output."
+msgstr "Questo file non ha la struttura di un output JSON di Infracost."
+
+msgid "The Azure public prices cannot be reached (network, proxy or firewall)."
+msgstr "I prezzi pubblici di Azure non sono raggiungibili (rete, proxy o firewall)."
+
+msgid "The Azure public prices are unavailable, or Azure does not know this currency: check it, or try again later."
+msgstr "I prezzi pubblici di Azure non sono disponibili, oppure Azure non conosce questa valuta: verificarla o riprovare più tardi."
+
+msgid "The answer of Azure is too large: give a more precise size."
+msgstr "La risposta di Azure è troppo grande: indicare una dimensione più precisa."
+
+msgid "Give the Azure region (for example westeurope), the size (for example Standard_D2s_v5) and a three-letter currency."
+msgstr "Indicare la regione Azure (per esempio westeurope), la dimensione (per esempio Standard_D2s_v5) e una valuta di tre lettere."
+
+msgid "Adds a FinOps estimate tab to the tickets and changes, for the profiles that read FinOps. Turned off again, the estimates are kept but no longer shown."
+msgstr "Aggiunge una scheda Stima FinOps ai ticket e alle modifiche, per i profili che leggono FinOps. Se disattivato di nuovo, le stime sono conservate ma non più mostrate."
+
+msgid "Adds a button that asks prices.azure.com (Microsoft) for a public price. Nothing is sent without a click, then only the region, the size and the currency; no account is needed."
+msgstr "Aggiunge un pulsante che chiede un prezzo pubblico a prices.azure.com (Microsoft). Nulla viene inviato senza un clic, e poi solo la regione, la dimensione e la valuta; non serve alcun account."
+
+msgid "Allow the Azure public prices"
+msgstr "Consentire i prezzi pubblici di Azure"
+
+msgid "Cost estimate before deployment"
+msgstr "Stima del costo prima della distribuzione"
+
+msgid "Use estimates"
+msgstr "Usare le stime"
+
+msgid "What a request or a change would cost, before anything is bought or deployed. An estimate is never added to the costs, to the committed amounts or to the budgets."
+msgstr "Quanto costerebbe una richiesta o una modifica, prima di acquistare o distribuire qualsiasi cosa. Una stima non viene mai aggiunta ai costi, agli importi impegnati o ai budget."
+
+#, php-format
+msgid "%d line has an incomplete price."
+msgid_plural "%d lines have an incomplete price."
+msgstr[0] "%d riga ha un prezzo incompleto."
+msgstr[1] "%d righe hanno un prezzo incompleto."
+
+#, php-format
+msgid "%d line has no known price."
+msgid_plural "%d lines have no known price."
+msgstr[0] "%d riga non ha un prezzo noto."
+msgstr[1] "%d righe non hanno un prezzo noto."
+
+#, php-format
+msgid "Actual cost in %s"
+msgstr "Costo reale di %s"
+
+msgid "Add a resource"
+msgstr "Aggiungere una risorsa"
+
+msgid "Add to the estimate"
+msgstr "Aggiungere alla stima"
+
+#, php-format
+msgid "Azure publishes no price for %1$s in %2$s. Check the name, with its capital letters; no price is guessed."
+msgstr "Azure non pubblica alcun prezzo per %1$s in %2$s. Verificare il nome, con le maiuscole; nessun prezzo viene indovinato."
+
+msgid "Azure region"
+msgstr "Regione Azure"
+
+msgid "Billed for"
+msgstr "Fatturato per"
+
+msgid "Budget concerned"
+msgstr "Budget interessato"
+
+msgid "Compare with this budget"
+msgstr "Confrontare con questo budget"
+
+msgid "Delete the estimate"
+msgstr "Eliminare la stima"
+
+msgid "Delete this estimate and all its lines?"
+msgstr "Eliminare questa stima e tutte le sue righe?"
+
+msgid "Difference"
+msgstr "Differenza"
+
+msgid "Edit the line"
+msgstr "Modificare la riga"
+
+msgid "Estimate and actual cost"
+msgstr "Stima e costo reale"
+
+#, php-format
+msgid "Estimate over %1$d month: %2$s."
+msgid_plural "Estimate over %1$d months: %2$s."
+msgstr[0] "Stima su %1$d mese: %2$s."
+msgstr[1] "Stima su %1$d mesi: %2$s."
+
+msgid "Export the estimate (CSV)"
+msgstr "Esportare la stima (CSV)"
+
+#, php-format
+msgid "For a price per hour, %d hours are a full month. The total over 12 months stops at the end of the duration."
+msgstr "Per un prezzo orario, %d ore sono un mese intero. Il totale su 12 mesi si ferma alla fine della durata."
+
+msgid "For example database server"
+msgstr "Per esempio server di database"
+
+msgid "Import an Infracost file"
+msgstr "Importare un file Infracost"
+
+msgid "Imported costs of the items linked to this record in its Items tab, over the last full month known. An item that already existed counts with its whole cost."
+msgstr "Costi importati degli elementi collegati a questa scheda nella sua scheda Elementi, sull'ultimo mese completo noto. Un elemento già esistente conta per tutto il suo costo."
+
+#, php-format
+msgid "Infracost does not know %d resource of the file."
+msgid_plural "Infracost does not know %d resources of the file."
+msgstr[0] "Infracost non conosce %d risorsa del file."
+msgstr[1] "Infracost non conosce %d risorse del file."
+
+msgid "Infracost runs on your side; GLPI only reads the file and calls no service. A new file replaces the lines of the previous one."
+msgstr "Infracost viene eseguito dalla vostra parte; GLPI legge solo il file e non chiama alcun servizio. Un nuovo file sostituisce le righe del precedente."
+
+msgid "JSON file"
+msgstr "File JSON"
+
+#, php-format
+msgid "Last change: %1$s, %2$s."
+msgstr "Ultima modifica: %1$s, %2$s."
+
+#, php-format
+msgid "Left on the budget afterwards: %s."
+msgstr "Resto successivo sul budget: %s."
+
+msgid "Look up an Azure public price"
+msgstr "Cercare un prezzo pubblico Azure"
+
+msgid "Look up the price"
+msgstr "Cercare il prezzo"
+
+msgid "No budget chosen: the estimate is not compared with anything."
+msgstr "Nessun budget scelto: la stima non viene confrontata con nulla."
+
+msgid "No estimate yet. Add a first resource below."
+msgstr "Ancora nessuna stima. Aggiungere una prima risorsa qui sotto."
+
+msgid "No estimate yet. Your profile can read it here once it is made."
+msgstr "Ancora nessuna stima. Il vostro profilo potrà leggerla qui una volta fatta."
+
+#, php-format
+msgid "Not converted, no exchange rate for this month: %s."
+msgstr "Non convertito, nessun tasso di cambio per questo mese: %s."
+
+msgid "Older than one day"
+msgstr "Più vecchio di un giorno"
+
+msgid "On-premises virtual machine, with your price list"
+msgstr "Macchina virtuale in sede, con il vostro listino"
+
+msgid "Only what the change adds or removes"
+msgstr "Solo ciò che la modifica aggiunge o rimuove"
+
+msgid "Platform"
+msgstr "Piattaforma"
+
+msgid "Price in tiers: enter it by hand"
+msgstr "Prezzo a scaglioni: inserirlo a mano"
+
+msgid "Public price"
+msgstr "Prezzo pubblico"
+
+#, php-format
+msgid "Public prices of %1$s in %2$s, read on %3$s."
+msgstr "Prezzi pubblici di %1$s in %2$s, letti il %3$s."
+
+msgid "Resources of the estimate"
+msgstr "Risorse della stima"
+
+msgid "Size (exact Azure name)"
+msgstr "Dimensione (nome Azure esatto)"
+
+#, php-format
+msgid "The budget would be exceeded. Left afterwards: %s."
+msgstr "Il budget sarebbe superato. Resto successivo: %s."
+
+msgid "The whole infrastructure"
+msgstr "L'intera infrastruttura"
+
+#, php-format
+msgid "This button sends the region, the size and the currency to %s (Microsoft), and nothing about this record. Pay-as-you-go prices, without your discounts."
+msgstr "Questo pulsante invia la regione, la dimensione e la valuta a %s (Microsoft), e nulla su questa scheda. Prezzi a consumo, senza i vostri sconti."
+
+msgid "This estimate is too low:"
+msgstr "Questa stima è troppo bassa:"
+
+msgid "Unit not handled: enter it by hand"
+msgstr "Unità non gestita: inserirlo a mano"
+
+msgid "What this request would cost, before anything is bought or deployed. An estimate is never added to the costs, to the committed amounts or to the budgets."
+msgstr "Quanto costerebbe questa richiesta, prima di acquistare o distribuire qualsiasi cosa. Una stima non viene mai aggiunta ai costi, agli importi impegnati o ai budget."
+
+msgid "What to import"
+msgstr "Che cosa importare"
+
+#, php-format
+msgid "per hour, %s hours per month"
+msgstr "all'ora, %s ore al mese"
+
+msgid "per month"
+msgstr "al mese"
+
+#, php-format
+msgid "price of %s"
+msgstr "prezzo del %s"

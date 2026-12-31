@@ -184,7 +184,7 @@
                         {% endif %}
                      {% endfor %}
                   </select>
-                  <button type="submit" name="set_budget" value="1" class="btn btn-sm btn-outline-primary">
+                  <button type="submit" name="set_budget" value="1" class="btn btn-sm btn-outline-secondary">
                      {{ __('Compare with this budget', 'finops') }}
                   </button>
                </form>
@@ -400,7 +400,7 @@
                         search ? search.query.currency : summary.currency, {'max': 3, 'required': true}) }}
                   </div>
                   <div class="col-6 col-md-3">
-                     <button type="submit" name="search_azure" value="1" class="btn btn-sm btn-outline-primary">
+                     <button type="submit" name="search_azure" value="1" class="btn btn-sm btn-outline-secondary">
                         <i class="ti ti-search me-1"></i>{{ __('Look up the price', 'finops') }}
                      </button>
                   </div>
@@ -448,7 +448,7 @@
                                           {{ ui.hidden(target) }}
                                           <input type="hidden" name="offer" value="{{ offer.key }}" />
                                           <button type="submit" name="add_azure" value="1"
-                                                  class="btn btn-sm btn-outline-primary">
+                                                  class="btn btn-sm btn-outline-secondary">
                                              {{ __('Add to the estimate', 'finops') }}
                                           </button>
                                        </form>
@@ -502,8 +502,8 @@
                   {% endfor %}
                   {{ ui.usage('finops-grid', {}, hours, false) }}
                   <div class="col-12 col-md-3">
-                     <button type="submit" name="add_grid" value="1" class="btn btn-sm btn-outline-primary">
-                        {{ __('Add to the estimate', 'finops') }}
+                     <button type="submit" name="add_grid" value="1" class="btn btn-sm btn-outline-secondary">
+                        <i class="ti ti-plus me-1"></i>{{ __('Add to the estimate', 'finops') }}
                      </button>
                   </div>
                </form>
@@ -531,7 +531,7 @@
                   </select>
                </div>
                <div class="col-12 col-md-3">
-                  <button type="submit" name="import_infracost" value="1" class="btn btn-sm btn-outline-primary">
+                  <button type="submit" name="import_infracost" value="1" class="btn btn-sm btn-outline-secondary">
                      <i class="ti ti-upload me-1"></i>{{ __('Import the file', 'finops') }}
                   </button>
                </div>

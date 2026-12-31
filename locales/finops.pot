@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 02:03+0000\n"
+"POT-Creation-Date: 2026-12-31 03:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -207,7 +207,7 @@ msgid "A contract already exists for this commitment."
 msgstr ""
 
 #: front/config.php:50 front/config.php:58 front/config.php:80
-#: front/config.php:88
+#: front/config.php:88 front/config.php:95
 msgid "Settings saved."
 msgstr ""
 
@@ -223,11 +223,11 @@ msgstr ""
 msgid "Rate deleted."
 msgstr ""
 
-#: front/config.php:81 src/M365License.php:138
+#: front/config.php:81 src/EstimateStore.php:218 src/M365License.php:138
 msgid "Give the currency as a three-letter code (EUR, USD...)."
 msgstr ""
 
-#: front/config.php:101
+#: front/config.php:108
 msgid "Unknown action."
 msgstr ""
 
@@ -258,6 +258,52 @@ msgstr ""
 
 #: front/dependency.php:39
 msgid "Nothing saved: choose a provider and a GLPI supplier of your entities."
+msgstr ""
+
+#: front/estimate.form.php:42 front/estimate.form.php:54
+#: front/estimate.form.php:81
+msgid "Line of the estimate saved."
+msgstr ""
+
+#: front/estimate.form.php:45
+msgid "Line of the estimate removed."
+msgstr ""
+
+#: front/estimate.form.php:48
+msgid "Estimate deleted."
+msgstr ""
+
+#: front/estimate.form.php:51
+msgid "Budget of the estimate saved. The budget itself is not changed."
+msgstr ""
+
+#: front/estimate.form.php:61 front/exchangerate.php:85 front/unitcost.php:96
+msgid "The file could not be read, or it is too large."
+msgstr ""
+
+#: front/estimate.form.php:69
+#, php-format
+msgid "%d resource added to the estimate."
+msgid_plural "%d resources added to the estimate."
+msgstr[0] ""
+msgstr[1] ""
+
+#: front/estimate.form.php:72
+#, php-format
+msgid "%d resource at no cost left out."
+msgid_plural "%d resources at no cost left out."
+msgstr[0] ""
+msgstr[1] ""
+
+#: front/estimate.form.php:85
+#, php-format
+msgid "%d public price found."
+msgid_plural "%d public prices found."
+msgstr[0] ""
+msgstr[1] ""
+
+#: front/estimate.form.php:86
+msgid "Azure publishes no price for this size in this region."
 msgstr ""
 
 #: front/exchangerate.php:34
@@ -299,10 +345,6 @@ msgstr ""
 msgid ""
 "Give a month (YYYY-MM), a three-letter currency other than %s and a rate "
 "above zero."
-msgstr ""
-
-#: front/exchangerate.php:85 front/unitcost.php:96
-msgid "The file could not be read, or it is too large."
 msgstr ""
 
 #: front/exchangerate.php:89
@@ -528,7 +570,7 @@ msgstr ""
 msgid "Order saved."
 msgstr ""
 
-#: front/purchaseorder.form.php:78 src/PurchaseOrder.php:364
+#: front/purchaseorder.form.php:78 src/PurchaseOrder.php:365
 #, php-format
 msgid "New status: %s"
 msgstr ""
@@ -565,7 +607,7 @@ msgstr ""
 msgid "Invoice removed."
 msgstr ""
 
-#: front/purchaseorder.php:47 src/ConfigPage.php:66 templates/budgets.html.twig
+#: front/purchaseorder.php:47 templates/budgets.html.twig
 #: templates/purchase_order.html.twig templates/purchase_orders.html.twig
 #: templates/purchase_supplier_tab.html.twig
 msgid "Purchase orders"
@@ -575,7 +617,7 @@ msgstr ""
 msgid "Order lines"
 msgstr ""
 
-#: front/purchaseorder.php:49 src/PurchaseOrder.php:447
+#: front/purchaseorder.php:49 src/PurchaseOrder.php:448
 #: templates/purchase_invoices.html.twig
 msgid "Invoices"
 msgstr ""
@@ -863,17 +905,18 @@ msgstr ""
 msgid "Entity ID"
 msgstr ""
 
-#: src/AccountingExport.php:285 src/CostView.php:140
+#: src/AccountingExport.php:285 src/CostView.php:140 src/EstimatePage.php:198
 #: src/NativeCostReport.php:222 src/NotificationTargetBusinessMetric.php:87
 #: src/SupportCost.php:550 templates/_accounting_export.html.twig
 #: templates/_converted_months.html.twig templates/_exchange_rates.html.twig
 #: templates/_native_months.html.twig templates/_unitcost_table.html.twig
 #: templates/appliance_cost_tab.html.twig templates/commitments.html.twig
 #: templates/containercosts.html.twig templates/customercredits.html.twig
-#: templates/forecast.html.twig templates/opencost_costs.html.twig
-#: templates/overview.html.twig templates/pdf/supportstatement.html.twig
-#: templates/supportcost.html.twig templates/supporttime.html.twig
-#: templates/timecredits.html.twig templates/unitcosts.html.twig
+#: templates/estimate_tab.html.twig templates/forecast.html.twig
+#: templates/opencost_costs.html.twig templates/overview.html.twig
+#: templates/pdf/supportstatement.html.twig templates/supportcost.html.twig
+#: templates/supporttime.html.twig templates/timecredits.html.twig
+#: templates/unitcosts.html.twig
 msgid "Month"
 msgstr ""
 
@@ -890,8 +933,8 @@ msgid "Cost center"
 msgstr ""
 
 #: src/AccountingExport.php:286 src/Allocation.php:252 src/Allocation.php:264
-#: src/CostViewReport.php:151 src/NativeCostReport.php:222
-#: src/NotificationTargetBusinessMetric.php:91
+#: src/CostViewReport.php:151 src/EstimatePage.php:190
+#: src/NativeCostReport.php:222 src/NotificationTargetBusinessMetric.php:91
 #: src/NotificationTargetCostAnomaly.php:81
 #: src/NotificationTargetCostBudget.php:124
 #: src/NotificationTargetCostView.php:164 src/PurchaseOrder.php:157
@@ -901,8 +944,8 @@ msgstr ""
 #: templates/_exchange_rates.html.twig templates/_sangfor_accounts.html.twig
 #: templates/_support_fees.html.twig templates/_timecredit.html.twig
 #: templates/_virt_platforms.html.twig templates/budgets.html.twig
-#: templates/m365_licenses.html.twig templates/purchase_order.html.twig
-#: templates/unitcosts.html.twig
+#: templates/estimate_tab.html.twig templates/m365_licenses.html.twig
+#: templates/purchase_order.html.twig templates/unitcosts.html.twig
 msgid "Currency"
 msgstr ""
 
@@ -1269,7 +1312,7 @@ msgid ""
 "subscriptions): check the subscription ID, or import the export file."
 msgstr ""
 
-#: src/Azure/AzureException.php:157
+#: src/Azure/AzureException.php:157 src/Pricing/PriceException.php:48
 msgid "Azure limits the number of calls: try again in a few minutes."
 msgstr ""
 
@@ -1296,7 +1339,7 @@ msgstr ""
 msgid "The identifiers of this Azure subscription are incomplete."
 msgstr ""
 
-#: src/Azure/AzureException.php:171
+#: src/Azure/AzureException.php:171 src/Pricing/PriceException.php:61
 msgid "Azure sent an unexpected answer."
 msgstr ""
 
@@ -1618,6 +1661,10 @@ msgstr ""
 msgid "Contracts and licenses"
 msgstr ""
 
+#: src/ConfigPage.php:66
+msgid "Orders and estimates"
+msgstr ""
+
 #: src/ConfigPage.php:67
 msgid "Support"
 msgstr ""
@@ -1889,7 +1936,8 @@ msgstr ""
 msgid "Service"
 msgstr ""
 
-#: src/CostView.php:138 src/Resource.php:49 templates/import.html.twig
+#: src/CostView.php:138 src/EstimatePage.php:187 src/Resource.php:49
+#: templates/estimate_tab.html.twig templates/import.html.twig
 #: templates/optimization.html.twig templates/recommendations.html.twig
 #: templates/resource_tab.html.twig templates/resources.html.twig
 #: templates/ticket_recommendation.html.twig
@@ -2103,6 +2151,156 @@ msgstr ""
 
 #: src/EntraPrincipalInput.php:68
 msgid "A client secret has at least 8 characters, without spaces."
+msgstr ""
+
+#: src/Estimate.php:44
+msgid "FinOps estimate"
+msgstr ""
+
+#: src/EstimatePage.php:79
+msgid "Entered by hand"
+msgstr ""
+
+#: src/EstimatePage.php:80
+msgid "Infracost file"
+msgstr ""
+
+#: src/EstimatePage.php:82
+msgid "Azure public price"
+msgstr ""
+
+#: src/EstimatePage.php:85
+msgid "Your on-premises price list"
+msgstr ""
+
+#: src/EstimatePage.php:187
+msgid "Details"
+msgstr ""
+
+#: src/EstimatePage.php:187 templates/estimate_tab.html.twig
+msgid "Quantity"
+msgstr ""
+
+#: src/EstimatePage.php:187 src/SupportCost.php:66
+#: templates/_support_fees.html.twig templates/config.html.twig
+msgid "Type"
+msgstr ""
+
+#: src/EstimatePage.php:188 templates/estimate_tab.html.twig
+msgid "Hours per month"
+msgstr ""
+
+#: src/EstimatePage.php:188 templates/estimate_tab.html.twig
+msgid "Price per"
+msgstr ""
+
+#: src/EstimatePage.php:188 src/PurchaseReport.php:390
+#: templates/estimate_tab.html.twig templates/purchase_order.html.twig
+msgid "Unit price"
+msgstr ""
+
+#: src/EstimatePage.php:189 templates/estimate_tab.html.twig
+msgid "Duration (months)"
+msgstr ""
+
+#: src/EstimatePage.php:189 templates/estimate_tab.html.twig
+msgid "Estimated cost per month"
+msgstr ""
+
+#: src/EstimatePage.php:190 templates/estimate_tab.html.twig
+msgid "Estimated cost over 12 months"
+msgstr ""
+
+#: src/EstimatePage.php:191
+msgid "Date of the price"
+msgstr ""
+
+#: src/EstimatePage.php:191 templates/estimate_tab.html.twig
+msgid "Incomplete price"
+msgstr ""
+
+#: src/EstimatePage.php:191
+msgid "Origin of the price"
+msgstr ""
+
+#: src/EstimatePage.php:196 templates/_gcp_read.html.twig
+#: templates/estimate_tab.html.twig
+msgid "Estimate"
+msgstr ""
+
+#: src/EstimatePage.php:198 templates/estimate_tab.html.twig
+msgid "Hour"
+msgstr ""
+
+#: src/EstimatePage.php:200 src/EstimatePage.php:201
+#: templates/estimate_tab.html.twig
+msgid "Unknown price"
+msgstr ""
+
+#: src/EstimateStore.php:140
+msgid "Say which resource this line is about."
+msgstr ""
+
+#: src/EstimateStore.php:187
+msgid "Give a quantity above zero."
+msgstr ""
+
+#: src/EstimateStore.php:191
+#, php-format
+msgid "Give the hours of use per month, from 1 to %d."
+msgstr ""
+
+#: src/EstimateStore.php:197
+#, php-format
+msgid "Give the duration as a whole number of months, from 1 to %d."
+msgstr ""
+
+#: src/EstimateStore.php:215
+msgid "Give a price of zero or more."
+msgstr ""
+
+#: src/EstimateStore.php:248
+#, php-format
+msgid "An estimate holds %d lines at most."
+msgstr ""
+
+#: src/EstimateStore.php:268
+msgid "This line no longer exists."
+msgstr ""
+
+#: src/EstimateStore.php:314
+msgid "Choose a budget that you can read and that applies to this entity."
+msgstr ""
+
+#: src/EstimateStore.php:348
+msgid "No resource with a cost in this file: nothing was changed."
+msgstr ""
+
+#: src/EstimateStore.php:408
+msgid "Choose a platform that has a price list."
+msgstr ""
+
+#: src/EstimateStore.php:414 src/EstimateStore.php:419
+msgid "Give the vCPU, memory and disk as numbers."
+msgstr ""
+
+#: src/EstimateStore.php:427
+msgid ""
+"The price list of this platform lacks a price for this size: nothing was "
+"added."
+msgstr ""
+
+#: src/EstimateStore.php:435
+#, php-format
+msgid "%1$s: %2$d vCPU, %3$s GB of memory, %4$s GB of disk"
+msgstr ""
+
+#: src/EstimateStore.php:533
+msgid "This price is no longer known: look it up again."
+msgstr ""
+
+#: src/EstimateStore.php:537
+msgid "This price cannot be used as it is: enter the monthly price by hand."
 msgstr ""
 
 #: src/Files/FileLog.php:266
@@ -3146,6 +3344,56 @@ msgid ""
 "saved keys are only used with the region they were entered for."
 msgstr ""
 
+#: src/Pricing/InfracostFile.php:230
+msgid "This file is not readable JSON."
+msgstr ""
+
+#: src/Pricing/InfracostFile.php:232
+#, php-format
+msgid ""
+"This version of the Infracost format is not supported: version %s is "
+"expected."
+msgstr ""
+
+#: src/Pricing/InfracostFile.php:235
+msgid "The file does not say its currency."
+msgstr ""
+
+#: src/Pricing/InfracostFile.php:237
+msgid ""
+"This file holds no comparison with the current state: choose the whole "
+"infrastructure."
+msgstr ""
+
+#: src/Pricing/InfracostFile.php:240
+#, php-format
+msgid "Too many resources: %d at most."
+msgstr ""
+
+#: src/Pricing/InfracostFile.php:241
+msgid "This file does not have the structure of an Infracost JSON output."
+msgstr ""
+
+#: src/Pricing/PriceException.php:45
+msgid "The Azure public prices cannot be reached (network, proxy or firewall)."
+msgstr ""
+
+#: src/Pricing/PriceException.php:50
+msgid ""
+"The Azure public prices are unavailable, or Azure does not know this "
+"currency: check it, or try again later."
+msgstr ""
+
+#: src/Pricing/PriceException.php:54
+msgid "The answer of Azure is too large: give a more precise size."
+msgstr ""
+
+#: src/Pricing/PriceException.php:57
+msgid ""
+"Give the Azure region (for example westeurope), the size (for example "
+"Standard_D2s_v5) and a three-letter currency."
+msgstr ""
+
 #: src/Profile.php:57
 msgid "Cloud and virtualisation costs"
 msgstr ""
@@ -3426,8 +3674,8 @@ msgstr ""
 msgid "The month %s is closed: its invoices no longer change."
 msgstr ""
 
-#: src/PurchaseEntries.php:271 src/PurchaseOrder.php:348
-#: src/PurchaseOrder.php:403
+#: src/PurchaseEntries.php:271 src/PurchaseOrder.php:349
+#: src/PurchaseOrder.php:404
 msgid "This action is no longer possible: the order has changed."
 msgstr ""
 
@@ -3509,15 +3757,15 @@ msgid ""
 "%s: choose one that you can read and that applies to the entity of the order."
 msgstr ""
 
-#: src/PurchaseOrder.php:353
+#: src/PurchaseOrder.php:354
 msgid "Add at least one line before approving the order."
 msgstr ""
 
-#: src/PurchaseOrder.php:388
+#: src/PurchaseOrder.php:389
 msgid "Someone else is changing this order: try again in a moment."
 msgstr ""
 
-#: src/PurchaseOrder.php:446
+#: src/PurchaseOrder.php:447
 msgid "Receipts"
 msgstr ""
 
@@ -3580,10 +3828,6 @@ msgstr ""
 
 #: src/PurchaseReport.php:390 templates/purchase_order.html.twig
 msgid "Tax rate (%)"
-msgstr ""
-
-#: src/PurchaseReport.php:390 templates/purchase_order.html.twig
-msgid "Unit price"
 msgstr ""
 
 #: src/PurchaseReport.php:415 templates/purchase_invoices.html.twig
@@ -4072,11 +4316,6 @@ msgstr ""
 
 #: src/SupportCost.php:65 templates/supportcost.html.twig
 msgid "Requester"
-msgstr ""
-
-#: src/SupportCost.php:66 templates/_support_fees.html.twig
-#: templates/config.html.twig
-msgid "Type"
 msgstr ""
 
 #: src/SupportCost.php:151
@@ -5539,9 +5778,26 @@ msgstr ""
 
 #: templates/_config_purchases.html.twig
 msgid ""
+"Adds a FinOps estimate tab to the tickets and changes, for the profiles that "
+"read FinOps. Turned off again, the estimates are kept but no longer shown."
+msgstr ""
+
+#: templates/_config_purchases.html.twig
+msgid ""
+"Adds a button that asks prices.azure.com (Microsoft) for a public price. "
+"Nothing is sent without a click, then only the region, the size and the "
+"currency; no account is needed."
+msgstr ""
+
+#: templates/_config_purchases.html.twig
+msgid ""
 "Adds the Purchase orders button to Management > FinOps > Budgets, and counts "
 "the orders in the budgets and their alerts. Turned off again, the orders are "
 "kept but neither shown nor counted."
+msgstr ""
+
+#: templates/_config_purchases.html.twig
+msgid "Allow the Azure public prices"
 msgstr ""
 
 #: templates/_config_purchases.html.twig
@@ -5558,6 +5814,10 @@ msgstr ""
 msgid ""
 "Choose the same as your budgets. Also used for the value of the assets "
 "created on receipt."
+msgstr ""
+
+#: templates/_config_purchases.html.twig templates/estimate_tab.html.twig
+msgid "Cost estimate before deployment"
 msgstr ""
 
 #: templates/_config_purchases.html.twig
@@ -5587,7 +5847,18 @@ msgid "Require a purchase request"
 msgstr ""
 
 #: templates/_config_purchases.html.twig
+msgid "Use estimates"
+msgstr ""
+
+#: templates/_config_purchases.html.twig
 msgid "Use purchase orders"
+msgstr ""
+
+#: templates/_config_purchases.html.twig
+msgid ""
+"What a request or a change would cost, before anything is bought or "
+"deployed. An estimate is never added to the costs, to the committed amounts "
+"or to the budgets."
 msgstr ""
 
 #: templates/_config_support.html.twig
@@ -6300,10 +6571,6 @@ msgstr ""
 
 #: templates/_gcp_read.html.twig
 msgid "Detailed export"
-msgstr ""
-
-#: templates/_gcp_read.html.twig
-msgid "Estimate"
 msgstr ""
 
 #: templates/_gcp_read.html.twig
@@ -7610,7 +7877,8 @@ msgid ""
 "are kept."
 msgstr ""
 
-#: templates/_virt_platforms.html.twig templates/sangfor_inventory.html.twig
+#: templates/_virt_platforms.html.twig templates/estimate_tab.html.twig
+#: templates/sangfor_inventory.html.twig
 #: templates/virtualization_inventory.html.twig
 msgid "Disk (GB)"
 msgstr ""
@@ -7631,7 +7899,8 @@ msgstr ""
 msgid "How is the cost computed?"
 msgstr ""
 
-#: templates/_virt_platforms.html.twig templates/sangfor_inventory.html.twig
+#: templates/_virt_platforms.html.twig templates/estimate_tab.html.twig
+#: templates/sangfor_inventory.html.twig
 #: templates/virtualization_inventory.html.twig
 msgid "Memory (GB)"
 msgstr ""
@@ -7734,7 +8003,8 @@ msgstr ""
 msgid "general price"
 msgstr ""
 
-#: templates/_virt_platforms.html.twig templates/sangfor_inventory.html.twig
+#: templates/_virt_platforms.html.twig templates/estimate_tab.html.twig
+#: templates/sangfor_inventory.html.twig
 #: templates/virtualization_inventory.html.twig
 msgid "vCPU"
 msgstr ""
@@ -7744,7 +8014,7 @@ msgstr ""
 msgid "CSV file of %s"
 msgstr ""
 
-#: templates/_virt_read.html.twig
+#: templates/_virt_read.html.twig templates/estimate_tab.html.twig
 msgid "Import the file"
 msgstr ""
 
@@ -9473,6 +9743,259 @@ msgid ""
 "which business processes rely on it."
 msgstr ""
 
+#: templates/estimate_tab.html.twig
+#, php-format
+msgid "%d line has an incomplete price."
+msgid_plural "%d lines have an incomplete price."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/estimate_tab.html.twig
+#, php-format
+msgid "%d line has no known price."
+msgid_plural "%d lines have no known price."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/estimate_tab.html.twig
+#, php-format
+msgid "Actual cost in %s"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Add a resource"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Add to the estimate"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+#, php-format
+msgid ""
+"Azure publishes no price for %1$s in %2$s. Check the name, with its capital "
+"letters; no price is guessed."
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Azure region"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Billed for"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Budget concerned"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Compare with this budget"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Delete the estimate"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Delete this estimate and all its lines?"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Difference"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Edit the line"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Estimate and actual cost"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+#, php-format
+msgid "Estimate over %1$d month: %2$s."
+msgid_plural "Estimate over %1$d months: %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/estimate_tab.html.twig
+msgid "Export the estimate (CSV)"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+#, php-format
+msgid ""
+"For a price per hour, %d hours are a full month. The total over 12 months "
+"stops at the end of the duration."
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "For example database server"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Import an Infracost file"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid ""
+"Imported costs of the items linked to this record in its Items tab, over the "
+"last full month known. An item that already existed counts with its whole "
+"cost."
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+#, php-format
+msgid "Infracost does not know %d resource of the file."
+msgid_plural "Infracost does not know %d resources of the file."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/estimate_tab.html.twig
+msgid ""
+"Infracost runs on your side; GLPI only reads the file and calls no service. "
+"A new file replaces the lines of the previous one."
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "JSON file"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+#, php-format
+msgid "Last change: %1$s, %2$s."
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+#, php-format
+msgid "Left on the budget afterwards: %s."
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Look up an Azure public price"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Look up the price"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "No budget chosen: the estimate is not compared with anything."
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "No estimate yet. Add a first resource below."
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "No estimate yet. Your profile can read it here once it is made."
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+#, php-format
+msgid "Not converted, no exchange rate for this month: %s."
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Older than one day"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "On-premises virtual machine, with your price list"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Only what the change adds or removes"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Platform"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Price in tiers: enter it by hand"
+msgstr ""
+
+#: templates/estimate_tab.html.twig templates/m365_licenses.html.twig
+msgid "Product"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Public price"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+#, php-format
+msgid "Public prices of %1$s in %2$s, read on %3$s."
+msgstr ""
+
+#: templates/estimate_tab.html.twig templates/purchase_order.html.twig
+msgid "Remove the line"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Resources of the estimate"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Size (exact Azure name)"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+#, php-format
+msgid "The budget would be exceeded. Left afterwards: %s."
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "The whole infrastructure"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+#, php-format
+msgid ""
+"This button sends the region, the size and the currency to %s (Microsoft), "
+"and nothing about this record. Pay-as-you-go prices, without your discounts."
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "This estimate is too low:"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "Unit not handled: enter it by hand"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid ""
+"What this request would cost, before anything is bought or deployed. An "
+"estimate is never added to the costs, to the committed amounts or to the "
+"budgets."
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "What to import"
+msgstr ""
+
+#: templates/estimate_tab.html.twig templates/purchase_order.html.twig
+msgid "Your profile cannot read this budget."
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+#, php-format
+msgid "per hour, %s hours per month"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+msgid "per month"
+msgstr ""
+
+#: templates/estimate_tab.html.twig
+#, php-format
+msgid "price of %s"
+msgstr ""
+
 #: templates/forecast.html.twig
 #, php-format
 msgid "%s is complete: no projection needed"
@@ -9973,10 +10496,6 @@ msgstr ""
 
 #: templates/m365_licenses.html.twig
 msgid "Price to give"
-msgstr ""
-
-#: templates/m365_licenses.html.twig
-msgid "Product"
 msgstr ""
 
 #: templates/m365_licenses.html.twig
@@ -10807,10 +11326,6 @@ msgid "Purchase request"
 msgstr ""
 
 #: templates/purchase_order.html.twig
-msgid "Remove the line"
-msgstr ""
-
-#: templates/purchase_order.html.twig
 msgid "Reopen the order"
 msgstr ""
 
@@ -10854,10 +11369,6 @@ msgstr ""
 msgid ""
 "With an asset type, the matching records can be created in GLPI when the "
 "goods are received."
-msgstr ""
-
-#: templates/purchase_order.html.twig
-msgid "Your profile cannot read this budget."
 msgstr ""
 
 #: templates/purchase_orders.html.twig
