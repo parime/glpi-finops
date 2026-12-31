@@ -36,7 +36,8 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
         $add($change, ['name' => 'Changement estime ' . $suffix, 'content' => 'x', 'entities_id' => $entity]);
         $change->getFromDB($change->getID());
         EstimateStore::saveLine($change, [
-            'name' => 'Ressource securite ' . $suffix, 'unit_price' => '10', 'price_unit' => 'month', 'currency' => 'EUR',
+            'name' => 'Ressource securite ' . $suffix, 'unit_price' => '10', 'price_unit' => 'month',
+            'currency' => 'EUR',
         ]);
         EstimateStore::setBudget($change, 'core_' . $budget);
     }

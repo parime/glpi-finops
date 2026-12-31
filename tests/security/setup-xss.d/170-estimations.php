@@ -15,8 +15,8 @@
  * -------------------------------------------------------------------------
  */
 
-// Issue #170 : estimation piégée sur un changement de l'entité A (ligne, détail, origine, budget), écrite sans passer par
-// la validation. Fragment de tests/security/setup.php xss ($ids, $out, $canary, $insert).
+// Issue #170 : estimation piégée sur un changement de l'entité A (ligne, détail, origine, budget), écrite sans passer
+// par la validation. Fragment de tests/security/setup.php xss ($ids, $out, $canary, $insert).
 
 $change = (int) (new Change())->add(['name' => $canary, 'content' => $canary, 'entities_id' => $ids['a']]);
 $budget = (int) (new Budget())->add(['name' => $canary, 'entities_id' => $ids['a'], 'value' => 100]);
