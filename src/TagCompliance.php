@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Finops;
 
 use DbUtils;
+use GlpiPlugin\Finops\Compat\ReAuthentication;
 use User;
 use UserEmail;
 
@@ -293,7 +294,8 @@ final class TagCompliance
                     $users[$id] = $user->getFromDB($id)
                         ? [
                             'name' => $user->getFriendlyName(),
-                            'url'  => $user->can((int) $user->getID(), READ) ? $user->getLinkURL() : '',
+                            'url'  => ReAuthentication::canReadUser($user, (int) $user->getID())
+                                ? $user->getLinkURL() : '',
                         ]
                         : ['name' => '', 'url' => ''];
                 }

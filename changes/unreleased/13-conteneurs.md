@@ -10,3 +10,12 @@
     processeur, mémoire et disque d'après ses prix.
   - **Environnements** : une recette qui réserve plus que la production est signalée.
   - Hôte non rattaché, sans coût ou de taille inconnue, service sans réservation : signalés, jamais estimés.
+
+### Changed
+
+- Contrôles communs de l'intégration continue en version 1.20.0 (glpi-plugin-security).
+
+### Fixed
+
+- Sous GLPI 12, le nom du responsable d'un budget, d'une étiquette ou d'un forfait mène de nouveau à la fiche de son
+  compte pour les personnes autorisées, sans attendre la ressaisie du mot de passe (la fiche la demande toujours).
