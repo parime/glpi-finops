@@ -32,6 +32,7 @@ Compatible with GLPI 11 and 12, PHP 8.2 and later.
 **Control and allocation**
 
 - Budgets per entity, provider, account, cost centre or tag, with alert thresholds, end-of-period projection, notifications and a proposed ticket when a budget is overrun.
+- Purchase orders charged to your budgets, once turned on: receipts, invoices and what is really left, never counting twice what is ordered then invoiced.
 - Cost anomalies per provider and service, with a simple method explained on screen.
 - Month-end projection and three-month forecast with a confidence range, trend per provider and service.
 - Showback per entity, cost centre or tag, chargeback rules with shared costs, accounting export and closed months that can no longer change.
@@ -70,6 +71,7 @@ Compatible GLPI 11 et 12, PHP 8.2 et plus.
 **Piloter et répartir**
 
 - Budgets par entité, fournisseur, compte, centre de coût ou étiquette, avec seuils d’alerte, projection de fin de période, notifications et ticket proposé en cas de dépassement.
+- Commandes imputées à vos budgets, sur activation : réceptions, factures et montant réellement disponible, sans compter deux fois ce qui est commandé puis facturé.
 - Anomalies de coût par fournisseur et par service, avec une méthode simple expliquée à l’écran.
 - Projection de fin de mois et prévision à trois mois avec une fourchette, tendance par fournisseur et par service.
 - Showback par entité, centre de coût ou étiquette, règles de refacturation avec coûts partagés, export comptable et mois clos qui ne bougent plus.
