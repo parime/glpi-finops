@@ -327,6 +327,9 @@ final class CarbonMath
         }
     }
 
+    /**
+     * @param 'provider_kg'|'estimate_kg' $column
+     */
     private function addKilos(string $key, string $column, float $kilos): void
     {
         $this->rows[$key] ??= self::emptyRow($key);

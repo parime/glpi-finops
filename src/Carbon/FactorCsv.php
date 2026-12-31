@@ -79,7 +79,10 @@ final class FactorCsv
                 'kg'       => self::kilos($value('kg_per_unit')),
             ];
             $key = strtolower(implode("\x1F", array_slice($factor, 0, 4)));
-            if ($factor['provider'] === '' || $factor['currency'] === '' || $factor['kg'] === null || isset($known[$key])) {
+            if (
+                $factor['provider'] === '' || $factor['currency'] === '' || $factor['kg'] === null
+                || isset($known[$key])
+            ) {
                 $out['errors'][] = $index + 2;
                 continue;
             }

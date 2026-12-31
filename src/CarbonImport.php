@@ -387,7 +387,7 @@ class CarbonImport extends RecordBase
             ProviderFile::E_PERIOD    => __('The period is not one whole month.', 'finops'),
             ProviderFile::E_UNIT      => __('Unknown unit: only metric tons (MTCO2e) are documented by AWS.', 'finops'),
             ProviderFile::E_ACCOUNT   => __('The account, project or subscription is missing.', 'finops'),
-            ProviderFile::E_VALUE     => __('Missing or invalid emission (expected a number of zero or more).', 'finops'),
+            ProviderFile::E_VALUE     => __('Missing or invalid emission (expected zero or more).', 'finops'),
             ProviderFile::E_DUPLICATE => __('The same line appears twice with different values.', 'finops'),
             default                   => CostImporter::errorLabel($code, $missing),
         };

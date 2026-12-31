@@ -389,7 +389,8 @@ final class CarbonReport
         $providers = [];
         $iterator = $DB->request([
             'SELECT'  => [
-                'provider', 'usage_month', 'model_version', 'COUNT' => ['kg_market AS market', 'kg_location AS location'],
+                'provider', 'usage_month', 'model_version',
+                'COUNT' => ['kg_market AS market', 'kg_location AS location'],
             ],
             'FROM'    => CarbonTables::EMISSIONS,
             'WHERE'   => array_merge($where, getEntitiesRestrictCriteria(CarbonTables::EMISSIONS)),
