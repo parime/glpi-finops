@@ -124,6 +124,7 @@ final class Backup
         TimeCreditTables::COSTS,
         UnderusedTables::REVIEWS,
         UnderusedTables::TICKETS,
+        UnderusedTables::ALERTS,
         UnitCostTables::METRICS,
         UnitCostTables::VALUES,
         UnitCostTables::ALERTS,

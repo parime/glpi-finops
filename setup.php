@@ -34,6 +34,7 @@ use GlpiPlugin\Finops\ProviderSupplier;
 use GlpiPlugin\Finops\PurchaseOrder;
 use GlpiPlugin\Finops\Resource;
 use GlpiPlugin\Finops\TimeCredit;
+use GlpiPlugin\Finops\UnderusedAlert;
 use GlpiPlugin\Finops\UnderusedTicket;
 
 define('PLUGIN_FINOPS_VERSION', '0.27.0');
@@ -67,6 +68,8 @@ function plugin_init_finops(): void
     Plugin::registerClass(BudgetTicket::class, ['addtabon' => ['Ticket']]);
     // Tickets proposés pour une ressource sous-utilisée (issue #8) : onglet du ticket relié.
     Plugin::registerClass(UnderusedTicket::class, ['addtabon' => ['Ticket']]);
+    // Alerte sur les ressources sous-utilisées (issue #262) : modèle de notification réglable.
+    Plugin::registerClass(UnderusedAlert::class, ['notificationtemplates_types' => true]);
     // Anomalies de coût (issue #18) : modèle de notification réglable dans Configuration >
     // Notifications (notification envoyée seulement si activée dans la configuration du plugin).
     Plugin::registerClass(CostAnomaly::class, ['notificationtemplates_types' => true]);

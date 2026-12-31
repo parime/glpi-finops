@@ -125,6 +125,9 @@
                   'step': 1,
                   'add_field_html': '<div class="form-hint">' ~ __('Share of the monthly cost saved by moving a low CPU resource to a smaller size. The other findings count the whole monthly cost.', 'finops')|e ~ '</div>',
                }) }}
+               {{ fields.sliderField('underused_notify', values.underused_notify, __('Alert on new under-used resources', 'finops'), {
+                  'add_field_html': '<div class="form-hint">' ~ __('One GLPI notification per entity and per day at most, with the new findings and the AWS and Azure recommendations to review. Each finding is reported once. Uses the "FinOps - Under-used resources" notification, whose recipients are set in Setup > Notifications. Off: nothing is sent.', 'finops')|e ~ '</div>',
+               }) }}
                {# Anomalies de coût (issue #18) : seuils de Gestion > FinOps > Anomalies. #}
                {{ fields.numberField('anomaly_factor', values.anomaly_factor, __('Anomaly threshold (times the usual spread)', 'finops'), {
                   'min': 1,

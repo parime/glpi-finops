@@ -78,6 +78,7 @@ final class InstallerTest extends TestCase
                 'underused_cpu'     => $before['underused_cpu'],
                 'underused_days'    => $before['underused_days'],
                 'underused_rightsizing' => $before['underused_rightsizing'],
+                'underused_notify'  => $before['underused_notify'],
                 'anomaly_factor'     => $before['anomaly_factor'],
                 'anomaly_window'     => $before['anomaly_window'],
                 'anomaly_min_amount' => $before['anomaly_min_amount'],

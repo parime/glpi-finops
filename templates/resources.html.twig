@@ -65,6 +65,13 @@
 
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
 
+   {# Machines facturées absentes du parc (issue #261). #}
+   <div class="alert alert-info d-flex align-items-center" style="max-width: 1100px;">
+      <i class="ti ti-server-off me-2 fs-2" aria-hidden="true"></i>
+      <div class="flex-fill">{{ __('Virtual machines you pay for and that GLPI does not know can be added to the assets, after a preview.', 'finops') }}</div>
+      <a href="{{ missing_url }}" class="btn btn-sm btn-primary ms-2"><i class="ti ti-arrow-right me-1" aria-hidden="true"></i>{{ __('Machines missing from GLPI', 'finops') }}</a>
+   </div>
+
    {# Étiquetage obligatoire (issue #19) : taux de conformité, par fournisseur et par compte. #}
    <div class="card mb-3">
       <div class="card-header">

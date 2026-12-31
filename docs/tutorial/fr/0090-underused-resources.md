@@ -33,3 +33,8 @@
    avec la raison et une **Date de revue**. Le constat passe dans **Constats justifiés** jusqu'à
    cette date, puis revient dans la liste avec le badge **À revoir**. **Retirer la justification**
    le remet aussitôt à traiter.
+7. **Être prévenu** : **Configuration > Plugins > FinOps**, onglet **Général**, case **Alerter sur les
+   nouvelles ressources sous-utilisées** (décochée par défaut). Une notification par entité et par jour au
+   plus, avec les nouveaux constats et les recommandations à étudier d'AWS et d'Azure sur une ressource
+   existante. Chaque constat n'est signalé qu'une fois. Destinataires et modèle : **Configuration >
+   Notifications**, « FinOps - Under-used resources ».

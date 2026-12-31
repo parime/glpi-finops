@@ -53,6 +53,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
 - **Rattachement assisté** d'une ressource (instance, VM, disque, base) à un ordinateur, une
   application ou un matériel réseau de GLPI, avec la règle qui l'a trouvé ; onglet « FinOps » sur
   l'actif.
+- **Machines absentes du parc** : les machines virtuelles facturées que GLPI ne connaît pas, à créer en
+  ordinateurs après un aperçu, déjà rattachées à leurs coûts.
 - **Étiquetage obligatoire** (propriétaire, centre de coût, environnement) : taux de conformité et
   ressources sans propriétaire connu.
 
@@ -78,7 +80,7 @@ dans GLPI et les relie aux actifs qu'ils financent.
 - **Showback et chargeback** : répartition par entité, centre de coût ou étiquette, règles de
   refacturation avec coûts partagés, **export comptable** et mois clos figés.
 - **Ressources sous-utilisées** : VM arrêtées mais facturées, disques non attachés, adresses IP
-  réservées inutilisées, CPU faible, avec un ticket de revue.
+  réservées inutilisées, CPU faible, avec un ticket de revue et, sur activation, une alerte par notification.
 - **Cartes du tableau de bord** de GLPI.
 
 Feuille de route : [issues du dépôt](https://github.com/parime/glpi-finops/issues).

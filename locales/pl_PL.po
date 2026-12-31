@@ -12326,3 +12326,96 @@ msgid ""
 "Compared with the lines of this project only, without its tickets and "
 "changes."
 msgstr "Porównano tylko z wierszami tego projektu, bez jego zgłoszeń i zmian."
+
+#, php-format
+msgid "Computers created in GLPI and linked to their costs: %d."
+msgstr "Komputery utworzone w GLPI i powiązane z kosztami: %d."
+
+#, php-format
+msgid "Machines left aside: %d. They are already linked, look like an existing asset, or are outside your rights."
+msgstr "Pominięte maszyny: %d. Są już powiązane, przypominają istniejący zasób albo wykraczają poza Twoje uprawnienia."
+
+msgid "Check at least one machine."
+msgstr "Zaznacz co najmniej jedną maszynę."
+
+#, php-format
+msgid "Created by the FinOps plugin from the billed resource %1$s (%2$s)."
+msgstr "Utworzono przez wtyczkę FinOps na podstawie rozliczanego zasobu %1$s (%2$s)."
+
+msgid "New findings"
+msgstr "Nowe ustalenia"
+
+msgid "Open the provider recommendations"
+msgstr "Otwórz rekomendacje dostawców"
+
+msgid "Under-used resources alert"
+msgid_plural "Under-used resources alerts"
+msgstr[0] "Alert o słabo wykorzystanych zasobach"
+msgstr[1] "Alerty o słabo wykorzystanych zasobach"
+msgstr[2] "Alerty o słabo wykorzystanych zasobach"
+
+msgid "New under-used resources"
+msgstr "Nowe słabo wykorzystane zasoby"
+
+msgid "Sends the new under-used resources, if the alert is turned on"
+msgstr "Wysyła nowe słabo wykorzystane zasoby, jeśli alert jest włączony"
+
+msgid "Alert on new under-used resources"
+msgstr "Powiadamiaj o nowych słabo wykorzystanych zasobach"
+
+msgid "One GLPI notification per entity and per day at most, with the new findings and the AWS and Azure recommendations to review. Each finding is reported once. Uses the \"FinOps - Under-used resources\" notification, whose recipients are set in Setup > Notifications. Off: nothing is sent."
+msgstr "Najwyżej jedno powiadomienie GLPI na jednostkę i na dzień, z nowymi ustaleniami oraz rekomendacjami AWS i Azure do przejrzenia. Każde ustalenie jest zgłaszane jeden raz. Używa powiadomienia \"FinOps - Under-used resources\", którego odbiorców ustawia się w Konfiguracja > Powiadomienia. Wyłączone: nic nie jest wysyłane."
+
+msgid "Back to the resources"
+msgstr "Powrót do zasobów"
+
+msgid "Check the machines to add, choose their status and type, then create them. Each computer is linked to its costs at once. Nothing is created without your confirmation, and nothing changes at the provider."
+msgstr "Zaznacz maszyny do dodania, wybierz ich status i typ, a następnie je utwórz. Każdy komputer jest od razu powiązany ze swoimi kosztami. Nic nie jest tworzone bez Twojego potwierdzenia i nic nie zmienia się u dostawcy."
+
+msgid "Computer to create"
+msgstr "Komputer do utworzenia"
+
+msgid "Cost of the last month"
+msgstr "Koszt z ostatniego miesiąca"
+
+#, php-format
+msgid "Create %s"
+msgstr "Utwórz %s"
+
+msgid "Create the checked computers"
+msgstr "Utwórz zaznaczone komputery"
+
+msgid "Creating them requires the update right of the plugin and the right to create a computer in GLPI."
+msgstr "Ich utworzenie wymaga prawa modyfikacji we wtyczce oraz prawa tworzenia komputera w GLPI."
+
+#, php-format
+msgid "Every virtual machine recognized in the costs of the last %d days is linked to an asset, or looks like one."
+msgstr "Każda maszyna wirtualna rozpoznana w kosztach z ostatnich %d dni jest powiązana z zasobem albo przypomina któryś z nich."
+
+msgid "If the GLPI agent inventories one of these machines later, the import rules of GLPI decide whether it completes this computer or creates another one."
+msgstr "Jeśli agent GLPI zinwentaryzuje później jedną z tych maszyn, reguły importu GLPI zdecydują, czy uzupełni ten komputer, czy utworzy nowy."
+
+msgid "Link them from the Resources page"
+msgstr "Powiąż je na stronie Zasoby"
+
+msgid "Machines missing from GLPI"
+msgstr "Maszyny nieobecne w GLPI"
+
+#, php-format
+msgid "Machines not shown because a GLPI asset looks like them: %d."
+msgstr "Maszyny niewyświetlone, ponieważ przypomina je zasób GLPI: %d."
+
+msgid "No machine is missing"
+msgstr "Nie brakuje żadnej maszyny"
+
+msgid "Other machines remain: they appear here once these ones are handled."
+msgstr "Pozostały inne maszyny: pojawią się tutaj po obsłużeniu tych."
+
+msgid "Select all the machines"
+msgstr "Zaznacz wszystkie maszyny"
+
+msgid "Virtual machines you pay for and that GLPI does not know: no asset is linked to them, and none looks like them."
+msgstr "Maszyny wirtualne, za które płacisz, a których GLPI nie zna: żaden zasób nie jest z nimi powiązany i żaden ich nie przypomina."
+
+msgid "Virtual machines you pay for and that GLPI does not know can be added to the assets, after a preview."
+msgstr "Maszyny wirtualne, za które płacisz, a których GLPI nie zna, można dodać do zasobów po podglądzie."

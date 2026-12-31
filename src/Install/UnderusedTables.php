@@ -19,20 +19,23 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Install;
 
+use GlpiPlugin\Finops\UnderusedAlert;
 use GlpiPlugin\Finops\UnderusedReview;
 use GlpiPlugin\Finops\UnderusedTicket;
 use Migration;
+use Notification;
 
 /**
  * Ressources sous-utilisées (issue #8) : constats marqués « justifiés » (commentaire et date de
- * revue) et tickets proposés reliés à une ressource. Les constats eux-mêmes ne sont pas enregistrés :
- * ils sont recalculés à chaque affichage depuis les coûts importés. Découvertes par
- * FeatureTablesRegistry.
+ * revue), tickets proposés reliés à une ressource, et constats déjà signalés par l'alerte (issue #262).
+ * Les constats eux-mêmes ne sont pas enregistrés : ils sont recalculés à chaque affichage depuis les
+ * coûts importés. Découvertes par FeatureTablesRegistry.
  */
 final class UnderusedTables implements FeatureTables
 {
     public const REVIEWS = 'glpi_plugin_finops_underusedreviews';
     public const TICKETS = 'glpi_plugin_finops_underusedtickets';
+    public const ALERTS = 'glpi_plugin_finops_underusedalerts';
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
@@ -68,12 +71,41 @@ final class UnderusedTables implements FeatureTables
                 KEY `entities_id` (`entities_id`),
                 KEY `tickets_id` (`tickets_id`),
                 KEY `users_id` (`users_id`)",
+            self::ALERTS => "
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `entities_id` int {$keySign} NOT NULL DEFAULT '0',
+                `plugin_finops_resources_id` int {$keySign} NOT NULL DEFAULT '0',
+                `plugin_finops_providerrecommendations_id` int {$keySign} NOT NULL DEFAULT '0',
+                `detection` varchar(32) NOT NULL DEFAULT '',
+                `date_creation` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                UNIQUE KEY `unicity` (`plugin_finops_resources_id`, `plugin_finops_providerrecommendations_id`,
+                    `detection`),
+                KEY `entities_id` (`entities_id`),
+                KEY `plugin_finops_providerrecommendations_id` (`plugin_finops_providerrecommendations_id`)",
         ];
         foreach ($tables as $table => $columns) {
             if (!$DB->tableExists($table)) {
                 $DB->doQuery("CREATE TABLE `{$table}` ({$columns}) {$options}");
             }
         }
+
+        // Libellés en balises ##lang...## : chaque destinataire les reçoit dans sa langue.
+        NotificationSeeder::seed(UnderusedAlert::class, [
+            'name'    => 'FinOps - Under-used resources',
+            'comment' => 'Sent by the FinOps under-used resources task with the new findings of an entity, when the'
+                . ' alert is turned on in the plugin configuration.',
+            'subject' => '##underused.action## (##underused.count##) : ##underused.entity##',
+            'content' => "##underused.action##\n\n"
+                . "##lang.underused.entity##: ##underused.entity##\n"
+                . "##lang.underused.count##: ##underused.count##\n"
+                . "##lang.underused.saving##: ##underused.saving##\n\n"
+                . "##FOREACHfindings##- ##finding.resource## (##finding.provider##): ##finding.label##,"
+                . " ##finding.saving##\n##ENDFOREACHfindings##\n"
+                . "##lang.underused.more##: ##underused.more##\n\n"
+                . "##lang.underused.url##: ##underused.url##\n"
+                . "##lang.underused.urlproviders##: ##underused.urlproviders##",
+        ], [UnderusedAlert::EVENT => 'FinOps - Under-used resources'], [Notification::GLOBAL_ADMINISTRATOR]);
     }
 
     public static function migrate(Migration $migration): void
@@ -82,12 +114,14 @@ final class UnderusedTables implements FeatureTables
 
     public static function uninstall(Migration $migration): void
     {
+        NotificationSeeder::remove(UnderusedAlert::class);
+        $migration->dropTable(self::ALERTS);
         $migration->dropTable(self::TICKETS);
         $migration->dropTable(self::REVIEWS);
     }
 
     public static function pluginClasses(): array
     {
-        return [UnderusedReview::class, UnderusedTicket::class];
+        return [UnderusedReview::class, UnderusedTicket::class, UnderusedAlert::class];
     }
 }
