@@ -10957,3 +10957,125 @@ msgstr "Un achat attend votre approbation. Pour répondre : onglet Validations d
 
 msgid "Open the order in FinOps"
 msgstr "Ouvrir la commande dans FinOps"
+
+msgid "OUTSCALE account saved."
+msgstr "Compte OUTSCALE enregistré."
+
+msgid "OUTSCALE account deleted; the costs already read are kept."
+msgstr "Compte OUTSCALE supprimé ; les coûts déjà lus sont gardés."
+
+msgid "Connection to OUTSCALE failed: %s"
+msgstr "Échec de la connexion à OUTSCALE : %s"
+
+msgid "OUTSCALE read failed, the costs already read are kept: %s"
+msgstr "Échec de la lecture d'OUTSCALE, les coûts déjà lus sont gardés : %s"
+
+msgid "OUTSCALE cannot be reached (network, proxy or firewall)."
+msgstr "OUTSCALE est injoignable (réseau, proxy ou pare-feu)."
+
+msgid "OUTSCALE limits the number of calls: try again in a few minutes."
+msgstr "OUTSCALE limite le nombre d'appels : réessayez dans quelques minutes."
+
+msgid "OUTSCALE is unavailable: try again later."
+msgstr "OUTSCALE est indisponible : réessayez plus tard."
+
+msgid "OUTSCALE sent an unexpected answer."
+msgstr "OUTSCALE a envoyé une réponse inattendue."
+
+msgid "OUTSCALE account"
+msgid_plural "OUTSCALE accounts"
+msgstr[0] "Compte OUTSCALE"
+msgstr[1] "Comptes OUTSCALE"
+
+msgid "OUTSCALE accounts"
+msgstr "Comptes OUTSCALE"
+
+msgid "Add an OUTSCALE account"
+msgstr "Ajouter un compte OUTSCALE"
+
+msgid "Delete this OUTSCALE account? The costs already read are kept."
+msgstr "Supprimer ce compte OUTSCALE ? Les coûts déjà lus sont gardés."
+
+msgid "What OUTSCALE does not give"
+msgstr "Ce qu'OUTSCALE ne donne pas"
+
+msgid "Manage the OUTSCALE accounts"
+msgstr "Gérer les comptes OUTSCALE"
+
+msgid "No OUTSCALE account yet."
+msgstr "Aucun compte OUTSCALE pour le moment."
+
+msgid "Read from OUTSCALE"
+msgstr "Lire depuis OUTSCALE"
+
+msgid "Connection to OUTSCALE works: the key may read the consumption."
+msgstr "La connexion à OUTSCALE fonctionne : la clé peut lire la consommation."
+
+msgid "OUTSCALE does not recognise the access key: check the two keys and the region."
+msgstr "OUTSCALE ne reconnaît pas la clé d'accès : vérifiez les deux clés et la région."
+
+msgid "This key may not read the consumption: allow the api:ReadConsumptionAccount action."
+msgstr "Cette clé ne peut pas lire la consommation : autorisez l'action api:ReadConsumptionAccount."
+
+msgid "OUTSCALE locked the access after too many failed attempts: wait before trying again."
+msgstr "OUTSCALE a bloqué l'accès après trop de tentatives échouées : attendez avant de réessayer."
+
+msgid "The API access rules of the OUTSCALE account refuse this server: allow its IP address."
+msgstr "Les règles d'accès à l'API du compte OUTSCALE refusent ce serveur : autorisez son adresse IP."
+
+msgid "OUTSCALE has not computed the consumption of these days yet: read again tomorrow."
+msgstr "OUTSCALE n'a pas encore calculé la consommation de ces jours : relancez la lecture demain."
+
+msgid "OUTSCALE refused the request."
+msgstr "OUTSCALE a refusé la demande."
+
+msgid "OUTSCALE gives prices without their currency, so no cost is imported."
+msgstr "OUTSCALE donne des prix sans leur monnaie : aucun coût n'est importé."
+
+msgid "OUTSCALE gives the consumption of this account without any price, so no cost is imported."
+msgstr "OUTSCALE donne la consommation de ce compte sans aucun prix : aucun coût n'est importé."
+
+msgid "The keys of this account are missing."
+msgstr "Les clés de ce compte manquent."
+
+msgid "Choose a region of the list."
+msgstr "Choisissez une région de la liste."
+
+msgid "Not saved: the region changed. Enter its two keys again."
+msgstr "Non enregistré : la région a changé. Saisissez de nouveau ses deux clés."
+
+msgid "Enter the access key ID and the secret key together."
+msgstr "Saisissez ensemble l'identifiant de clé d'accès et la clé secrète."
+
+msgid "OUTSCALE read up to %1$s: %2$d new lines, %3$d already known, %4$d amounts corrected."
+msgstr "OUTSCALE lu jusqu'au %1$s : %2$d nouvelles lignes, %3$d déjà connues, %4$d montants corrigés."
+
+msgid "Lines left out because OUTSCALE gives no price for them: %d."
+msgstr "Lignes écartées car OUTSCALE n'en donne pas le prix : %d."
+
+msgid "Monthly consumption per resource, read on request from the OUTSCALE API."
+msgstr "Consommation mensuelle par ressource, lue à la demande par l'API OUTSCALE."
+
+msgid "A binding amount: OUTSCALE gives its consumption for information, only the invoice is binding. A line without a price is counted and left out, never estimated."
+msgstr "Un montant qui engage : OUTSCALE donne sa consommation à titre d'information, seule la facture fait foi. Une ligne sans prix est comptée et écartée, jamais estimée."
+
+msgid "A detail per day: the plugin asks for one total per month and resource. These costs are therefore left out of the anomaly detection."
+msgstr "Un détail par jour : le plugin demande un total par mois et par ressource. Ces coûts sont donc écartés de la détection d'anomalies."
+
+msgid "Also read the linked accounts"
+msgstr "Lire aussi les comptes liés"
+
+msgid "Create an EIM user whose policy only allows the api:ReadConsumptionAccount action, then an access key for this user. The plugin only reads the consumption: it changes nothing at OUTSCALE. The keys are encrypted by GLPI and never shown again."
+msgstr "Créez un utilisateur EIM dont la politique n'autorise que l'action api:ReadConsumptionAccount, puis une clé d'accès pour cet utilisateur. Le plugin ne fait que lire la consommation : il ne change rien chez OUTSCALE. Les clés sont chiffrées par GLPI et ne sont plus jamais affichées."
+
+msgid "Only for the key of a paying account: OUTSCALE returns nothing to a linked account that asks for this."
+msgstr "Seulement pour la clé d'un compte payeur : OUTSCALE ne renvoie rien à un compte lié qui le demande."
+
+msgid "The region of your OUTSCALE account; one account here per region. Changing it requires entering the two keys again."
+msgstr "La région de votre compte OUTSCALE ; un compte ici par région. La changer demande de ressaisir les deux clés."
+
+msgid "With the linked accounts"
+msgstr "Avec les comptes liés"
+
+msgid "Reads the monthly consumption per resource, up to yesterday. OUTSCALE gives one total per month, without a detail per day. The current month is corrected at each read; a closed month never changes. A failed read writes nothing."
+msgstr "Lit la consommation mensuelle par ressource, jusqu'à hier. OUTSCALE donne un total par mois, sans détail par jour. Le mois en cours est corrigé à chaque lecture ; un mois clos ne change jamais. Une lecture en échec n'écrit rien."

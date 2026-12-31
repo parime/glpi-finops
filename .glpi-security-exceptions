@@ -38,6 +38,11 @@ crawl orphan front/aiprovider.php : point d'action POST sans écran propre, renv
 # (issue #27).
 crawl orphan front/scaleway.php : point d'action POST sans écran propre, renvoie vers Gestion > FinOps > Import
 
+# front/outscale.php ne reçoit que des formulaires POST (enregistrer, tester, supprimer ou lire un compte
+# OUTSCALE, depuis Configuration > Plugins > FinOps > Sources de coût ou Gestion > FinOps > Import) ;
+# ouvert sans formulaire, il renvoie vers Gestion > FinOps > Import. Ce n'est pas un écran (issue #28).
+crawl orphan front/outscale.php : point d'action POST sans écran propre, renvoie vers Gestion > FinOps > Import
+
 # front/gcp.php ne reçoit que des formulaires POST (enregistrer, tester, supprimer, estimer ou lire un
 # export de facturation Google Cloud, depuis Configuration > Plugins > FinOps > Sources de coût ou
 # Gestion > FinOps > Import) ; ouvert sans formulaire, il renvoie vers Gestion > FinOps > Import. Ce

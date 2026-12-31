@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 02:03+0000\n"
+"POT-Creation-Date: 2026-12-31 03:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -49,7 +49,7 @@ msgstr ""
 msgid "AI provider read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/allocation.php:47 front/budget.php:43 front/import.php:54
+#: front/allocation.php:47 front/budget.php:43 front/import.php:55
 #: front/unitcost.php:58 src/CostView.php:190 src/VirtualTag.php:225
 msgid "Choose an entity you have access to."
 msgstr ""
@@ -206,28 +206,28 @@ msgstr ""
 msgid "A contract already exists for this commitment."
 msgstr ""
 
-#: front/config.php:50 front/config.php:58 front/config.php:80
-#: front/config.php:88
+#: front/config.php:51 front/config.php:59 front/config.php:81
+#: front/config.php:89
 msgid "Settings saved."
 msgstr ""
 
-#: front/config.php:67 front/timecredit.php:91
+#: front/config.php:68 front/timecredit.php:91
 msgid "Rate saved."
 msgstr ""
 
-#: front/config.php:68
+#: front/config.php:69
 msgid "Choose a technician and give an hourly rate of zero or more."
 msgstr ""
 
-#: front/config.php:72 front/timecredit.php:82
+#: front/config.php:73 front/timecredit.php:82
 msgid "Rate deleted."
 msgstr ""
 
-#: front/config.php:81 src/M365License.php:138
+#: front/config.php:82 src/M365License.php:138
 msgid "Give the currency as a three-letter code (EUR, USD...)."
 msgstr ""
 
-#: front/config.php:101
+#: front/config.php:102
 msgid "Unknown action."
 msgstr ""
 
@@ -356,44 +356,44 @@ msgstr ""
 msgid "Google Cloud read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/import.php:62 src/Files/FileLog.php:286
+#: front/import.php:63 src/Files/FileLog.php:286
 msgid "No valid cost line in the file."
 msgstr ""
 
-#: front/import.php:66 src/Import/CostImporter.php:408
+#: front/import.php:67 src/Import/CostImporter.php:408
 msgid "The file cannot be read."
 msgstr ""
 
-#: front/import.php:103
+#: front/import.php:104
 msgid "The preview has expired: upload the file again."
 msgstr ""
 
-#: front/import.php:116
+#: front/import.php:117
 #, php-format
 msgid "Import done: %1$d new lines, %2$d already known, %3$d rejected."
 msgstr ""
 
-#: front/import.php:123
+#: front/import.php:124
 #, php-format
 msgid "%d amount corrected."
 msgid_plural "%d amounts corrected."
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/import.php:138 src/GcpAccount.php:349 src/VirtPlatform.php:690
+#: front/import.php:139 src/GcpAccount.php:349 src/VirtPlatform.php:690
 #, php-format
 msgid "%d line belongs to a closed month and was not imported."
 msgid_plural "%d lines belong to a closed month and were not imported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/import.php:160
+#: front/import.php:161
 msgid ""
 "This import contains costs of a closed month: reopen the month before "
 "deleting it."
 msgstr ""
 
-#: front/import.php:169
+#: front/import.php:170
 msgid "Import deleted with its cost lines."
 msgstr ""
 
@@ -496,6 +496,28 @@ msgstr ""
 
 #: front/optimization.php:77
 msgid "Justification removed: the finding is to review again."
+msgstr ""
+
+#: front/outscale.php:27
+msgid "OUTSCALE account saved."
+msgstr ""
+
+#: front/outscale.php:28
+msgid "OUTSCALE account deleted; the costs already read are kept."
+msgstr ""
+
+#: front/outscale.php:29
+msgid "Connection to OUTSCALE works: the key may read the consumption."
+msgstr ""
+
+#: front/outscale.php:30
+#, php-format
+msgid "Connection to OUTSCALE failed: %s"
+msgstr ""
+
+#: front/outscale.php:31
+#, php-format
+msgid "OUTSCALE read failed, the costs already read are kept: %s"
 msgstr ""
 
 #: front/ovh.php:39 front/ovh.php:50
@@ -643,24 +665,24 @@ msgid ""
 "%s"
 msgstr ""
 
-#: front/scaleway.php:39 front/scaleway.php:50
+#: front/scaleway.php:27
 msgid "Scaleway account saved."
 msgstr ""
 
-#: front/scaleway.php:57
+#: front/scaleway.php:28
 msgid "Scaleway account deleted; the costs already read are kept."
 msgstr ""
 
-#: front/scaleway.php:65
+#: front/scaleway.php:29
 msgid "Connection to Scaleway works: the key may read the billing."
 msgstr ""
 
-#: front/scaleway.php:68
+#: front/scaleway.php:30
 #, php-format
 msgid "Connection to Scaleway failed: %s"
 msgstr ""
 
-#: front/scaleway.php:82
+#: front/scaleway.php:31
 #, php-format
 msgid "Scaleway read failed, the costs already read are kept: %s"
 msgstr ""
@@ -985,8 +1007,8 @@ msgid_plural "Generative AI accounts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/AiAccount.php:104 src/AwsAccount.php:121 src/OvhAccount.php:119
-#: src/ScalewayAccount.php:74
+#: src/AiAccount.php:104 src/AwsAccount.php:121 src/OutscaleAccount.php:88
+#: src/OvhAccount.php:119 src/ScalewayAccount.php:74
 msgid "Give the account a name."
 msgstr ""
 
@@ -1060,7 +1082,7 @@ msgid "Total"
 msgstr ""
 
 #: src/Allocation.php:263 src/ApplianceCost.php:60 src/CostViewReport.php:151
-#: src/DashboardCards.php:311 src/NotificationTargetBusinessMetric.php:89
+#: src/DashboardCards.php:312 src/NotificationTargetBusinessMetric.php:89
 #: src/NotificationTargetCostView.php:163 templates/_unitcost_table.html.twig
 #: templates/allocation.html.twig templates/containercosts.html.twig
 #: templates/costviews.html.twig templates/forecast.html.twig
@@ -1202,11 +1224,11 @@ msgstr[1] ""
 msgid "The access key ID and the secret access key are required."
 msgstr ""
 
-#: src/AwsAccount.php:140
+#: src/AwsAccount.php:140 src/OutscaleAccount.php:130
 msgid "An access key ID has 16 to 128 letters, digits or underscores."
 msgstr ""
 
-#: src/AwsAccount.php:141
+#: src/AwsAccount.php:141 src/OutscaleAccount.php:133
 msgid "A secret access key has at least 16 characters, without spaces."
 msgstr ""
 
@@ -1767,21 +1789,21 @@ msgstr ""
 msgid "Host already divided from another connection"
 msgstr ""
 
-#: src/CostAnomaly.php:58
+#: src/CostAnomaly.php:59
 msgid "Cost anomaly"
 msgid_plural "Cost anomalies"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/CostAnomaly.php:94
+#: src/CostAnomaly.php:95
 msgid "Sudden cost increase"
 msgstr ""
 
-#: src/CostAnomaly.php:282
+#: src/CostAnomaly.php:283
 msgid "Detects the sudden cost increases in the imported costs"
 msgstr ""
 
-#: src/CostAnomaly.php:294
+#: src/CostAnomaly.php:295
 #, php-format
 msgid "%1$d cost series checked, %2$d new anomalies"
 msgstr ""
@@ -1962,126 +1984,126 @@ msgstr ""
 msgid "Not sent: no email address, or notification turned off"
 msgstr ""
 
-#: src/DashboardCards.php:70 src/Menu.php:85
+#: src/DashboardCards.php:71 src/Menu.php:85
 msgid "FinOps"
 msgstr ""
 
-#: src/DashboardCards.php:73
+#: src/DashboardCards.php:74
 msgid "FinOps: cost of the last imported month"
 msgstr ""
 
-#: src/DashboardCards.php:74
+#: src/DashboardCards.php:75
 msgid "FinOps: change from the previous month (%)"
 msgstr ""
 
-#: src/DashboardCards.php:75
+#: src/DashboardCards.php:76
 msgid "FinOps: main providers of the month"
 msgstr ""
 
-#: src/DashboardCards.php:76
+#: src/DashboardCards.php:77
 msgid "FinOps: main services of the month"
 msgstr ""
 
-#: src/DashboardCards.php:77
+#: src/DashboardCards.php:78
 msgid "FinOps: resources not linked to an asset"
 msgstr ""
 
-#: src/DashboardCards.php:78
+#: src/DashboardCards.php:79
 msgid "FinOps: budgets compared with costs"
 msgstr ""
 
-#: src/DashboardCards.php:79
+#: src/DashboardCards.php:80
 msgid "FinOps: unit costs of the last complete month"
 msgstr ""
 
-#: src/DashboardCards.php:80
+#: src/DashboardCards.php:81
 msgid "FinOps: cost sources in error"
 msgstr ""
 
-#: src/DashboardCards.php:82
+#: src/DashboardCards.php:83
 #, php-format
 msgid "FinOps: cost anomalies of the last %d days"
 msgstr ""
 
-#: src/DashboardCards.php:85
+#: src/DashboardCards.php:86
 msgid "FinOps: projected cost at the end of the month"
 msgstr ""
 
-#: src/DashboardCards.php:88
+#: src/DashboardCards.php:89
 msgid "FinOps: costs of the last months and forecast"
 msgstr ""
 
-#: src/DashboardCards.php:92
+#: src/DashboardCards.php:93
 msgid "FinOps: identified and achieved savings (provider recommendations)"
 msgstr ""
 
-#: src/DashboardCards.php:142 src/DashboardCards.php:262
+#: src/DashboardCards.php:143 src/DashboardCards.php:263
 #: templates/overview.html.twig
 msgid "No cost imported yet"
 msgstr ""
 
-#: src/DashboardCards.php:147 src/DashboardCards.php:268
+#: src/DashboardCards.php:148 src/DashboardCards.php:269
 #, php-format
 msgid "Cost of %1$s (%2$s)"
 msgstr ""
 
-#: src/DashboardCards.php:166
+#: src/DashboardCards.php:167
 msgid "No previous month to compare with"
 msgstr ""
 
-#: src/DashboardCards.php:172
+#: src/DashboardCards.php:173
 #, php-format
 msgid "Change from %1$s to %2$s, in %% (%3$s)"
 msgstr ""
 
-#: src/DashboardCards.php:221 templates/containercosts.html.twig
+#: src/DashboardCards.php:222 templates/containercosts.html.twig
 #: templates/overview.html.twig templates/resource_tab.html.twig
 msgid "Resources not linked to an asset"
 msgstr ""
 
-#: src/DashboardCards.php:242
+#: src/DashboardCards.php:243
 #, php-format
 msgid "Sudden cost increases in the last %d days"
 msgstr ""
 
-#: src/DashboardCards.php:277
+#: src/DashboardCards.php:278
 #, php-format
 msgid "Projected end of %1$s (%2$s), range %3$s to %4$s"
 msgstr ""
 
-#: src/DashboardCards.php:312 templates/forecast.html.twig
+#: src/DashboardCards.php:313 templates/forecast.html.twig
 msgid "Forecast"
 msgstr ""
 
-#: src/DashboardCards.php:347
+#: src/DashboardCards.php:348
 #, php-format
 msgid "%1$s: %2$s per %3$s, %4$s (%5$s / %6$s)"
 msgstr ""
 
-#: src/DashboardCards.php:360
+#: src/DashboardCards.php:361
 #, php-format
 msgid "%1$s (%2$d not computable)"
 msgstr ""
 
-#: src/DashboardCards.php:395
+#: src/DashboardCards.php:396
 msgid "Threshold reached or projection above budget"
 msgstr ""
 
-#: src/DashboardCards.php:433
+#: src/DashboardCards.php:434
 #, php-format
 msgid "Identified per month (%s)"
 msgstr ""
 
-#: src/DashboardCards.php:438
+#: src/DashboardCards.php:439
 #, php-format
 msgid "Achieved per month (%s)"
 msgstr ""
 
-#: src/DashboardCards.php:483
+#: src/DashboardCards.php:485
 msgid "Cost sources whose last reading failed"
 msgstr ""
 
-#: src/DashboardCards.php:522 templates/forecast.html.twig
+#: src/DashboardCards.php:524 templates/forecast.html.twig
 msgid "Not specified"
 msgstr ""
 
@@ -3084,6 +3106,100 @@ msgstr ""
 msgid "Volumes and load balancers without a pod"
 msgstr ""
 
+#: src/Outscale/OutscaleException.php:86
+msgid "OUTSCALE cannot be reached (network, proxy or firewall)."
+msgstr ""
+
+#: src/Outscale/OutscaleException.php:88
+msgid ""
+"OUTSCALE does not recognise the access key: check the two keys and the "
+"region."
+msgstr ""
+
+#: src/Outscale/OutscaleException.php:92
+msgid ""
+"This key may not read the consumption: allow the api:ReadConsumptionAccount "
+"action."
+msgstr ""
+
+#: src/Outscale/OutscaleException.php:96
+msgid ""
+"OUTSCALE locked the access after too many failed attempts: wait before "
+"trying again."
+msgstr ""
+
+#: src/Outscale/OutscaleException.php:100
+msgid ""
+"The API access rules of the OUTSCALE account refuse this server: allow its "
+"IP address."
+msgstr ""
+
+#: src/Outscale/OutscaleException.php:104
+msgid ""
+"OUTSCALE has not computed the consumption of these days yet: read again "
+"tomorrow."
+msgstr ""
+
+#: src/Outscale/OutscaleException.php:107
+msgid "OUTSCALE refused the request."
+msgstr ""
+
+#: src/Outscale/OutscaleException.php:108
+msgid "OUTSCALE limits the number of calls: try again in a few minutes."
+msgstr ""
+
+#: src/Outscale/OutscaleException.php:109
+msgid "OUTSCALE is unavailable: try again later."
+msgstr ""
+
+#: src/Outscale/OutscaleException.php:111
+msgid "OUTSCALE gives prices without their currency, so no cost is imported."
+msgstr ""
+
+#: src/Outscale/OutscaleException.php:115
+msgid ""
+"OUTSCALE gives the consumption of this account without any price, so no cost "
+"is imported."
+msgstr ""
+
+#: src/Outscale/OutscaleException.php:118
+msgid "The keys of this account are missing."
+msgstr ""
+
+#: src/Outscale/OutscaleException.php:120
+msgid "OUTSCALE sent an unexpected answer."
+msgstr ""
+
+#: src/OutscaleAccount.php:56
+msgid "OUTSCALE account"
+msgid_plural "OUTSCALE accounts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/OutscaleAccount.php:101
+msgid "Choose a region of the list."
+msgstr ""
+
+#: src/OutscaleAccount.php:124
+msgid "Not saved: the region changed. Enter its two keys again."
+msgstr ""
+
+#: src/OutscaleAccount.php:127
+msgid "Enter the access key ID and the secret key together."
+msgstr ""
+
+#: src/OutscaleAccount.php:201
+#, php-format
+msgid ""
+"OUTSCALE read up to %1$s: %2$d new lines, %3$d already known, %4$d amounts "
+"corrected."
+msgstr ""
+
+#: src/OutscaleAccount.php:209
+#, php-format
+msgid "Lines left out because OUTSCALE gives no price for them: %d."
+msgstr ""
+
 #: src/Ovh/OvhException.php:50
 msgid "OVHcloud cannot be reached (network, proxy or firewall)."
 msgstr ""
@@ -4020,6 +4136,11 @@ msgid ""
 "nowhere else."
 msgstr ""
 
+#: src/Source/OutscaleSource.php:42
+msgid ""
+"Monthly consumption per resource, read on request from the OUTSCALE API."
+msgstr ""
+
 #: src/Source/OvhCloudSource.php:36
 msgid "OVHcloud"
 msgstr ""
@@ -4717,6 +4838,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/VirtualTag.php:103 templates/_file_sources.html.twig
+#: templates/_outscale_accounts.html.twig
 #: templates/ticket_recommendation.html.twig
 msgid "Region"
 msgstr ""
@@ -4833,6 +4955,56 @@ msgstr ""
 
 #: src/VirtualTag.php:258
 msgid "Give the default value."
+msgstr ""
+
+#: templates/_account_read.html.twig templates/_ai_read.html.twig
+#: templates/_aws_read.html.twig templates/_azure_read.html.twig
+#: templates/_files_read.html.twig templates/_gcp_read.html.twig
+#: templates/_opencost_read.html.twig templates/_ovh_read.html.twig
+#: templates/_sangfor_read.html.twig templates/_virt_read.html.twig
+msgid "Add one in the settings (Cost sources tab)"
+msgstr ""
+
+#: templates/_account_read.html.twig templates/_ai_read.html.twig
+#: templates/_aws_read.html.twig templates/_azure_read.html.twig
+#: templates/_files_read.html.twig templates/_gcp_read.html.twig
+#: templates/_opencost_read.html.twig templates/_ovh_read.html.twig
+#: templates/_sangfor_read.html.twig templates/_virt_read.html.twig
+msgid "An administrator adds them in the settings of the plugin."
+msgstr ""
+
+#: templates/_account_read.html.twig templates/_ai_accounts.html.twig
+#: templates/_ai_read.html.twig templates/_aws_accounts.html.twig
+#: templates/_aws_read.html.twig templates/_azure_read.html.twig
+#: templates/_azure_subscriptions.html.twig templates/_file_sources.html.twig
+#: templates/_gcp_accounts.html.twig templates/_gcp_read.html.twig
+#: templates/_opencost_clusters.html.twig templates/_opencost_read.html.twig
+#: templates/_outscale_accounts.html.twig templates/_ovh_accounts.html.twig
+#: templates/_ovh_read.html.twig templates/_sangfor_accounts.html.twig
+#: templates/_sangfor_read.html.twig templates/_scaleway_accounts.html.twig
+#: templates/_virt_platforms.html.twig templates/_virt_read.html.twig
+#: templates/recommendations.html.twig
+msgid "Last read"
+msgstr ""
+
+#: templates/_account_read.html.twig templates/_ai_accounts.html.twig
+#: templates/_ai_read.html.twig templates/_aws_accounts.html.twig
+#: templates/_aws_read.html.twig templates/_azure_read.html.twig
+#: templates/_azure_subscriptions.html.twig templates/_gcp_accounts.html.twig
+#: templates/_gcp_read.html.twig templates/_outscale_accounts.html.twig
+#: templates/_ovh_accounts.html.twig templates/_ovh_read.html.twig
+#: templates/_scaleway_accounts.html.twig
+msgid "Months read"
+msgstr ""
+
+#: templates/_account_read.html.twig templates/_ai_read.html.twig
+#: templates/_aws_read.html.twig templates/_azure_read.html.twig
+#: templates/_files_read.html.twig templates/_gcp_read.html.twig
+#: templates/_opencost_read.html.twig templates/_ovh_read.html.twig
+#: templates/_sangfor_read.html.twig templates/_virt_read.html.twig
+#: templates/opencost_costs.html.twig templates/sangfor_inventory.html.twig
+#: templates/virtualization_inventory.html.twig
+msgid "Read now"
 msgstr ""
 
 #: templates/_accounting_export.html.twig
@@ -4979,32 +5151,10 @@ msgstr ""
 
 #: templates/_ai_accounts.html.twig templates/_aws_accounts.html.twig
 #: templates/_azure_subscriptions.html.twig templates/_gcp_accounts.html.twig
-#: templates/_m365_tenants.html.twig templates/_ovh_accounts.html.twig
-#: templates/_sangfor_accounts.html.twig templates/_scaleway_accounts.html.twig
-#: templates/_virt_platforms.html.twig
+#: templates/_m365_tenants.html.twig templates/_outscale_accounts.html.twig
+#: templates/_ovh_accounts.html.twig templates/_sangfor_accounts.html.twig
+#: templates/_scaleway_accounts.html.twig templates/_virt_platforms.html.twig
 msgid "Incomplete"
-msgstr ""
-
-#: templates/_ai_accounts.html.twig templates/_ai_read.html.twig
-#: templates/_aws_accounts.html.twig templates/_aws_read.html.twig
-#: templates/_azure_read.html.twig templates/_azure_subscriptions.html.twig
-#: templates/_file_sources.html.twig templates/_gcp_accounts.html.twig
-#: templates/_gcp_read.html.twig templates/_opencost_clusters.html.twig
-#: templates/_opencost_read.html.twig templates/_ovh_accounts.html.twig
-#: templates/_ovh_read.html.twig templates/_sangfor_accounts.html.twig
-#: templates/_sangfor_read.html.twig templates/_scaleway_accounts.html.twig
-#: templates/_scaleway_read.html.twig templates/_virt_platforms.html.twig
-#: templates/_virt_read.html.twig templates/recommendations.html.twig
-msgid "Last read"
-msgstr ""
-
-#: templates/_ai_accounts.html.twig templates/_ai_read.html.twig
-#: templates/_aws_accounts.html.twig templates/_aws_read.html.twig
-#: templates/_azure_read.html.twig templates/_azure_subscriptions.html.twig
-#: templates/_gcp_accounts.html.twig templates/_gcp_read.html.twig
-#: templates/_ovh_accounts.html.twig templates/_ovh_read.html.twig
-#: templates/_scaleway_accounts.html.twig templates/_scaleway_read.html.twig
-msgid "Months read"
 msgstr ""
 
 #: templates/_ai_accounts.html.twig
@@ -5014,26 +5164,30 @@ msgid ""
 msgstr ""
 
 #: templates/_ai_accounts.html.twig templates/_gcp_accounts.html.twig
+#: templates/_outscale_accounts.html.twig
 #: templates/_scaleway_accounts.html.twig
 msgid "Nothing is read until someone clicks Read now on the import page."
 msgstr ""
 
 #: templates/_ai_accounts.html.twig templates/_aws_accounts.html.twig
 #: templates/_azure_subscriptions.html.twig templates/_gcp_accounts.html.twig
-#: templates/_m365_tenants.html.twig templates/_ovh_accounts.html.twig
-#: templates/_sangfor_accounts.html.twig templates/_scaleway_accounts.html.twig
+#: templates/_m365_tenants.html.twig templates/_outscale_accounts.html.twig
+#: templates/_ovh_accounts.html.twig templates/_sangfor_accounts.html.twig
+#: templates/_scaleway_accounts.html.twig
 msgid "Saved, encrypted"
 msgstr ""
 
 #: templates/_ai_accounts.html.twig templates/_aws_accounts.html.twig
 #: templates/_entra_principal.html.twig templates/_file_sources.html.twig
 #: templates/_gcp_accounts.html.twig templates/_opencost_clusters.html.twig
-#: templates/_ovh_accounts.html.twig templates/_sangfor_accounts.html.twig
-#: templates/_scaleway_accounts.html.twig templates/_virt_platforms.html.twig
+#: templates/_outscale_accounts.html.twig templates/_ovh_accounts.html.twig
+#: templates/_sangfor_accounts.html.twig templates/_scaleway_accounts.html.twig
+#: templates/_virt_platforms.html.twig
 msgid "Saved, unchanged if left empty"
 msgstr ""
 
-#: templates/_ai_accounts.html.twig templates/_scaleway_accounts.html.twig
+#: templates/_ai_accounts.html.twig templates/_outscale_accounts.html.twig
+#: templates/_scaleway_accounts.html.twig
 msgid ""
 "Shown in the import journal, for example the organization or the department."
 msgstr ""
@@ -5046,12 +5200,13 @@ msgstr ""
 
 #: templates/_ai_accounts.html.twig templates/_aws_accounts.html.twig
 #: templates/_azure_subscriptions.html.twig templates/_gcp_accounts.html.twig
-#: templates/_ovh_accounts.html.twig templates/_scaleway_accounts.html.twig
+#: templates/_outscale_accounts.html.twig templates/_ovh_accounts.html.twig
+#: templates/_scaleway_accounts.html.twig
 msgid "The cost lines read belong to this entity."
 msgstr ""
 
-#: templates/_ai_accounts.html.twig templates/_ovh_accounts.html.twig
-#: templates/_scaleway_accounts.html.twig
+#: templates/_ai_accounts.html.twig templates/_outscale_accounts.html.twig
+#: templates/_ovh_accounts.html.twig templates/_scaleway_accounts.html.twig
 msgid ""
 "The current month and the previous ones. Lines already read are never "
 "duplicated."
@@ -5061,24 +5216,9 @@ msgstr ""
 msgid "What the providers do not give"
 msgstr ""
 
-#: templates/_ai_accounts.html.twig templates/_scaleway_accounts.html.twig
+#: templates/_ai_accounts.html.twig templates/_outscale_accounts.html.twig
+#: templates/_scaleway_accounts.html.twig
 msgid "Which key?"
-msgstr ""
-
-#: templates/_ai_read.html.twig templates/_aws_read.html.twig
-#: templates/_azure_read.html.twig templates/_files_read.html.twig
-#: templates/_gcp_read.html.twig templates/_opencost_read.html.twig
-#: templates/_ovh_read.html.twig templates/_sangfor_read.html.twig
-#: templates/_scaleway_read.html.twig templates/_virt_read.html.twig
-msgid "Add one in the settings (Cost sources tab)"
-msgstr ""
-
-#: templates/_ai_read.html.twig templates/_aws_read.html.twig
-#: templates/_azure_read.html.twig templates/_files_read.html.twig
-#: templates/_gcp_read.html.twig templates/_opencost_read.html.twig
-#: templates/_ovh_read.html.twig templates/_sangfor_read.html.twig
-#: templates/_scaleway_read.html.twig templates/_virt_read.html.twig
-msgid "An administrator adds them in the settings of the plugin."
 msgstr ""
 
 #: templates/_ai_read.html.twig
@@ -5091,16 +5231,6 @@ msgstr ""
 
 #: templates/_ai_read.html.twig
 msgid "Read from a generative AI provider"
-msgstr ""
-
-#: templates/_ai_read.html.twig templates/_aws_read.html.twig
-#: templates/_azure_read.html.twig templates/_files_read.html.twig
-#: templates/_gcp_read.html.twig templates/_opencost_read.html.twig
-#: templates/_ovh_read.html.twig templates/_sangfor_read.html.twig
-#: templates/_scaleway_read.html.twig templates/_virt_read.html.twig
-#: templates/opencost_costs.html.twig templates/sangfor_inventory.html.twig
-#: templates/virtualization_inventory.html.twig
-msgid "Read now"
 msgstr ""
 
 #: templates/_ai_read.html.twig
@@ -5142,6 +5272,7 @@ msgid ""
 msgstr ""
 
 #: templates/_aws_accounts.html.twig templates/_file_sources.html.twig
+#: templates/_outscale_accounts.html.twig
 msgid "Access key ID"
 msgstr ""
 
@@ -5169,7 +5300,8 @@ msgid ""
 "never shown again."
 msgstr ""
 
-#: templates/_aws_accounts.html.twig templates/_ovh_accounts.html.twig
+#: templates/_aws_accounts.html.twig templates/_outscale_accounts.html.twig
+#: templates/_ovh_accounts.html.twig
 msgid "Keys"
 msgstr ""
 
@@ -5222,6 +5354,7 @@ msgstr ""
 
 #: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
 #: templates/_gcp_accounts.html.twig templates/_m365_tenants.html.twig
+#: templates/_outscale_accounts.html.twig
 #: templates/_scaleway_accounts.html.twig templates/_virt_platforms.html.twig
 msgid "Test the connection"
 msgstr ""
@@ -6598,6 +6731,88 @@ msgid ""
 "read keeps the days already read, and the next one continues from there."
 msgstr ""
 
+#: templates/_outscale_accounts.html.twig
+msgid ""
+"A binding amount: OUTSCALE gives its consumption for information, only the "
+"invoice is binding. A line without a price is counted and left out, never "
+"estimated."
+msgstr ""
+
+#: templates/_outscale_accounts.html.twig
+msgid ""
+"A detail per day: the plugin asks for one total per month and resource. "
+"These costs are therefore left out of the anomaly detection."
+msgstr ""
+
+#: templates/_outscale_accounts.html.twig
+msgid "Add an OUTSCALE account"
+msgstr ""
+
+#: templates/_outscale_accounts.html.twig
+msgid "Also read the linked accounts"
+msgstr ""
+
+#: templates/_outscale_accounts.html.twig
+msgid ""
+"Create an EIM user whose policy only allows the api:ReadConsumptionAccount "
+"action, then an access key for this user. The plugin only reads the "
+"consumption: it changes nothing at OUTSCALE. The keys are encrypted by GLPI "
+"and never shown again."
+msgstr ""
+
+#: templates/_outscale_accounts.html.twig
+msgid "Delete this OUTSCALE account? The costs already read are kept."
+msgstr ""
+
+#: templates/_outscale_accounts.html.twig
+msgid "OUTSCALE accounts"
+msgstr ""
+
+#: templates/_outscale_accounts.html.twig
+msgid ""
+"Only for the key of a paying account: OUTSCALE returns nothing to a linked "
+"account that asks for this."
+msgstr ""
+
+#: templates/_outscale_accounts.html.twig
+#: templates/_scaleway_accounts.html.twig
+msgid "Secret key"
+msgstr ""
+
+#: templates/_outscale_accounts.html.twig
+msgid ""
+"The region of your OUTSCALE account; one account here per region. Changing "
+"it requires entering the two keys again."
+msgstr ""
+
+#: templates/_outscale_accounts.html.twig
+msgid "What OUTSCALE does not give"
+msgstr ""
+
+#: templates/_outscale_accounts.html.twig
+msgid "With the linked accounts"
+msgstr ""
+
+#: templates/_outscale_read.html.twig
+msgid "Manage the OUTSCALE accounts"
+msgstr ""
+
+#: templates/_outscale_read.html.twig
+msgid "No OUTSCALE account yet."
+msgstr ""
+
+#: templates/_outscale_read.html.twig
+msgid "Read from OUTSCALE"
+msgstr ""
+
+#: templates/_outscale_read.html.twig
+msgid ""
+"Reads the monthly consumption per resource, up to yesterday. OUTSCALE gives "
+"one total per month, without a detail per day. The current month is "
+"corrected at each read; a closed month never changes. A failed read writes "
+"nothing."
+msgstr ""
+
 #: templates/_ovh_accounts.html.twig
 msgid "API region"
 msgstr ""
@@ -7012,10 +7227,6 @@ msgstr ""
 
 #: templates/_scaleway_accounts.html.twig
 msgid "Scaleway accounts"
-msgstr ""
-
-#: templates/_scaleway_accounts.html.twig
-msgid "Secret key"
 msgstr ""
 
 #: templates/_scaleway_accounts.html.twig

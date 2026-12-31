@@ -22,6 +22,7 @@ they pay for.
   per finished month, read-only service principal), Google Cloud (billing export read in
   BigQuery, volume estimated then limited), OVHcloud (invoices and Public Cloud usage),
   Scaleway (monthly consumption per project and product category),
+  OUTSCALE (monthly consumption per resource),
   generative AI (OpenAI and Anthropic costs per project, model and API key) and Sangfor SCP (virtual
   machines costed from a price grid you set).
 - **On-premises virtualization**: cost per machine and per day on Proxmox VE and VMware vSphere (read-only API)

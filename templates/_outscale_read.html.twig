@@ -1,0 +1,27 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Lecture des comptes OUTSCALE sur clic (issue #28), page d'import. #}
+{% include '@finops/_account_read.html.twig' with {
+   accounts: outscale_accounts,
+   action: outscale_url,
+   config_url: outscale_config,
+   icon: 'ti ti-cloud-lock',
+   detail: 'region',
+   title: __('Read from OUTSCALE', 'finops'),
+   intro: __('Reads the monthly consumption per resource, up to yesterday. OUTSCALE gives one total per month, without a detail per day. The current month is corrected at each read; a closed month never changes. A failed read writes nothing.', 'finops'),
+   none: __('No OUTSCALE account yet.', 'finops'),
+   manage: __('Manage the OUTSCALE accounts', 'finops'),
+} only %}

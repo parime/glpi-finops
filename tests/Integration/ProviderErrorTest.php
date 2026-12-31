@@ -23,6 +23,7 @@ use GlpiPlugin\Finops\Ai\AiException;
 use GlpiPlugin\Finops\Aws\AwsException;
 use GlpiPlugin\Finops\Compat\Http;
 use GlpiPlugin\Finops\Gcp\GcpException;
+use GlpiPlugin\Finops\Outscale\OutscaleException;
 use GlpiPlugin\Finops\Ovh\OvhException;
 use GlpiPlugin\Finops\Sangfor\ScpException;
 use GlpiPlugin\Finops\Scaleway\ScalewayException;
@@ -34,6 +35,9 @@ use PHPUnit\Framework\TestCase;
  * jamais le détail technique (identifiants, texte renvoyé par le fournisseur) ; un échec réseau
  * remonte en exception, jamais en faux code HTTP. Données fictives. Aucun texte traduit comparé à un
  * texte écrit dans le test.
+ *
+ * @phpstan-type CloudException OvhException|AwsException|ScalewayException|OutscaleException|GcpException
+ * @phpstan-type OtherException ScpException|AiException
  */
 final class ProviderErrorTest extends TestCase
 {
@@ -48,12 +52,13 @@ final class ProviderErrorTest extends TestCase
             'AWS'         => [AwsException::class],
             'IA'          => [AiException::class],
             'Scaleway'    => [ScalewayException::class],
+            'OUTSCALE'    => [OutscaleException::class],
             'Google'      => [GcpException::class],
         ];
     }
 
     /**
-     * @param class-string<ScpException|OvhException|AwsException|AiException|ScalewayException|GcpException> $class
+     * @param class-string<CloudException|OtherException> $class
      * @return list<string>
      */
     private static function reasons(string $class): array
@@ -69,7 +74,7 @@ final class ProviderErrorTest extends TestCase
     }
 
     /**
-     * @param class-string<ScpException|OvhException|AwsException|AiException|ScalewayException|GcpException> $class
+     * @param class-string<CloudException|OtherException> $class
      */
     #[DataProvider('exceptions')]
     public function testEachReasonHasItsOwnLabelWithoutTheDetail(string $class): void

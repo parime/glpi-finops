@@ -92,6 +92,7 @@ final class Backup
         M365Tables::LICENSES,
         NativeCostTables::DECISIONS,
         NativeCostTables::FROZEN,
+        OutscaleTables::ACCOUNTS,
         OvhTables::ACCOUNTS,
         ProviderSupplierTables::LINKS,
         PurchaseTables::ORDERS,
