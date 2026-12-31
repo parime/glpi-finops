@@ -37,7 +37,10 @@ use GlpiPlugin\Finops\Azure\GuzzleAzureTransport;
 use GlpiPlugin\Finops\Compat\Base\RecordBase;
 use GlpiPlugin\Finops\Install\AwsTables;
 use GlpiPlugin\Finops\Install\AzureTables;
+use GlpiPlugin\Finops\Gcp\BillingLines;
+use GlpiPlugin\Finops\Gcp\GcpException;
 use GlpiPlugin\Finops\Install\CostTables;
+use GlpiPlugin\Finops\Install\GcpTables;
 use GlpiPlugin\Finops\Install\RecommendationTables;
 use Session;
 use Ticket;
@@ -45,8 +48,9 @@ use User;
 
 /**
  * Recommandations d'économies des fournisseurs (issue #132), lues en lecture seule d'AWS Cost
- * Optimization Hub et d'Azure Advisor avec les identifiants des comptes AWS (#3) et des abonnements
- * Azure (#4) où la case « lire les recommandations » est cochée.
+ * Optimization Hub, d'Azure Advisor et de Google Cloud Recommender (#263) avec les identifiants des comptes
+ * AWS (#3), des abonnements Azure (#4) et des connexions Google Cloud (#5) où la case « lire les
+ * recommandations » est cochée.
  *
  * Chaque recommandation est rattachée à la ressource FinOps de même fournisseur et de même
  * identifiant dans l'entité du compte (et donc à l'actif GLPI qui lui est lié), et suivie dans
@@ -64,18 +68,33 @@ class ProviderRecommendation extends RecordBase
 
     public const SOURCE_AWS = 'aws_coh';
     public const SOURCE_AZURE = 'azure_advisor';
-    public const SOURCES = [self::SOURCE_AWS => AwsTables::ACCOUNTS, self::SOURCE_AZURE => AzureTables::SUBSCRIPTIONS];
+    public const SOURCE_GCP = 'gcp_recommender';
+    public const SOURCES = [
+        self::SOURCE_AWS   => AwsTables::ACCOUNTS,
+        self::SOURCE_AZURE => AzureTables::SUBSCRIPTIONS,
+        self::SOURCE_GCP   => GcpTables::ACCOUNTS,
+    ];
+
+    /** Service de chaque fournisseur (nom propre) et son icône. */
+    private const SERVICES = [
+        self::SOURCE_AWS   => ['AWS Cost Optimization Hub', 'ti ti-brand-aws'],
+        self::SOURCE_AZURE => ['Azure Advisor', 'ti ti-brand-azure'],
+        self::SOURCE_GCP   => ['Google Cloud Recommender', 'ti ti-brand-google'],
+    ];
 
     /** Icône de chaque fournisseur (valeur enregistrée). */
     private const PROVIDER_ICONS = [
-        'aws'                 => 'ti ti-brand-aws',
-        'azure'               => 'ti ti-brand-azure',
-        M365Savings::PROVIDER => 'ti ti-license',
+        'aws'                  => 'ti ti-brand-aws',
+        'azure'                => 'ti ti-brand-azure',
+        BillingLines::PROVIDER => 'ti ti-brand-google',
+        M365Savings::PROVIDER  => 'ti ti-license',
     ];
 
     /** Appels par lecture : pages de Cost Optimization Hub ; jeton puis pages d'Azure Advisor. */
     public const AWS_MAX_CALLS = 10;
     public const AZURE_MAX_CALLS = 21;
+    /** Google : deux recommandeurs par zone, et des pages, sous le quota gratuit de 100 appels par jour. */
+    public const GCP_MAX_CALLS = 45;
 
     public const MAX_REASON = 2000;
     public const MAX_ROWS = 500;
@@ -157,7 +176,7 @@ class ProviderRecommendation extends RecordBase
     }
 
     /**
-     * Sources lues : comptes AWS et abonnements Azure des entités de la session, avec la case
+     * Sources lues : comptes AWS, abonnements Azure et connexions Google Cloud des entités de la session, avec la case
      * « lire les recommandations » et l'état de leur dernière lecture (aucun secret).
      *
      * @return list<array<string, mixed>>
@@ -184,8 +203,8 @@ class ProviderRecommendation extends RecordBase
                     'id'        => (int) $row['id'],
                     'name'      => (string) $row['name'],
                     'entity'    => \Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
-                    'provider'  => $source === self::SOURCE_AWS ? 'AWS Cost Optimization Hub' : 'Azure Advisor',
-                    'icon'      => $source === self::SOURCE_AWS ? 'ti ti-brand-aws' : 'ti ti-brand-azure',
+                    'provider'  => self::SERVICES[$source][0],
+                    'icon'      => self::SERVICES[$source][1],
                     'last_read' => (string) ($row['reco_last_read'] ?? ''),
                     'status'    => (string) $row['reco_status'],
                     'count'     => (int) $row['reco_count'],
@@ -200,9 +219,86 @@ class ProviderRecommendation extends RecordBase
     /** Message traduit du dernier échec enregistré d'une source. */
     public static function failureLabel(string $source, string $reason): string
     {
-        return $source === self::SOURCE_AWS
-            ? (new AwsException($reason))->label()
-            : (new AzureException($reason))->label();
+        return match ($source) {
+            self::SOURCE_AWS => (new AwsException($reason))->label(),
+            self::SOURCE_GCP => GcpException::fromSaved($reason)->label(),
+            default          => (new AzureException($reason))->label(),
+        };
+    }
+
+    /** Compte vide de la source demandée, à charger ; null si la source est inconnue. */
+    public static function sourceItem(string $source): AwsAccount|AzureSubscription|GcpAccount|null
+    {
+        return match ($source) {
+            self::SOURCE_AWS   => new AwsAccount(),
+            self::SOURCE_AZURE => new AzureSubscription(),
+            self::SOURCE_GCP   => new GcpAccount(),
+            default            => null,
+        };
+    }
+
+    /**
+     * Lit les recommandations d'un compte, selon son fournisseur.
+     *
+     * @return array{ok: bool, message: string, created: int, updated: int, closed: int, rejected: int, calls: int}
+     */
+    public static function read(AwsAccount|AzureSubscription|GcpAccount $item): array
+    {
+        return match (true) {
+            $item instanceof AwsAccount => self::readAws($item),
+            $item instanceof GcpAccount => self::readGcp($item),
+            default                     => self::readAzure($item),
+        };
+    }
+
+    /**
+     * Lit les recommandations d'une connexion Google Cloud (Recommender, issue #263).
+     *
+     * @return array{ok: bool, message: string, created: int, updated: int, closed: int, rejected: int, calls: int}
+     */
+    public static function readGcp(GcpAccount $account, ?AzureTransport $transport = null): array
+    {
+        $calls = 0;
+        try {
+            $parsed = $account->recommendations(self::GCP_MAX_CALLS, $calls, $transport);
+        } catch (GcpException $e) {
+            return self::failed(self::SOURCE_GCP, $account, $e->saved(), $e->label(), $calls);
+        }
+
+        return self::succeeded(
+            self::SOURCE_GCP,
+            $account,
+            $parsed,
+            $calls,
+            self::notRead((int) $account->getID(), $parsed['places'])
+        );
+    }
+
+    /**
+     * Recommandations de Google déjà connues dans un projet ou une zone qui n'est plus interrogé : personne
+     * ne sait si elles tiennent encore, elles ne doivent pas passer pour réalisées.
+     *
+     * @param list<array{project: string, zone: string}> $places
+     * @return list<string> Identifiants du fournisseur.
+     */
+    private static function notRead(int $sourceId, array $places): array
+    {
+        global $DB;
+
+        $read = array_map(static fn (array $place): string => $place['project'] . '/' . $place['zone'], $places);
+        $left = [];
+        $iterator = $DB->request([
+            'SELECT' => ['external_id', 'account', 'region'],
+            'FROM'   => RecommendationTables::RECOMMENDATIONS,
+            'WHERE'  => ['source' => self::SOURCE_GCP, 'source_id' => $sourceId, 'is_active' => 1],
+        ]);
+        foreach ($iterator as $row) {
+            if (!in_array($row['account'] . '/' . $row['region'], $read, true)) {
+                $left[] = (string) $row['external_id'];
+            }
+        }
+
+        return $left;
     }
 
     /**
@@ -270,12 +366,19 @@ class ProviderRecommendation extends RecordBase
     }
 
     /**
-     * @param array{rows: list<array<string, mixed>>, rejected: int} $parsed
+     * @param array{rows: list<array<string, mixed>>, rejected: int, ...} $parsed
+     * @param list<string> $unverified Voir sync().
      * @return array{ok: bool, message: string, created: int, updated: int, closed: int, rejected: int, calls: int}
      */
-    private static function succeeded(string $source, CommonDBTM $item, array $parsed, int $calls): array
-    {
-        $result = self::sync($source, (int) $item->getID(), (int) $item->fields['entities_id'], $parsed['rows']);
+    private static function succeeded(
+        string $source,
+        CommonDBTM $item,
+        array $parsed,
+        int $calls,
+        array $unverified = []
+    ): array {
+        $entity = (int) $item->fields['entities_id'];
+        $result = self::sync($source, (int) $item->getID(), $entity, $parsed['rows'], $unverified);
         self::writeReadStatus($source, (int) $item->getID(), [
             'reco_last_read' => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
             'reco_status'    => self::READ_OK,
@@ -548,10 +651,14 @@ class ProviderRecommendation extends RecordBase
      */
     private static function actionLabel(string $provider, string $action): string
     {
-        if ($provider !== 'aws') {
+        if (!in_array($provider, ['aws', BillingLines::PROVIDER], true)) {
             return '';
         }
         $labels = [
+            // Google Cloud (recommenderSubtype).
+            'STOP_VM'                   => __('Stop', 'finops'),
+            'CHANGE_MACHINE_TYPE'       => __('Resize', 'finops'),
+            // AWS (actionType).
             'Rightsize'                 => __('Resize', 'finops'),
             'Stop'                      => __('Stop', 'finops'),
             'Upgrade'                   => __('Upgrade to a newer generation', 'finops'),
@@ -565,7 +672,7 @@ class ProviderRecommendation extends RecordBase
         return $labels[$action] ?? $action;
     }
 
-    /** Statut recommendationStatus d'Azure Advisor (New, Postponed, Dismissed, Completed), traduit. */
+    /** Statut d'Azure Advisor (recommendationStatus) ou de Google Cloud (stateInfo.state), traduit. */
     private static function providerStatusLabel(string $status): string
     {
         $labels = [
@@ -573,16 +680,24 @@ class ProviderRecommendation extends RecordBase
             'Postponed' => __('Postponed', 'finops'),
             'Dismissed' => __('Dismissed', 'finops'),
             'Completed' => __('Completed', 'finops'),
+            'ACTIVE'    => __('New', 'finops'),
+            'CLAIMED'   => __('In progress', 'finops'),
+            'SUCCEEDED' => __('Completed', 'finops'),
+            'FAILED'    => __('Failed', 'finops'),
+            'DISMISSED' => __('Dismissed', 'finops'),
         ];
 
         return $labels[$status] ?? $status;
     }
 
-    /** Libellé de l'effort (AWS) ou de l'impact (Azure), traduit ; valeur inconnue telle quelle. */
+    /** Effort (AWS), impact (Azure) ou priorité (Google Cloud, P1 à P4), traduit ; valeur inconnue telle quelle. */
     private static function levelLabel(string $provider, string $level): string
     {
-        if ($level === '') {
+        if ($level === '' || $level === 'PRIORITY_UNSPECIFIED') {
             return '';
+        }
+        if ($provider === BillingLines::PROVIDER) {
+            return sprintf(__('Priority: %s', 'finops'), $level);
         }
         $labels = [
             'VeryLow'  => __('Very low', 'finops'),
@@ -611,7 +726,8 @@ class ProviderRecommendation extends RecordBase
         $rows = [];
         $counts = array_fill_keys(RecommendationMath::STATES, 0);
         $iterator = $DB->request([
-            'SELECT' => ['status', 'is_active', 'provider_status', 'monthly_savings', 'currency'],
+            'SELECT' => ['status', 'is_active', 'provider_status', 'monthly_savings', 'currency', 'source',
+                'source_id', 'resource'],
             'FROM'   => $table,
             'WHERE'  => (new DbUtils())->getEntitiesRestrictCriteria($table, '', '', false),
         ]);
@@ -626,6 +742,10 @@ class ProviderRecommendation extends RecordBase
                 'state'           => $state,
                 'monthly_savings' => $row['monthly_savings'] === null ? '' : (string) $row['monthly_savings'],
                 'currency'        => (string) $row['currency'],
+                // Google propose à la fois d'arrêter et de réduire une même machine : une seule économie.
+                'exclusive'       => (string) $row['source'] === self::SOURCE_GCP
+                    ? $row['source_id'] . '|' . $row['resource']
+                    : '',
             ];
         }
 
@@ -726,15 +846,15 @@ class ProviderRecommendation extends RecordBase
     {
         return $name === self::CRON_NAME
             ? ['description' => __(
-                'Reads the savings recommendations of the AWS accounts and Azure subscriptions marked for it',
+                'Reads the savings recommendations of the cloud accounts marked for it',
                 'finops'
             )]
             : [];
     }
 
     /**
-     * Tâche planifiée, désactivée à l'installation : lit les recommandations des comptes AWS et
-     * abonnements Azure dont la case « lire les recommandations » est cochée.
+     * Tâche planifiée, désactivée à l'installation : lit les recommandations des comptes dont la case
+     * « lire les recommandations » est cochée.
      */
     public static function cronProviderrecommendations(CronTask $task): int
     {
@@ -742,18 +862,17 @@ class ProviderRecommendation extends RecordBase
 
         $read = 0;
         $volume = 0;
-        $classes = [self::SOURCE_AWS => AwsAccount::class, self::SOURCE_AZURE => AzureSubscription::class];
         foreach (self::SOURCES as $source => $table) {
             if (!$DB->fieldExists($table, 'read_recommendations')) {
                 continue;
             }
             $iterator = $DB->request(['FROM' => $table, 'WHERE' => ['read_recommendations' => 1], 'ORDER' => 'id']);
             foreach ($iterator as $row) {
-                $item = new $classes[$source]();
-                if (!$item->getFromDB((int) $row['id'])) {
+                $item = self::sourceItem($source);
+                if ($item === null || !$item->getFromDB((int) $row['id'])) {
                     continue;
                 }
-                $result = $item instanceof AwsAccount ? self::readAws($item) : self::readAzure($item);
+                $result = self::read($item);
                 $read++;
                 $volume += $result['created'] + $result['updated'];
                 $task->log(sprintf(

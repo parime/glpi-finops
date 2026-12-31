@@ -28,7 +28,7 @@
 <div class="container-fluid mt-2">
    {% include '@finops/_page_help.html.twig' with {
       page: 'recommendation',
-      purpose: __('The savings recommendations computed by the cloud providers themselves (Azure Advisor, AWS Cost Optimization Hub): resizing, idle resources, reservations and savings plans, with the estimated monthly saving that takes your discounts into account. Each one is linked to the FinOps resource and to the GLPI asset when they are known.', 'finops'),
+      purpose: __('The savings recommendations computed by the cloud providers themselves (Azure Advisor, AWS Cost Optimization Hub, Google Cloud Recommender): resizing, idle resources, reservations and savings plans, with the estimated monthly saving that takes your discounts into account. Each one is linked to the FinOps resource and to the GLPI asset when they are known.', 'finops'),
       expected: __('Review each recommendation: accept it, or dismiss it with a reason, and create the proposed ticket to follow the change. Nothing is applied at the provider: the change is made by your team, then the recommendation disappears from the provider and is counted as achieved.', 'finops'),
    } %}
 
@@ -101,7 +101,7 @@
          {% if sources is empty %}
             <div class="alert alert-info mb-0">
                <h4 class="alert-title"><i class="ti ti-info-circle me-1"></i>{{ __('No account reads the recommendations yet', 'finops') }}</h4>
-               {{ __('In the plugin configuration, tab "Cost sources", edit an AWS account or an Azure subscription and tick "Also read the savings recommendations". The same keys as for the costs are used.', 'finops') }}
+               {{ __('In the plugin configuration, tab "Cost sources", edit an AWS account, an Azure subscription or a Google Cloud connection and tick "Also read the savings recommendations". The same keys as for the costs are used.', 'finops') }}
                {% if config_url %}<a href="{{ config_url }}" class="ms-1"><i class="ti ti-settings me-1"></i>{{ __('Open the cost sources', 'finops') }}</a>{% endif %}
             </div>
          {% else %}
@@ -177,6 +177,7 @@
             <option value="">{{ __('All') }}</option>
             <option value="aws"{{ provider == 'aws' ? ' selected' : '' }}>AWS</option>
             <option value="azure"{{ provider == 'azure' ? ' selected' : '' }}>Azure</option>
+            <option value="gcp"{{ provider == 'gcp' ? ' selected' : '' }}>Google Cloud</option>
             <option value="microsoft365"{{ provider == 'microsoft365' ? ' selected' : '' }}>Microsoft 365</option>
          </select>
          <noscript><button type="submit" class="btn btn-sm btn-outline-primary">{{ __('Filter', 'finops') }}</button></noscript>

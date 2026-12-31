@@ -16,9 +16,8 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
-use GlpiPlugin\Finops\AwsAccount;
-use GlpiPlugin\Finops\AzureSubscription;
 use GlpiPlugin\Finops\ConfigPage;
+use GlpiPlugin\Finops\Gcp\BillingLines;
 use GlpiPlugin\Finops\M365Savings;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\ProviderRecommendation;
@@ -42,8 +41,10 @@ $back = $pageUrl . '?' . http_build_query(['view' => $view]);
 
 if (isset($_POST['read'])) {
     Session::checkRight(Menu::RIGHTNAME, CREATE);
-    $source = (string) ($_POST['source'] ?? '');
-    $item = $source === ProviderRecommendation::SOURCE_AWS ? new AwsAccount() : new AzureSubscription();
+    $item = ProviderRecommendation::sourceItem((string) ($_POST['source'] ?? ''));
+    if ($item === null) {
+        Html::redirect($back);
+    }
     $item->check($id, READ);
     if (empty($item->fields['read_recommendations'])) {
         Session::addMessageAfterRedirect(
@@ -53,9 +54,7 @@ if (isset($_POST['read'])) {
         );
         Html::redirect($back);
     }
-    $result = $item instanceof AwsAccount
-        ? ProviderRecommendation::readAws($item)
-        : ProviderRecommendation::readAzure($item);
+    $result = ProviderRecommendation::read($item);
     Session::addMessageAfterRedirect(
         htmlescape($result['ok']
             ? ProviderRecommendation::readSummary($result)
@@ -98,7 +97,7 @@ if (isset($_POST['read'])) {
 }
 
 $provider = (string) ($_GET['provider'] ?? '');
-if (!in_array($provider, ['aws', 'azure', M365Savings::PROVIDER], true)) {
+if (!in_array($provider, ['aws', 'azure', BillingLines::PROVIDER, M365Savings::PROVIDER], true)) {
     $provider = '';
 }
 $rows = ProviderRecommendation::listing($view, $provider);
