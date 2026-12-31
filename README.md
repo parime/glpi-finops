@@ -29,6 +29,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
   seule) et Hyper-V (fichier CSV produit par PowerShell), d'après vos prix par plateforme, cluster ou hôte.
 - **Kubernetes** : le coût d'un cluster par namespace et par charge de travail, lu dans OpenCost, avec la
   capacité inutilisée à part. Il répartit le coût des nœuds déjà importé, sans jamais gonfler un total.
+- **Services conteneurisés** : avec le plugin Inventaire Docker, le coût de chaque service d'après celui de son
+  hôte, et ce qu'il réserve au-delà de sa consommation mesurée, en devise.
 - **Licences Microsoft 365** achetées, attribuées et inutilisées (Microsoft Graph, lecture seule) :
   économie mensuelle estimée et ticket de revue ; aucun nom enregistré, rien d'ajouté aux totaux.
 - **Contrats et licences de GLPI** à côté des coûts importés, répartis dans le temps : désactivé par
@@ -61,6 +63,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
   du temps passé par client, valorisé, exportable et figé à la clôture.
 - **Budgets** par entité, fournisseur, compte, centre de coût ou étiquette : seuils d'alerte,
   projection de fin de période, notifications, ticket proposé en cas de dépassement.
+- **Commandes** imputées aux budgets GLPI ou FinOps, sur activation : réceptions, factures, demande d'achat
+  par ticket, montant engagé et disponible, sans compter deux fois ce qui est commandé puis facturé.
 - **Anomalies de coût** par fournisseur et par service, méthode expliquée à l'écran.
 - **Prévisions et tendances** : projection de fin de mois, prévision à trois mois avec fourchette.
 - **Étiquettes virtuelles** : vos règles complètent ou regroupent les étiquettes du fournisseur, avec aperçu,

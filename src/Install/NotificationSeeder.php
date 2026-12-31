@@ -60,29 +60,53 @@ final class NotificationSeeder
             'content_html'             => '',
         ]);
         foreach ($events as $event => $name) {
-            $notificationId = (int) (new Notification())->add([
-                'name'         => $name,
-                'entities_id'  => 0,
-                'is_recursive' => 1,
-                'itemtype'     => $itemtype,
-                'event'        => $event,
-                'is_active'    => 1,
+            self::add($itemtype, $templateId, $event, $name, $targets);
+        }
+    }
+
+    /**
+     * Ajoute un événement aux notifications déjà créées d'un objet, avec leur modèle ; rien s'il existe déjà.
+     *
+     * @param class-string $itemtype
+     * @param list<int>    $targets
+     */
+    public static function addEvent(string $itemtype, string $event, string $name, array $targets): void
+    {
+        $templates = self::ids(NotificationTemplate::getTable(), $itemtype);
+        $where = ['itemtype' => $itemtype, 'event' => $event];
+        if ($templates !== [] && countElementsInTable(Notification::getTable(), $where) === 0) {
+            self::add($itemtype, min($templates), $event, $name, $targets);
+        }
+    }
+
+    /**
+     * @param class-string $itemtype
+     * @param list<int>    $targets
+     */
+    private static function add(string $itemtype, int $templateId, string $event, string $name, array $targets): void
+    {
+        $notificationId = (int) (new Notification())->add([
+            'name'         => $name,
+            'entities_id'  => 0,
+            'is_recursive' => 1,
+            'itemtype'     => $itemtype,
+            'event'        => $event,
+            'is_active'    => 1,
+        ]);
+        if ($notificationId <= 0) {
+            return;
+        }
+        (new Notification_NotificationTemplate())->add([
+            'notifications_id'         => $notificationId,
+            'mode'                     => Notification_NotificationTemplate::MODE_MAIL,
+            'notificationtemplates_id' => $templateId,
+        ]);
+        foreach ($targets as $target) {
+            (new NotificationTarget())->add([
+                'items_id'         => $target,
+                'type'             => Notification::USER_TYPE,
+                'notifications_id' => $notificationId,
             ]);
-            if ($notificationId <= 0) {
-                continue;
-            }
-            (new Notification_NotificationTemplate())->add([
-                'notifications_id'         => $notificationId,
-                'mode'                     => Notification_NotificationTemplate::MODE_MAIL,
-                'notificationtemplates_id' => $templateId,
-            ]);
-            foreach ($targets as $target) {
-                (new NotificationTarget())->add([
-                    'items_id'         => $target,
-                    'type'             => Notification::USER_TYPE,
-                    'notifications_id' => $notificationId,
-                ]);
-            }
         }
     }
 

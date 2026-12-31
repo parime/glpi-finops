@@ -28,6 +28,8 @@ they pay for.
   and Hyper-V (CSV file made by PowerShell), from your prices per platform, cluster or host.
 - **Kubernetes**: the cost of a cluster per namespace and workload, read from OpenCost, with idle capacity
   shown apart. It splits the cost of the nodes already imported and never inflates a total.
+- **Containerized services**: with the Docker Inventory plugin, the cost of each service from the cost of its
+  host, and what it reserves above its measured usage, as an amount.
 - **Microsoft 365 licenses** bought, assigned and unused (Microsoft Graph, read only): estimated
   monthly saving and review ticket; no name stored, nothing added to the totals.
 - **Provider dependency**: share of each provider in the spending, linked GLPI suppliers and, with GRC
@@ -59,6 +61,8 @@ they pay for.
   statement per customer, valued, exportable and frozen once closed.
 - **Budgets** per entity, provider, account, cost centre or tag: alert thresholds, end-of-period
   projection, notifications, proposed ticket when a budget is overrun.
+- **Purchase orders** charged to the GLPI or FinOps budgets, once turned on: receipts, invoices, purchase
+  request by ticket, committed and available amounts, never counting twice what is ordered then invoiced.
 - **Cost anomalies** per provider and service, method explained on screen.
 - **Forecasts and trends**: month-end projection, three-month forecast with a confidence range.
 - **Virtual tags**: your own rules fill in or group the provider tags, with a preview, without changing

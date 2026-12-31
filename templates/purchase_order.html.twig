@@ -1,0 +1,394 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Onglet principal d'une commande (issue #140) : avancement, montants, budget, demande d'achat, lignes, champs. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@finops/_purchase.html.twig' as p %}
+{% import _self as ui %}
+
+{% macro hint(text) %}<div class="form-hint">{{ text }}</div>{% endmacro %}
+
+{# Champs d'une ligne de commande, dans une rangée de tableau ; le formulaire est relié par son identifiant. #}
+{% macro line(form, line, itemtypes) %}
+   <td>
+      <input type="text" form="{{ form }}" name="name" value="{{ line.name|default('') }}" required maxlength="255"
+             class="form-control form-control-sm" aria-label="{{ __('Description') }}"
+             placeholder="{{ __('For example 14-inch laptop', 'finops') }}" />
+      <div class="d-flex gap-1 mt-1">
+         <input type="text" form="{{ form }}" name="reference" value="{{ line.reference|default('') }}" maxlength="100"
+                class="form-control form-control-sm" aria-label="{{ __('Reference') }}"
+                placeholder="{{ __('Reference') }}" style="max-width: 4.5rem;" />
+         <select form="{{ form }}" name="itemtype" class="form-select form-select-sm"
+                 aria-label="{{ __('Asset type', 'finops') }}">
+            <option value="">{{ __('Not an asset', 'finops') }}</option>
+            {% for value, label in itemtypes %}
+               <option value="{{ value }}" {{ value == line.itemtype|default('') ? 'selected' }}>{{ label }}</option>
+            {% endfor %}
+         </select>
+      </div>
+   </td>
+   <td>
+      <input type="number" form="{{ form }}" name="quantity" value="{{ line.quantity|default(1) }}" required min="1"
+             step="1" class="form-control form-control-sm text-end" style="min-width: 4.5rem;"
+             aria-label="{{ __('Quantity ordered', 'finops') }}" />
+   </td>
+   <td>
+      <input type="text" inputmode="decimal" form="{{ form }}" name="unit_price" required
+             value="{{ line.unit_price is defined ? line.unit_price|number_format(line.unit_price|round(2) == line.unit_price ? 2 : 4, '.', '') : '' }}"
+             class="form-control form-control-sm text-end" style="min-width: 6rem;"
+             aria-label="{{ __('Unit price', 'finops') }}" />
+   </td>
+   <td>
+      <input type="text" inputmode="decimal" form="{{ form }}" name="tax_rate" value="{{ line.tax_rate|default(20) }}"
+             class="form-control form-control-sm text-end" style="min-width: 4rem;"
+             aria-label="{{ __('Tax rate (%)', 'finops') }}" />
+   </td>
+{% endmacro %}
+
+{% set draft = summary.state == 'draft' %}
+{% set locked = summary.state in ['closed', 'cancelled'] %}
+{% set buttons = {
+   'approve': [__('Approve the order', 'finops'), 'btn-primary', 'ti-check',
+      __('Approve this order? Its amount will be committed on the budget and its lines will no longer change.', 'finops')],
+   'send': [__('Mark as sent to the supplier', 'finops'), 'btn-primary', 'ti-send', ''],
+   'close': [__('Settle the order', 'finops'), 'btn-outline-primary', 'ti-lock',
+      __('Settle this order? What is not invoiced is given back to the budget.', 'finops')],
+   'reopen': [__('Reopen the order', 'finops'), 'btn-outline-secondary', 'ti-lock-open', ''],
+   'draft': [__('Back to draft', 'finops'), 'btn-outline-secondary', 'ti-pencil', ''],
+   'cancel': [__('Cancel the order', 'finops'), 'btn-outline-danger', 'ti-ban', __('Cancel this order?', 'finops')],
+} %}
+
+<div class="p-3" style="max-width: 1300px;">
+   <div class="mb-2">
+      <a href="{{ list_url }}" class="btn btn-sm btn-ghost-secondary">
+         <i class="ti ti-arrow-left me-1"></i>{{ __('Purchase orders', 'finops') }}
+      </a>
+   </div>
+   {% if creating %}
+      <h2 class="mb-1"><i class="ti ti-shopping-cart me-2"></i>{{ __('New order', 'finops') }}</h2>
+      <p class="text-muted">
+         {{ __('The order is saved as a draft: you then add its lines and attach the quote in its Documents tab.', 'finops') }}
+      </p>
+   {% else %}
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+         <h2 class="mb-0"><i class="ti ti-shopping-cart me-2"></i>{{ order.name }}</h2>
+         {{ p.badge(summary.status, statuses) }}
+         {% if summary.billing != 'none' %}{{ p.badge(summary.billing, billings) }}{% endif %}
+         {% if actions is not empty %}
+            <form method="post" action="{{ form_url }}" class="ms-auto d-flex flex-wrap gap-2">
+               {{ p.hidden(order.id) }}
+               {% for action in actions|filter(a => a != 'approve' or summary.lines > 0) %}
+                  {% set b = buttons[action] %}
+                  <button type="submit" name="action" value="{{ action }}" class="btn btn-sm {{ b[1] }}"
+                     {% if b[3] %}onclick="return confirm('{{ b[3]|e('js') }}');"{% endif %}>
+                     <i class="ti {{ b[2] }} me-1"></i>{{ b[0] }}
+                  </button>
+               {% endfor %}
+            </form>
+         {% endif %}
+      </div>
+
+      {% if summary.state == 'approved' or summary.state == 'sent' %}
+         {% if summary.received >= summary.ordered and summary.billing in ['match', 'over'] %}
+            <div class="alert alert-success" role="status">
+               <i class="ti ti-circle-check me-2"></i>
+               {{ __('Everything is received and invoiced: you can settle the order.', 'finops') }}
+            </div>
+         {% elseif summary.received == 0 %}
+            <div class="alert alert-info" role="note">
+               <i class="ti ti-info-circle me-2"></i>
+               {{ __('Next: record the deliveries in the Receipts tab and the invoices in the Invoices tab.', 'finops') }}
+            </div>
+         {% endif %}
+      {% endif %}
+
+      <div class="row g-3 mb-3">
+         {% for tile in [
+            [__('Ordered', 'finops'), summary.amount, 'ti-shopping-cart'],
+            [__('Received', 'finops'), summary.received_amount, 'ti-package'],
+            [__('Invoiced', 'finops'), summary.invoiced, 'ti-file-invoice'],
+            [__('Committed amount', 'finops'), summary.committed, 'ti-hourglass'],
+         ] %}
+            <div class="col-6 col-lg-3">
+               <div class="card card-sm">
+                  <div class="card-body">
+                     <div class="text-muted small"><i class="ti {{ tile[2] }} me-1"></i>{{ tile[0] }}</div>
+                     <div class="h3 mb-0">{{ p.money(tile[1], summary.currency) }}</div>
+                  </div>
+               </div>
+            </div>
+         {% endfor %}
+      </div>
+      <p class="small text-muted">
+         {{ gross ? __('Amounts including tax.', 'finops') : __('Amounts excluding tax.', 'finops') }}
+         {{ __('Committed amount: ordered and not invoiced yet. A draft counts for nothing.', 'finops') }}
+      </p>
+
+      <div class="card mb-3">
+         <div class="card-header py-2">
+            <h3 class="card-title">
+               <i class="ti ti-wallet me-2"></i>{{ __('Budget', 'finops') }}
+               {% if budget %}{{ p.link(budget) }}{% endif %}
+            </h3>
+         </div>
+         <div class="card-body py-2">
+            {% if budget is null %}
+               <p class="text-warning-emphasis mb-0">
+                  <i class="ti ti-alert-triangle me-1"></i>
+                  {{ __('No budget is chosen: this order is not counted anywhere.', 'finops') }}
+               </p>
+            {% elseif summary.is_imported %}
+               <p class="mb-0">
+                  <i class="ti ti-info-circle me-1"></i>
+                  {{ __('Not counted here: the cost of this order already arrives with the imported costs.', 'finops') }}
+               </p>
+            {% elseif budget.figures is null %}
+               <p class="text-muted mb-0">{{ __('Your profile cannot read this budget.', 'finops') }}</p>
+            {% else %}
+               {{ p.figures(budget.figures) }}
+               {% if after is not null %}
+                  <div class="alert {{ after < 0 ? 'alert-danger' : 'alert-info' }} mt-2 mb-0" role="note">
+                     <i class="ti {{ after < 0 ? 'ti-alert-octagon' : 'ti-info-circle' }} me-2"></i>
+                     {% set money = after|number_format(2, '.', ' ') ~ ' ' ~ summary.currency %}
+                     {{ after < 0
+                        ? __('Approving this order would exceed the budget. Available afterwards: %s.', 'finops')|format(money)
+                        : __('Available on the budget once this order is approved: %s.', 'finops')|format(money) }}
+                  </div>
+               {% endif %}
+            {% endif %}
+            {% if imported is not empty %}
+               <div class="alert alert-warning mt-2 mb-0" role="note">
+                  <i class="ti ti-alert-triangle me-2"></i>
+                  {{ __('The costs of this supplier are also imported (%s). If this order is part of them, tick "Already in the imported costs" while it is a draft, so that it is not counted twice.', 'finops')|format(imported|join(', ')) }}
+               </div>
+            {% endif %}
+         </div>
+      </div>
+
+      {% if request.state != 'none' or can_ask %}
+         <div class="card mb-3">
+            <div class="card-body py-2 d-flex flex-wrap align-items-center gap-2">
+               <strong><i class="ti ti-user-check me-1"></i>{{ __('Purchase request', 'finops') }}</strong>
+               {{ p.badge(request.state, request_states) }}
+               {% if request.ticket %}{{ p.link(request.ticket) }}{% endif %}
+               {% if request.state != 'none' %}
+                  <span class="text-muted small">
+                     {{ __('Amount requested:', 'finops') }} {{ p.money(request.amount, summary.currency) }}
+                  </span>
+               {% endif %}
+               {% if can_ask %}
+                  <form method="post" action="{{ form_url }}" class="ms-auto">
+                     {{ p.hidden(order.id) }}
+                     <button type="submit" name="request" value="1" class="btn btn-sm btn-outline-primary">
+                        <i class="ti ti-ticket me-1"></i>{{ __('Create the purchase request (ticket)', 'finops') }}
+                     </button>
+                  </form>
+                  <div class="w-100 small text-muted">
+                     {{ __('Optional: opens a GLPI ticket with the need and the amount. Choose the approvers there; the order can then be approved only once the ticket is granted.', 'finops') }}
+                  </div>
+               {% endif %}
+            </div>
+         </div>
+      {% endif %}
+
+      <div class="card mb-3">
+         <div class="card-header py-2">
+            <h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Order lines', 'finops') }}</h3>
+         </div>
+         <div class="table-responsive">
+            <table class="table table-sm table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th style="min-width: 15.5rem;">{{ __('Description') }}</th>
+                     <th class="text-end">{{ __('Quantity ordered', 'finops') }}</th>
+                     <th class="text-end">{{ __('Unit price', 'finops') }}</th>
+                     <th class="text-end">{{ __('Tax rate (%)', 'finops') }}</th>
+                     <th class="text-end">{{ __('Total excluding tax', 'finops') }}</th>
+                     {% if draft and can_edit %}<th><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>{% endif %}
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for line in lines %}
+                     <tr>
+                        {% if draft and can_edit %}
+                           {% set form = 'finops-line-' ~ line.id %}
+                           {{ ui.line(form, line, itemtypes) }}
+                           <td class="text-end">{{ p.money(line.totals.net, summary.currency) }}</td>
+                           <td class="text-nowrap">
+                              <form method="post" action="{{ form_url }}" id="{{ form }}" class="d-inline">
+                                 {{ p.hidden(order.id) }}
+                                 <input type="hidden" name="line" value="{{ line.id }}" />
+                                 <button type="submit" name="save_line" value="1" class="btn btn-sm btn-outline-primary">
+                                    {{ __('Save') }}
+                                 </button>
+                                 <button type="submit" name="delete_line" value="{{ line.id }}" formnovalidate
+                                         class="btn btn-sm btn-ghost-danger" title="{{ __('Remove the line', 'finops') }}">
+                                    <i class="ti ti-trash"></i>
+                                    <span class="visually-hidden">{{ __('Remove the line', 'finops') }}</span>
+                                 </button>
+                              </form>
+                           </td>
+                        {% else %}
+                           <td>
+                              {{ line.name }}
+                              <div class="small text-muted">
+                                 {{ [line.reference, itemtypes[line.itemtype] ?? '']|filter(v => v)|join(' - ') }}
+                              </div>
+                           </td>
+                           <td class="text-end">{{ line.quantity }}</td>
+                           <td class="text-end text-nowrap">
+                              {{ line.unit_price|number_format(line.unit_price|round(2) == line.unit_price ? 2 : 4, '.', ' ') }}
+                              {{ summary.currency }}
+                           </td>
+                           <td class="text-end">{{ line.tax_rate }}</td>
+                           <td class="text-end">{{ p.money(line.totals.net, summary.currency) }}</td>
+                        {% endif %}
+                     </tr>
+                  {% endfor %}
+                  {% if draft and can_edit %}
+                     <tr class="bg-body-tertiary">
+                        {{ ui.line('finops-line-new', {}, itemtypes) }}
+                        <td colspan="2" class="text-end">
+                           <form method="post" action="{{ form_url }}" id="finops-line-new">
+                              {{ p.hidden(order.id) }}
+                              <button type="submit" name="save_line" value="1" class="btn btn-sm btn-primary">
+                                 <i class="ti ti-plus me-1"></i>{{ __('Add the line', 'finops') }}
+                              </button>
+                           </form>
+                        </td>
+                     </tr>
+                  {% endif %}
+               </tbody>
+               {% if lines is not empty %}
+                  <tfoot>
+                     {% for total in [
+                        [__('Total excluding tax', 'finops'), summary.totals.net],
+                        [__('Tax', 'finops'), summary.totals.tax],
+                        [__('Total including tax', 'finops'), summary.totals.gross],
+                     ] %}
+                        <tr>
+                           <th colspan="4" class="text-end">{{ total[0] }}</th>
+                           <th class="text-end">{{ p.money(total[1], summary.currency) }}</th>
+                           {% if draft and can_edit %}<th></th>{% endif %}
+                        </tr>
+                     {% endfor %}
+                  </tfoot>
+               {% endif %}
+            </table>
+         </div>
+         {% if draft and can_edit %}
+            <div class="card-footer py-2 small text-muted">
+               {{ __('With an asset type, the matching records can be created in GLPI when the goods are received.', 'finops') }}
+            </div>
+         {% endif %}
+      </div>
+   {% endif %}
+
+   <div class="card mb-3">
+      <div class="card-header py-2">
+         <h3 class="card-title"><i class="ti ti-file-description me-2"></i>{{ __('Details of the order', 'finops') }}</h3>
+      </div>
+      <div class="card-body">
+         {% if can_edit %}
+            <form method="post" action="{{ form_url }}" autocomplete="off">
+               {{ p.hidden(order.id) }}
+               <div class="row">
+                  {% if creating %}
+                     {{ fields.dropdownField('Entity', 'entities_id', order.entities_id, __('Entity'), {
+                        'on_change': "window.location.href='" ~ form_url ~ "?entities_id=' + this.value;",
+                        'add_field_html': ui.hint(__('Choose it first: the budgets offered depend on it.', 'finops')),
+                     }) }}
+                  {% endif %}
+                  {% if not locked %}
+                     {{ fields.textField('name', order.name, __('What is ordered', 'finops'), {
+                        'required': true,
+                        'maxlength': 255,
+                        'add_field_html': ui.hint(__('For example "Laptops for the sales team".', 'finops')),
+                     }) }}
+                     {{ fields.textField('number', order.number, __('Order number'), {
+                        'maxlength': 100,
+                        'add_field_html': ui.hint(__('The one printed on the purchase order.', 'finops')),
+                     }) }}
+                  {% endif %}
+                  {% if draft %}
+                     {{ fields.dropdownField('Supplier', 'suppliers_id', order.suppliers_id, __('Supplier'), {
+                        'entity': order.entities_id,
+                     }) }}
+                     {{ fields.dropdownArrayField('target', target, choices, __('Budget charged', 'finops'), {
+                        'add_field_html': ui.hint(__('A GLPI budget (Management > Budgets) or a FinOps budget.', 'finops')),
+                     }) }}
+                     {{ fields.textField('currency', order.currency, __('Currency', 'finops'), {
+                        'required': true,
+                        'maxlength': 3,
+                        'readonly': order.tickets_id > 0,
+                        'add_field_html': ui.hint(__('Three-letter code. In another currency than the budget, the order is converted only with the exchange rates entered in FinOps.', 'finops')),
+                     }) }}
+                     {{ fields.dateField('order_date', order.order_date, __('Order date'), {
+                        'add_field_html': ui.hint(__('Left empty: the day the order is approved.', 'finops')),
+                     }) }}
+                  {% endif %}
+                  {% if not locked %}
+                     {{ fields.dateField('expected_date', order.expected_date, __('Expected delivery', 'finops')) }}
+                  {% endif %}
+                  {% if draft %}
+                     {{ fields.dropdownField('User', 'users_id', order.users_id, __('Requester'), {
+                        'right': 'all',
+                        'entity': order.entities_id,
+                     }) }}
+                     {{ fields.sliderField('is_imported', order.is_imported ? 1 : 0, __('Already in the imported costs', 'finops'), {
+                        'add_field_html': ui.hint(__('For a cloud purchase whose costs FinOps imports: the order is followed here but not counted a second time on the budget.', 'finops')),
+                     }) }}
+                  {% endif %}
+                  {{ fields.textareaField('comment', order.comment, __('Comments'), {'rows': 2}) }}
+               </div>
+               <button type="submit" name="{{ creating ? 'add' : 'update' }}" value="1" class="btn btn-primary">
+                  <i class="ti ti-device-floppy me-1"></i>{{ creating ? __('Create the draft', 'finops') : __('Save') }}
+               </button>
+            </form>
+         {% endif %}
+         {% if not creating and not (draft and can_edit) %}
+            <dl class="row mb-0 {{ can_edit ? 'mt-3' }}">
+               <dt class="col-sm-3">{{ __('Supplier') }}</dt>
+               <dd class="col-sm-9">{{ p.link(supplier) }}</dd>
+               {% if not can_edit or locked %}
+                  <dt class="col-sm-3">{{ __('Order number') }}</dt>
+                  <dd class="col-sm-9">{{ order.number ?: '-' }}</dd>
+               {% endif %}
+               <dt class="col-sm-3">{{ __('Order date') }}</dt>
+               <dd class="col-sm-9">{{ order.order_date ? order.order_date|formatted_date : '-' }}</dd>
+               {% if not can_edit or locked %}
+                  <dt class="col-sm-3">{{ __('Expected delivery', 'finops') }}</dt>
+                  <dd class="col-sm-9">{{ order.expected_date ? order.expected_date|formatted_date : '-' }}</dd>
+               {% endif %}
+               {% if not can_edit and order.comment %}
+                  <dt class="col-sm-3">{{ __('Comments') }}</dt>
+                  <dd class="col-sm-9">{{ order.comment|nl2br }}</dd>
+               {% endif %}
+            </dl>
+         {% endif %}
+      </div>
+      {% if can_purge %}
+         <div class="card-footer py-2">
+            <form method="post" action="{{ form_url }}"
+                  onsubmit="return confirm('{{ __('Delete this order for good?', 'finops')|e('js') }}');">
+               {{ p.hidden(order.id) }}
+               <button type="submit" name="purge" value="1" class="btn btn-sm btn-outline-danger">
+                  <i class="ti ti-trash me-1"></i>{{ __('Delete the order', 'finops') }}
+               </button>
+            </form>
+         </div>
+      {% endif %}
+   </div>
+</div>

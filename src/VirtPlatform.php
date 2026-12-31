@@ -355,7 +355,7 @@ class VirtPlatform extends RecordBase
     /**
      * Prix d'une machine : ceux de son hôte, sinon de son cluster, sinon de la plateforme, champ par champ.
      *
-     * @return callable(Vm): PriceGrid
+     * @return callable(array{host: string, cluster: string, ...}): PriceGrid
      */
     private function grids(): callable
     {
@@ -828,6 +828,44 @@ class VirtPlatform extends RecordBase
         }
 
         return $coverage;
+    }
+
+    /**
+     * Prix actuels d'une ressource du dernier inventaire et jours sans coût d'un mois (issue #13) ; null si
+     * aucune plateforme ne la connaît plus. L'appelant a vérifié l'entité de la ressource.
+     *
+     * @return array{grid: PriceGrid, missing: list<string>}|null
+     */
+    public static function pricing(string $kind, int $entity, string $resource, string $month, string $today): ?array
+    {
+        global $DB;
+
+        $vms = VirtualTables::VMS;
+        $platforms = VirtualTables::PLATFORMS;
+        $vm = $DB->request([
+            'SELECT'     => [$vms . '.host', $vms . '.cluster', $vms . '.' . VirtualTables::FOREIGN_KEY],
+            'FROM'       => $vms,
+            'INNER JOIN' => [$platforms => ['ON' => [$vms => VirtualTables::FOREIGN_KEY, $platforms => 'id']]],
+            'WHERE'      => [
+                $platforms . '.kind'        => $kind,
+                $platforms . '.entities_id' => $entity,
+                $vms . '.resource'          => $resource,
+            ],
+            'ORDER'      => [$vms . '.usage_date DESC', $vms . '.id DESC'],
+            'LIMIT'      => 1,
+        ])->current();
+        $platform = new self();
+        if ($vm === null || !$platform->getFromDB((int) $vm[VirtualTables::FOREIGN_KEY])) {
+            return null;
+        }
+        $host = (string) $vm['host'];
+        $days = $platform->daysRead();
+        $read = $days[$host] ?? $days[''] ?? [];
+
+        return [
+            'grid'    => $platform->grids()(['host' => $host, 'cluster' => (string) $vm['cluster']]),
+            'missing' => $read === [] ? [] : Machines::missingDays($read, $month, $read[0], $today),
+        ];
     }
 
     /**

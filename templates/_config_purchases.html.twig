@@ -1,0 +1,55 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Onglet « Commandes » de la configuration (issue #140) : désactivé par défaut. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% macro hint(text) %}<div class="form-hint">{{ text }}</div>{% endmacro %}
+{% import _self as ui %}
+<form method="post" action="">
+   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+   <div class="card mb-3" style="max-width: 1100px;">
+      <div class="card-header">
+         <h3 class="card-title">
+            <i class="ti ti-shopping-cart me-2"></i>{{ __('Purchase orders charged to the budgets', 'finops') }}
+         </h3>
+      </div>
+      <div class="card-body">
+         <p class="text-muted">
+            {{ __('Records what is ordered, received and invoiced, so that a budget shows what is really left. Nothing is sent to the suppliers.', 'finops') }}
+         </p>
+         {{ fields.sliderField('purchase_orders', values.purchase_orders, __('Use purchase orders', 'finops'), {
+            'add_field_html': ui.hint(__('Adds the Purchase orders button to Management > FinOps > Budgets, and counts the orders in the budgets and their alerts. Turned off again, the orders are kept but neither shown nor counted.', 'finops')),
+         }) }}
+         {{ fields.dropdownArrayField('purchase_basis', values.purchase_basis, {
+            'net': __('Excluding tax', 'finops'),
+            'gross': __('Including tax', 'finops'),
+         }, __('Amounts compared with the budgets', 'finops'), {
+            'add_field_html': ui.hint(__('Choose the same as your budgets. Also used for the value of the assets created on receipt.', 'finops')),
+         }) }}
+         {{ fields.sliderField('purchase_request', values.purchase_request, __('Require a purchase request', 'finops'), {
+            'add_field_html': ui.hint(__('An order can then be approved only after its purchase request, a GLPI ticket, has been granted by its approvers.', 'finops')),
+         }) }}
+         <button type="submit" name="update_purchases" value="1" class="btn btn-primary">
+            <i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}
+         </button>
+      </div>
+   </div>
+</form>
+<p class="small text-muted">
+   <i class="ti ti-map-pin me-1"></i>{{ __('Daily use: Management > FinOps > Budgets > Purchase orders.', 'finops') }}
+   {% if values.purchase_orders == '1' %}
+      <a href="{{ purchases_url }}" class="text-decoration-underline">{{ __('Open the page', 'finops') }}</a>
+   {% endif %}
+</p>

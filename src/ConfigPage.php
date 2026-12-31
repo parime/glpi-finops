@@ -32,12 +32,15 @@ final class ConfigPage
     public const TAB_SUPPORT = 'support';
     /** Coûts des contrats et des licences de GLPI (issue #15). */
     public const TAB_NATIVE = 'native';
+    /** Commandes imputées aux budgets (issue #140). */
+    public const TAB_PURCHASES = 'purchases';
     /** Assistant de première configuration (issue #128). */
     public const TAB_SETUP = 'setup';
     public const TAB_ABOUT = 'about';
 
     public const TABS = [
-        self::TAB_GENERAL, self::TAB_SETUP, self::TAB_SOURCES, self::TAB_NATIVE, self::TAB_SUPPORT, self::TAB_ABOUT,
+        self::TAB_GENERAL, self::TAB_SETUP, self::TAB_SOURCES, self::TAB_NATIVE, self::TAB_PURCHASES,
+        self::TAB_SUPPORT, self::TAB_ABOUT,
     ];
 
     public static function url(string $tab = self::TAB_GENERAL): string
@@ -60,6 +63,7 @@ final class ConfigPage
             self::TAB_SETUP   => [__('Setup assistant', 'finops'), 'ti ti-list-check'],
             self::TAB_SOURCES => [__('Cost sources', 'finops'), 'ti ti-plug-connected'],
             self::TAB_NATIVE  => [__('Contracts and licenses', 'finops'), 'ti ti-file-text'],
+            self::TAB_PURCHASES => [__('Purchase orders', 'finops'), PurchaseOrder::getIcon()],
             self::TAB_SUPPORT => [__('Support', 'finops'), 'ti ti-headset'],
             self::TAB_ABOUT   => [__('About', 'finops'), 'ti ti-info-circle'],
         ];

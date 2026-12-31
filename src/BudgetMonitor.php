@@ -38,7 +38,11 @@ final class BudgetMonitor
     public const EVENT_WARNING = 'budget_warning';
     public const EVENT_EXCEEDED = 'budget_exceeded';
     public const EVENT_PROJECTION = 'budget_projection';
-    public const EVENTS = [self::EVENT_WARNING, self::EVENT_EXCEEDED, self::EVENT_PROJECTION];
+    /** Réalisé et commandes engagées au-dessus du budget (issue #140). */
+    public const EVENT_COMMITTED = 'budget_committed';
+    public const EVENTS = [
+        self::EVENT_WARNING, self::EVENT_EXCEEDED, self::EVENT_PROJECTION, self::EVENT_COMMITTED,
+    ];
 
     /**
      * Nom d'un événement, pour Configuration > Notifications.
@@ -49,6 +53,7 @@ final class BudgetMonitor
             self::EVENT_WARNING    => __('Budget warning threshold reached', 'finops'),
             self::EVENT_EXCEEDED   => __('Budget exceeded', 'finops'),
             self::EVENT_PROJECTION => __('Budget projection above the amount', 'finops'),
+            self::EVENT_COMMITTED  => __('Budget exceeded by the purchase orders', 'finops'),
             default                => $event,
         };
     }
@@ -58,17 +63,21 @@ final class BudgetMonitor
         return match ($level) {
             BudgetMath::LEVEL_EXCEEDED   => self::EVENT_EXCEEDED,
             BudgetMath::LEVEL_PROJECTION => self::EVENT_PROJECTION,
+            BudgetMath::LEVEL_COMMITTED  => self::EVENT_COMMITTED,
             default                      => self::EVENT_WARNING,
         };
     }
 
     /**
-     * Évaluation d'un budget sur la période qui contient $today (aujourd'hui par défaut).
+     * Évaluation d'un budget sur la période qui contient $today (aujourd'hui par défaut). Le consommé réunit
+     * les coûts importés et les factures des commandes imputées au budget ; le reste à facturer des commandes
+     * est à part, dans « committed » (issue #140).
      *
      * @param array<string, mixed> $budget Ligne de la table des budgets.
      * @return array{period_key: string, period_start: string, period_end: string, consumed: float,
      *     projected: float|null, ratio: int, remaining: float, last_date: string, levels: list<string>,
-     *     status: string}
+     *     status: string, imported: float, invoiced: float, committed: float, engaged_ratio: int,
+     *     uncounted: list<array{currency: string, amount: float}>}
      */
     public static function evaluate(array $budget, ?string $today = null): array
     {
@@ -76,28 +85,94 @@ final class BudgetMonitor
         $period = BudgetMath::period((string) $budget['period'], $today);
         $usage = self::consumption($budget, $period['start'], $period['end']);
         $amount = (float) $budget['amount'];
+        $orders = PurchaseBudget::forPeriod($budget, $period['start'], $period['end']);
+        $consumed = round($usage['consumed'] + $orders['invoiced'], 4);
+        $engaged = $consumed + $orders['committed'];
         $projected = BudgetMath::projection($usage['consumed'], $period, $usage['last_date'], $today);
+        if ($orders['invoiced'] !== 0.0 || $orders['committed'] > 0) {
+            // Les achats s'ajoutent à la projection des coûts importés sans être prolongés jour par jour.
+            $projected = round(($projected ?? 0.0) + $orders['invoiced'] + $orders['committed'], 4);
+        }
         $levels = BudgetMath::levels(
             $amount,
-            $usage['consumed'],
+            $consumed,
             $projected,
             (int) $budget['warning_threshold'],
             (int) $budget['critical_threshold'],
-            (int) $budget['alert_projection'] === 1
+            (int) $budget['alert_projection'] === 1,
+            $orders['committed']
         );
 
         return [
             'period_key'   => $period['key'],
             'period_start' => $period['start'],
             'period_end'   => $period['end'],
-            'consumed'     => $usage['consumed'],
+            'consumed'     => $consumed,
             'projected'    => $projected,
-            'ratio'        => BudgetMath::ratio($amount, $usage['consumed']),
-            'remaining'    => round($amount - $usage['consumed'], 4),
+            'ratio'        => BudgetMath::ratio($amount, $consumed),
+            'remaining'    => round($amount - $engaged, 4),
             'last_date'    => (string) ($usage['last_date'] ?? ''),
             'levels'       => $levels,
             'status'       => BudgetMath::status($levels, $projected),
+            'imported'     => $usage['consumed'],
+            'invoiced'     => $orders['invoiced'],
+            'committed'    => $orders['committed'],
+            'engaged_ratio' => BudgetMath::ratio($amount, $engaged),
+            'uncounted'    => $orders['uncounted'],
         ];
+    }
+
+    /**
+     * Critères des lignes de coût d'un budget, toutes dates : entité (et ses filles si récursif), devise,
+     * fournisseur ou compte. Une portée par étiquette se vérifie ensuite avec scopeTag() et hasTag().
+     *
+     * @param array<string, mixed> $budget
+     * @return array<string, mixed>
+     */
+    public static function lineCriteria(array $budget): array
+    {
+        $entities = (int) $budget['is_recursive'] === 1
+            ? getSonsOf('glpi_entities', (int) $budget['entities_id'])
+            : [(int) $budget['entities_id']];
+        $where = ['entities_id' => array_values($entities), 'currency' => (string) $budget['currency']];
+        $scope = (string) $budget['scope_type'];
+        if ($scope === CostBudget::SCOPE_PROVIDER || $scope === CostBudget::SCOPE_ACCOUNT) {
+            $where[$scope] = (string) $budget['scope_value'];
+        }
+
+        return $where;
+    }
+
+    /**
+     * Étiquette (clé, valeur attendue en minuscules) d'un budget par étiquette ou par centre de coût.
+     *
+     * @param array<string, mixed> $budget
+     * @return array{0: string, 1: string}|null
+     */
+    public static function scopeTag(array $budget): ?array
+    {
+        $scope = (string) $budget['scope_type'];
+        $value = (string) $budget['scope_value'];
+        if ($scope === CostBudget::SCOPE_TAG) {
+            [$key, $value] = array_pad(explode('=', $value, 2), 2, '');
+        } elseif ($scope === CostBudget::SCOPE_COST_CENTER) {
+            $key = TagPolicy::parseList(Config::load()['cost_center_tag'])[0] ?? 'cost-center';
+        } else {
+            return null;
+        }
+
+        return [trim($key), mb_strtolower(trim($value))];
+    }
+
+    /**
+     * @param array<string, mixed> $line Ligne ou groupe de lignes, avec la colonne tags.
+     * @param array{0: string, 1: string} $tag
+     */
+    public static function hasTag(array $line, array $tag): bool
+    {
+        $tags = TagPolicy::decode(isset($line['tags']) ? (string) $line['tags'] : null);
+
+        return mb_strtolower(TagPolicy::value($tags, $tag[0])) === $tag[1];
     }
 
     /**
@@ -112,35 +187,17 @@ final class BudgetMonitor
     {
         global $DB;
 
-        $entities = (int) $budget['is_recursive'] === 1
-            ? getSonsOf('glpi_entities', (int) $budget['entities_id'])
-            : [(int) $budget['entities_id']];
-        $where = [
-            'entities_id' => array_values($entities),
-            'currency'    => (string) $budget['currency'],
+        $where = self::lineCriteria($budget) + [
             ['usage_date' => ['>=', $start]],
             ['usage_date' => ['<=', $end]],
         ];
-        $scope = (string) $budget['scope_type'];
-        $value = (string) $budget['scope_value'];
-        if ($scope === CostBudget::SCOPE_PROVIDER) {
-            $where['provider'] = $value;
-        } elseif ($scope === CostBudget::SCOPE_ACCOUNT) {
-            $where['account'] = $value;
-        }
-        if ($scope === CostBudget::SCOPE_COST_CENTER || $scope === CostBudget::SCOPE_TAG) {
+        $tag = self::scopeTag($budget);
+        if ($tag !== null) {
             // Étiquettes en JSON : agrégées par jeu d'étiquettes, filtrées en PHP (clé sans la casse).
-            if ($scope === CostBudget::SCOPE_TAG) {
-                [$key, $expected] = array_pad(explode('=', $value, 2), 2, '');
-            } else {
-                $key = TagPolicy::parseList(Config::load()['cost_center_tag'])[0] ?? 'cost-center';
-                $expected = $value;
-            }
-            $expected = mb_strtolower(trim($expected));
             $consumed = 0.0;
             $last = null;
             // Étiquettes virtuelles (issue #168) : appliquées à la lecture, montants inchangés.
-            $virtual = VirtualTagResolver::forPeriod([$key], substr($start, 0, 7), substr($end, 0, 7));
+            $virtual = VirtualTagResolver::forPeriod([$tag[0]], substr($start, 0, 7), substr($end, 0, 7));
             $columns = $virtual->columns(['tags']);
             $iterator = $virtual->apply($DB->request([
                 'SELECT'  => [...$columns, 'SUM' => 'cost AS total', 'MAX' => 'usage_date AS last'],
@@ -149,8 +206,7 @@ final class BudgetMonitor
                 'GROUPBY' => $columns,
             ]));
             foreach ($iterator as $row) {
-                $tags = TagPolicy::decode(isset($row['tags']) ? (string) $row['tags'] : null);
-                if (mb_strtolower(TagPolicy::value($tags, trim($key))) !== $expected) {
+                if (!self::hasTag($row, $tag)) {
                     continue;
                 }
                 $consumed += (float) $row['total'];
@@ -247,7 +303,7 @@ final class BudgetMonitor
             $summary['total']++;
             if ($row['status'] === BudgetMath::STATUS_EXCEEDED) {
                 $summary['exceeded']++;
-            } elseif (in_array($row['status'], [BudgetMath::STATUS_WARNING, BudgetMath::STATUS_AT_RISK], true)) {
+            } elseif (in_array($row['status'], CostBudget::AT_RISK, true)) {
                 $summary['at_risk']++;
             }
         }

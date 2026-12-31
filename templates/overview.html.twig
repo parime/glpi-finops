@@ -35,6 +35,10 @@
       <a href="{{ dependency_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-affiliate me-1"></i>{{ __('Provider dependency', 'finops') }}</a>
       {# Coût des applications de GLPI (issue #16), sous-page des coûts. #}
       <a href="{{ services_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-versions me-1"></i>{{ __('Application costs', 'finops') }}</a>
+      {# Services conteneurisés de l'Inventaire Docker (issue #13), sous-page des coûts. #}
+      {% if containers_url|default('') %}
+         <a href="{{ containers_url }}" class="btn btn-outline-primary"><i class="ti ti-box me-1"></i>{{ __('Containerized services', 'finops') }}</a>
+      {% endif %}
       {# Vues de coûts enregistrées et envoyées (issue #169), sous-page des coûts. #}
       <a href="{{ views_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-bookmark me-1"></i>{{ __('Saved views', 'finops') }}</a>
    </div>

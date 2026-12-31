@@ -27,6 +27,7 @@ use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\NotificationTargetCostBudget;
 use Migration;
 use Notification;
+use NotificationTemplateTranslation;
 
 /**
  * Budgets et alertes de surcoût (issue #9) : budgets par période et par portée, historique des
@@ -38,6 +39,18 @@ final class BudgetTables implements FeatureTables
     public const BUDGETS = 'glpi_plugin_finops_costbudgets';
     public const ALERTS = 'glpi_plugin_finops_budgetalerts';
     public const TICKETS = 'glpi_plugin_finops_budgettickets';
+
+    private const TARGETS = [Notification::GLOBAL_ADMINISTRATOR, NotificationTargetCostBudget::TARGET_OWNER];
+
+    /** Texte du modèle de notification, autour de la ligne du montant engagé (issue #140). */
+    private const CONTENT_BEFORE = "##budget.action##\n\n"
+        . "Budget: ##budget.name## (##budget.scope##, ##budget.periodlabel## ##budget.period##)\n"
+        . "Entity: ##budget.entity##\n"
+        . "Amount: ##budget.amount## ##budget.currency##\n"
+        . "Consumed: ##budget.consumed## ##budget.currency## (##budget.ratio## %)\n";
+    private const CONTENT_COMMITTED = "Ordered, not invoiced yet: ##budget.committed## ##budget.currency##\n";
+    private const CONTENT_AFTER = "Projection at the end of the period: ##budget.projected## ##budget.currency##\n\n"
+        . "Open the budgets: ##budget.url##";
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
@@ -116,10 +129,10 @@ final class BudgetTables implements FeatureTables
     }
 
     /**
-     * Modèle de notification et notification « Budget FinOps », pour les trois événements (seuil
-     * d'alerte atteint, budget dépassé, projection au-dessus du budget). Destinataires par défaut :
-     * l'administrateur de GLPI et le responsable du budget. Rien n'est recréé si la notification
-     * existe déjà (modifiée ou non par l'administrateur).
+     * Modèle de notification et notification « Budget FinOps », pour chaque événement (seuil
+     * d'alerte atteint, budget dépassé par le réalisé ou par les commandes, projection au-dessus du
+     * budget). Destinataires par défaut : l'administrateur de GLPI et le responsable du budget. Rien n'est
+     * recréé si la notification existe déjà (modifiée ou non par l'administrateur).
      */
     private static function seedNotification(): void
     {
@@ -132,14 +145,30 @@ final class BudgetTables implements FeatureTables
             'comment' => 'Sent by the FinOps budget monitoring task when a budget reaches its warning threshold,'
                 . ' is exceeded, or when the projection at the end of the period is above the budget.',
             'subject' => '##budget.action## : ##budget.name##',
-            'content' => "##budget.action##\n\n"
-                . "Budget: ##budget.name## (##budget.scope##, ##budget.periodlabel## ##budget.period##)\n"
-                . "Entity: ##budget.entity##\n"
-                . "Amount: ##budget.amount## ##budget.currency##\n"
-                . "Consumed: ##budget.consumed## ##budget.currency## (##budget.ratio## %)\n"
-                . "Projection at the end of the period: ##budget.projected## ##budget.currency##\n\n"
-                . "Open the budgets: ##budget.url##",
-        ], $events, [Notification::GLOBAL_ADMINISTRATOR, NotificationTargetCostBudget::TARGET_OWNER]);
+            'content' => self::CONTENT_BEFORE . self::CONTENT_COMMITTED . self::CONTENT_AFTER,
+        ], $events, self::TARGETS);
+    }
+
+    /**
+     * Mise à jour depuis une version sans commandes (issue #140) : ajoute la notification du dépassement par les
+     * commandes, et le montant engagé au modèle si l'administrateur ne l'a pas modifié.
+     */
+    public static function addCommittedAlert(): void
+    {
+        global $DB;
+
+        $event = BudgetMonitor::EVENT_COMMITTED;
+        NotificationSeeder::addEvent(
+            CostBudget::class,
+            $event,
+            'FinOps - ' . BudgetMonitor::eventName($event),
+            self::TARGETS
+        );
+        $DB->update(
+            NotificationTemplateTranslation::getTable(),
+            ['content_text' => self::CONTENT_BEFORE . self::CONTENT_COMMITTED . self::CONTENT_AFTER],
+            ['content_text' => self::CONTENT_BEFORE . self::CONTENT_AFTER]
+        );
     }
 
     public static function migrate(Migration $migration): void

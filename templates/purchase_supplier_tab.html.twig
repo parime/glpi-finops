@@ -1,0 +1,30 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Onglet « Commandes » d'un fournisseur de GLPI (issue #140) : ses commandes, dans les entités de la session. #}
+{% import '@finops/_purchase.html.twig' as p %}
+<div class="card">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-shopping-cart me-2"></i>{{ __('Purchase orders', 'finops') }}</h3>
+      <div class="card-actions">
+         <a href="{{ page_url }}" class="btn btn-sm btn-outline-secondary">{{ __('All the orders', 'finops') }}</a>
+      </div>
+   </div>
+   {% if rows is empty %}
+      <div class="card-body text-muted">{{ __('No order for this supplier.', 'finops') }}</div>
+   {% else %}
+      {{ p.table(rows, statuses, billings) }}
+   {% endif %}
+</div>

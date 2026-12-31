@@ -10073,3 +10073,842 @@ msgstr ""
 
 msgid "Set the prices"
 msgstr "Impostare i prezzi"
+
+msgid "No running instance"
+msgstr "Nessuna istanza in esecuzione"
+
+msgid "Reservations not read by the inventory"
+msgstr "Prenotazioni non lette dall'inventario"
+
+msgid "Reserves nothing: no share"
+msgstr "Non prenota nulla: nessuna quota"
+
+msgid "Partly reserved: share incomplete"
+msgstr "Processore o memoria non prenotati: quota incompleta"
+
+msgid "Host unknown to the inventory"
+msgstr "Host sconosciuto all'inventario"
+
+msgid "Host without a GLPI computer you can see"
+msgstr "Host senza un computer GLPI visibile per te"
+
+msgid "Host without a cost this month"
+msgstr "Host senza costi in questo mese"
+
+msgid "Host billed in an entity you cannot see"
+msgstr "Host fatturato in un'entità che non puoi vedere"
+
+msgid "Host size unknown"
+msgstr "Dimensione dell'host sconosciuta"
+
+msgid "Host already divided from another connection"
+msgstr "Host già ripartito da un'altra connessione"
+
+msgid "A Proxmox VE LXC container is a machine with its own cost: it is not listed here."
+msgstr "Un container LXC di Proxmox VE è una macchina con un proprio costo: non è elencato qui."
+
+msgid "A service pays the part of the host that it reserves. This cost is already in the imported costs: it is not added to any total."
+msgstr "Un servizio paga la parte dell'host che prenota. Questo costo è già nei costi importati: non viene aggiunto a nessun totale."
+
+msgid "How the cost is divided"
+msgstr "Come viene ripartito il costo"
+
+msgid "On-premises machine: processor, memory and disk are separated with your current prices, and the disk is not divided. Other host, or missing price: half for the processor, half for the memory."
+msgstr "Macchina in sede: processore, memoria e disco sono separati in base ai prezzi attuali, e il disco non viene ripartito. Altro host, o prezzo mancante: metà al processore, metà alla memoria."
+
+msgid "Oversizing: for the services that the Docker inventory finds oversized, the cost of what they reserve above the highest measured usage. The bill only drops if the host itself is reduced."
+msgstr "Sovradimensionamento: per i servizi che l'inventario Docker giudica sovradimensionati, il costo di ciò che prenotano oltre il consumo massimo misurato. La fattura cala solo se si riduce l'host stesso."
+
+msgid "Share of a service = its processor and memory reservations x its running instances / size of the host. Without a reservation, its limit is used, as in the Docker inventory."
+msgstr "Quota di un servizio = le sue prenotazioni di processore e memoria x le sue istanze in esecuzione / dimensione dell'host. Senza prenotazione si usa il suo limite, come nell'inventario Docker."
+
+msgid "The reservations and hosts of the last inventory are applied to the chosen month. Contracts, licenses and the purchase price of the host are not included."
+msgstr "Le prenotazioni e gli host dell'ultimo inventario si applicano al mese scelto. Contratti, licenze e prezzo d'acquisto dell'host non sono inclusi."
+
+msgid "What no service reserves stays apart. If the reservations exceed the size of the host, its cost is divided in proportion to them."
+msgstr "Ciò che nessun servizio prenota resta a parte. Se le prenotazioni superano la dimensione dell'host, il suo costo è ripartito in proporzione."
+
+msgid "See how the cost of this host is divided between its containerized services"
+msgstr "Vedi come il costo di questo host è ripartito tra i suoi servizi containerizzati"
+
+#, php-format
+msgid "%d day without a cost"
+msgid_plural "%d days without a cost"
+msgstr[0] "%d giorno senza costo"
+msgstr[1] "%d giorni senza costo"
+
+#, php-format
+msgid "%d service cannot be read with your rights and active entities: its share is left in what is not divided."
+msgid_plural "%d services cannot be read with your rights and active entities: their share is left in what is not divided."
+msgstr[0] "%d servizio non è leggibile con i tuoi diritti e le entità attive: la sua quota resta in ciò che non è ripartito."
+msgstr[1] "%d servizi non sono leggibili con i tuoi diritti e le entità attive: la loro quota resta in ciò che non è ripartito."
+
+#, php-format
+msgid "%d service you cannot see"
+msgid_plural "%d services you cannot see"
+msgstr[0] "%d servizio che non puoi vedere"
+msgstr[1] "%d servizi che non puoi vedere"
+
+#, php-format
+msgid "%s GiB"
+msgstr "%s GiB"
+
+#, php-format
+msgid "%s core(s)"
+msgstr "%s core"
+
+msgid "A test environment that reserves more than production is a cost risk. Production is the environment named Production, prod or prd in the Docker inventory."
+msgstr "Un ambiente di test che prenota più della produzione è un rischio di costo. La produzione è l'ambiente chiamato Production, prod o prd nell'inventario Docker."
+
+msgid "Also divided by OpenCost: same cost, do not add"
+msgstr "Ripartito anche da OpenCost: stesso costo, non sommare"
+
+msgid "Container hosts"
+msgstr "Host dei container"
+
+msgid "Containerized services"
+msgstr "Servizi containerizzati"
+
+msgid "Cost of the container hosts"
+msgstr "Costo degli host dei container"
+
+msgid "Disk"
+msgstr "Disco"
+
+msgid "Divided between the services"
+msgstr "Ripartito tra i servizi"
+
+msgid "Environment"
+msgstr "Ambiente"
+
+#, php-format
+msgid "Hosts that the Docker inventory did not match with a GLPI computer, so without a cost: %s"
+msgstr "Host che l'inventario Docker non ha associato a un computer di GLPI, quindi senza costo: %s"
+
+msgid "Instances"
+msgstr "Istanze"
+
+msgid "Look at the most expensive and the oversized services, then link the hosts that have no cost yet."
+msgstr "Guarda i servizi più costosi e quelli sovradimensionati, poi collega gli host che non hanno ancora un costo."
+
+msgid "No service matches this name."
+msgstr "Nessun servizio corrisponde a questo nome."
+
+msgid "Not divided: free, disk or unknown size"
+msgstr "Non ripartito: libero, disco o dimensione sconosciuta"
+
+msgid "Not reserved"
+msgstr "Non prenotato"
+
+#, php-format
+msgid "Only the first %1$d of %2$d services are listed; the total includes them all. Search by name to find another one."
+msgstr "Sono elencati solo i primi %1$d di %2$d servizi; il totale li include tutti. Cerca per nome per trovarne un altro."
+
+msgid "Read by several connections: divided once"
+msgstr "Letto da più connessioni: ripartito una sola volta"
+
+msgid "Reservations above the size of the host"
+msgstr "Prenotazioni superiori alla dimensione dell'host"
+
+msgid "Reserved in total"
+msgstr "Prenotato in totale"
+
+msgid "Reserved per instance"
+msgstr "Prenotato per istanza"
+
+msgid "Reserves more than production"
+msgstr "Prenota più della produzione"
+
+msgid "Same application in several environments"
+msgstr "Stessa applicazione in più ambienti"
+
+msgid "Services"
+msgstr "Servizi"
+
+msgid "Services without a known cost"
+msgstr "Servizi senza costo noto"
+
+msgid "Show all hosts"
+msgstr "Mostra tutti gli host"
+
+msgid "Size"
+msgstr "Dimensione"
+
+msgid "The Docker inventory has no active service that you can see."
+msgstr "L'inventario Docker non ha servizi attivi visibili per te."
+
+msgid "This page needs the Docker Inventory plugin, installed and active: it lists the services and their hosts."
+msgstr "Questa pagina richiede il plugin Inventario Docker, installato e attivo: è lui a censire i servizi e i loro host."
+
+msgid "This page shows what each containerized service costs, from the cost of the hosts that run it, and what it reserves without using it."
+msgstr "Questa pagina mostra quanto costa ogni servizio containerizzato, in base al costo degli host che lo eseguono, e ciò che prenota senza usarlo."
+
+msgid "To give a cost to a host, link its billed resource to its computer. Its size is the billed one, or the processors and memory of the computer in GLPI."
+msgstr "Per dare un costo a un host, collega la sua risorsa fatturata al suo computer. La sua dimensione è quella fatturata, altrimenti i processori e la memoria del computer in GLPI."
+
+#, php-format
+msgid "Update the Docker Inventory plugin to version %s or later: the installed one does not record the reservations of the services."
+msgstr "Aggiorna il plugin Inventario Docker alla versione %s o successiva: quella installata non registra le prenotazioni dei servizi."
+
+msgid "Your profile cannot read the services of the Docker Inventory plugin."
+msgstr "Il tuo profilo non può leggere i servizi del plugin Inventario Docker."
+
+msgid "of which oversized"
+msgstr "di cui sovradimensionato"
+
+msgid "Order saved. Now add its lines."
+msgstr "Ordine salvato. Aggiungete ora le righe."
+
+msgid "Order deleted."
+msgstr "Ordine eliminato."
+
+msgid "Order saved."
+msgstr "Ordine salvato."
+
+#, php-format
+msgid "New status: %s"
+msgstr "Nuovo stato: %s"
+
+#, php-format
+msgid "%d unit received."
+msgid_plural "%d units received."
+msgstr[0] "%d unità ricevuta."
+msgstr[1] "%d unità ricevute."
+
+msgid "Receipt removed."
+msgstr "Ricezione rimossa."
+
+#, php-format
+msgid "%d asset created."
+msgid_plural "%d assets created."
+msgstr[0] "%d asset creato."
+msgstr[1] "%d asset creati."
+
+msgid "Your profile cannot write the financial information: supplier, price and order number were not filled in."
+msgstr "Il vostro profilo non può scrivere le informazioni finanziarie: fornitore, prezzo e numero d'ordine non sono stati compilati."
+
+msgid "Invoice recorded."
+msgstr "Fattura registrata."
+
+msgid "Invoice removed."
+msgstr "Fattura rimossa."
+
+msgid "Purchase orders"
+msgstr "Ordini"
+
+msgid "Order lines"
+msgstr "Righe d'ordine"
+
+msgid "Invoices"
+msgstr "Fatture"
+
+msgid "Budget exceeded by the purchase orders"
+msgstr "Budget superato dagli ordini"
+
+#, php-format
+msgid "Budget exceeded by the purchase orders: %s"
+msgstr "Budget superato dagli ordini: %s"
+
+msgid "Exceeded by the purchase orders"
+msgstr "Superato dagli ordini"
+
+msgid "Committed amount"
+msgstr "Importo impegnato"
+
+msgid "Every asset of this receipt already exists."
+msgstr "Tutti gli asset di questa ricezione esistono già."
+
+msgid "Your profile cannot create this type of asset in GLPI."
+msgstr "Il vostro profilo non può creare questo tipo di asset in GLPI."
+
+#, php-format
+msgid "Give a number of assets from 1 to %d."
+msgstr "Indicate un numero di asset da 1 a %d."
+
+msgid "There are more serial numbers than assets to create."
+msgstr "Ci sono più numeri di serie che asset da creare."
+
+msgid "The same serial number is given twice."
+msgstr "Lo stesso numero di serie è indicato due volte."
+
+#, php-format
+msgid "Assets created: %1$d (%2$s)"
+msgstr "Asset creati: %1$d (%2$s)"
+
+msgid "No budget"
+msgstr "Nessun budget"
+
+msgid "GLPI budgets"
+msgstr "Budget di GLPI"
+
+msgid "FinOps budgets"
+msgstr "Budget FinOps"
+
+#, php-format
+msgid "Line saved: %1$s, quantity %2$d"
+msgstr "Riga salvata: %1$s, quantità %2$d"
+
+msgid "Describe what is ordered on this line."
+msgstr "Descrivete ciò che viene ordinato in questa riga."
+
+msgid "Give a whole quantity of one or more."
+msgstr "Indicate una quantità intera di almeno uno."
+
+msgid "Give a unit price of zero or more and a tax rate from 0 to 100."
+msgstr "Indicate un prezzo unitario pari o superiore a zero e un'aliquota da 0 a 100."
+
+msgid "This amount is too high."
+msgstr "Questo importo è troppo alto."
+
+#, php-format
+msgid "Line removed: %s"
+msgstr "Riga rimossa: %s"
+
+msgid "Give the quantity received on at least one line."
+msgstr "Indicate la quantità ricevuta su almeno una riga."
+
+#, php-format
+msgid "%1$s: only %2$d left to receive. Nothing was recorded."
+msgstr "%1$s: restano solo %2$d da ricevere. Non è stato registrato nulla."
+
+#, php-format
+msgid "Received: %1$s, quantity %2$d"
+msgstr "Ricevuto: %1$s, quantità %2$d"
+
+msgid "Assets were created from this receipt: it can no longer be removed."
+msgstr "Da questa ricezione sono stati creati degli asset: non può più essere rimossa."
+
+#, php-format
+msgid "Receipt removed: quantity %d"
+msgstr "Ricezione rimossa: quantità %d"
+
+msgid "Give the number of the invoice."
+msgstr "Indicate il numero della fattura."
+
+msgid "Give the amount of the invoice."
+msgstr "Indicate l'importo della fattura."
+
+#, php-format
+msgid "Invoice %s is already recorded on this order."
+msgstr "La fattura %s è già registrata su questo ordine."
+
+#, php-format
+msgid "Invoice recorded: %s"
+msgstr "Fattura registrata: %s"
+
+#, php-format
+msgid "Invoice removed: %s"
+msgstr "Fattura rimossa: %s"
+
+#, php-format
+msgid "The month %s is closed: its invoices no longer change."
+msgstr "Il mese %s è chiuso: le sue fatture non cambiano più."
+
+msgid "This action is no longer possible: the order has changed."
+msgstr "Questa azione non è più possibile: l'ordine è cambiato."
+
+msgid "Give a valid date."
+msgstr "Indicate una data valida."
+
+msgid "Purchase order"
+msgid_plural "Purchase orders"
+msgstr[0] "Ordine"
+msgstr[1] "Ordini"
+
+msgid "Draft"
+msgstr "Bozza"
+
+msgid "Approved"
+msgstr "Approvato"
+
+msgid "Sent to the supplier"
+msgstr "Inviato al fornitore"
+
+msgid "Partly received"
+msgstr "Ricevuto in parte"
+
+msgid "Received"
+msgstr "Ricevuto"
+
+msgid "Settled"
+msgstr "Saldato"
+
+msgid "Cancelled"
+msgstr "Annullato"
+
+msgid "Not invoiced"
+msgstr "Non fatturato"
+
+msgid "Partly invoiced"
+msgstr "Fatturato in parte"
+
+msgid "Invoiced as ordered"
+msgstr "Fatturato come ordinato"
+
+msgid "Invoiced above the order"
+msgstr "Fatturato oltre l'ordine"
+
+msgid "Expected delivery"
+msgstr "Consegna prevista"
+
+msgid "FinOps budget"
+msgstr "Budget FinOps"
+
+msgid "Say what is ordered: the name of the order is empty."
+msgstr "Indicate che cosa viene ordinato: il nome dell'ordine è vuoto."
+
+#, php-format
+msgid "%s: choose one that you can read and that applies to the entity of the order."
+msgstr "%s: sceglietene uno che potete leggere e che si applica all'entità dell'ordine."
+
+msgid "Add at least one line before approving the order."
+msgstr "Aggiungete almeno una riga prima di approvare l'ordine."
+
+msgid "Someone else is changing this order: try again in a moment."
+msgstr "Qualcun altro sta modificando questo ordine: riprovate tra poco."
+
+msgid "Receipts"
+msgstr "Ricezioni"
+
+msgid "Tax"
+msgstr "Imposta"
+
+msgid "Total excluding tax"
+msgstr "Totale imposte escluse"
+
+msgid "Compared with the budget"
+msgstr "Confrontato con il budget"
+
+msgid "Invoiced"
+msgstr "Fatturato"
+
+msgid "Total including tax"
+msgstr "Totale imposte incluse"
+
+msgid "Difference invoiced - ordered"
+msgstr "Differenza fatturato - ordinato"
+
+msgid "Invoicing"
+msgstr "Fatturazione"
+
+msgid "Quantity ordered"
+msgstr "Quantità ordinata"
+
+msgid "Left to receive"
+msgstr "Da ricevere"
+
+msgid "Quantity received"
+msgstr "Quantità ricevuta"
+
+msgid "Tax rate (%)"
+msgstr "Aliquota (%)"
+
+msgid "Unit price"
+msgstr "Prezzo unitario"
+
+msgid "Invoice date"
+msgstr "Data della fattura"
+
+msgid "No purchase request"
+msgstr "Nessuna richiesta d'acquisto"
+
+msgid "The ticket no longer exists"
+msgstr "Il ticket non esiste più"
+
+msgid "Approver to choose in the ticket"
+msgstr "Approvatore da scegliere nel ticket"
+
+msgid "Waiting for approval"
+msgstr "In attesa di approvazione"
+
+msgid "Granted"
+msgstr "Concessa"
+
+msgid "A granted purchase request is needed before approving an order: create it first."
+msgstr "Prima di approvare un ordine serve una richiesta d'acquisto concessa: createla prima."
+
+#, php-format
+msgid "The purchase request is not granted yet (%s)."
+msgstr "La richiesta d'acquisto non è ancora concessa (%s)."
+
+#, php-format
+msgid "The order is above the amount that was granted (%s): create a new purchase request."
+msgstr "L'ordine supera l'importo concesso (%s): create una nuova richiesta d'acquisto."
+
+msgid "Your profile cannot create a ticket in GLPI."
+msgstr "Il vostro profilo non può creare un ticket in GLPI."
+
+msgid "Add at least one line before asking for approval."
+msgstr "Aggiungete almeno una riga prima di chiedere l'approvazione."
+
+msgid "A purchase request already exists for this order."
+msgstr "Esiste già una richiesta d'acquisto per questo ordine."
+
+#, php-format
+msgid "Purchase request: %s"
+msgstr "Richiesta d'acquisto: %s"
+
+#, php-format
+msgid "Purchase request: ticket %d"
+msgstr "Richiesta d'acquisto: ticket %d"
+
+msgid "Adds the Purchase orders button to Management > FinOps > Budgets, and counts the orders in the budgets and their alerts. Turned off again, the orders are kept but neither shown nor counted."
+msgstr "Aggiunge il pulsante Ordini in Gestione > FinOps > Budget e conta gli ordini nei budget e nei loro avvisi. Se disattivato, gli ordini sono conservati ma non vengono né mostrati né contati."
+
+msgid "Amounts compared with the budgets"
+msgstr "Importi confrontati con i budget"
+
+msgid "An order can then be approved only after its purchase request, a GLPI ticket, has been granted by its approvers."
+msgstr "Un ordine può allora essere approvato solo dopo che la sua richiesta d'acquisto, un ticket GLPI, è stata concessa dagli approvatori."
+
+msgid "Choose the same as your budgets. Also used for the value of the assets created on receipt."
+msgstr "Scegliete come per i vostri budget. Usato anche per il valore degli asset creati alla ricezione."
+
+msgid "Daily use: Management > FinOps > Budgets > Purchase orders."
+msgstr "Uso quotidiano: Gestione > FinOps > Budget > Ordini."
+
+msgid "Excluding tax"
+msgstr "Imposte escluse"
+
+msgid "Including tax"
+msgstr "Imposte incluse"
+
+msgid "Purchase orders charged to the budgets"
+msgstr "Ordini imputati ai budget"
+
+msgid "Records what is ordered, received and invoiced, so that a budget shows what is really left. Nothing is sent to the suppliers."
+msgstr "Registra ciò che è ordinato, ricevuto e fatturato, perché un budget mostri quanto resta davvero. Nulla viene inviato ai fornitori."
+
+msgid "Require a purchase request"
+msgstr "Richiedere una richiesta d'acquisto"
+
+msgid "Use purchase orders"
+msgstr "Usare gli ordini"
+
+#, php-format
+msgid "Current period: %s."
+msgstr "Periodo in corso: %s."
+
+msgid "Initial amount"
+msgstr "Importo iniziale"
+
+msgid "Late delivery"
+msgstr "Consegna in ritardo"
+
+#, php-format
+msgid "Not counted, no exchange rate to the currency of the budget: %s."
+msgstr "Non contato, nessun tasso di cambio verso la valuta del budget: %s."
+
+msgid "Ordered"
+msgstr "Ordinato"
+
+#, php-format
+msgid "Share of the budget spent (%1$d %%) and committed (%2$d %%)"
+msgstr "Quota del budget spesa (%1$d %%) e impegnata (%2$d %%)"
+
+msgid "Spent"
+msgstr "Speso"
+
+#, php-format
+msgid "Spent: %s."
+msgstr "Speso: %s."
+
+msgid "already entered in GLPI"
+msgstr "già inserito in GLPI"
+
+msgid "imported costs"
+msgstr "costi importati"
+
+msgid "invoices"
+msgstr "fatture"
+
+msgid "not counted: imported costs"
+msgstr "non contato: costi importati"
+
+msgid "Committed amount: ordered and not invoiced yet. An asset received from an order is counted once, with its order."
+msgstr "Importo impegnato: ordinato e non ancora fatturato. Un asset ricevuto da un ordine è contato una sola volta, con il suo ordine."
+
+msgid "What is left on this budget"
+msgstr "Quanto resta di questo budget"
+
+msgid "Invoiced on purchase orders"
+msgstr "Fatturato sugli ordini"
+
+msgid "Ordered, not invoiced yet"
+msgstr "Ordinato, non ancora fatturato"
+
+msgid "Purchase orders of this budget"
+msgstr "Ordini di questo budget"
+
+msgid "Amounts excluding tax."
+msgstr "Importi imposte escluse."
+
+msgid "Amounts including tax."
+msgstr "Importi imposte incluse."
+
+msgid "More is invoiced than received so far: check that the rest is on its way."
+msgstr "È stato fatturato più di quanto ricevuto finora: verificate che il resto sia in arrivo."
+
+msgid "No invoice yet."
+msgstr "Ancora nessuna fattura."
+
+msgid "Order and invoices compared"
+msgstr "Ordine e fatture a confronto"
+
+msgid "Record an invoice"
+msgstr "Registrare una fattura"
+
+msgid "Record the invoice"
+msgstr "Registrare la fattura"
+
+msgid "Recorded by"
+msgstr "Registrato da"
+
+msgid "Remove"
+msgstr "Rimuovere"
+
+msgid "Remove this invoice?"
+msgstr "Rimuovere questa fattura?"
+
+msgid "The amounts offered are what is left to invoice: replace them with those of the invoice. For a credit note, enter negative amounts. Attach the invoice itself in the Documents tab."
+msgstr "Gli importi proposti sono quanto resta da fatturare: sostituiteli con quelli della fattura. Per una nota di credito, inserite importi negativi. Allegate la fattura nella scheda Documenti."
+
+msgid "The supplier invoiced more than the order: check the invoice before paying it."
+msgstr "Il fornitore ha fatturato più dell'ordine: verificate la fattura prima di pagarla."
+
+msgid "A GLPI budget (Management > Budgets) or a FinOps budget."
+msgstr "Un budget di GLPI (Gestione > Budget) o un budget FinOps."
+
+msgid "Add the line"
+msgstr "Aggiungere la riga"
+
+msgid "Amount requested:"
+msgstr "Importo richiesto:"
+
+msgid "Approve the order"
+msgstr "Approvare l'ordine"
+
+msgid "Approve this order? Its amount will be committed on the budget and its lines will no longer change."
+msgstr "Approvare questo ordine? Il suo importo sarà impegnato sul budget e le righe non cambieranno più."
+
+#, php-format
+msgid "Approving this order would exceed the budget. Available afterwards: %s."
+msgstr "Approvare questo ordine supererebbe il budget. Disponibile dopo: %s."
+
+msgid "Asset type"
+msgstr "Tipo di asset"
+
+#, php-format
+msgid "Available on the budget once this order is approved: %s."
+msgstr "Disponibile sul budget una volta approvato questo ordine: %s."
+
+msgid "Back to draft"
+msgstr "Tornare a bozza"
+
+msgid "Budget charged"
+msgstr "Budget imputato"
+
+msgid "Cancel the order"
+msgstr "Annullare l'ordine"
+
+msgid "Cancel this order?"
+msgstr "Annullare questo ordine?"
+
+msgid "Choose it first: the budgets offered depend on it."
+msgstr "Sceglietela per prima: i budget proposti dipendono da essa."
+
+msgid "Committed amount: ordered and not invoiced yet. A draft counts for nothing."
+msgstr "Importo impegnato: ordinato e non ancora fatturato. Una bozza non conta."
+
+msgid "Create the draft"
+msgstr "Creare la bozza"
+
+msgid "Create the purchase request (ticket)"
+msgstr "Creare la richiesta d'acquisto (ticket)"
+
+msgid "Delete the order"
+msgstr "Eliminare l'ordine"
+
+msgid "Delete this order for good?"
+msgstr "Eliminare definitivamente questo ordine?"
+
+msgid "Details of the order"
+msgstr "Dettagli dell'ordine"
+
+msgid "Everything is received and invoiced: you can settle the order."
+msgstr "Tutto è ricevuto e fatturato: potete saldare l'ordine."
+
+msgid "For a cloud purchase whose costs FinOps imports: the order is followed here but not counted a second time on the budget."
+msgstr "Per un acquisto cloud i cui costi sono importati da FinOps: l'ordine è seguito qui ma non è contato una seconda volta sul budget."
+
+msgid "For example \"Laptops for the sales team\"."
+msgstr "Per esempio \"Portatili per il team commerciale\"."
+
+msgid "For example 14-inch laptop"
+msgstr "Per esempio portatile da 14 pollici"
+
+msgid "Left empty: the day the order is approved."
+msgstr "Se lasciata vuota: il giorno in cui l'ordine è approvato."
+
+msgid "Mark as sent to the supplier"
+msgstr "Segnare come inviato al fornitore"
+
+msgid "New order"
+msgstr "Nuovo ordine"
+
+msgid "Next: record the deliveries in the Receipts tab and the invoices in the Invoices tab."
+msgstr "Poi: registrate le consegne nella scheda Ricezioni e le fatture nella scheda Fatture."
+
+msgid "No budget is chosen: this order is not counted anywhere."
+msgstr "Nessun budget scelto: questo ordine non è contato da nessuna parte."
+
+msgid "Not an asset"
+msgstr "Non è un asset"
+
+msgid "Not counted here: the cost of this order already arrives with the imported costs."
+msgstr "Non contato qui: il costo di questo ordine arriva già con i costi importati."
+
+msgid "Optional: opens a GLPI ticket with the need and the amount. Choose the approvers there; the order can then be approved only once the ticket is granted."
+msgstr "Facoltativo: apre un ticket GLPI con il bisogno e l'importo. Scegliete lì gli approvatori; l'ordine può poi essere approvato solo quando il ticket è concesso."
+
+msgid "Purchase request"
+msgstr "Richiesta d'acquisto"
+
+msgid "Remove the line"
+msgstr "Rimuovere la riga"
+
+msgid "Reopen the order"
+msgstr "Riaprire l'ordine"
+
+msgid "Settle the order"
+msgstr "Saldare l'ordine"
+
+msgid "Settle this order? What is not invoiced is given back to the budget."
+msgstr "Saldare questo ordine? Quanto non è fatturato torna al budget."
+
+#, php-format
+msgid "The costs of this supplier are also imported (%s). If this order is part of them, tick \"Already in the imported costs\" while it is a draft, so that it is not counted twice."
+msgstr "Anche i costi di questo fornitore sono importati (%s). Se questo ordine ne fa parte, attivate \"Già nei costi importati\" finché è una bozza, perché non sia contato due volte."
+
+msgid "The one printed on the purchase order."
+msgstr "Quello stampato sul buono d'ordine."
+
+msgid "The order is saved as a draft: you then add its lines and attach the quote in its Documents tab."
+msgstr "L'ordine è salvato come bozza: poi aggiungete le righe e allegate il preventivo nella scheda Documenti."
+
+msgid "Three-letter code. In another currency than the budget, the order is converted only with the exchange rates entered in FinOps."
+msgstr "Codice di tre lettere. In una valuta diversa da quella del budget, l'ordine è convertito solo con i tassi di cambio inseriti in FinOps."
+
+msgid "What is ordered"
+msgstr "Che cosa si ordina"
+
+msgid "With an asset type, the matching records can be created in GLPI when the goods are received."
+msgstr "Con un tipo di asset, le schede corrispondenti possono essere create in GLPI alla ricezione."
+
+msgid "Your profile cannot read this budget."
+msgstr "Il vostro profilo non può leggere questo budget."
+
+msgid "Create an order as a draft, choose its budget, add its lines, approve it, then record the deliveries and the invoices. Settle it when nothing more is expected: what is left is given back to the budget."
+msgstr "Create un ordine come bozza, scegliete il budget, aggiungete le righe, approvatelo, poi registrate le consegne e le fatture. Saldatelo quando non si attende più nulla: quanto resta torna al budget."
+
+msgid "Drafts"
+msgstr "Bozze"
+
+msgid "Its orders"
+msgstr "I suoi ordini"
+
+msgid "Late deliveries"
+msgstr "Consegne in ritardo"
+
+msgid "Name, number, supplier"
+msgstr "Nome, numero, fornitore"
+
+msgid "No order matches"
+msgstr "Nessun ordine corrisponde"
+
+msgid "No order yet"
+msgstr "Ancora nessun ordine"
+
+#, php-format
+msgid "Only the first %1$d orders of %2$d are shown: filter the list or export it."
+msgstr "Sono mostrati solo i primi %1$d ordini su %2$d: filtrate l'elenco o esportatelo."
+
+msgid "Orders are created by a user allowed to manage the budgets."
+msgstr "Gli ordini sono creati da una persona autorizzata a gestire i budget."
+
+msgid "Show all orders"
+msgstr "Mostrare tutti gli ordini"
+
+msgid "Start with a draft: nothing is counted on a budget until you approve it."
+msgstr "Iniziate con una bozza: nulla è contato su un budget finché non la approvate."
+
+msgid "What has been ordered from the suppliers, what was received and invoiced, and what is left on each budget once the orders not invoiced yet are taken off."
+msgstr "Che cosa è stato ordinato ai fornitori, che cosa è stato ricevuto e fatturato, e quanto resta su ogni budget una volta tolti gli ordini non ancora fatturati."
+
+msgid "A number is added when there are several."
+msgstr "Viene aggiunto un numero quando sono più di uno."
+
+msgid "Assets created from this order"
+msgstr "Asset creati da questo ordine"
+
+msgid "Create the records"
+msgstr "Creare le schede"
+
+msgid "Create these records in GLPI?"
+msgstr "Creare queste schede in GLPI?"
+
+msgid "Delivery note number"
+msgstr "Numero della bolla di consegna"
+
+msgid "Everything ordered has been received."
+msgstr "Tutto ciò che è stato ordinato è stato ricevuto."
+
+msgid "In this delivery"
+msgstr "In questa consegna"
+
+msgid "No receipt yet."
+msgstr "Ancora nessuna ricezione."
+
+msgid "Number of records"
+msgstr "Numero di schede"
+
+msgid "Optional: they can be added later."
+msgstr "Facoltativo: possono essere aggiunti in seguito."
+
+#, php-format
+msgid "Quantity received: %s"
+msgstr "Quantità ricevuta: %s"
+
+msgid "Record the receipt"
+msgstr "Registrare la ricezione"
+
+msgid "Recorded receipts"
+msgstr "Ricezioni registrate"
+
+#, php-format
+msgid "Records to create in GLPI: %1$d (%2$s)"
+msgstr "Schede da creare in GLPI: %1$d (%2$s)"
+
+msgid "Remove this receipt?"
+msgstr "Rimuovere questa ricezione?"
+
+msgid "Serial numbers, one per line"
+msgstr "Numeri di serie, uno per riga"
+
+msgid "Supplier, price, order number and dates are copied to their Management tab. Nothing is created without your confirmation."
+msgstr "Fornitore, prezzo, numero d'ordine e date sono copiati nella loro scheda Gestione. Nulla viene creato senza la vostra conferma."
+
+msgid "What is received"
+msgstr "Che cosa si riceve"
+
+msgid "All the orders"
+msgstr "Tutti gli ordini"
+
+msgid "No order for this supplier."
+msgstr "Nessun ordine per questo fornitore."
+
+msgid "A purchase needs your approval. To answer: Approvals tab of this ticket."
+msgstr "Un acquisto richiede la vostra approvazione. Per rispondere: scheda Convalide di questo ticket."
+
+msgid "Open the order in FinOps"
+msgstr "Aprire l'ordine in FinOps"

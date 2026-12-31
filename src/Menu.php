@@ -74,6 +74,11 @@ class Menu extends MenuBase
     public const TAB_DEPENDENCY = 'dependency';
     /** Coût des applications de GLPI (issue #16) : sous-page de l'onglet Coûts. */
     public const TAB_SERVICES = 'servicecost';
+    /** Coût des services conteneurisés de l'Inventaire Docker (issue #13) : sous-page de l'onglet Coûts. */
+    public const TAB_CONTAINERS = 'containercost';
+
+    /** Commandes imputées aux budgets (issue #140) : sous-page de l'onglet Budgets. */
+    public const TAB_PURCHASES = 'purchaseorder';
 
     public static function getTypeName($nb = 0)
     {
