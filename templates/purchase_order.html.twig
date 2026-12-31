@@ -46,7 +46,7 @@
    </td>
    <td>
       <input type="text" inputmode="decimal" form="{{ form }}" name="unit_price" required
-             value="{{ line.unit_price is defined ? line.unit_price|number_format(2, '.', '') : '' }}"
+             value="{{ line.unit_price is defined ? line.unit_price|number_format(line.unit_price|round(2) == line.unit_price ? 2 : 4, '.', '') : '' }}"
              class="form-control form-control-sm text-end" style="min-width: 6rem;"
              aria-label="{{ __('Unit price', 'finops') }}" />
    </td>
@@ -248,7 +248,10 @@
                               </div>
                            </td>
                            <td class="text-end">{{ line.quantity }}</td>
-                           <td class="text-end">{{ p.money(line.unit_price, summary.currency) }}</td>
+                           <td class="text-end text-nowrap">
+                              {{ line.unit_price|number_format(line.unit_price|round(2) == line.unit_price ? 2 : 4, '.', ' ') }}
+                              {{ summary.currency }}
+                           </td>
                            <td class="text-end">{{ line.tax_rate }}</td>
                            <td class="text-end">{{ p.money(line.totals.net, summary.currency) }}</td>
                         {% endif %}

@@ -616,6 +616,9 @@ final class PurchaseOrderTest extends TestCase
             $render(static fn () => PurchasePage::order(new PurchaseOrder(), 0, ['entities_id' => 0]))
         );
         $this->assertSame('', $order->getTabNameForItem($order), 'pas de réception au brouillon');
+        PurchaseEntries::saveLine($order, ['name' => 'Appels', 'quantity' => '1000', 'unit_price' => '0,0125']);
+        $this->assertStringContainsString('value="0.0125"', $form(), 'prix unitaire arrondi dans le formulaire');
+        $this->assertStringContainsString('value="100.00"', $form());
 
         $order->apply('approve');
         self::receive($order, 5);
