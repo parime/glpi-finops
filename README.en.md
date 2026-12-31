@@ -126,6 +126,7 @@ update and retention: tutorial step "Back up and restore the plugin data"
 ## Documentation
 
 - [Cost reading API](docs/cost-api.md) for the other plugins.
+- [Accessibility statement](docs/ACCESSIBILITY.en.md): what is checked, and what is not.
 - [CHANGELOG.md](CHANGELOG.md): changes by version.
 - [CONTRIBUTING.md](CONTRIBUTING.md): contributing, and adding a feature without conflicts.
 - [SECURITY.md](SECURITY.md): reporting a vulnerability.

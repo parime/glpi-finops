@@ -29,7 +29,9 @@
 {# Barre de progression du consommé, colorée selon le statut, avec le repère du seuil d'alerte. #}
 {% macro progress(row) %}
    {% set color = row.status in ['exceeded', 'over_committed'] ? 'bg-danger' : (row.status in ['warning', 'at_risk'] ? 'bg-warning' : 'bg-success') %}
-   <div class="progress" style="height: 8px; min-width: 120px;" role="progressbar" aria-valuenow="{{ row.ratio }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ __('Consumed (%)', 'finops') }}">
+   <div class="progress" style="height: 8px; min-width: 120px;" role="progressbar" aria-label="{{ __('Consumed (%)', 'finops') }}"
+        aria-valuenow="{{ max(0, min(100, row.ratio)) }}" aria-valuetext="{{ row.ratio }} %"
+        aria-valuemin="0" aria-valuemax="100">
       <div class="progress-bar {{ color }}" style="width: {{ min(100, row.ratio) }}%"></div>
       {% if row.committed > 0 %}
          {# Commandes pas encore facturées (issue #140). #}

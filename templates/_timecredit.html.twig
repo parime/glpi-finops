@@ -35,7 +35,9 @@
 {% macro progress(row) %}
    {% import _self as tc %}
    {% set color = row.status in ['overrun', 'exhausted'] ? 'bg-danger' : (row.status == 'warning' ? 'bg-warning' : 'bg-success') %}
-   <div class="progress" style="height: 8px; min-width: 140px;" role="progressbar" aria-valuenow="{{ row.ratio }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ __('Consumed (%)', 'finops') }}">
+   <div class="progress" style="height: 8px; min-width: 140px;" role="progressbar" aria-label="{{ __('Consumed (%)', 'finops') }}"
+        aria-valuenow="{{ max(0, min(100, row.ratio)) }}" aria-valuetext="{{ row.ratio }} %"
+        aria-valuemin="0" aria-valuemax="100">
       <div class="progress-bar {{ color }}" style="width: {{ min(100, row.ratio) }}%"></div>
    </div>
    <div class="small text-muted mt-1">

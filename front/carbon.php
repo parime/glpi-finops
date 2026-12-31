@@ -22,6 +22,7 @@ use GlpiPlugin\Finops\CarbonImport;
 use GlpiPlugin\Finops\DependencyMath;
 use GlpiPlugin\Finops\ExchangeRate;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 
 // Empreinte carbone (issue #21), Gestion > FinOps > Coûts > Carbone. Droit de lecture du plugin, entités de la
 // session, et droits de GLPI sur chaque application nommée. Lecture seule ; désactivée par défaut.
@@ -31,7 +32,7 @@ $enabled = FactorSets::isEnabled();
 $filters = CarbonReport::filters($_GET);
 $page = $enabled ? CarbonReport::page($filters, date('Y-m-d')) : [];
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_OVERVIEW);
+Html::header(PageTitle::of('carbon'), '', 'management', Menu::class, Menu::TAB_OVERVIEW);
 TemplateRenderer::getInstance()->display('@finops/carbon.html.twig', $page + [
     'tabs'       => Menu::tabs(Menu::TAB_OVERVIEW),
     'enabled'    => $enabled,

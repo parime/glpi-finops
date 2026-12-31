@@ -20,6 +20,7 @@ use Glpi\Exception\Http\NotFoundHttpException;
 use GlpiPlugin\Finops\Allocation;
 use GlpiPlugin\Finops\AllocationMath;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\VirtualTag;
 use GlpiPlugin\Finops\VirtualTagMath;
 use GlpiPlugin\Finops\VirtualTagPreview;
@@ -111,7 +112,7 @@ if ($form === null && isset($_GET['id'])) {
     $editable = true;
 }
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_VIRTUAL_TAGS);
+Html::header(PageTitle::of('virtualtag'), '', 'management', Menu::class, Menu::TAB_VIRTUAL_TAGS);
 TemplateRenderer::getInstance()->display('@finops/virtualtags.html.twig', [
     'tabs'           => Menu::tabs(Menu::TAB_ALLOCATION),
     'page_url'       => $pageUrl,

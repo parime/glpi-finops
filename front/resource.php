@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\AssetMatcher;
 use GlpiPlugin\Finops\ContainerCost;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\Resource;
 use GlpiPlugin\Finops\TagCompliance;
 
@@ -82,7 +83,7 @@ $start = max(0, (int) ($_GET['start'] ?? 0));
 $toFix = !empty($_GET['tofix']);
 $page = Resource::page($unlinked, $search, $start, $toFix);
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_RESOURCES);
+Html::header(PageTitle::of('resource'), '', 'management', Menu::class, Menu::TAB_RESOURCES);
 TemplateRenderer::getInstance()->display('@finops/resources.html.twig', [
     'tabs'        => Menu::tabs(Menu::TAB_RESOURCES),
     'missing_url' => Menu::url('missingmachine'),

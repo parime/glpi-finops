@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\DependencyMath;
 use GlpiPlugin\Finops\DependencyReport;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\ProviderSupplier;
 
 // Dépendance aux fournisseurs (issue #14), Gestion > FinOps > Coûts > Dépendance aux fournisseurs. Droit
@@ -41,7 +42,7 @@ if (isset($_POST['link']) || isset($_POST['unlink'])) {
     Html::redirect(Menu::url(Menu::TAB_DEPENDENCY, ['months' => $months]));
 }
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_OVERVIEW);
+Html::header(PageTitle::of('dependency'), '', 'management', Menu::class, Menu::TAB_OVERVIEW);
 TemplateRenderer::getInstance()->display('@finops/dependency.html.twig', DependencyReport::page(
     date('Y-m-d'),
     $months

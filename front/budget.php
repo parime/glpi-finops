@@ -22,6 +22,7 @@ use GlpiPlugin\Finops\BudgetTicket;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\PurchaseOrder;
 
 // Budgets et alertes de surcoût (issue #9), Gestion > FinOps > Budgets. Lecture : droit READ du
@@ -115,7 +116,7 @@ if (!in_array($status, ['', 'risk', 'exceeded', 'over_committed', 'warning', 'at
 }
 $config = Config::load();
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_BUDGETS);
+Html::header(PageTitle::of('budget'), '', 'management', Menu::class, Menu::TAB_BUDGETS);
 TemplateRenderer::getInstance()->display('@finops/budgets.html.twig', [
     'tabs'       => Menu::tabs(Menu::TAB_BUDGETS),
     'page_url'   => $pageUrl,

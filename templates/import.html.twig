@@ -291,7 +291,7 @@
                      <th>{{ __('Entity') }}</th>
                      <th>{{ __('By', 'finops') }}</th>
                      <th>{{ __('Result', 'finops') }}</th>
-                     {% if can_purge %}<th></th>{% endif %}
+                     {% if can_purge %}<th scope="col"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>{% endif %}
                   </tr>
                </thead>
                <tbody>

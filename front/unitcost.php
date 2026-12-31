@@ -21,6 +21,7 @@ use GlpiPlugin\Finops\BusinessMetric;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\UnitCostMath;
 use GlpiPlugin\Finops\UnitCostMonitor;
 use GlpiPlugin\Finops\UnitCostValues;
@@ -151,7 +152,7 @@ if (isset($_GET['id'])) {
 }
 $config = Config::load();
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_UNITCOSTS);
+Html::header(PageTitle::of('unitcost'), '', 'management', Menu::class, Menu::TAB_UNITCOSTS);
 TemplateRenderer::getInstance()->display('@finops/unitcosts.html.twig', [
     'tabs'       => Menu::tabs(Menu::TAB_OVERVIEW),
     'page_url'   => $pageUrl,

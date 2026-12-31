@@ -129,6 +129,7 @@ données du plugin » du tutoriel (`docs/tutorial/fr/0110-backup-restore.md`).
 ## Documentation
 
 - [API de lecture des coûts](docs/cost-api.md) pour les autres plugins.
+- [Déclaration d'accessibilité](docs/ACCESSIBILITY.md) : ce qui est vérifié, ce qui ne l'est pas.
 - [CHANGELOG.md](CHANGELOG.md) : évolutions par version.
 - [CONTRIBUTING.md](CONTRIBUTING.md) : contribuer, et ajouter une fonctionnalité sans conflit.
 - [SECURITY.md](SECURITY.md) : signaler une vulnérabilité.

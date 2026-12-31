@@ -18,6 +18,7 @@
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\SupportCost;
 use GlpiPlugin\Finops\SupportMath;
 
@@ -31,7 +32,7 @@ if ($report === null) {
     throw new AccessDeniedHttpException();
 }
 
-Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_SUPPORT);
+Html::header(PageTitle::of('supportcost'), '', 'management', Menu::class, Menu::TAB_SUPPORT);
 TemplateRenderer::getInstance()->display('@finops/supportcost.html.twig', [
     'tabs'       => Menu::tabs(Menu::TAB_OVERVIEW),
     'page_url'   => Menu::url(Menu::TAB_SUPPORT),
