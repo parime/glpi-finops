@@ -50,8 +50,12 @@ class PurchaseOrder extends RecordBase
 
     public const RIGHTNAME = Menu::RIGHTNAME;
 
-    /** @var bool */
-    public $dohistory = true;
+    public function __construct()
+    {
+        parent::__construct();
+        // Propriété typée sous GLPI 12 seulement : donnée ici plutôt que redéclarée.
+        $this->dohistory = true;
+    }
 
     public static function getTypeName($nb = 0)
     {

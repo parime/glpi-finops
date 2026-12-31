@@ -90,7 +90,7 @@
          {% if actions is not empty %}
             <form method="post" action="{{ form_url }}" class="ms-auto d-flex flex-wrap gap-2">
                {{ p.hidden(order.id) }}
-               {% for action in actions if not (action == 'approve' and summary.lines == 0) %}
+               {% for action in actions|filter(a => a != 'approve' or summary.lines > 0) %}
                   {% set b = buttons[action] %}
                   <button type="submit" name="action" value="{{ action }}" class="btn btn-sm {{ b[1] }}"
                      {% if b[3] %}onclick="return confirm('{{ b[3]|e('js') }}');"{% endif %}>
