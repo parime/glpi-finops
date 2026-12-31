@@ -18,5 +18,4 @@
 - **Import** : un fichier vide est annoncé comme vide, et non plus comme « n'est pas un fichier texte » ; le message
   des colonnes manquantes dit où trouver les noms acceptés.
 - **Sources de coûts** : Hyper-V est annoncé comme un dépôt de fichier, ce qu'il est, et non comme une API.
-- **Accessibilité** : des textes d'aide placés sous une liste déroulante sont reliés à leur champ, et certains tableaux
-  ne font plus défiler toute la page sur un écran de 320 pixels.
+- **Petits écrans** : à 320 pixels, les tableaux de l'import et des sources de coûts ne font plus défiler toute la page.
