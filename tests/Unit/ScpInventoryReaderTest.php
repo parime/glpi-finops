@@ -21,6 +21,7 @@ namespace GlpiPlugin\Finops\Tests\Unit;
 
 use GlpiPlugin\Finops\Sangfor\ScpInventoryReader;
 use GlpiPlugin\Finops\Tests\Fake\FakeScp;
+use GlpiPlugin\Finops\Virtual\PriceGrid;
 use PHPUnit\Framework\TestCase;
 
 final class ScpInventoryReaderTest extends TestCase
@@ -57,17 +58,17 @@ final class ScpInventoryReaderTest extends TestCase
 
     public function testCostOfAPoweredOffMachineIsOnlyItsDisk(): void
     {
-        $grid = ['vcpu' => 10.0, 'ram_gb' => 2.0, 'disk_gb' => 0.1];
+        $grid = new PriceGrid(10.0, 2.0, 0.1);
         $vm = ['vm_id' => 'a', 'power' => 'on', 'vcpu' => 4, 'memory_mb' => 8192, 'disk_mb' => 102400];
-        $this->assertEqualsWithDelta(40 + 16 + 10, ScpInventoryReader::monthlyCost($vm, $grid), 0.0001);
-        $this->assertEqualsWithDelta(10, ScpInventoryReader::monthlyCost(['power' => 'off'] + $vm, $grid), 0.0001);
+        $this->assertEqualsWithDelta(40 + 16 + 10, $grid->monthlyCost($vm), 0.0001);
+        $this->assertEqualsWithDelta(10, $grid->monthlyCost(['power' => 'off'] + $vm), 0.0001);
     }
 
     public function testCostRowsAreMonthlyAndKeyedPerPlatformMachineAndMonth(): void
     {
         $vm = ScpInventoryReader::vm(['id' => 'vm-1', 'name' => 'web', 'cores' => 1, 'memory_mb' => 1024]);
         $this->assertNotNull($vm);
-        $grid = ['vcpu' => 5.0, 'ram_gb' => 1.0, 'disk_gb' => 0.0];
+        $grid = new PriceGrid(5.0, 1.0, 0.0);
         $rows = ScpInventoryReader::costRows([$vm], $grid, 'EUR', 'Lab', 7, '2026-11')['rows'];
         $this->assertSame(['2026-11-01', 'sangfor', 'vm-1', '6.000000', 'EUR'], [
             $rows[0]['usage_date'], $rows[0]['provider'], $rows[0]['resource'], $rows[0]['cost'], $rows[0]['currency'],

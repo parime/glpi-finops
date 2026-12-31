@@ -123,13 +123,7 @@
                            {% if vm.os %}<div class="small text-muted">{{ vm.os }}</div>{% endif %}
                         </td>
                         <td>
-                           {% if vm.power == 'on' %}
-                              {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Powered on', 'finops')} %}
-                           {% elseif vm.power == 'off' %}
-                              {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Powered off', 'finops')} %}
-                           {% else %}
-                              {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Unknown', 'finops')} %}
-                           {% endif %}
+                           {% include '@finops/_vm_power.html.twig' with {power: vm.power} %}
                         </td>
                         <td>{{ vm.node }}{% if vm.pool %}<div class="small text-muted">{{ vm.pool }}</div>{% endif %}</td>
                         <td class="text-end">{{ vm.vcpu }}</td>
@@ -137,30 +131,7 @@
                         <td class="text-end">{{ vm.disk_gb }}</td>
                         <td class="text-end">{{ vm.monthly_cost|number_format(2, '.', ' ') }} {{ vm.currency }}</td>
                         <td>
-                           {% if vm.linked %}
-                              {% include '@finops/_badge.html.twig' with {kind: 'ok', label: vm.linked} %}
-                           {% elseif vm.suggestion %}
-                              <div class="small">
-                                 <i class="ti ti-bulb me-1"></i>{{ vm.suggestion.name }}
-                                 <span class="text-muted">({{ vm.suggestion.by == 'uuid' ? __('same UUID', 'finops') : __('same name', 'finops') }})</span>
-                              </div>
-                              {% if can_link %}
-                                 <form method="post" action="{{ page_url }}" class="mt-1">
-                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
-                                    <input type="hidden" name="id" value="{{ account.id }}" />
-                                    <input type="hidden" name="vm" value="{{ vm.id }}" />
-                                    <input type="hidden" name="items_id" value="{{ vm.suggestion.id }}" />
-                                    <button type="submit" name="link" value="1" class="btn btn-sm btn-outline-primary">
-                                       <i class="ti ti-link me-1"></i>{{ __('Link', 'finops') }}
-                                    </button>
-                                 </form>
-                              {% endif %}
-                           {% else %}
-                              {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Not linked', 'finops')} %}
-                              {% if vm.resource_id and can_link %}
-                                 <div class="small mt-1"><a href="{{ resource_url }}?id={{ vm.resource_id }}"><i class="ti ti-link me-1"></i>{{ __('Choose an asset', 'finops') }}</a></div>
-                              {% endif %}
-                           {% endif %}
+                           {% include '@finops/_vm_link.html.twig' with {account_id: account.id} %}
                         </td>
                      </tr>
                   {% endfor %}

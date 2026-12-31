@@ -24,7 +24,9 @@ use GlpiPlugin\Finops\AzureSubscription;
 use GlpiPlugin\Finops\ChargebackRule;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
+use GlpiPlugin\Finops\Files\AllowedFolders;
 use GlpiPlugin\Finops\GcpAccount;
+use GlpiPlugin\Finops\ImportSource;
 use GlpiPlugin\Finops\M365Tenant;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
@@ -35,6 +37,7 @@ use GlpiPlugin\Finops\ScalewayAccount;
 use GlpiPlugin\Finops\SetupWizard;
 use GlpiPlugin\Finops\Source\SourceRegistry;
 use GlpiPlugin\Finops\SupportRates;
+use GlpiPlugin\Finops\VirtPlatform;
 
 // Page de configuration du plugin (Configuration > Plugins > FinOps) : le seul endroit où le plugin
 // se règle (charte commune, section 9), en onglets. Droit de configuration de GLPI.
@@ -148,6 +151,11 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'gcp_accounts' => $tab === ConfigPage::TAB_SOURCES ? GcpAccount::listing() : [],
     'gcp_action'   => Menu::url('gcp'),
     'gcp_limits'   => GcpAccount::limits(),
+    // Fichiers lus automatiquement (issue #24), sans leurs secrets.
+    'file_sources' => $tab === ConfigPage::TAB_SOURCES ? ImportSource::listing() : [],
+    'file_action'  => Menu::url('importsource'),
+    'file_folders' => AllowedFolders::all(),
+    'file_task_on' => ImportSource::taskIsOn(),
     // Organisations Scaleway (issue #27), sans leur clé.
     'scaleway_accounts' => $tab === ConfigPage::TAB_SOURCES ? ScalewayAccount::listing() : [],
     'scaleway_action'   => Menu::url('scaleway'),
@@ -161,6 +169,10 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'sangfor_accounts' => $tab === ConfigPage::TAB_SOURCES ? SangforAccount::listing() : [],
     'sangfor_action'   => Menu::url('sangfor'),
     'currency'         => Config::defaultCurrency(),
+    // Plateformes de virtualisation sur site (issue #10), sans identifiant ni secret.
+    'virt_platforms' => $tab === ConfigPage::TAB_SOURCES ? VirtPlatform::listing() : [],
+    'virt_action'    => Menu::url('virtualization'),
+    'virt_kinds'     => VirtPlatform::kinds(),
     // Clusters Kubernetes lus par OpenCost (issue #131), sans leur jeton.
     'opencost_clusters' => $tab === ConfigPage::TAB_SOURCES ? OpenCostCluster::listing() : [],
     'opencost_action'   => Menu::url('opencost'),

@@ -7875,11 +7875,11 @@ msgid "Amount or date missing in GLPI"
 msgstr "Amount or date missing in GLPI"
 
 msgid ""
-"A license assigned to no equipment follows its software. A person who uses a"
-" license or a contract takes a share, like an item."
+"A license assigned to no equipment follows its software. A person who uses a "
+"license or a contract takes a share, like an item."
 msgstr ""
-"A license assigned to no equipment follows its software. A person who uses a"
-" license or a contract takes a share, like an item."
+"A license assigned to no equipment follows its software. A person who uses a "
+"license or a contract takes a share, like an item."
 
 msgid ""
 "An application linked to another one keeps its own cost. The purchase price "
@@ -8018,11 +8018,11 @@ msgid "Applications without a known cost"
 msgstr "Applications without a known cost"
 
 msgid ""
-"Look at the most expensive applications, then open one to see its detail and"
-" what has no known cost."
+"Look at the most expensive applications, then open one to see its detail and "
+"what has no known cost."
 msgstr ""
-"Look at the most expensive applications, then open one to see its detail and"
-" what has no known cost."
+"Look at the most expensive applications, then open one to see its detail and "
+"what has no known cost."
 
 msgid "No application in your entities yet."
 msgstr "No application in your entities yet."
@@ -8032,11 +8032,11 @@ msgstr "No application of your entities matches this name."
 
 #, php-format
 msgid ""
-"Only the first %1$d of %2$d applications are listed; the total includes them"
-" all. Search by name to find another one."
+"Only the first %1$d of %2$d applications are listed; the total includes them "
+"all. Search by name to find another one."
 msgstr ""
-"Only the first %1$d of %2$d applications are listed; the total includes them"
-" all. Search by name to find another one."
+"Only the first %1$d of %2$d applications are listed; the total includes them "
+"all. Search by name to find another one."
 
 msgid "Open the applications of GLPI"
 msgstr "Open the applications of GLPI"
@@ -8045,8 +8045,7 @@ msgid "Partial for you"
 msgstr "Partial for you"
 
 msgid "The applications are not shown: your profile cannot read them in GLPI."
-msgstr ""
-"The applications are not shown: your profile cannot read them in GLPI."
+msgstr "The applications are not shown: your profile cannot read them in GLPI."
 
 msgid ""
 "This does not mean that they are free: link their billed resources, "
@@ -8081,11 +8080,9 @@ msgid "Google Cloud estimate failed: %s"
 msgstr "Google Cloud estimate failed: %s"
 
 msgid ""
-"Estimate the volume first: a BigQuery query is billed by the volume it "
-"reads."
+"Estimate the volume first: a BigQuery query is billed by the volume it reads."
 msgstr ""
-"Estimate the volume first: a BigQuery query is billed by the volume it "
-"reads."
+"Estimate the volume first: a BigQuery query is billed by the volume it reads."
 
 msgid "Google Cloud read failed, the costs already read are kept: %s"
 msgstr "Google Cloud read failed, the costs already read are kept: %s"
@@ -8147,11 +8144,11 @@ msgid "The query is not finished yet: try again in a few minutes."
 msgstr "The query is not finished yet: try again in a few minutes."
 
 msgid ""
-"Too many cost lines to read at once: reduce the number of months, or use the"
-" standard export."
+"Too many cost lines to read at once: reduce the number of months, or use the "
+"standard export."
 msgstr ""
-"Too many cost lines to read at once: reduce the number of months, or use the"
-" standard export."
+"Too many cost lines to read at once: reduce the number of months, or use the "
+"standard export."
 
 msgid "Google refused the query: check the table."
 msgstr "Google refused the query: check the table."
@@ -8171,13 +8168,13 @@ msgid "Give the connection a name."
 msgstr "Give the connection a name."
 
 msgid ""
-"Enter the full name of the table that Cloud Billing exports: "
-"project.dataset.gcp_billing_export_v1_... (standard) or "
-"project.dataset.gcp_billing_export_resource_v1_... (detailed)."
+"Enter the full name of the table that Cloud Billing exports: project.dataset."
+"gcp_billing_export_v1_... (standard) or project.dataset."
+"gcp_billing_export_resource_v1_... (detailed)."
 msgstr ""
-"Enter the full name of the table that Cloud Billing exports: "
-"project.dataset.gcp_billing_export_v1_... (standard) or "
-"project.dataset.gcp_billing_export_resource_v1_... (detailed)."
+"Enter the full name of the table that Cloud Billing exports: project.dataset."
+"gcp_billing_export_v1_... (standard) or project.dataset."
+"gcp_billing_export_resource_v1_... (detailed)."
 
 msgid ""
 "A project ID has 6 to 30 characters: lowercase letters, digits and hyphens."
@@ -8292,11 +8289,9 @@ msgstr ""
 "for free."
 
 msgid ""
-"In Google Cloud, turn on the standard or detailed billing export to "
-"BigQuery."
+"In Google Cloud, turn on the standard or detailed billing export to BigQuery."
 msgstr ""
-"In Google Cloud, turn on the standard or detailed billing export to "
-"BigQuery."
+"In Google Cloud, turn on the standard or detailed billing export to BigQuery."
 
 msgid "Invoice months: the current one and the previous ones."
 msgstr "Invoice months: the current one and the previous ones."
@@ -8316,11 +8311,9 @@ msgid "Service account key (JSON)"
 msgstr "Service account key (JSON)"
 
 msgid ""
-"The detailed export adds the cost of each resource and reads a larger "
-"volume."
+"The detailed export adds the cost of each resource and reads a larger volume."
 msgstr ""
-"The detailed export adds the cost of each resource and reads a larger "
-"volume."
+"The detailed export adds the cost of each resource and reads a larger volume."
 
 msgid ""
 "The plugin only reads. The key is encrypted by GLPI and never shown again."
@@ -8441,11 +8434,19 @@ msgid "A contract already exists for this commitment."
 msgstr "A contract already exists for this commitment."
 
 #, php-format
-msgid "Nothing saved: the rates of a closed month cannot change (%s). Reopen the month first."
-msgstr "Nothing saved: the rates of a closed month cannot change (%s). Reopen the month first."
+msgid ""
+"Nothing saved: the rates of a closed month cannot change (%s). Reopen the "
+"month first."
+msgstr ""
+"Nothing saved: the rates of a closed month cannot change (%s). Reopen the "
+"month first."
 
-msgid "You need the rights of the plugin on the root entity: the rates apply to every entity."
-msgstr "You need the rights of the plugin on the root entity: the rates apply to every entity."
+msgid ""
+"You need the rights of the plugin on the root entity: the rates apply to "
+"every entity."
+msgstr ""
+"You need the rights of the plugin on the root entity: the rates apply to "
+"every entity."
 
 msgid "Choose a reference currency in the plugin configuration first."
 msgstr "Choose a reference currency in the plugin configuration first."
@@ -8464,11 +8465,19 @@ msgid "Rate saved for %1$s: 1 %2$s = %3$s %4$s."
 msgstr "Rate saved for %1$s: 1 %2$s = %3$s %4$s."
 
 #, php-format
-msgid "Give a month (YYYY-MM), a three-letter currency other than %s and a rate above zero."
-msgstr "Give a month (YYYY-MM), a three-letter currency other than %s and a rate above zero."
+msgid ""
+"Give a month (YYYY-MM), a three-letter currency other than %s and a rate "
+"above zero."
+msgstr ""
+"Give a month (YYYY-MM), a three-letter currency other than %s and a rate "
+"above zero."
 
-msgid "Nothing imported: the first line must name the columns month, currency and rate."
-msgstr "Nothing imported: the first line must name the columns month, currency and rate."
+msgid ""
+"Nothing imported: the first line must name the columns month, currency and "
+"rate."
+msgstr ""
+"Nothing imported: the first line must name the columns month, currency and "
+"rate."
 
 #, php-format
 msgid "%d rate imported."
@@ -8477,8 +8486,12 @@ msgstr[0] "%d rate imported."
 msgstr[1] "%d rates imported."
 
 #, php-format
-msgid "Cloud commitment read by FinOps. Provider: %1$s. End date given by the export: %2$s."
-msgstr "Cloud commitment read by FinOps. Provider: %1$s. End date given by the export: %2$s."
+msgid ""
+"Cloud commitment read by FinOps. Provider: %1$s. End date given by the "
+"export: %2$s."
+msgstr ""
+"Cloud commitment read by FinOps. Provider: %1$s. End date given by the "
+"export: %2$s."
 
 #, php-format
 msgid "Converted into %s"
@@ -8487,17 +8500,29 @@ msgstr "Converted into %s"
 msgid "Enter the monthly rates"
 msgstr "Enter the monthly rates"
 
-msgid "Partial total: a monthly rate is missing, so these amounts are not converted and not in the total."
-msgstr "Partial total: a monthly rate is missing, so these amounts are not converted and not in the total."
+msgid ""
+"Partial total: a monthly rate is missing, so these amounts are not converted "
+"and not in the total."
+msgstr ""
+"Partial total: a monthly rate is missing, so these amounts are not converted "
+"and not in the total."
 
-msgid "The rates are entered in Management > FinOps > Import, by a person who may import costs in the root entity."
-msgstr "The rates are entered in Management > FinOps > Import, by a person who may import costs in the root entity."
+msgid ""
+"The rates are entered in Management > FinOps > Import, by a person who may "
+"import costs in the root entity."
+msgstr ""
+"The rates are entered in Management > FinOps > Import, by a person who may "
+"import costs in the root entity."
 
 msgid "Converted total"
 msgstr "Converted total"
 
-msgid "Each amount is multiplied by the rate of its own month. Only the totals are rounded: the total can differ from the sum of the months by a few cents."
-msgstr "Each amount is multiplied by the rate of its own month. Only the totals are rounded: the total can differ from the sum of the months by a few cents."
+msgid ""
+"Each amount is multiplied by the rate of its own month. Only the totals are "
+"rounded: the total can differ from the sum of the months by a few cents."
+msgstr ""
+"Each amount is multiplied by the rate of its own month. Only the totals are "
+"rounded: the total can differ from the sum of the months by a few cents."
 
 #, php-format
 msgid "No rate for %s: not converted"
@@ -8519,19 +8544,29 @@ msgstr "Not converted: %s"
 msgid "Rates used, month by month"
 msgstr "Rates used, month by month"
 
-msgid "Delete this rate? The amounts of this month will no longer be converted."
-msgstr "Delete this rate? The amounts of this month will no longer be converted."
+msgid ""
+"Delete this rate? The amounts of this month will no longer be converted."
+msgstr ""
+"Delete this rate? The amounts of this month will no longer be converted."
 
 msgid "Enter a rate"
 msgstr "Enter a rate"
 
 #, php-format
-msgid "Example: if 1 USD is worth 0.92 %s, enter 0.92. If your source gives the opposite (1 %s = 1.087 USD), enter 1 divided by that number."
-msgstr "Example: if 1 USD is worth 0.92 %s, enter 0.92. If your source gives the opposite (1 %s = 1.087 USD), enter 1 divided by that number."
+msgid ""
+"Example: if 1 USD is worth 0.92 %s, enter 0.92. If your source gives the "
+"opposite (1 %s = 1.087 USD), enter 1 divided by that number."
+msgstr ""
+"Example: if 1 USD is worth 0.92 %s, enter 0.92. If your source gives the "
+"opposite (1 %s = 1.087 USD), enter 1 divided by that number."
 
 #, php-format
-msgid "First line: month, currency, rate. A reference_currency column is optional; when present, it must contain %s. If one line is wrong, nothing is imported."
-msgstr "First line: month, currency, rate. A reference_currency column is optional; when present, it must contain %s. If one line is wrong, nothing is imported."
+msgid ""
+"First line: month, currency, rate. A reference_currency column is optional; "
+"when present, it must contain %s. If one line is wrong, nothing is imported."
+msgstr ""
+"First line: month, currency, rate. A reference_currency column is optional; "
+"when present, it must contain %s. If one line is wrong, nothing is imported."
 
 msgid "Import rates from a CSV file"
 msgstr "Import rates from a CSV file"
@@ -8543,8 +8578,10 @@ msgid "Monthly exchange rates"
 msgstr "Monthly exchange rates"
 
 #, php-format
-msgid "Only the %d most recent rates are listed; the older ones are still used."
-msgstr "Only the %d most recent rates are listed; the older ones are still used."
+msgid ""
+"Only the %d most recent rates are listed; the older ones are still used."
+msgstr ""
+"Only the %d most recent rates are listed; the older ones are still used."
 
 msgid "Rate"
 msgstr "Rate"
@@ -8563,11 +8600,19 @@ msgstr "Save the exchange rate"
 msgid "The rate is the value of 1 unit of the other currency, in %s."
 msgstr "The rate is the value of 1 unit of the other currency, in %s."
 
-msgid "The rates are the same for all the entities. Nothing is fetched from the Internet. Once a month is closed, its rates can no longer be changed or deleted; a rate still missing can be added."
-msgstr "The rates are the same for all the entities. Nothing is fetched from the Internet. Once a month is closed, its rates can no longer be changed or deleted; a rate still missing can be added."
+msgid ""
+"The rates are the same for all the entities. Nothing is fetched from the "
+"Internet. Once a month is closed, its rates can no longer be changed or "
+"deleted; a rate still missing can be added."
+msgstr ""
+"The rates are the same for all the entities. Nothing is fetched from the "
+"Internet. Once a month is closed, its rates can no longer be changed or "
+"deleted; a rate still missing can be added."
 
-msgid "To enter rates, make the root entity active: they apply to every entity."
-msgstr "To enter rates, make the root entity active: they apply to every entity."
+msgid ""
+"To enter rates, make the root entity active: they apply to every entity."
+msgstr ""
+"To enter rates, make the root entity active: they apply to every entity."
 
 #, php-format
 msgid "Value of 1 unit, in %s"
@@ -8591,11 +8636,23 @@ msgid_plural "%d lines without a public price, left out"
 msgstr[0] "%d line without a public price, left out"
 msgstr[1] "%d lines without a public price, left out"
 
-msgid "All the usage of a service is counted, even what no commitment can cover (storage, network...): the exports do not tell them apart. The figure can therefore be lower than in the console of the provider."
-msgstr "All the usage of a service is counted, even what no commitment can cover (storage, network...): the exports do not tell them apart. The figure can therefore be lower than in the console of the provider."
+msgid ""
+"All the usage of a service is counted, even what no commitment can cover "
+"(storage, network...): the exports do not tell them apart. The figure can "
+"therefore be lower than in the console of the provider."
+msgstr ""
+"All the usage of a service is counted, even what no commitment can cover "
+"(storage, network...): the exports do not tell them apart. The figure can "
+"therefore be lower than in the console of the provider."
 
-msgid "Amortized amounts: an upfront payment is spread over its term. \"Not in the export\": for Azure, import the amortized cost export instead of the actual one; AWS leaves these columns empty for some services."
-msgstr "Amortized amounts: an upfront payment is spread over its term. \"Not in the export\": for Azure, import the amortized cost export instead of the actual one; AWS leaves these columns empty for some services."
+msgid ""
+"Amortized amounts: an upfront payment is spread over its term. \"Not in the "
+"export\": for Azure, import the amortized cost export instead of the actual "
+"one; AWS leaves these columns empty for some services."
+msgstr ""
+"Amortized amounts: an upfront payment is spread over its term. \"Not in the "
+"export\": for Azure, import the amortized cost export instead of the actual "
+"one; AWS leaves these columns empty for some services."
 
 msgid "Cannot be calculated"
 msgstr "Cannot be calculated"
@@ -8624,11 +8681,21 @@ msgstr "Create the contract in GLPI"
 msgid "End dates"
 msgstr "End dates"
 
-msgid "Import a FOCUS export, an AWS Cost and Usage Report or an Azure cost export. Files imported before this version must be deleted from the import log, then imported again."
-msgstr "Import a FOCUS export, an AWS Cost and Usage Report or an Azure cost export. Files imported before this version must be deleted from the import log, then imported again."
+msgid ""
+"Import a FOCUS export, an AWS Cost and Usage Report or an Azure cost export. "
+"Files imported before this version must be deleted from the import log, then "
+"imported again."
+msgstr ""
+"Import a FOCUS export, an AWS Cost and Usage Report or an Azure cost export. "
+"Files imported before this version must be deleted from the import log, then "
+"imported again."
 
-msgid "Look first at the commitments that end soon, then at those with a large unused amount."
-msgstr "Look first at the commitments that end soon, then at those with a large unused amount."
+msgid ""
+"Look first at the commitments that end soon, then at those with a large "
+"unused amount."
+msgstr ""
+"Look first at the commitments that end soon, then at those with a large "
+"unused amount."
 
 msgid "No commitment data yet"
 msgstr "No commitment data yet"
@@ -8645,8 +8712,12 @@ msgstr "No usage line in the files of this month."
 msgid "Not in the export"
 msgstr "Not in the export"
 
-msgid "Only AWS Cost and Usage Reports give the end date of a commitment. Azure and FOCUS exports do not: check it with the provider."
-msgstr "Only AWS Cost and Usage Reports give the end date of a commitment. Azure and FOCUS exports do not: check it with the provider."
+msgid ""
+"Only AWS Cost and Usage Reports give the end date of a commitment. Azure and "
+"FOCUS exports do not: check it with the provider."
+msgstr ""
+"Only AWS Cost and Usage Reports give the end date of a commitment. Azure and "
+"FOCUS exports do not: check it with the provider."
 
 #, php-format
 msgid "Only the first %1$d of %2$d rows are listed."
@@ -8655,11 +8726,21 @@ msgstr "Only the first %1$d of %2$d rows are listed."
 msgid "Public price not in the export"
 msgstr "Public price not in the export"
 
-msgid "The contract carries the end date, so that GLPI can send its contract alerts if they are on in the entity. It has no amount: the costs are already imported."
-msgstr "The contract carries the end date, so that GLPI can send its contract alerts if they are on in the entity. It has no amount: the costs are already imported."
+msgid ""
+"The contract carries the end date, so that GLPI can send its contract alerts "
+"if they are on in the entity. It has no amount: the costs are already "
+"imported."
+msgstr ""
+"The contract carries the end date, so that GLPI can send its contract alerts "
+"if they are on in the entity. It has no amount: the costs are already "
+"imported."
 
-msgid "This page shows whether your cloud commitments (reservations, savings plans) are used, and when they end."
-msgstr "This page shows whether your cloud commitments (reservations, savings plans) are used, and when they end."
+msgid ""
+"This page shows whether your cloud commitments (reservations, savings plans) "
+"are used, and when they end."
+msgstr ""
+"This page shows whether your cloud commitments (reservations, savings plans) "
+"are used, and when they end."
 
 msgid "Unused"
 msgstr "Unused"
@@ -8676,8 +8757,16 @@ msgstr "Utilization"
 msgid "Utilization: how much of what you committed to was used"
 msgstr "Utilization: how much of what you committed to was used"
 
-msgid "Leave empty for no conversion. With a code (EUR, USD, GBP...), a converted total is also shown next to the original amounts, using the monthly rates entered in Management > FinOps > Import. The original amounts are never changed."
-msgstr "Leave empty for no conversion. With a code (EUR, USD, GBP...), a converted total is also shown next to the original amounts, using the monthly rates entered in Management > FinOps > Import. The original amounts are never changed."
+msgid ""
+"Leave empty for no conversion. With a code (EUR, USD, GBP...), a converted "
+"total is also shown next to the original amounts, using the monthly rates "
+"entered in Management > FinOps > Import. The original amounts are never "
+"changed."
+msgstr ""
+"Leave empty for no conversion. With a code (EUR, USD, GBP...), a converted "
+"total is also shown next to the original amounts, using the monthly rates "
+"entered in Management > FinOps > Import. The original amounts are never "
+"changed."
 
 msgid "Reference currency"
 msgstr "Reference currency"
@@ -8685,8 +8774,1084 @@ msgstr "Reference currency"
 msgid "Commitments"
 msgstr "Commitments"
 
-msgid "Reservations and savings plans: check that they are used, and see when they end."
-msgstr "Reservations and savings plans: check that they are used, and see when they end."
+msgid ""
+"Reservations and savings plans: check that they are used, and see when they "
+"end."
+msgstr ""
+"Reservations and savings plans: check that they are used, and see when they "
+"end."
 
-msgid "Amounts in different currencies are added up only once converted into the reference currency, at the rate of their month."
-msgstr "Amounts in different currencies are added up only once converted into the reference currency, at the rate of their month."
+msgid ""
+"Amounts in different currencies are added up only once converted into the "
+"reference currency, at the rate of their month."
+msgstr ""
+"Amounts in different currencies are added up only once converted into the "
+"reference currency, at the rate of their month."
+
+msgid "Source saved. Click \"Test\" to check that GLPI can read it."
+msgstr "Source saved. Click \"Test\" to check that GLPI can read it."
+
+msgid "Source saved."
+msgstr "Source saved."
+
+msgid "Source deleted; the costs already imported are kept."
+msgstr "Source deleted; the costs already imported are kept."
+
+#, php-format
+msgid "%1$s: the test failed. %2$s"
+msgstr "%1$s: the test failed. %2$s"
+
+#, php-format
+msgid "%1$s: the test works. %2$s"
+msgstr "%1$s: the test works. %2$s"
+
+#, php-format
+msgid "Read failed, the costs already imported are kept: %s"
+msgstr "Read failed, the costs already imported are kept: %s"
+
+msgid "This file will be read again at the next read."
+msgstr "This file will be read again at the next read."
+
+#, php-format
+msgid ""
+"This file was replaced, and %d line already imported is no longer in it. "
+"Importing it would count revised costs twice: delete its previous import in "
+"the import log, then click \"Read again\"."
+msgid_plural ""
+"This file was replaced, and %d lines already imported are no longer in it. "
+"Importing it would count revised costs twice: delete its previous import in "
+"the import log, then click \"Read again\"."
+msgstr[0] ""
+"This file was replaced, and %d line already imported is no longer in it. "
+"Importing it would count revised costs twice: delete its previous import in "
+"the import log, then click \"Read again\"."
+msgstr[1] ""
+"This file was replaced, and %d lines already imported are no longer in it. "
+"Importing it would count revised costs twice: delete its previous import in "
+"the import log, then click \"Read again\"."
+
+#, php-format
+msgid "First rejected line: %1$d. %2$s"
+msgstr "First rejected line: %1$d. %2$s"
+
+msgid "Same content as a file already read: nothing to import."
+msgstr "Same content as a file already read: nothing to import."
+
+msgid "This folder is not in the list of folders allowed on the GLPI server."
+msgstr "This folder is not in the list of folders allowed on the GLPI server."
+
+msgid "This folder does not exist on the GLPI server, or GLPI may not open it."
+msgstr ""
+"This folder does not exist on the GLPI server, or GLPI may not open it."
+
+msgid ""
+"GLPI may not read this folder or one of its subfolders: give read access to "
+"the account of the web server."
+msgstr ""
+"GLPI may not read this folder or one of its subfolders: give read access to "
+"the account of the web server."
+
+#, php-format
+msgid "More than %d files here: choose a more precise folder or prefix."
+msgstr "More than %d files here: choose a more precise folder or prefix."
+
+msgid ""
+"The storage cannot be reached: check its address, the network, the proxy and "
+"its certificate."
+msgstr ""
+"The storage cannot be reached: check its address, the network, the proxy and "
+"its certificate."
+
+msgid ""
+"The storage refused the identifiers: check the key or the application, and "
+"its secret."
+msgstr ""
+"The storage refused the identifiers: check the key or the application, and "
+"its secret."
+
+msgid ""
+"The storage refused access: check the key or application, then its right to "
+"list and read files."
+msgstr ""
+"The storage refused access: check the key or application, then its right to "
+"list and read files."
+
+msgid "The bucket or container does not exist at this address."
+msgstr "The bucket or container does not exist at this address."
+
+msgid "The bucket is in another region: correct the region or the address."
+msgstr "The bucket is in another region: correct the region or the address."
+
+msgid ""
+"The clock of the GLPI server is wrong: the storage refuses its requests."
+msgstr ""
+"The clock of the GLPI server is wrong: the storage refuses its requests."
+
+msgid "The storage limits the number of calls: try again later."
+msgstr "The storage limits the number of calls: try again later."
+
+msgid "The storage is unavailable: try again later."
+msgstr "The storage is unavailable: try again later."
+
+msgid "The settings of this source are incomplete."
+msgstr "The settings of this source are incomplete."
+
+msgid "This source is already being read: try again in a few minutes."
+msgstr "This source is already being read: try again in a few minutes."
+
+msgid ""
+"GLPI could not save the costs of a file: it will be read again next time."
+msgstr ""
+"GLPI could not save the costs of a file: it will be read again next time."
+
+msgid "GLPI may not open this file: check its access rights."
+msgstr "GLPI may not open this file: check its access rights."
+
+msgid "This file is in an archive tier: restore it in the storage first."
+msgstr "This file is in an archive tier: restore it in the storage first."
+
+msgid "The storage sent an unexpected answer."
+msgstr "The storage sent an unexpected answer."
+
+msgid "Automatic file source"
+msgid_plural "Automatic file sources"
+msgstr[0] "Automatic file source"
+msgstr[1] "Automatic file sources"
+
+msgid "Server folder"
+msgstr "Server folder"
+
+msgid "S3 storage"
+msgstr "S3 storage"
+
+msgid "Azure Blob"
+msgstr "Azure Blob"
+
+msgid "Give the source a name."
+msgstr "Give the source a name."
+
+msgid ""
+"Not saved: you need the right to import costs in this entity, because the "
+"source will create costs in it."
+msgstr ""
+"Not saved: you need the right to import costs in this entity, because the "
+"source will create costs in it."
+
+msgid ""
+"The entity cannot change once files have been read: add another source "
+"instead."
+msgstr ""
+"The entity cannot change once files have been read: add another source "
+"instead."
+
+msgid "Choose a type of source."
+msgstr "Choose a type of source."
+
+msgid ""
+"The address of the storage is its name or IP address, with an optional port, "
+"without path."
+msgstr ""
+"The address of the storage is its name or IP address, with an optional port, "
+"without path."
+
+msgid "Give the region, for example eu-west-3."
+msgstr "Give the region, for example eu-west-3."
+
+msgid ""
+"Give the exact name of the bucket (lowercase letters, digits, dots and "
+"hyphens)."
+msgstr ""
+"Give the exact name of the bucket (lowercase letters, digits, dots and "
+"hyphens)."
+
+msgid ""
+"Give the access key ID and the secret access key as shown by the storage, "
+"without spaces."
+msgstr ""
+"Give the access key ID and the secret access key as shown by the storage, "
+"without spaces."
+
+msgid ""
+"Not saved: the storage address or the certificate check changed. Enter the "
+"secret access key again: a saved key is only used with the storage it was "
+"entered for."
+msgstr ""
+"Not saved: the storage address or the certificate check changed. Enter the "
+"secret access key again: a saved key is only used with the storage it was "
+"entered for."
+
+msgid "A storage account name has 3 to 24 lowercase letters and digits."
+msgstr "A storage account name has 3 to 24 lowercase letters and digits."
+
+msgid "A container name has 3 to 63 lowercase letters, digits and hyphens."
+msgstr "A container name has 3 to 63 lowercase letters, digits and hyphens."
+
+msgid "The prefix is too long or contains forbidden characters."
+msgstr "The prefix is too long or contains forbidden characters."
+
+msgid ""
+"GLPI can open it, but it has no cost file yet (.csv or .txt, compressed or "
+"not)."
+msgstr ""
+"GLPI can open it, but it has no cost file yet (.csv or .txt, compressed or "
+"not)."
+
+#, php-format
+msgid "%1$d cost file found, %2$d to read."
+msgid_plural "%1$d cost files found, %2$d to read."
+msgstr[0] "%1$d cost file found, %2$d to read."
+msgstr[1] "%1$d cost files found, %2$d to read."
+
+#, php-format
+msgid "First one: %s."
+msgstr "First one: %s."
+
+#, php-format
+msgid "%d other file ignored."
+msgid_plural "%d other files ignored."
+msgstr[0] "%d other file ignored."
+msgstr[1] "%d other files ignored."
+
+msgid "No new file imported."
+msgstr "No new file imported."
+
+#, php-format
+msgid "%1$d file imported, new cost lines: %2$d."
+msgid_plural "%1$d files imported, new cost lines: %2$d."
+msgstr[0] "%1$d file imported, new cost lines: %2$d."
+msgstr[1] "%1$d files imported, new cost lines: %2$d."
+
+#, php-format
+msgid "%d file not imported, to check."
+msgid_plural "%d files not imported, to check."
+msgstr[0] "%d file not imported, to check."
+msgstr[1] "%d files not imported, to check."
+
+#, php-format
+msgid "%d more file will be read next time."
+msgid_plural "%d more files will be read next time."
+msgstr[0] "%d more file will be read next time."
+msgstr[1] "%d more files will be read next time."
+
+#, php-format
+msgid "%d file still being written: it will be read next time."
+msgid_plural "%d files still being written: they will be read next time."
+msgstr[0] "%d file still being written: it will be read next time."
+msgstr[1] "%d files still being written: they will be read next time."
+
+msgid "Reads the new cost files of the folders and storages set for it"
+msgstr "Reads the new cost files of the folders and storages set for it"
+
+msgid "Files read automatically"
+msgstr "Files read automatically"
+
+msgid ""
+"Cost files dropped in a folder of the GLPI server, an S3 bucket or an Azure "
+"Blob container, in any of the file formats listed here."
+msgstr ""
+"Cost files dropped in a folder of the GLPI server, an S3 bucket or an Azure "
+"Blob container, in any of the file formats listed here."
+
+msgid "Add a server folder"
+msgstr "Add a server folder"
+
+msgid "Add an Azure Blob container"
+msgstr "Add an Azure Blob container"
+
+msgid "Add an S3 storage"
+msgstr "Add an S3 storage"
+
+msgid "Allowed folder"
+msgstr "Allowed folder"
+
+msgid "Automatic action disabled"
+msgstr "Automatic action disabled"
+
+msgid "Bucket"
+msgstr "Bucket"
+
+msgid "Container"
+msgstr "Container"
+
+msgid ""
+"Create an access key for GLPI only, limited to listing the bucket and "
+"reading its files:"
+msgstr ""
+"Create an access key for GLPI only, limited to listing the bucket and "
+"reading its files:"
+
+msgid ""
+"Delete this source? The costs already imported are kept, but the list of "
+"files already read is lost."
+msgstr ""
+"Delete this source? The costs already imported are kept, but the list of "
+"files already read is lost."
+
+msgid ""
+"Files encrypted with a customer KMS key also need the kms:Decrypt action on "
+"this key."
+msgstr ""
+"Files encrypted with a customer KMS key also need the kms:Decrypt action on "
+"this key."
+
+msgid "Files in its subfolders are read too."
+msgstr "Files in its subfolders are read too."
+
+msgid ""
+"For safety, the folders GLPI may read are listed on the server, in the file "
+"config/local_define.php of GLPI, for example:"
+msgstr ""
+"For safety, the folders GLPI may read are listed on the server, in the file "
+"config/local_define.php of GLPI, for example:"
+
+msgid ""
+"GLPI takes the new cost files from the places below, in the same formats as "
+"on the import page, and never changes them. The results are shown in "
+"Management > FinOps > Import."
+msgstr ""
+"GLPI takes the new cost files from the places below, in the same formats as "
+"on the import page, and never changes them. The results are shown in "
+"Management > FinOps > Import."
+
+msgid "Give access to a container, Microsoft documentation"
+msgstr "Give access to a container, Microsoft documentation"
+
+msgid ""
+"Google Cloud Storage: address storage.googleapis.com, with an HMAC key of a "
+"service account that has the Storage Object Viewer role (not tested on a "
+"real account)."
+msgstr ""
+"Google Cloud Storage: address storage.googleapis.com, with an HMAC key of a "
+"service account that has the Storage Object Viewer role (not tested on a "
+"real account)."
+
+msgid "HMAC keys"
+msgstr "HMAC keys"
+
+msgid ""
+"Leave empty for Amazon S3. For another storage (MinIO, OVHcloud, "
+"Scaleway...), the address given by the provider, without the bucket name."
+msgstr ""
+"Leave empty for Amazon S3. For another storage (MinIO, OVHcloud, "
+"Scaleway...), the address given by the provider, without the bucket name."
+
+msgid "No folder is allowed on this server."
+msgstr "No folder is allowed on this server."
+
+msgid ""
+"Only for a storage of your own network: the identity of the server is no "
+"longer checked."
+msgstr ""
+"Only for a storage of your own network: the identity of the server is no "
+"longer checked."
+
+msgid "Place"
+msgstr "Place"
+
+msgid ""
+"Prefer an export of a finished month. An export remade every day under a new "
+"name can hold the same costs with revised amounts: they would be counted "
+"twice, as with an import by hand. A file replaced under the same name is "
+"safe: if lines already imported have changed, it is set aside for someone to "
+"check."
+msgstr ""
+"Prefer an export of a finished month. An export remade every day under a new "
+"name can hold the same costs with revised amounts: they would be counted "
+"twice, as with an import by hand. A file replaced under the same name is "
+"safe: if lines already imported have changed, it is set aside for someone to "
+"check."
+
+msgid "Prefix (optional)"
+msgstr "Prefix (optional)"
+
+msgid "Reads only the files whose path starts with this text."
+msgstr "Reads only the files whose path starts with this text."
+
+msgid ""
+"Register an application in Microsoft Entra ID for GLPI only, create a client "
+"secret for it, then give it the Storage Blob Data Reader role on the "
+"container, and nothing else."
+msgstr ""
+"Register an application in Microsoft Entra ID for GLPI only, create a client "
+"secret for it, then give it the Storage Blob Data Reader role on the "
+"container, and nothing else."
+
+msgid "S3 policies, AWS documentation"
+msgstr "S3 policies, AWS documentation"
+
+msgid "Shown on the import page, for example the provider and the customer."
+msgstr "Shown on the import page, for example the provider and the customer."
+
+msgid "Storage account"
+msgstr "Storage account"
+
+msgid "Storage address"
+msgstr "Storage address"
+
+msgid "Subfolder (optional)"
+msgstr "Subfolder (optional)"
+
+msgid "Tenant ID"
+msgstr "Tenant ID"
+
+msgid "Test"
+msgstr "Test"
+
+msgid ""
+"The costs of the files are created in this entity. You need the right to "
+"import costs in it."
+msgstr ""
+"The costs of the files are created in this entity. You need the right to "
+"import costs in it."
+
+msgid "The region of the bucket. MinIO uses us-east-1 unless set otherwise."
+msgstr "The region of the bucket. MinIO uses us-east-1 unless set otherwise."
+
+#, php-format
+msgid ""
+"The scheduled task \"%s\" is disabled when the plugin is installed: enable "
+"it in Setup > Automatic actions."
+msgstr ""
+"The scheduled task \"%s\" is disabled when the plugin is installed: enable "
+"it in Setup > Automatic actions."
+
+msgid "This list is set on the server, not here: see the explanation above."
+msgstr "This list is set on the server, not here: see the explanation above."
+
+msgid "Which exports to choose?"
+msgstr "Which exports to choose?"
+
+msgid ""
+"Without this line, only the folder files/_plugins/finops/import of GLPI is "
+"allowed: create it, then drop the files in it. The account of the web server "
+"only needs to read them."
+msgstr ""
+"Without this line, only the folder files/_plugins/finops/import of GLPI is "
+"allowed: create it, then drop the files in it. The account of the web server "
+"only needs to read them."
+
+#, php-format
+msgid "%d file to check"
+msgid_plural "%d files to check"
+msgstr[0] "%d file to check"
+msgstr[1] "%d files to check"
+
+msgid "Already read"
+msgstr "Already read"
+
+msgid ""
+"GLPI takes the new cost files from a server folder or an online storage, "
+"with the same checks as a file uploaded by hand. A file is read only once, "
+"and is never moved, changed or deleted."
+msgstr ""
+"GLPI takes the new cost files from a server folder or an online storage, "
+"with the same checks as a file uploaded by hand. A file is read only once, "
+"and is never moved, changed or deleted."
+
+msgid "Import deleted"
+msgstr "Import deleted"
+
+msgid "Last files read"
+msgstr "Last files read"
+
+msgid "Manage the folders and storages"
+msgstr "Manage the folders and storages"
+
+msgid "No folder or storage yet."
+msgstr "No folder or storage yet."
+
+#, php-format
+msgid ""
+"Nothing is read by itself for now: an administrator must turn on the "
+"automatic action \"%s\" (Setup > Automatic actions). \"Read now\" works "
+"without it."
+msgstr ""
+"Nothing is read by itself for now: an administrator must turn on the "
+"automatic action \"%s\" (Setup > Automatic actions). \"Read now\" works "
+"without it."
+
+msgid "Read again"
+msgstr "Read again"
+
+msgid "Read only when someone clicks \"Read now\"."
+msgstr "Read only when someone clicks \"Read now\"."
+
+msgid "Refused"
+msgstr "Refused"
+
+msgid ""
+"A view keeps a question you ask often, for example the cost of each service "
+"last month."
+msgstr ""
+"A view keeps a question you ask often, for example the cost of each service "
+"last month."
+
+msgid "Create your first view"
+msgstr "Create your first view"
+
+msgid ""
+"Give it a name, a period and a grouping: it is then one click away, or sent "
+"to you."
+msgstr ""
+"Give it a name, a period and a grouping: it is then one click away, or sent "
+"to you."
+
+msgid "Personal"
+msgstr "Personal"
+
+msgid "Shared"
+msgstr "Shared"
+
+msgid "Sharing"
+msgstr "Sharing"
+
+#, php-format
+msgid "%d new line"
+msgid_plural "%d new lines"
+msgstr[0] "%d new line"
+msgstr[1] "%d new lines"
+
+msgid "Virtualization platform saved."
+msgstr "Virtualization platform saved."
+
+#, php-format
+msgid ""
+"The platform was not read, the inventory and the costs already read are "
+"kept: %s"
+msgstr ""
+"The platform was not read, the inventory and the costs already read are "
+"kept: %s"
+
+msgid "Virtualization platform deleted; the costs already read are kept."
+msgstr "Virtualization platform deleted; the costs already read are kept."
+
+#, php-format
+msgid "The connection works: %d machines are visible."
+msgstr "The connection works: %d machines are visible."
+
+#, php-format
+msgid "The connection failed: %s"
+msgstr "The connection failed: %s"
+
+msgid "Prices saved."
+msgstr "Prices saved."
+
+msgid "Prices deleted."
+msgstr "Prices deleted."
+
+msgid ""
+"Virtual machines imported from a CSV file made by a PowerShell command, with "
+"a daily cost from their allocations and your prices."
+msgstr ""
+"Virtual machines imported from a CSV file made by a PowerShell command, with "
+"a daily cost from their allocations and your prices."
+
+msgid ""
+"Virtual machines and LXC containers read in read-only mode, with a daily "
+"cost from their allocations and your prices."
+msgstr ""
+"Virtual machines and LXC containers read in read-only mode, with a daily "
+"cost from their allocations and your prices."
+
+msgid ""
+"Virtual machines read from vCenter in read-only mode, or from a CSV file, "
+"with a daily cost from their allocations and your prices."
+msgstr ""
+"Virtual machines read from vCenter in read-only mode, or from a CSV file, "
+"with a daily cost from their allocations and your prices."
+
+msgid ""
+"Read automatically from Sangfor SCP and the virtualization platforms; in a "
+"CSV file, a tag such as power=off."
+msgstr ""
+"Read automatically from Sangfor SCP and the virtualization platforms; in a "
+"CSV file, a tag such as power=off."
+
+msgid "Virtualization platform"
+msgid_plural "Virtualization platforms"
+msgstr[0] "Virtualization platform"
+msgstr[1] "Virtualization platforms"
+
+msgid "Choose the type of platform."
+msgstr "Choose the type of platform."
+
+msgid ""
+"The entity cannot change once costs have been read: add another platform "
+"instead."
+msgstr ""
+"The entity cannot change once costs have been read: add another platform "
+"instead."
+
+msgid ""
+"The address of the platform is its name or IP address, and an optional port, "
+"without path."
+msgstr ""
+"The address of the platform is its name or IP address, and an optional port, "
+"without path."
+
+msgid "Write the token ID as user@realm!token (for example glpi@pve!finops)."
+msgstr "Write the token ID as user@realm!token (for example glpi@pve!finops)."
+
+msgid "The account and its secret are required."
+msgstr "The account and its secret are required."
+
+msgid "The account or its secret is too long or not printable."
+msgstr "The account or its secret is too long or not printable."
+
+msgid ""
+"Not saved: the server address or the certificate check changed. Enter the "
+"account and its secret again: a saved login is only used with the server it "
+"was entered for."
+msgstr ""
+"Not saved: the server address or the certificate check changed. Enter the "
+"account and its secret again: a saved login is only used with the server it "
+"was entered for."
+
+msgid "Give the name of the host or of the cluster."
+msgstr "Give the name of the host or of the cluster."
+
+msgid "Give at least one price."
+msgstr "Give at least one price."
+
+#, php-format
+msgid ""
+"Reading of %1$s: %2$d machines, %3$d new cost lines, %4$d already known, "
+"%5$d amounts corrected."
+msgstr ""
+"Reading of %1$s: %2$d machines, %3$d new cost lines, %4$d already known, "
+"%5$d amounts corrected."
+
+#, php-format
+msgid "%d machine has no cost: a price is missing."
+msgid_plural "%d machines have no cost: a price is missing."
+msgstr[0] "%d machine has no cost: a price is missing."
+msgstr[1] "%d machines have no cost: a price is missing."
+
+#, php-format
+msgid "%d machine has no cost: its allocations could not be read."
+msgid_plural "%d machines have no cost: their allocations could not be read."
+msgstr[0] "%d machine has no cost: its allocations could not be read."
+msgstr[1] "%d machines have no cost: their allocations could not be read."
+
+#, php-format
+msgid ""
+"%d line of the file was rejected (invalid date, no host, no identifier or "
+"duplicate)."
+msgid_plural ""
+"%d lines of the file were rejected (invalid date, no host, no identifier or "
+"duplicate)."
+msgstr[0] ""
+"%d line of the file was rejected (invalid date, no host, no identifier or "
+"duplicate)."
+msgstr[1] ""
+"%d lines of the file were rejected (invalid date, no host, no identifier or "
+"duplicate)."
+
+msgid "Reads every day the virtualization platforms marked for it"
+msgstr "Reads every day the virtualization platforms marked for it"
+
+msgid "The platform cannot be reached (address, network, proxy or firewall)."
+msgstr "The platform cannot be reached (address, network, proxy or firewall)."
+
+msgid ""
+"The certificate of the platform is not trusted: install its authority on the "
+"GLPI server, or allow self-signed certificates for this platform."
+msgstr ""
+"The certificate of the platform is not trusted: install its authority on the "
+"GLPI server, or allow self-signed certificates for this platform."
+
+msgid "The platform refused the login: check the account or the token."
+msgstr "The platform refused the login: check the account or the token."
+
+msgid "The account or the token has no read right on the virtual machines."
+msgstr "The account or the token has no read right on the virtual machines."
+
+msgid ""
+"This address does not answer like the API of this platform: check the "
+"address, the port and the version."
+msgstr ""
+"This address does not answer like the API of this platform: check the "
+"address, the port and the version."
+
+msgid "The platform is unavailable: try again later."
+msgstr "The platform is unavailable: try again later."
+
+msgid ""
+"No virtual machine is visible: give the account or the token its read-only "
+"role on all the machines."
+msgstr ""
+"No virtual machine is visible: give the account or the token its read-only "
+"role on all the machines."
+
+msgid "The platform sent an unexpected answer."
+msgstr "The platform sent an unexpected answer."
+
+msgid "No virtual machine in this file."
+msgstr "No virtual machine in this file."
+
+msgid "The file mixes several days: import one file per day."
+msgstr "The file mixes several days: import one file per day."
+
+msgid "The day of the file is in the future: check the clock of the host."
+msgstr "The day of the file is in the future: check the clock of the host."
+
+msgid ""
+"Nodes come from AWS, Azure, OVHcloud, Sangfor, a virtualization platform or "
+"a cost file: keep the first choice, no total changes. With the second one, "
+"the costs are added once each month is over. You can change your mind: the "
+"months that are not closed are computed again."
+msgstr ""
+"Nodes come from AWS, Azure, OVHcloud, Sangfor, a virtualization platform or "
+"a cost file: keep the first choice, no total changes. With the second one, "
+"the costs are added once each month is over. You can change your mind: the "
+"months that are not closed are computed again."
+
+msgid ""
+"An API token with the read-only role PVEAuditor on the virtual machines. One "
+"node is enough to read the whole cluster. On a node, as root:"
+msgstr ""
+"An API token with the read-only role PVEAuditor on the virtual machines. One "
+"node is enough to read the whole cluster. On a node, as root:"
+
+msgid ""
+"An account of vCenter Server 7.0 or later with the predefined role Read-"
+"only, given on the vCenter object and propagated to its children. The plugin "
+"opens a session, reads the clusters, the hosts and the virtual machines, "
+"then closes the session. The account and its password are encrypted by GLPI "
+"and never shown again."
+msgstr ""
+"An account of vCenter Server 7.0 or later with the predefined role Read-"
+"only, given on the vCenter object and propagated to its children. The plugin "
+"opens a session, reads the clusters, the hosts and the virtual machines, "
+"then closes the session. The account and its password are encrypted by GLPI "
+"and never shown again."
+
+msgid ""
+"Hyper-V is read from a CSV file: add the platform with its prices here, then "
+"find the PowerShell command and the file to choose in Management > FinOps > "
+"Import."
+msgstr ""
+"Hyper-V is read from a CSV file: add the platform with its prices here, then "
+"find the PowerShell command and the file to choose in Management > FinOps > "
+"Import."
+
+msgid "No account, a file"
+msgstr "No account, a file"
+
+msgid ""
+"Proxmox shows the secret of the token only once. The plugin only reads "
+"(virtual machines and LXC containers, without the templates). The token and "
+"its secret are encrypted by GLPI and never shown again."
+msgstr ""
+"Proxmox shows the secret of the token only once. The plugin only reads "
+"(virtual machines and LXC containers, without the templates). The token and "
+"its secret are encrypted by GLPI and never shown again."
+
+msgid ""
+"The vCenter API does not say which machines are templates. If your inventory "
+"shows templates, remove the read right of the account on them, or import the "
+"CSV file made by the PowerCLI command given in Management > FinOps > Import: "
+"it leaves them out."
+msgstr ""
+"The vCenter API does not say which machines are templates. If your inventory "
+"shows templates, remove the read right of the account on them, or import the "
+"CSV file made by the PowerCLI command given in Management > FinOps > Import: "
+"it leaves them out."
+
+msgid ""
+"A replica (Hyper-V Replica) is a separate machine, not linked by its UUID: "
+"it reserves its own disk."
+msgstr ""
+"A replica (Hyper-V Replica) is a separate machine, not linked by its UUID: "
+"it reserves its own disk."
+
+msgid ""
+"Disk is the maximum size of the virtual disks. A physical disk, or a disk "
+"that cannot be read from this host, is counted apart and reported."
+msgstr ""
+"Disk is the maximum size of the virtual disks. A physical disk, or a disk "
+"that cannot be read from this host, is counted apart and reported."
+
+msgid ""
+"In PowerCLI, after Connect-VIServer with an account that can only read. The "
+"command only reads, leaves out the templates, and writes one CSV file for "
+"the whole vCenter to import here."
+msgstr ""
+"In PowerCLI, after Connect-VIServer with an account that can only read. The "
+"command only reads, leaves out the templates, and writes one CSV file for "
+"the whole vCenter to import here."
+
+msgid ""
+"Memory is the startup memory: with dynamic memory, the memory really used "
+"can be higher or lower."
+msgstr ""
+"Memory is the startup memory: with dynamic memory, the memory really used "
+"can be higher or lower."
+
+msgid ""
+"On each Hyper-V host, in a PowerShell window opened as administrator. The "
+"command only reads, and writes one CSV file to import here. The plugin never "
+"connects to the host."
+msgstr ""
+"On each Hyper-V host, in a PowerShell window opened as administrator. The "
+"command only reads, and writes one CSV file to import here. The plugin never "
+"connects to the host."
+
+msgid ""
+"Reading by the API and importing this file on the same day never counts a "
+"machine twice: both use the vCenter identifier of the machine."
+msgstr ""
+"Reading by the API and importing this file on the same day never counts a "
+"machine twice: both use the vCenter identifier of the machine."
+
+msgid ""
+"Run it every day, for example with the task scheduler: a day without a file "
+"has no cost."
+msgstr ""
+"Run it every day, for example with the task scheduler: a day without a file "
+"has no cost."
+
+#, php-format
+msgid "Add a %s platform"
+msgstr "Add a %s platform"
+
+msgid "Address"
+msgstr "Address"
+
+msgid "Applies to"
+msgstr "Applies to"
+
+msgid "CSV file only"
+msgstr "CSV file only"
+
+msgid "Cluster"
+msgstr "Cluster"
+
+msgid ""
+"Delete this platform, its prices and its inventory? The costs already read "
+"are kept."
+msgstr ""
+"Delete this platform, its prices and its inventory? The costs already read "
+"are kept."
+
+msgid ""
+"For the machines of one host or of one cluster. The host comes first, then "
+"the cluster, then the platform. An empty field takes the more general price."
+msgstr ""
+"For the machines of one host or of one cluster. The host comes first, then "
+"the cluster, then the platform. An empty field takes the more general price."
+
+msgid "Host"
+msgstr "Host"
+
+msgid "How is the cost computed?"
+msgstr "How is the cost computed?"
+
+msgid "Missing: no cost"
+msgstr "Missing: no cost"
+
+msgid ""
+"Name as shown in the inventory. Entering the same name again replaces its "
+"prices."
+msgstr ""
+"Name as shown in the inventory. Entering the same name again replaces its "
+"prices."
+
+msgid "On-premises virtualization"
+msgstr "On-premises virtualization"
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Price missing in the general grid"
+msgstr "Price missing in the general grid"
+
+msgid "Price of the platform"
+msgstr "Price of the platform"
+
+msgid ""
+"Prices of the whole platform. An empty field is a missing price: the "
+"machines that need it are reported and get no cost. Changing a price does "
+"not change the days already read, except today if you read again."
+msgstr ""
+"Prices of the whole platform. An empty field is a missing price: the "
+"machines that need it are reported and get no cost. Changing a price does "
+"not change the days already read, except today if you read again."
+
+#, php-format
+msgid "Prices per host (%s)"
+msgstr "Prices per host (%s)"
+
+#, php-format
+msgid "Prices per host or cluster (%s)"
+msgstr "Prices per host or cluster (%s)"
+
+msgid "Read every day"
+msgstr "Read every day"
+
+msgid "Read it every day"
+msgstr "Read it every day"
+
+msgid ""
+"Recommended: a day without a reading has no cost. Also enable the automatic "
+"action virtplatforms in Setup > Automatic actions."
+msgstr ""
+"Recommended: a day without a reading has no cost. Also enable the automatic "
+"action virtplatforms in Setup > Automatic actions."
+
+msgid "Save these prices"
+msgstr "Save these prices"
+
+msgid "Secret saved, encrypted"
+msgstr "Secret saved, encrypted"
+
+msgid "The only address called for this platform. No redirect is followed."
+msgstr "The only address called for this platform. No redirect is followed."
+
+msgid ""
+"To import only CSV files, leave the address, the user and the password empty."
+msgstr ""
+"To import only CSV files, leave the address, the user and the password empty."
+
+msgid "Token ID"
+msgstr "Token ID"
+
+msgid "User"
+msgstr "User"
+
+msgid "With its domain, for example glpi@vsphere.local."
+msgstr "With its domain, for example glpi@vsphere.local."
+
+msgid "Written user@realm!token, for example glpi@pve!finops."
+msgstr "Written user@realm!token, for example glpi@pve!finops."
+
+msgid "general price"
+msgstr "general price"
+
+#, php-format
+msgid "CSV file of %s"
+msgstr "CSV file of %s"
+
+msgid "Import the file"
+msgstr "Import the file"
+
+msgid "Manage the virtualization platforms and their prices"
+msgstr "Manage the virtualization platforms and their prices"
+
+msgid "No virtualization platform yet."
+msgstr "No virtualization platform yet."
+
+#, php-format
+msgid "PowerShell command that makes the CSV file (%s)"
+msgstr "PowerShell command that makes the CSV file (%s)"
+
+msgid "Read the on-premises virtualization"
+msgstr "Read the on-premises virtualization"
+
+msgid ""
+"Reads the virtual machines with their allocations, in read-only mode, and "
+"adds the cost of the day from your prices. A failed read writes nothing: the "
+"inventory and the costs already read stay as they are."
+msgstr ""
+"Reads the virtual machines with their allocations, in read-only mode, and "
+"adds the cost of the day from your prices. A failed read writes nothing: the "
+"inventory and the costs already read stay as they are."
+
+msgid ""
+": the plugin does not add the purchase price of the hosts, so include its "
+"amortization in your prices. Leave out the support contracts and the "
+"licenses already counted in the Contracts and licenses page. If a Kubernetes "
+"cluster read by OpenCost runs on these machines, keep the choice \"only "
+"split them\" for this cluster."
+msgstr ""
+": the plugin does not add the purchase price of the hosts, so include its "
+"amortization in your prices. Leave out the support contracts and the "
+"licenses already counted in the Contracts and licenses page. If a Kubernetes "
+"cluster read by OpenCost runs on these machines, keep the choice \"only "
+"split them\" for this cluster."
+
+msgid ""
+"A day without a reading has no cost: it is listed in the inventory, never "
+"estimated. Reading the same day again corrects its amounts, except in a "
+"closed month."
+msgstr ""
+"A day without a reading has no cost: it is listed in the inventory, never "
+"estimated. Reading the same day again corrects its amounts, except in a "
+"closed month."
+
+msgid ""
+"A machine powered off, saved or suspended when it is read only costs its "
+"disk, which stays reserved."
+msgstr ""
+"A machine powered off, saved or suspended when it is read only costs its "
+"disk, which stays reserved."
+
+msgid ""
+"A missing price is not a zero price: the machine is reported and gets no "
+"cost. Write 0 for what is free."
+msgstr ""
+"A missing price is not a zero price: the machine is reported and gets no "
+"cost. Write 0 for what is free."
+
+msgid ""
+"Cost of a day = (vCPU, memory and disk allocated x your monthly prices) / "
+"number of days in the month, with one line per machine and per day read."
+msgstr ""
+"Cost of a day = (vCPU, memory and disk allocated x your monthly prices) / "
+"number of days in the month, with one line per machine and per day read."
+
+#, php-format
+msgid "%s disk of unknown size, not counted"
+msgid_plural "%s disks of unknown size, not counted"
+msgstr[0] "%s disk of unknown size, not counted"
+msgstr[1] "%s disks of unknown size, not counted"
+
+#, php-format
+msgid "%s without a cost"
+msgstr "%s without a cost"
+
+#, php-format
+msgid ": %s day with a cost."
+msgid_plural ": %s days with a cost."
+msgstr[0] ": %s day with a cost."
+msgstr[1] ": %s days with a cost."
+
+msgid "Allocations not read"
+msgstr "Allocations not read"
+
+msgid ""
+"Check the machines without a cost and the days without a reading, then "
+"confirm the proposed links one by one. Nothing is linked without your click."
+msgstr ""
+"Check the machines without a cost and the days without a reading, then "
+"confirm the proposed links one by one. Nothing is linked without your click."
+
+#, php-format
+msgid "Cost of a full month in this state: %s"
+msgstr "Cost of a full month in this state: %s"
+
+msgid "Days read"
+msgstr "Days read"
+
+#, php-format
+msgid "Days without a cost (not read, price missing or month closed): %s."
+msgstr "Days without a cost (not read, price missing or month closed): %s."
+
+msgid "LXC container"
+msgstr "LXC container"
+
+msgid "No virtual machine read yet."
+msgstr "No virtual machine read yet."
+
+msgid "Price missing"
+msgstr "Price missing"
+
+msgid ""
+"See the machines of a virtualization platform and what they cost, and link "
+"each one to its computer in GLPI."
+msgstr ""
+"See the machines of a virtualization platform and what they cost, and link "
+"each one to its computer in GLPI."
+
+msgid "Set the prices"
+msgstr "Set the prices"

@@ -1,0 +1,284 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Plateformes de virtualisation sur site (issue #10), onglet « Sources de coûts » de la configuration : liste,
+   ajout, modification, suppression, test et prix par hôte ou par cluster. L'identifiant et le secret ne sont
+   jamais réaffichés. #}
+
+{% macro price_fields(row, suffix, inherited) %}
+   {% for field, label in {
+      'price_vcpu': __('Price of one vCPU', 'finops'),
+      'price_ram_gb': __('Price of 1 GB of memory', 'finops'),
+      'price_disk_gb': __('Price of 1 GB of disk', 'finops'),
+   } %}
+      <div class="form-field row col-12 mb-2">
+         <label class="col-form-label col-xxl-5 text-xxl-end" for="finops-virt-{{ field }}-{{ suffix }}">{{ label }}</label>
+         <div class="col-xxl-7 field-container">
+            <input type="number" class="form-control" name="{{ field }}" id="finops-virt-{{ field }}-{{ suffix }}"
+                   min="0" max="1000000" step="any" value="{{ row and row[field] is not null ? row[field] * 1 : '' }}"
+                   placeholder="{{ inherited ? __('Price of the platform', 'finops') : __('Missing: no cost', 'finops') }}" />
+         </div>
+      </div>
+   {% endfor %}
+{% endmacro %}
+
+{% macro platform_form(platform, kind, product, virt_action, entity, currency) %}
+   {% import 'components/form/fields_macros.html.twig' as fields %}
+   {% set creation = platform is null %}
+   {% set suffix = creation ? 'new-' ~ kind : platform.id %}
+   <form method="post" action="{{ virt_action }}" autocomplete="off">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+      <input type="hidden" name="_form" value="1" />
+      {% if creation %}
+         <input type="hidden" name="kind" value="{{ kind }}" />
+      {% else %}
+         <input type="hidden" name="id" value="{{ platform.id }}" />
+      {% endif %}
+      {{ fields.textField('name', creation ? '' : platform.name, __('Name'), {
+         'required': true,
+         'add_field_html': '<div class="form-hint">' ~ __('Shown in the import journal, for example the site or the cluster.', 'finops')|e ~ '</div>',
+      }) }}
+      {{ fields.dropdownField('Entity', 'entities_id', creation ? entity : platform.entities_id, __('Entity'), {
+         'add_field_html': '<div class="form-hint">' ~ __('The cost lines and virtual machines read belong to this entity.', 'finops')|e ~ '</div>',
+      }) }}
+      {% if product.api %}
+         {% set required = creation and not product.file ? 'required' : '' %}
+         {% if product.file %}
+            <p class="small text-muted">{{ __('To import only CSV files, leave the address, the user and the password empty.', 'finops') }}</p>
+         {% endif %}
+         <div class="form-field row col-12 mb-2">
+            <label class="col-form-label col-xxl-5 text-xxl-end" for="finops-virt-host-{{ suffix }}">{{ __('Address', 'finops') }}</label>
+            <div class="col-xxl-7 field-container">
+               <div class="input-group">
+                  <span class="input-group-text">https://</span>
+                  <input type="text" class="form-control" name="api_host" id="finops-virt-host-{{ suffix }}" {{ product.file ? '' : 'required' }}
+                         maxlength="200" placeholder="{{ kind }}.example.org" value="{{ creation ? '' : platform.api_host }}" />
+                  <span class="input-group-text">:</span>
+                  <input type="number" class="form-control" style="max-width: 7rem;" name="api_port" min="1" max="65535"
+                         placeholder="443" aria-label="{{ __('Port') }}" value="{{ creation ? product.port : platform.api_port }}" />
+               </div>
+               <div class="form-hint">{{ __('The only address called for this platform. No redirect is followed.', 'finops') }}</div>
+            </div>
+         </div>
+         {% for field, label in {
+            'login': kind == 'proxmox' ? __('Token ID', 'finops') : __('User', 'finops'),
+            'secret': kind == 'proxmox' ? __('Secret', 'finops') : __('Password', 'finops'),
+         } %}
+            <div class="form-field row col-12 mb-2">
+               <label class="col-form-label col-xxl-5 text-xxl-end" for="finops-virt-{{ field }}-{{ suffix }}">{{ label }}</label>
+               <div class="col-xxl-7 field-container">
+                  <input type="password" class="form-control" name="{{ field }}" value="" autocomplete="new-password"
+                         id="finops-virt-{{ field }}-{{ suffix }}" maxlength="255" {{ required }}
+                         placeholder="{{ creation or not platform.keys_set ? '' : __('Saved, unchanged if left empty', 'finops') }}" />
+                  {% if field == 'login' and kind == 'proxmox' %}
+                     <div class="form-hint">{{ __('Written user@realm!token, for example glpi@pve!finops.', 'finops') }}</div>
+                  {% elseif field == 'login' %}
+                     <div class="form-hint">{{ __('With its domain, for example glpi@vsphere.local.', 'finops') }}</div>
+                  {% endif %}
+               </div>
+            </div>
+         {% endfor %}
+         <div class="form-field row col-12 mb-2">
+            <div class="col-xxl-5"></div>
+            <div class="col-xxl-7 field-container">
+               <label class="form-check">
+                  <input class="form-check-input" type="checkbox" name="allow_self_signed" value="1"{{ not creation and platform.allow_self_signed ? ' checked' : '' }} />
+                  <span class="form-check-label">{{ __('Accept a self-signed certificate', 'finops') }}</span>
+               </label>
+               <div class="form-hint">{{ __('Off by default: the identity of the server is then no longer checked. Installing the authority of the certificate on the GLPI server is safer.', 'finops') }}</div>
+               <label class="form-check mt-2">
+                  <input class="form-check-input" type="checkbox" name="is_scheduled" value="1"{{ not creation and platform.is_scheduled ? ' checked' : '' }} />
+                  <span class="form-check-label">{{ __('Read it every day', 'finops') }}</span>
+               </label>
+               <div class="form-hint">{{ __('Recommended: a day without a reading has no cost. Also enable the automatic action virtplatforms in Setup > Automatic actions.', 'finops') }}</div>
+            </div>
+         </div>
+      {% endif %}
+      <h4 class="subheader mt-3">{{ __('Price grid (per month)', 'finops') }}</h4>
+      <p class="small text-muted">{{ __('Prices of the whole platform. An empty field is a missing price: the machines that need it are reported and get no cost. Changing a price does not change the days already read, except today if you read again.', 'finops') }}</p>
+      {{ _self.price_fields(platform, suffix, false) }}
+      {{ fields.textField('currency', creation ? currency : platform.currency, __('Currency', 'finops'), {
+         'maxlength': 3,
+         'add_field_html': '<div class="form-hint">' ~ __('ISO 4217 code of the prices (EUR, USD...).', 'finops')|e ~ '</div>',
+      }) }}
+      <button type="submit" name="{{ creation ? 'add' : 'update' }}" value="1" class="btn btn-primary">
+         <i class="ti ti-device-floppy me-1"></i>{{ creation ? __('Add') : __('Save') }}
+      </button>
+   </form>
+{% endmacro %}
+
+{% macro own_prices(platform, virt_action) %}
+   <p class="small text-muted">{{ __('For the machines of one host or of one cluster. The host comes first, then the cluster, then the platform. An empty field takes the more general price.', 'finops') }}</p>
+   {% if platform.prices is not empty %}
+      <div class="table-responsive mb-3">
+         <table class="table table-sm table-vcenter">
+            <thead>
+               <tr>
+                  <th>{{ __('Applies to', 'finops') }}</th>
+                  <th class="text-end">{{ __('vCPU', 'finops') }}</th>
+                  <th class="text-end">{{ __('Memory (GB)', 'finops') }}</th>
+                  <th class="text-end">{{ __('Disk (GB)', 'finops') }}</th>
+                  <th></th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for price in platform.prices %}
+                  <tr>
+                     <td class="text-break">{{ price.scope == 'cluster' ? __('Cluster', 'finops') : __('Host', 'finops') }} <strong>{{ price.name }}</strong></td>
+                     {% for field in ['price_vcpu', 'price_ram_gb', 'price_disk_gb'] %}
+                        <td class="text-end">{% if price[field] is null %}<span class="text-muted">{{ __('general price', 'finops') }}</span>{% else %}{{ price[field] * 1 }} {{ platform.currency }}{% endif %}</td>
+                     {% endfor %}
+                     <td class="text-end">
+                        <form method="post" action="{{ virt_action }}" class="d-inline">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                           <input type="hidden" name="id" value="{{ platform.id }}" />
+                           <input type="hidden" name="price" value="{{ price.id }}" />
+                           <button type="submit" name="price_delete" value="1" class="btn btn-sm btn-ghost-danger">
+                              <i class="ti ti-trash me-1"></i>{{ __('Delete') }}
+                           </button>
+                        </form>
+                     </td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+   <form method="post" action="{{ virt_action }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+      <input type="hidden" name="id" value="{{ platform.id }}" />
+      <div class="form-field row col-12 mb-2">
+         <label class="col-form-label col-xxl-5 text-xxl-end" for="finops-virt-scope-{{ platform.id }}">{{ __('Applies to', 'finops') }}</label>
+         <div class="col-xxl-7 field-container">
+            <div class="input-group">
+               <select class="form-select" style="max-width: 9rem;" name="scope" id="finops-virt-scope-{{ platform.id }}">
+                  <option value="host">{{ __('Host', 'finops') }}</option>
+                  {% if platform.clusters %}<option value="cluster">{{ __('Cluster', 'finops') }}</option>{% endif %}
+               </select>
+               <input type="text" class="form-control" name="name" required maxlength="255"
+                      list="finops-virt-names-{{ platform.id }}" aria-label="{{ __('Name') }}" />
+               <datalist id="finops-virt-names-{{ platform.id }}">
+                  {% for name in platform.known_names %}<option value="{{ name }}"></option>{% endfor %}
+               </datalist>
+            </div>
+            <div class="form-hint">{{ __('Name as shown in the inventory. Entering the same name again replaces its prices.', 'finops') }}</div>
+         </div>
+      </div>
+      {{ _self.price_fields(null, 'own-' ~ platform.id, true) }}
+      <button type="submit" name="price_save" value="1" class="btn btn-primary">
+         <i class="ti ti-device-floppy me-1"></i>{{ __('Save these prices', 'finops') }}
+      </button>
+   </form>
+{% endmacro %}
+
+<div class="card mt-3" style="max-width: 1100px;">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-stack-2 me-2"></i>{{ __('On-premises virtualization', 'finops') }}</h3>
+   </div>
+   <div class="card-body">
+      <div class="alert alert-info">
+         <div>
+            <h4 class="alert-title"><i class="ti ti-calculator me-1"></i>{{ __('How is the cost computed?', 'finops') }}</h4>
+            {% include '@finops/_virt_rules.html.twig' %}
+         </div>
+      </div>
+      {% if virt_platforms is not empty %}
+         <div class="table-responsive mb-3">
+            <table class="table table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Name') }}</th>
+                     <th>{{ __('Entity') }}</th>
+                     <th>{{ __('Settings', 'finops') }}</th>
+                     <th>{{ __('Last read', 'finops') }}</th>
+                     <th></th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for platform in virt_platforms %}
+                     <tr>
+                        <td><strong>{{ platform.name }}</strong>
+                           <div class="small text-muted text-break">{{ platform.product }}{% if platform.url %}, {{ platform.url }}{% endif %}</div>
+                        </td>
+                        <td>{{ platform.entity }}</td>
+                        <td>
+                           {% if platform.api %}
+                              {% if platform.file and not platform.url %}
+                                 {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('CSV file only', 'finops')} %}
+                              {% elseif platform.keys_set %}
+                                 {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Secret saved, encrypted', 'finops')} %}
+                              {% else %}
+                                 {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Incomplete', 'finops')} %}
+                              {% endif %}
+                              {% if platform.is_scheduled %}
+                                 {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Read every day', 'finops')} %}
+                              {% endif %}
+                              {% if platform.allow_self_signed %}
+                                 {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Self-signed certificate accepted', 'finops')} %}
+                              {% endif %}
+                           {% endif %}
+                           {% if platform.price_vcpu is null or platform.price_ram_gb is null or platform.price_disk_gb is null %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Price missing in the general grid', 'finops')} %}
+                           {% endif %}
+                        </td>
+                        <td>{% include '@finops/_ovh_status.html.twig' with {account: platform} %}</td>
+                        <td class="text-end">
+                           {% if platform.api and platform.url %}
+                              <form method="post" action="{{ virt_action }}" class="d-inline">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                                 <input type="hidden" name="id" value="{{ platform.id }}" />
+                                 <button type="submit" name="test" value="1" class="btn btn-sm btn-outline-primary" {{ platform.keys_set ? '' : 'disabled' }}>
+                                    <i class="ti ti-plug-connected me-1"></i>{{ __('Test the connection', 'finops') }}
+                                 </button>
+                              </form>
+                           {% endif %}
+                           <form method="post" action="{{ virt_action }}" class="d-inline"
+                                 onsubmit="return confirm('{{ __('Delete this platform, its prices and its inventory? The costs already read are kept.', 'finops')|e('js') }}');">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                              <input type="hidden" name="id" value="{{ platform.id }}" />
+                              <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger">
+                                 <i class="ti ti-trash me-1"></i>{{ __('Delete') }}
+                              </button>
+                           </form>
+                        </td>
+                     </tr>
+                     <tr>
+                        <td colspan="5" class="border-top-0 pt-0">
+                           <details>
+                              <summary class="small"><i class="ti ti-pencil me-1"></i>{{ __('Edit') }}</summary>
+                              <div class="mt-2">{{ _self.platform_form(platform, platform.kind, virt_kinds[platform.kind], virt_action, entity, currency) }}</div>
+                           </details>
+                           <details class="mt-1">
+                              <summary class="small"><i class="ti ti-coins me-1"></i>{{ platform.clusters ? __('Prices per host or cluster (%s)', 'finops')|format(platform.prices|length) : __('Prices per host (%s)', 'finops')|format(platform.prices|length) }}</summary>
+                              <div class="mt-2">{{ _self.own_prices(platform, virt_action) }}</div>
+                           </details>
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+      {% for kind, product in virt_kinds %}
+         <details class="mb-2">
+            <summary><i class="ti ti-plus me-1"></i>{{ __('Add a %s platform', 'finops')|format(product.label) }}</summary>
+            <div class="mt-2">
+               {% include '@finops/_virt_access.html.twig' with {kind: kind} %}
+               {{ _self.platform_form(null, kind, product, virt_action, entity, currency) }}
+            </div>
+         </details>
+      {% endfor %}
+   </div>
+</div>

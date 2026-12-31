@@ -129,25 +129,63 @@ final class CsvCostParser
      */
     public function parseFile(string $path): array
     {
+        [$content, $error] = $this->readFile($path);
+
+        return $error === null ? $this->parseString($content) : self::fatal($error);
+    }
+
+    /**
+     * Contenu d'un fichier déposé, de taille bornée, décompressé si c'est un gzip.
+     *
+     * @return array{0: string, 1: ?string} Contenu et code d'erreur (null : lu).
+     */
+    public function readFile(string $path): array
+    {
         if (!is_file($path) || !is_readable($path)) {
-            return self::fatal(self::E_UNREADABLE);
+            return ['', self::E_UNREADABLE];
         }
         $size = filesize($path);
         if ($size === false || $size > $this->maxBytes) {
-            return self::fatal(self::E_TOO_LARGE);
+            return ['', self::E_TOO_LARGE];
         }
         $content = file_get_contents($path, false, null, 0, $this->maxBytes + 1);
         if ($content === false) {
-            return self::fatal(self::E_UNREADABLE);
+            return ['', self::E_UNREADABLE];
         }
         if (str_starts_with($content, "\x1F\x8B")) {
             $content = $this->gunzip($path);
             if (!is_string($content)) {
-                return self::fatal($content === null ? self::E_UNREADABLE : self::E_TOO_LARGE);
+                return ['', $content === null ? self::E_UNREADABLE : self::E_TOO_LARGE];
             }
         }
 
-        return $this->parseString($content);
+        return [$content, null];
+    }
+
+    /**
+     * Texte en UTF-8 sans marque d'ordre ; un contenu vide, binaire ou avec du code PHP est refusé.
+     *
+     * @return array{0: string, 1: ?string} Texte et code d'erreur (null : accepté).
+     */
+    public static function checkText(string $content): array
+    {
+        if (str_starts_with($content, "\xEF\xBB\xBF")) {
+            $content = substr($content, 3);
+        }
+        if (trim($content) === '') {
+            return ['', self::E_EMPTY];
+        }
+        if (str_contains($content, "\0")) {
+            return ['', self::E_BINARY];
+        }
+        if (preg_match('/<\?(php|=)/i', $content) === 1) {
+            return ['', self::E_CODE];
+        }
+
+        return [
+            mb_check_encoding($content, 'UTF-8') ? $content : mb_convert_encoding($content, 'UTF-8', 'Windows-1252'),
+            null,
+        ];
     }
 
     /**
@@ -190,20 +228,9 @@ final class CsvCostParser
         if (strlen($content) > $this->maxBytes) {
             return self::fatal(self::E_TOO_LARGE);
         }
-        if (str_starts_with($content, "\xEF\xBB\xBF")) {
-            $content = substr($content, 3);
-        }
-        if (trim($content) === '') {
-            return self::fatal(self::E_EMPTY);
-        }
-        if (str_contains($content, "\0")) {
-            return self::fatal(self::E_BINARY);
-        }
-        if (preg_match('/<\?(php|=)/i', $content) === 1) {
-            return self::fatal(self::E_CODE);
-        }
-        if (!mb_check_encoding($content, 'UTF-8')) {
-            $content = mb_convert_encoding($content, 'UTF-8', 'Windows-1252');
+        [$content, $error] = self::checkText($content);
+        if ($error !== null) {
+            return self::fatal($error);
         }
 
         $firstLine = strtok($content, "\r\n");
@@ -530,7 +557,7 @@ final class CsvCostParser
         return $map;
     }
 
-    private static function guessDelimiter(string $line): string
+    public static function guessDelimiter(string $line): string
     {
         $best = ',';
         $count = 0;

@@ -98,7 +98,8 @@ final class Underused
                 'label'  => __('Power state', 'finops'),
                 'tags'   => implode(', ', UnderusedMath::POWER_TAGS),
                 'source' => __(
-                    'Read automatically from Sangfor SCP; in a CSV file, a tag such as power=off.',
+                    'Read automatically from Sangfor SCP and the virtualization platforms; in a CSV file, a tag '
+                        . 'such as power=off.',
                     'finops'
                 ),
             ],

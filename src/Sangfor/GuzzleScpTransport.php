@@ -23,6 +23,7 @@ use GlpiPlugin\Finops\Compat\Http;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\GuzzleException;
+use GuzzleHttp\Exception\RequestException;
 
 /**
  * Transport réel : client HTTP livré avec GLPI, derrière le proxy de la configuration de GLPI, sans
@@ -65,7 +66,8 @@ final class GuzzleScpTransport implements ScpTransport
         }
         try {
             $response = $this->client->request($method, $url, $options);
-        } catch (ConnectException $e) {
+        } catch (ConnectException | RequestException $e) {
+            // Un certificat refusé (cURL 60) arrive en RequestException, un refus de connexion en ConnectException.
             $errno = (int) ($e->getHandlerContext()['errno'] ?? 0);
             throw new ScpException(
                 in_array($errno, self::TLS_ERRNO, true) ? ScpException::R_TLS : ScpException::R_NETWORK,

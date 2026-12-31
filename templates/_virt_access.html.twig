@@ -1,0 +1,44 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Compte à créer sur chaque type de plateforme (issue #10), avec les droits de lecture seulement. #}
+{% if kind == 'proxmox' %}
+   <div class="alert alert-info">
+      <div>
+         <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which account?', 'finops') }}</h4>
+         <p class="mb-2">{{ __('An API token with the read-only role PVEAuditor on the virtual machines. One node is enough to read the whole cluster. On a node, as root:', 'finops') }}</p>
+         <pre class="mb-2">pveum user add glpi@pve
+pveum acl modify /vms -user glpi@pve -role PVEAuditor
+pveum user token add glpi@pve finops -privsep 1
+pveum acl modify /vms -token 'glpi@pve!finops' -role PVEAuditor</pre>
+         <p class="mb-0">{{ __('Proxmox shows the secret of the token only once. The plugin only reads (virtual machines and LXC containers, without the templates). The token and its secret are encrypted by GLPI and never shown again.', 'finops') }}</p>
+      </div>
+   </div>
+{% elseif kind == 'vmware' %}
+   <div class="alert alert-info">
+      <div>
+         <h4 class="alert-title"><i class="ti ti-key me-1"></i>{{ __('Which account?', 'finops') }}</h4>
+         <p class="mb-2">{{ __('An account of vCenter Server 7.0 or later with the predefined role Read-only, given on the vCenter object and propagated to its children. The plugin opens a session, reads the clusters, the hosts and the virtual machines, then closes the session. The account and its password are encrypted by GLPI and never shown again.', 'finops') }}</p>
+         <p class="mb-0"><i class="ti ti-alert-triangle me-1"></i>{{ __('The vCenter API does not say which machines are templates. If your inventory shows templates, remove the read right of the account on them, or import the CSV file made by the PowerCLI command given in Management > FinOps > Import: it leaves them out.', 'finops') }}</p>
+      </div>
+   </div>
+{% elseif kind == 'hyperv' %}
+   <div class="alert alert-info">
+      <div>
+         <h4 class="alert-title"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('No account, a file', 'finops') }}</h4>
+         <p class="mb-0">{{ __('Hyper-V is read from a CSV file: add the platform with its prices here, then find the PowerShell command and the file to choose in Management > FinOps > Import.', 'finops') }}</p>
+      </div>
+   </div>
+{% endif %}

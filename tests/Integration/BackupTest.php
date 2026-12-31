@@ -514,15 +514,18 @@ final class BackupTest extends TestCase
         $tasks = array_column(CronTasks::TASKS, null, 'name');
         $this->assertSame(\GlpiPlugin\Finops\AwsAccount::CRON_NAME, 'awscostexplorer');
         $this->assertSame(\GlpiPlugin\Finops\AzureSubscription::CRON_NAME, 'azurecostdetails');
+        $this->assertSame(\GlpiPlugin\Finops\ImportSource::CRON_NAME, 'costfiles');
         $this->assertSame(\GlpiPlugin\Finops\BudgetMonitor::CRON_NAME, 'budgetalerts');
         $this->assertSame(\GlpiPlugin\Finops\CostAnomaly::CRON_NAME, 'costanomalies');
         $this->assertSame(\GlpiPlugin\Finops\OpenCostCluster::CRON_NAME, 'opencostallocation');
+        $this->assertSame(\GlpiPlugin\Finops\VirtPlatform::CRON_NAME, 'virtplatforms');
         $this->assertSame(\GlpiPlugin\Finops\M365Tenant::CRON_NAME, 'm365licenses');
         $this->assertSame(\GlpiPlugin\Finops\TimeCreditMonitor::CRON_NAME, 'timecreditalerts');
         $this->assertSame(WEEK_TIMESTAMP, $tasks['awscostexplorer']['frequency']);
         $this->assertSame(HOUR_TIMESTAMP, $tasks['azurecostdetails']['frequency']);
         $this->assertSame(DAY_TIMESTAMP, $tasks['budgetalerts']['frequency']);
         $this->assertSame(CronTask::STATE_DISABLE, $tasks['awscostexplorer']['options']['state']);
+        $this->assertSame(CronTask::STATE_DISABLE, $tasks['costfiles']['options']['state']);
         $this->assertSame(CronTask::MODE_INTERNAL, $tasks['costanomalies']['options']['mode']);
         // Toutes présentes sur l'instance (installation du plugin).
         $this->assertSame(array_keys($tasks), array_column(self::realCrons(), 'name'));
@@ -573,10 +576,10 @@ final class BackupTest extends TestCase
     }
 
     /**
-     * Aller-retour comme après une désinstallation, sur des copies de structure des neuf tables
-     * de comptes (IA, AWS, Azure, Google Cloud, Microsoft 365, OVHcloud, Sangfor, Scaleway, OpenCost) avec
-     * leurs vrais champs chiffrés : aucune valeur en clair dans le fichier, toutes relues après suppression
-     * puis restauration. Les vraies tables ne sont jamais écrites.
+     * Aller-retour comme après une désinstallation, sur des copies de structure des onze tables
+     * de comptes et de sources (fichiers, IA, AWS, Azure, Google Cloud, Microsoft 365, OVHcloud, Sangfor,
+     * Scaleway, OpenCost, virtualisation) avec leurs vrais champs chiffrés : aucune valeur en clair dans le
+     * fichier, toutes relues après suppression puis restauration. Les vraies tables ne sont jamais écrites.
      */
     public function testAccountKeysStayEncryptedThroughARoundTrip(): void
     {
@@ -594,7 +597,7 @@ final class BackupTest extends TestCase
             $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['finops'][] = $copy . '.' . $column;
             $clear[$copy][$column] = 'cle-fictive-' . $column . '-' . bin2hex(random_bytes(6));
         }
-        $this->assertCount(9, $copies);
+        $this->assertCount(11, $copies);
 
         try {
             foreach ($copies as $copy => $table) {
