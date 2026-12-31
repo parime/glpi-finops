@@ -26,7 +26,9 @@ use GlpiPlugin\Finops\Compat\Http;
  * détail technique ne contient jamais la clé, le jeton ni le texte renvoyé par Google.
  *
  * Codes d'erreur : https://docs.cloud.google.com/bigquery/docs/errors (champ « reason ») et, pour le jeton,
- * https://developers.google.com/identity/protocols/oauth2/service-account#error-codes
+ * https://developers.google.com/identity/protocols/oauth2/service-account#error-codes ; pour Recommender,
+ * https://google.aip.dev/193 (« status », « details ») et
+ * https://docs.cloud.google.com/recommender/quotas (429 quand le quota est dépassé).
  */
 final class GcpException extends \RuntimeException
 {
@@ -49,6 +51,16 @@ final class GcpException extends \RuntimeException
     public const R_REFUSED = 'refused';
     public const R_SERVER = 'server';
     public const R_RESPONSE = 'response';
+    /** Recommandations (issue #263). */
+    public const R_RECO_FORBIDDEN = 'reco_forbidden';
+    public const R_RECO_DISABLED = 'reco_disabled';
+    public const R_RECO_LOCATION = 'reco_location';
+    public const R_RECO_QUOTA = 'reco_quota';
+    public const R_RECO_NO_ZONE = 'reco_no_zone';
+    public const R_RECO_TOO_MANY = 'reco_too_many';
+
+    /** Séparateur entre le motif et le lieu dans l'état enregistré (absent des noms de projet et de zone). */
+    private const PLACE = '|';
 
     private const API_REASONS = [
         'unauthenticated'          => self::R_AUTH,
@@ -74,9 +86,50 @@ final class GcpException extends \RuntimeException
         429 => self::R_RATE,
     ];
 
-    public function __construct(public readonly string $reason, string $detail = '')
-    {
+    /**
+     * @param string $place Projet et zone en cause, tels que réglés dans le plugin (jamais un texte de Google).
+     */
+    public function __construct(
+        public readonly string $reason,
+        string $detail = '',
+        public readonly string $place = ''
+    ) {
         parent::__construct($detail === '' ? $reason : $reason . ': ' . $detail);
+    }
+
+    /** Motif et lieu, pour l'état de la dernière lecture. */
+    public function saved(): string
+    {
+        return $this->place === '' ? $this->reason : $this->reason . self::PLACE . $this->place;
+    }
+
+    public static function fromSaved(string $saved): self
+    {
+        [$reason, $place] = explode(self::PLACE, $saved, 2) + [1 => ''];
+
+        return new self($reason, '', $place);
+    }
+
+    /**
+     * Erreur de l'API Recommender. SERVICE_DISABLED est le motif documenté d'une API non activée
+     * (https://github.com/googleapis/googleapis/blob/master/google/api/error_reason.proto).
+     *
+     * @param array<string, mixed> $answer
+     */
+    public static function fromRecommender(int $status, array $answer, string $place): self
+    {
+        $error = is_array($answer['error'] ?? null) ? $answer['error'] : [];
+        $details = is_array($error['details'] ?? null) ? $error['details'] : [];
+        $reason = match ($status) {
+            400, 404 => self::R_RECO_LOCATION,
+            403      => in_array('SERVICE_DISABLED', array_column($details, 'reason'), true)
+                ? self::R_RECO_DISABLED
+                : self::R_RECO_FORBIDDEN,
+            429      => self::R_RECO_QUOTA,
+            default  => self::fromStatus($status),
+        };
+
+        return new self($reason, 'HTTP ' . $status, $place);
     }
 
     /** Erreur de l'API BigQuery : le champ « reason » d'abord, sinon le code HTTP. */
@@ -101,6 +154,11 @@ final class GcpException extends \RuntimeException
 
     /** Message traduit, sans donnée venue de Google. */
     public function label(): string
+    {
+        return $this->place === '' ? $this->text() : $this->text() . ' (' . $this->place . ')';
+    }
+
+    private function text(): string
     {
         return match ($this->reason) {
             self::R_NETWORK   => __('Google Cloud cannot be reached (network, proxy or firewall).', 'finops'),
@@ -136,6 +194,36 @@ final class GcpException extends \RuntimeException
             ),
             self::R_REFUSED   => __('Google refused the query: check the table.', 'finops'),
             self::R_SERVER    => __('Google Cloud is unavailable: try again later.', 'finops'),
+            self::R_RECO_FORBIDDEN => __(
+                'The service account may not read the recommendations of this project: in Google Cloud, give it '
+                    . 'the Compute Recommender Viewer role on this project, wait a few minutes, then read again.',
+                'finops'
+            ),
+            self::R_RECO_DISABLED => __(
+                'The Recommender API is not turned on: enable it in Google Cloud, in the project where the '
+                    . 'service account was created, wait a few minutes, then read again.',
+                'finops'
+            ),
+            self::R_RECO_LOCATION => __(
+                'Google does not recognize this project or this zone: check how they are written in the settings '
+                    . 'of the connection.',
+                'finops'
+            ),
+            self::R_RECO_QUOTA => __(
+                'The number of reads allowed by Google is reached (100 per day and per organization without a '
+                    . 'support plan): try again tomorrow, or reduce the number of zones.',
+                'finops'
+            ),
+            self::R_RECO_NO_ZONE => __(
+                'No zone to check: none was found in the costs already read. Enter the zones of your virtual '
+                    . 'machines in the settings of the connection.',
+                'finops'
+            ),
+            self::R_RECO_TOO_MANY => __(
+                'Too many projects, zones or recommendations for one read: enter fewer projects or zones in the '
+                    . 'settings of the connection.',
+                'finops'
+            ),
             self::R_URL_NOT_ALLOWED => Http::urlNotAllowedMessage(),
             default           => __('Google Cloud sent an unexpected answer.', 'finops'),
         };

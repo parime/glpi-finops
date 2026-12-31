@@ -19,7 +19,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Gcp;
 
-use GlpiPlugin\Finops\Azure\AzureException;
 use GlpiPlugin\Finops\Azure\AzureTransport;
 
 /**
@@ -33,7 +32,7 @@ use GlpiPlugin\Finops\Azure\AzureTransport;
  * Une requête est facturée au volume lu : maximumBytesBilled est toujours envoyé, la requête échoue
  * sans être facturée au-delà. L'échange avec le serveur passe par le transport HTTPS commun du plugin.
  */
-final class BigQueryClient
+final class BigQueryClient extends GoogleClient
 {
     public const API = 'https://bigquery.googleapis.com/bigquery/v2/projects/';
     public const PAGE_SIZE = 5000;
@@ -42,17 +41,14 @@ final class BigQueryClient
     /** Attente du résultat : durée demandée à chaque appel et nombre d'appels sans résultat. */
     public const WAIT_MS = 20000;
     public const MAX_WAITS = 5;
-    /** Une page fait 10 Mo au plus d'après Google. */
-    private const MAX_BYTES = 20971520;
-
-    private string $token = '';
 
     public function __construct(
-        private readonly AzureTransport $transport,
-        private readonly ServiceAccountKey $key,
+        AzureTransport $transport,
+        ServiceAccountKey $key,
         private readonly string $jobProject,
-        private readonly int $now,
+        int $now,
     ) {
+        parent::__construct($transport, $key, $now);
     }
 
     /**
@@ -222,51 +218,10 @@ final class BigQueryClient
         if ($status !== 200) {
             throw GcpException::fromApi($status, (string) ($answer['error']['errors'][0]['reason'] ?? ''));
         }
-        if ($answer === []) {
+        if ($answer === null || $answer === []) {
             throw new GcpException(GcpException::R_RESPONSE, 'HTTP 200');
         }
 
         return $answer;
-    }
-
-    /** Jeton d'accès, demandé une fois par lecture et jamais enregistré. */
-    private function token(): string
-    {
-        if ($this->token !== '') {
-            return $this->token;
-        }
-        [$status, $answer] = $this->send('POST', ServiceAccountKey::TOKEN_URL, [
-            'Content-Type' => 'application/x-www-form-urlencoded',
-            'Accept'       => 'application/json',
-        ], http_build_query([
-            'grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-            'assertion'  => $this->key->assertion($this->now),
-        ]));
-        if ($status !== 200) {
-            throw GcpException::fromToken($status);
-        }
-        $token = $answer['access_token'] ?? null;
-        if (!is_string($token) || preg_match('/^[\x21-\x7E]{1,16384}$/D', $token) !== 1) {
-            throw new GcpException(GcpException::R_RESPONSE, 'token');
-        }
-
-        return $this->token = $token;
-    }
-
-    /**
-     * @param array<string, string> $headers
-     * @return array{0: int, 1: array<string, mixed>} Code HTTP et objet JSON ([] s'il est illisible).
-     */
-    private function send(string $method, string $url, array $headers, string $body): array
-    {
-        try {
-            [$status, , $text] = $this->transport->send($method, $url, $headers, $body, self::MAX_BYTES);
-        } catch (AzureException $e) {
-            // Transport commun : seuls ses motifs réseau et adresse refusée arrivent ici, de même nom.
-            throw new GcpException($e->reason);
-        }
-        $answer = json_decode($text, true, 64);
-
-        return [$status, is_array($answer) ? $answer : []];
     }
 }

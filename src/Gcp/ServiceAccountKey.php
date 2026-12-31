@@ -86,12 +86,12 @@ final class ServiceAccountKey
     }
 
     /** Assertion JWT : base64url(en-tête).base64url(champs).base64url(signature RSA SHA-256). */
-    public function assertion(int $now): string
+    public function assertion(int $now, string $scope = self::SCOPE): string
     {
         $header = ['alg' => 'RS256', 'typ' => 'JWT'] + ($this->keyId === '' ? [] : ['kid' => $this->keyId]);
         $claims = [
             'iss'   => $this->email,
-            'scope' => self::SCOPE,
+            'scope' => $scope,
             'aud'   => self::TOKEN_URL,
             'exp'   => $now + self::LIFETIME,
             'iat'   => $now,

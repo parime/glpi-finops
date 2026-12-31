@@ -4317,19 +4317,6 @@ msgstr ""
 "já permite isso. Tarefa agendada diária: \"%s\"."
 
 msgid ""
-"The savings recommendations computed by the cloud providers themselves "
-"(Azure Advisor, AWS Cost Optimization Hub): resizing, idle resources, "
-"reservations and savings plans, with the estimated monthly saving that takes "
-"your discounts into account. Each one is linked to the FinOps resource and "
-"to the GLPI asset when they are known."
-msgstr ""
-"As recomendações de economia calculadas pelos próprios provedores de nuvem "
-"(Azure Advisor, AWS Cost Optimization Hub): redimensionamento, recursos "
-"ociosos, reservas e planos de economia, com a economia mensal estimada que "
-"considera seus descontos. Cada uma é vinculada ao recurso FinOps e ao ativo "
-"do GLPI quando conhecidos."
-
-msgid ""
 "Review each recommendation: accept it, or dismiss it with a reason, and "
 "create the proposed ticket to follow the change. Nothing is applied at the "
 "provider: the change is made by your team, then the recommendation "
@@ -4360,15 +4347,6 @@ msgstr "De onde vêm as recomendações"
 
 msgid "No account reads the recommendations yet"
 msgstr "Nenhuma conta lê ainda as recomendações"
-
-msgid ""
-"In the plugin configuration, tab \"Cost sources\", edit an AWS account or an "
-"Azure subscription and tick \"Also read the savings recommendations\". The "
-"same keys as for the costs are used."
-msgstr ""
-"Na configuração do plugin, aba \"Fontes de custos\", edite uma conta AWS ou "
-"uma assinatura Azure e marque \"Ler também as recomendações de economia\". "
-"As mesmas chaves dos custos são usadas."
 
 msgid "Open the cost sources"
 msgstr "Abrir as fontes de custos"
@@ -4511,13 +4489,6 @@ msgstr "Você não tem permissão para criar um chamado para esta recomendação
 #, php-format
 msgid "Savings recommendation: %1$s (%2$s)"
 msgstr "Recomendação de economia: %1$s (%2$s)"
-
-msgid ""
-"Reads the savings recommendations of the AWS accounts and Azure "
-"subscriptions marked for it"
-msgstr ""
-"Lê as recomendações de economia das contas AWS e assinaturas Azure marcadas "
-"para isso"
 
 #, php-format
 msgid "Recommendations read: %1$d new, %2$d updated, %3$d no longer proposed."
@@ -12293,9 +12264,6 @@ msgstr "Envia os novos recursos subutilizados, se o alerta estiver ativado"
 msgid "Alert on new under-used resources"
 msgstr "Alertar sobre novos recursos subutilizados"
 
-msgid "One GLPI notification per entity and per day at most, with the new findings and the AWS and Azure recommendations to review. Each finding is reported once. Uses the \"FinOps - Under-used resources\" notification, whose recipients are set in Setup > Notifications. Off: nothing is sent."
-msgstr "No máximo uma notificação do GLPI por entidade e por dia, com as novas constatações e as recomendações da AWS e do Azure a analisar. Cada constatação é informada uma única vez. Usa a notificação \"FinOps - Under-used resources\", cujos destinatários são definidos em Configurar > Notificações. Desligado: nada é enviado."
-
 msgid "Back to the resources"
 msgstr "Voltar aos recursos"
 
@@ -12349,3 +12317,96 @@ msgstr "Máquinas virtuais que você paga e que o GLPI não conhece: nenhum ativ
 
 msgid "Virtual machines you pay for and that GLPI does not know can be added to the assets, after a preview."
 msgstr "As máquinas virtuais que você paga e que o GLPI não conhece podem ser adicionadas aos ativos, após uma prévia."
+
+msgid "One GLPI notification per entity and per day at most, with the new findings and the AWS, Azure and Google Cloud recommendations to review. Each finding is reported once. Uses the \"FinOps - Under-used resources\" notification, whose recipients are set in Setup > Notifications. Off: nothing is sent."
+msgstr "No máximo uma notificação do GLPI por entidade e por dia, com as novas constatações e as recomendações da AWS, do Azure e do Google Cloud a analisar. Cada constatação é informada uma única vez. Usa a notificação \"FinOps - Under-used resources\", cujos destinatários são definidos em Configurar > Notificações. Desligado: nada é enviado."
+
+msgid "Optional: idle or oversized virtual machines"
+msgstr "Opcional: máquinas virtuais ociosas ou grandes demais"
+
+msgid "In the project of the service account, enable the Recommender API."
+msgstr "No projeto da conta de serviço, ative a API Recommender."
+
+msgid "Google help"
+msgstr "Ajuda do Google"
+
+msgid "On each project to check, give the service account one more role:"
+msgstr "Em cada projeto a verificar, dê à conta de serviço mais um papel:"
+
+msgid "Compute Recommender Viewer (read only)."
+msgstr "Compute Recommender Viewer (somente leitura)."
+
+msgid "In the connection, tick \"Also read the savings recommendations\", then save."
+msgstr "Na conexão, marque \"Ler também as recomendações de economia\" e salve."
+
+msgid "In FinOps > Optimization > Provider recommendations, read them once."
+msgstr "Em FinOps > Otimização > Recomendações dos provedores, faça uma primeira leitura."
+
+msgid "If Google refuses the access, the message says what to correct."
+msgstr "Se o Google recusar o acesso, a mensagem diz o que corrigir."
+
+msgid "For the recommendations, separated by commas. Empty: the zones of the machines found in a detailed export."
+msgstr "Para as recomendações, separadas por vírgulas. Vazio: as zonas das máquinas encontradas em uma exportação detalhada."
+
+msgid "For the recommendations, separated by commas. Empty: the projects of these machines, or the one of the key."
+msgstr "Para as recomendações, separados por vírgulas. Vazio: os projetos dessas máquinas, ou o da chave."
+
+msgid "To change this list, enter the key again."
+msgstr "Para alterar esta lista, informe a chave novamente."
+
+msgid "Idle or oversized virtual machines found by Google, with the estimated saving."
+msgstr "Máquinas virtuais ociosas ou grandes demais encontradas pelo Google, com a economia estimada."
+
+msgid "Free and read only: the plugin never stops or changes a machine."
+msgstr "Gratuito e somente leitura: o plugin nunca para nem altera uma máquina."
+
+msgid "They are shown in FinOps > Optimization > Provider recommendations."
+msgstr "Elas aparecem em FinOps > Otimização > Recomendações dos provedores."
+
+#, php-format
+msgid "Daily scheduled task, disabled at first: \"%s\"."
+msgstr "Tarefa agendada diária, desativada no início: \"%s\"."
+
+msgid "Zones to check"
+msgstr "Zonas a verificar"
+
+msgid "Projects to check"
+msgstr "Projetos a verificar"
+
+msgid "The savings recommendations computed by the cloud providers themselves (Azure Advisor, AWS Cost Optimization Hub, Google Cloud Recommender): resizing, idle resources, reservations and savings plans, with the estimated monthly saving. AWS and Azure take your discounts into account. Each one is linked to the FinOps resource and to the GLPI asset when they are known."
+msgstr "As recomendações de economia calculadas pelos próprios provedores de nuvem (Azure Advisor, AWS Cost Optimization Hub, Google Cloud Recommender): redimensionamento, recursos ociosos, reservas e planos de economia, com a economia mensal estimada. AWS e Azure consideram seus descontos. Cada uma é vinculada ao recurso FinOps e ao ativo do GLPI quando conhecidos."
+
+msgid "In the plugin configuration, tab \"Cost sources\", edit an AWS account, an Azure subscription or a Google Cloud connection and tick \"Also read the savings recommendations\". The same keys as for the costs are used."
+msgstr "Na configuração do plugin, aba \"Fontes de custos\", edite uma conta AWS, uma assinatura Azure ou uma conexão Google Cloud e marque \"Ler também as recomendações de economia\". As mesmas chaves dos custos são usadas."
+
+msgid "The service account may not read the recommendations of this project: in Google Cloud, give it the Compute Recommender Viewer role on this project, wait a few minutes, then read again."
+msgstr "A conta de serviço não pode ler as recomendações deste projeto: no Google Cloud, dê a ela o papel Compute Recommender Viewer neste projeto, aguarde alguns minutos e leia novamente."
+
+msgid "The Recommender API is not turned on: enable it in Google Cloud, in the project where the service account was created, wait a few minutes, then read again."
+msgstr "A API Recommender não está ativada: ative-a no Google Cloud, no projeto em que a conta de serviço foi criada, aguarde alguns minutos e leia novamente."
+
+msgid "Google does not recognize this project or this zone: check how they are written in the settings of the connection."
+msgstr "O Google não reconhece este projeto ou esta zona: verifique como estão escritos nas configurações da conexão."
+
+msgid "The number of reads allowed by Google is reached (100 per day and per organization without a support plan): try again tomorrow, or reduce the number of zones."
+msgstr "O número de leituras permitido pelo Google foi atingido (100 por dia e por organização sem plano de suporte): tente amanhã ou reduza o número de zonas."
+
+msgid "No zone to check: none was found in the costs already read. Enter the zones of your virtual machines in the settings of the connection."
+msgstr "Nenhuma zona a verificar: nenhuma foi encontrada nos custos já lidos. Informe as zonas das suas máquinas virtuais nas configurações da conexão."
+
+msgid "Too many projects, zones or recommendations for one read: enter fewer projects or zones in the settings of the connection."
+msgstr "Projetos, zonas ou recomendações demais para uma única leitura: informe menos projetos ou zonas nas configurações da conexão."
+
+msgid "Recommendations: enter project IDs such as my-project and zones such as europe-west1-b, separated by commas."
+msgstr "Recomendações: informe IDs de projeto como my-project e zonas como europe-west1-b, separados por vírgulas."
+
+#, php-format
+msgid "Recommendations: at most %d zones in all, each zone counting once per project."
+msgstr "Recomendações: no máximo %d zonas no total, cada zona contando uma vez por projeto."
+
+#, php-format
+msgid "Priority: %s"
+msgstr "Prioridade: %s"
+
+msgid "Reads the savings recommendations of the cloud accounts marked for it"
+msgstr "Lê as recomendações de economia das contas de nuvem marcadas para isso"

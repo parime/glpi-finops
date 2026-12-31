@@ -791,8 +791,8 @@ ressources elle complète pour les étiquettes obligatoires.
    le remet aussitôt à traiter.
 7. **Être prévenu** : **Configuration > Plugins > FinOps**, onglet **Général**, case **Alerter sur les
    nouvelles ressources sous-utilisées** (décochée par défaut). Une notification par entité et par jour au
-   plus, avec les nouveaux constats et les recommandations à étudier d'AWS et d'Azure sur une ressource
-   existante. Chaque constat n'est signalé qu'une fois. Destinataires et modèle : **Configuration >
+   plus, avec les nouveaux constats et les recommandations à étudier d'AWS, d'Azure et de Google Cloud sur
+   une ressource existante. Chaque constat n'est signalé qu'une fois. Destinataires et modèle : **Configuration >
    Notifications**, « FinOps - Under-used resources ».
 
 ### Étape 27 : Lire les recommandations d'économies d'Azure Advisor et d'AWS Cost Optimization Hub
@@ -823,7 +823,52 @@ ressources elle complète pour les étiquettes obligatoires.
    (recommandations des fournisseurs)**. Le plugin n'applique, ne reporte et n'écarte jamais rien
    chez le fournisseur.
 
-### Étape 28 : Trouver les licences Microsoft 365 payées et non utilisées
+### Étape 28 : Repérer les machines inactives ou trop grandes de Google Cloud
+
+Google signale gratuitement les machines virtuelles qui ne servent plus et celles qui sont trop grandes. Le
+plugin peut lire ces recommandations. Il ne fait que lire : il n'arrête et ne modifie jamais une machine.
+La lecture est décochée par défaut.
+
+1. Prérequis : une connexion Google Cloud déjà réglée (chapitre « Lire les coûts Google Cloud dans
+   BigQuery »).
+2. Dans Google Cloud, choisir le **projet où le compte de service a été créé** et activer l'**API
+   Recommender** (https://docs.cloud.google.com/recommender/docs/enabling).
+3. Sur **chaque projet à contrôler**, menu **IAM**, donner au compte de service un rôle de plus :
+   **Compute Recommender Viewer** (identifiant `roles/recommender.computeViewer`,
+   https://docs.cloud.google.com/iam/docs/roles-permissions/recommender). C'est un rôle en lecture seule.
+   Ne donner ni Éditeur ni Administrateur.
+4. **Configuration > Plugins > FinOps**, onglet **Sources de coûts**, carte **Connexions Google Cloud
+   (BigQuery)** : ouvrir **Modifier**, cocher **Lire aussi les recommandations d'économies**, puis remplir si
+   besoin :
+   - **Zones à contrôler** : par exemple `europe-west1-b, europe-west9-a`. Vide : les zones des machines
+     trouvées dans les coûts des 45 derniers jours. Cela demande un export de facturation **détaillé** ; avec
+     un export standard, écrire les zones ;
+   - **Projets à contrôler** : vide, ce sont les projets de ces machines ou, si des zones sont écrites, le
+     projet du compte de service. Changer cette liste demande de coller la clé de nouveau.
+5. **Gestion > FinOps > Optimisation**, bouton **Recommandations des fournisseurs**, puis **Lire les
+   recommandations** sur la ligne de la connexion. Le suivi est le même que pour AWS et Azure (chapitre
+   précédent) : retenue, écartée avec un motif, ticket proposé. L'alerte sur les ressources sous-utilisées
+   en tient compte.
+6. Si la lecture échoue, le message dit quoi corriger, avec le projet et la zone en cause :
+   - le compte de service n'a pas le droit de lire : refaire l'étape 3 sur ce projet ;
+   - l'API Recommender n'est pas activée : refaire l'étape 2, puis attendre quelques minutes ;
+   - projet ou zone inconnus : corriger leur écriture dans les réglages ;
+   - nombre de lectures atteint : sans contrat de support, Google en accorde 100 par jour et par organisation
+     (https://docs.cloud.google.com/recommender/quotas). Le plugin en fait au moins deux par zone, et 45 au
+     plus par lecture, pour 20 zones au plus. Attendre le lendemain ou réduire la liste.
+7. À savoir :
+   - Google calcule ces recommandations une fois par jour, sur 14 jours pour une machine inactive
+     (https://docs.cloud.google.com/compute/docs/instances/idle-vm-recommendations-overview) et sur 8 jours
+     pour une machine trop grande
+     (https://docs.cloud.google.com/compute/docs/instances/apply-machine-type-recommendations-for-instances).
+     Certaines machines n'en reçoivent pas (avec GPU, avec disque SSD local, gérées par GKE) ;
+   - l'économie est celle que Google estime, dans la devise qu'il indique, ramenée à 30 jours. Une machine
+     arrêtée paie encore ses disques ;
+   - une même machine peut être proposée à l'arrêt et à la réduction : le total ne compte que la plus grande
+     des deux économies ;
+   - les conseils d'agrandir une machine ne sont pas repris : ce ne sont pas des économies.
+
+### Étape 29 : Trouver les licences Microsoft 365 payées et non utilisées
 
 1. Dans le centre d'administration Microsoft Entra, **Inscriptions d'applications** : inscrire une
    application réservée à GLPI, puis lui créer un secret client (**Certificats et secrets**, colonne
@@ -864,7 +909,7 @@ Bon à savoir :
 - Seul le service Microsoft mondial est lu (`login.microsoftonline.com` et `graph.microsoft.com`), pas
   les clouds nationaux.
 
-### Étape 29 : Repérer les hausses brutales de coût (anomalies)
+### Étape 30 : Repérer les hausses brutales de coût (anomalies)
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : **Seuil d'anomalie** (3 écarts
    habituels), **Fenêtre de référence des anomalies** (28 jours), **Hausse minimale d'une anomalie**
@@ -893,7 +938,7 @@ Bon à savoir :
 5. Sur le tableau de bord de GLPI, la carte **FinOps : anomalies de coût des 30 derniers jours**
    donne leur nombre et ouvre cette page.
 
-### Étape 30 : Suivre les réservations et les plans d'économies
+### Étape 31 : Suivre les réservations et les plans d'économies
 
 1. Importez dans **Gestion > FinOps > Import** un **AWS Cost and Usage Report**, un export de coûts **Azure**
    ou un export **FOCUS**. Un fichier importé avant la version qui apporte cette page est à supprimer du
@@ -913,7 +958,7 @@ Bon à savoir :
 - La couverture compte tout l'usage d'un service, même ce qu'aucun engagement ne peut couvrir : elle peut être
   plus basse que dans la console du fournisseur.
 
-### Étape 31 : Prévoir les coûts et suivre leurs tendances
+### Étape 32 : Prévoir les coûts et suivre leurs tendances
 
 1. **Gestion > FinOps > Coûts**, bouton **Prévisions et tendances** : une section par devise. La carte de gauche projette la fin du
    mois en cours (coût consommé, nombre de jours connus et fourchette probable) ; les suivantes
@@ -936,7 +981,7 @@ Bon à savoir :
 5. Sur le tableau de bord de GLPI, les cartes **FinOps : coût projeté en fin de mois** et **FinOps :
    coûts des derniers mois et prévision** reprennent ces chiffres dans la devise principale.
 
-### Étape 32 : Exporter les coûts d'un mois pour la comptabilité
+### Étape 33 : Exporter les coûts d'un mois pour la comptabilité
 
 1. **Configuration > Plugins > FinOps**, onglet **Général** : choisir le format que votre logiciel
    de comptabilité importe. **Export comptable : séparateur de colonnes** (point-virgule par
@@ -961,7 +1006,7 @@ Bon à savoir :
 L'export comptable demande le droit de modification sur FinOps : il est journalisé et peut clore
 le mois. Avec le seul droit de lecture, le relevé de showback reste exportable en CSV.
 
-### Étape 33 : Suivre un forfait de temps sur un contrat
+### Étape 34 : Suivre un forfait de temps sur un contrat
 
 1. **Gestion > Contrats**, ouvrir le contrat du client (par exemple « Support Démo SA 2027 »), onglet
    **Forfaits de temps**, **Ajouter une période de crédit** : premier et dernier jour, unité (heures
@@ -981,7 +1026,7 @@ le mois. Avec le seul droit de lecture, le relevé de showback reste exportable 
    notification GLPI** est cochée. La tâche automatique **timecreditalerts** vérifie chaque jour ;
    **Vérifier maintenant** fait de même tout de suite.
 
-### Étape 34 : Suivre les coûts du support et facturer le temps passé
+### Étape 35 : Suivre les coûts du support et facturer le temps passé
 
 1. **Configuration > Plugins > FinOps**, onglet **Support** : indiquez le tarif horaire par défaut, le
    tarif propre à certains techniciens et les catégories de tâches non facturées (déplacements,
@@ -1003,7 +1048,7 @@ le mois. Avec le seul droit de lecture, le relevé de showback reste exportable 
 Vous ne voyez que ce que vos droits GLPI laissent lire : un relevé partiel est signalé et ne peut être
 ni clos ni envoyé en comptabilité.
 
-### Étape 35 : Compter les contrats et les licences à côté du cloud
+### Étape 36 : Compter les contrats et les licences à côté du cloud
 
 1. **Configuration > Plugins > FinOps**, onglet **Contrats et licences** : activez les contrats, les
    licences ou les deux, et indiquez la monnaie de ces montants (GLPI n'en enregistre pas).
@@ -1024,7 +1069,7 @@ mois clos garde les montants de sa clôture. Vous ne voyez que ce que vos droits
 être prévenu par courriel avant une échéance, activez les alarmes de GLPI sur les contrats et les
 licences (**Administration > Entités**, onglet **Notifications**).
 
-### Étape 36 : Mesurer la dépendance à un fournisseur
+### Étape 37 : Mesurer la dépendance à un fournisseur
 
 1. **Gestion > FinOps > Coûts**, bouton **Dépendance aux fournisseurs** : chaque fournisseur apparaît avec
    sa part de la dépense, son coût sur la période et celui du dernier mois terminé. Choisissez 1, 3, 6 ou
@@ -1042,7 +1087,7 @@ s'additionnent donc pas. Relier un fournisseur demande le droit de modifier de F
 l'entité de la fiche. Vous ne voyez que les fournisseurs et les processus que GLPI et GRC Manager vous
 laissent lire ; rien n'est modifié dans GRC Manager.
 
-### Étape 37 : Connaître le coût complet d'une application
+### Étape 38 : Connaître le coût complet d'une application
 
 1. Dans GLPI, **Gestion > Applicatifs**, ouvrez une application et ajoutez ses serveurs et ses logiciels dans
    l'onglet **Éléments**, ses contrats dans l'onglet **Contrats**.
@@ -1062,7 +1107,7 @@ un quart.
 d'aujourd'hui s'appliquent à tous les mois affichés, même clos. Le prix d'achat du matériel n'est pas compté.
 Si le plugin GRC Manager est actif, les processus métier qui dépendent de l'application s'affichent aussi.
 
-### Étape 38 : Facturer un forfait par catégorie, remettre un relevé et ouvrir la vue client
+### Étape 39 : Facturer un forfait par catégorie, remettre un relevé et ouvrir la vue client
 
 1. **Gestion > FinOps > Budgets**, bouton **Forfaits de temps**, ouvrir un forfait. Dans **Tarifs par
    catégorie de tâche**, choisir une catégorie (vide : toutes celles qui n'ont pas de tarif propre), le
@@ -1084,7 +1129,7 @@ tickets et tâches que la personne peut lire dans GLPI ; le temps des autres tâ
 Elle ne montre jamais de tarif, de montant, de commentaire ni de motif de tâche non décomptée. Un forfait
 posé sur un contrat de l'entité parente n'y figure pas, car son solde est partagé entre plusieurs clients.
 
-### Étape 39 : Facturer un déplacement, traiter les tickets hors contrat et écrire les coûts dans les tickets
+### Étape 40 : Facturer un déplacement, traiter les tickets hors contrat et écrire les coûts dans les tickets
 
 1. **Gestion > FinOps > Coûts > Coûts du support > Temps passé par client**, choisir le client et le mois.
    Dans **Frais forfaitaires du mois**, ouvrir **Ajouter un frais forfaitaire** : date, type (déplacement,
@@ -1110,7 +1155,7 @@ Un forfait posé sur le contrat d'une entité parente ne vaut pas de lui-même p
 d'une entité fille ne le consomme que s'il est lié à ce contrat. Pour donner ses propres heures à une entité
 fille, y créer un contrat et un forfait.
 
-### Étape 40 : Sauvegarder et restaurer les données du plugin
+### Étape 41 : Sauvegarder et restaurer les données du plugin
 
 Le plugin sauvegarde ses données avant de les modifier ou de les supprimer : une désinstallation
 faite par erreur ou une mise à jour qui échoue à mi-chemin ne coûte pas les données. Composant
@@ -1187,7 +1232,7 @@ forfaits). Traiter ces fichiers comme la base de GLPI : accès limité, mention 
 traitements, durée de conservation de votre politique. Le plugin ne supprime jamais une
 sauvegarde : retirer à la main celles qui ne servent plus.
 
-### Étape 41 : Enregistrer une vue des coûts et la recevoir par courriel
+### Étape 42 : Enregistrer une vue des coûts et la recevoir par courriel
 
 1. Ouvrez **Gestion > FinOps > Coûts**, puis **Vues enregistrées**, et cliquez sur **Nouvelle vue**.
 2. Donnez un nom, choisissez la période (mois en cours, mois précédent ou 12 derniers mois), le
@@ -1972,8 +2017,8 @@ Good to know:
    in the list with the **Review due** badge. **Remove the justification** puts it back to review at
    once.
 7. **Be alerted**: **Setup > Plugins > FinOps**, **General** tab, **Alert on new under-used resources**
-   (off by default). At most one notification per entity and per day, with the new findings and the AWS and
-   Azure recommendations to review on an existing resource. Each finding is reported once. Recipients and
+   (off by default). At most one notification per entity and per day, with the new findings and the AWS,
+   Azure and Google Cloud recommendations to review on an existing resource. Each finding is reported once. Recipients and
    template: **Setup > Notifications**, "FinOps - Under-used resources".
 
 ### Step 27: Read the savings recommendations of Azure Advisor and AWS Cost Optimization Hub
@@ -2002,7 +2047,50 @@ Good to know:
 7. GLPI dashboard: add the card **FinOps: identified and achieved savings (provider
    recommendations)**. The plugin never applies, postpones or dismisses anything at the provider.
 
-### Step 28: Find the Microsoft 365 licenses paid for and not used
+### Step 28: Find the idle or oversized virtual machines of Google Cloud
+
+Google points out, free of charge, the virtual machines that are no longer used and those that are too large.
+The plugin can read these recommendations. It only reads: it never stops or changes a machine. Reading is
+off by default.
+
+1. Prerequisite: a Google Cloud connection already set (chapter "Read the Google Cloud costs in BigQuery").
+2. In Google Cloud, choose the **project where the service account was created** and enable the
+   **Recommender API** (https://docs.cloud.google.com/recommender/docs/enabling).
+3. On **each project to check**, **IAM** menu, give the service account one more role: **Compute
+   Recommender Viewer** (`roles/recommender.computeViewer`,
+   https://docs.cloud.google.com/iam/docs/roles-permissions/recommender). It is a read-only role. Do not give
+   Editor or Admin.
+4. **Setup > Plugins > FinOps**, tab **Cost sources**, card **Google Cloud connections (BigQuery)**: open
+   **Edit**, tick **Also read the savings recommendations**, then fill in if needed:
+   - **Zones to check**: for example `europe-west1-b, europe-west9-a`. Empty: the zones of the machines found
+     in the costs of the last 45 days. This needs a **detailed** billing export; with a standard export, enter
+     the zones;
+   - **Projects to check**: empty, the projects of these machines or, when zones are entered, the project of
+     the service account. Changing this list requires pasting the key again.
+5. **Management > FinOps > Optimization**, button **Provider recommendations**, then **Read the
+   recommendations** on the line of the connection. The follow-up is the same as for AWS and Azure (previous
+   chapter): accepted, dismissed with a reason, proposed ticket. The alert on under-used resources takes them
+   into account.
+6. If the read fails, the message says what to correct, with the project and zone concerned:
+   - the service account may not read: do step 3 again on this project;
+   - the Recommender API is not enabled: do step 2 again, then wait a few minutes;
+   - unknown project or zone: correct how they are written in the settings;
+   - number of reads reached: without a support plan, Google allows 100 per day and per organization
+     (https://docs.cloud.google.com/recommender/quotas). The plugin makes at least two per zone, and at most 45
+     per read, for at most 20 zones. Wait until the next day or shorten the list.
+7. Good to know:
+   - Google computes these recommendations once a day, over 14 days for an idle machine
+     (https://docs.cloud.google.com/compute/docs/instances/idle-vm-recommendations-overview) and over 8 days
+     for an oversized one
+     (https://docs.cloud.google.com/compute/docs/instances/apply-machine-type-recommendations-for-instances).
+     Some machines get none (with GPUs, with local SSDs, managed by GKE);
+   - the saving is the one Google estimates, in the currency it gives, brought to 30 days. A stopped machine
+     still pays for its disks;
+   - the same machine can be proposed for stopping and for resizing: the total only counts the larger of the
+     two savings;
+   - advice to enlarge a machine is not kept: it is not a saving.
+
+### Step 29: Find the Microsoft 365 licenses paid for and not used
 
 1. In the Microsoft Entra admin center, **App registrations**: register an application for GLPI only,
    then create a client secret for it (**Certificates & secrets**, **Value** column, shown only once).
@@ -2042,7 +2130,7 @@ Good to know:
 - Only the worldwide Microsoft service is read (`login.microsoftonline.com` and `graph.microsoft.com`),
   not the national clouds.
 
-### Step 29: Spot sudden cost increases (anomalies)
+### Step 30: Spot sudden cost increases (anomalies)
 
 1. **Setup > Plugins > FinOps**, **General** tab: **Anomaly threshold** (3 times the usual spread),
    **Anomaly reference window** (28 days), **Minimum increase of an anomaly** (10, in the currency of
@@ -2068,7 +2156,7 @@ Good to know:
 5. On the GLPI dashboard, the **FinOps: cost anomalies of the last 30 days** card gives their number
    and opens this page.
 
-### Step 30: Follow reservations and savings plans
+### Step 31: Follow reservations and savings plans
 
 1. In **Management > FinOps > Import**, import an **AWS Cost and Usage Report**, an **Azure** cost export or a
    **FOCUS** export. A file imported before the version that brings this page must be deleted from the import
@@ -2088,7 +2176,7 @@ Good to know:
 - Coverage counts all the usage of a service, even what no commitment can cover: it can be lower than in the
   console of the provider.
 
-### Step 31: Forecast the costs and follow their trends
+### Step 32: Forecast the costs and follow their trends
 
 1. **Management > FinOps > Costs**, **Forecast and trends** button: one section per currency. The left card projects the end of
    the current month (cost consumed, number of days known and likely range); the next ones forecast
@@ -2111,7 +2199,7 @@ Good to know:
 5. On the GLPI dashboard, the **FinOps: projected cost at the end of the month** and **FinOps: costs
    of the last months and forecast** cards show these figures in the main currency.
 
-### Step 32: Export the costs of a month for accounting
+### Step 33: Export the costs of a month for accounting
 
 1. **Setup > Plugins > FinOps**, **General** tab: choose the format your accounting software
    imports. **Accounting export: column separator** (semicolon by default), **decimal separator**
@@ -2135,7 +2223,7 @@ Good to know:
 The accounting export needs the update right on FinOps: it is recorded and can close the month.
 With the read right only, the showback statement can still be exported in CSV.
 
-### Step 33: Follow a time credit on a contract
+### Step 34: Follow a time credit on a contract
 
 1. **Management > Contracts**, open the contract of the customer (for example "Support Demo SA
    2027"), tab **Time credits**, **Add a credit period**: first and last day, unit (hours or days,
@@ -2155,7 +2243,7 @@ With the read right only, the showback statement can still be exported in CSV.
    notification** box is ticked. The automatic action **timecreditalerts** checks every day; **Check
    now** does the same at once.
 
-### Step 34: Follow the support costs and bill the time spent
+### Step 35: Follow the support costs and bill the time spent
 
 1. **Setup > Plugins > FinOps**, **Support** tab: give the default hourly rate, the own rate of some
    technicians and the task categories not billed (travel, internal training...). Empty rate: the task
@@ -2177,7 +2265,7 @@ With the read right only, the showback statement can still be exported in CSV.
 You only see what your GLPI rights let you read: a partial statement is flagged and can be neither
 closed nor sent to accounting.
 
-### Step 35: Count the contracts and licenses next to the cloud
+### Step 36: Count the contracts and licenses next to the cloud
 
 1. **Setup > Plugins > FinOps**, **Contracts and licenses** tab: turn on the contracts, the licenses or
    both, and give the currency of these amounts (GLPI stores none).
@@ -2198,7 +2286,7 @@ amounts of its closing. You only see what your GLPI rights let you read. To be w
 end date, turn on the alarms of GLPI on contracts and licenses (**Administration > Entities**,
 **Notifications** tab).
 
-### Step 36: Measure how much you depend on a provider
+### Step 37: Measure how much you depend on a provider
 
 1. **Management > FinOps > Costs**, **Provider dependency** button: each provider is listed with its share
    of the spending, its cost over the period and its cost in the last complete month. Choose 1, 3, 6 or 12
@@ -2214,7 +2302,7 @@ Good to know: an item shared by several processes counts in each of them, so do 
 Linking a supplier requires the FinOps update right and access to the entity of the supplier. You only see
 the suppliers and the processes that GLPI and GRC Manager let you read; nothing is changed in GRC Manager.
 
-### Step 37: Know the full cost of an application
+### Step 38: Know the full cost of an application
 
 1. In GLPI, **Management > Appliances**, open an application and add its servers and software in the **Items**
    tab, its contracts in the **Contracts** tab.
@@ -2233,7 +2321,7 @@ Good to know: the total is marked **partial** if your rights or entities hide an
 today apply to every month shown, even closed ones. The purchase price of the equipment is not counted. If the
 GRC Manager plugin is active, the business processes that depend on the application are shown too.
 
-### Step 38: Rate a credit by category, hand over a statement and open the customer view
+### Step 39: Rate a credit by category, hand over a statement and open the customer view
 
 1. **Management > FinOps > Budgets**, **Time credits** button, open a credit. In **Rates by task
    category**, choose a category (empty: all those without their own rate), the hourly rate and its first
@@ -2255,7 +2343,7 @@ only the tickets and tasks the person can read in GLPI; the time of the other ta
 It never shows a rate, an amount, a comment or the reason why a task is not counted. A credit set on a
 contract of the parent entity is not listed, because its balance is shared between several customers.
 
-### Step 39: Bill a trip, handle tickets outside any contract and write the costs in the tickets
+### Step 40: Bill a trip, handle tickets outside any contract and write the costs in the tickets
 
 1. **Management > FinOps > Costs > Support costs > Time spent by customer**, choose the customer and the
    month. In **Flat fees of the month**, open **Add a flat fee**: date, type (travel, setup, other),
@@ -2280,7 +2368,7 @@ A credit set on the contract of a parent entity does not apply by itself to the 
 child entity uses it only if it is linked to that contract. To give a child entity its own hours, create a
 contract and a credit in it.
 
-### Step 40: Back up and restore the plugin data
+### Step 41: Back up and restore the plugin data
 
 The plugin backs up its data before changing or deleting it: an uninstallation made by mistake or
 an update that fails halfway does not lose the data. Common component of all our plugins
@@ -2352,7 +2440,7 @@ key. A value whose name suggests a secret without being encrypted is never copie
 access, entry in the record of processing activities, retention period of your policy. The plugin
 never deletes a backup: remove the ones no longer needed by hand.
 
-### Step 41: Save a cost view and receive it by email
+### Step 42: Save a cost view and receive it by email
 
 1. Open **Management > FinOps > Costs**, then **Saved views**, and click **New view**.
 2. Give a name, choose the period (current month, previous month or last 12 months), the grouping and,

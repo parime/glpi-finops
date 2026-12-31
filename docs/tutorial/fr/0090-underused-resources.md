@@ -35,6 +35,6 @@
    le remet aussitôt à traiter.
 7. **Être prévenu** : **Configuration > Plugins > FinOps**, onglet **Général**, case **Alerter sur les
    nouvelles ressources sous-utilisées** (décochée par défaut). Une notification par entité et par jour au
-   plus, avec les nouveaux constats et les recommandations à étudier d'AWS et d'Azure sur une ressource
-   existante. Chaque constat n'est signalé qu'une fois. Destinataires et modèle : **Configuration >
+   plus, avec les nouveaux constats et les recommandations à étudier d'AWS, d'Azure et de Google Cloud sur
+   une ressource existante. Chaque constat n'est signalé qu'une fois. Destinataires et modèle : **Configuration >
    Notifications**, « FinOps - Under-used resources ».

@@ -37,7 +37,7 @@ use GlpiPlugin\Finops\TimeCredit;
 use GlpiPlugin\Finops\UnderusedAlert;
 use GlpiPlugin\Finops\UnderusedTicket;
 
-define('PLUGIN_FINOPS_VERSION', '0.28.0');
+define('PLUGIN_FINOPS_VERSION', '0.29.0');
 define('PLUGIN_FINOPS_MIN_GLPI', '11.0.0');
 // GLPI 11 et 12 depuis un seul code source (voir src/Compat/).
 define('PLUGIN_FINOPS_MAX_GLPI', '12.99.99');

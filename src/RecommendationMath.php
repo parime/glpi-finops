@@ -40,6 +40,8 @@ final class RecommendationMath
 
     /** Statut Azure Advisor d'une recommandation terminée (énumération RecommendationStatus). */
     public const PROVIDER_COMPLETED = 'Completed';
+    /** Même chose chez Google Cloud (RecommendationStateInfo.State). */
+    public const PROVIDER_SUCCEEDED = 'SUCCEEDED';
 
     /** Montant le plus grand accepté (colonne decimal(20,4)). */
     private const MAX_AMOUNT = 1.0e15;
@@ -118,13 +120,13 @@ final class RecommendationMath
     /**
      * Couleur du badge d'un niveau : pour AWS c'est l'effort de mise en oeuvre (implementationEffort :
      * VeryLow, Low, Medium, High, VeryHigh), faible = vert ; pour Azure c'est l'impact (impact : High,
-     * Medium, Low), fort = vert. Valeur inconnue : gris.
+     * Medium, Low), fort = vert ; pour Google Cloud c'est la priorité (P1 à P4). Valeur inconnue : gris.
      */
     public static function levelKind(string $provider, string $level): string
     {
         $kinds = $provider === 'aws'
             ? ['VeryLow' => 'ok', 'Low' => 'ok', 'Medium' => 'warning', 'High' => 'danger', 'VeryHigh' => 'danger']
-            : ['High' => 'ok', 'Medium' => 'info', 'Low' => 'neutral'];
+            : ['High' => 'ok', 'Medium' => 'info', 'Low' => 'neutral', 'P1' => 'ok', 'P2' => 'info'];
 
         return $kinds[$level] ?? 'neutral';
     }
@@ -147,7 +149,7 @@ final class RecommendationMath
      */
     public static function state(string $status, bool $active, string $providerStatus): string
     {
-        $done = !$active || $providerStatus === self::PROVIDER_COMPLETED;
+        $done = !$active || in_array($providerStatus, [self::PROVIDER_COMPLETED, self::PROVIDER_SUCCEEDED], true);
         if ($status === self::STATUS_ACCEPTED) {
             return $done ? self::STATE_ACHIEVED : self::STATUS_ACCEPTED;
         }
@@ -160,14 +162,16 @@ final class RecommendationMath
 
     /**
      * Économies mensuelles identifiées (à étudier ou retenues) et réalisées, par devise. Une
-     * recommandation sans montant ou sans devise n'est comptée nulle part.
+     * recommandation sans montant ou sans devise n'est comptée nulle part. De celles qui ont la même clé
+     * « exclusive » (une seule peut être appliquée), seule la plus grande économie compte.
      *
-     * @param iterable<array{state: string, monthly_savings: string, currency: string}> $rows
+     * @param iterable<array{state: string, monthly_savings: string, currency: string, exclusive?: string}> $rows
      * @return array{identified: array<string, float>, achieved: array<string, float>}
      */
     public static function totals(iterable $rows): array
     {
         $totals = ['identified' => [], 'achieved' => []];
+        $counted = [];
         foreach ($rows as $row) {
             if ($row['monthly_savings'] === '' || $row['currency'] === '') {
                 continue;
@@ -180,8 +184,15 @@ final class RecommendationMath
             if ($kind === '') {
                 continue;
             }
+            $amount = (float) $row['monthly_savings'];
+            if (($row['exclusive'] ?? '') !== '') {
+                $key = $kind . $row['currency'] . $row['exclusive'];
+                $before = $counted[$key] ?? 0.0;
+                $counted[$key] = max($before, $amount);
+                $amount = $counted[$key] - $before;
+            }
             $totals[$kind][$row['currency']] = round(
-                ($totals[$kind][$row['currency']] ?? 0.0) + (float) $row['monthly_savings'],
+                ($totals[$kind][$row['currency']] ?? 0.0) + $amount,
                 4
             );
         }
