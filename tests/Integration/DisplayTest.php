@@ -62,6 +62,8 @@ final class DisplayTest extends TestCase
     #[DataProvider('people')]
     public function testFollowsThePreferences(string $lang, int $format, string $amount, string $short, string $m): void
     {
+        // Espaces insécables : rien ne se coupe dans une colonne étroite.
+        [$amount, $short, $m] = str_replace(' ', "\u{A0}", [$amount, $short, $m]);
         $_SESSION['glpilanguage'] = $lang;
         $_SESSION['glpinumber_format'] = $format;
 

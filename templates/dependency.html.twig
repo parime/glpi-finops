@@ -56,7 +56,7 @@
       <div class="col-auto">
          <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Filter', 'finops') }}</button>
       </div>
-      <div class="col-auto text-muted pb-2"><i class="ti ti-calendar me-1" aria-hidden="true"></i><bdi>{{ from }}</bdi> <i class="ti ti-arrow-right" aria-hidden="true"></i> <bdi>{{ to }}</bdi></div>
+      <div class="col-auto text-muted pb-2"><i class="ti ti-calendar me-1" aria-hidden="true"></i><bdi>{{ fmt.month(from) }}</bdi> <i class="ti ti-arrow-right" aria-hidden="true"></i> <bdi>{{ fmt.month(to) }}</bdi></div>
    </form>
 
    {% for table in tables %}
@@ -74,7 +74,7 @@
                      <th scope="col">{{ __('Provider', 'finops') }}</th>
                      <th scope="col">{{ __('Share', 'finops') }}</th>
                      <th scope="col" class="text-end">{{ __('Cost of the period', 'finops') }}</th>
-                     <th scope="col" class="text-end text-nowrap">{{ to }}</th>
+                     <th scope="col" class="text-end text-nowrap">{{ fmt.month(to) }}</th>
                      <th scope="col">{{ __('GLPI suppliers', 'finops') }}</th>
                      {% if grc_processes %}<th scope="col">{{ __('Business processes', 'finops') }}</th>{% endif %}
                   </tr>

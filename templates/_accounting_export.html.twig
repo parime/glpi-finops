@@ -48,7 +48,7 @@
                </label>
             </div>
             <div class="col-12 order-last form-hint">
-               {{ __('The month in progress (%s) is not complete yet: export and close a finished month.', 'finops')|format(accounting.in_progress) }}
+               {{ __('The month in progress (%s) is not complete yet: export and close a finished month.', 'finops')|format(fmt.month(accounting.in_progress)) }}
             </div>
             <div class="col-lg-4">
                <button type="submit" name="export" value="1" class="btn btn-primary">

@@ -25,6 +25,7 @@ use CommonDBTM;
 use Computer;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\CostBudget;
+use GlpiPlugin\Finops\Display;
 use GlpiPlugin\Finops\Estimate;
 use GlpiPlugin\Finops\EstimateActual;
 use GlpiPlugin\Finops\EstimatePage;
@@ -77,7 +78,7 @@ final class EstimateTest extends EstimateTestCase
             $this->assertEqualsWithDelta(1260.0, $summary['year']['total'], 0.001);
 
             $html = self::tab($item);
-            $this->assertStringContainsString('1 260.00', $html);
+            $this->assertStringContainsString(Display::number(1260), $html);
             $this->assertStringContainsString('Horaire', $html);
             $this->assertNotSame('', (new Estimate())->getTabNameForItem($item));
         }

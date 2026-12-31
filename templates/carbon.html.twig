@@ -101,7 +101,7 @@
          </div>
          <div class="col-auto text-muted pb-2">
             <i class="ti ti-calendar me-1" aria-hidden="true"></i>
-            <bdi>{{ from }}</bdi> <i class="ti ti-arrow-right" aria-hidden="true"></i> <bdi>{{ to }}</bdi>
+            <bdi>{{ fmt.month(from) }}</bdi> <i class="ti ti-arrow-right" aria-hidden="true"></i> <bdi>{{ fmt.month(to) }}</bdi>
          </div>
       </form>
 
@@ -195,7 +195,7 @@
                            <td class="text-break">
                               {% if row.url %}
                                  <a href="{{ row.url }}" class="text-decoration-underline">{{ row.label }}</a>
-                              {% elseif row.label != '' %}{{ row.label }}
+                              {% elseif row.label != '' %}{{ fmt.month(row.label) }}
                               {% else %}
                                  <em>
                                     {{- filters.group == 'application'

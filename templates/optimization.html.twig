@@ -99,7 +99,7 @@
                <span class="bg-green-lt avatar me-3"><i class="ti ti-pig-money"></i></span>
                <div>
                   <div class="fw-bold">
-                     {% for currency, amount in summary.savings %}{{ ui.money(amount, currency) }}{{ loop.last ? '' : ' + ' }}{% else %}0.00{% endfor %}
+                     {% for currency, amount in summary.savings %}{{ ui.money(amount, currency) }}{{ loop.last ? '' : ' + ' }}{% else %}{{ fmt.number(0) }}{% endfor %}
                   </div>
                   <div class="text-muted small">{{ __('Estimated monthly saving', 'finops') }}</div>
                </div>

@@ -42,7 +42,7 @@ final class Display
         // Html::formatNumber() lit la session sans valeur par défaut.
         $_SESSION['glpinumber_format'] ??= $CFG_GLPI['number_format'] ?? 0;
 
-        return Html::formatNumber(is_numeric($value) ? (float) $value : 0.0, false, $decimals);
+        return self::unbroken(Html::formatNumber(is_numeric($value) ? (float) $value : 0.0, false, $decimals));
     }
 
     /** Nombre sans zéros inutiles : taux, pourcentage, quantité. */
@@ -78,7 +78,7 @@ final class Display
         );
         $text = $formatter->format(new DateTimeImmutable($month . '-01', $utc));
 
-        return $text === false ? $month : $text;
+        return $text === false ? $month : self::unbroken($text);
     }
 
     /**
@@ -92,5 +92,11 @@ final class Display
         }
 
         return implode(', ', $texts);
+    }
+
+    /** Espaces insécables : un montant ou un mois ne se coupe pas en deux dans une colonne étroite. */
+    private static function unbroken(string $text): string
+    {
+        return str_replace(' ', "\u{A0}", $text);
     }
 }
