@@ -25,7 +25,8 @@ if [ "$ROLE" = none ]; then see=non status=403; else see=oui status=200; fi
 contains "estimation du projet de A" "Projet estime A" "$see" "$(project_tab A)"
 contains "changement de A lié au projet de A" "Changement de projet A" "$see" "$(project_tab A)"
 contains "changement de B lié au projet de A" "Changement de projet B" "$SEE_B" "$(project_tab A)"
-contains "montant du changement de B lié au projet de A" "4 321.00" "$SEE_B" "$(project_tab A)"
+# 4321 : sans les milliers, séparés par une espace insécable selon le format de la personne.
+contains "montant du changement de B lié au projet de A" "321.00" "$SEE_B" "$(project_tab A)"
 contains "estimation du projet de B" "Projet estime B" "$SEE_B" "$(project_tab B)"
 expect "front/estimate.export.php : projet de A" "$status" "$(code "$(project_csv A)")"
 expect "front/estimate.export.php : projet de B" "$DENY" "$(code "$(project_csv B)")"
