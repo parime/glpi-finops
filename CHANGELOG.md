@@ -8,6 +8,41 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-31
+
+### Added
+
+- **Coût des machines virtuelles sur site** (issue #10), une ligne par machine et par jour lu, calculée d'après
+  les vCPU, la mémoire et le disque alloués et vos prix (plateforme, cluster ou hôte). Désactivé tant qu'aucune
+  plateforme n'est ajoutée (**Configuration > Plugins > FinOps**, onglet **Sources de coûts**).
+  - **Proxmox VE** : machines virtuelles et conteneurs LXC lus par l'API avec un jeton en lecture seule.
+  - **Hyper-V** : fichier CSV produit par une commande PowerShell donnée sur la page d'import.
+  - **VMware vSphere** (vCenter 7.0 ou plus) : API en lecture seule, ou fichier CSV produit par PowerCLI.
+- Un jour sans lecture est annoncé et n'a pas de coût ; un prix absent est signalé, jamais compté à zéro ; une
+  machine éteinte ne coûte que son disque ; un mois clos ne change pas (issue #10).
+- Chaque machine est proposée au rattachement à son ordinateur dans GLPI, par son UUID puis par son nom.
+
+- **Import planifié depuis un dossier ou un stockage objet** (issue #24) : GLPI lit lui-même les nouveaux
+  fichiers de coûts d'un dossier du serveur, d'un stockage **S3** (Amazon et compatibles) ou d'un conteneur
+  **Azure Blob**, avec les mêmes contrôles que l'import manuel. Réglage dans **Configuration > Plugins >
+  FinOps**, onglet **Sources de coûts** ; résultats et bouton **Lire maintenant** dans **Gestion > FinOps >
+  Import**.
+  - Désactivé par défaut : l'action automatique **costfiles** est à activer par un administrateur.
+  - Un fichier n'est lu qu'une fois ; un fichier refusé est signalé une fois, avec sa raison.
+  - Un fichier remplacé dont des lignes déjà importées ont changé est mis de côté, pour ne rien compter deux
+    fois.
+  - Rien n'est modifié ni supprimé à la source. Les dossiers permis se règlent sur le serveur
+    (`PLUGIN_FINOPS_IMPORT_DIRS`).
+
+### Changed
+
+- **Vues enregistrées** : liens soulignés, pastilles pour le partage et la fréquence d'envoi, et une
+  explication quand la liste est vide.
+
+### Fixed
+
+- **Sangfor SCP** : un certificat non reconnu est annoncé comme tel, et non plus comme une plateforme injoignable.
+
 ## [0.24.0] - 2026-12-30
 
 - Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
