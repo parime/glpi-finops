@@ -58,6 +58,9 @@ class CostBudget extends RecordBase
 
     public const MAX_AMOUNT = CsvCostParser::MAX_AMOUNT;
 
+    /** Statuts du filtre « en risque ». */
+    public const AT_RISK = [BudgetMath::STATUS_COMMITTED, BudgetMath::STATUS_WARNING, BudgetMath::STATUS_AT_RISK];
+
     public static function getTypeName($nb = 0)
     {
         return _n('Budget', 'Budgets', $nb, 'finops');
@@ -118,6 +121,10 @@ class CostBudget extends RecordBase
     {
         return [
             BudgetMath::STATUS_EXCEEDED => ['label' => __('Exceeded', 'finops'), 'kind' => 'danger'],
+            BudgetMath::STATUS_COMMITTED => [
+                'label' => __('Exceeded by the purchase orders', 'finops'),
+                'kind'  => 'danger',
+            ],
             BudgetMath::STATUS_WARNING  => ['label' => __('Warning threshold reached', 'finops'), 'kind' => 'warning'],
             BudgetMath::STATUS_AT_RISK  => [
                 'label' => __('At risk: projection above budget', 'finops'),
@@ -137,6 +144,7 @@ class CostBudget extends RecordBase
             BudgetMath::LEVEL_WARNING    => __('Warning threshold reached', 'finops'),
             BudgetMath::LEVEL_EXCEEDED   => __('Budget exceeded', 'finops'),
             BudgetMath::LEVEL_PROJECTION => __('Projection above budget', 'finops'),
+            BudgetMath::LEVEL_COMMITTED  => __('Exceeded by the purchase orders', 'finops'),
         ];
     }
 
@@ -263,6 +271,7 @@ class CostBudget extends RecordBase
         $DB->delete(BudgetTables::ALERTS, ['plugin_finops_costbudgets_id' => $this->getID()]);
         // Lien vers les tickets proposés ; les tickets eux-mêmes restent dans GLPI.
         $DB->delete(BudgetTables::TICKETS, ['plugin_finops_costbudgets_id' => $this->getID()]);
+        PurchaseOrder::forgetBudget($this);
     }
 
     /**
@@ -287,19 +296,18 @@ class CostBudget extends RecordBase
         }
         usort($rows, static function (array $a, array $b): int {
             $rank = array_flip([
-                BudgetMath::STATUS_EXCEEDED, BudgetMath::STATUS_WARNING, BudgetMath::STATUS_AT_RISK,
-                BudgetMath::STATUS_OK, BudgetMath::STATUS_NO_DATA,
+                BudgetMath::STATUS_EXCEEDED, BudgetMath::STATUS_COMMITTED, BudgetMath::STATUS_WARNING,
+                BudgetMath::STATUS_AT_RISK, BudgetMath::STATUS_OK, BudgetMath::STATUS_NO_DATA,
             ]);
 
             return [$a['is_active'] ? 0 : 1, $rank[$a['status']], $a['name']]
                 <=> [$b['is_active'] ? 0 : 1, $rank[$b['status']], $b['name']];
         });
         if ($status === 'risk') {
-            $rows = array_values(array_filter($rows, static fn (array $r): bool => in_array(
-                $r['status'],
-                [BudgetMath::STATUS_WARNING, BudgetMath::STATUS_AT_RISK],
-                true
-            )));
+            $rows = array_values(array_filter(
+                $rows,
+                static fn (array $r): bool => in_array($r['status'], self::AT_RISK, true)
+            ));
         } elseif ($status !== '') {
             $rows = array_values(array_filter($rows, static fn (array $r): bool => $r['status'] === $status));
         }
@@ -414,6 +422,11 @@ class CostBudget extends RecordBase
             'rows'        => self::forCoreBudget($item->getID()),
             'statuses'    => self::statuses(),
             'budgets_url' => Menu::url(Menu::TAB_BUDGETS),
+            // Commandes imputées à ce budget (issue #140).
+            'figures'     => PurchaseOrder::canView() ? PurchaseBudget::forCoreBudget($item) : null,
+            'orders'      => PurchaseReport::rows(['target' => PurchaseBudget::KEY_CORE . $item->getID()]),
+            'order_statuses' => PurchaseOrder::statuses(),
+            'billings'    => PurchaseOrder::billings(),
         ]);
 
         return true;

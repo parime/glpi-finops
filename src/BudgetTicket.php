@@ -149,6 +149,7 @@ class BudgetTicket extends RecordBase
         }
         $titles = [
             BudgetMath::LEVEL_EXCEEDED   => __('Budget exceeded: %s', 'finops'),
+            BudgetMath::LEVEL_COMMITTED  => __('Budget exceeded by the purchase orders: %s', 'finops'),
             BudgetMath::LEVEL_WARNING    => __('Budget warning threshold reached: %s', 'finops'),
             BudgetMath::LEVEL_PROJECTION => __('Budget at risk, projection above the budget: %s', 'finops'),
         ];

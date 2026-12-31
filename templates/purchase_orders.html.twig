@@ -1,0 +1,141 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Commandes imputées aux budgets (issue #140), Gestion > FinOps > Budgets > Commandes. #}
+{% import '@finops/_purchase.html.twig' as p %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'purchases',
+      purpose: __('What has been ordered from the suppliers, what was received and invoiced, and what is left on each budget once the orders not invoiced yet are taken off.', 'finops'),
+      expected: __('Create an order as a draft, choose its budget, add its lines, approve it, then record the deliveries and the invoices. Settle it when nothing more is expected: what is left is given back to the budget.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+      <a href="{{ budgets_url }}" class="btn btn-sm btn-ghost-secondary">
+         <i class="ti ti-arrow-left me-1"></i>{{ __('Budgets', 'finops') }}
+      </a>
+      <div class="btn-group flex-wrap" role="group" aria-label="{{ __('Filter', 'finops') }}">
+         {% for key, view in {
+            '': [__('All', 'finops'), null],
+            'draft': [__('Drafts', 'finops'), counts.draft],
+            'open': [__('In progress', 'finops'), counts.open],
+            'late': [__('Late deliveries', 'finops'), counts.late],
+         } %}
+            <a href="{{ page_url }}{{ key ? '?status=' ~ key }}"
+               class="btn btn-sm {{ filters.status == key ? 'btn-primary' : 'btn-outline-primary' }}">
+               {{ view[0] }}{% if view[1] is not null %} ({{ view[1] }}){% endif %}
+            </a>
+         {% endfor %}
+      </div>
+      <form method="get" action="{{ page_url }}" class="d-flex gap-1" role="search">
+         <input type="hidden" name="status" value="{{ filters.status }}" />
+         {% if filters.target %}<input type="hidden" name="target" value="{{ filters.target }}" />{% endif %}
+         {% if filters.supplier %}<input type="hidden" name="supplier" value="{{ filters.supplier }}" />{% endif %}
+         <input type="search" name="search" value="{{ filters.search }}" class="form-control form-control-sm"
+                placeholder="{{ __('Name, number, supplier', 'finops') }}"
+                aria-label="{{ __('Name, number, supplier', 'finops') }}" />
+         <button type="submit" class="btn btn-sm btn-outline-secondary" title="{{ __('Search') }}">
+            <i class="ti ti-search"></i><span class="visually-hidden">{{ __('Search') }}</span>
+         </button>
+      </form>
+      <div class="ms-auto d-flex gap-2">
+         {% if rows is not empty %}
+            <div class="dropdown">
+               <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="ti ti-file-type-csv me-1"></i>{{ __('Export (CSV)', 'finops') }}
+               </button>
+               <div class="dropdown-menu dropdown-menu-end">
+                  {% for label, url in exports %}
+                     <a class="dropdown-item" href="{{ url }}">{{ label }}</a>
+                  {% endfor %}
+               </div>
+            </div>
+         {% endif %}
+         {% if can_create %}
+            <a href="{{ form_url }}" class="btn btn-sm btn-primary">
+               <i class="ti ti-plus me-1"></i>{{ __('New order', 'finops') }}
+            </a>
+         {% endif %}
+      </div>
+   </div>
+
+   {% if budgets is not empty and not filtered %}
+      <div class="row row-cards mb-3">
+         {% for budget in budgets %}
+            <div class="col-12 col-xl-6">
+               <div class="card">
+                  <div class="card-header py-2">
+                     <h3 class="card-title">
+                        <i class="ti ti-wallet me-2"></i>
+                        <a href="{{ budget.url }}" class="text-decoration-underline">{{ budget.name }}</a>
+                     </h3>
+                     <div class="card-actions">
+                        <a href="{{ page_url }}?target={{ budget.key|url_encode }}"
+                           class="btn btn-sm btn-ghost-secondary">{{ __('Its orders', 'finops') }}</a>
+                     </div>
+                  </div>
+                  <div class="card-body py-2">{{ p.figures(budget.figures) }}</div>
+               </div>
+            </div>
+         {% endfor %}
+      </div>
+   {% endif %}
+
+   <div class="card">
+      <div class="card-header">
+         <h3 class="card-title">
+            <i class="ti ti-shopping-cart me-2"></i>{{ __('Purchase orders', 'finops') }} ({{ count }})
+         </h3>
+         {% if filtered %}
+            <div class="card-actions">
+               <a href="{{ page_url }}" class="btn btn-sm btn-outline-secondary">
+                  <i class="ti ti-filter-off me-1"></i>{{ __('Show all orders', 'finops') }}
+               </a>
+            </div>
+         {% endif %}
+      </div>
+      {% if rows is empty %}
+         <div class="empty">
+            <div class="empty-icon"><i class="ti ti-shopping-cart"></i></div>
+            <p class="empty-title">
+               {{ filtered ? __('No order matches', 'finops') : __('No order yet', 'finops') }}
+            </p>
+            {% if not filtered %}
+               <p class="empty-subtitle text-muted">
+                  {% if can_create %}
+                     {{ __('Start with a draft: nothing is counted on a budget until you approve it.', 'finops') }}
+                  {% else %}
+                     {{ __('Orders are created by a user allowed to manage the budgets.', 'finops') }}
+                  {% endif %}
+               </p>
+            {% endif %}
+         </div>
+      {% else %}
+         {{ p.table(rows, statuses, billings) }}
+      {% endif %}
+   </div>
+   <p class="small text-muted mt-2">
+      <i class="ti ti-info-circle me-1"></i>
+      {{ gross ? __('Amounts including tax.', 'finops') : __('Amounts excluding tax.', 'finops') }}
+      {{ __('Committed amount: ordered and not invoiced yet. A draft counts for nothing.', 'finops') }}
+      {% if count > rows|length %}
+         {{ __('Only the first %1$d orders of %2$d are shown: filter the list or export it.', 'finops')|format(rows|length, count) }}
+      {% endif %}
+   </p>
+</div>

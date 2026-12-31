@@ -29,6 +29,7 @@ use GlpiPlugin\Finops\DashboardCards;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\Profile;
 use GlpiPlugin\Finops\ProviderSupplier;
+use GlpiPlugin\Finops\PurchaseOrder;
 use GlpiPlugin\Finops\Resource;
 use GlpiPlugin\Finops\TimeCredit;
 use GlpiPlugin\Finops\UnderusedTicket;
@@ -71,6 +72,8 @@ function plugin_init_finops(): void
     Plugin::registerClass(BusinessMetric::class, ['notificationtemplates_types' => true]);
     // Vues de coûts enregistrées (issue #169) : modèle de notification réglable.
     Plugin::registerClass(CostView::class, ['notificationtemplates_types' => true]);
+    // Commandes imputées aux budgets (issue #140) : documents joints de GLPI, onglet des fournisseurs.
+    Plugin::registerClass(PurchaseOrder::class, ['document_types' => true, 'addtabon' => ['Supplier']]);
     // Forfaits de temps (issue #138) : onglet des contrats (périodes de crédit) et des tickets liés
     // à un contrat qui a un forfait (solde, tâches décomptées), modèle de notification réglable.
     Plugin::registerClass(TimeCredit::class, [
@@ -111,7 +114,11 @@ function plugin_init_finops(): void
     );
 
     // Fournisseur de GLPI supprimé : ses liens avec les fournisseurs de coûts aussi (issue #14).
-    $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['finops'] = [Supplier::class => [ProviderSupplier::class, 'forget']];
+    // Budget de GLPI supprimé : ses commandes restent, sans budget (issue #140).
+    $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['finops'] = [
+        Supplier::class => [ProviderSupplier::class, 'forget'],
+        Budget::class   => [PurchaseOrder::class, 'forgetBudget'],
+    ];
 
     // Cartes du tableau de bord natif de GLPI (issue #23), proposées avec le droit de lecture du plugin.
     $PLUGIN_HOOKS[Hooks::DASHBOARD_CARDS]['finops'] = [DashboardCards::class, 'cards'];
