@@ -136,7 +136,10 @@
             fields = fields.filter(function (field) { return before !== null && before.contains(field); });
         }
         hint.setAttribute('data-finops-hint', '');
-        fields.forEach(function (field) { describe(field, identify(hint, 'hint'), true); });
+        // Au-delà, c'est une remarque sur tout un formulaire ou un tableau : la répéter à chaque champ gênerait.
+        if (fields.length <= 3) {
+            fields.forEach(function (field) { describe(field, identify(hint, 'hint'), true); });
+        }
     };
     // Champ visible créé par flatpickr : GLPI ne lui donne pas toujours de nom.
     const nameDate = function (input) {
