@@ -70,3 +70,6 @@ crawl orphan front/exchangerate.php : point d'action POST sans écran propre, re
 
 # Issue #13 : page ouverte par un bouton de la page Coûts et depuis les hôtes, seulement avec le plugin Inventaire Docker, absent du parcours.
 crawl orphan front/containercost.php : bouton « Services conteneurisés » de la page Coûts, affiché seulement avec le plugin Inventaire Docker
+
+# front/carbonfactor.php ne reçoit que des formulaires POST (réglage, ajout, suppression d'un jeu de facteurs), issue #21.
+crawl orphan front/carbonfactor.php : point d'action POST sans écran propre, renvoie vers la configuration de FinOps
