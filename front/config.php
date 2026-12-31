@@ -89,6 +89,13 @@ if (isset($_POST['update_purchases'])) {
     Html::redirect(ConfigPage::url(ConfigPage::TAB_PURCHASES));
 }
 
+// Estimations avant déploiement (issue #170), même onglet.
+if (isset($_POST['update_estimates'])) {
+    Config::saveEstimates($_POST);
+    Session::addMessageAfterRedirect(htmlescape(__('Settings saved.', 'finops')), false, INFO);
+    Html::redirect(ConfigPage::url(ConfigPage::TAB_PURCHASES));
+}
+
 // Assistant de première configuration (issue #128) : il ne garde que son propre état (étapes
 // passées, assistant terminé), jamais un réglage du plugin.
 $wizard = SetupWizard::forPlugin();

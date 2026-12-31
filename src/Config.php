@@ -70,6 +70,9 @@ final class Config
         'purchase_orders'  => '0',
         'purchase_basis'   => PurchaseMath::BASIS_NET,
         'purchase_request' => '0',
+        // Estimations avant déploiement (issue #170) : désactivées, et lecture des prix publics d'Azure à part.
+        'estimates'        => '0',
+        'estimates_azure'  => '0',
         // Ressources sous-utilisées (issue #8) : seuil CPU (%), fenêtre d'observation (jours) et
         // économie estimée d'un redimensionnement (% du coût mensuel).
         'underused_cpu'         => '5',
@@ -240,6 +243,19 @@ final class Config
             'purchase_orders'  => empty($input['purchase_orders']) ? '0' : '1',
             'purchase_basis'   => $gross ? PurchaseMath::BASIS_GROSS : PurchaseMath::BASIS_NET,
             'purchase_request' => empty($input['purchase_request']) ? '0' : '1',
+        ]);
+    }
+
+    /**
+     * Estimations avant déploiement (issue #170), onglet Commandes et estimations.
+     *
+     * @param array<string, mixed> $input
+     */
+    public static function saveEstimates(array $input): void
+    {
+        \Config::setConfigurationValues(self::CONTEXT, [
+            'estimates'       => empty($input['estimates']) ? '0' : '1',
+            'estimates_azure' => empty($input['estimates_azure']) ? '0' : '1',
         ]);
     }
 

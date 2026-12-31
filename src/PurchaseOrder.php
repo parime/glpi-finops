@@ -317,13 +317,14 @@ class PurchaseOrder extends RecordBase
         }
     }
 
-    /** Budget de GLPI ou de FinOps supprimé : ses commandes restent, sans budget. */
+    /** Budget de GLPI ou de FinOps supprimé : ses commandes et ses estimations restent, sans budget. */
     public static function forgetBudget(CommonDBTM $budget): void
     {
         global $DB;
 
         $field = $budget instanceof CostBudget ? 'plugin_finops_costbudgets_id' : 'budgets_id';
         $DB->update(PurchaseTables::ORDERS, [$field => 0], [$field => (int) $budget->getID()]);
+        EstimateStore::forgetBudget($budget);
     }
 
     /**

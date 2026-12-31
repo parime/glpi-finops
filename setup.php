@@ -26,6 +26,8 @@ use GlpiPlugin\Finops\CostLine;
 use GlpiPlugin\Finops\CostView;
 use GlpiPlugin\Finops\CustomerCredits;
 use GlpiPlugin\Finops\DashboardCards;
+use GlpiPlugin\Finops\Estimate;
+use GlpiPlugin\Finops\EstimateStore;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\Profile;
 use GlpiPlugin\Finops\ProviderSupplier;
@@ -74,6 +76,8 @@ function plugin_init_finops(): void
     Plugin::registerClass(CostView::class, ['notificationtemplates_types' => true]);
     // Commandes imputées aux budgets (issue #140) : documents joints de GLPI, onglet des fournisseurs.
     Plugin::registerClass(PurchaseOrder::class, ['document_types' => true, 'addtabon' => ['Supplier']]);
+    // Estimation avant déploiement (issue #170) : onglet des tickets et des changements, si elle est activée.
+    Plugin::registerClass(Estimate::class, ['addtabon' => Estimate::ITEMTYPES]);
     // Forfaits de temps (issue #138) : onglet des contrats (périodes de crédit) et des tickets liés
     // à un contrat qui a un forfait (solde, tâches décomptées), modèle de notification réglable.
     Plugin::registerClass(TimeCredit::class, [
@@ -114,10 +118,13 @@ function plugin_init_finops(): void
     );
 
     // Fournisseur de GLPI supprimé : ses liens avec les fournisseurs de coûts aussi (issue #14).
-    // Budget de GLPI supprimé : ses commandes restent, sans budget (issue #140).
+    // Budget de GLPI supprimé : ses commandes et ses estimations restent, sans budget (issues #140 et #170).
+    // Ticket ou changement supprimé : son estimation aussi (issue #170).
     $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['finops'] = [
         Supplier::class => [ProviderSupplier::class, 'forget'],
         Budget::class   => [PurchaseOrder::class, 'forgetBudget'],
+        Ticket::class   => [EstimateStore::class, 'forget'],
+        Change::class   => [EstimateStore::class, 'forget'],
     ];
 
     // Cartes du tableau de bord natif de GLPI (issue #23), proposées avec le droit de lecture du plugin.
