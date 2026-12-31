@@ -83,6 +83,8 @@ final class Config
         'underused_cpu'         => '5',
         'underused_days'        => '14',
         'underused_rightsizing' => '50',
+        // Alerte par notification GLPI (issue #262) : désactivée.
+        'underused_notify'      => '0',
         // Anomalies de coût (issue #18) : facteur de l'écart habituel, fenêtre de la référence
         // (jours), hausse minimale (montant dans la devise de la série) et notification GLPI.
         'anomaly_factor'     => '3',
@@ -168,6 +170,7 @@ final class Config
         $values['underused_cpu'] = (string) $underused['cpu_threshold'];
         $values['underused_days'] = (string) $underused['days'];
         $values['underused_rightsizing'] = (string) $underused['rightsizing'];
+        $values['underused_notify'] = empty($input['underused_notify'] ?? $current['underused_notify']) ? '0' : '1';
         // Anomalies de coût (issue #18) : valeurs bornées par AnomalyMath::settings() ; la case de
         // notification absente du formulaire garde sa valeur.
         $anomaly = AnomalyMath::settings(array_intersect_key($input, array_flip([

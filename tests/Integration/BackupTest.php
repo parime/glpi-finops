@@ -521,6 +521,7 @@ final class BackupTest extends TestCase
         $this->assertSame(\GlpiPlugin\Finops\VirtPlatform::CRON_NAME, 'virtplatforms');
         $this->assertSame(\GlpiPlugin\Finops\M365Tenant::CRON_NAME, 'm365licenses');
         $this->assertSame(\GlpiPlugin\Finops\TimeCreditMonitor::CRON_NAME, 'timecreditalerts');
+        $this->assertSame(\GlpiPlugin\Finops\UnderusedAlert::CRON_NAME, 'underusedalerts');
         $this->assertSame(WEEK_TIMESTAMP, $tasks['awscostexplorer']['frequency']);
         $this->assertSame(HOUR_TIMESTAMP, $tasks['azurecostdetails']['frequency']);
         $this->assertSame(DAY_TIMESTAMP, $tasks['budgetalerts']['frequency']);

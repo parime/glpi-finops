@@ -147,11 +147,12 @@ final class Underused
     /**
      * Constats des entités de la session.
      *
-     * @param list<int> $resourceIds restreint à ces ressources (vide : toutes)
+     * @param list<int> $resourceIds     restreint à ces ressources (vide : toutes)
+     * @param bool      $sessionEntities false : toutes les entités (tâche automatique des alertes)
      * @return array{findings: list<array<string, mixed>>, coverage: array<string, int>, evaluated: int,
      *     settings: array{cpu_threshold: int, days: int, rightsizing: int}}
      */
-    public static function scan(?string $today = null, array $resourceIds = []): array
+    public static function scan(?string $today = null, array $resourceIds = [], bool $sessionEntities = true): array
     {
         global $DB;
 
@@ -162,7 +163,10 @@ final class Underused
         $firstLine = (new \DateTimeImmutable($recent))->modify('-' . $span . ' days')->format('Y-m-d');
 
         $resourceTable = CostTables::RESOURCES;
-        $where = (new DbUtils())->getEntitiesRestrictCriteria($resourceTable, '', '', false)
+        $entities = static fn (string $table): array => $sessionEntities
+            ? (new DbUtils())->getEntitiesRestrictCriteria($table, '', '', false)
+            : [];
+        $where = $entities($resourceTable)
             + ['last_seen' => ['>=', $recent]];
         if ($resourceIds !== []) {
             $where['id'] = $resourceIds;
@@ -178,7 +182,7 @@ final class Underused
         }
 
         // Lignes de coût récentes des mêmes entités, regroupées par ressource.
-        $lineWhere = (new DbUtils())->getEntitiesRestrictCriteria(CostTables::LINES, '', '', false)
+        $lineWhere = $entities(CostTables::LINES)
             + ['usage_date' => ['>=', $firstLine]];
         if ($resourceIds !== []) {
             $lineWhere['resource'] = array_values(array_unique(array_map(

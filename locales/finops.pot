@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 05:56+0000\n"
+"POT-Creation-Date: 2026-12-31 10:14+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -543,6 +543,22 @@ msgstr ""
 
 #: front/m365.php:92
 msgid "Price saved."
+msgstr ""
+
+#: front/missingmachine.php:39
+#, php-format
+msgid "Computers created in GLPI and linked to their costs: %d."
+msgstr ""
+
+#: front/missingmachine.php:45
+#, php-format
+msgid ""
+"Machines left aside: %d. They are already linked, look like an existing "
+"asset, or are outside your rights."
+msgstr ""
+
+#: front/missingmachine.php:51
+msgid "Check at least one machine."
 msgstr ""
 
 #: front/nativecost.php:40
@@ -1626,10 +1642,11 @@ msgstr ""
 #: src/Carbon/CarbonReport.php:81 src/Carbon/CarbonReport.php:460
 #: src/ChargebackRule.php:79 src/ChargebackRule.php:108 src/CostBudget.php:96
 #: src/CostView.php:135 src/NotificationTargetCostAnomaly.php:75
-#: src/VirtualTag.php:100 templates/_ai_accounts.html.twig
-#: templates/carbon.html.twig templates/commitments.html.twig
-#: templates/costviews.html.twig templates/dependency.html.twig
-#: templates/import.html.twig templates/recommendations.html.twig
+#: src/NotificationTargetUnderusedAlert.php:120 src/VirtualTag.php:100
+#: templates/_ai_accounts.html.twig templates/carbon.html.twig
+#: templates/commitments.html.twig templates/costviews.html.twig
+#: templates/dependency.html.twig templates/import.html.twig
+#: templates/missingmachines.html.twig templates/recommendations.html.twig
 #: templates/resource_tab.html.twig templates/resources.html.twig
 #: templates/ticket_recommendation.html.twig
 #: templates/ticket_underused.html.twig
@@ -1845,7 +1862,8 @@ msgstr ""
 #: src/ChargebackRule.php:80 src/ChargebackRule.php:109 src/CostBudget.php:97
 #: src/CostView.php:137 src/VirtualTag.php:101 templates/carbonimport.html.twig
 #: templates/costviews.html.twig templates/import.html.twig
-#: templates/resources.html.twig templates/ticket_recommendation.html.twig
+#: templates/missingmachines.html.twig templates/resources.html.twig
+#: templates/ticket_recommendation.html.twig
 #: templates/ticket_underused.html.twig
 msgid "Account"
 msgstr ""
@@ -2194,7 +2212,8 @@ msgstr ""
 msgid "Last 12 months"
 msgstr ""
 
-#: src/CostView.php:138 src/EstimatePage.php:191 src/Resource.php:49
+#: src/CostView.php:138 src/EstimatePage.php:191
+#: src/NotificationTargetUnderusedAlert.php:119 src/Resource.php:49
 #: templates/estimate_tab.html.twig templates/import.html.twig
 #: templates/optimization.html.twig templates/recommendations.html.twig
 #: templates/resource_tab.html.twig templates/resources.html.twig
@@ -2407,7 +2426,7 @@ msgstr ""
 msgid "A client secret has at least 8 characters, without spaces."
 msgstr ""
 
-#: src/Estimate.php:46
+#: src/Estimate.php:47
 msgid "FinOps estimate"
 msgstr ""
 
@@ -2494,7 +2513,7 @@ msgstr ""
 msgid "Unknown price"
 msgstr ""
 
-#: src/EstimateProject.php:68 templates/estimate_tab.html.twig
+#: src/EstimateProject.php:69 templates/estimate_tab.html.twig
 msgid "This project"
 msgstr ""
 
@@ -3177,6 +3196,11 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
+#: src/MissingMachines.php:154
+#, php-format
+msgid "Created by the FinOps plugin from the billed resource %1$s (%2$s)."
+msgstr ""
+
 #: src/NativeCostReport.php:48 templates/purchase_orders.html.twig
 #: templates/timecredits.html.twig
 msgid "All"
@@ -3377,6 +3401,7 @@ msgid "Last month"
 msgstr ""
 
 #: src/NotificationTargetCostView.php:160
+#: src/NotificationTargetUnderusedAlert.php:116
 msgid "Other lines, to read in GLPI"
 msgstr ""
 
@@ -3401,6 +3426,33 @@ msgstr ""
 #: templates/customercredits.html.twig templates/pdf/supportstatement.html.twig
 #: templates/supporttime.html.twig
 msgid "Remaining"
+msgstr ""
+
+#: src/NotificationTargetUnderusedAlert.php:114
+#: src/NotificationTargetUnderusedAlert.php:128
+msgid "New findings"
+msgstr ""
+
+#: src/NotificationTargetUnderusedAlert.php:115
+#: src/NotificationTargetUnderusedAlert.php:122
+#: templates/m365_licenses.html.twig templates/optimization.html.twig
+#: templates/recommendations.html.twig
+#: templates/ticket_recommendation.html.twig
+msgid "Estimated monthly saving"
+msgstr ""
+
+#: src/NotificationTargetUnderusedAlert.php:117
+#: templates/underused_ticket_tab.html.twig
+msgid "Open the optimization page"
+msgstr ""
+
+#: src/NotificationTargetUnderusedAlert.php:118
+msgid "Open the provider recommendations"
+msgstr ""
+
+#: src/NotificationTargetUnderusedAlert.php:121
+#: templates/optimization.html.twig templates/underused_ticket_tab.html.twig
+msgid "Finding"
 msgstr ""
 
 #: src/OpenCost/OpenCostException.php:52
@@ -5123,6 +5175,20 @@ msgstr ""
 msgid ""
 "Idle databases, empty storage buckets and unused licences: only as billed "
 "without usage, when a CSV file gives the consumed quantity."
+msgstr ""
+
+#: src/UnderusedAlert.php:55
+msgid "Under-used resources alert"
+msgid_plural "Under-used resources alerts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/UnderusedAlert.php:89
+msgid "New under-used resources"
+msgstr ""
+
+#: src/UnderusedAlert.php:168
+msgid "Sends the new under-used resources, if the alert is turned on"
 msgstr ""
 
 #: src/UnderusedReview.php:44
@@ -9932,6 +9998,10 @@ msgid "Accounting export: encoding"
 msgstr ""
 
 #: templates/config.html.twig
+msgid "Alert on new under-used resources"
+msgstr ""
+
+#: templates/config.html.twig
 msgid "All the settings of the FinOps plugin, and only here."
 msgstr ""
 
@@ -10057,6 +10127,14 @@ msgstr ""
 
 #: templates/config.html.twig
 msgid "Observation window (days)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"One GLPI notification per entity and per day at most, with the new findings "
+"and the AWS and Azure recommendations to review. Each finding is reported "
+"once. Uses the \"FinOps - Under-used resources\" notification, whose "
+"recipients are set in Setup > Notifications. Off: nothing is sent."
 msgstr ""
 
 #: templates/config.html.twig
@@ -11311,12 +11389,6 @@ msgstr ""
 msgid "Enter the price of one license"
 msgstr ""
 
-#: templates/m365_licenses.html.twig templates/optimization.html.twig
-#: templates/recommendations.html.twig
-#: templates/ticket_recommendation.html.twig
-msgid "Estimated monthly saving"
-msgstr ""
-
 #: templates/m365_licenses.html.twig templates/recommendations.html.twig
 msgid "Failed"
 msgstr ""
@@ -11453,6 +11525,88 @@ msgstr ""
 #: templates/m365_licenses.html.twig
 #, php-format
 msgid "including %d more than bought"
+msgstr ""
+
+#: templates/missingmachines.html.twig
+msgid "Back to the resources"
+msgstr ""
+
+#: templates/missingmachines.html.twig
+msgid ""
+"Check the machines to add, choose their status and type, then create them. "
+"Each computer is linked to its costs at once. Nothing is created without "
+"your confirmation, and nothing changes at the provider."
+msgstr ""
+
+#: templates/missingmachines.html.twig
+msgid "Computer to create"
+msgstr ""
+
+#: templates/missingmachines.html.twig
+msgid "Cost of the last month"
+msgstr ""
+
+#: templates/missingmachines.html.twig
+#, php-format
+msgid "Create %s"
+msgstr ""
+
+#: templates/missingmachines.html.twig
+msgid "Create the checked computers"
+msgstr ""
+
+#: templates/missingmachines.html.twig
+msgid ""
+"Creating them requires the update right of the plugin and the right to "
+"create a computer in GLPI."
+msgstr ""
+
+#: templates/missingmachines.html.twig
+#, php-format
+msgid ""
+"Every virtual machine recognized in the costs of the last %d days is linked "
+"to an asset, or looks like one."
+msgstr ""
+
+#: templates/missingmachines.html.twig
+msgid ""
+"If the GLPI agent inventories one of these machines later, the import rules "
+"of GLPI decide whether it completes this computer or creates another one."
+msgstr ""
+
+#: templates/missingmachines.html.twig templates/resources.html.twig
+msgid "Last seen"
+msgstr ""
+
+#: templates/missingmachines.html.twig
+msgid "Link them from the Resources page"
+msgstr ""
+
+#: templates/missingmachines.html.twig templates/resources.html.twig
+msgid "Machines missing from GLPI"
+msgstr ""
+
+#: templates/missingmachines.html.twig
+#, php-format
+msgid "Machines not shown because a GLPI asset looks like them: %d."
+msgstr ""
+
+#: templates/missingmachines.html.twig
+msgid "No machine is missing"
+msgstr ""
+
+#: templates/missingmachines.html.twig
+msgid "Other machines remain: they appear here once these ones are handled."
+msgstr ""
+
+#: templates/missingmachines.html.twig
+msgid "Select all the machines"
+msgstr ""
+
+#: templates/missingmachines.html.twig
+msgid ""
+"Virtual machines you pay for and that GLPI does not know: no asset is linked "
+"to them, and none looks like them."
 msgstr ""
 
 #: templates/nativecosts.html.twig
@@ -11734,10 +11888,6 @@ msgstr ""
 
 #: templates/optimization.html.twig templates/ticket_underused.html.twig
 msgid "Estimated saving"
-msgstr ""
-
-#: templates/optimization.html.twig templates/underused_ticket_tab.html.twig
-msgid "Finding"
 msgstr ""
 
 #: templates/optimization.html.twig
@@ -12615,10 +12765,6 @@ msgid "Found by: %s"
 msgstr ""
 
 #: templates/resources.html.twig
-msgid "Last seen"
-msgstr ""
-
-#: templates/resources.html.twig
 #, php-format
 msgid "Link %1$s to %2$s"
 msgstr ""
@@ -12738,6 +12884,12 @@ msgstr ""
 #: templates/resources.html.twig
 #, php-format
 msgid "Unknown owner: %s"
+msgstr ""
+
+#: templates/resources.html.twig
+msgid ""
+"Virtual machines you pay for and that GLPI does not know can be added to the "
+"assets, after a preview."
 msgstr ""
 
 #: templates/resources.html.twig
@@ -13388,10 +13540,6 @@ msgstr ""
 
 #: templates/timecredits.html.twig
 msgid "Whole period"
-msgstr ""
-
-#: templates/underused_ticket_tab.html.twig
-msgid "Open the optimization page"
 msgstr ""
 
 #: templates/underused_ticket_tab.html.twig

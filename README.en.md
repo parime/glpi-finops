@@ -51,6 +51,8 @@ they pay for.
 
 - **Assisted linking** of a resource (instance, VM, disk, database) to a GLPI computer, application
   or network device, with the rule that found it; "FinOps" tab on the asset.
+- **Machines missing from GLPI**: the billed virtual machines GLPI does not know, to be created as computers
+  after a preview, already linked to their costs.
 - **Mandatory tags** (owner, cost centre, environment): compliance rate and resources without a
   known owner.
 
@@ -76,7 +78,7 @@ they pay for.
 - **Showback and chargeback**: allocation per entity, cost centre or tag, chargeback rules with
   shared costs, **accounting export** and frozen closed months.
 - **Under-used resources**: stopped but billed VMs, unattached disks, unused reserved IPs, low CPU,
-  with a review ticket.
+  with a review ticket and, when turned on, an alert by notification.
 - **GLPI dashboard cards**.
 
 Roadmap: [repository issues](https://github.com/parime/glpi-finops/issues).

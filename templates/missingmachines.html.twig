@@ -1,0 +1,127 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+
+{# Machines virtuelles facturées absentes du parc (issue #261) : aperçu, puis création des ordinateurs cochés. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'missingmachine',
+      purpose: __('Virtual machines you pay for and that GLPI does not know: no asset is linked to them, and none looks like them.', 'finops'),
+      expected: __('Check the machines to add, choose their status and type, then create them. Each computer is linked to its costs at once. Nothing is created without your confirmation, and nothing changes at the provider.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   <div class="mb-3">
+      <a href="{{ resources_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the resources', 'finops') }}</a>
+   </div>
+
+   {% if matched > 0 %}
+      <div class="alert alert-info">
+         <i class="ti ti-link me-1" aria-hidden="true"></i>{{ __('Machines not shown because a GLPI asset looks like them: %d.', 'finops')|format(matched) }}
+         <a href="{{ resources_url }}?unlinked=1" class="text-decoration-underline">{{ __('Link them from the Resources page', 'finops') }}</a>
+      </div>
+   {% endif %}
+
+   <form method="post" action="{{ page_url }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+      <div class="card">
+         <div class="card-header">
+            <h3 class="card-title">
+               <i class="ti ti-server-off me-2" aria-hidden="true"></i>{{ __('Machines missing from GLPI', 'finops') }}
+               <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ rows|length }}{{ more ? '+' }}</span>
+            </h3>
+         </div>
+         {% if rows is empty %}
+            <div class="card-body">
+               <div class="empty">
+                  <div class="empty-icon"><i class="ti ti-circle-check" aria-hidden="true"></i></div>
+                  <p class="empty-title">{{ __('No machine is missing', 'finops') }}</p>
+                  <p class="empty-subtitle text-muted">{{ __('Every virtual machine recognized in the costs of the last %d days is linked to an asset, or looks like one.', 'finops')|format(recent_days) }}</p>
+               </div>
+            </div>
+         {% else %}
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table">
+                  <thead>
+                     <tr>
+                        {% if can_create %}
+                           <th class="w-1">
+                              <input class="form-check-input" type="checkbox" aria-label="{{ __('Select all the machines', 'finops') }}"
+                                     onchange="this.form.querySelectorAll('input[name^=machines]').forEach((box) => { box.checked = this.checked; })" />
+                           </th>
+                        {% endif %}
+                        <th>{{ __('Computer to create', 'finops') }}</th>
+                        <th>{{ __('Entity') }}</th>
+                        <th>{{ __('Provider', 'finops') }}</th>
+                        <th>{{ __('Account', 'finops') }}</th>
+                        <th>{{ __('Last seen', 'finops') }}</th>
+                        <th class="text-end">{{ __('Cost of the last month', 'finops') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for row in rows %}
+                        <tr>
+                           {% if can_create %}
+                              <td>
+                                 <input class="form-check-input" type="checkbox" name="machines[]" value="{{ row.id }}" aria-label="{{ __('Create %s', 'finops')|format(row.name) }}" />
+                              </td>
+                           {% endif %}
+                           <td class="text-break">
+                              <strong>{{ row.name }}</strong>
+                              <div class="small"><a href="{{ row.url }}" class="text-decoration-underline">{{ row.resource }}</a></div>
+                           </td>
+                           <td>{{ row.entity }}</td>
+                           <td><i class="ti ti-cloud me-1 text-muted" aria-hidden="true"></i>{{ row.provider }}</td>
+                           <td class="text-break">{{ row.account ?: '-' }}</td>
+                           <td class="text-nowrap">{{ row.last_seen|formatted_date }}</td>
+                           <td class="text-end text-nowrap">{{ row.currency ? row.monthly_cost|number_format(2, '.', ' ') ~ ' ' ~ row.currency : '-' }}</td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+            {% if more %}
+               <div class="card-body border-top py-2 small text-muted">
+                  <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Other machines remain: they appear here once these ones are handled.', 'finops') }}
+               </div>
+            {% endif %}
+            {% if can_create %}
+               <div class="card-body border-top" style="max-width: 1100px;">
+                  {{ fields.dropdownField('State', 'states_id', 0, __('Status'), {
+                     'entity': entity,
+                     'condition': {'is_visible_computer': 1},
+                  }) }}
+                  {{ fields.dropdownField('ComputerType', 'computertypes_id', 0, _n('Type', 'Types', 1)) }}
+                  <p class="small text-muted mb-0">
+                     <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('If the GLPI agent inventories one of these machines later, the import rules of GLPI decide whether it completes this computer or creates another one.', 'finops') }}
+                  </p>
+               </div>
+               <div class="card-footer">
+                  <button type="submit" name="create" value="1" class="btn btn-primary">
+                     <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Create the checked computers', 'finops') }}
+                  </button>
+               </div>
+            {% else %}
+               <div class="card-footer text-muted small">
+                  <i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Creating them requires the update right of the plugin and the right to create a computer in GLPI.', 'finops') }}
+               </div>
+            {% endif %}
+         {% endif %}
+      </div>
+   </form>
+</div>

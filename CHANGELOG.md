@@ -8,6 +8,21 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-31
+
+### Added
+
+- **Machines facturées absentes du parc** (issue #261) : **Gestion > FinOps > Ressources**, bouton **Machines
+  absentes de GLPI**. Les machines virtuelles vues dans les coûts des 45 derniers jours (AWS, Azure, Google Cloud,
+  OVHcloud, OUTSCALE, Sangfor, Proxmox VE, Hyper-V, vSphere), sans actif rattaché ni ressemblant, avec leur
+  coût du dernier mois. Celles que vous cochez deviennent des ordinateurs de GLPI, dans la bonne entité et
+  rattachés à leurs coûts. Rien n'est créé sans confirmation.
+
+- **Alerte sur les ressources sous-utilisées** (issue #262), désactivée par défaut : une notification GLPI par
+  entité et par jour au plus, avec les nouveaux constats de la page **Optimisation** et les recommandations à
+  étudier d'AWS et d'Azure sur une ressource existante. Chaque constat n'est signalé qu'une fois. Case dans
+  **Configuration > Plugins > FinOps**, onglet **Général** ; destinataires dans **Configuration > Notifications**.
+
 ## [0.27.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
