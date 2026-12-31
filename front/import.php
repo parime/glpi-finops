@@ -182,6 +182,7 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'max_mb'     => (int) (Config::maxUploadBytes() / 1048576),
     'currency'   => Config::defaultCurrency(),
     'columns'    => CsvCostParser::COLUMNS,
+    'french'     => CsvCostParser::FRENCH,
     'required'   => CsvCostParser::REQUIRED,
     'imports'    => CostImport::recent(),
     'can_purge'  => CostImport::canPurge(),

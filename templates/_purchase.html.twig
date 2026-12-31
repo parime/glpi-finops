@@ -17,7 +17,8 @@
 
 {# Montant à deux décimales et sa devise, sans retour à la ligne. #}
 {% macro money(amount, currency) %}
-   <span class="text-nowrap">{{ amount|number_format(2, '.', ' ') }} {{ currency }}</span>
+   {% import '@finops/_format.html.twig' as fmt -%}
+   <span class="text-nowrap">{{ fmt.number(amount) }} {{ currency }}</span>
 {% endmacro %}
 
 {% macro badge(key, labels) %}
@@ -40,6 +41,7 @@
 
 {# Budget : initial, réalisé, engagé, disponible, avec une barre en deux couleurs. #}
 {% macro figures(f) %}
+   {% import '@finops/_format.html.twig' as fmt -%}
    {% import _self as p %}
    {% set base = max(f.initial, f.spent + f.committed, 0.01) %}
    {% set spent = max(0, f.spent) / base * 100 %}
@@ -69,7 +71,7 @@
          [__('already entered in GLPI', 'finops'), f.native],
       ] %}
          {% if part[1] != 0 %}
-            {% set parts = parts|merge([part[0] ~ ' ' ~ part[1]|number_format(2, '.', ' ')]) %}
+            {% set parts = parts|merge([part[0] ~ ' ' ~ fmt.number(part[1])]) %}
          {% endif %}
       {% endfor %}
       {% if parts is not empty %}{{ __('Spent: %s.', 'finops')|format(parts|join(', ')) }}{% endif %}
@@ -80,10 +82,11 @@
 
 {# Montants dans une devise que le budget ne peut pas compter. #}
 {% macro uncounted(rows) %}
+   {% import '@finops/_format.html.twig' as fmt -%}
    {% if rows is not empty %}
       <div class="small text-warning-emphasis mt-1">
          <i class="ti ti-alert-triangle me-1"></i>
-         {% set amounts = rows|map(r => r.amount|number_format(2, '.', ' ') ~ ' ' ~ r.currency)|join(', ') %}
+         {% set amounts = rows|map(r => fmt.number(r.amount) ~ ' ' ~ r.currency)|join(', ') %}
          {{ __('Not counted, no exchange rate to the currency of the budget: %s.', 'finops')|format(amounts) }}
       </div>
    {% endif %}

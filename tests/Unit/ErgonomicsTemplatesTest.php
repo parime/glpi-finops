@@ -85,6 +85,28 @@ final class ErgonomicsTemplatesTest extends TestCase
     }
 
     /**
+     * Un nombre à l'écran suit les préférences de la personne : seul le contenu d'un ticket, enregistré, garde une
+     * écriture fixe.
+     */
+    public function testNumbersOnScreenFollowThePreferences(): void
+    {
+        foreach (self::files('templates/*.twig') as $path) {
+            if (str_starts_with(basename($path), 'ticket_')) {
+                continue;
+            }
+            $content = (string) file_get_contents($path);
+            self::assertDoesNotMatchRegularExpression(
+                "/number_format\\((?:[^()]|\\([^()]*\\))*'[.,]', ' '\\)/",
+                $content,
+                basename($path) . ' : fmt.number() ou fmt.short() de _format.html.twig.'
+            );
+            if (str_contains($content, 'fmt.')) {
+                self::assertStringContainsString("{% import '@finops/_format.html.twig' as fmt", $content);
+            }
+        }
+    }
+
+    /**
      * @return list<string> Clés des blocs de réglage présents dans les gabarits.
      */
     private static function blocks(): array

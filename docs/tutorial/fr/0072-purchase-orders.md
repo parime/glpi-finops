@@ -15,8 +15,8 @@ Gestion > Budgets avec un montant et des dates, par exemple « Informatique » �
    l'onglet Validations de ce ticket ; la commande devient approuvable quand la demande est accordée.
 5. **Approuver la commande** : 5 000 EUR passent en **Montant engagé** et le **Disponible** du budget baisse
    d'autant. Rien n'est envoyé au fournisseur ; **Marquer comme envoyée au fournisseur** note l'envoi.
-6. À la livraison, onglet **Réceptions** : saisir 2 dans **Dans cette livraison**, le numéro du bon de
-   livraison, puis **Enregistrer la réception**. GLPI propose alors de créer les 2 fiches d'ordinateur :
+6. À la livraison, onglet **Réceptions** : **Dans cette livraison** propose déjà la quantité qui reste
+   à recevoir ; mettre 2, saisir le numéro du bon de livraison, puis **Enregistrer la réception**. GLPI propose alors de créer les 2 fiches d'ordinateur :
    vérifier le nom, coller les numéros de série, **Créer les fiches**. Le fournisseur, le prix et le numéro de
    commande sont copiés dans leur onglet Gestion.
 7. À la facture, onglet **Factures** : numéro, date et montants. L'écran compare le commandé, le reçu et le

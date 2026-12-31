@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Onglet principal d'une commande (issue #140) : avancement, montants, budget, demande d'achat, lignes, champs. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import '@finops/_purchase.html.twig' as p %}
@@ -161,7 +163,7 @@
                {% if after is not null %}
                   <div class="alert {{ after < 0 ? 'alert-danger' : 'alert-info' }} mt-2 mb-0" role="note">
                      <i class="ti {{ after < 0 ? 'ti-alert-octagon' : 'ti-info-circle' }} me-2"></i>
-                     {% set money = after|number_format(2, '.', ' ') ~ ' ' ~ summary.currency %}
+                     {% set money = fmt.number(after) ~ ' ' ~ summary.currency %}
                      {{ after < 0
                         ? __('Approving this order would exceed the budget. Available afterwards: %s.', 'finops')|format(money)
                         : __('Available on the budget once this order is approved: %s.', 'finops')|format(money) }}
@@ -249,10 +251,10 @@
                            </td>
                            <td class="text-end">{{ line.quantity }}</td>
                            <td class="text-end text-nowrap">
-                              {{ line.unit_price|number_format(line.unit_price|round(2) == line.unit_price ? 2 : 4, '.', ' ') }}
+                              {{ fmt.number(line.unit_price, line.unit_price|round(2) == line.unit_price ? 2 : 4) }}
                               {{ summary.currency }}
                            </td>
-                           <td class="text-end">{{ line.tax_rate }}</td>
+                           <td class="text-end">{{ fmt.short(line.tax_rate, 3) }}</td>
                            <td class="text-end">{{ p.money(line.totals.net, summary.currency) }}</td>
                         {% endif %}
                      </tr>

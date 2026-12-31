@@ -25,6 +25,7 @@ use Computer;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\Allocation;
 use GlpiPlugin\Finops\Config;
+use GlpiPlugin\Finops\Display;
 use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\SupportAccess;
@@ -326,7 +327,7 @@ final class SupportCostTest extends TestCase
             'report' => $report, 'max_rows' => 0, 'max_months' => SupportMath::MAX_MONTHS,
         ] + SupportCost::missing($report['levels']);
         $html = TemplateRenderer::getInstance()->render('@finops/supportcost.html.twig', $variables);
-        $this->assertStringContainsString('1 234.50', $html);
+        $this->assertStringContainsString(Display::number(1234.5), $html);
         $this->assertStringContainsString('ti-eye-off', $html);
         $this->assertStringContainsString('ti-calendar-off', $html);
         $this->assertStringContainsString('finops-support-months', $html);

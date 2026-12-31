@@ -23,6 +23,7 @@ use Budget;
 use Change;
 use CommonDBTM;
 use Computer;
+use GlpiPlugin\Finops\Display;
 use GlpiPlugin\Finops\Estimate;
 use GlpiPlugin\Finops\EstimateActual;
 use GlpiPlugin\Finops\EstimateProject;
@@ -143,7 +144,7 @@ final class EstimateProjectTest extends EstimateTestCase
         $this->assertFalse($total['is_hidden']);
         $this->assertCount(4, $total['rows']);
         $html = self::tab($project);
-        $this->assertStringContainsString('1 111.00', $html);
+        $this->assertStringContainsString(Display::number(1111), $html);
         foreach (['Demande liee deux fois', 'Changement lie', 'Demande par tache', 'Ligne du projet'] as $name) {
             $this->assertStringContainsString($name, $html);
         }

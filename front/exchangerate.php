@@ -17,6 +17,7 @@
 
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConversionMath;
+use GlpiPlugin\Finops\Display;
 use GlpiPlugin\Finops\ExchangeRate;
 use GlpiPlugin\Finops\Menu;
 
@@ -64,12 +65,12 @@ if (isset($_POST['purge'])) {
     match (ExchangeRate::save($input['month'], $input['currency'], $input['rate'])) {
         ExchangeRate::SAVED  => $back(sprintf(
             __('Rate saved for %1$s: 1 %2$s = %3$s %4$s.', 'finops'),
-            $input['month'],
+            Display::month($input['month']),
             strtoupper($input['currency']),
-            ConversionMath::format((string) ConversionMath::rate($input['rate'])),
+            Display::short(ConversionMath::rate($input['rate']), 10),
             $reference
         )),
-        ExchangeRate::LOCKED => $back(sprintf($lockedMessage, $input['month']), ERROR),
+        ExchangeRate::LOCKED => $back(sprintf($lockedMessage, Display::month($input['month'])), ERROR),
         default              => $back(sprintf(
             __('Give a month (YYYY-MM), a three-letter currency other than %s and a rate above zero.', 'finops'),
             $reference
@@ -96,7 +97,7 @@ if ($parsed['errors'] !== []) {
 }
 $blocked = ExchangeRate::saveAll($parsed['rates']);
 if ($blocked !== []) {
-    $back(sprintf($lockedMessage, implode(', ', $blocked)), ERROR);
+    $back(sprintf($lockedMessage, Display::months($blocked)), ERROR);
 }
 $count = count($parsed['rates']);
 $back(sprintf(_n('%d rate imported.', '%d rates imported.', $count, 'finops'), $count));

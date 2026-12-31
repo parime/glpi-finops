@@ -13,12 +13,14 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Anomalies de coût (issue #18), Gestion > FinOps > Anomalies : méthode expliquée, détection à la
    demande, liste des hausses brutales avec leur gravité. Montants toujours dans la devise de leur
    série, jamais additionnés entre devises. #}
 {% import _self as ui %}
 
-{% macro money(amount, currency) %}{{ amount|number_format(2, '.', ' ') }} {{ currency }}{% endmacro %}
+{% macro money(amount, currency) %}{{ fmt.number(amount) }} {{ currency }}{% endmacro %}
 
 <div class="container-fluid mt-2">
    {% include '@finops/_page_help.html.twig' with {
@@ -117,7 +119,7 @@
                            {% else %}
                               {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Moderate', 'finops')} %}
                            {% endif %}
-                           <div class="text-muted small mt-1">{{ __('Score %s', 'finops')|format(row.score|number_format(1, '.', ' ')) }}</div>
+                           <div class="text-muted small mt-1">{{ __('Score %s', 'finops')|format(fmt.number(row.score, 1)) }}</div>
                         </td>
                      </tr>
                   {% endfor %}
@@ -137,7 +139,7 @@
          <ul class="mb-2">
             <li>{{ __('Usual daily cost: median of the %d previous days, a day without cost counting as zero.', 'finops')|format(settings.window) }}</li>
             <li>{{ __('Usual spread: median absolute deviation of those days, times 1.4826, and at least a tenth of the usual cost.', 'finops') }}</li>
-            <li>{{ __('Anomaly: cost of the day above the usual cost by at least %1$s times the usual spread and by at least %2$s (in the currency of the costs).', 'finops')|format(settings.factor, settings.min_amount|number_format(2, '.', ' ')) }}</li>
+            <li>{{ __('Anomaly: cost of the day above the usual cost by at least %1$s times the usual spread and by at least %2$s (in the currency of the costs).', 'finops')|format(settings.factor, fmt.number(settings.min_amount)) }}</li>
             <li>{{ __('Strong anomaly: score of at least %s, twice the threshold.', 'finops')|format(settings.factor * 2) }}</li>
          </ul>
          <p class="text-muted small mb-0">

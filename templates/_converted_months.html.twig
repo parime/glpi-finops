@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Un mois par ligne : montant d'origine et taux de chaque devise, total converti (issue #25). #}
 {% import '@finops/_rate_macros.html.twig' as rates %}
 <div class="table-responsive">
@@ -28,10 +30,10 @@
       <tbody>
          {% for row in converted.rows %}
             <tr>
-               <td class="text-nowrap">{{ row.month }}</td>
+               <td class="text-nowrap">{{ fmt.month(row.month) }}</td>
                <td class="text-nowrap">
                   {% for part in row.amounts %}
-                     <div>{{ part.amount|number_format(2, '.', ' ') }} {{ part.currency }}</div>
+                     <div>{{ fmt.number(part.amount) }} {{ part.currency }}</div>
                   {% endfor %}
                </td>
                <td class="text-nowrap">
@@ -56,7 +58,7 @@
                         {{- __('Partial', 'finops') -}}
                      </span>
                   {% endif %}
-                  {{ row.total is null ? '-' : row.total|number_format(2, '.', ' ') }}
+                  {{ row.total is null ? '-' : fmt.number(row.total) }}
                </td>
             </tr>
          {% endfor %}
@@ -69,7 +71,7 @@
                   <span class="badge bg-warning-subtle text-warning-emphasis me-1">{{ __('Partial', 'finops') }}</span>
                {% endif %}
                {% if converted.total is null %}-{% else %}
-                  {{ converted.total|number_format(2, '.', ' ') }} {{ converted.reference }}
+                  {{ fmt.number(converted.total) }} {{ converted.reference }}
                {% endif %}
             </td>
          </tr>

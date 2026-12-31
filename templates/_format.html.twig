@@ -1,0 +1,36 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Nombres et mois à l'écran, seule façon de les écrire : format de nombre et langue de la personne (Display).
+   Jamais pour la valeur d'un champ, une adresse, un export ni le contenu d'un ticket.
+   Usage : {% import '@finops/_format.html.twig' as fmt %} puis {{ fmt.number(total) }} {{ fmt.month(month) }} #}
+
+{# Deux décimales, ou le nombre de décimales donné. #}
+{% macro number(value, decimals = 2) %}
+   {{- call('GlpiPlugin\\Finops\\Display::number', [value, decimals]) -}}
+{% endmacro %}
+
+{# Sans zéros inutiles : taux, pourcentages, quantités. #}
+{% macro short(value, max = 2) %}
+   {{- call('GlpiPlugin\\Finops\\Display::short', [value, max]) -}}
+{% endmacro %}
+
+{% macro month(value) %}
+   {{- call('GlpiPlugin\\Finops\\Display::month', [value]) -}}
+{% endmacro %}
+
+{% macro months(values) %}
+   {{- call('GlpiPlugin\\Finops\\Display::months', [values]) -}}
+{% endmacro %}

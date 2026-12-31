@@ -116,7 +116,7 @@ final class PurchaseRequest
         if (PurchaseMath::above($amount, $request['amount'])) {
             throw new PurchaseException(sprintf(
                 __('The order is above the amount that was granted (%s): create a new purchase request.', 'finops'),
-                number_format($request['amount'], 2, '.', ' ') . ' ' . $order['currency']
+                Display::number($request['amount']) . ' ' . $order['currency']
             ));
         }
     }

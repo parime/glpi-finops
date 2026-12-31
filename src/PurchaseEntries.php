@@ -253,7 +253,7 @@ final class PurchaseEntries
         if (ClosedMonth::isClosed((int) $order->fields['entities_id'], $month)) {
             throw new PurchaseException(sprintf(
                 __('The month %s is closed: its invoices no longer change.', 'finops'),
-                $month
+                Display::month($month)
             ));
         }
     }

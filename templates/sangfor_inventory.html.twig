@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Dernier inventaire d'une plateforme Sangfor SCP (issue #11) : nœuds, VM et allocations, coût du
    mois, rattachement de chaque VM à un ordinateur de GLPI (proposé par UUID ou par nom, validé par
    un clic). #}
@@ -49,7 +51,7 @@
             {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s vCPU allocated', 'finops')|format(inventory.totals.vcpu)} %}
             {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s GB of memory allocated', 'finops')|format((inventory.totals.memory_mb / 1024)|round(1))} %}
             {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s GB of disk allocated', 'finops')|format((inventory.totals.disk_mb / 1024)|round(1))} %}
-            {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Cost of the month: %s', 'finops')|format(inventory.totals.cost|number_format(2, '.', ' ') ~ ' ' ~ account.currency)} %}
+            {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Cost of the month: %s', 'finops')|format(fmt.number(inventory.totals.cost) ~ ' ' ~ account.currency)} %}
             {% include '@finops/_badge.html.twig' with {
                kind: inventory.totals.linked == inventory.vms|length ? 'ok' : 'warning',
                label: __('%1$s of %2$s linked to an asset', 'finops')|format(inventory.totals.linked, inventory.vms|length)
@@ -130,7 +132,7 @@
                         <td class="text-end">{{ vm.vcpu }}</td>
                         <td class="text-end">{{ vm.memory_gb }}</td>
                         <td class="text-end">{{ vm.disk_gb }}</td>
-                        <td class="text-end">{{ vm.monthly_cost|number_format(2, '.', ' ') }} {{ vm.currency }}</td>
+                        <td class="text-end">{{ fmt.number(vm.monthly_cost) }} {{ vm.currency }}</td>
                         <td>
                            {% include '@finops/_vm_link.html.twig' with {account_id: account.id} %}
                         </td>

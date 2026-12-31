@@ -597,6 +597,45 @@ final class PurchaseOrderTest extends TestCase
         $this->assertFalse(PurchaseOrder::canView());
     }
 
+    /** Réception : la quantité restante est proposée, jamais enregistrée sans l'envoi du formulaire. */
+    public function testReceiptsOfferWhatIsLeft(): void
+    {
+        $order = $this->order(['target' => self::key($this->coreBudget())]);
+        PurchaseEntries::saveLine($order, ['name' => 'Station', 'quantity' => '4', 'unit_price' => '10']);
+        $order->apply('approve');
+        $lines = static fn (): array => array_column(PurchaseReport::lines(
+            PurchaseReport::children(PurchaseTables::LINES, [$order->getID()])[$order->getID()] ?? [],
+            PurchaseReport::children(PurchaseTables::RECEIPTS, [$order->getID()])[$order->getID()] ?? []
+        ), 'remaining', 'id');
+        $offered = static function () use ($order): array {
+            ob_start();
+            PurchasePage::receipts($order);
+            preg_match_all(
+                '/name="quantity\[(\d+)\]" min="0" max="(\d+)" step="1"\s+value="(\d*)"/',
+                (string) ob_get_clean(),
+                $found
+            );
+
+            return [array_combine($found[1], $found[2]), array_combine($found[1], $found[3])];
+        };
+        $before = $lines();
+        $this->assertCount(2, $before);
+        $this->assertEquals([$before, $before], $offered());
+        $this->assertSame($before, $lines(), 'afficher la page n\'enregistre rien');
+
+        // Réception partielle : la seconde ligne garde tout, la première ce qui manque.
+        [$first, $second] = array_keys($before);
+        PurchaseEntries::receive($order, [
+            'receipt_date' => self::TODAY, 'quantity' => [$first => '2', $second => '0'],
+        ]);
+        $left = [$first => $before[$first] - 2, $second => $before[$second]];
+        $this->assertEquals([$left, $left], $offered());
+
+        // Le reste reçu : plus rien n'est proposé.
+        PurchaseEntries::receive($order, ['receipt_date' => self::TODAY, 'quantity' => array_map('strval', $left)]);
+        $this->assertSame([[], []], $offered());
+    }
+
     public function testScreensAndTabs(): void
     {
         $budget = $this->coreBudget();

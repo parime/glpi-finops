@@ -26,6 +26,7 @@ use GlpiPlugin\Finops\BusinessMetric;
 use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\DashboardCards;
+use GlpiPlugin\Finops\Display;
 use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Install\CostTables;
@@ -255,7 +256,7 @@ final class UnitCostTest extends TestCase
 
         $metric = BusinessMetric::present($row, self::TODAY);
         $html = TemplateRenderer::getInstance()->render('@finops/_unitcost_table.html.twig', ['metrics' => [$metric]]);
-        foreach (['Cost per widget', '2026-02', '300.00 EUR', '100 widget', '3.00 EUR'] as $text) {
+        foreach (['Cost per widget', Display::month('2026-02'), '300.00 EUR', '100 widget', '3.00 EUR'] as $text) {
             $this->assertStringContainsString($text, $html);
         }
 

@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Montants non converti faute de taux pour leur mois (issue #25). Variables : converted, rates_url. #}
 {% if converted.missing is not empty %}
    <div class="card-body py-2">
@@ -24,8 +26,8 @@
          <ul class="mb-0 mt-1">
             {% for gap in converted.missing %}
                <li>
-                  {{ gap.amount|number_format(2, '.', ' ') }} {{ gap.currency }}
-                  <span class="text-muted">({{ gap.months|join(', ') }})</span>
+                  {{ fmt.number(gap.amount) }} {{ gap.currency }}
+                  <span class="text-muted">({{ fmt.months(gap.months) }})</span>
                </li>
             {% endfor %}
          </ul>

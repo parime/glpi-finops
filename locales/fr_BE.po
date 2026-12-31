@@ -1442,15 +1442,6 @@ msgstr ""
 "de cette part. Les modèles et les destinataires des alertes se règlent dans "
 "Configuration > Notifications."
 
-msgid ""
-"Provider, account or cost center exactly as written in the cost lines (for "
-"example ovhcloud, 123456789012, CC-MKT), or key=value for a tag (env=prod). "
-"Leave empty for the whole entity."
-msgstr ""
-"Fournisseur, compte ou centre de coût tel qu'il est écrit dans les lignes de "
-"coût (par exemple ovhcloud, 123456789012, CC-MKT), ou clé=valeur pour une "
-"étiquette (env=prod). Laissez vide pour toute l'entité."
-
 msgid "Quarterly"
 msgstr "Trimestriel"
 
@@ -2376,11 +2367,10 @@ msgid "Choose the month to reopen."
 msgstr "Choisissez le mois à rouvrir."
 
 msgid "Month %s reopened: its costs can be imported or deleted again."
-msgstr ""
-"Mois %s rouvert : ses coûts peuvent de nouveau être importés ou supprimés."
+msgstr "Mois rouvert, %s : ses coûts peuvent de nouveau être importés ou supprimés."
 
 msgid "Month %s is not closed in your entities."
-msgstr "Le mois %s n'est pas clos dans vos entités."
+msgstr "Ce mois n'est pas clos dans vos entités : %s."
 
 msgid "%d line belongs to a closed month and was not imported."
 msgid_plural "%d lines belong to a closed month and were not imported."
@@ -2548,11 +2538,11 @@ msgstr ""
 
 #, php-format
 msgid "Change from %1$s to %2$s, in %% (%3$s)"
-msgstr "Évolution de %1$s à %2$s, en %% (%3$s)"
+msgstr "Évolution, %1$s à %2$s, en %% (%3$s)"
 
 #, php-format
 msgid "Cost of %1$s (%2$s)"
-msgstr "Coût de %1$s (%2$s)"
+msgstr "Coût du mois, %1$s (%2$s)"
 
 msgid "Cost sources whose last reading failed"
 msgstr "Sources de coûts dont la dernière lecture a échoué"
@@ -2858,7 +2848,7 @@ msgstr "Coûts connus jusqu'au %s"
 
 #, php-format
 msgid "Projected end of %1$s (%2$d of %3$d days known)"
-msgstr "Fin de %1$s projetée (%2$d jours connus sur %3$d)"
+msgstr "Fin du mois projetée, %1$s (%2$d jours connus sur %3$d)"
 
 #, php-format
 msgid "Range: %1$s to %2$s; already consumed: %3$s"
@@ -2866,7 +2856,7 @@ msgstr "Fourchette : %1$s à %2$s ; déjà consommé : %3$s"
 
 #, php-format
 msgid "%s is complete: no projection needed"
-msgstr "%s est complet : pas de projection nécessaire"
+msgstr "Mois complet, %s : pas de projection nécessaire"
 
 #, php-format
 msgid "Forecast for %s"
@@ -2934,7 +2924,7 @@ msgstr "FinOps : coûts des derniers mois et prévision"
 
 #, php-format
 msgid "Projected end of %1$s (%2$s), range %3$s to %4$s"
-msgstr "Fin de %1$s projetée (%2$s), fourchette %3$s à %4$s"
+msgstr "Fin du mois projetée, %1$s (%2$s), fourchette %3$s à %4$s"
 
 msgid "Forecast and trends"
 msgstr "Prévisions et tendances"
@@ -4661,11 +4651,6 @@ msgstr ""
 "(étiquette %s) ou une étiquette écrite clé=valeur (par exemple "
 "application=crm)."
 
-msgid "Exactly as written in the cost lines. Leave empty for the whole entity."
-msgstr ""
-"Exactement comme écrit dans les lignes de coût. Laisser vide pour toute "
-"l'entité."
-
 msgid "Alert above this unit cost"
 msgstr "Alerte au-dessus de ce coût unitaire"
 
@@ -4913,19 +4898,19 @@ msgstr "Tarif horaire"
 
 #, php-format
 msgid "Month %s closed for this customer."
-msgstr "Mois %s clos pour ce client."
+msgstr "Mois clos pour ce client : %s."
 
 #, php-format
 msgid "Month %s is already closed for this customer."
-msgstr "Le mois %s est déjà clos pour ce client."
+msgstr "Ce mois est déjà clos pour ce client : %s."
 
 #, php-format
 msgid "Month %s reopened for this customer."
-msgstr "Mois %s rouvert pour ce client."
+msgstr "Mois rouvert pour ce client : %s."
 
 #, php-format
 msgid "Month %s is not closed for this customer."
-msgstr "Le mois %s n'est pas clos pour ce client."
+msgstr "Ce mois n'est pas clos pour ce client : %s."
 
 msgid ""
 "A new rate replaces the previous one in every month that is not closed. The "
@@ -8024,7 +8009,7 @@ msgstr "Comparer le coût de toutes les applications"
 
 #, php-format
 msgid "From %1$s to %2$s"
-msgstr "De %1$s à %2$s"
+msgstr "%1$s à %2$s"
 
 msgid "Items, contracts and licenses of the application"
 msgstr "Éléments, contrats et licences de l'application"
@@ -10361,7 +10346,7 @@ msgstr "Facture retirée : %s"
 
 #, php-format
 msgid "The month %s is closed: its invoices no longer change."
-msgstr "Le mois %s est clos : ses factures ne changent plus."
+msgstr "Mois clos, %s : ses factures ne changent plus."
 
 msgid "This action is no longer possible: the order has changed."
 msgstr "Cette action n'est plus possible : la commande a changé."
@@ -12527,3 +12512,40 @@ msgstr "Aucun actif GLPI n'a pu être proposé pour les ressources de cette page
 
 msgid "Back to the import"
 msgstr "Retour à l'import"
+
+#, php-format
+msgid "Several columns of the file have the same meaning: %s. Keep only one of them, or rename the others, then import the file again."
+msgstr "Plusieurs colonnes du fichier ont le même sens : %s. Gardez-en une seule, ou renommez les autres, puis importez de nouveau le fichier."
+
+msgid "Look at the exceeded or at-risk budgets first, then ask their owner what explains them."
+msgstr "Regarder d'abord les budgets dépassés ou à risque, puis demander à leur responsable ce qui l'explique."
+
+msgid "More settings: entity, alerts, owner, GLPI budget"
+msgstr "Autres réglages : entité, alertes, responsable, budget GLPI"
+
+msgid "Pick a value found in the imported costs, or type another one exactly as the provider writes it. For a tag: key=value (env=prod)."
+msgstr "Choisir une valeur trouvée dans les coûts importés, ou en saisir une autre, écrite exactement comme chez le fournisseur. Pour une étiquette : clé=valeur (env=prod)."
+
+msgid "Capitals and accents do not matter."
+msgstr "Les majuscules et les accents ne comptent pas."
+
+msgid "Costs by use"
+msgstr "Coûts par usage"
+
+msgid "Follow the costs"
+msgstr "Suivre les coûts"
+
+msgid "Look at the months and providers that cost the most. The costs are kept up to date by the people in charge of FinOps."
+msgstr "Regarder les mois et les fournisseurs qui coûtent le plus. Les coûts sont tenus à jour par les personnes chargées de FinOps."
+
+msgid "Providers and environment"
+msgstr "Fournisseurs et environnement"
+
+msgid "The quantities offered are what is left to receive: lower them if only a part was delivered, 0 for a line that did not arrive. Nothing is recorded until you click."
+msgstr "Les quantités proposées sont ce qui reste à recevoir : les diminuer si une partie seulement est livrée, 0 pour une ligne qui n'est pas arrivée. Rien n'est enregistré avant votre clic."
+
+msgid "Look at how the unit cost changes from month to month. A month without a value or without costs is shown as not computable, never as zero."
+msgstr "Regarder comment le coût unitaire évolue d'un mois à l'autre. Un mois sans valeur ou sans coût est indiqué comme non calculable, jamais comme zéro."
+
+msgid "More settings: currency, entity, alerts"
+msgstr "Autres réglages : devise, entité, alertes"

@@ -13,7 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
-{# Onglet « Réceptions » d'une commande (issue #140) : livraison par ligne, matériels à créer, historique. #}
+{# Onglet « Réceptions » d'une commande (issue #140) : livraison par ligne, matériels à créer, historique.
+   Sur un petit écran, seuls restent le reste à recevoir et la quantité proposée. #}
 {% import '@finops/_purchase.html.twig' as p %}
 
 <div class="p-3" style="max-width: 1300px;">
@@ -29,9 +30,9 @@
             <thead>
                <tr>
                   <th>{{ __('Description') }}</th>
-                  <th>{{ __('Reference') }}</th>
-                  <th class="text-end">{{ __('Quantity ordered', 'finops') }}</th>
-                  <th class="text-end">{{ __('Quantity received', 'finops') }}</th>
+                  <th class="d-none d-sm-table-cell">{{ __('Reference') }}</th>
+                  <th class="text-end d-none d-sm-table-cell">{{ __('Quantity ordered', 'finops') }}</th>
+                  <th class="text-end d-none d-sm-table-cell">{{ __('Quantity received', 'finops') }}</th>
                   <th class="text-end">{{ __('Left to receive', 'finops') }}</th>
                   {% if entering %}<th class="text-end">{{ __('In this delivery', 'finops') }}</th>{% endif %}
                </tr>
@@ -40,16 +41,16 @@
                {% for line in lines %}
                   <tr>
                      <td>{{ line.name }}</td>
-                     <td>{{ line.reference }}</td>
-                     <td class="text-end">{{ line.quantity }}</td>
-                     <td class="text-end">{{ line.received }}</td>
+                     <td class="d-none d-sm-table-cell">{{ line.reference }}</td>
+                     <td class="text-end d-none d-sm-table-cell">{{ line.quantity }}</td>
+                     <td class="text-end d-none d-sm-table-cell">{{ line.received }}</td>
                      <td class="text-end {{ line.remaining > 0 ? 'fw-bold' : 'text-muted' }}">{{ line.remaining }}</td>
                      {% if entering %}
                         <td class="text-end">
                            {% if line.remaining > 0 %}
                               <input type="number" name="quantity[{{ line.id }}]" min="0" max="{{ line.remaining }}" step="1"
-                                     value="" class="form-control form-control-sm text-end d-inline-block"
-                                     style="width: 7rem;" placeholder="0"
+                                     value="{{ line.remaining }}" class="form-control form-control-sm text-end d-inline-block"
+                                     style="width: 7rem;"
                                      aria-label="{{ __('Quantity received: %s', 'finops')|format(line.name) }}" />
                            {% else %}
                               <i class="ti ti-circle-check text-success" title="{{ __('Received', 'finops') }}"></i>
@@ -62,6 +63,9 @@
          </table>
       </div>
       {% if entering %}
+         <div class="card-body py-2 small text-muted">
+            {{ __('The quantities offered are what is left to receive: lower them if only a part was delivered, 0 for a line that did not arrive. Nothing is recorded until you click.', 'finops') }}
+         </div>
          <div class="card-footer d-flex flex-wrap align-items-end gap-3">
             <div>
                <label class="form-label" for="finops-receipt-date">{{ __('Delivery date') }}</label>

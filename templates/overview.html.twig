@@ -13,42 +13,56 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Page d'accueil du plugin (Gestion > FinOps) : chiffres clés, puis une table par devise, mois en
    lignes et fournisseurs en colonnes. État vide qui dit quoi faire ensuite. #}
 <div class="container-fluid mt-2">
    {% include '@finops/_page_help.html.twig' with {
       page: 'overview',
       purpose: __('FinOps follows what your IT costs: cloud, virtual machines, contracts and support. This page shows these costs by provider and by month.', 'finops'),
-      expected: __('Import a cost file or connect a provider, then look at the months and providers that cost the most.', 'finops'),
+      expected: import_url or config_url
+         ? __('Import a cost file or connect a provider, then look at the months and providers that cost the most.', 'finops')
+         : __('Look at the months and providers that cost the most. The costs are kept up to date by the people in charge of FinOps.', 'finops'),
    } %}
 
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
 
-   {# Coûts unitaires (issue #167), sous-page des coûts : une métrique par ligne, dernier mois terminé. #}
-   <div class="d-flex flex-wrap gap-2 mb-3">
-      {# Prévisions et tendances (issue #17), sous-page des coûts. #}
-      {% if tables is not empty %}
-         <a href="{{ forecast_url }}" class="btn btn-outline-primary"><i class="ti ti-chart-line me-1"></i>{{ __('Forecast and trends', 'finops') }}</a>
-      {% endif %}
-      <a href="{{ unitcost_url }}" class="btn btn-outline-primary"><i class="ti ti-divide me-1"></i>{{ __('Unit costs', 'finops') }}</a>
-      {# Coûts du support (issue #166), sous-page des coûts. #}
-      <a href="{{ support_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-headset me-1"></i>{{ __('Support costs', 'finops') }}</a>
-      {# Contrats et licences de GLPI (issue #15), sous-page des coûts. #}
-      <a href="{{ native_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-file-text me-1"></i>{{ __('Contracts and licenses', 'finops') }}</a>
-      {# Dépendance aux fournisseurs (issue #14), sous-page des coûts. #}
-      <a href="{{ dependency_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-affiliate me-1"></i>{{ __('Provider dependency', 'finops') }}</a>
-      {# Coût des applications de GLPI (issue #16), sous-page des coûts. #}
-      <a href="{{ services_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-versions me-1"></i>{{ __('Application costs', 'finops') }}</a>
-      {# Services conteneurisés de l'Inventaire Docker (issue #13), sous-page des coûts. #}
-      {% if containers_url|default('') %}
-         <a href="{{ containers_url }}" class="btn btn-outline-primary"><i class="ti ti-box me-1"></i>{{ __('Containerized services', 'finops') }}</a>
-      {% endif %}
-      {# Empreinte carbone (issue #21), sous-page des coûts, une fois activée. #}
-      {% if carbon_url|default('') %}
-         <a href="{{ carbon_url }}" class="btn btn-outline-primary"><i class="ti ti-leaf me-1"></i>{{ __('Carbon', 'finops') }}</a>
-      {% endif %}
-      {# Vues de coûts enregistrées et envoyées (issue #169), sous-page des coûts. #}
-      <a href="{{ views_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-bookmark me-1"></i>{{ __('Saved views', 'finops') }}</a>
+   {# Sous-pages des coûts, en trois groupes nommés. Sans adresse (rien à montrer, module désactivé) : pas de lien. #}
+   {% set groups = [
+      {label: __('Follow the costs', 'finops'), links: [
+         [tables is not empty ? forecast_url : '', 'ti-chart-line', __('Forecast and trends', 'finops')],
+         [unitcost_url, 'ti-divide', __('Unit costs', 'finops')],
+         [views_url|default(''), 'ti-bookmark', __('Saved views', 'finops')],
+      ]},
+      {label: __('Costs by use', 'finops'), links: [
+         [services_url|default(''), 'ti-versions', __('Application costs', 'finops')],
+         [containers_url|default(''), 'ti-box', __('Containerized services', 'finops')],
+         [support_url|default(''), 'ti-headset', __('Support costs', 'finops')],
+         [native_url|default(''), 'ti-file-text', __('Contracts and licenses', 'finops')],
+      ]},
+      {label: __('Providers and environment', 'finops'), links: [
+         [dependency_url|default(''), 'ti-affiliate', __('Provider dependency', 'finops')],
+         [carbon_url|default(''), 'ti-leaf', __('Carbon', 'finops')],
+      ]},
+   ] %}
+   <div class="row g-3 mb-3">
+      {% for group in groups %}
+         <div class="col-md-4">
+            <div class="card card-sm h-100">
+               <div class="card-body">
+                  <h3 class="subheader mb-2">{{ group.label }}</h3>
+                  <div class="d-flex flex-wrap gap-2">
+                     {% for link in group.links|filter(l => l[0]) %}
+                        <a href="{{ link[0] }}" class="btn btn-sm btn-outline-primary">
+                           <i class="ti {{ link[1] }} me-1" aria-hidden="true"></i>{{ link[2] }}
+                        </a>
+                     {% endfor %}
+                  </div>
+               </div>
+            </div>
+         </div>
+      {% endfor %}
    </div>
    {# Coûts unitaires, contrats et licences : après les chiffres clés quand des coûts sont importés. #}
    {% set others_html %}
@@ -108,7 +122,7 @@
                <div>
                   {% for table in tables %}
                      {% set current = table.rows|filter(r => r.month == month)|first %}
-                     <div class="fw-bold">{{ (current ? current.total : 0)|number_format(2, '.', ' ') }} {{ table.currency }}</div>
+                     <div class="fw-bold">{{ fmt.number(current ? current.total : 0) }} {{ table.currency }}</div>
                   {% endfor %}
                   <div class="text-muted small">{{ __('Cost of the month in progress', 'finops') }}</div>
                </div>
@@ -215,17 +229,17 @@
                   <tbody>
                      {% for row in table.rows %}
                         <tr>
-                           <td><i class="ti ti-calendar me-1 text-muted"></i>{{ row.month }}
+                           <td><i class="ti ti-calendar me-1 text-muted"></i>{{ fmt.month(row.month) }}
                               {% if row.month == month %}
                                  {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('In progress', 'finops')} %}
                               {% endif %}
                            </td>
                            {% for provider in table.providers %}
                               <td class="text-end">
-                                 {{ row.values[provider] is defined ? row.values[provider]|number_format(2, '.', ' ') : '-' }}
+                                 {{ row.values[provider] is defined ? fmt.number(row.values[provider]) : '-' }}
                               </td>
                            {% endfor %}
-                           <td class="text-end fw-bold">{{ row.total|number_format(2, '.', ' ') }}</td>
+                           <td class="text-end fw-bold">{{ fmt.number(row.total) }}</td>
                         </tr>
                      {% endfor %}
                   </tbody>
@@ -233,9 +247,9 @@
                      <tr class="fw-bold">
                         <td>{{ __('Total', 'finops') }}</td>
                         {% for provider in table.providers %}
-                           <td class="text-end">{{ table.totals[provider]|number_format(2, '.', ' ') }}</td>
+                           <td class="text-end">{{ fmt.number(table.totals[provider]) }}</td>
                         {% endfor %}
-                        <td class="text-end">{{ table.total|number_format(2, '.', ' ') }} {{ table.currency }}</td>
+                        <td class="text-end">{{ fmt.number(table.total) }} {{ table.currency }}</td>
                      </tr>
                   </tfoot>
                </table>

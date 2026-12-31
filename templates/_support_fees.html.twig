@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Frais forfaitaires du mois (issue #156), dans le relevé du temps passé : liste, ajout et suppression. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 <div class="card mb-3" id="finops-time-fees">
@@ -39,7 +41,7 @@
                      <td>{{ fee_types[fee.type] ?? fee.type }}</td>
                      <td>{{ fee.name ?: '-' }}</td>
                      <td>{% if fee.readable %}<a class="text-decoration-underline" href="{{ path('/front/ticket.form.php') }}?id={{ fee.tickets_id }}">#{{ fee.tickets_id }}</a> {{ fee.ticket }}{% elseif fee.tickets_id %}#{{ fee.tickets_id }} {{ fee.ticket }}{% else %}-{% endif %}</td>
-                     <td class="text-end text-nowrap">{{ fee.amount|number_format(2, '.', ' ') }} {{ fee.currency }}</td>
+                     <td class="text-end text-nowrap">{{ fmt.number(fee.amount) }} {{ fee.currency }}</td>
                      <td class="text-end">
                         {% if fee.frozen %}
                            {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Closed', 'finops')} %}

@@ -1,0 +1,37 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Champs d'un formulaire qui dépendent du choix d'une liste : data-finops-field nomme la liste, data-finops-when
+   ses valeurs. Un champ sans objet est caché, une proposition sans objet est retirée. Sans JavaScript, tout reste
+   visible et le contrôle se fait à l'enregistrement. À inclure en fin de formulaire. #}
+<script>
+   (function () {
+      const form = document.currentScript.closest('form');
+      const update = function () {
+         form.querySelectorAll('[data-finops-when]').forEach(function (node) {
+            const list = form.querySelector('select[name="' + node.dataset.finopsField + '"]');
+            const useful = !list || node.dataset.finopsWhen.split(' ').includes(list.value);
+            if (node.matches('option')) {
+               node.disabled = !useful;
+            } else {
+               node.hidden = !useful;
+            }
+         });
+      };
+      // Les listes de GLPI (select2) annoncent leur changement par jQuery.
+      $(form).on('change', 'select', update);
+      update();
+   })();
+</script>

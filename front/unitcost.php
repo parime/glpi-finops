@@ -22,6 +22,7 @@ use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\PageTitle;
+use GlpiPlugin\Finops\ScopeValues;
 use GlpiPlugin\Finops\UnitCostMath;
 use GlpiPlugin\Finops\UnitCostMonitor;
 use GlpiPlugin\Finops\UnitCostValues;
@@ -171,5 +172,9 @@ TemplateRenderer::getInstance()->display('@finops/unitcosts.html.twig', [
         'cost_center_tag' => $config['cost_center_tag'],
     ],
     'entity'     => (int) Session::getActiveEntity(),
+    // Valeurs proposées dans le formulaire, lu seulement par qui peut l'ouvrir.
+    'known'      => BusinessMetric::canCreate() && ($selected !== null || !empty($_GET['new']))
+        ? ScopeValues::known()
+        : [],
 ]);
 Html::footer();

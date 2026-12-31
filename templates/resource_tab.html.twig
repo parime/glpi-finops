@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Onglet « FinOps » d'un actif : ressources facturées rattachées à l'actif et coût par mois. #}
 <div class="container-fluid mt-2">
    {% if rows is empty %}
@@ -55,7 +57,7 @@
                               <td>{{ row.service }}</td>
                               <td class="text-end text-nowrap">
                                  {% for currency, cost in row.costs %}
-                                    <div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>
+                                    <div>{{ fmt.number(cost) }} {{ currency }}</div>
                                  {% endfor %}
                               </td>
                            </tr>
@@ -75,10 +77,10 @@
                      <tbody>
                         {% for month in months %}
                            <tr>
-                              <td>{{ month.month }}</td>
+                              <td>{{ fmt.month(month.month) }}</td>
                               <td class="text-end">
                                  {% for currency, cost in month.costs %}
-                                    <div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>
+                                    <div>{{ fmt.number(cost) }} {{ currency }}</div>
                                  {% endfor %}
                               </td>
                            </tr>
@@ -100,10 +102,10 @@
                   <tbody>
                      {% for month in kubernetes %}
                         <tr>
-                           <td>{{ month.month }}</td>
+                           <td>{{ fmt.month(month.month) }}</td>
                            <td class="text-end">
                               {% for currency, cost in month.costs %}
-                                 <div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>
+                                 <div>{{ fmt.number(cost) }} {{ currency }}</div>
                               {% endfor %}
                            </td>
                         </tr>

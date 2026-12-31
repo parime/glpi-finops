@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Onglet « Coût » d'une application (issue #16) : total, coût par nature et par mois, puis chaque élément,
    contrat et licence avec la part comptée. #}
 <div class="container-fluid mt-2">
@@ -41,7 +43,7 @@
             <div class="card card-sm"><div class="card-body d-flex align-items-center">
                <span class="bg-blue-lt avatar me-3"><i class="ti ti-report-money" aria-hidden="true"></i></span>
                <div>
-                  <div class="fw-bold fs-2">{{ table.total|number_format(2, '.', ' ') }} {{ table.currency }}</div>
+                  <div class="fw-bold fs-2">{{ fmt.number(table.total) }} {{ table.currency }}</div>
                   <div class="text-muted small">{{ __('From %1$s to %2$s', 'finops')|format(from, to) }}</div>
                </div>
             </div></div>
@@ -63,7 +65,7 @@
             <div class="card card-sm"><div class="card-body d-flex align-items-center">
                <span class="bg-green-lt avatar me-3"><i class="ti ti-transform" aria-hidden="true"></i></span>
                <div>
-                  <div class="fw-bold fs-2">{{ converted.total|number_format(2, '.', ' ') }} {{ converted.reference }}</div>
+                  <div class="fw-bold fs-2">{{ fmt.number(converted.total) }} {{ converted.reference }}</div>
                   <div class="text-muted small">
                      {{ converted.missing is empty ? __('Everything converted, at the rate of each month', 'finops') : __('Converted total, partial: rates are missing', 'finops') }}
                   </div>
@@ -110,11 +112,11 @@
                <tbody>
                   {% for row in table.rows %}
                      <tr>
-                        <td>{{ row.month }}</td>
+                        <td>{{ fmt.month(row.month) }}</td>
                         {% for nature in table.natures %}
-                           <td class="text-end text-nowrap">{{ row.values[nature]|number_format(2, '.', ' ') }}</td>
+                           <td class="text-end text-nowrap">{{ fmt.number(row.values[nature]) }}</td>
                         {% endfor %}
-                        <td class="text-end text-nowrap fw-bold">{{ row.total|number_format(2, '.', ' ') }}</td>
+                        <td class="text-end text-nowrap fw-bold">{{ fmt.number(row.total) }}</td>
                      </tr>
                   {% endfor %}
                </tbody>
@@ -122,10 +124,10 @@
                   <tr class="fw-bold">
                      <td>{{ __('Total', 'finops') }}</td>
                      {% for nature in table.natures %}
-                        <td class="text-end text-nowrap">{{ table.totals[nature]|number_format(2, '.', ' ') }}</td>
+                        <td class="text-end text-nowrap">{{ fmt.number(table.totals[nature]) }}</td>
                      {% endfor %}
                      <td class="text-end text-nowrap">
-                        {{ table.total|number_format(2, '.', ' ') }} {{ table.currency }}
+                        {{ fmt.number(table.total) }} {{ table.currency }}
                      </td>
                   </tr>
                </tfoot>
@@ -178,12 +180,12 @@
                         </td>
                         <td class="text-end text-nowrap">
                            {% if row.status == 'application' %}-{% else %}
-                              {{ (100 * row.part)|number_format(row.part == 1 ? 0 : 1, '.', ' ') }} %
+                              {{ fmt.number(100 * row.part, row.part == 1 ? 0 : 1) }} %
                            {% endif %}
                         </td>
                         <td class="text-end text-nowrap">
                            {% for currency, cost in row.costs %}
-                              <div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>
+                              <div>{{ fmt.number(cost) }} {{ currency }}</div>
                            {% else %}
                               -
                            {% endfor %}

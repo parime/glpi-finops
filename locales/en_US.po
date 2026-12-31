@@ -1417,15 +1417,6 @@ msgstr ""
 "this share. The alert templates and recipients are set in Setup > "
 "Notifications."
 
-msgid ""
-"Provider, account or cost center exactly as written in the cost lines (for "
-"example ovhcloud, 123456789012, CC-MKT), or key=value for a tag (env=prod). "
-"Leave empty for the whole entity."
-msgstr ""
-"Provider, account or cost center exactly as written in the cost lines (for "
-"example ovhcloud, 123456789012, CC-MKT), or key=value for a tag (env=prod). "
-"Leave empty for the whole entity."
-
 msgid "Quarterly"
 msgstr "Quarterly"
 
@@ -4551,10 +4542,6 @@ msgid ""
 msgstr ""
 "Every cost of the entity, one provider, one account, one cost center (tag "
 "%s) or any tag written key=value (for example application=crm)."
-
-msgid "Exactly as written in the cost lines. Leave empty for the whole entity."
-msgstr ""
-"Exactly as written in the cost lines. Leave empty for the whole entity."
 
 msgid "Alert above this unit cost"
 msgstr "Alert above this unit cost"
@@ -12230,3 +12217,40 @@ msgstr "No GLPI asset could be proposed for the resources of this page: open a r
 
 msgid "Back to the import"
 msgstr "Back to the import"
+
+#, php-format
+msgid "Several columns of the file have the same meaning: %s. Keep only one of them, or rename the others, then import the file again."
+msgstr "Several columns of the file have the same meaning: %s. Keep only one of them, or rename the others, then import the file again."
+
+msgid "Look at the exceeded or at-risk budgets first, then ask their owner what explains them."
+msgstr "Look at the exceeded or at-risk budgets first, then ask their owner what explains them."
+
+msgid "More settings: entity, alerts, owner, GLPI budget"
+msgstr "More settings: entity, alerts, owner, GLPI budget"
+
+msgid "Pick a value found in the imported costs, or type another one exactly as the provider writes it. For a tag: key=value (env=prod)."
+msgstr "Pick a value found in the imported costs, or type another one exactly as the provider writes it. For a tag: key=value (env=prod)."
+
+msgid "Capitals and accents do not matter."
+msgstr "Capitals and accents do not matter."
+
+msgid "Costs by use"
+msgstr "Costs by use"
+
+msgid "Follow the costs"
+msgstr "Follow the costs"
+
+msgid "Look at the months and providers that cost the most. The costs are kept up to date by the people in charge of FinOps."
+msgstr "Look at the months and providers that cost the most. The costs are kept up to date by the people in charge of FinOps."
+
+msgid "Providers and environment"
+msgstr "Providers and environment"
+
+msgid "The quantities offered are what is left to receive: lower them if only a part was delivered, 0 for a line that did not arrive. Nothing is recorded until you click."
+msgstr "The quantities offered are what is left to receive: lower them if only a part was delivered, 0 for a line that did not arrive. Nothing is recorded until you click."
+
+msgid "Look at how the unit cost changes from month to month. A month without a value or without costs is shown as not computable, never as zero."
+msgstr "Look at how the unit cost changes from month to month. A month without a value or without costs is shown as not computable, never as zero."
+
+msgid "More settings: currency, entity, alerts"
+msgstr "More settings: currency, entity, alerts"

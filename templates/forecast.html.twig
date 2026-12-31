@@ -13,20 +13,22 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Prévisions et tendances des coûts (issue #17), Gestion > FinOps > Prévisions : une section par
    devise (jamais d'addition entre devises), projection du mois en cours, trois mois suivants avec
    leur intervalle, tendances par fournisseur et par service. #}
 {% import _self as ui %}
 
-{% macro money(amount, currency) %}{{ amount|number_format(2, '.', ' ') }} {{ currency }}{% endmacro %}
+{% macro money(amount, currency) %}{{ fmt.number(amount) }} {{ currency }}{% endmacro %}
 
 {% macro trend(t) %}
    {% if t is null %}
       {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Not enough history', 'finops')} %}
    {% elseif t.direction == 'up' %}
-      {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Rising: %s %% a month', 'finops')|format('+' ~ t.percent)} %}
+      {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Rising: %s %% a month', 'finops')|format('+' ~ fmt.short(t.percent))} %}
    {% elseif t.direction == 'down' %}
-      {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Falling: %s %% a month', 'finops')|format(t.percent)} %}
+      {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Falling: %s %% a month', 'finops')|format(fmt.short(t.percent))} %}
    {% else %}
       {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Stable', 'finops')} %}
    {% endif %}
@@ -64,11 +66,11 @@
                         <div>
                            {% if r.month_end %}
                               <div class="fw-bold">{{ ui.money(r.month_end.projected, r.currency) }}</div>
-                              <div class="text-muted small">{{ __('Projected end of %1$s (%2$d of %3$d days known)', 'finops')|format(r.last_month, r.month_end.days, r.month_end.days_in_month) }}</div>
+                              <div class="text-muted small">{{ __('Projected end of %1$s (%2$d of %3$d days known)', 'finops')|format(fmt.month(r.last_month), r.month_end.days, r.month_end.days_in_month) }}</div>
                               <div class="text-muted small">{{ __('Range: %1$s to %2$s; already consumed: %3$s', 'finops')|format(ui.money(r.month_end.low, r.currency), ui.money(r.month_end.high, r.currency), ui.money(r.month_end.consumed, r.currency)) }}</div>
                            {% else %}
                               <div class="fw-bold">{{ ui.money(r.last_total, r.currency) }}</div>
-                              <div class="text-muted small">{{ __('%s is complete: no projection needed', 'finops')|format(r.last_month) }}</div>
+                              <div class="text-muted small">{{ __('%s is complete: no projection needed', 'finops')|format(fmt.month(r.last_month)) }}</div>
                            {% endif %}
                         </div>
                      </div>
@@ -81,7 +83,7 @@
                            <span class="bg-purple-lt avatar me-3"><i class="ti ti-crystal-ball"></i></span>
                            <div>
                               <div class="fw-bold">{{ ui.money(f.value, r.currency) }}</div>
-                              <div class="text-muted small">{{ __('Forecast for %s', 'finops')|format(f.month) }}</div>
+                              <div class="text-muted small">{{ __('Forecast for %s', 'finops')|format(fmt.month(f.month)) }}</div>
                               <div class="text-muted small">{{ __('Range: %1$s to %2$s', 'finops')|format(ui.money(f.low, r.currency), ui.money(f.high, r.currency)) }}</div>
                            </div>
                         </div>
@@ -107,11 +109,11 @@
                      </thead>
                      <tbody>
                         {% for month, amount in r.history %}
-                           <tr><td>{{ month }}</td><td class="text-end">{{ ui.money(amount, r.currency) }}</td><td></td><td></td></tr>
+                           <tr><td>{{ fmt.month(month) }}</td><td class="text-end">{{ ui.money(amount, r.currency) }}</td><td></td><td></td></tr>
                         {% endfor %}
                         {% if r.month_end %}
                            <tr>
-                              <td>{{ r.last_month }} <span class="text-muted small">({{ __('in progress', 'finops') }})</span></td>
+                              <td>{{ fmt.month(r.last_month) }} <span class="text-muted small">({{ __('in progress', 'finops') }})</span></td>
                               <td class="text-end">{{ ui.money(r.month_end.consumed, r.currency) }}</td>
                               <td class="text-end fw-bold">{{ ui.money(r.month_end.projected, r.currency) }}</td>
                               <td class="text-end text-muted small">{{ ui.money(r.month_end.low, r.currency) }} - {{ ui.money(r.month_end.high, r.currency) }}</td>
@@ -119,7 +121,7 @@
                         {% endif %}
                         {% for f in r.forecast %}
                            <tr>
-                              <td>{{ f.month }}</td>
+                              <td>{{ fmt.month(f.month) }}</td>
                               <td></td>
                               <td class="text-end fw-bold">{{ ui.money(f.value, r.currency) }}</td>
                               <td class="text-end text-muted small">{{ ui.money(f.low, r.currency) }} - {{ ui.money(f.high, r.currency) }}</td>
@@ -139,7 +141,7 @@
                            <thead>
                               <tr>
                                  <th>{{ __('Name') }}</th>
-                                 <th class="text-end">{{ r.last_month }}</th>
+                                 <th class="text-end">{{ fmt.month(r.last_month) }}</th>
                                  <th class="text-end">{{ __('Monthly average', 'finops') }}</th>
                                  <th>{{ __('Trend', 'finops') }}</th>
                               </tr>

@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 
 {# Étiquettes virtuelles (issue #168), Gestion > FinOps > Répartition > Étiquettes virtuelles : liste,
    formulaire des règles ordonnées (sans JavaScript), et effet sur les coûts d'une période, avant ou
@@ -20,7 +22,7 @@
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import _self as ui %}
 
-{% macro money(amount, currency) %}{{ amount|number_format(2, '.', ' ') }} {{ currency }}{% endmacro %}
+{% macro money(amount, currency) %}{{ fmt.number(amount) }} {{ currency }}{% endmacro %}
 
 {# Une condition : champ, nom de l'étiquette, opérateur, valeurs. #}
 {% macro condition(rule, n, condition, fields_list, operators) %}
