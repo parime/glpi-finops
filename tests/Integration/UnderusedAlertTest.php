@@ -46,6 +46,8 @@ final class UnderusedAlertTest extends TestCase
     private const TODAY = '2026-03-20';
     private const VM = '/subscriptions/s1/resourceGroups/rg/providers/Microsoft.Compute/virtualMachines/vm-reco';
 
+    private const GCP_VM = '//compute.googleapis.com/projects/projet-fictif/zones/europe-west1-b/instances/vm-idle';
+
     private int $entity = 0;
     private int $import = 0;
     private mixed $notifications = null;
@@ -78,9 +80,14 @@ final class UnderusedAlertTest extends TestCase
                 ['aws_coh', 'stop', 'i-0abc123456789de01', 'Stop', RecommendationMath::STATUS_REVIEW, null],
                 ['aws_coh', 'plan', '', 'PurchaseSavingsPlans', RecommendationMath::STATUS_REVIEW, 80],
                 ['aws_coh', 'dismissed', 'i-0abc123456789de02', 'Stop', RecommendationMath::STATUS_DISMISSED, 7],
-            ] as [$source, $key, $resource, $action, $status, $savings]
+                ['gcp_recommender', 'idle', self::GCP_VM, 'STOP_VM', RecommendationMath::STATUS_REVIEW, 40, 'ACTIVE'],
+                ['gcp_recommender', 'refused', self::GCP_VM, 'STOP_VM', RecommendationMath::STATUS_REVIEW, 9,
+                    'DISMISSED'],
+            ] as $row
         ) {
+            [$source, $key, $resource, $action, $status, $savings] = $row;
             $DB->insert(RecommendationTables::RECOMMENDATIONS, [
+                'provider_status' => $row[6] ?? '',
                 'entities_id' => $this->entity, 'source' => $source, 'source_id' => 987654, 'external_key' => $key,
                 'provider' => self::PROVIDER, 'resource' => $resource, 'action' => $action, 'status' => $status,
                 'monthly_savings' => $savings, 'currency' => 'USD',
@@ -152,13 +159,13 @@ final class UnderusedAlertTest extends TestCase
 
         // La session d'une autre entité n'y change rien : la tâche automatique voit tout.
         UnderusedAlert::send(self::TODAY);
-        $this->assertSame(['recommendation', 'recommendation', 'stopped'], $this->alerted());
+        $this->assertSame(['recommendation', 'recommendation', 'recommendation', 'stopped'], $this->alerted());
         $this->assertSame(0, UnderusedAlert::send(self::TODAY)['added']);
 
         $where = ['source_id' => 987654, 'external_key' => 'stop'];
         $DB->update(RecommendationTables::RECOMMENDATIONS, ['is_active' => 0], $where);
         $this->assertSame(0, UnderusedAlert::send(self::TODAY)['added']);
-        $this->assertSame(['recommendation', 'stopped'], $this->alerted());
+        $this->assertSame(['recommendation', 'recommendation', 'stopped'], $this->alerted());
         $DB->update(RecommendationTables::RECOMMENDATIONS, ['is_active' => 1], $where);
         $this->assertSame(1, UnderusedAlert::send(self::TODAY)['added']);
     }

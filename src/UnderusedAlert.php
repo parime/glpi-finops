@@ -30,7 +30,7 @@ use NotificationEvent;
  * configuration du plugin, les nouveaux constats de chaque entité partent dans une seule notification GLPI.
  *
  * Constats : ceux de la page Optimisation, sauf les « justifiés » avant leur date de revue, et les
- * recommandations à étudier d'AWS Cost Optimization Hub et d'Azure Advisor sur une ressource existante.
+ * recommandations à étudier d'AWS, d'Azure et de Google Cloud sur une ressource existante.
  * La table garde ce qui a été signalé ; un constat disparu en sort, il sera donc signalé s'il revient.
  *
  * @phpstan-type Finding array{entities_id: int, resources_id: int, recommendations_id: int,
@@ -49,6 +49,8 @@ class UnderusedAlert extends RecordBase
      * (https://docs.aws.amazon.com/cost-management/latest/APIReference/API_CostOptimizationHub_Recommendation.html).
      */
     private const AWS_ACTIONS = ['Stop', 'Delete', 'Rightsize', 'ScaleIn'];
+    /** Google Cloud : ni prise en charge, ni terminée, ni écartée chez Google (RecommendationStateInfo.State). */
+    private const GCP_NEW = 'ACTIVE';
 
     public static function getTypeName($nb = 0)
     {
@@ -225,6 +227,7 @@ class UnderusedAlert extends RecordBase
                         'source'   => ProviderRecommendation::SOURCE_AZURE,
                         'resource' => ['LIKE', '/subscriptions/%/providers/%'],
                     ],
+                    ['source' => ProviderRecommendation::SOURCE_GCP, 'provider_status' => self::GCP_NEW],
                 ]],
             ],
         ]);

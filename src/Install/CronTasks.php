@@ -136,15 +136,14 @@ final class CronTasks
                 'state'   => 0, // CronTask::STATE_DISABLE
             ],
         ],
-        // Recommandations d'économies d'AWS Cost Optimization Hub et d'Azure Advisor (issue #132),
+        // Recommandations d'économies d'AWS, d'Azure (issue #132) et de Google Cloud (issue #263),
         // une fois par jour, désactivée : l'administrateur l'active et coche les comptes.
         [
             'itemtype'  => \GlpiPlugin\Finops\ProviderRecommendation::class,
             'name'      => 'providerrecommendations',
             'frequency' => 86400, // DAY_TIMESTAMP
             'options'   => [
-                'comment' => 'Reads the savings recommendations of the AWS accounts and Azure subscriptions marked '
-                    . 'for it',
+                'comment' => 'Reads the savings recommendations of the cloud accounts marked for it',
                 'mode'    => 1, // CronTask::MODE_INTERNAL
                 'state'   => 0, // CronTask::STATE_DISABLE
             ],

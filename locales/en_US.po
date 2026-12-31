@@ -4263,19 +4263,6 @@ msgstr ""
 "already allows it. Daily scheduled task: \"%s\"."
 
 msgid ""
-"The savings recommendations computed by the cloud providers themselves "
-"(Azure Advisor, AWS Cost Optimization Hub): resizing, idle resources, "
-"reservations and savings plans, with the estimated monthly saving that takes "
-"your discounts into account. Each one is linked to the FinOps resource and "
-"to the GLPI asset when they are known."
-msgstr ""
-"The savings recommendations computed by the cloud providers themselves "
-"(Azure Advisor, AWS Cost Optimization Hub): resizing, idle resources, "
-"reservations and savings plans, with the estimated monthly saving that takes "
-"your discounts into account. Each one is linked to the FinOps resource and "
-"to the GLPI asset when they are known."
-
-msgid ""
 "Review each recommendation: accept it, or dismiss it with a reason, and "
 "create the proposed ticket to follow the change. Nothing is applied at the "
 "provider: the change is made by your team, then the recommendation "
@@ -4306,15 +4293,6 @@ msgstr "Where the recommendations come from"
 
 msgid "No account reads the recommendations yet"
 msgstr "No account reads the recommendations yet"
-
-msgid ""
-"In the plugin configuration, tab \"Cost sources\", edit an AWS account or an "
-"Azure subscription and tick \"Also read the savings recommendations\". The "
-"same keys as for the costs are used."
-msgstr ""
-"In the plugin configuration, tab \"Cost sources\", edit an AWS account or an "
-"Azure subscription and tick \"Also read the savings recommendations\". The "
-"same keys as for the costs are used."
 
 msgid "Open the cost sources"
 msgstr "Open the cost sources"
@@ -4456,13 +4434,6 @@ msgstr "You are not allowed to create a ticket for this recommendation."
 #, php-format
 msgid "Savings recommendation: %1$s (%2$s)"
 msgstr "Savings recommendation: %1$s (%2$s)"
-
-msgid ""
-"Reads the savings recommendations of the AWS accounts and Azure "
-"subscriptions marked for it"
-msgstr ""
-"Reads the savings recommendations of the AWS accounts and Azure "
-"subscriptions marked for it"
 
 #, php-format
 msgid "Recommendations read: %1$d new, %2$d updated, %3$d no longer proposed."
@@ -12146,9 +12117,6 @@ msgstr "Sends the new under-used resources, if the alert is turned on"
 msgid "Alert on new under-used resources"
 msgstr "Alert on new under-used resources"
 
-msgid "One GLPI notification per entity and per day at most, with the new findings and the AWS and Azure recommendations to review. Each finding is reported once. Uses the \"FinOps - Under-used resources\" notification, whose recipients are set in Setup > Notifications. Off: nothing is sent."
-msgstr "One GLPI notification per entity and per day at most, with the new findings and the AWS and Azure recommendations to review. Each finding is reported once. Uses the \"FinOps - Under-used resources\" notification, whose recipients are set in Setup > Notifications. Off: nothing is sent."
-
 msgid "Back to the resources"
 msgstr "Back to the resources"
 
@@ -12202,3 +12170,96 @@ msgstr "Virtual machines you pay for and that GLPI does not know: no asset is li
 
 msgid "Virtual machines you pay for and that GLPI does not know can be added to the assets, after a preview."
 msgstr "Virtual machines you pay for and that GLPI does not know can be added to the assets, after a preview."
+
+msgid "One GLPI notification per entity and per day at most, with the new findings and the AWS, Azure and Google Cloud recommendations to review. Each finding is reported once. Uses the \"FinOps - Under-used resources\" notification, whose recipients are set in Setup > Notifications. Off: nothing is sent."
+msgstr "One GLPI notification per entity and per day at most, with the new findings and the AWS, Azure and Google Cloud recommendations to review. Each finding is reported once. Uses the \"FinOps - Under-used resources\" notification, whose recipients are set in Setup > Notifications. Off: nothing is sent."
+
+msgid "Optional: idle or oversized virtual machines"
+msgstr "Optional: idle or oversized virtual machines"
+
+msgid "In the project of the service account, enable the Recommender API."
+msgstr "In the project of the service account, enable the Recommender API."
+
+msgid "Google help"
+msgstr "Google help"
+
+msgid "On each project to check, give the service account one more role:"
+msgstr "On each project to check, give the service account one more role:"
+
+msgid "Compute Recommender Viewer (read only)."
+msgstr "Compute Recommender Viewer (read only)."
+
+msgid "In the connection, tick \"Also read the savings recommendations\", then save."
+msgstr "In the connection, tick \"Also read the savings recommendations\", then save."
+
+msgid "In FinOps > Optimization > Provider recommendations, read them once."
+msgstr "In FinOps > Optimization > Provider recommendations, read them once."
+
+msgid "If Google refuses the access, the message says what to correct."
+msgstr "If Google refuses the access, the message says what to correct."
+
+msgid "For the recommendations, separated by commas. Empty: the zones of the machines found in a detailed export."
+msgstr "For the recommendations, separated by commas. Empty: the zones of the machines found in a detailed export."
+
+msgid "For the recommendations, separated by commas. Empty: the projects of these machines, or the one of the key."
+msgstr "For the recommendations, separated by commas. Empty: the projects of these machines, or the one of the key."
+
+msgid "To change this list, enter the key again."
+msgstr "To change this list, enter the key again."
+
+msgid "Idle or oversized virtual machines found by Google, with the estimated saving."
+msgstr "Idle or oversized virtual machines found by Google, with the estimated saving."
+
+msgid "Free and read only: the plugin never stops or changes a machine."
+msgstr "Free and read only: the plugin never stops or changes a machine."
+
+msgid "They are shown in FinOps > Optimization > Provider recommendations."
+msgstr "They are shown in FinOps > Optimization > Provider recommendations."
+
+#, php-format
+msgid "Daily scheduled task, disabled at first: \"%s\"."
+msgstr "Daily scheduled task, disabled at first: \"%s\"."
+
+msgid "Zones to check"
+msgstr "Zones to check"
+
+msgid "Projects to check"
+msgstr "Projects to check"
+
+msgid "The savings recommendations computed by the cloud providers themselves (Azure Advisor, AWS Cost Optimization Hub, Google Cloud Recommender): resizing, idle resources, reservations and savings plans, with the estimated monthly saving. AWS and Azure take your discounts into account. Each one is linked to the FinOps resource and to the GLPI asset when they are known."
+msgstr "The savings recommendations computed by the cloud providers themselves (Azure Advisor, AWS Cost Optimization Hub, Google Cloud Recommender): resizing, idle resources, reservations and savings plans, with the estimated monthly saving. AWS and Azure take your discounts into account. Each one is linked to the FinOps resource and to the GLPI asset when they are known."
+
+msgid "In the plugin configuration, tab \"Cost sources\", edit an AWS account, an Azure subscription or a Google Cloud connection and tick \"Also read the savings recommendations\". The same keys as for the costs are used."
+msgstr "In the plugin configuration, tab \"Cost sources\", edit an AWS account, an Azure subscription or a Google Cloud connection and tick \"Also read the savings recommendations\". The same keys as for the costs are used."
+
+msgid "The service account may not read the recommendations of this project: in Google Cloud, give it the Compute Recommender Viewer role on this project, wait a few minutes, then read again."
+msgstr "The service account may not read the recommendations of this project: in Google Cloud, give it the Compute Recommender Viewer role on this project, wait a few minutes, then read again."
+
+msgid "The Recommender API is not turned on: enable it in Google Cloud, in the project where the service account was created, wait a few minutes, then read again."
+msgstr "The Recommender API is not turned on: enable it in Google Cloud, in the project where the service account was created, wait a few minutes, then read again."
+
+msgid "Google does not recognize this project or this zone: check how they are written in the settings of the connection."
+msgstr "Google does not recognize this project or this zone: check how they are written in the settings of the connection."
+
+msgid "The number of reads allowed by Google is reached (100 per day and per organization without a support plan): try again tomorrow, or reduce the number of zones."
+msgstr "The number of reads allowed by Google is reached (100 per day and per organization without a support plan): try again tomorrow, or reduce the number of zones."
+
+msgid "No zone to check: none was found in the costs already read. Enter the zones of your virtual machines in the settings of the connection."
+msgstr "No zone to check: none was found in the costs already read. Enter the zones of your virtual machines in the settings of the connection."
+
+msgid "Too many projects, zones or recommendations for one read: enter fewer projects or zones in the settings of the connection."
+msgstr "Too many projects, zones or recommendations for one read: enter fewer projects or zones in the settings of the connection."
+
+msgid "Recommendations: enter project IDs such as my-project and zones such as europe-west1-b, separated by commas."
+msgstr "Recommendations: enter project IDs such as my-project and zones such as europe-west1-b, separated by commas."
+
+#, php-format
+msgid "Recommendations: at most %d zones in all, each zone counting once per project."
+msgstr "Recommendations: at most %d zones in all, each zone counting once per project."
+
+#, php-format
+msgid "Priority: %s"
+msgstr "Priority: %s"
+
+msgid "Reads the savings recommendations of the cloud accounts marked for it"
+msgstr "Reads the savings recommendations of the cloud accounts marked for it"

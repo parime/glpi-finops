@@ -28,6 +28,14 @@
    {% set months_value = creation ? gcp_limits.default_months : account.months %}
    {% set limit_label = __('Volume limit per read (GiB)', 'finops') %}
    {% set limit_value = creation ? gcp_limits.default_gib : account.max_gib %}
+   {% set zones_hint = __(
+      'For the recommendations, separated by commas. Empty: the zones of the machines found in a detailed export.',
+      'finops'
+   ) %}
+   {% set projects_hint = __(
+      'For the recommendations, separated by commas. Empty: the projects of these machines, or the one of the key.',
+      'finops'
+   ) ~ ' ' ~ __('To change this list, enter the key again.', 'finops') %}
    {% set table_hint = __('Full name, copied from the BigQuery console.', 'finops') %}
    <form method="post" action="{{ gcp_action }}" autocomplete="off">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
@@ -70,6 +78,35 @@
          'step': 1,
          'add_field_html': '<div class="form-hint">' ~ limit_hint|e ~ '</div>',
       }) }}
+      {# Recommandations de VM (issue #263) : décochées par défaut. #}
+      <div class="form-field row col-12 mb-2">
+         <div class="col-xxl-5"></div>
+         <div class="col-xxl-7 field-container">
+            <input type="hidden" name="read_recommendations" value="0" />
+            <label class="form-check">
+               <input type="checkbox" class="form-check-input" name="read_recommendations" value="1"
+                      {{ not creation and account.read_recommendations ? 'checked' : '' }} />
+               <span class="form-check-label">
+                  <i class="ti ti-pig-money me-1" aria-hidden="true"></i>
+                  {{ __('Also read the savings recommendations', 'finops') }}
+               </span>
+            </label>
+            <div class="form-hint">
+               {{ __('Idle or oversized virtual machines found by Google, with the estimated saving.', 'finops') }}
+               {{ __('Free and read only: the plugin never stops or changes a machine.', 'finops') }}
+               {{ __('They are shown in FinOps > Optimization > Provider recommendations.', 'finops') }}
+               {{ __('Daily scheduled task, disabled at first: "%s".', 'finops')|format('providerrecommendations') }}
+            </div>
+         </div>
+      </div>
+      {{ fields.textField('reco_zones', creation ? '' : account.reco_zones, __('Zones to check', 'finops'), {
+         'additional_attributes': {'placeholder': 'europe-west1-b, europe-west9-a'},
+         'add_field_html': '<div class="form-hint">' ~ zones_hint|e ~ '</div>',
+      }) }}
+      {{ fields.textField('reco_projects', creation ? '' : account.reco_projects, __('Projects to check', 'finops'), {
+         'additional_attributes': {'placeholder': 'my-project, my-other-project'},
+         'add_field_html': '<div class="form-hint">' ~ projects_hint|e ~ '</div>',
+      }) }}
       <button type="submit" name="{{ creation ? 'add' : 'update' }}" value="1" class="btn btn-primary">
          <i class="ti ti-device-floppy me-1"></i>{{ creation ? __('Add') : __('Save') }}
       </button>
@@ -109,10 +146,34 @@
                <li>{{ __('The plugin only reads. The key is encrypted by GLPI and never shown again.', 'finops') }}</li>
             </ul>
             <h4 class="alert-title"><i class="ti ti-coin me-1"></i>{{ __('What does a read cost?', 'finops') }}</h4>
-            <p class="mb-0">
+            <p>
                {{ billing_hint }}
                {{ __('Nothing is read until someone clicks Read now on the import page.', 'finops') }}
             </p>
+            <h4 class="alert-title">
+               <i class="ti ti-pig-money me-1"></i>{{ __('Optional: idle or oversized virtual machines', 'finops') }}
+            </h4>
+            <ol class="mb-0">
+               <li>
+                  {{ __('In the project of the service account, enable the Recommender API.', 'finops') }}
+                  <a href="https://docs.cloud.google.com/recommender/docs/enabling" target="_blank" rel="noopener"
+                     class="text-decoration-underline">{{ __('Google help', 'finops') }}</a>
+               </li>
+               <li>
+                  {{ __('On each project to check, give the service account one more role:', 'finops') }}
+                  {{ __('Compute Recommender Viewer (read only).', 'finops') }}
+                  <a href="https://docs.cloud.google.com/iam/docs/roles-permissions/recommender"
+                     target="_blank" rel="noopener"
+                     class="text-decoration-underline">{{ __('Google help', 'finops') }}</a>
+               </li>
+               <li>
+                  {{ __('In the connection, tick "Also read the savings recommendations", then save.', 'finops') }}
+               </li>
+               <li>
+                  {{ __('In FinOps > Optimization > Provider recommendations, read them once.', 'finops') }}
+                  {{ __('If Google refuses the access, the message says what to correct.', 'finops') }}
+               </li>
+            </ol>
          </div>
       </div>
       {% if gcp_accounts is not empty %}

@@ -65,6 +65,19 @@ final class GcpTables implements FeatureTables
 
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        // Projets et zones des recommandations de VM (issue #263), séparés par une virgule.
+        $added = false;
+        foreach (['reco_projects', 'reco_zones'] as $column) {
+            if (!$DB->fieldExists(self::ACCOUNTS, $column)) {
+                $migration->addField(self::ACCOUNTS, $column, 'text');
+                $added = true;
+            }
+        }
+        if ($added) {
+            $migration->migrationOneTable(self::ACCOUNTS);
+        }
     }
 
     public static function uninstall(Migration $migration): void

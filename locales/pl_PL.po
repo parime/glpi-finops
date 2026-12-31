@@ -4338,19 +4338,6 @@ msgstr ""
 "to pozwala. Codzienne zadanie zaplanowane: \"%s\"."
 
 msgid ""
-"The savings recommendations computed by the cloud providers themselves "
-"(Azure Advisor, AWS Cost Optimization Hub): resizing, idle resources, "
-"reservations and savings plans, with the estimated monthly saving that takes "
-"your discounts into account. Each one is linked to the FinOps resource and "
-"to the GLPI asset when they are known."
-msgstr ""
-"Rekomendacje oszczędności obliczone przez samych dostawców chmury (Azure "
-"Advisor, AWS Cost Optimization Hub): zmiana rozmiaru, nieużywane zasoby, "
-"rezerwacje i plany oszczędności, z szacowaną miesięczną oszczędnością "
-"uwzględniającą Twoje rabaty. Każda jest powiązana z zasobem FinOps i zasobem "
-"GLPI, jeśli są znane."
-
-msgid ""
 "Review each recommendation: accept it, or dismiss it with a reason, and "
 "create the proposed ticket to follow the change. Nothing is applied at the "
 "provider: the change is made by your team, then the recommendation "
@@ -4381,15 +4368,6 @@ msgstr "Skąd pochodzą rekomendacje"
 
 msgid "No account reads the recommendations yet"
 msgstr "Żadne konto nie odczytuje jeszcze rekomendacji"
-
-msgid ""
-"In the plugin configuration, tab \"Cost sources\", edit an AWS account or an "
-"Azure subscription and tick \"Also read the savings recommendations\". The "
-"same keys as for the costs are used."
-msgstr ""
-"W konfiguracji wtyczki, karta \"Źródła kosztów\", edytuj konto AWS lub "
-"subskrypcję Azure i zaznacz \"Odczytuj też rekomendacje oszczędności\". "
-"Używane są te same klucze co dla kosztów."
 
 msgid "Open the cost sources"
 msgstr "Otwórz źródła kosztów"
@@ -4535,12 +4513,6 @@ msgstr "Nie masz uprawnień do utworzenia zgłoszenia dla tej rekomendacji."
 #, php-format
 msgid "Savings recommendation: %1$s (%2$s)"
 msgstr "Rekomendacja oszczędności: %1$s (%2$s)"
-
-msgid ""
-"Reads the savings recommendations of the AWS accounts and Azure "
-"subscriptions marked for it"
-msgstr ""
-"Odczytuje rekomendacje oszczędności oznaczonych kont AWS i subskrypcji Azure"
 
 #, php-format
 msgid "Recommendations read: %1$d new, %2$d updated, %3$d no longer proposed."
@@ -12363,9 +12335,6 @@ msgstr "Wysyła nowe słabo wykorzystane zasoby, jeśli alert jest włączony"
 msgid "Alert on new under-used resources"
 msgstr "Powiadamiaj o nowych słabo wykorzystanych zasobach"
 
-msgid "One GLPI notification per entity and per day at most, with the new findings and the AWS and Azure recommendations to review. Each finding is reported once. Uses the \"FinOps - Under-used resources\" notification, whose recipients are set in Setup > Notifications. Off: nothing is sent."
-msgstr "Najwyżej jedno powiadomienie GLPI na jednostkę i na dzień, z nowymi ustaleniami oraz rekomendacjami AWS i Azure do przejrzenia. Każde ustalenie jest zgłaszane jeden raz. Używa powiadomienia \"FinOps - Under-used resources\", którego odbiorców ustawia się w Konfiguracja > Powiadomienia. Wyłączone: nic nie jest wysyłane."
-
 msgid "Back to the resources"
 msgstr "Powrót do zasobów"
 
@@ -12419,3 +12388,96 @@ msgstr "Maszyny wirtualne, za które płacisz, a których GLPI nie zna: żaden z
 
 msgid "Virtual machines you pay for and that GLPI does not know can be added to the assets, after a preview."
 msgstr "Maszyny wirtualne, za które płacisz, a których GLPI nie zna, można dodać do zasobów po podglądzie."
+
+msgid "One GLPI notification per entity and per day at most, with the new findings and the AWS, Azure and Google Cloud recommendations to review. Each finding is reported once. Uses the \"FinOps - Under-used resources\" notification, whose recipients are set in Setup > Notifications. Off: nothing is sent."
+msgstr "Najwyżej jedno powiadomienie GLPI na jednostkę i na dzień, z nowymi ustaleniami oraz rekomendacjami AWS, Azure i Google Cloud do przejrzenia. Każde ustalenie jest zgłaszane jeden raz. Używa powiadomienia \"FinOps - Under-used resources\", którego odbiorców ustawia się w Konfiguracja > Powiadomienia. Wyłączone: nic nie jest wysyłane."
+
+msgid "Optional: idle or oversized virtual machines"
+msgstr "Opcjonalnie: nieużywane lub zbyt duże maszyny wirtualne"
+
+msgid "In the project of the service account, enable the Recommender API."
+msgstr "W projekcie konta usługi włącz interfejs Recommender API."
+
+msgid "Google help"
+msgstr "Pomoc Google"
+
+msgid "On each project to check, give the service account one more role:"
+msgstr "W każdym sprawdzanym projekcie nadaj kontu usługi jeszcze jedną rolę:"
+
+msgid "Compute Recommender Viewer (read only)."
+msgstr "Compute Recommender Viewer (tylko odczyt)."
+
+msgid "In the connection, tick \"Also read the savings recommendations\", then save."
+msgstr "W połączeniu zaznacz \"Odczytuj też rekomendacje oszczędności\", a następnie zapisz."
+
+msgid "In FinOps > Optimization > Provider recommendations, read them once."
+msgstr "W FinOps > Optymalizacja > Rekomendacje dostawców wykonaj pierwszy odczyt."
+
+msgid "If Google refuses the access, the message says what to correct."
+msgstr "Jeśli Google odmówi dostępu, komunikat powie, co poprawić."
+
+msgid "For the recommendations, separated by commas. Empty: the zones of the machines found in a detailed export."
+msgstr "Dla rekomendacji, oddzielone przecinkami. Puste: strefy maszyn znalezionych w eksporcie szczegółowym."
+
+msgid "For the recommendations, separated by commas. Empty: the projects of these machines, or the one of the key."
+msgstr "Dla rekomendacji, oddzielone przecinkami. Puste: projekty tych maszyn albo projekt klucza."
+
+msgid "To change this list, enter the key again."
+msgstr "Aby zmienić tę listę, wprowadź ponownie klucz."
+
+msgid "Idle or oversized virtual machines found by Google, with the estimated saving."
+msgstr "Nieużywane lub zbyt duże maszyny wirtualne wykryte przez Google, z szacowaną oszczędnością."
+
+msgid "Free and read only: the plugin never stops or changes a machine."
+msgstr "Bezpłatnie i tylko do odczytu: wtyczka nigdy nie zatrzymuje ani nie zmienia maszyny."
+
+msgid "They are shown in FinOps > Optimization > Provider recommendations."
+msgstr "Są widoczne w FinOps > Optymalizacja > Rekomendacje dostawców."
+
+#, php-format
+msgid "Daily scheduled task, disabled at first: \"%s\"."
+msgstr "Codzienne zadanie zaplanowane, początkowo wyłączone: \"%s\"."
+
+msgid "Zones to check"
+msgstr "Strefy do sprawdzenia"
+
+msgid "Projects to check"
+msgstr "Projekty do sprawdzenia"
+
+msgid "The savings recommendations computed by the cloud providers themselves (Azure Advisor, AWS Cost Optimization Hub, Google Cloud Recommender): resizing, idle resources, reservations and savings plans, with the estimated monthly saving. AWS and Azure take your discounts into account. Each one is linked to the FinOps resource and to the GLPI asset when they are known."
+msgstr "Rekomendacje oszczędności obliczone przez samych dostawców chmury (Azure Advisor, AWS Cost Optimization Hub, Google Cloud Recommender): zmiana rozmiaru, nieużywane zasoby, rezerwacje i plany oszczędności, z szacowaną miesięczną oszczędnością. AWS i Azure uwzględniają Twoje rabaty. Każda jest powiązana z zasobem FinOps i zasobem GLPI, jeśli są znane."
+
+msgid "In the plugin configuration, tab \"Cost sources\", edit an AWS account, an Azure subscription or a Google Cloud connection and tick \"Also read the savings recommendations\". The same keys as for the costs are used."
+msgstr "W konfiguracji wtyczki, karta \"Źródła kosztów\", edytuj konto AWS, subskrypcję Azure lub połączenie Google Cloud i zaznacz \"Odczytuj też rekomendacje oszczędności\". Używane są te same klucze co dla kosztów."
+
+msgid "The service account may not read the recommendations of this project: in Google Cloud, give it the Compute Recommender Viewer role on this project, wait a few minutes, then read again."
+msgstr "Konto usługi nie może odczytać rekomendacji tego projektu: w Google Cloud nadaj mu rolę Compute Recommender Viewer w tym projekcie, odczekaj kilka minut i odczytaj ponownie."
+
+msgid "The Recommender API is not turned on: enable it in Google Cloud, in the project where the service account was created, wait a few minutes, then read again."
+msgstr "Interfejs Recommender API nie jest włączony: włącz go w Google Cloud, w projekcie, w którym utworzono konto usługi, odczekaj kilka minut i odczytaj ponownie."
+
+msgid "Google does not recognize this project or this zone: check how they are written in the settings of the connection."
+msgstr "Google nie rozpoznaje tego projektu lub tej strefy: sprawdź pisownię w ustawieniach połączenia."
+
+msgid "The number of reads allowed by Google is reached (100 per day and per organization without a support plan): try again tomorrow, or reduce the number of zones."
+msgstr "Osiągnięto liczbę odczytów dozwoloną przez Google (100 dziennie na organizację bez planu wsparcia): spróbuj jutro lub zmniejsz liczbę stref."
+
+msgid "No zone to check: none was found in the costs already read. Enter the zones of your virtual machines in the settings of the connection."
+msgstr "Brak strefy do sprawdzenia: nie znaleziono żadnej w odczytanych już kosztach. Podaj strefy swoich maszyn wirtualnych w ustawieniach połączenia."
+
+msgid "Too many projects, zones or recommendations for one read: enter fewer projects or zones in the settings of the connection."
+msgstr "Zbyt wiele projektów, stref lub rekomendacji na jeden odczyt: podaj mniej projektów lub stref w ustawieniach połączenia."
+
+msgid "Recommendations: enter project IDs such as my-project and zones such as europe-west1-b, separated by commas."
+msgstr "Rekomendacje: podaj identyfikatory projektów, np. my-project, i strefy, np. europe-west1-b, oddzielone przecinkami."
+
+#, php-format
+msgid "Recommendations: at most %d zones in all, each zone counting once per project."
+msgstr "Rekomendacje: łącznie najwyżej %d stref, każda strefa liczy się raz na projekt."
+
+#, php-format
+msgid "Priority: %s"
+msgstr "Priorytet: %s"
+
+msgid "Reads the savings recommendations of the cloud accounts marked for it"
+msgstr "Odczytuje rekomendacje oszczędności zaznaczonych kont chmurowych"

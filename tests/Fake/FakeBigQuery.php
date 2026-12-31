@@ -46,6 +46,8 @@ final class FakeBigQuery implements AzureTransport
     private static ?array $pair = null;
 
     public string $networkReason = '';
+    /** Portée attendue dans la demande de jeton. */
+    public string $scope = 'https://www.googleapis.com/auth/bigquery.readonly';
     public int $tokenStatus = 200;
     /** Erreur de l'API : code HTTP et « reason », pour tous les appels ou une étape (table, dry, run, page). */
     public int $status = 200;
@@ -218,7 +220,7 @@ final class FakeBigQuery implements AzureTransport
             && openssl_verify($parts[0] . '.' . $parts[1], $decode($parts[2]), self::pair()[1], 'sha256') === 1
             && $header === ['alg' => 'RS256', 'typ' => 'JWT', 'kid' => 'identifiant-fictif']
             && $claims['iss'] === self::EMAIL && $claims['aud'] === 'https://oauth2.googleapis.com/token'
-            && $claims['scope'] === 'https://www.googleapis.com/auth/bigquery.readonly'
+            && $claims['scope'] === $this->scope
             && $claims['exp'] - $claims['iat'] <= 3600;
 
         return $valid

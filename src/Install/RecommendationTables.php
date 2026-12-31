@@ -23,17 +23,17 @@ use GlpiPlugin\Finops\ProviderRecommendation;
 use Migration;
 
 /**
- * Recommandations d'économies des fournisseurs (issue #132) : une ligne par recommandation d'Azure
- * Advisor ou d'AWS Cost Optimization Hub, avec son suivi dans GLPI (statut, motif, ticket proposé).
- * Les comptes AWS et abonnements Azure reçoivent la case « lire les recommandations » et l'état de
- * la dernière lecture (colonnes ajoutées par migrate(), après la création de leurs tables : les
- * fichiers *Tables.php sont traités dans l'ordre alphabétique).
+ * Recommandations d'économies des fournisseurs (issue #132) : une ligne par recommandation d'Azure Advisor,
+ * d'AWS Cost Optimization Hub ou de Google Cloud Recommender (issue #263), avec son suivi dans GLPI
+ * (statut, motif, ticket proposé). Les comptes AWS, abonnements Azure et connexions Google Cloud reçoivent
+ * la case « lire les recommandations » et l'état de la dernière lecture (colonnes ajoutées par migrate(),
+ * après la création de leurs tables : les fichiers *Tables.php sont traités dans l'ordre alphabétique).
  */
 final class RecommendationTables implements FeatureTables
 {
     public const RECOMMENDATIONS = 'glpi_plugin_finops_providerrecommendations';
 
-    /** Colonnes ajoutées aux tables des comptes AWS et des abonnements Azure. */
+    /** Colonnes ajoutées aux tables des comptes AWS, abonnements Azure et connexions Google Cloud. */
     public const SOURCE_COLUMNS = [
         'read_recommendations' => ['bool', ['value' => 0]],
         'reco_last_read'       => ['timestamp', []],
@@ -94,7 +94,7 @@ final class RecommendationTables implements FeatureTables
     {
         global $DB;
 
-        foreach ([AwsTables::ACCOUNTS, AzureTables::SUBSCRIPTIONS] as $table) {
+        foreach ([AwsTables::ACCOUNTS, AzureTables::SUBSCRIPTIONS, GcpTables::ACCOUNTS] as $table) {
             if (!$DB->tableExists($table)) {
                 continue;
             }

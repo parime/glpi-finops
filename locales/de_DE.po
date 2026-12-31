@@ -4413,19 +4413,6 @@ msgstr ""
 "erlaubt dies bereits. Tägliche geplante Aufgabe: \"%s\"."
 
 msgid ""
-"The savings recommendations computed by the cloud providers themselves "
-"(Azure Advisor, AWS Cost Optimization Hub): resizing, idle resources, "
-"reservations and savings plans, with the estimated monthly saving that takes "
-"your discounts into account. Each one is linked to the FinOps resource and "
-"to the GLPI asset when they are known."
-msgstr ""
-"Die von den Cloud-Anbietern selbst berechneten Einsparempfehlungen (Azure "
-"Advisor, AWS Cost Optimization Hub): Größenanpassung, ungenutzte Ressourcen, "
-"Reservierungen und Savings Plans, mit der geschätzten monatlichen Einsparung "
-"unter Berücksichtigung Ihrer Rabatte. Jede ist mit der FinOps-Ressource und "
-"dem GLPI-Asset verknüpft, sofern bekannt."
-
-msgid ""
 "Review each recommendation: accept it, or dismiss it with a reason, and "
 "create the proposed ticket to follow the change. Nothing is applied at the "
 "provider: the change is made by your team, then the recommendation "
@@ -4457,16 +4444,6 @@ msgstr "Woher die Empfehlungen kommen"
 
 msgid "No account reads the recommendations yet"
 msgstr "Noch kein Konto liest die Empfehlungen"
-
-msgid ""
-"In the plugin configuration, tab \"Cost sources\", edit an AWS account or an "
-"Azure subscription and tick \"Also read the savings recommendations\". The "
-"same keys as for the costs are used."
-msgstr ""
-"Bearbeiten Sie in der Plugin-Konfiguration, Reiter \"Kostenquellen\", ein "
-"AWS-Konto oder ein Azure-Abonnement und aktivieren Sie \"Auch die "
-"Einsparempfehlungen lesen\". Es werden dieselben Schlüssel wie für die "
-"Kosten verwendet."
 
 msgid "Open the cost sources"
 msgstr "Kostenquellen öffnen"
@@ -4611,13 +4588,6 @@ msgstr "Sie dürfen für diese Empfehlung kein Ticket erstellen."
 #, php-format
 msgid "Savings recommendation: %1$s (%2$s)"
 msgstr "Einsparempfehlung: %1$s (%2$s)"
-
-msgid ""
-"Reads the savings recommendations of the AWS accounts and Azure "
-"subscriptions marked for it"
-msgstr ""
-"Liest die Einsparempfehlungen der dafür markierten AWS-Konten und Azure-"
-"Abonnements"
 
 #, php-format
 msgid "Recommendations read: %1$d new, %2$d updated, %3$d no longer proposed."
@@ -12617,9 +12587,6 @@ msgstr "Sendet die neuen wenig genutzten Ressourcen, wenn die Warnung aktiviert 
 msgid "Alert on new under-used resources"
 msgstr "Bei neuen wenig genutzten Ressourcen warnen"
 
-msgid "One GLPI notification per entity and per day at most, with the new findings and the AWS and Azure recommendations to review. Each finding is reported once. Uses the \"FinOps - Under-used resources\" notification, whose recipients are set in Setup > Notifications. Off: nothing is sent."
-msgstr "Höchstens eine GLPI-Benachrichtigung pro Entität und Tag, mit den neuen Befunden und den zu prüfenden Empfehlungen von AWS und Azure. Jeder Befund wird nur einmal gemeldet. Verwendet die Benachrichtigung \"FinOps - Under-used resources\", deren Empfänger unter Einrichtung > Benachrichtigungen festgelegt werden. Aus: Es wird nichts gesendet."
-
 msgid "Back to the resources"
 msgstr "Zurück zu den Ressourcen"
 
@@ -12673,3 +12640,96 @@ msgstr "Virtuelle Maschinen, die Sie bezahlen und die GLPI nicht kennt: Kein Obj
 
 msgid "Virtual machines you pay for and that GLPI does not know can be added to the assets, after a preview."
 msgstr "Virtuelle Maschinen, die Sie bezahlen und die GLPI nicht kennt, können nach einer Vorschau zum Bestand hinzugefügt werden."
+
+msgid "One GLPI notification per entity and per day at most, with the new findings and the AWS, Azure and Google Cloud recommendations to review. Each finding is reported once. Uses the \"FinOps - Under-used resources\" notification, whose recipients are set in Setup > Notifications. Off: nothing is sent."
+msgstr "Höchstens eine GLPI-Benachrichtigung pro Entität und Tag, mit den neuen Befunden und den zu prüfenden Empfehlungen von AWS, Azure und Google Cloud. Jeder Befund wird nur einmal gemeldet. Verwendet die Benachrichtigung \"FinOps - Under-used resources\", deren Empfänger unter Einrichtung > Benachrichtigungen festgelegt werden. Aus: Es wird nichts gesendet."
+
+msgid "Optional: idle or oversized virtual machines"
+msgstr "Optional: ungenutzte oder zu große virtuelle Maschinen"
+
+msgid "In the project of the service account, enable the Recommender API."
+msgstr "Aktivieren Sie im Projekt des Dienstkontos die Recommender API."
+
+msgid "Google help"
+msgstr "Google-Hilfe"
+
+msgid "On each project to check, give the service account one more role:"
+msgstr "Geben Sie dem Dienstkonto in jedem zu prüfenden Projekt eine weitere Rolle:"
+
+msgid "Compute Recommender Viewer (read only)."
+msgstr "Compute Recommender Viewer (nur Lesen)."
+
+msgid "In the connection, tick \"Also read the savings recommendations\", then save."
+msgstr "Aktivieren Sie in der Verbindung \"Auch die Einsparempfehlungen lesen\" und speichern Sie."
+
+msgid "In FinOps > Optimization > Provider recommendations, read them once."
+msgstr "Unter FinOps > Optimierung > Empfehlungen der Anbieter einmal lesen."
+
+msgid "If Google refuses the access, the message says what to correct."
+msgstr "Wenn Google den Zugriff verweigert, sagt die Meldung, was zu korrigieren ist."
+
+msgid "For the recommendations, separated by commas. Empty: the zones of the machines found in a detailed export."
+msgstr "Für die Empfehlungen, durch Kommas getrennt. Leer: die Zonen der Maschinen aus einem detaillierten Export."
+
+msgid "For the recommendations, separated by commas. Empty: the projects of these machines, or the one of the key."
+msgstr "Für die Empfehlungen, durch Kommas getrennt. Leer: die Projekte dieser Maschinen oder das des Schlüssels."
+
+msgid "To change this list, enter the key again."
+msgstr "Um diese Liste zu ändern, geben Sie den Schlüssel erneut ein."
+
+msgid "Idle or oversized virtual machines found by Google, with the estimated saving."
+msgstr "Von Google gefundene ungenutzte oder zu große virtuelle Maschinen, mit der geschätzten Einsparung."
+
+msgid "Free and read only: the plugin never stops or changes a machine."
+msgstr "Kostenlos und nur lesend: Das Plugin stoppt oder ändert nie eine Maschine."
+
+msgid "They are shown in FinOps > Optimization > Provider recommendations."
+msgstr "Sie werden unter FinOps > Optimierung > Empfehlungen der Anbieter angezeigt."
+
+#, php-format
+msgid "Daily scheduled task, disabled at first: \"%s\"."
+msgstr "Tägliche geplante Aufgabe, anfangs deaktiviert: \"%s\"."
+
+msgid "Zones to check"
+msgstr "Zu prüfende Zonen"
+
+msgid "Projects to check"
+msgstr "Zu prüfende Projekte"
+
+msgid "The savings recommendations computed by the cloud providers themselves (Azure Advisor, AWS Cost Optimization Hub, Google Cloud Recommender): resizing, idle resources, reservations and savings plans, with the estimated monthly saving. AWS and Azure take your discounts into account. Each one is linked to the FinOps resource and to the GLPI asset when they are known."
+msgstr "Die von den Cloud-Anbietern selbst berechneten Einsparempfehlungen (Azure Advisor, AWS Cost Optimization Hub, Google Cloud Recommender): Größenanpassung, ungenutzte Ressourcen, Reservierungen und Savings Plans, mit der geschätzten monatlichen Einsparung. AWS und Azure berücksichtigen Ihre Rabatte. Jede ist mit der FinOps-Ressource und dem GLPI-Asset verknüpft, sofern bekannt."
+
+msgid "In the plugin configuration, tab \"Cost sources\", edit an AWS account, an Azure subscription or a Google Cloud connection and tick \"Also read the savings recommendations\". The same keys as for the costs are used."
+msgstr "Bearbeiten Sie in der Plugin-Konfiguration, Reiter \"Kostenquellen\", ein AWS-Konto, ein Azure-Abonnement oder eine Google-Cloud-Verbindung und aktivieren Sie \"Auch die Einsparempfehlungen lesen\". Es werden dieselben Schlüssel wie für die Kosten verwendet."
+
+msgid "The service account may not read the recommendations of this project: in Google Cloud, give it the Compute Recommender Viewer role on this project, wait a few minutes, then read again."
+msgstr "Das Dienstkonto darf die Empfehlungen dieses Projekts nicht lesen: Geben Sie ihm in Google Cloud die Rolle Compute Recommender Viewer für dieses Projekt, warten Sie einige Minuten und lesen Sie erneut."
+
+msgid "The Recommender API is not turned on: enable it in Google Cloud, in the project where the service account was created, wait a few minutes, then read again."
+msgstr "Die Recommender API ist nicht aktiviert: Aktivieren Sie sie in Google Cloud im Projekt, in dem das Dienstkonto erstellt wurde, warten Sie einige Minuten und lesen Sie erneut."
+
+msgid "Google does not recognize this project or this zone: check how they are written in the settings of the connection."
+msgstr "Google erkennt dieses Projekt oder diese Zone nicht: Prüfen Sie die Schreibweise in den Einstellungen der Verbindung."
+
+msgid "The number of reads allowed by Google is reached (100 per day and per organization without a support plan): try again tomorrow, or reduce the number of zones."
+msgstr "Die von Google erlaubte Anzahl an Lesevorgängen ist erreicht (100 pro Tag und Organisation ohne Supportvertrag): Versuchen Sie es morgen erneut oder verringern Sie die Anzahl der Zonen."
+
+msgid "No zone to check: none was found in the costs already read. Enter the zones of your virtual machines in the settings of the connection."
+msgstr "Keine Zone zu prüfen: In den bereits gelesenen Kosten wurde keine gefunden. Geben Sie die Zonen Ihrer virtuellen Maschinen in den Einstellungen der Verbindung ein."
+
+msgid "Too many projects, zones or recommendations for one read: enter fewer projects or zones in the settings of the connection."
+msgstr "Zu viele Projekte, Zonen oder Empfehlungen für einen Lesevorgang: Geben Sie in den Einstellungen der Verbindung weniger Projekte oder Zonen ein."
+
+msgid "Recommendations: enter project IDs such as my-project and zones such as europe-west1-b, separated by commas."
+msgstr "Empfehlungen: Geben Sie Projekt-IDs wie my-project und Zonen wie europe-west1-b ein, durch Kommas getrennt."
+
+#, php-format
+msgid "Recommendations: at most %d zones in all, each zone counting once per project."
+msgstr "Empfehlungen: insgesamt höchstens %d Zonen, jede Zone zählt einmal pro Projekt."
+
+#, php-format
+msgid "Priority: %s"
+msgstr "Priorität: %s"
+
+msgid "Reads the savings recommendations of the cloud accounts marked for it"
+msgstr "Liest die Einsparempfehlungen der dafür markierten Cloud-Konten"

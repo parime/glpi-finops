@@ -29,7 +29,11 @@ use GlpiPlugin\Finops\Gcp\BillingLines;
 use GlpiPlugin\Finops\Gcp\BillingQuery;
 use GlpiPlugin\Finops\Gcp\BillingTable;
 use GlpiPlugin\Finops\Gcp\GcpException;
+use GlpiPlugin\Finops\Gcp\RecommendationPlaces;
+use GlpiPlugin\Finops\Gcp\RecommendationReader;
+use GlpiPlugin\Finops\Gcp\RecommenderClient;
 use GlpiPlugin\Finops\Gcp\ServiceAccountKey;
+use GlpiPlugin\Finops\Gcp\VmResources;
 use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Install\GcpTables;
 
@@ -140,6 +144,25 @@ class GcpAccount extends RecordBase
             }
         }
 
+        $places = self::recommendationSettings($input, $creation);
+        if ($places === null) {
+            return $this->refuse(__(
+                'Recommendations: enter project IDs such as my-project and zones such as europe-west1-b, separated '
+                    . 'by commas.',
+                'finops'
+            ));
+        }
+        $clean += $places;
+        $count = fn (string $field): int => count(RecommendationPlaces::split(
+            (string) ($clean[$field] ?? $this->fields[$field] ?? '')
+        ));
+        if (max(1, $count('reco_projects')) * $count('reco_zones') > RecommendationPlaces::MAX) {
+            return $this->refuse(sprintf(
+                __('Recommendations: at most %d zones in all, each zone counting once per project.', 'finops'),
+                RecommendationPlaces::MAX
+            ));
+        }
+
         return $this->validateKey(trim((string) ($input['service_key'] ?? '')), $clean, $creation);
     }
 
@@ -159,6 +182,35 @@ class GcpAccount extends RecordBase
         foreach ($settings as $field => [$min, $max, $default]) {
             if ($creation || isset($input[$field])) {
                 $clean[$field] = max($min, min($max, (int) ($input[$field] ?? $default)));
+            }
+        }
+
+        return $clean;
+    }
+
+    /**
+     * Recommandations de VM (issue #263), décochées par défaut ; null si un projet ou une zone est mal écrit.
+     *
+     * @param array<string, mixed> $input
+     * @return array<string, int|string>|null
+     */
+    private static function recommendationSettings(array $input, bool $creation): ?array
+    {
+        $clean = [];
+        if ($creation || isset($input['read_recommendations'])) {
+            $clean['read_recommendations'] = (int) (bool) ($input['read_recommendations'] ?? 0);
+        }
+        $patterns = [
+            'reco_projects' => RecommendationPlaces::projectPattern(),
+            'reco_zones'    => RecommendationPlaces::ZONE,
+        ];
+        foreach ($patterns as $field => $pattern) {
+            if ($creation || isset($input[$field])) {
+                $list = RecommendationPlaces::clean((string) ($input[$field] ?? ''), $pattern);
+                if ($list === null) {
+                    return null;
+                }
+                $clean[$field] = $list;
             }
         }
 
@@ -189,7 +241,7 @@ class GcpAccount extends RecordBase
         if ($creation) {
             return $this->refuse(__('The service account key is required.', 'finops'));
         }
-        foreach (['billing_table', 'job_project'] as $field) {
+        foreach (['billing_table', 'job_project', 'reco_projects'] as $field) {
             if (isset($clean[$field]) && $clean[$field] !== (string) $this->fields[$field]) {
                 return $this->refuse(__(
                     'Not saved: the table or the project changed. Enter the service account key again.',
@@ -207,11 +259,46 @@ class GcpAccount extends RecordBase
             ?? throw new GcpException(GcpException::R_NOT_FOUND);
     }
 
-    private function client(?AzureTransport $transport): BigQueryClient
+    private function key(): ServiceAccountKey
     {
-        $key = ServiceAccountKey::fromJson(
+        return ServiceAccountKey::fromJson(
             (string) (new GLPIKey())->decrypt((string) $this->fields['service_key'])
         );
+    }
+
+    /**
+     * Recommandations de Google sur les machines virtuelles (issue #263), reliées aux ressources déjà
+     * importées. N'écrit rien.
+     *
+     * @param int $calls Appels faits, même en cas d'échec.
+     * @return array{rows: list<array<string, mixed>>, rejected: int,
+     *     places: list<array{project: string, zone: string}>}
+     */
+    public function recommendations(int $maxCalls, int &$calls, ?AzureTransport $transport = null): array
+    {
+        $key = $this->key();
+        $machines = new VmResources((int) $this->fields['entities_id']);
+        $places = RecommendationPlaces::build(
+            (string) $this->fields['reco_projects'],
+            (string) $this->fields['reco_zones'],
+            $key->project,
+            $machines->places()
+        );
+        $client = new RecommenderClient($transport ?? new GuzzleAzureTransport(), $key, time(), $maxCalls);
+        try {
+            $parsed = (new RecommendationReader($client))->read($places);
+        } finally {
+            $calls = $client->calls();
+        }
+
+        return [
+            'rows' => $machines->link($parsed['rows']), 'rejected' => $parsed['rejected'], 'places' => $places,
+        ];
+    }
+
+    private function client(?AzureTransport $transport): BigQueryClient
+    {
+        $key = $this->key();
         $project = (string) $this->fields['job_project'];
 
         return new BigQueryClient(
@@ -403,7 +490,8 @@ class GcpAccount extends RecordBase
         $rows = [];
         $iterator = $DB->request([
             'SELECT' => ['id', 'name', 'entities_id', 'billing_table', 'job_project', 'client_email', 'months',
-                'max_gib', 'estimated_bytes', 'date_estimate', 'last_bytes', 'last_read', 'last_success',
+                'max_gib', 'read_recommendations', 'reco_projects', 'reco_zones', 'estimated_bytes',
+                'date_estimate', 'last_bytes', 'last_read', 'last_success',
                 'last_status AS status', 'last_message', 'service_key'],
             'FROM'   => GcpTables::ACCOUNTS,
             'WHERE'  => (new DbUtils())->getEntitiesRestrictCriteria(GcpTables::ACCOUNTS, '', '', false),
