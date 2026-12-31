@@ -34,6 +34,12 @@
     min-width: 24px;
 }
 
+/* Texte réservé aux lecteurs d'écran, placé en absolu : il reste dans le cadre défilant de son tableau. */
+:is([id^="tab-GlpiPlugin_Finops_"],
+    html:has(link[href*="/finops-page.css"]) .page-body) .table-responsive {
+    position: relative;
+}
+
 .finops-field-error {
     flex-basis: 100%;
 }

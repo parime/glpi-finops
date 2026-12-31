@@ -46,7 +46,8 @@
    reason); nothing is written yet.
 3. Click **Import the new lines**. Importing the same file again creates no duplicate; the log at
    the bottom of the page keeps every import, which can be deleted with its lines.
-4. **Management > FinOps > Costs**: one table per currency, months as rows, providers as columns.
+4. **Management > FinOps > Costs**: the cost of the month in progress, then one table per currency,
+   months as rows, providers as columns.
    The orange card counts the resources not yet linked to an asset.
 5. **Management > FinOps > Resources**: click a resource marked "Not linked", choose the asset type
    (computer, appliance, network device) and the asset, then **Link**. The computer gets a

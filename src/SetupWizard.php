@@ -97,9 +97,8 @@ final class SetupWizard
                 'sources',
                 __('Connect at least one cost source', 'finops'),
                 __(
-                    'Without a cost source, every FinOps page stays empty. Add an AWS account, an Azure '
-                    . 'subscription, an OVHcloud account or a Sangfor platform (read only), or import a CSV cost '
-                    . 'file from Management > FinOps > Import.',
+                    'Without a cost source, every FinOps page stays empty. Connect your provider here (read only: '
+                    . 'nothing is changed on its side), or import a CSV cost file from Management > FinOps > Import.',
                     'finops'
                 ),
                 static fn (): string => self::hasCostSource() ? self::STATE_DONE : self::STATE_TODO,
@@ -138,7 +137,8 @@ final class SetupWizard
                 __('Define the chargeback rules', 'finops'),
                 __(
                     'A chargeback rule sends the costs of a tag, an account or a provider to an entity or a cost '
-                    . 'center, and spreads the shared costs. It feeds the showback and the accounting export.',
+                    . 'center, and spreads the shared costs. It feeds the chargeback statements and the accounting '
+                    . 'export.',
                     'finops'
                 ),
                 static fn (): string => countElementsInTable(ChargebackRule::getTable()) > 0

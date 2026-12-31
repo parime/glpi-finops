@@ -48,6 +48,12 @@ final class ConfigPage
         return Menu::url('config', $tab === self::TAB_GENERAL ? [] : ['tab' => $tab]);
     }
 
+    /** Bloc de réglage d'une source (id « finops-source-<clé> » des gabarits), ouvert à l'arrivée. */
+    public static function sourceUrl(string $source): string
+    {
+        return self::url(self::TAB_SOURCES) . '#finops-source-' . $source;
+    }
+
     public static function tab(string $requested): string
     {
         return in_array($requested, self::TABS, true) ? $requested : self::TAB_GENERAL;

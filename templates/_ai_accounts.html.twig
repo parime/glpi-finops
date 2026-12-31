@@ -52,10 +52,11 @@
    </form>
 {% endmacro %}
 
-<div class="card mt-3" style="max-width: 1100px;">
-   <div class="card-header">
+<details class="card mt-3 finops-fold" id="finops-source-ai" style="max-width: 1100px;"{{ ai_accounts is empty ? '' : ' open' }}>
+   <summary class="card-header">
       <h3 class="card-title"><i class="ti ti-sparkles me-2"></i>{{ __('Generative AI accounts', 'finops') }}</h3>
-   </div>
+      <i class="ti ti-chevron-down ms-auto finops-fold-icon" aria-hidden="true"></i>
+   </summary>
    <div class="card-body">
       <div class="alert alert-info">
          {# Un seul bloc : les alertes de GLPI 12 placent leurs enfants côte à côte. #}
@@ -127,4 +128,4 @@
          <div class="mt-2">{{ _self.account_form(null, ai_action, entity, ai_providers) }}</div>
       </details>
    </div>
-</div>
+</details>

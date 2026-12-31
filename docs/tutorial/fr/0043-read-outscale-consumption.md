@@ -17,8 +17,8 @@
    ces cumuls sont écartés de la détection d'anomalies. Le mois en cours est corrigé à chaque lecture ; un
    mois clos ne change jamais. Si OUTSCALE n'a pas encore calculé les derniers jours, la lecture s'arrête au
    dernier jour disponible et l'indique.
-6. Prix : seuls les prix et la monnaie donnés par OUTSCALE sont repris. Une ligne sans prix est comptée et
-   écartée, jamais estimée ; sans monnaie, rien n'est importé. OUTSCALE donne ces montants à titre
+6. Prix : seuls les prix et la devise donnés par OUTSCALE sont repris. Une ligne sans prix est comptée et
+   écartée, jamais estimée ; sans devise, rien n'est importé. OUTSCALE donne ces montants à titre
    d'information : seule la facture fait foi. Pour un montant manquant, importer les chiffres de la facture
    avec le format **CSV générique**.
 7. Cette source suit la documentation officielle d'OUTSCALE ; elle n'a **pas encore été essayée avec un vrai

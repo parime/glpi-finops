@@ -15,7 +15,8 @@
    2026-11-15,demo-cloud,demo-account,Compute,vm-demo,200,EUR
    ```
 
-3. **Management > FinOps > Anomalies**: the **How anomalies are detected** block recalls the method
+3. **Management > FinOps > Anomalies**: the **How anomalies are detected** block, to open below the list,
+   recalls the method
    with the current thresholds. **Detect now** checks again the last 31 days of the session
    entities; the `costanomalies` automatic action does it every day for all entities.
 4. Each row gives the day, the provider and service, the **cost of the day**, the **usual daily

@@ -58,7 +58,7 @@ final class ApiAccountForm
             isset($post['read'])   => self::read($account, $id, $texts['read_failed']),
             default                => Html::redirect(Menu::url(Menu::TAB_IMPORT)),
         };
-        Html::redirect(ConfigPage::url(ConfigPage::TAB_SOURCES));
+        Html::redirect(ConfigPage::sourceUrl($account instanceof ScalewayAccount ? 'scaleway' : 'outscale'));
     }
 
     /** Même refus que Session::checkRight() ; la session est déjà contrôlée par la page (checkLoginUser). */

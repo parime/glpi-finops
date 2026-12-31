@@ -18,7 +18,7 @@
    montant et devise. Un **Responsable du budget** reçoit les alertes ; un **Budget GLPI** facultatif
    relie ce suivi à l'enveloppe de Gestion > Budgets, qui gagne un onglet FinOps.
 4. La liste donne, pour la période en cours, le **consommé**, la **projection** de fin de période (le
-   rythme journalier observé étendu à toute la période) et le **statut** : dans les clous, en
+   rythme journalier observé étendu à toute la période) et le **statut** : dans le budget, en
    risque (projection au-dessus du budget), seuil d'alerte atteint, dépassé. Les cartes **Budgets
    dépassés** et **Budgets en risque** filtrent la liste ; la page Coûts les reprend.
 5. Les alertes partent par les notifications GLPI : **Configuration > Notifications**, modèle

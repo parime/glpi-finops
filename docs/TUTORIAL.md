@@ -15,8 +15,8 @@ suivi des coûts. Toutes les données citées sont fictives.
 2. Ouvrir la page du plugin (clic sur son nom dans **Configuration > Plugins**). Onglet
    **Général** : choisir la **devise par défaut** (par exemple `EUR`), utilisée quand une ligne de
    coût n'en donne pas, et la **taille maximale d'un fichier** (5 Mo par défaut). Enregistrer.
-3. Onglet **Sources de coûts** : la liste des sources disponibles (pour commencer, le fichier CSV
-   générique) ; les connecteurs prévus apparaîtront ici.
+3. Onglet **Sources de coûts** : la liste des sources, avec celles déjà réglées. Un clic sur le nom
+   d'un fournisseur ouvre son bloc de réglage. Pour commencer sans rien régler, un fichier CSV suffit.
 4. Donner l'accès aux autres profils : **Administration > Profils > (profil) > onglet FinOps**.
    Lire suffit pour consulter les coûts ; importer, rattacher et supprimer un import sont des droits
    séparés.
@@ -72,8 +72,8 @@ suivi des coûts. Toutes les données citées sont fictives.
    raison) ; rien n'est encore écrit.
 3. Cliquer sur **Importer les nouvelles lignes**. Relancer le même fichier ne crée aucun doublon ;
    le journal en bas de page garde chaque import, que l'on peut supprimer avec ses lignes.
-4. **Gestion > FinOps > Coûts** : une table par devise, les mois en lignes, les fournisseurs en
-   colonnes. La carte orange compte les ressources pas encore rattachées à un actif.
+4. **Gestion > FinOps > Coûts** : le coût du mois en cours, puis une table par devise, les mois en
+   lignes, les fournisseurs en colonnes. La carte orange compte les ressources pas encore rattachées à un actif.
 5. **Gestion > FinOps > Ressources** : cliquer sur une ressource marquée « Non rattachée », choisir
    le type d'actif (ordinateur, application, matériel réseau) et l'actif, puis **Rattacher**.
    L'ordinateur reçoit un onglet **FinOps** avec ses ressources et leur coût par mois.
@@ -373,8 +373,8 @@ machines, garder pour lui le choix « seulement les répartir ».
    ces cumuls sont écartés de la détection d'anomalies. Le mois en cours est corrigé à chaque lecture ; un
    mois clos ne change jamais. Si OUTSCALE n'a pas encore calculé les derniers jours, la lecture s'arrête au
    dernier jour disponible et l'indique.
-6. Prix : seuls les prix et la monnaie donnés par OUTSCALE sont repris. Une ligne sans prix est comptée et
-   écartée, jamais estimée ; sans monnaie, rien n'est importé. OUTSCALE donne ces montants à titre
+6. Prix : seuls les prix et la devise donnés par OUTSCALE sont repris. Une ligne sans prix est comptée et
+   écartée, jamais estimée ; sans devise, rien n'est importé. OUTSCALE donne ces montants à titre
    d'information : seule la facture fait foi. Pour un montant manquant, importer les chiffres de la facture
    avec le format **CSV générique**.
 7. Cette source suit la documentation officielle d'OUTSCALE ; elle n'a **pas encore été essayée avec un vrai
@@ -579,7 +579,7 @@ nouveau le fichier corrige les mois ouverts ; un mois clos doit être rouvert.
    montant et devise. Un **Responsable du budget** reçoit les alertes ; un **Budget GLPI** facultatif
    relie ce suivi à l'enveloppe de Gestion > Budgets, qui gagne un onglet FinOps.
 4. La liste donne, pour la période en cours, le **consommé**, la **projection** de fin de période (le
-   rythme journalier observé étendu à toute la période) et le **statut** : dans les clous, en
+   rythme journalier observé étendu à toute la période) et le **statut** : dans le budget, en
    risque (projection au-dessus du budget), seuil d'alerte atteint, dépassé. Les cartes **Budgets
    dépassés** et **Budgets en risque** filtrent la liste ; la page Coûts les reprend.
 5. Les alertes partent par les notifications GLPI : **Configuration > Notifications**, modèle
@@ -774,7 +774,7 @@ ressources elle complète pour les étiquettes obligatoires.
 
 3. **Gestion > FinOps > Optimisation** : les cartes donnent les **Constats à traiter**, l'**Économie
    mensuelle estimée** et les **Constats justifiés**. Le bloc **Ce que vos données permettent de
-   mesurer** indique pour chaque constat (VM arrêtée mais facturée, disque non attaché, adresse IP
+   mesurer**, à ouvrir sous la liste, indique pour chaque constat (VM arrêtée mais facturée, disque non attaché, adresse IP
    réservée non utilisée, facturée sans usage, CPU faible) combien de ressources portent la donnée,
    ou **Non mesurable : aucune donnée** ; il liste aussi ce que les sources actuelles ne mesurent
    jamais (mémoire, réseau, CPU des VM Sangfor, état des ressources OVHcloud).
@@ -927,8 +927,8 @@ Bon à savoir :
    2026-11-15,demo-cloud,compte-demo,Compute,vm-demo,200,EUR
    ```
 
-3. **Gestion > FinOps > Anomalies** : le bloc **Comment les anomalies sont détectées** rappelle la
-   méthode avec les seuils en vigueur. **Détecter maintenant** recalcule les 31 derniers jours des
+3. **Gestion > FinOps > Anomalies** : le bloc **Comment les anomalies sont détectées**, à ouvrir sous la
+   liste, rappelle la méthode avec les seuils en vigueur. **Détecter maintenant** recalcule les 31 derniers jours des
    entités de la session ; l'action automatique `costanomalies` le fait chaque jour pour toutes les
    entités.
 4. Chaque ligne donne le jour, le fournisseur et le service, le **coût du jour**, le **coût
@@ -1004,7 +1004,7 @@ Bon à savoir :
    une facture rectificative, puis on exporte et on clôt de nouveau.
 
 L'export comptable demande le droit de modification sur FinOps : il est journalisé et peut clore
-le mois. Avec le seul droit de lecture, le relevé de showback reste exportable en CSV.
+le mois. Avec le seul droit de lecture, le tableau de consommation reste exportable en CSV.
 
 ### Étape 34 : Suivre un forfait de temps sur un contrat
 
@@ -1012,7 +1012,7 @@ le mois. Avec le seul droit de lecture, le relevé de showback reste exportable 
    **Forfaits de temps**, **Ajouter une période de crédit** : premier et dernier jour, unité (heures
    ou jours, avec le nombre d'heures d'une journée), quantité achetée (`0,5` pour une demi-journée),
    arrondi de chaque tâche, report du reliquat de la période précédente, seuils d'alerte (80 % et
-   100 % par défaut), responsable du forfait et taux horaire facultatif.
+   100 % par défaut), responsable du forfait et tarif horaire facultatif.
 2. Lier les tickets du client au contrat (onglet **Contrats** du ticket). Le technicien saisit ses
    tâches avec leur durée, comme d'habitude : rien d'autre à faire.
 3. Le ticket reçoit un onglet **Forfaits de temps** : solde du forfait, temps décompté sur ce ticket,
@@ -1051,7 +1051,7 @@ ni clos ni envoyé en comptabilité.
 ### Étape 36 : Compter les contrats et les licences à côté du cloud
 
 1. **Configuration > Plugins > FinOps**, onglet **Contrats et licences** : activez les contrats, les
-   licences ou les deux, et indiquez la monnaie de ces montants (GLPI n'en enregistre pas).
+   licences ou les deux, et indiquez la devise de ces montants (GLPI n'en enregistre pas).
 2. **Gestion > FinOps > Coûts**, bouton **Contrats et licences** : chaque contrat (onglet **Coûts** de
    sa fiche) et chaque licence (valeur de l'onglet **Gestion**) apparaît avec son échéance, ses montants
    et la période sur laquelle ils sont répartis. Rien n'est encore compté.
@@ -1060,7 +1060,7 @@ ni clos ni envoyé en comptabilité.
    choisissez plutôt cette réponse : elle reste hors du total. Une licence liée à un contrat qui porte
    un coût est couverte par ce contrat et n'est jamais comptée en plus.
 4. Le tableau du haut montre, pour chacun des 12 derniers mois, les coûts importés, les contrats, les
-   licences et le total, avec une table par monnaie.
+   licences et le total, avec une table par devise.
 5. Filtrez sur **À échéance**, **Expirés** ou **À vérifier** (abonnement sans contrat actif, contrat actif
    sans licence liée ou sans ligne de coût en cours), puis **Exporter (CSV)** si besoin.
 
@@ -1096,7 +1096,7 @@ laissent lire ; rien n'est modifié dans GRC Manager.
 3. L'onglet **Coût** de l'application donne le total des 12 derniers mois terminés, le détail par nature et
    par mois, puis chaque élément avec la part comptée. **Aucun coût connu** signale ce qui manque au total.
 4. **Gestion > FinOps > Coûts**, bouton **Coût des applications** : le total de chaque application sur 1, 3, 6
-   ou 12 mois, une table par monnaie.
+   ou 12 mois, une table par devise.
 
 La règle : chaque coût n'est compté qu'une fois, et ce que partagent plusieurs éléments ou applications est
 divisé en parts égales entre eux. Exemple : un serveur à 100 € par mois utilisé par deux applications compte
@@ -1263,8 +1263,8 @@ then cost tracking. All the data quoted is fictitious.
 2. Open the plugin page (click its name in **Setup > Plugins**). **General** tab: choose the
    **default currency** (for example `EUR`), used when a cost line gives none, and the **largest
    file accepted** (5 MB by default). Save.
-3. **Cost sources** tab: the list of available sources (to begin with, the generic CSV file); the
-   planned connectors will show up here.
+3. **Cost sources** tab: the list of sources, showing those already set up. Click the name of a provider
+   to open its settings block. To begin without any setting, a CSV file is enough.
 4. Give access to other profiles: **Administration > Profiles > (profile) > FinOps tab**. Read is
    enough to see the costs; importing, linking and deleting an import are separate rights.
 5. The plugin has a single menu entry: **Management > FinOps**.
@@ -1317,7 +1317,8 @@ then cost tracking. All the data quoted is fictitious.
    reason); nothing is written yet.
 3. Click **Import the new lines**. Importing the same file again creates no duplicate; the log at
    the bottom of the page keeps every import, which can be deleted with its lines.
-4. **Management > FinOps > Costs**: one table per currency, months as rows, providers as columns.
+4. **Management > FinOps > Costs**: the cost of the month in progress, then one table per currency,
+   months as rows, providers as columns.
    The orange card counts the resources not yet linked to an asset.
 5. **Management > FinOps > Resources**: click a resource marked "Not linked", choose the asset type
    (computer, appliance, network device) and the asset, then **Link**. The computer gets a
@@ -2001,7 +2002,7 @@ Good to know:
 
 3. **Management > FinOps > Optimization**: the cards give the **Findings to review**, the
    **Estimated monthly saving** and the **Justified findings**. The **What your data can measure**
-   block tells, for each finding (stopped but still billed, unattached disk, reserved IP address not
+   block, to open below the list, tells, for each finding (stopped but still billed, unattached disk, reserved IP address not
    in use, billed without usage, low CPU usage), how many resources carry the data, or **Not
    measurable: no data**; it also lists what the current sources never measure (memory, network,
    CPU of the Sangfor VMs, state of the OVHcloud resources).
@@ -2147,7 +2148,8 @@ Good to know:
    2026-11-15,demo-cloud,demo-account,Compute,vm-demo,200,EUR
    ```
 
-3. **Management > FinOps > Anomalies**: the **How anomalies are detected** block recalls the method
+3. **Management > FinOps > Anomalies**: the **How anomalies are detected** block, to open below the list,
+   recalls the method
    with the current thresholds. **Detect now** checks again the last 31 days of the session
    entities; the `costanomalies` automatic action does it every day for all entities.
 4. Each row gives the day, the provider and service, the **cost of the day**, the **usual daily
@@ -2221,7 +2223,7 @@ Good to know:
    export and close it again.
 
 The accounting export needs the update right on FinOps: it is recorded and can close the month.
-With the read right only, the showback statement can still be exported in CSV.
+With the read right only, the consumption table can still be exported in CSV.
 
 ### Step 34: Follow a time credit on a contract
 

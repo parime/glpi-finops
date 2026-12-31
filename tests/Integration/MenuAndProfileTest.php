@@ -135,6 +135,10 @@ final class MenuAndProfileTest extends TestCase
             Menu::url('config', ['tab' => ConfigPage::TAB_SOURCES]),
             ConfigPage::url(ConfigPage::TAB_SOURCES)
         );
+        $this->assertSame(
+            ConfigPage::url(ConfigPage::TAB_SOURCES) . '#finops-source-aws',
+            ConfigPage::sourceUrl('aws')
+        );
 
         $tabs = ConfigPage::tabs(ConfigPage::TAB_SOURCES);
         $this->assertSame(

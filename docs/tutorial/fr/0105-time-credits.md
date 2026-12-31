@@ -4,7 +4,7 @@
    **Forfaits de temps**, **Ajouter une période de crédit** : premier et dernier jour, unité (heures
    ou jours, avec le nombre d'heures d'une journée), quantité achetée (`0,5` pour une demi-journée),
    arrondi de chaque tâche, report du reliquat de la période précédente, seuils d'alerte (80 % et
-   100 % par défaut), responsable du forfait et taux horaire facultatif.
+   100 % par défaut), responsable du forfait et tarif horaire facultatif.
 2. Lier les tickets du client au contrat (onglet **Contrats** du ticket). Le technicien saisit ses
    tâches avec leur durée, comme d'habitude : rien d'autre à faire.
 3. Le ticket reçoit un onglet **Forfaits de temps** : solde du forfait, temps décompté sur ce ticket,

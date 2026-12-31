@@ -178,12 +178,13 @@
    <a href="{{ url }}" target="_blank" rel="noopener noreferrer" class="text-decoration-underline">{{ label }}</a>
 {% endmacro %}
 
-<div class="card mt-3" style="max-width: 1100px;">
-   <div class="card-header">
+<details class="card mt-3 finops-fold" id="finops-source-files" style="max-width: 1100px;"{{ file_sources is empty ? '' : ' open' }}>
+   <summary class="card-header">
       <h3 class="card-title">
          <i class="ti ti-folder-down me-2"></i>{{ __('Files read automatically', 'finops') }}
       </h3>
-   </div>
+      <i class="ti ti-chevron-down ms-auto finops-fold-icon" aria-hidden="true"></i>
+   </summary>
    <div class="card-body">
       <p>
          {{ __('GLPI takes the new cost files from the places below, in the same formats as on the import page, and never changes them. The results are shown in Management > FinOps > Import.', 'finops') }}
@@ -343,4 +344,4 @@
          </div>
       </details>
    </div>
-</div>
+</details>

@@ -20,4 +20,4 @@
    export and close it again.
 
 The accounting export needs the update right on FinOps: it is recorded and can close the month.
-With the read right only, the showback statement can still be exported in CSV.
+With the read right only, the consumption table can still be exported in CSV.

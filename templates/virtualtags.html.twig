@@ -112,7 +112,7 @@
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
 
    <div class="mb-3 d-flex flex-wrap gap-2">
-      <a href="{{ allocation_url }}" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1"></i>{{ __('Back to the allocation', 'finops') }}</a>
+      <a href="{{ allocation_url }}" class="btn btn-ghost-secondary"><i class="ti ti-arrow-left me-1"></i>{{ __('Back to the allocation', 'finops') }}</a>
       {% if can_create %}
          <a href="{{ page_url }}?new=1" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('New virtual tag', 'finops') }}</a>
       {% endif %}
@@ -159,7 +159,7 @@
          <div class="card mb-3" style="max-width: 1100px;" id="finops-virtual-effect">
             <div class="card-header">
                <h3 class="card-title"><i class="ti ti-eye me-2"></i>{{ __('Effect on the costs', 'finops') }} : {{ form.name }}</h3>
-               <div class="card-actions text-muted small">{{ period.from }} / {{ period.to }}</div>
+               <div class="card-actions text-muted small">{% include '@finops/_period.html.twig' with period only %}</div>
             </div>
             {% if not form.is_active %}
                <div class="card-body pb-0"><div class="alert alert-warning mb-0" role="status"><i class="ti ti-alert-triangle me-2"></i>{{ __('This virtual tag is inactive: this is what it would do once active.', 'finops') }}</div></div>

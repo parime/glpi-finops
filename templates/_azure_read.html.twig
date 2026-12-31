@@ -26,66 +26,55 @@
       <p class="small">
          <i class="ti ti-clock me-1"></i>{{ __('Azure prepares each report in the background, often in about a minute. If it is not ready yet, the page says when to click "Read now" again: the report is then fetched without being asked for again.', 'finops') }}
       </p>
-      {% if azure_subscriptions is empty %}
-         <p class="mb-0">
-            <i class="ti ti-info-circle me-1"></i>{{ __('No Azure subscription yet.', 'finops') }}
-            {% if azure_config %}
-               <a href="{{ azure_config }}"><i class="ti ti-arrow-right me-1"></i>{{ __('Add one in the settings (Cost sources tab)', 'finops') }}</a>
-            {% else %}
-               {{ __('An administrator adds them in the settings of the plugin.', 'finops') }}
-            {% endif %}
-         </p>
-      {% else %}
-         <div class="table-responsive">
-            <table class="table table-vcenter card-table">
-               <thead>
+      <div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('Name') }}</th>
+                  <th>{{ __('Entity') }}</th>
+                  <th>{{ __('Months read', 'finops') }}</th>
+                  <th>{{ __('Read up to', 'finops') }}</th>
+                  <th>{{ __('Last read', 'finops') }}</th>
+                  <th scope="col"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for subscription in azure_subscriptions %}
                   <tr>
-                     <th>{{ __('Name') }}</th>
-                     <th>{{ __('Entity') }}</th>
-                     <th>{{ __('Months read', 'finops') }}</th>
-                     <th>{{ __('Read up to', 'finops') }}</th>
-                     <th>{{ __('Last read', 'finops') }}</th>
-                     <th scope="col"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>
+                     <td><strong>{{ subscription.name }}</strong>
+                        <div class="small text-muted">{{ subscription.amortized ? __('Amortized cost', 'finops') : __('Actual cost', 'finops') }}</div>
+                     </td>
+                     <td>{{ subscription.entity }}</td>
+                     <td>{{ subscription.months }}</td>
+                     <td>
+                        {% if subscription.read_until %}
+                           {{ __('Months before %s', 'finops')|format(subscription.read_until_month) }}
+                        {% else %}
+                           <span class="text-muted">{{ __('Nothing yet', 'finops') }}</span>
+                        {% endif %}
+                     </td>
+                     <td>
+                        {% include '@finops/_azure_status.html.twig' with {account: subscription} %}
+                        {% if subscription.status == 'ok' and subscription.last_calls > 0 %}
+                           <div class="small text-muted">{{ _n('%d call', '%d calls', subscription.last_calls, 'finops')|format(subscription.last_calls) }}</div>
+                        {% endif %}
+                     </td>
+                     <td class="text-end">
+                        <form method="post" action="{{ azure_url }}">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                           <input type="hidden" name="id" value="{{ subscription.id }}" />
+                           <button type="submit" name="read" value="1" class="btn btn-sm btn-primary" {{ subscription.keys_set ? '' : 'disabled' }}>
+                              <i class="ti ti-refresh me-1"></i>{{ __('Read now', 'finops') }}
+                           </button>
+                        </form>
+                     </td>
                   </tr>
-               </thead>
-               <tbody>
-                  {% for subscription in azure_subscriptions %}
-                     <tr>
-                        <td><strong>{{ subscription.name }}</strong>
-                           <div class="small text-muted">{{ subscription.amortized ? __('Amortized cost', 'finops') : __('Actual cost', 'finops') }}</div>
-                        </td>
-                        <td>{{ subscription.entity }}</td>
-                        <td>{{ subscription.months }}</td>
-                        <td>
-                           {% if subscription.read_until %}
-                              {{ __('Months before %s', 'finops')|format(subscription.read_until_month) }}
-                           {% else %}
-                              <span class="text-muted">{{ __('Nothing yet', 'finops') }}</span>
-                           {% endif %}
-                        </td>
-                        <td>
-                           {% include '@finops/_azure_status.html.twig' with {account: subscription} %}
-                           {% if subscription.status == 'ok' and subscription.last_calls > 0 %}
-                              <div class="small text-muted">{{ _n('%d call', '%d calls', subscription.last_calls, 'finops')|format(subscription.last_calls) }}</div>
-                           {% endif %}
-                        </td>
-                        <td class="text-end">
-                           <form method="post" action="{{ azure_url }}">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
-                              <input type="hidden" name="id" value="{{ subscription.id }}" />
-                              <button type="submit" name="read" value="1" class="btn btn-sm btn-primary" {{ subscription.keys_set ? '' : 'disabled' }}>
-                                 <i class="ti ti-refresh me-1"></i>{{ __('Read now', 'finops') }}
-                              </button>
-                           </form>
-                        </td>
-                     </tr>
-                  {% endfor %}
-               </tbody>
-            </table>
-         </div>
-         {% if azure_config %}
-            <p class="small mt-2 mb-0"><a href="{{ azure_config }}"><i class="ti ti-settings me-1"></i>{{ __('Manage the Azure subscriptions', 'finops') }}</a></p>
-         {% endif %}
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+      {% if azure_config %}
+         <p class="small mt-2 mb-0"><a href="{{ azure_config }}"><i class="ti ti-settings me-1"></i>{{ __('Manage the Azure subscriptions', 'finops') }}</a></p>
       {% endif %}
    </div>
 </div>

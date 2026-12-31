@@ -18,7 +18,7 @@
 
 3. **Management > FinOps > Optimization**: the cards give the **Findings to review**, the
    **Estimated monthly saving** and the **Justified findings**. The **What your data can measure**
-   block tells, for each finding (stopped but still billed, unattached disk, reserved IP address not
+   block, to open below the list, tells, for each finding (stopped but still billed, unattached disk, reserved IP address not
    in use, billed without usage, low CPU usage), how many resources carry the data, or **Not
    measurable: no data**; it also lists what the current sources never measure (memory, network,
    CPU of the Sangfor VMs, state of the OVHcloud resources).

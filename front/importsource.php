@@ -31,7 +31,7 @@ $id = (int) ($_POST['id'] ?? 0);
 // Saisie sans les clés « add » et « update » : GLPI garderait sinon le formulaire, secrets en clair
 // compris, dans la session (saveInput).
 $input = array_diff_key($_POST, ['add' => true, 'update' => true]);
-$configUrl = ConfigPage::url(ConfigPage::TAB_SOURCES);
+$configUrl = ConfigPage::sourceUrl('files');
 $importUrl = Menu::url(Menu::TAB_IMPORT) . '#finops-import-files';
 
 if (isset($_POST['add'])) {

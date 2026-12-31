@@ -78,9 +78,6 @@ msgstr "O arquivo não é um arquivo de texto."
 msgid "The file contains program code and was refused."
 msgstr "O arquivo contém código de programa e foi recusado."
 
-msgid "Required columns missing: %s."
-msgstr "Colunas obrigatórias ausentes: %s."
-
 msgid "The file has too many columns."
 msgstr "O arquivo tem colunas demais."
 
@@ -116,12 +113,6 @@ msgstr "Custos de nuvem e virtualização"
 
 msgid "Import costs"
 msgstr "Importar custos"
-
-msgid "Link resources to assets"
-msgstr "Vincular recursos a ativos"
-
-msgid "Delete an import"
-msgstr "Excluir uma importação"
 
 msgid "Resource"
 msgid_plural "Resources"
@@ -210,21 +201,11 @@ msgstr "Versão"
 msgid "%s already imported"
 msgstr "%s já importadas"
 
-msgid "%s new lines"
-msgstr "%s novas linhas"
-
 msgid "%s rejected"
 msgstr "%s rejeitadas"
 
 msgid "Account"
 msgstr "Conta"
-
-msgid ""
-"Bring the costs of a provider into GLPI from a CSV file, whatever the "
-"provider."
-msgstr ""
-"Trazer para o GLPI os custos de um provedor a partir de um arquivo CSV, seja "
-"qual for o provedor."
 
 msgid "By"
 msgstr "Por"
@@ -335,15 +316,6 @@ msgstr "Linhas de custo"
 msgid "Costs by provider and by month"
 msgstr "Custos por provedor e por mês"
 
-msgid "Export the costs of your provider as CSV, then import the file."
-msgstr "Exporte os custos do seu provedor em CSV e depois importe o arquivo."
-
-msgid ""
-"Import a cost file, then review the months and providers that cost the most."
-msgstr ""
-"Importe um arquivo de custos e depois revise os meses e provedores que mais "
-"custam."
-
 msgid "Last import"
 msgstr "Última importação"
 
@@ -358,13 +330,6 @@ msgstr "Recursos"
 
 msgid "Resources not linked to an asset"
 msgstr "Recursos não vinculados a um ativo"
-
-msgid ""
-"This page shows what your cloud and virtualised resources cost, by provider "
-"and by month."
-msgstr ""
-"Esta página mostra quanto custam seus recursos de nuvem e virtualizados, por "
-"provedor e por mês."
 
 msgid "Total"
 msgstr "Total"
@@ -614,12 +579,6 @@ msgstr ""
 "Lê as faturas e o consumo do Public Cloud da conta, somente leitura. Uma "
 "leitura com falha não grava nada: os custos já lidos permanecem como estão."
 
-msgid "No OVHcloud account yet."
-msgstr "Nenhuma conta OVHcloud ainda."
-
-msgid "Add one in the settings (Cost sources tab)"
-msgstr "Adicionar uma nas configurações (aba Fontes de custos)"
-
 msgid "An administrator adds them in the settings of the plugin."
 msgstr "Um administrador as adiciona nas configurações do plugin."
 
@@ -848,9 +807,6 @@ msgstr "%s máquinas: ver o inventário"
 
 msgid "Manage the Sangfor SCP platforms"
 msgstr "Gerenciar as plataformas Sangfor SCP"
-
-msgid "No Sangfor SCP platform yet."
-msgstr "Ainda não há nenhuma plataforma Sangfor SCP."
 
 msgid "Not read yet"
 msgstr "Ainda não lida"
@@ -1187,14 +1143,6 @@ msgstr ""
 "testadas nesta ordem, separadas por vírgulas. Uma pessoa sempre confirma as "
 "propostas na página Recursos: nada é vinculado sozinho. Deixe vazio para "
 "desativar as propostas. Regras disponíveis:"
-
-#, php-format
-msgid ""
-"%s proposals of a GLPI asset on this page. Check the ones that are right, "
-"then confirm: nothing is linked without your confirmation."
-msgstr ""
-"%s propostas de ativo do GLPI nesta página. Marque as corretas e confirme: "
-"nada é vinculado sem a sua confirmação."
 
 msgid "Confirm the proposal"
 msgstr "Confirmar a proposta"
@@ -1703,9 +1651,6 @@ msgstr "Exibir"
 msgid "Export CSV"
 msgstr "Exportar em CSV"
 
-msgid "Showback: consumption by recipient"
-msgstr "Showback: consumo por destinatário"
-
 msgid "No cost imported for these months in your entities."
 msgstr "Nenhum custo importado para estes meses nas suas entidades."
 
@@ -2010,13 +1955,6 @@ msgstr ""
 "recentes."
 
 msgid ""
-"No under-used resource found with the data available. Check above what your "
-"data can measure."
-msgstr ""
-"Nenhum recurso subutilizado encontrado com os dados disponíveis. Verifique "
-"acima o que os seus dados permitem medir."
-
-msgid ""
 "Only the %d findings with the highest saving are shown: use the filter to "
 "see the others."
 msgstr ""
@@ -2195,11 +2133,6 @@ msgstr "Passe para um tamanho menor, ou agrupe a carga com outra máquina."
 msgid "Power state"
 msgstr "Estado de energia"
 
-msgid ""
-"Read automatically from Sangfor SCP; in a CSV file, a tag such as power=off."
-msgstr ""
-"Lido automaticamente do Sangfor SCP; num arquivo CSV, uma tag como power=off."
-
 msgid "Attachment of disks and IP addresses"
 msgstr "Conexão de discos e endereços IP"
 
@@ -2347,15 +2280,6 @@ msgstr ""
 
 msgid "Export for accounting"
 msgstr "Exportar para a contabilidade"
-
-msgid ""
-"The accounting export is recorded in a journal and can close the month: it "
-"needs the update right on FinOps. The showback above can still be exported "
-"in CSV."
-msgstr ""
-"A exportação contábil é registrada em um diário e pode fechar o mês: ela "
-"exige o direito de atualização no FinOps. O consumo (showback) acima "
-"continua exportável em CSV."
 
 msgid "Closed months"
 msgstr "Meses fechados"
@@ -3183,9 +3107,6 @@ msgstr "Dias definitivos antes de %s"
 msgid "Manage the AWS accounts"
 msgstr "Gerenciar as contas AWS"
 
-msgid "No AWS account yet."
-msgstr "Nenhuma conta AWS ainda."
-
 msgid "Nothing yet"
 msgstr "Nada ainda"
 
@@ -3441,9 +3362,6 @@ msgstr ""
 "O Azure prepara cada relatório em segundo plano, muitas vezes em cerca de um "
 "minuto. Se ainda não estiver pronto, a página indica quando clicar de novo "
 "em \"Ler agora\": o relatório é então obtido sem ser solicitado novamente."
-
-msgid "No Azure subscription yet."
-msgstr "Nenhuma assinatura do Azure por enquanto."
 
 #, php-format
 msgid "Months before %s"
@@ -4002,16 +3920,6 @@ msgstr "Gestão > FinOps"
 msgid "Connect at least one cost source"
 msgstr "Conectar pelo menos uma fonte de custos"
 
-msgid ""
-"Without a cost source, every FinOps page stays empty. Add an AWS account, an "
-"Azure subscription, an OVHcloud account or a Sangfor platform (read only), "
-"or import a CSV cost file from Management > FinOps > Import."
-msgstr ""
-"Sem fonte de custos, todas as páginas do FinOps ficam vazias. Adicione uma "
-"conta AWS, uma assinatura Azure, uma conta OVHcloud ou uma plataforma "
-"Sangfor (somente leitura), ou importe um arquivo de custos CSV em Gestão > "
-"FinOps > Importação."
-
 msgid "Check the default currency"
 msgstr "Verificar a moeda padrão"
 
@@ -4038,15 +3946,6 @@ msgstr ""
 
 msgid "Define the chargeback rules"
 msgstr "Definir as regras de refaturamento"
-
-msgid ""
-"A chargeback rule sends the costs of a tag, an account or a provider to an "
-"entity or a cost center, and spreads the shared costs. It feeds the showback "
-"and the accounting export."
-msgstr ""
-"Uma regra de refaturamento atribui os custos de uma tag, uma conta ou um "
-"fornecedor a uma entidade ou a um centro de custo, e rateia os custos "
-"compartilhados. Ela alimenta o showback e a exportação contábil."
 
 msgid "Follow the time credits of the contracts"
 msgstr "Acompanhar os pacotes de horas dos contratos"
@@ -5984,9 +5883,6 @@ msgstr "Qual chave?"
 msgid "Manage the generative AI accounts"
 msgstr "Gerenciar as contas de IA generativa"
 
-msgid "No generative AI account yet."
-msgstr "Nenhuma conta de IA generativa ainda."
-
 msgid "Read from a generative AI provider"
 msgstr "Ler de um provedor de IA generativa"
 
@@ -6213,17 +6109,6 @@ msgid "Never count the same cost twice"
 msgstr "Nunca contar o mesmo custo duas vezes"
 
 msgid ""
-"Nodes come from AWS, Azure, OVHcloud, Sangfor or a cost file: keep the first "
-"choice, no total changes. With the second one, the costs are added once each "
-"month is over. You can change your mind: the months that are not closed are "
-"computed again."
-msgstr ""
-"Os nós vêm da AWS, do Azure, da OVHcloud, do Sangfor ou de um arquivo de "
-"custos: mantenha a primeira opção, nenhum total muda. Com a segunda, os "
-"custos são somados ao fim de cada mês. Você pode mudar de ideia: os meses "
-"não fechados são recalculados."
-
-msgid ""
 "Off by default: the identity of the server is then no longer checked. "
 "Installing the authority of the certificate on the GLPI server is safer."
 msgstr ""
@@ -6289,9 +6174,6 @@ msgstr "Somente estimativa"
 
 msgid "Splits costs already imported"
 msgstr "Rateia custos já importados"
-
-msgid "No Kubernetes cluster yet."
-msgstr "Nenhum cluster Kubernetes ainda."
 
 msgid "Read from OpenCost (Kubernetes)"
 msgstr "Ler do OpenCost (Kubernetes)"
@@ -7002,9 +6884,6 @@ msgstr "O que a Scaleway não fornece"
 
 msgid "Manage the Scaleway accounts"
 msgstr "Gerenciar as contas Scaleway"
-
-msgid "No Scaleway account yet."
-msgstr "Nenhuma conta Scaleway ainda."
 
 msgid "Read from Scaleway"
 msgstr "Ler da Scaleway"
@@ -7791,12 +7670,6 @@ msgstr "Chamados: %1$d, horas: %2$s"
 msgid "parent entity"
 msgstr "entidade superior"
 
-msgid ""
-"Values the consumed time and the overrun. Leave empty to show only times."
-msgstr ""
-"Valoriza o tempo consumido e o excedente. Deixe vazio para mostrar apenas "
-"tempos."
-
 msgid "Provider dependency"
 msgstr "Dependência dos provedores"
 
@@ -8471,9 +8344,6 @@ msgstr "Limite: %s GiB"
 msgid "Manage the Google Cloud connections"
 msgstr "Gerenciar as conexões do Google Cloud"
 
-msgid "No Google Cloud connection yet."
-msgstr "Nenhuma conexão do Google Cloud ainda."
-
 msgid "Read from Google Cloud"
 msgstr "Ler do Google Cloud"
 
@@ -8495,13 +8365,6 @@ msgstr "Volume"
 
 msgid "costs, credits, taxes and adjustments."
 msgstr "custos, créditos, impostos e ajustes."
-
-msgid ""
-"Proxmox, Hyper-V and VMware are planned: see the roadmap issues of the "
-"project."
-msgstr ""
-"Proxmox, Hyper-V e VMware estão previstos: veja as issues do roteiro do "
-"projeto."
 
 msgid "Amounts to correct: %s"
 msgstr "Valores a corrigir: %s"
@@ -9364,9 +9227,6 @@ msgstr "Últimos arquivos lidos"
 msgid "Manage the folders and storages"
 msgstr "Gerenciar as pastas e os armazenamentos"
 
-msgid "No folder or storage yet."
-msgstr "Nenhuma pasta ou armazenamento ainda."
-
 #, php-format
 msgid ""
 "Nothing is read by itself for now: an administrator must turn on the "
@@ -9852,9 +9712,6 @@ msgstr "Importar o arquivo"
 
 msgid "Manage the virtualization platforms and their prices"
 msgstr "Gerenciar as plataformas de virtualização e seus preços"
-
-msgid "No virtualization platform yet."
-msgstr "Nenhuma plataforma de virtualização ainda."
 
 #, php-format
 msgid "PowerShell command that makes the CSV file (%s)"
@@ -12059,9 +11916,6 @@ msgstr "O que a OUTSCALE não fornece"
 msgid "Manage the OUTSCALE accounts"
 msgstr "Gerenciar as contas OUTSCALE"
 
-msgid "No OUTSCALE account yet."
-msgstr "Nenhuma conta OUTSCALE ainda."
-
 msgid "Read from OUTSCALE"
 msgstr "Ler da OUTSCALE"
 
@@ -12303,9 +12157,6 @@ msgstr "Máquinas ausentes do GLPI"
 msgid "Machines not shown because a GLPI asset looks like them: %d."
 msgstr "Máquinas não exibidas porque um ativo do GLPI se parece com elas: %d."
 
-msgid "No machine is missing"
-msgstr "Nenhuma máquina está faltando"
-
 msgid "Other machines remain: they appear here once these ones are handled."
 msgstr "Restam outras máquinas: elas aparecerão aqui depois que estas forem tratadas."
 
@@ -12410,3 +12261,116 @@ msgstr "Prioridade: %s"
 
 msgid "Reads the savings recommendations of the cloud accounts marked for it"
 msgstr "Lê as recomendações de economia das contas de nuvem marcadas para isso"
+
+#, php-format
+msgid "Required columns missing: %s. The accepted names are listed on the Import page, under \"Expected columns\"."
+msgstr "Colunas obrigatórias ausentes: %s. Os nomes aceitos estão na página de importação, em \"Colunas esperadas\"."
+
+msgid "Without a cost source, every FinOps page stays empty. Connect your provider here (read only: nothing is changed on its side), or import a CSV cost file from Management > FinOps > Import."
+msgstr "Sem uma fonte de custos, todas as páginas do FinOps ficam vazias. Conecte aqui o seu provedor (somente leitura: nada é alterado nele) ou importe um arquivo de custos CSV em Gerência > FinOps > Importação."
+
+msgid "A chargeback rule sends the costs of a tag, an account or a provider to an entity or a cost center, and spreads the shared costs. It feeds the chargeback statements and the accounting export."
+msgstr "Uma regra de refaturamento envia os custos de uma tag, de uma conta ou de um provedor para uma entidade ou um centro de custo e reparte os custos compartilhados. Ela alimenta os demonstrativos de refaturamento e a exportação contábil."
+
+msgid "The accounting export is recorded in a journal and can close the month: it needs the update right on FinOps. The consumption table above can still be exported in CSV."
+msgstr "A exportação contábil é registrada em um diário e pode fechar o mês: ela exige o direito de atualização no FinOps. A tabela de consumo acima ainda pode ser exportada em CSV."
+
+#, php-format
+msgid "The month in progress (%s) is not complete yet: export and close a finished month."
+msgstr "O mês em andamento (%s) ainda não está completo: exporte e feche um mês encerrado."
+
+msgid "Consumption by recipient"
+msgstr "Consumo por destinatário"
+
+msgid "All severities"
+msgstr "Todas as gravidades"
+
+msgid "Back to the costs"
+msgstr "Voltar aos custos"
+
+msgid "Choose whether the contracts and licenses already in GLPI count in the costs."
+msgstr "Escolha se os contratos e as licenças já registrados no GLPI contam nos custos."
+
+msgid "Enter the hourly rates used to turn the time spent on tickets into a cost."
+msgstr "Informe as tarifas por hora que transformam o tempo gasto nos chamados em custo."
+
+msgid "Follow the steps in order: each one opens the right setting and shows whether it is done."
+msgstr "Siga as etapas em ordem: cada uma abre a configuração certa e indica se está concluída."
+
+msgid "Not set up"
+msgstr "Não configurada"
+
+msgid "Open the block of your provider, fill in the access, then test the connection. The costs are then read from the Import page."
+msgstr "Abra o bloco do seu provedor, preencha o acesso e teste a conexão. Os custos são lidos depois na página de importação."
+
+msgid "Read the version of the plugin, useful when you ask for help."
+msgstr "Consulte a versão do plugin, útil quando você pede ajuda."
+
+msgid "Set up"
+msgstr "Configurada"
+
+msgid "Turn on the purchase orders if you want to follow orders, deliveries and invoices against the budgets."
+msgstr "Ative os pedidos se quiser acompanhar pedidos, entregas e faturas em relação aos orçamentos."
+
+msgid "Bring the costs of a provider into GLPI: from a CSV file, whatever the provider, or by reading a connected provider."
+msgstr "Traga os custos de um provedor para o GLPI: de um arquivo CSV, qualquer que seja o provedor, ou lendo um provedor conectado."
+
+msgid "Connect a cost source"
+msgstr "Conectar uma fonte de custos"
+
+msgid "Example of the smallest file accepted:"
+msgstr "Exemplo do menor arquivo aceito:"
+
+msgid "GLPI can also read the costs by itself, without a file and without changing anything at the provider. Once set up, a source appears on this page with its \"Read now\" button."
+msgstr "O GLPI também pode ler os custos sozinho, sem arquivo e sem alterar nada no provedor. Depois de configurada, uma fonte aparece nesta página com o botão \"Ler agora\"."
+
+msgid "Provider files accepted as they are: FOCUS, AWS, Azure, Google Cloud"
+msgstr "Arquivos de provedores aceitos como estão: FOCUS, AWS, Azure, Google Cloud"
+
+msgid "No machine to add"
+msgstr "Nenhuma máquina a adicionar"
+
+msgid "No under-used resource found with the data available. See below what your data can measure."
+msgstr "Nenhum recurso subutilizado encontrado com os dados disponíveis. Veja abaixo o que os seus dados permitem medir."
+
+#, php-format
+msgid "%d cost line"
+msgid_plural "%d cost lines"
+msgstr[0] "%d linha de custo"
+msgstr[1] "%d linhas de custo"
+
+msgid "Connect a provider"
+msgstr "Conectar um provedor"
+
+msgid "Cost of the month in progress"
+msgstr "Custo do mês em andamento"
+
+msgid "FinOps follows what your IT costs: cloud, virtual machines, contracts and support. This page shows these costs by provider and by month."
+msgstr "O FinOps acompanha quanto custa a sua informática: nuvem, máquinas virtuais, contratos e suporte. Esta página mostra esses custos por provedor e por mês."
+
+msgid "Import a cost file or connect a provider, then look at the months and providers that cost the most."
+msgstr "Importe um arquivo de custos ou conecte um provedor e veja os meses e provedores que mais custam."
+
+msgid "The costs appear here once a person in charge of FinOps has imported them or connected a provider."
+msgstr "Os custos aparecem aqui quando uma pessoa responsável pelo FinOps os importa ou conecta um provedor."
+
+msgid "Two ways to start: import a CSV file exported from your provider, or connect the provider so that GLPI reads its costs by itself."
+msgstr "Duas formas de começar: importar um arquivo CSV exportado do seu provedor ou conectar o provedor para que o GLPI leia os custos sozinho."
+
+msgid "Back to the budgets"
+msgstr "Voltar aos orçamentos"
+
+#, php-format
+msgid "%d proposal of a GLPI asset on this page."
+msgid_plural "%d proposals of a GLPI asset on this page."
+msgstr[0] "%d proposta de ativo do GLPI nesta página."
+msgstr[1] "%d propostas de ativos do GLPI nesta página."
+
+msgid "Check the ones that are right, then confirm: nothing is linked without your confirmation."
+msgstr "Marque as corretas e confirme: nada é vinculado sem a sua confirmação."
+
+msgid "No GLPI asset could be proposed for the resources of this page: open a resource to choose its asset yourself."
+msgstr "Nenhum ativo do GLPI pôde ser proposto para os recursos desta página: abra um recurso para escolher você mesmo o seu ativo."
+
+msgid "Back to the import"
+msgstr "Voltar à importação"
