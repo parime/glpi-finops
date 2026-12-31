@@ -29,7 +29,7 @@
       <div class="d-flex gap-1 mt-1">
          <input type="text" form="{{ form }}" name="reference" value="{{ line.reference|default('') }}" maxlength="100"
                 class="form-control form-control-sm" aria-label="{{ __('Reference') }}"
-                placeholder="{{ __('Reference') }}" />
+                placeholder="{{ __('Reference') }}" style="max-width: 4.5rem;" />
          <select form="{{ form }}" name="itemtype" class="form-select form-select-sm"
                  aria-label="{{ __('Asset type', 'finops') }}">
             <option value="">{{ __('Not an asset', 'finops') }}</option>
@@ -41,13 +41,13 @@
    </td>
    <td>
       <input type="number" form="{{ form }}" name="quantity" value="{{ line.quantity|default(1) }}" required min="1"
-             step="1" class="form-control form-control-sm text-end" style="min-width: 5rem;"
+             step="1" class="form-control form-control-sm text-end" style="min-width: 4.5rem;"
              aria-label="{{ __('Quantity ordered', 'finops') }}" />
    </td>
    <td>
       <input type="text" inputmode="decimal" form="{{ form }}" name="unit_price" required
              value="{{ line.unit_price is defined ? line.unit_price|number_format(2, '.', '') : '' }}"
-             class="form-control form-control-sm text-end" style="min-width: 7rem;"
+             class="form-control form-control-sm text-end" style="min-width: 6rem;"
              aria-label="{{ __('Unit price', 'finops') }}" />
    </td>
    <td>
@@ -211,7 +211,7 @@
             <table class="table table-sm table-vcenter card-table">
                <thead>
                   <tr>
-                     <th style="min-width: 14rem;">{{ __('Description') }}</th>
+                     <th style="min-width: 15.5rem;">{{ __('Description') }}</th>
                      <th class="text-end">{{ __('Quantity ordered', 'finops') }}</th>
                      <th class="text-end">{{ __('Unit price', 'finops') }}</th>
                      <th class="text-end">{{ __('Tax rate (%)', 'finops') }}</th>
@@ -257,11 +257,10 @@
                   {% if draft and can_edit %}
                      <tr class="bg-body-tertiary">
                         {{ ui.line('finops-line-new', {}, itemtypes) }}
-                        <td></td>
-                        <td>
+                        <td colspan="2" class="text-end">
                            <form method="post" action="{{ form_url }}" id="finops-line-new">
                               {{ p.hidden(order.id) }}
-                              <button type="submit" name="save_line" value="1" class="btn btn-sm btn-primary text-nowrap">
+                              <button type="submit" name="save_line" value="1" class="btn btn-sm btn-primary">
                                  <i class="ti ti-plus me-1"></i>{{ __('Add the line', 'finops') }}
                               </button>
                            </form>
