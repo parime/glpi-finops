@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 16:50+0000\n"
+"POT-Creation-Date: 2026-12-31 17:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,20 +18,20 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: front/accountingexport.php:34
+#: front/accountingexport.php:35
 msgid "Choose the month to export."
 msgstr ""
 
-#: front/accountingexport.php:50
+#: front/accountingexport.php:51
 msgid "Choose the month to reopen."
 msgstr ""
 
-#: front/accountingexport.php:55
+#: front/accountingexport.php:56
 #, php-format
 msgid "Month %s reopened: its costs can be imported or deleted again."
 msgstr ""
 
-#: front/accountingexport.php:56
+#: front/accountingexport.php:57
 #, php-format
 msgid "Month %s is not closed in your entities."
 msgstr ""
@@ -49,8 +49,8 @@ msgstr ""
 msgid "AI provider read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/allocation.php:48 front/budget.php:44 front/carbonimport.php:57
-#: front/import.php:57 front/unitcost.php:59 src/CostView.php:190
+#: front/allocation.php:48 front/budget.php:45 front/carbonimport.php:57
+#: front/import.php:57 front/unitcost.php:60 src/CostView.php:190
 #: src/VirtualTag.php:225
 msgid "Choose an entity you have access to."
 msgstr ""
@@ -183,19 +183,19 @@ msgstr ""
 msgid "Azure read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/budget.php:51 front/budget.php:63
+#: front/budget.php:52 front/budget.php:64
 msgid "Budget saved."
 msgstr ""
 
-#: front/budget.php:70
+#: front/budget.php:71
 msgid "Budget deleted with its alert history."
 msgstr ""
 
-#: front/budget.php:81
+#: front/budget.php:82
 msgid "An open ticket already exists for this budget and this period."
 msgstr ""
 
-#: front/budget.php:96 src/CostBudget.php:455
+#: front/budget.php:97 src/CostBudget.php:455
 #, php-format
 msgid "%1$d budgets checked, %2$d new alerts"
 msgstr ""
@@ -331,7 +331,7 @@ msgstr ""
 msgid "Budget of the estimate saved. The budget itself is not changed."
 msgstr ""
 
-#: front/estimate.form.php:61 front/exchangerate.php:85 front/unitcost.php:97
+#: front/estimate.form.php:61 front/exchangerate.php:86 front/unitcost.php:98
 msgid "The file could not be read, or it is too large."
 msgstr ""
 
@@ -360,59 +360,59 @@ msgstr[1] ""
 msgid "Azure publishes no price for this size in this region."
 msgstr ""
 
-#: front/exchangerate.php:34
+#: front/exchangerate.php:35
 #, php-format
 msgid ""
 "Nothing saved: the rates of a closed month cannot change (%s). Reopen the "
 "month first."
 msgstr ""
 
-#: front/exchangerate.php:41
+#: front/exchangerate.php:42
 msgid ""
 "You need the rights of the plugin on the root entity: the rates apply to "
 "every entity."
 msgstr ""
 
-#: front/exchangerate.php:47
+#: front/exchangerate.php:48
 msgid "Choose a reference currency in the plugin configuration first."
 msgstr ""
 
-#: front/exchangerate.php:52
+#: front/exchangerate.php:53
 msgid "Exchange rate deleted."
 msgstr ""
 
-#: front/exchangerate.php:54
+#: front/exchangerate.php:55
 msgid "The rate of a closed month cannot be deleted. Reopen the month first."
 msgstr ""
 
-#: front/exchangerate.php:57
+#: front/exchangerate.php:58
 msgid "This rate no longer exists."
 msgstr ""
 
-#: front/exchangerate.php:66
+#: front/exchangerate.php:67
 #, php-format
 msgid "Rate saved for %1$s: 1 %2$s = %3$s %4$s."
 msgstr ""
 
-#: front/exchangerate.php:74
+#: front/exchangerate.php:75
 #, php-format
 msgid ""
 "Give a month (YYYY-MM), a three-letter currency other than %s and a rate "
 "above zero."
 msgstr ""
 
-#: front/exchangerate.php:89
+#: front/exchangerate.php:90
 msgid ""
 "Nothing imported: the first line must name the columns month, currency and "
 "rate."
 msgstr ""
 
-#: front/exchangerate.php:93 front/unitcost.php:102
+#: front/exchangerate.php:94 front/unitcost.php:103
 #, php-format
 msgid "Nothing imported. Wrong lines: %s"
 msgstr ""
 
-#: front/exchangerate.php:102
+#: front/exchangerate.php:103
 #, php-format
 msgid "%d rate imported."
 msgid_plural "%d rates imported."
@@ -456,7 +456,7 @@ msgstr ""
 msgid "No valid cost line in the file."
 msgstr ""
 
-#: front/import.php:69 src/Import/CostImporter.php:412
+#: front/import.php:69 src/Import/CostImporter.php:420
 msgid "The file cannot be read."
 msgstr ""
 
@@ -855,49 +855,49 @@ msgid ""
 "Writing the ticket costs is turned off in the configuration of the plugin."
 msgstr ""
 
-#: front/unitcost.php:69 front/unitcost.php:76
+#: front/unitcost.php:70 front/unitcost.php:77
 msgid "Metric saved."
 msgstr ""
 
-#: front/unitcost.php:85
+#: front/unitcost.php:86
 msgid "Metric deleted with its values and alert history."
 msgstr ""
 
-#: front/unitcost.php:89
+#: front/unitcost.php:90
 msgid "The values of this metric are counted in GLPI."
 msgstr ""
 
-#: front/unitcost.php:109
+#: front/unitcost.php:110
 #, php-format
 msgid "%d monthly values imported."
 msgstr ""
 
-#: front/unitcost.php:113
+#: front/unitcost.php:114
 msgid "Give the month as YYYY-MM."
 msgstr ""
 
-#: front/unitcost.php:117
+#: front/unitcost.php:118
 msgid "Value deleted."
 msgstr ""
 
-#: front/unitcost.php:121
+#: front/unitcost.php:122
 msgid "Give a value of zero or more."
 msgstr ""
 
-#: front/unitcost.php:124
+#: front/unitcost.php:125
 msgid "Value saved."
 msgstr ""
 
-#: front/unitcost.php:129
+#: front/unitcost.php:130
 #, php-format
 msgid "%d monthly values counted in GLPI."
 msgstr ""
 
-#: front/unitcost.php:130
+#: front/unitcost.php:131
 msgid "Nothing could be counted: check the saved search and your rights."
 msgstr ""
 
-#: front/unitcost.php:142 src/BusinessMetric.php:341
+#: front/unitcost.php:143 src/BusinessMetric.php:341
 #, php-format
 msgid "%1$d metrics checked, %2$d new alerts"
 msgstr ""
@@ -2946,35 +2946,42 @@ msgid ""
 "page, under \"Expected columns\"."
 msgstr ""
 
-#: src/Import/CostImporter.php:401
-msgid "The file has too many columns."
-msgstr ""
-
-#: src/Import/CostImporter.php:402
-msgid "The file has too many lines."
-msgstr ""
-
 #: src/Import/CostImporter.php:403
-msgid "Invalid date (expected YYYY-MM-DD or DD/MM/YYYY)."
-msgstr ""
-
-#: src/Import/CostImporter.php:404
-msgid "Missing or invalid provider."
-msgstr ""
-
-#: src/Import/CostImporter.php:405
-msgid "Invalid cost (expected a number)."
-msgstr ""
-
-#: src/Import/CostImporter.php:406
-msgid "Invalid currency (expected a three-letter code)."
-msgstr ""
-
-#: src/Import/CostImporter.php:407
-msgid "Too many cells on the line."
+#, php-format
+msgid ""
+"Several columns of the file have the same meaning: %s. Keep only one of "
+"them, or rename the others, then import the file again."
 msgstr ""
 
 #: src/Import/CostImporter.php:409
+msgid "The file has too many columns."
+msgstr ""
+
+#: src/Import/CostImporter.php:410
+msgid "The file has too many lines."
+msgstr ""
+
+#: src/Import/CostImporter.php:411
+msgid "Invalid date (expected YYYY-MM-DD or DD/MM/YYYY)."
+msgstr ""
+
+#: src/Import/CostImporter.php:412
+msgid "Missing or invalid provider."
+msgstr ""
+
+#: src/Import/CostImporter.php:413
+msgid "Invalid cost (expected a number)."
+msgstr ""
+
+#: src/Import/CostImporter.php:414
+msgid "Invalid currency (expected a three-letter code)."
+msgstr ""
+
+#: src/Import/CostImporter.php:415
+msgid "Too many cells on the line."
+msgstr ""
+
+#: src/Import/CostImporter.php:417
 msgid ""
 "Ambiguous date: the file does not show whether the day or the month comes "
 "first."
@@ -8093,6 +8100,10 @@ msgid ""
 "nothing."
 msgstr ""
 
+#: templates/_scope_fields.html.twig
+msgid "Scope value"
+msgstr ""
+
 #: templates/_service_rules.html.twig
 msgid ""
 "A license assigned to no equipment follows its software. A person who uses a "
@@ -9461,6 +9472,16 @@ msgid "Last cost day"
 msgstr ""
 
 #: templates/budgets.html.twig
+msgid ""
+"Look at the exceeded or at-risk budgets first, then ask their owner what "
+"explains them."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "More settings: entity, alerts, owner, GLPI budget"
+msgstr ""
+
+#: templates/budgets.html.twig
 msgid "New budget"
 msgstr ""
 
@@ -9504,17 +9525,16 @@ msgstr ""
 msgid "Ordered, not invoiced yet"
 msgstr ""
 
-#: templates/budgets.html.twig
+#: templates/budgets.html.twig templates/unitcosts.html.twig
 msgid ""
-"Proposed ticket: it is created only when you click, prefilled with the "
-"figures of the period, then opened so that you can complete it."
+"Pick a value found in the imported costs, or type another one exactly as the "
+"provider writes it. For a tag: key=value (env=prod)."
 msgstr ""
 
 #: templates/budgets.html.twig
 msgid ""
-"Provider, account or cost center exactly as written in the cost lines (for "
-"example ovhcloud, 123456789012, CC-MKT), or key=value for a tag (env=prod). "
-"Leave empty for the whole entity."
+"Proposed ticket: it is created only when you click, prefilled with the "
+"figures of the period, then opened so that you can complete it."
 msgstr ""
 
 #: templates/budgets.html.twig
@@ -9523,10 +9543,6 @@ msgstr ""
 
 #: templates/budgets.html.twig
 msgid "Receives the alerts (target \"Budget owner\" of the GLPI notification)."
-msgstr ""
-
-#: templates/budgets.html.twig templates/unitcosts.html.twig
-msgid "Scope value"
 msgstr ""
 
 #: templates/budgets.html.twig
@@ -11379,6 +11395,12 @@ msgstr ""
 
 #: templates/import.html.twig
 msgid ""
+"Capitals and accents do not matter. Two columns with the same meaning are "
+"refused."
+msgstr ""
+
+#: templates/import.html.twig
+msgid ""
 "Carbon figures of AWS, Azure and Google Cloud: they are imported on their "
 "own page."
 msgstr ""
@@ -12268,9 +12290,17 @@ msgid "Costs by provider and by month"
 msgstr ""
 
 #: templates/overview.html.twig
+msgid "Costs by use"
+msgstr ""
+
+#: templates/overview.html.twig
 msgid ""
 "FinOps follows what your IT costs: cloud, virtual machines, contracts and "
 "support. This page shows these costs by provider and by month."
+msgstr ""
+
+#: templates/overview.html.twig
+msgid "Follow the costs"
 msgstr ""
 
 #: templates/overview.html.twig
@@ -12281,6 +12311,16 @@ msgstr ""
 
 #: templates/overview.html.twig
 msgid "Last import"
+msgstr ""
+
+#: templates/overview.html.twig
+msgid ""
+"Look at the months and providers that cost the most. The costs are kept up "
+"to date by the people in charge of FinOps."
+msgstr ""
+
+#: templates/overview.html.twig
+msgid "Providers and environment"
 msgstr ""
 
 #: templates/overview.html.twig templates/resources.html.twig
@@ -12744,6 +12784,13 @@ msgstr ""
 msgid ""
 "Supplier, price, order number and dates are copied to their Management tab. "
 "Nothing is created without your confirmation."
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid ""
+"The quantities offered are what is left to receive: lower them if only a "
+"part was delivered, 0 for a line that did not arrive. Nothing is recorded "
+"until you click."
 msgstr ""
 
 #: templates/purchase_receipts.html.twig
@@ -13826,10 +13873,6 @@ msgid ""
 msgstr ""
 
 #: templates/unitcosts.html.twig
-msgid "Exactly as written in the cost lines. Leave empty for the whole entity."
-msgstr ""
-
-#: templates/unitcosts.html.twig
 msgid "For example \"Cloud cost per user\" or \"Cost per customer order\"."
 msgstr ""
 
@@ -13842,7 +13885,17 @@ msgid "Increase from one month to the next. 0: no alert."
 msgstr ""
 
 #: templates/unitcosts.html.twig
+msgid ""
+"Look at how the unit cost changes from month to month. A month without a "
+"value or without costs is shown as not computable, never as zero."
+msgstr ""
+
+#: templates/unitcosts.html.twig
 msgid "Monthly values"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "More settings: currency, entity, alerts"
 msgstr ""
 
 #: templates/unitcosts.html.twig
