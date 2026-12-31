@@ -576,9 +576,9 @@ final class BackupTest extends TestCase
     }
 
     /**
-     * Aller-retour comme après une désinstallation, sur des copies de structure des onze tables
+     * Aller-retour comme après une désinstallation, sur des copies de structure des douze tables
      * de comptes et de sources (fichiers, IA, AWS, Azure, Google Cloud, Microsoft 365, OVHcloud, Sangfor,
-     * Scaleway, OpenCost, virtualisation) avec leurs vrais champs chiffrés : aucune valeur en clair dans le
+     * Scaleway, OUTSCALE, OpenCost, virtualisation) avec leurs vrais champs chiffrés : aucune valeur en clair dans le
      * fichier, toutes relues après suppression puis restauration. Les vraies tables ne sont jamais écrites.
      */
     public function testAccountKeysStayEncryptedThroughARoundTrip(): void
@@ -597,7 +597,7 @@ final class BackupTest extends TestCase
             $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['finops'][] = $copy . '.' . $column;
             $clear[$copy][$column] = 'cle-fictive-' . $column . '-' . bin2hex(random_bytes(6));
         }
-        $this->assertCount(11, $copies);
+        $this->assertCount(12, $copies);
 
         try {
             foreach ($copies as $copy => $table) {

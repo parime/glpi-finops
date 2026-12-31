@@ -32,6 +32,7 @@ use GlpiPlugin\Finops\ImportSource;
 use GlpiPlugin\Finops\M365Tenant;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
+use GlpiPlugin\Finops\OutscaleAccount;
 use GlpiPlugin\Finops\OvhAccount;
 use GlpiPlugin\Finops\PluginVersion;
 use GlpiPlugin\Finops\SangforAccount;
@@ -175,6 +176,10 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     // Organisations Scaleway (issue #27), sans leur clé.
     'scaleway_accounts' => $tab === ConfigPage::TAB_SOURCES ? ScalewayAccount::listing() : [],
     'scaleway_action'   => Menu::url('scaleway'),
+    // Comptes OUTSCALE (issue #28), sans leurs clés.
+    'outscale_accounts' => $tab === ConfigPage::TAB_SOURCES ? OutscaleAccount::listing() : [],
+    'outscale_action'   => Menu::url('outscale'),
+    'outscale_regions'  => OutscaleAccount::regions(),
     // Comptes OVHcloud (issue #26), sans leurs clés.
     'ovh_accounts' => $tab === ConfigPage::TAB_SOURCES ? OvhAccount::listing() : [],
     'ovh_action'   => Menu::url('ovh'),

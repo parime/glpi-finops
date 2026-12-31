@@ -23,6 +23,7 @@ dans GLPI et les relie aux actifs qu'ils financent.
   rapport par mois terminé, principal de service en lecture seule), Google Cloud
   (export de facturation lu dans BigQuery, volume estimé puis borné), OVHcloud (factures et consommation Public Cloud),
   Scaleway (consommation mensuelle par projet et catégorie de produit),
+  OUTSCALE (consommation mensuelle par ressource),
   IA générative (coûts OpenAI et Anthropic par projet, modèle et clé d'API) et Sangfor SCP
   (machines virtuelles chiffrées selon votre grille de prix).
 - **Virtualisation sur site** : coût par machine et par jour sous Proxmox VE et VMware vSphere (API en lecture

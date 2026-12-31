@@ -15,74 +15,18 @@
  * -------------------------------------------------------------------------
  */
 
-use GlpiPlugin\Finops\ConfigPage;
-use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\ApiAccountForm;
 use GlpiPlugin\Finops\ScalewayAccount;
 
-// Organisations Scaleway (issue #27), formulaires seulement : ajout, modification, suppression et test de
-// connexion depuis l'onglet « Sources de coûts » de la configuration (droit de configuration de GLPI et
-// entité du compte) ; lecture de la consommation depuis la page d'import (droit d'import du plugin et
-// entité du compte). CSRF contrôlé par GLPI sur chaque POST.
+// Organisations Scaleway (issue #27), formulaires seulement, sans écran propre : gestion et test de
+// connexion depuis la configuration, lecture depuis la page d'import. Droit et entité du compte
+// contrôlés pour chaque action par ApiAccountForm.
 Session::checkLoginUser();
 
-$account = new ScalewayAccount();
-$id = (int) ($_POST['id'] ?? 0);
-// Saisie sans les clés « add » et « update » : GLPI garderait sinon le formulaire, clé en clair
-// comprise, dans la session (saveInput).
-$input = array_diff_key($_POST, ['add' => true, 'update' => true]);
-$configUrl = ConfigPage::url(ConfigPage::TAB_SOURCES);
-
-if (isset($_POST['add'])) {
-    Session::checkRight('config', UPDATE);
-    $account->check(-1, CREATE, $input);
-    if ($account->add($input) !== false) {
-        Session::addMessageAfterRedirect(htmlescape(__('Scaleway account saved.', 'finops')), false, INFO);
-    }
-    Html::redirect($configUrl);
-} elseif (isset($_POST['update'])) {
-    Session::checkRight('config', UPDATE);
-    $account->check($id, UPDATE);
-    $input = ['id' => $id] + $input;
-    if (isset($input['entities_id']) && !Session::haveAccessToEntity((int) $input['entities_id'])) {
-        unset($input['entities_id']);
-    }
-    if ($account->update($input)) {
-        Session::addMessageAfterRedirect(htmlescape(__('Scaleway account saved.', 'finops')), false, INFO);
-    }
-    Html::redirect($configUrl);
-} elseif (isset($_POST['purge'])) {
-    Session::checkRight('config', UPDATE);
-    $account->check($id, PURGE);
-    $account->delete(['id' => $id], true);
-    $message = __('Scaleway account deleted; the costs already read are kept.', 'finops');
-    Session::addMessageAfterRedirect(htmlescape($message), false, INFO);
-    Html::redirect($configUrl);
-} elseif (isset($_POST['test'])) {
-    Session::checkRight('config', UPDATE);
-    $account->check($id, UPDATE);
-    $result = $account->testConnection();
-    if ($result['ok']) {
-        $message = __('Connection to Scaleway works: the key may read the billing.', 'finops');
-        Session::addMessageAfterRedirect(htmlescape($message), false, INFO);
-    } else {
-        $message = sprintf(__('Connection to Scaleway failed: %s', 'finops'), $result['message']);
-        Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
-    }
-    Html::redirect($configUrl);
-} elseif (isset($_POST['read'])) {
-    Session::checkRight(Menu::RIGHTNAME, CREATE);
-    $account->check($id, READ);
-    $result = $account->readCosts();
-    if ($result['ok']) {
-        $message = ScalewayAccount::readSummary($result);
-        Session::addMessageAfterRedirect(htmlescape($message), false, INFO);
-        Html::redirect(Menu::url(Menu::TAB_OVERVIEW));
-    }
-    $message = sprintf(
-        __('Scaleway read failed, the costs already read are kept: %s', 'finops'),
-        $result['message']
-    );
-    Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
-}
-
-Html::redirect(Menu::url(Menu::TAB_IMPORT));
+ApiAccountForm::handle(new ScalewayAccount(), $_POST, [
+    'saved'       => __('Scaleway account saved.', 'finops'),
+    'deleted'     => __('Scaleway account deleted; the costs already read are kept.', 'finops'),
+    'works'       => __('Connection to Scaleway works: the key may read the billing.', 'finops'),
+    'test_failed' => __('Connection to Scaleway failed: %s', 'finops'),
+    'read_failed' => __('Scaleway read failed, the costs already read are kept: %s', 'finops'),
+]);

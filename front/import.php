@@ -33,6 +33,7 @@ use GlpiPlugin\Finops\Import\UploadedCsv;
 use GlpiPlugin\Finops\ImportSource;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
+use GlpiPlugin\Finops\OutscaleAccount;
 use GlpiPlugin\Finops\OvhAccount;
 use GlpiPlugin\Finops\SangforAccount;
 use GlpiPlugin\Finops\ScalewayAccount;
@@ -232,6 +233,10 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'scaleway_accounts' => ScalewayAccount::listing(),
     'scaleway_url'      => Menu::url('scaleway'),
     'scaleway_config'   => ScalewayAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    // Lecture des comptes OUTSCALE (issue #28).
+    'outscale_accounts' => OutscaleAccount::listing(),
+    'outscale_url'      => Menu::url('outscale'),
+    'outscale_config'   => OutscaleAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
     // Lecture des clusters Kubernetes par OpenCost (issue #131).
     'opencost_clusters' => OpenCostCluster::listing(),
     'opencost_url'      => Menu::url('opencost'),
