@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [0.26.0] - 2026-12-31
 
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
+
 ### Added
 
 - **Coût des services conteneurisés** (issue #13), avec le plugin Inventaire Docker 0.33.0 ou plus : **Gestion >
