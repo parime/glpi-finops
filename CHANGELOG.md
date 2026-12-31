@@ -8,6 +8,42 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-30
+
+### Added
+
+- **Réservations et plans d'économies** (issue #20) : **Gestion > FinOps > Optimisation > Engagements** montre,
+  mois par mois, l'utilisation de chaque engagement, la couverture de l'usage par service et les échéances, à
+  partir des exports AWS (Cost and Usage Report), Azure et FOCUS importés.
+  - Une donnée absente de l'export est annoncée comme telle, jamais affichée à 0 %. Seul l'export AWS donne
+    la date de fin.
+  - Un bouton crée le contrat GLPI qui porte l'échéance ; rien n'est créé sans ce clic.
+  - Les fichiers importés avant cette version sont à supprimer du journal des imports, puis à réimporter.
+
+- **Total converti dans une devise de référence** (issue #25) : avec une devise choisie dans la configuration
+  du plugin et des taux mensuels saisis ou importés en CSV (**Gestion > FinOps > Import**), les pages **Coûts**,
+  **Contrats et licences** et **Coût des applications** affichent un total converti à côté des montants
+  d'origine, avec les taux utilisés et leur mois.
+  - Sans devise de référence, rien ne change : deux devises ne s'additionnent jamais.
+  - Un taux manquant n'est jamais remplacé par celui d'un autre mois : le montant n'est pas converti et le
+    total est marqué partiel.
+  - Les taux d'un mois clos ne changent plus tant que le mois n'est pas rouvert.
+  - Rien n'est cherché sur Internet.
+
+- **Coûts Google Cloud** (issue #5), désactivés tant qu'aucune connexion n'est réglée. L'export de facturation
+  standard ou détaillé est lu dans BigQuery avec un compte de service en lecture seule (**Configuration >
+  Plugins > FinOps**, onglet **Sources de coûts**), ou déposé en CSV à partir de la requête donnée sur la page
+  d'import. Crédits, remises, taxes et ajustements compris, dans le mois de leur facture.
+- **Volume lu dans BigQuery maîtrisé** (issue #5) : il est estimé gratuitement avant toute lecture, et une
+  requête qui dépasserait le plafond réglé (10 Gio au départ) est refusée avant d'être facturée.
+- Les **lignes tardives** de Google corrigent les montants déjà importés, sans doublon ni changement d'un mois
+  clos (issue #5) ; l'aperçu d'un fichier annonce ces corrections et leur montant.
+
+### Fixed
+
+- Sur GLPI 12, les encadrés d'aide des sources de coûts (AWS, Azure, OVHcloud, Scaleway, Sangfor SCP et IA)
+  ne s'affichent plus en colonnes étroites.
+
 ## [0.23.0] - 2026-12-30
 
 - Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
