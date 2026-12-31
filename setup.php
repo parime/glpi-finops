@@ -26,6 +26,8 @@ use GlpiPlugin\Finops\CostLine;
 use GlpiPlugin\Finops\CostView;
 use GlpiPlugin\Finops\CustomerCredits;
 use GlpiPlugin\Finops\DashboardCards;
+use GlpiPlugin\Finops\Estimate;
+use GlpiPlugin\Finops\EstimateStore;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\Profile;
 use GlpiPlugin\Finops\ProviderSupplier;
@@ -74,6 +76,8 @@ function plugin_init_finops(): void
     Plugin::registerClass(CostView::class, ['notificationtemplates_types' => true]);
     // Commandes imputées aux budgets (issue #140) : documents joints de GLPI, onglet des fournisseurs.
     Plugin::registerClass(PurchaseOrder::class, ['document_types' => true, 'addtabon' => ['Supplier']]);
+    // Estimation avant déploiement (issue #170), si elle est activée : onglet des tickets, changements et projets.
+    Plugin::registerClass(Estimate::class, ['addtabon' => Estimate::ITEMTYPES]);
     // Forfaits de temps (issue #138) : onglet des contrats (périodes de crédit) et des tickets liés
     // à un contrat qui a un forfait (solde, tâches décomptées), modèle de notification réglable.
     Plugin::registerClass(TimeCredit::class, [
@@ -86,6 +90,12 @@ function plugin_init_finops(): void
     $PLUGIN_HOOKS[Hooks::MENU_TOADD]['finops'] = ['management' => [Menu::class]];
     $PLUGIN_HOOKS[Hooks::CONFIG_PAGE]['finops'] = 'front/config.php';
 
+    // Contraste des textes (palettes sombres comprises) : écrans et onglets du plugin seulement.
+    $PLUGIN_HOOKS[Hooks::ADD_CSS]['finops'][] = 'css/finops-screens.css';
+    if (str_contains((string) ($_SERVER['REQUEST_URI'] ?? ''), '/finops/front/')) {
+        $PLUGIN_HOOKS[Hooks::ADD_CSS]['finops'][] = 'css/finops-page.css';
+    }
+
     // Vue client des forfaits de temps (issue #156), interface simplifiée : le cœur ne garde sur un
     // profil simplifié que les droits de cette liste. Entrée de menu seulement avec ce droit.
     if (!in_array(CustomerCredits::RIGHTNAME, \Profile::$helpdesk_rights, true)) {
@@ -96,7 +106,7 @@ function plugin_init_finops(): void
         $PLUGIN_HOOKS[Hooks::HELPDESK_MENU_ENTRY_ICON]['finops'] = TimeCredit::getIcon();
     }
 
-    // Clés AWS, secret Azure, clé de compte de service Google, clés OVHcloud, identifiants Sangfor et
+    // Clés AWS, secret Azure, clé de compte de service Google, clés OVHcloud et OUTSCALE, identifiants Sangfor et
     // des plateformes de virtualisation, jeton OpenCost, chiffrés par GLPIKey : déclarés pour que la
     // commande de changement de clé de GLPI (security:change_key) les rechiffre.
     $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['finops'] = array_merge(
@@ -107,6 +117,7 @@ function plugin_init_finops(): void
         \GlpiPlugin\Finops\ImportSource::SECURED_FIELDS,
         \GlpiPlugin\Finops\OpenCostCluster::SECURED_FIELDS,
         \GlpiPlugin\Finops\M365Tenant::SECURED_FIELDS,
+        \GlpiPlugin\Finops\OutscaleAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\OvhAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\SangforAccount::SECURED_FIELDS,
         \GlpiPlugin\Finops\ScalewayAccount::SECURED_FIELDS,
@@ -114,10 +125,14 @@ function plugin_init_finops(): void
     );
 
     // Fournisseur de GLPI supprimé : ses liens avec les fournisseurs de coûts aussi (issue #14).
-    // Budget de GLPI supprimé : ses commandes restent, sans budget (issue #140).
+    // Budget de GLPI supprimé : ses commandes et ses estimations restent, sans budget (issues #140 et #170).
+    // Ticket, changement ou projet supprimé : son estimation aussi (issue #170).
     $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['finops'] = [
         Supplier::class => [ProviderSupplier::class, 'forget'],
         Budget::class   => [PurchaseOrder::class, 'forgetBudget'],
+        Ticket::class   => [EstimateStore::class, 'forget'],
+        Change::class   => [EstimateStore::class, 'forget'],
+        Project::class  => [EstimateStore::class, 'forget'],
     ];
 
     // Cartes du tableau de bord natif de GLPI (issue #23), proposées avec le droit de lecture du plugin.

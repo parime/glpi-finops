@@ -21,6 +21,8 @@ use GlpiPlugin\Finops\AiAccount;
 use GlpiPlugin\Finops\AssetMatcher;
 use GlpiPlugin\Finops\AwsAccount;
 use GlpiPlugin\Finops\AzureSubscription;
+use GlpiPlugin\Finops\Carbon\FactorCsv;
+use GlpiPlugin\Finops\Carbon\FactorSets;
 use GlpiPlugin\Finops\ChargebackRule;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
@@ -30,6 +32,7 @@ use GlpiPlugin\Finops\ImportSource;
 use GlpiPlugin\Finops\M365Tenant;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
+use GlpiPlugin\Finops\OutscaleAccount;
 use GlpiPlugin\Finops\OvhAccount;
 use GlpiPlugin\Finops\PluginVersion;
 use GlpiPlugin\Finops\SangforAccount;
@@ -85,6 +88,13 @@ if (isset($_POST['update_native'])) {
 // Commandes imputées aux budgets (issue #140), onglet Commandes.
 if (isset($_POST['update_purchases'])) {
     Config::savePurchases($_POST);
+    Session::addMessageAfterRedirect(htmlescape(__('Settings saved.', 'finops')), false, INFO);
+    Html::redirect(ConfigPage::url(ConfigPage::TAB_PURCHASES));
+}
+
+// Estimations avant déploiement (issue #170), même onglet.
+if (isset($_POST['update_estimates'])) {
+    Config::saveEstimates($_POST);
     Session::addMessageAfterRedirect(htmlescape(__('Settings saved.', 'finops')), false, INFO);
     Html::redirect(ConfigPage::url(ConfigPage::TAB_PURCHASES));
 }
@@ -166,6 +176,10 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     // Organisations Scaleway (issue #27), sans leur clé.
     'scaleway_accounts' => $tab === ConfigPage::TAB_SOURCES ? ScalewayAccount::listing() : [],
     'scaleway_action'   => Menu::url('scaleway'),
+    // Comptes OUTSCALE (issue #28), sans leurs clés.
+    'outscale_accounts' => $tab === ConfigPage::TAB_SOURCES ? OutscaleAccount::listing() : [],
+    'outscale_action'   => Menu::url('outscale'),
+    'outscale_regions'  => OutscaleAccount::regions(),
     // Comptes OVHcloud (issue #26), sans leurs clés.
     'ovh_accounts' => $tab === ConfigPage::TAB_SOURCES ? OvhAccount::listing() : [],
     'ovh_action'   => Menu::url('ovh'),
@@ -187,6 +201,10 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     // Coûts des contrats et des licences de GLPI (issue #15).
     'native_currency' => Config::nativeCurrency(),
     'native_url'      => Menu::url(Menu::TAB_NATIVE),
+    // Empreinte carbone (issue #21), onglet Général : jeux de facteurs disponibles.
+    'carbon_sets'    => $tab === ConfigPage::TAB_GENERAL ? FactorSets::all() : [],
+    'carbon_action'  => Menu::url('carbonfactor'),
+    'carbon_columns' => FactorCsv::COLUMNS,
     // Commandes imputées aux budgets (issue #140).
     'purchases_url'   => Menu::url(Menu::TAB_PURCHASES),
     // Relevé du temps passé (issue #166).

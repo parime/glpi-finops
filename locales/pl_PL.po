@@ -531,8 +531,8 @@ msgid ""
 "Region where the OVHcloud account was created: Europe (ovh.com) or Canada "
 "(ovh.ca)."
 msgstr ""
-"Region, w którym utworzono konto OVHcloud: Europa (ovh.com) lub Kanada (ovh."
-"ca)."
+"Region, w którym utworzono konto OVHcloud: Europa (ovh.com) lub Kanada "
+"(ovh.ca)."
 
 msgid "Application key"
 msgstr "Application key"
@@ -3581,11 +3581,11 @@ msgid "Give the subscription a name."
 msgstr "Nadaj subskrypcji nazwę."
 
 msgid ""
-"The tenant ID is a GUID or a domain name, for example contoso.onmicrosoft."
-"com."
+"The tenant ID is a GUID or a domain name, for example "
+"contoso.onmicrosoft.com."
 msgstr ""
-"Identyfikator dzierżawy to GUID lub nazwa domeny, na przykład contoso."
-"onmicrosoft.com."
+"Identyfikator dzierżawy to GUID lub nazwa domeny, na przykład "
+"contoso.onmicrosoft.com."
 
 msgid ""
 "The application (client) ID is a GUID, for example "
@@ -4299,15 +4299,15 @@ msgstr "Odczytuj też rekomendacje oszczędności"
 msgid ""
 "Read only, from AWS Cost Optimization Hub (no extra charge), shown in FinOps "
 "> Optimization > Provider recommendations. Cost Optimization Hub must be "
-"enabled in the AWS console, and the key needs the cost-optimization-hub:"
-"ListRecommendations action (see the policy below). Daily scheduled task: "
+"enabled in the AWS console, and the key needs the cost-optimization-"
+"hub:ListRecommendations action (see the policy below). Daily scheduled task: "
 "\"%s\"."
 msgstr ""
 "Tylko odczyt, z AWS Cost Optimization Hub (bez dodatkowych opłat), widoczne "
 "w FinOps > Optymalizacja > Rekomendacje dostawców. Cost Optimization Hub "
-"musi być włączony w konsoli AWS, a klucz wymaga akcji cost-optimization-hub:"
-"ListRecommendations (patrz zasada poniżej). Codzienne zadanie zaplanowane: "
-"\"%s\"."
+"musi być włączony w konsoli AWS, a klucz wymaga akcji cost-optimization-"
+"hub:ListRecommendations (patrz zasada poniżej). Codzienne zadanie "
+"zaplanowane: \"%s\"."
 
 msgid "Region"
 msgstr "Region"
@@ -6651,8 +6651,8 @@ msgid ""
 "you want to count the licenses of disabled accounts."
 msgstr ""
 "Uprawnienia interfejsu API > Dodaj uprawnienie > Microsoft Graph > "
-"Uprawnienia aplikacji: wybierz LicenseAssignment.Read.All. Dodaj User.Read."
-"All tylko wtedy, gdy chcesz liczyć licencje wyłączonych kont."
+"Uprawnienia aplikacji: wybierz LicenseAssignment.Read.All. Dodaj "
+"User.Read.All tylko wtedy, gdy chcesz liczyć licencje wyłączonych kont."
 
 msgid "Add a Microsoft 365 tenant"
 msgstr "Dodaj dzierżawę Microsoft 365"
@@ -8331,13 +8331,13 @@ msgid "Give the connection a name."
 msgstr "Nadaj połączeniu nazwę."
 
 msgid ""
-"Enter the full name of the table that Cloud Billing exports: project.dataset."
-"gcp_billing_export_v1_... (standard) or project.dataset."
-"gcp_billing_export_resource_v1_... (detailed)."
+"Enter the full name of the table that Cloud Billing exports: "
+"project.dataset.gcp_billing_export_v1_... (standard) or "
+"project.dataset.gcp_billing_export_resource_v1_... (detailed)."
 msgstr ""
-"Podaj pełną nazwę tabeli eksportowanej przez Cloud Billing: projekt.zbior."
-"gcp_billing_export_v1_... (standardowy) lub projekt.zbior."
-"gcp_billing_export_resource_v1_... (szczegółowy)."
+"Podaj pełną nazwę tabeli eksportowanej przez Cloud Billing: "
+"projekt.zbior.gcp_billing_export_v1_... (standardowy) lub "
+"projekt.zbior.gcp_billing_export_resource_v1_... (szczegółowy)."
 
 msgid ""
 "A project ID has 6 to 30 characters: lowercase letters, digits and hyphens."
@@ -10087,32 +10087,69 @@ msgstr "Nieznany rozmiar hosta"
 msgid "Host already divided from another connection"
 msgstr "Host już podzielony według innego połączenia"
 
-msgid "A Proxmox VE LXC container is a machine with its own cost: it is not listed here."
-msgstr "Kontener LXC w Proxmox VE to maszyna z własnym kosztem: nie ma go na tej liście."
+msgid ""
+"A Proxmox VE LXC container is a machine with its own cost: it is not listed "
+"here."
+msgstr ""
+"Kontener LXC w Proxmox VE to maszyna z własnym kosztem: nie ma go na tej "
+"liście."
 
-msgid "A service pays the part of the host that it reserves. This cost is already in the imported costs: it is not added to any total."
-msgstr "Usługa płaci za część hosta, którą rezerwuje. Ten koszt jest już w kosztach zaimportowanych: nie jest dodawany do żadnej sumy."
+msgid ""
+"A service pays the part of the host that it reserves. This cost is already "
+"in the imported costs: it is not added to any total."
+msgstr ""
+"Usługa płaci za część hosta, którą rezerwuje. Ten koszt jest już w kosztach "
+"zaimportowanych: nie jest dodawany do żadnej sumy."
 
 msgid "How the cost is divided"
 msgstr "Jak dzielony jest koszt"
 
-msgid "On-premises machine: processor, memory and disk are separated with your current prices, and the disk is not divided. Other host, or missing price: half for the processor, half for the memory."
-msgstr "Maszyna lokalna: procesor, pamięć i dysk są rozdzielane według bieżących cen, a dysk nie jest dzielony. Inny host lub brak ceny: połowa na procesor, połowa na pamięć."
+msgid ""
+"On-premises machine: processor, memory and disk are separated with your "
+"current prices, and the disk is not divided. Other host, or missing price: "
+"half for the processor, half for the memory."
+msgstr ""
+"Maszyna lokalna: procesor, pamięć i dysk są rozdzielane według bieżących "
+"cen, a dysk nie jest dzielony. Inny host lub brak ceny: połowa na procesor, "
+"połowa na pamięć."
 
-msgid "Oversizing: for the services that the Docker inventory finds oversized, the cost of what they reserve above the highest measured usage. The bill only drops if the host itself is reduced."
-msgstr "Przewymiarowanie: dla usług, które inwentarz Docker uznaje za przewymiarowane, koszt tego, co rezerwują powyżej najwyższego zmierzonego zużycia. Rachunek spadnie tylko po zmniejszeniu samego hosta."
+msgid ""
+"Oversizing: for the services that the Docker inventory finds oversized, the "
+"cost of what they reserve above the highest measured usage. The bill only "
+"drops if the host itself is reduced."
+msgstr ""
+"Przewymiarowanie: dla usług, które inwentarz Docker uznaje za "
+"przewymiarowane, koszt tego, co rezerwują powyżej najwyższego zmierzonego "
+"zużycia. Rachunek spadnie tylko po zmniejszeniu samego hosta."
 
-msgid "Share of a service = its processor and memory reservations x its running instances / size of the host. Without a reservation, its limit is used, as in the Docker inventory."
-msgstr "Udział usługi = jej rezerwacje procesora i pamięci x jej działające instancje / rozmiar hosta. Bez rezerwacji używany jest jej limit, tak jak w inwentarzu Docker."
+msgid ""
+"Share of a service = its processor and memory reservations x its running "
+"instances / size of the host. Without a reservation, its limit is used, as "
+"in the Docker inventory."
+msgstr ""
+"Udział usługi = jej rezerwacje procesora i pamięci x jej działające "
+"instancje / rozmiar hosta. Bez rezerwacji używany jest jej limit, tak jak w "
+"inwentarzu Docker."
 
-msgid "The reservations and hosts of the last inventory are applied to the chosen month. Contracts, licenses and the purchase price of the host are not included."
-msgstr "Rezerwacje i hosty z ostatniej inwentaryzacji są stosowane do wybranego miesiąca. Umowy, licencje i cena zakupu hosta nie są uwzględnione."
+msgid ""
+"The reservations and hosts of the last inventory are applied to the chosen "
+"month. Contracts, licenses and the purchase price of the host are not "
+"included."
+msgstr ""
+"Rezerwacje i hosty z ostatniej inwentaryzacji są stosowane do wybranego "
+"miesiąca. Umowy, licencje i cena zakupu hosta nie są uwzględnione."
 
-msgid "What no service reserves stays apart. If the reservations exceed the size of the host, its cost is divided in proportion to them."
-msgstr "To, czego nie rezerwuje żadna usługa, pozostaje osobno. Jeśli rezerwacje przekraczają rozmiar hosta, jego koszt jest dzielony proporcjonalnie."
+msgid ""
+"What no service reserves stays apart. If the reservations exceed the size of "
+"the host, its cost is divided in proportion to them."
+msgstr ""
+"To, czego nie rezerwuje żadna usługa, pozostaje osobno. Jeśli rezerwacje "
+"przekraczają rozmiar hosta, jego koszt jest dzielony proporcjonalnie."
 
-msgid "See how the cost of this host is divided between its containerized services"
-msgstr "Zobacz, jak koszt tego hosta jest dzielony między jego usługi kontenerowe"
+msgid ""
+"See how the cost of this host is divided between its containerized services"
+msgstr ""
+"Zobacz, jak koszt tego hosta jest dzielony między jego usługi kontenerowe"
 
 #, php-format
 msgid "%d day without a cost"
@@ -10122,11 +10159,21 @@ msgstr[1] "%d dni bez kosztu"
 msgstr[2] "%d dni bez kosztu"
 
 #, php-format
-msgid "%d service cannot be read with your rights and active entities: its share is left in what is not divided."
-msgid_plural "%d services cannot be read with your rights and active entities: their share is left in what is not divided."
-msgstr[0] "%d usługi nie można odczytać przy Twoich uprawnieniach i aktywnych jednostkach: jej udział pozostaje w części niepodzielonej."
-msgstr[1] "%d usług nie można odczytać przy Twoich uprawnieniach i aktywnych jednostkach: ich udział pozostaje w części niepodzielonej."
-msgstr[2] "%d usług nie można odczytać przy Twoich uprawnieniach i aktywnych jednostkach: ich udział pozostaje w części niepodzielonej."
+msgid ""
+"%d service cannot be read with your rights and active entities: its share is "
+"left in what is not divided."
+msgid_plural ""
+"%d services cannot be read with your rights and active entities: their share "
+"is left in what is not divided."
+msgstr[0] ""
+"%d usługi nie można odczytać przy Twoich uprawnieniach i aktywnych "
+"jednostkach: jej udział pozostaje w części niepodzielonej."
+msgstr[1] ""
+"%d usług nie można odczytać przy Twoich uprawnieniach i aktywnych "
+"jednostkach: ich udział pozostaje w części niepodzielonej."
+msgstr[2] ""
+"%d usług nie można odczytać przy Twoich uprawnieniach i aktywnych "
+"jednostkach: ich udział pozostaje w części niepodzielonej."
 
 #, php-format
 msgid "%d service you cannot see"
@@ -10143,8 +10190,14 @@ msgstr "%s GiB"
 msgid "%s core(s)"
 msgstr "%s rdzeni"
 
-msgid "A test environment that reserves more than production is a cost risk. Production is the environment named Production, prod or prd in the Docker inventory."
-msgstr "Środowisko testowe, które rezerwuje więcej niż produkcja, to ryzyko kosztowe. Produkcja to środowisko o nazwie Production, prod lub prd w inwentarzu Docker."
+msgid ""
+"A test environment that reserves more than production is a cost risk. "
+"Production is the environment named Production, prod or prd in the Docker "
+"inventory."
+msgstr ""
+"Środowisko testowe, które rezerwuje więcej niż produkcja, to ryzyko "
+"kosztowe. Produkcja to środowisko o nazwie Production, prod lub prd w "
+"inwentarzu Docker."
 
 msgid "Also divided by OpenCost: same cost, do not add"
 msgstr "Podzielony także przez OpenCost: ten sam koszt, nie sumować"
@@ -10168,14 +10221,22 @@ msgid "Environment"
 msgstr "Środowisko"
 
 #, php-format
-msgid "Hosts that the Docker inventory did not match with a GLPI computer, so without a cost: %s"
-msgstr "Hosty, których inwentarz Docker nie dopasował do komputera GLPI, więc bez kosztu: %s"
+msgid ""
+"Hosts that the Docker inventory did not match with a GLPI computer, so "
+"without a cost: %s"
+msgstr ""
+"Hosty, których inwentarz Docker nie dopasował do komputera GLPI, więc bez "
+"kosztu: %s"
 
 msgid "Instances"
 msgstr "Instancje"
 
-msgid "Look at the most expensive and the oversized services, then link the hosts that have no cost yet."
-msgstr "Sprawdź najdroższe i przewymiarowane usługi, a następnie powiąż hosty, które nie mają jeszcze kosztu."
+msgid ""
+"Look at the most expensive and the oversized services, then link the hosts "
+"that have no cost yet."
+msgstr ""
+"Sprawdź najdroższe i przewymiarowane usługi, a następnie powiąż hosty, które "
+"nie mają jeszcze kosztu."
 
 msgid "No service matches this name."
 msgstr "Żadna usługa nie pasuje do tej nazwy."
@@ -10187,8 +10248,12 @@ msgid "Not reserved"
 msgstr "Niezarezerwowane"
 
 #, php-format
-msgid "Only the first %1$d of %2$d services are listed; the total includes them all. Search by name to find another one."
-msgstr "Wyświetlono tylko pierwsze %1$d z %2$d usług; suma obejmuje wszystkie. Wyszukaj po nazwie, aby znaleźć inną."
+msgid ""
+"Only the first %1$d of %2$d services are listed; the total includes them "
+"all. Search by name to find another one."
+msgstr ""
+"Wyświetlono tylko pierwsze %1$d z %2$d usług; suma obejmuje wszystkie. "
+"Wyszukaj po nazwie, aby znaleźć inną."
 
 msgid "Read by several connections: divided once"
 msgstr "Odczytany przez kilka połączeń: podzielony raz"
@@ -10223,18 +10288,35 @@ msgstr "Rozmiar"
 msgid "The Docker inventory has no active service that you can see."
 msgstr "Inwentarz Docker nie ma żadnej aktywnej usługi widocznej dla Ciebie."
 
-msgid "This page needs the Docker Inventory plugin, installed and active: it lists the services and their hosts."
-msgstr "Ta strona wymaga wtyczki Inwentarz Docker, zainstalowanej i aktywnej: to ona zbiera usługi i ich hosty."
+msgid ""
+"This page needs the Docker Inventory plugin, installed and active: it lists "
+"the services and their hosts."
+msgstr ""
+"Ta strona wymaga wtyczki Inwentarz Docker, zainstalowanej i aktywnej: to ona "
+"zbiera usługi i ich hosty."
 
-msgid "This page shows what each containerized service costs, from the cost of the hosts that run it, and what it reserves without using it."
-msgstr "Ta strona pokazuje, ile kosztuje każda usługa kontenerowa na podstawie kosztu hostów, na których działa, oraz co rezerwuje, nie używając tego."
+msgid ""
+"This page shows what each containerized service costs, from the cost of the "
+"hosts that run it, and what it reserves without using it."
+msgstr ""
+"Ta strona pokazuje, ile kosztuje każda usługa kontenerowa na podstawie "
+"kosztu hostów, na których działa, oraz co rezerwuje, nie używając tego."
 
-msgid "To give a cost to a host, link its billed resource to its computer. Its size is the billed one, or the processors and memory of the computer in GLPI."
-msgstr "Aby nadać hostowi koszt, powiąż jego rozliczany zasób z jego komputerem. Rozmiar hosta to rozmiar rozliczany, a w przeciwnym razie procesory i pamięć komputera w GLPI."
+msgid ""
+"To give a cost to a host, link its billed resource to its computer. Its size "
+"is the billed one, or the processors and memory of the computer in GLPI."
+msgstr ""
+"Aby nadać hostowi koszt, powiąż jego rozliczany zasób z jego komputerem. "
+"Rozmiar hosta to rozmiar rozliczany, a w przeciwnym razie procesory i pamięć "
+"komputera w GLPI."
 
 #, php-format
-msgid "Update the Docker Inventory plugin to version %s or later: the installed one does not record the reservations of the services."
-msgstr "Zaktualizuj wtyczkę Inwentarz Docker do wersji %s lub nowszej: zainstalowana nie zapisuje rezerwacji usług."
+msgid ""
+"Update the Docker Inventory plugin to version %s or later: the installed one "
+"does not record the reservations of the services."
+msgstr ""
+"Zaktualizuj wtyczkę Inwentarz Docker do wersji %s lub nowszej: zainstalowana "
+"nie zapisuje rezerwacji usług."
 
 msgid "Your profile cannot read the services of the Docker Inventory plugin."
 msgstr "Twój profil nie może odczytać usług wtyczki Inwentarz Docker."
@@ -10272,8 +10354,12 @@ msgstr[0] "Utworzono %d element."
 msgstr[1] "Utworzono %d elementy."
 msgstr[2] "Utworzono %d elementów."
 
-msgid "Your profile cannot write the financial information: supplier, price and order number were not filled in."
-msgstr "Twój profil nie może zapisywać informacji finansowych: dostawca, cena i numer zamówienia nie zostały uzupełnione."
+msgid ""
+"Your profile cannot write the financial information: supplier, price and "
+"order number were not filled in."
+msgstr ""
+"Twój profil nie może zapisywać informacji finansowych: dostawca, cena i "
+"numer zamówienia nie zostały uzupełnione."
 
 msgid "Invoice recorded."
 msgstr "Faktura zapisana."
@@ -10343,7 +10429,8 @@ msgid "Give a whole quantity of one or more."
 msgstr "Podaj całkowitą ilość, co najmniej jeden."
 
 msgid "Give a unit price of zero or more and a tax rate from 0 to 100."
-msgstr "Podaj cenę jednostkową równą zero lub wyższą oraz stawkę podatku od 0 do 100."
+msgstr ""
+"Podaj cenę jednostkową równą zero lub wyższą oraz stawkę podatku od 0 do 100."
 
 msgid "This amount is too high."
 msgstr "Ta kwota jest zbyt wysoka."
@@ -10447,8 +10534,11 @@ msgid "Say what is ordered: the name of the order is empty."
 msgstr "Podaj, co jest zamawiane: nazwa zamówienia jest pusta."
 
 #, php-format
-msgid "%s: choose one that you can read and that applies to the entity of the order."
-msgstr "%s: wybierz pozycję, którą możesz odczytać i która dotyczy jednostki zamówienia."
+msgid ""
+"%s: choose one that you can read and that applies to the entity of the order."
+msgstr ""
+"%s: wybierz pozycję, którą możesz odczytać i która dotyczy jednostki "
+"zamówienia."
 
 msgid "Add at least one line before approving the order."
 msgstr "Dodaj co najmniej jedną pozycję przed zatwierdzeniem zamówienia."
@@ -10513,16 +10603,23 @@ msgstr "Oczekuje na zatwierdzenie"
 msgid "Granted"
 msgstr "Przyznany"
 
-msgid "A granted purchase request is needed before approving an order: create it first."
-msgstr "Przed zatwierdzeniem zamówienia potrzebny jest przyznany wniosek zakupowy: najpierw go utwórz."
+msgid ""
+"A granted purchase request is needed before approving an order: create it "
+"first."
+msgstr ""
+"Przed zatwierdzeniem zamówienia potrzebny jest przyznany wniosek zakupowy: "
+"najpierw go utwórz."
 
 #, php-format
 msgid "The purchase request is not granted yet (%s)."
 msgstr "Wniosek zakupowy nie został jeszcze przyznany (%s)."
 
 #, php-format
-msgid "The order is above the amount that was granted (%s): create a new purchase request."
-msgstr "Zamówienie przekracza przyznaną kwotę (%s): utwórz nowy wniosek zakupowy."
+msgid ""
+"The order is above the amount that was granted (%s): create a new purchase "
+"request."
+msgstr ""
+"Zamówienie przekracza przyznaną kwotę (%s): utwórz nowy wniosek zakupowy."
 
 msgid "Your profile cannot create a ticket in GLPI."
 msgstr "Twój profil nie może tworzyć zgłoszeń w GLPI."
@@ -10541,17 +10638,31 @@ msgstr "Wniosek zakupowy: %s"
 msgid "Purchase request: ticket %d"
 msgstr "Wniosek zakupowy: zgłoszenie %d"
 
-msgid "Adds the Purchase orders button to Management > FinOps > Budgets, and counts the orders in the budgets and their alerts. Turned off again, the orders are kept but neither shown nor counted."
-msgstr "Dodaje przycisk Zamówienia w Zarządzanie > FinOps > Budżety i uwzględnia zamówienia w budżetach oraz ich alertach. Po wyłączeniu zamówienia są zachowane, ale nie są ani wyświetlane, ani liczone."
+msgid ""
+"Adds the Purchase orders button to Management > FinOps > Budgets, and counts "
+"the orders in the budgets and their alerts. Turned off again, the orders are "
+"kept but neither shown nor counted."
+msgstr ""
+"Dodaje przycisk Zamówienia w Zarządzanie > FinOps > Budżety i uwzględnia "
+"zamówienia w budżetach oraz ich alertach. Po wyłączeniu zamówienia są "
+"zachowane, ale nie są ani wyświetlane, ani liczone."
 
 msgid "Amounts compared with the budgets"
 msgstr "Kwoty porównywane z budżetami"
 
-msgid "An order can then be approved only after its purchase request, a GLPI ticket, has been granted by its approvers."
-msgstr "Zamówienie można wtedy zatwierdzić dopiero po przyznaniu przez zatwierdzających wniosku zakupowego, czyli zgłoszenia GLPI."
+msgid ""
+"An order can then be approved only after its purchase request, a GLPI "
+"ticket, has been granted by its approvers."
+msgstr ""
+"Zamówienie można wtedy zatwierdzić dopiero po przyznaniu przez "
+"zatwierdzających wniosku zakupowego, czyli zgłoszenia GLPI."
 
-msgid "Choose the same as your budgets. Also used for the value of the assets created on receipt."
-msgstr "Wybierz tak samo jak w budżetach. Dotyczy także wartości elementów tworzonych przy odbiorze."
+msgid ""
+"Choose the same as your budgets. Also used for the value of the assets "
+"created on receipt."
+msgstr ""
+"Wybierz tak samo jak w budżetach. Dotyczy także wartości elementów "
+"tworzonych przy odbiorze."
 
 msgid "Daily use: Management > FinOps > Budgets > Purchase orders."
 msgstr "Codzienne użycie: Zarządzanie > FinOps > Budżety > Zamówienia."
@@ -10565,8 +10676,12 @@ msgstr "Z podatkiem"
 msgid "Purchase orders charged to the budgets"
 msgstr "Zamówienia obciążające budżety"
 
-msgid "Records what is ordered, received and invoiced, so that a budget shows what is really left. Nothing is sent to the suppliers."
-msgstr "Zapisuje, co zamówiono, odebrano i zafakturowano, aby budżet pokazywał, ile naprawdę zostało. Do dostawców nic nie jest wysyłane."
+msgid ""
+"Records what is ordered, received and invoiced, so that a budget shows what "
+"is really left. Nothing is sent to the suppliers."
+msgstr ""
+"Zapisuje, co zamówiono, odebrano i zafakturowano, aby budżet pokazywał, ile "
+"naprawdę zostało. Do dostawców nic nie jest wysyłane."
 
 msgid "Require a purchase request"
 msgstr "Wymagaj wniosku zakupowego"
@@ -10614,8 +10729,12 @@ msgstr "faktury"
 msgid "not counted: imported costs"
 msgstr "nieliczone: zaimportowane koszty"
 
-msgid "Committed amount: ordered and not invoiced yet. An asset received from an order is counted once, with its order."
-msgstr "Kwota zaangażowana: zamówione i jeszcze niezafakturowane. Element odebrany z zamówienia jest liczony tylko raz, razem z zamówieniem."
+msgid ""
+"Committed amount: ordered and not invoiced yet. An asset received from an "
+"order is counted once, with its order."
+msgstr ""
+"Kwota zaangażowana: zamówione i jeszcze niezafakturowane. Element odebrany z "
+"zamówienia jest liczony tylko raz, razem z zamówieniem."
 
 msgid "What is left on this budget"
 msgstr "Ile zostało w tym budżecie"
@@ -10635,8 +10754,10 @@ msgstr "Kwoty bez podatku."
 msgid "Amounts including tax."
 msgstr "Kwoty z podatkiem."
 
-msgid "More is invoiced than received so far: check that the rest is on its way."
-msgstr "Zafakturowano więcej, niż dotąd odebrano: sprawdź, czy reszta jest w drodze."
+msgid ""
+"More is invoiced than received so far: check that the rest is on its way."
+msgstr ""
+"Zafakturowano więcej, niż dotąd odebrano: sprawdź, czy reszta jest w drodze."
 
 msgid "No invoice yet."
 msgstr "Brak faktur."
@@ -10659,11 +10780,20 @@ msgstr "Usuń"
 msgid "Remove this invoice?"
 msgstr "Usunąć tę fakturę?"
 
-msgid "The amounts offered are what is left to invoice: replace them with those of the invoice. For a credit note, enter negative amounts. Attach the invoice itself in the Documents tab."
-msgstr "Proponowane kwoty to pozostałość do zafakturowania: zastąp je kwotami z faktury. Dla korekty wpisz kwoty ujemne. Samą fakturę dołącz w karcie Dokumenty."
+msgid ""
+"The amounts offered are what is left to invoice: replace them with those of "
+"the invoice. For a credit note, enter negative amounts. Attach the invoice "
+"itself in the Documents tab."
+msgstr ""
+"Proponowane kwoty to pozostałość do zafakturowania: zastąp je kwotami z "
+"faktury. Dla korekty wpisz kwoty ujemne. Samą fakturę dołącz w karcie "
+"Dokumenty."
 
-msgid "The supplier invoiced more than the order: check the invoice before paying it."
-msgstr "Dostawca zafakturował więcej niż w zamówieniu: sprawdź fakturę przed zapłatą."
+msgid ""
+"The supplier invoiced more than the order: check the invoice before paying "
+"it."
+msgstr ""
+"Dostawca zafakturował więcej niż w zamówieniu: sprawdź fakturę przed zapłatą."
 
 msgid "A GLPI budget (Management > Budgets) or a FinOps budget."
 msgstr "Budżet GLPI (Zarządzanie > Budżety) lub budżet FinOps."
@@ -10677,12 +10807,17 @@ msgstr "Wnioskowana kwota:"
 msgid "Approve the order"
 msgstr "Zatwierdź zamówienie"
 
-msgid "Approve this order? Its amount will be committed on the budget and its lines will no longer change."
-msgstr "Zatwierdzić to zamówienie? Jego kwota zostanie zaangażowana w budżecie, a pozycje już się nie zmienią."
+msgid ""
+"Approve this order? Its amount will be committed on the budget and its lines "
+"will no longer change."
+msgstr ""
+"Zatwierdzić to zamówienie? Jego kwota zostanie zaangażowana w budżecie, a "
+"pozycje już się nie zmienią."
 
 #, php-format
 msgid "Approving this order would exceed the budget. Available afterwards: %s."
-msgstr "Zatwierdzenie tego zamówienia przekroczyłoby budżet. Dostępne potem: %s."
+msgstr ""
+"Zatwierdzenie tego zamówienia przekroczyłoby budżet. Dostępne potem: %s."
 
 msgid "Asset type"
 msgstr "Typ elementu"
@@ -10706,8 +10841,11 @@ msgstr "Anulować to zamówienie?"
 msgid "Choose it first: the budgets offered depend on it."
 msgstr "Wybierz ją najpierw: od niej zależą proponowane budżety."
 
-msgid "Committed amount: ordered and not invoiced yet. A draft counts for nothing."
-msgstr "Kwota zaangażowana: zamówione i jeszcze niezafakturowane. Szkic się nie liczy."
+msgid ""
+"Committed amount: ordered and not invoiced yet. A draft counts for nothing."
+msgstr ""
+"Kwota zaangażowana: zamówione i jeszcze niezafakturowane. Szkic się nie "
+"liczy."
 
 msgid "Create the draft"
 msgstr "Utwórz szkic"
@@ -10727,8 +10865,12 @@ msgstr "Szczegóły zamówienia"
 msgid "Everything is received and invoiced: you can settle the order."
 msgstr "Wszystko odebrano i zafakturowano: możesz rozliczyć zamówienie."
 
-msgid "For a cloud purchase whose costs FinOps imports: the order is followed here but not counted a second time on the budget."
-msgstr "Dla zakupu chmurowego, którego koszty importuje FinOps: zamówienie jest tu śledzone, ale nie jest liczone drugi raz w budżecie."
+msgid ""
+"For a cloud purchase whose costs FinOps imports: the order is followed here "
+"but not counted a second time on the budget."
+msgstr ""
+"Dla zakupu chmurowego, którego koszty importuje FinOps: zamówienie jest tu "
+"śledzone, ale nie jest liczone drugi raz w budżecie."
 
 msgid "For example \"Laptops for the sales team\"."
 msgstr "Na przykład „Laptopy dla zespołu sprzedaży”."
@@ -10745,8 +10887,11 @@ msgstr "Oznacz jako wysłane do dostawcy"
 msgid "New order"
 msgstr "Nowe zamówienie"
 
-msgid "Next: record the deliveries in the Receipts tab and the invoices in the Invoices tab."
-msgstr "Następnie: zapisz dostawy w karcie Odbiory, a faktury w karcie Faktury."
+msgid ""
+"Next: record the deliveries in the Receipts tab and the invoices in the "
+"Invoices tab."
+msgstr ""
+"Następnie: zapisz dostawy w karcie Odbiory, a faktury w karcie Faktury."
 
 msgid "No budget is chosen: this order is not counted anywhere."
 msgstr "Nie wybrano budżetu: to zamówienie nie jest nigdzie liczone."
@@ -10754,11 +10899,20 @@ msgstr "Nie wybrano budżetu: to zamówienie nie jest nigdzie liczone."
 msgid "Not an asset"
 msgstr "Nie jest elementem"
 
-msgid "Not counted here: the cost of this order already arrives with the imported costs."
-msgstr "Nie liczone tutaj: koszt tego zamówienia jest już w zaimportowanych kosztach."
+msgid ""
+"Not counted here: the cost of this order already arrives with the imported "
+"costs."
+msgstr ""
+"Nie liczone tutaj: koszt tego zamówienia jest już w zaimportowanych kosztach."
 
-msgid "Optional: opens a GLPI ticket with the need and the amount. Choose the approvers there; the order can then be approved only once the ticket is granted."
-msgstr "Opcjonalnie: otwiera zgłoszenie GLPI z potrzebą i kwotą. Wybierz tam zatwierdzających; zamówienie można potem zatwierdzić dopiero po przyznaniu zgłoszenia."
+msgid ""
+"Optional: opens a GLPI ticket with the need and the amount. Choose the "
+"approvers there; the order can then be approved only once the ticket is "
+"granted."
+msgstr ""
+"Opcjonalnie: otwiera zgłoszenie GLPI z potrzebą i kwotą. Wybierz tam "
+"zatwierdzających; zamówienie można potem zatwierdzić dopiero po przyznaniu "
+"zgłoszenia."
 
 msgid "Purchase request"
 msgstr "Wniosek zakupowy"
@@ -10773,32 +10927,57 @@ msgid "Settle the order"
 msgstr "Rozlicz zamówienie"
 
 msgid "Settle this order? What is not invoiced is given back to the budget."
-msgstr "Rozliczyć to zamówienie? To, czego nie zafakturowano, wraca do budżetu."
+msgstr ""
+"Rozliczyć to zamówienie? To, czego nie zafakturowano, wraca do budżetu."
 
 #, php-format
-msgid "The costs of this supplier are also imported (%s). If this order is part of them, tick \"Already in the imported costs\" while it is a draft, so that it is not counted twice."
-msgstr "Koszty tego dostawcy są również importowane (%s). Jeśli to zamówienie do nich należy, zaznacz „Już w zaimportowanych kosztach”, póki jest szkicem, aby nie było liczone dwa razy."
+msgid ""
+"The costs of this supplier are also imported (%s). If this order is part of "
+"them, tick \"Already in the imported costs\" while it is a draft, so that it "
+"is not counted twice."
+msgstr ""
+"Koszty tego dostawcy są również importowane (%s). Jeśli to zamówienie do "
+"nich należy, zaznacz „Już w zaimportowanych kosztach”, póki jest szkicem, "
+"aby nie było liczone dwa razy."
 
 msgid "The one printed on the purchase order."
 msgstr "Numer wydrukowany na zamówieniu."
 
-msgid "The order is saved as a draft: you then add its lines and attach the quote in its Documents tab."
-msgstr "Zamówienie jest zapisywane jako szkic: potem dodaj pozycje i dołącz ofertę w karcie Dokumenty."
+msgid ""
+"The order is saved as a draft: you then add its lines and attach the quote "
+"in its Documents tab."
+msgstr ""
+"Zamówienie jest zapisywane jako szkic: potem dodaj pozycje i dołącz ofertę w "
+"karcie Dokumenty."
 
-msgid "Three-letter code. In another currency than the budget, the order is converted only with the exchange rates entered in FinOps."
-msgstr "Kod trzyliterowy. W walucie innej niż waluta budżetu zamówienie jest przeliczane tylko według kursów wprowadzonych w FinOps."
+msgid ""
+"Three-letter code. In another currency than the budget, the order is "
+"converted only with the exchange rates entered in FinOps."
+msgstr ""
+"Kod trzyliterowy. W walucie innej niż waluta budżetu zamówienie jest "
+"przeliczane tylko według kursów wprowadzonych w FinOps."
 
 msgid "What is ordered"
 msgstr "Co jest zamawiane"
 
-msgid "With an asset type, the matching records can be created in GLPI when the goods are received."
-msgstr "Po podaniu typu elementu odpowiednie wpisy można utworzyć w GLPI przy odbiorze."
+msgid ""
+"With an asset type, the matching records can be created in GLPI when the "
+"goods are received."
+msgstr ""
+"Po podaniu typu elementu odpowiednie wpisy można utworzyć w GLPI przy "
+"odbiorze."
 
 msgid "Your profile cannot read this budget."
 msgstr "Twój profil nie może odczytać tego budżetu."
 
-msgid "Create an order as a draft, choose its budget, add its lines, approve it, then record the deliveries and the invoices. Settle it when nothing more is expected: what is left is given back to the budget."
-msgstr "Utwórz zamówienie jako szkic, wybierz budżet, dodaj pozycje, zatwierdź je, a potem zapisuj dostawy i faktury. Rozlicz je, gdy nic więcej nie jest oczekiwane: reszta wraca do budżetu."
+msgid ""
+"Create an order as a draft, choose its budget, add its lines, approve it, "
+"then record the deliveries and the invoices. Settle it when nothing more is "
+"expected: what is left is given back to the budget."
+msgstr ""
+"Utwórz zamówienie jako szkic, wybierz budżet, dodaj pozycje, zatwierdź je, a "
+"potem zapisuj dostawy i faktury. Rozlicz je, gdy nic więcej nie jest "
+"oczekiwane: reszta wraca do budżetu."
 
 msgid "Drafts"
 msgstr "Szkice"
@@ -10819,8 +10998,11 @@ msgid "No order yet"
 msgstr "Brak zamówień"
 
 #, php-format
-msgid "Only the first %1$d orders of %2$d are shown: filter the list or export it."
-msgstr "Wyświetlono tylko pierwsze %1$d z %2$d zamówień: przefiltruj listę lub ją wyeksportuj."
+msgid ""
+"Only the first %1$d orders of %2$d are shown: filter the list or export it."
+msgstr ""
+"Wyświetlono tylko pierwsze %1$d z %2$d zamówień: przefiltruj listę lub ją "
+"wyeksportuj."
 
 msgid "Orders are created by a user allowed to manage the budgets."
 msgstr "Zamówienia tworzy osoba uprawniona do zarządzania budżetami."
@@ -10828,11 +11010,19 @@ msgstr "Zamówienia tworzy osoba uprawniona do zarządzania budżetami."
 msgid "Show all orders"
 msgstr "Pokaż wszystkie zamówienia"
 
-msgid "Start with a draft: nothing is counted on a budget until you approve it."
-msgstr "Zacznij od szkicu: nic nie jest liczone w budżecie, dopóki go nie zatwierdzisz."
+msgid ""
+"Start with a draft: nothing is counted on a budget until you approve it."
+msgstr ""
+"Zacznij od szkicu: nic nie jest liczone w budżecie, dopóki go nie "
+"zatwierdzisz."
 
-msgid "What has been ordered from the suppliers, what was received and invoiced, and what is left on each budget once the orders not invoiced yet are taken off."
-msgstr "Co zamówiono u dostawców, co odebrano i zafakturowano oraz ile zostało w każdym budżecie po odjęciu zamówień jeszcze niezafakturowanych."
+msgid ""
+"What has been ordered from the suppliers, what was received and invoiced, "
+"and what is left on each budget once the orders not invoiced yet are taken "
+"off."
+msgstr ""
+"Co zamówiono u dostawców, co odebrano i zafakturowano oraz ile zostało w "
+"każdym budżecie po odjęciu zamówień jeszcze niezafakturowanych."
 
 msgid "A number is added when there are several."
 msgstr "Gdy jest ich kilka, dodawany jest numer."
@@ -10884,8 +11074,12 @@ msgstr "Usunąć ten odbiór?"
 msgid "Serial numbers, one per line"
 msgstr "Numery seryjne, po jednym w wierszu"
 
-msgid "Supplier, price, order number and dates are copied to their Management tab. Nothing is created without your confirmation."
-msgstr "Dostawca, cena, numer zamówienia i daty są kopiowane do karty Zarządzanie. Nic nie jest tworzone bez Twojego potwierdzenia."
+msgid ""
+"Supplier, price, order number and dates are copied to their Management tab. "
+"Nothing is created without your confirmation."
+msgstr ""
+"Dostawca, cena, numer zamówienia i daty są kopiowane do karty Zarządzanie. "
+"Nic nie jest tworzone bez Twojego potwierdzenia."
 
 msgid "What is received"
 msgstr "Co odebrano"
@@ -10896,8 +11090,1239 @@ msgstr "Wszystkie zamówienia"
 msgid "No order for this supplier."
 msgstr "Brak zamówień u tego dostawcy."
 
-msgid "A purchase needs your approval. To answer: Approvals tab of this ticket."
-msgstr "Zakup wymaga Twojego zatwierdzenia. Aby odpowiedzieć: karta Zatwierdzenia tego zgłoszenia."
+msgid ""
+"A purchase needs your approval. To answer: Approvals tab of this ticket."
+msgstr ""
+"Zakup wymaga Twojego zatwierdzenia. Aby odpowiedzieć: karta Zatwierdzenia "
+"tego zgłoszenia."
 
 msgid "Open the order in FinOps"
 msgstr "Otwórz zamówienie w FinOps"
+
+msgid "Line of the estimate saved."
+msgstr "Zapisano wiersz szacunku."
+
+msgid "Line of the estimate removed."
+msgstr "Usunięto wiersz szacunku."
+
+msgid "Estimate deleted."
+msgstr "Usunięto szacunek."
+
+msgid "Budget of the estimate saved. The budget itself is not changed."
+msgstr "Zapisano budżet szacunku. Sam budżet nie jest zmieniany."
+
+#, php-format
+msgid "%d resource added to the estimate."
+msgid_plural "%d resources added to the estimate."
+msgstr[0] "Dodano %d zasób do szacunku."
+msgstr[1] "Dodano %d zasoby do szacunku."
+msgstr[2] "Dodano %d zasobów do szacunku."
+
+#, php-format
+msgid "%d resource at no cost left out."
+msgid_plural "%d resources at no cost left out."
+msgstr[0] "Pominięto %d zasób bez kosztu."
+msgstr[1] "Pominięto %d zasoby bez kosztu."
+msgstr[2] "Pominięto %d zasobów bez kosztu."
+
+#, php-format
+msgid "%d public price found."
+msgid_plural "%d public prices found."
+msgstr[0] "Znaleziono %d cenę publiczną."
+msgstr[1] "Znaleziono %d ceny publiczne."
+msgstr[2] "Znaleziono %d cen publicznych."
+
+msgid "Azure publishes no price for this size in this region."
+msgstr "Azure nie publikuje ceny dla tego rozmiaru w tym regionie."
+
+msgid "Purchases"
+msgstr "Zakupy"
+
+msgid "FinOps estimate"
+msgstr "Szacunek FinOps"
+
+msgid "Entered by hand"
+msgstr "Wpisane ręcznie"
+
+msgid "Infracost file"
+msgstr "Plik Infracost"
+
+msgid "Azure public price"
+msgstr "Cena publiczna Azure"
+
+msgid "Your on-premises price list"
+msgstr "Państwa lokalny cennik"
+
+msgid "Details"
+msgstr "Szczegóły"
+
+msgid "Quantity"
+msgstr "Ilość"
+
+msgid "Hours per month"
+msgstr "Godziny w miesiącu"
+
+msgid "Price per"
+msgstr "Cena za"
+
+msgid "Duration (months)"
+msgstr "Czas trwania (miesiące)"
+
+msgid "Estimated cost per month"
+msgstr "Szacowany koszt miesięczny"
+
+msgid "Estimated cost over 12 months"
+msgstr "Szacowany koszt za 12 miesięcy"
+
+msgid "Date of the price"
+msgstr "Data ceny"
+
+msgid "Incomplete price"
+msgstr "Niepełna cena"
+
+msgid "Origin of the price"
+msgstr "Pochodzenie ceny"
+
+msgid "Hour"
+msgstr "Godzina"
+
+msgid "Unknown price"
+msgstr "Nieznana cena"
+
+msgid "Say which resource this line is about."
+msgstr "Proszę podać, którego zasobu dotyczy ten wiersz."
+
+msgid "Give a quantity above zero."
+msgstr "Proszę podać ilość większą od zera."
+
+#, php-format
+msgid "Give the hours of use per month, from 1 to %d."
+msgstr "Proszę podać liczbę godzin użycia w miesiącu, od 1 do %d."
+
+#, php-format
+msgid "Give the duration as a whole number of months, from 1 to %d."
+msgstr "Proszę podać czas trwania w pełnych miesiącach, od 1 do %d."
+
+msgid "Give a price of zero or more."
+msgstr "Proszę podać cenę równą zero lub większą."
+
+#, php-format
+msgid "An estimate holds %d lines at most."
+msgstr "Szacunek zawiera najwyżej %d wierszy."
+
+msgid "This line no longer exists."
+msgstr "Ten wiersz już nie istnieje."
+
+msgid "Choose a budget that you can read and that applies to this entity."
+msgstr ""
+"Proszę wybrać budżet, który można odczytać i który dotyczy tej jednostki."
+
+msgid "No resource with a cost in this file: nothing was changed."
+msgstr "W tym pliku nie ma zasobu z kosztem: nic nie zmieniono."
+
+msgid "Choose a platform that has a price list."
+msgstr "Proszę wybrać platformę, która ma cennik."
+
+msgid "Give the vCPU, memory and disk as numbers."
+msgstr "Proszę podać vCPU, pamięć i dysk jako liczby."
+
+msgid ""
+"The price list of this platform lacks a price for this size: nothing was "
+"added."
+msgstr ""
+"W cenniku tej platformy brakuje ceny dla tego rozmiaru: nic nie dodano."
+
+#, php-format
+msgid "%1$s: %2$d vCPU, %3$s GB of memory, %4$s GB of disk"
+msgstr "%1$s: %2$d vCPU, %3$s GB pamięci, %4$s GB dysku"
+
+msgid "This price is no longer known: look it up again."
+msgstr "Ta cena nie jest już znana: proszę wyszukać ją ponownie."
+
+msgid "This price cannot be used as it is: enter the monthly price by hand."
+msgstr ""
+"Tej ceny nie można użyć bez zmian: proszę wpisać ręcznie cenę miesięczną."
+
+msgid "This file is not readable JSON."
+msgstr "Ten plik nie jest czytelnym plikiem JSON."
+
+#, php-format
+msgid ""
+"This version of the Infracost format is not supported: version %s is "
+"expected."
+msgstr ""
+"Ta wersja formatu Infracost nie jest obsługiwana: oczekiwana jest wersja %s."
+
+msgid "The file does not say its currency."
+msgstr "Plik nie podaje swojej waluty."
+
+msgid ""
+"This file holds no comparison with the current state: choose the whole "
+"infrastructure."
+msgstr ""
+"Ten plik nie zawiera porównania ze stanem obecnym: proszę wybrać całą "
+"infrastrukturę."
+
+#, php-format
+msgid "Too many resources: %d at most."
+msgstr "Zbyt wiele zasobów: najwyżej %d."
+
+msgid "This file does not have the structure of an Infracost JSON output."
+msgstr "Ten plik nie ma struktury wyniku JSON programu Infracost."
+
+msgid "The Azure public prices cannot be reached (network, proxy or firewall)."
+msgstr ""
+"Nie można połączyć się z cenami publicznymi Azure (sieć, proxy lub zapora)."
+
+msgid ""
+"The Azure public prices are unavailable, or Azure does not know this "
+"currency: check it, or try again later."
+msgstr ""
+"Ceny publiczne Azure są niedostępne albo Azure nie zna tej waluty: proszę ją "
+"sprawdzić lub spróbować później."
+
+msgid "The answer of Azure is too large: give a more precise size."
+msgstr "Odpowiedź Azure jest zbyt duża: proszę podać dokładniejszy rozmiar."
+
+msgid ""
+"Give the Azure region (for example westeurope), the size (for example "
+"Standard_D2s_v5) and a three-letter currency."
+msgstr ""
+"Proszę podać region Azure (na przykład westeurope), rozmiar (na przykład "
+"Standard_D2s_v5) i trzyliterową walutę."
+
+msgid ""
+"Adds a FinOps estimate tab to the tickets, changes and projects, for the "
+"profiles that read FinOps. Turned off again, the estimates are kept but no "
+"longer shown."
+msgstr ""
+"Dodaje kartę Szacunek FinOps do zgłoszeń, zmian i projektów, dla profili, "
+"które odczytują FinOps. Po ponownym wyłączeniu szacunki są zachowane, ale "
+"nie są już wyświetlane."
+
+msgid ""
+"Adds a button that asks prices.azure.com (Microsoft) for a public price. "
+"Nothing is sent without a click, then only the region, the size and the "
+"currency; no account is needed."
+msgstr ""
+"Dodaje przycisk, który pyta prices.azure.com (Microsoft) o cenę publiczną. "
+"Bez kliknięcia nic nie jest wysyłane, a potem tylko region, rozmiar i "
+"waluta; konto nie jest potrzebne."
+
+msgid "Allow the Azure public prices"
+msgstr "Zezwól na ceny publiczne Azure"
+
+msgid "Cost estimate before deployment"
+msgstr "Szacunek kosztu przed wdrożeniem"
+
+msgid "Use estimates"
+msgstr "Używaj szacunków"
+
+msgid ""
+"What a request, a change or a project would cost, before anything is bought "
+"or deployed. An estimate is never added to the costs, to the committed "
+"amounts or to the budgets."
+msgstr ""
+"Ile kosztowałoby zgłoszenie, zmiana lub projekt, zanim cokolwiek zostanie "
+"kupione lub wdrożone. Szacunek nigdy nie jest dodawany do kosztów, do kwot "
+"zaangażowanych ani do budżetów."
+
+#, php-format
+msgid "%d line has an incomplete price."
+msgid_plural "%d lines have an incomplete price."
+msgstr[0] "%d wiersz ma niepełną cenę."
+msgstr[1] "%d wiersze mają niepełną cenę."
+msgstr[2] "%d wierszy ma niepełną cenę."
+
+#, php-format
+msgid "%d line has no known price."
+msgid_plural "%d lines have no known price."
+msgstr[0] "%d wiersz nie ma znanej ceny."
+msgstr[1] "%d wiersze nie mają znanej ceny."
+msgstr[2] "%d wierszy nie ma znanej ceny."
+
+#, php-format
+msgid "Actual cost in %s"
+msgstr "Rzeczywisty koszt w %s"
+
+msgid "Add a resource"
+msgstr "Dodaj zasób"
+
+msgid "Add to the estimate"
+msgstr "Dodaj do szacunku"
+
+#, php-format
+msgid ""
+"Azure publishes no price for %1$s in %2$s. Check the name, with its capital "
+"letters; no price is guessed."
+msgstr ""
+"Azure nie publikuje ceny dla %1$s w %2$s. Proszę sprawdzić nazwę wraz z "
+"wielkimi literami; żadna cena nie jest zgadywana."
+
+msgid "Azure region"
+msgstr "Region Azure"
+
+msgid "Billed for"
+msgstr "Rozliczane za"
+
+msgid "Budget concerned"
+msgstr "Budżet docelowy"
+
+msgid "Compare with this budget"
+msgstr "Porównaj z tym budżetem"
+
+msgid "Delete the estimate"
+msgstr "Usuń szacunek"
+
+msgid "Delete this estimate and all its lines?"
+msgstr "Usunąć ten szacunek i wszystkie jego wiersze?"
+
+msgid "Difference"
+msgstr "Różnica"
+
+msgid "Edit the line"
+msgstr "Edytuj wiersz"
+
+msgid "Estimate and actual cost"
+msgstr "Szacunek i rzeczywisty koszt"
+
+#, php-format
+msgid "Estimate over %1$d month: %2$s."
+msgid_plural "Estimate over %1$d months: %2$s."
+msgstr[0] "Szacunek za %1$d miesiąc: %2$s."
+msgstr[1] "Szacunek za %1$d miesiące: %2$s."
+msgstr[2] "Szacunek za %1$d miesięcy: %2$s."
+
+msgid "Export the estimate (CSV)"
+msgstr "Eksportuj szacunek (CSV)"
+
+#, php-format
+msgid ""
+"For a price per hour, %d hours are a full month. The total over 12 months "
+"stops at the end of the duration."
+msgstr ""
+"Dla ceny za godzinę %d godzin to pełny miesiąc. Suma za 12 miesięcy kończy "
+"się wraz z czasem trwania."
+
+msgid "For example database server"
+msgstr "Na przykład serwer bazy danych"
+
+msgid "Import an Infracost file"
+msgstr "Importuj plik Infracost"
+
+msgid ""
+"Imported costs of the items linked to this record in its Items tab, over the "
+"last full month known. An item that already existed counts with its whole "
+"cost."
+msgstr ""
+"Zaimportowane koszty elementów powiązanych z tym wpisem na jego karcie "
+"Elementy, za ostatni znany pełny miesiąc. Element, który już istniał, liczy "
+"się z całym swoim kosztem."
+
+#, php-format
+msgid "Infracost does not know %d resource of the file."
+msgid_plural "Infracost does not know %d resources of the file."
+msgstr[0] "Infracost nie zna %d zasobu z pliku."
+msgstr[1] "Infracost nie zna %d zasobów z pliku."
+msgstr[2] "Infracost nie zna %d zasobów z pliku."
+
+msgid ""
+"Infracost runs on your side; GLPI only reads the file and calls no service. "
+"A new file replaces the lines of the previous one."
+msgstr ""
+"Infracost działa po Państwa stronie; GLPI tylko odczytuje plik i nie "
+"wywołuje żadnej usługi. Nowy plik zastępuje wiersze poprzedniego."
+
+msgid "JSON file"
+msgstr "Plik JSON"
+
+#, php-format
+msgid "Last change: %1$s, %2$s."
+msgstr "Ostatnia zmiana: %1$s, %2$s."
+
+#, php-format
+msgid "Left on the budget afterwards: %s."
+msgstr "Pozostanie potem w budżecie: %s."
+
+msgid "Look up an Azure public price"
+msgstr "Wyszukaj cenę publiczną Azure"
+
+msgid "Look up the price"
+msgstr "Wyszukaj cenę"
+
+msgid "No budget chosen: the estimate is not compared with anything."
+msgstr "Nie wybrano budżetu: szacunek nie jest z niczym porównywany."
+
+msgid "No estimate yet. Add a first resource below."
+msgstr "Nie ma jeszcze szacunku. Proszę dodać poniżej pierwszy zasób."
+
+msgid "No estimate yet. Your profile can read it here once it is made."
+msgstr ""
+"Nie ma jeszcze szacunku. Państwa profil będzie mógł go tu odczytać, gdy "
+"powstanie."
+
+#, php-format
+msgid "Not converted, no exchange rate for this month: %s."
+msgstr "Nie przeliczono, brak kursu wymiany za ten miesiąc: %s."
+
+msgid "Older than one day"
+msgstr "Starsze niż jeden dzień"
+
+msgid "On-premises virtual machine, with your price list"
+msgstr "Lokalna maszyna wirtualna, z Państwa cennikiem"
+
+msgid "Only what the change adds or removes"
+msgstr "Tylko to, co zmiana dodaje lub usuwa"
+
+msgid "Platform"
+msgstr "Platforma"
+
+msgid "Price in tiers: enter it by hand"
+msgstr "Cena progowa: proszę wpisać ręcznie"
+
+msgid "Public price"
+msgstr "Cena publiczna"
+
+#, php-format
+msgid "Public prices of %1$s in %2$s, read on %3$s."
+msgstr "Ceny publiczne %1$s w %2$s, odczytane %3$s."
+
+msgid "Resources of the estimate"
+msgstr "Zasoby szacunku"
+
+msgid "Size (exact Azure name)"
+msgstr "Rozmiar (dokładna nazwa Azure)"
+
+#, php-format
+msgid "The budget would be exceeded. Left afterwards: %s."
+msgstr "Budżet zostałby przekroczony. Pozostanie potem: %s."
+
+msgid "The whole infrastructure"
+msgstr "Cała infrastruktura"
+
+#, php-format
+msgid ""
+"This button sends the region, the size and the currency to %s (Microsoft), "
+"and nothing about this record. Pay-as-you-go prices, without your discounts."
+msgstr ""
+"Ten przycisk wysyła region, rozmiar i walutę do %s (Microsoft) i nic o tym "
+"wpisie. Ceny według użycia, bez Państwa rabatów."
+
+msgid "This estimate is too low:"
+msgstr "Ten szacunek jest za niski:"
+
+msgid "Unit not handled: enter it by hand"
+msgstr "Nieobsługiwana jednostka: proszę wpisać ręcznie"
+
+msgid ""
+"Expected cost, before anything is bought or deployed. An estimate is never "
+"added to the costs, to the committed amounts or to the budgets."
+msgstr ""
+"Przewidywany koszt, zanim cokolwiek zostanie kupione lub wdrożone. Szacunek "
+"nigdy nie jest dodawany do kosztów, do kwot zaangażowanych ani do budżetów."
+
+msgid "What to import"
+msgstr "Co zaimportować"
+
+#, php-format
+msgid "per hour, %s hours per month"
+msgstr "za godzinę, %s godzin w miesiącu"
+
+msgid "per month"
+msgstr "za miesiąc"
+
+#, php-format
+msgid "price of %s"
+msgstr "cena z %s"
+
+msgid "Unknown factor set: nothing saved."
+msgstr "Nieznany zestaw współczynników: niczego nie zapisano."
+
+msgid "Nothing saved: these lines of the file are not valid: %s."
+msgstr "Niczego nie zapisano: te wiersze pliku są nieprawidłowe: %s."
+
+msgid "Factor set added. Choose it in the list above to use it."
+msgstr ""
+"Dodano zestaw współczynników. Wybierz go na liście powyżej, aby go używać."
+
+msgid "This name and version already exist: give the new set another version."
+msgstr "Ta nazwa i wersja już istnieją: podaj inną wersję nowego zestawu."
+
+msgid "Nothing saved: fill in every field, with at least one factor."
+msgstr ""
+"Niczego nie zapisano: wypełnij wszystkie pola i podaj co najmniej jeden "
+"współczynnik."
+
+msgid "Factor set deleted."
+msgstr "Usunięto zestaw współczynników."
+
+msgid "This set is in use, or kept by a closed month: it cannot be deleted."
+msgstr ""
+"Ten zestaw jest używany lub zachowany przez zamknięty miesiąc: nie można go "
+"usunąć."
+
+msgid "Unknown factor set: nothing deleted."
+msgstr "Nieznany zestaw współczynników: niczego nie usunięto."
+
+msgid "No valid carbon line in the file."
+msgstr "Brak prawidłowego wiersza emisji w pliku."
+
+msgid ""
+"Import done: %1$d new lines, %2$d corrected, %3$d already known, %4$d not "
+"imported."
+msgstr ""
+"Import zakończony: nowe wiersze: %1$d, poprawione: %2$d, już znane: %3$d, "
+"niezaimportowane: %4$d."
+
+msgid "Import deleted with its carbon figures."
+msgstr "Usunięto import wraz z jego danymi o emisjach."
+
+msgid "Market-based"
+msgstr "Według rynku"
+
+msgid "Location-based"
+msgstr "Według lokalizacji"
+
+msgid ""
+"The provider does not give this method: try the other one in the filter "
+"above."
+msgstr "Dostawca nie podaje tej metody: wybierz drugą w filtrze powyżej."
+
+msgid ""
+"The provider file of the month does not contain this account or resource."
+msgstr "Plik dostawcy za ten miesiąc nie zawiera tego konta lub zasobu."
+
+msgid ""
+"The total of the account cannot be shared: costs in several currencies, or "
+"credits above the costs."
+msgstr ""
+"Sumy konta nie można podzielić: koszty w kilku walutach lub korekty wyższe "
+"od kosztów."
+
+msgid "No provider file, and no emission factor set chosen."
+msgstr "Brak pliku dostawcy i nie wybrano zestawu współczynników emisji."
+
+msgid ""
+"On-premises machines: not estimated from their cost. The Carbon plugin of "
+"GLPI covers computers."
+msgstr ""
+"Maszyny lokalne: nieszacowane na podstawie kosztu. Wtyczka Carbon dla GLPI "
+"obejmuje komputery."
+
+msgid "No provider file, and no factor for this provider in the set."
+msgstr "Brak pliku dostawcy i brak współczynnika dla tego dostawcy w zestawie."
+
+msgid ""
+"No provider file, and the exchange rate towards the currency of the factor "
+"is missing."
+msgstr "Brak pliku dostawcy i brak kursu wymiany na walutę współczynnika."
+
+msgid "Total of the provider shared by cost"
+msgstr "Suma dostawcy podzielona według kosztu"
+
+msgid "Without a visible application"
+msgstr "Bez widocznej aplikacji"
+
+msgid "Cost (%s)"
+msgstr "Koszt (%s)"
+
+msgid "Cost without carbon data (%s)"
+msgstr "Koszt bez danych o emisjach (%s)"
+
+msgid "Method of the provider figure"
+msgstr "Metoda danych dostawcy"
+
+msgid "Provider figure (kg CO2e)"
+msgstr "Dane dostawcy (kg CO2e)"
+
+msgid "Estimate, not measured (kg CO2e)"
+msgstr "Szacunek, niezmierzony (kg CO2e)"
+
+msgid "Source of the estimate"
+msgstr "Źródło szacunku"
+
+msgid "Carbon import"
+msgid_plural "Carbon imports"
+msgstr[0] "Import emisji"
+msgstr[1] "Importy emisji"
+msgstr[2] "Importów emisji"
+
+msgid "Choose a CSV or JSON file."
+msgstr "Wybierz plik CSV lub JSON."
+
+msgid ""
+"Only .csv, .txt, .json and .jsonl files, compressed with gzip or not, are "
+"accepted."
+msgstr ""
+"Akceptowane są tylko pliki .csv, .txt, .json i .jsonl, skompresowane gzip "
+"lub nie."
+
+msgid "AWS Data Exports, carbon emissions"
+msgstr "AWS Data Exports, emisje dwutlenku węgla"
+
+msgid "Azure Carbon optimization, report by resource"
+msgstr "Azure Carbon optimization, raport według zasobów"
+
+msgid "Google Cloud Carbon Footprint"
+msgstr "Google Cloud Carbon Footprint"
+
+msgid ""
+"This file is not one of the carbon files read here: see the accepted files "
+"below."
+msgstr ""
+"Ten plik nie należy do odczytywanych tu plików emisji: zobacz akceptowane "
+"pliki poniżej."
+
+msgid ""
+"This Azure report is not the one by resource: ask for ItemDetailsReport with "
+"the Resource category."
+msgstr ""
+"Ten raport Azure nie jest raportem według zasobów: pobierz ItemDetailsReport "
+"z kategorią Resource."
+
+msgid ""
+"This Azure answer is only one page of the report: gather all the pages in "
+"one file first."
+msgstr ""
+"Ta odpowiedź Azure to tylko jedna strona raportu: najpierw połącz wszystkie "
+"strony w jednym pliku."
+
+msgid ""
+"Azure does not write the month in its report: choose the month, then upload "
+"the file again."
+msgstr ""
+"Azure nie zapisuje miesiąca w raporcie: wybierz miesiąc i prześlij plik "
+"ponownie."
+
+msgid ""
+"Azure does not write the scopes in its report: confirm that scopes 1, 2 and "
+"3 were requested."
+msgstr ""
+"Azure nie zapisuje zakresów w raporcie: potwierdź, że zażądano zakresów 1, 2 "
+"i 3."
+
+msgid ""
+"The file mixes two versions of the provider method for the same month: "
+"import the latest one only."
+msgstr ""
+"Plik miesza dwie wersje metody dostawcy dla tego samego miesiąca: zaimportuj "
+"tylko najnowszą."
+
+msgid "Unreadable line."
+msgstr "Nieczytelny wiersz."
+
+msgid "The period is not one whole month."
+msgstr "Okres nie jest pełnym miesiącem."
+
+msgid "Unknown unit: only metric tons (MTCO2e) are documented by AWS."
+msgstr "Nieznana jednostka: AWS dokumentuje tylko tony metryczne (MTCO2e)."
+
+msgid "The account, project or subscription is missing."
+msgstr "Brak konta, projektu lub subskrypcji."
+
+msgid "Missing or invalid emission (expected zero or more)."
+msgstr "Brak emisji lub nieprawidłowa wartość (oczekiwano zera lub więcej)."
+
+msgid "The same line appears twice with different values."
+msgstr "Ten sam wiersz występuje dwa razy z różnymi wartościami."
+
+msgid "Add the factor set"
+msgstr "Dodaj zestaw współczynników"
+
+msgid "Add your own factor set"
+msgstr "Dodaj własny zestaw współczynników"
+
+msgid "Address or reference of the publication, shown next to each estimate."
+msgstr ""
+"Adres lub odniesienie do publikacji, wyświetlane obok każdego szacunku."
+
+msgid ""
+"Adds a Carbon button in Management > FinOps > Costs, and the import of the "
+"provider files in the Import tab."
+msgstr ""
+"Dodaje przycisk Emisje w Zarządzanie > FinOps > Koszty oraz import plików "
+"dostawców na karcie Import."
+
+msgid ""
+"An estimate multiplies the amount spent by a factor: it gives an order of "
+"magnitude, not a measure. The closed months keep the set in use when they "
+"were closed."
+msgstr ""
+"Szacunek mnoży wydaną kwotę przez współczynnik: daje rząd wielkości, a nie "
+"pomiar. Zamknięte miesiące zachowują zestaw obowiązujący przy zamknięciu."
+
+msgid "Available factor sets"
+msgstr "Dostępne zestawy współczynników"
+
+msgid "Carbon footprint"
+msgstr "Ślad węglowy"
+
+msgid "Columns:"
+msgstr "Kolumny:"
+
+msgid "Delete the factor set %s"
+msgstr "Usuń zestaw współczynników %s"
+
+msgid "Example with fictitious values."
+msgstr "Przykład z fikcyjnymi wartościami."
+
+msgid "Factor set of the estimates"
+msgstr "Zestaw współczynników szacunków"
+
+msgid "None: nothing is estimated"
+msgstr "Brak: nic nie jest szacowane"
+
+msgid ""
+"One factor per line, in kg CO2e per unit of currency spent. Leave service or "
+"region empty for all of them; * as provider means every provider, except on-"
+"premises machines."
+msgstr ""
+"Jeden współczynnik w wierszu, w kg CO2e na jednostkę wydanej waluty. "
+"Pozostaw service lub region puste, aby objąć wszystkie; * jako dostawca "
+"oznacza wszystkich dostawców oprócz maszyn lokalnych."
+
+msgid "Published on"
+msgstr "Data publikacji"
+
+msgid "Show the carbon footprint"
+msgstr "Pokaż ślad węglowy"
+
+msgid ""
+"Shows emissions in kg CO2e next to the costs: the figures given by the "
+"providers, and, if you choose a factor set, an estimate for the costs "
+"without a provider figure. The two are never added together."
+msgstr ""
+"Pokazuje emisje w kg CO2e obok kosztów: dane podane przez dostawców oraz, "
+"jeśli wybierzesz zestaw współczynników, szacunek dla kosztów bez danych "
+"dostawcy. Tych dwóch wartości nigdy się nie sumuje."
+
+msgid ""
+"The set supplied with the plugin is one United States average for data "
+"processing and hosting: 0.093 kg CO2e per 2022 dollar. It applies to AWS, "
+"Azure, Google Cloud, OVHcloud and Scaleway, and knows neither the region nor "
+"the service. A cost in another currency needs its exchange rate."
+msgstr ""
+"Zestaw dostarczony z wtyczką to jedna średnia dla Stanów Zjednoczonych dla "
+"przetwarzania danych i hostingu: 0,093 kg CO2e na dolara z 2022 r. Dotyczy "
+"AWS, Azure, Google Cloud, OVHcloud i Scaleway i nie uwzględnia regionu ani "
+"usługi. Koszt w innej walucie wymaga kursu wymiany."
+
+msgid "%1$s %% of the costs in %2$s"
+msgstr "%1$s %% kosztów w %2$s"
+
+msgid ""
+"A provider may use one name in its bill and another in its carbon file: the "
+"cost and the emissions are then on two lines, and \"given on another line\" "
+"says so."
+msgstr ""
+"Dostawca może używać jednej nazwy na fakturze, a innej w pliku emisji: koszt "
+"i emisje są wtedy w dwóch wierszach, co wskazuje \"podano w innym wierszu\"."
+
+msgid "An administrator can turn it on in the settings of the plugin."
+msgstr "Administrator może go włączyć w ustawieniach wtyczki."
+
+msgid ""
+"An estimate follows the net amount paid: a credit or a discount lowers it, "
+"taxes raise it."
+msgstr ""
+"Szacunek zależy od zapłaconej kwoty netto: korekta lub rabat go zmniejsza, "
+"podatki go zwiększają."
+
+msgid ""
+"Average of the United States for data processing and hosting, 0.093 kg CO2e "
+"per 2022 dollar, for the whole supply chain. It knows neither the region nor "
+"the service, and prices since 2022 are not corrected."
+msgstr ""
+"Średnia dla Stanów Zjednoczonych dla przetwarzania danych i hostingu, 0,093 "
+"kg CO2e na dolara z 2022 r., dla całego łańcucha dostaw. Nie uwzględnia "
+"regionu ani usługi, a zmiany cen od 2022 r. nie są korygowane."
+
+msgid "Cost without carbon data"
+msgstr "Koszt bez danych o emisjach"
+
+msgid "Costs and emissions"
+msgstr "Koszty i emisje"
+
+msgid "Costs without carbon data"
+msgstr "Koszty bez danych o emisjach"
+
+msgid "Detail by"
+msgstr "Szczegóły według"
+
+msgid ""
+"Each provider calculates its figures with its own method and shares them "
+"between its customers. They cover scopes 1, 2 and 3 of the provider, which "
+"are your scope 3."
+msgstr ""
+"Każdy dostawca oblicza dane własną metodą i dzieli je między klientów. "
+"Obejmują zakresy 1, 2 i 3 dostawcy, które są Twoim zakresem 3."
+
+msgid "Enter the rates"
+msgstr "Wprowadź kursy"
+
+msgid ""
+"Estimate = amount spent x factor (spend-based method). It gives an order of "
+"magnitude and changes with prices, not only with usage: a lower price is not "
+"a lower emission."
+msgstr ""
+"Szacunek = wydana kwota x współczynnik (metoda oparta na wydatkach). Daje "
+"rząd wielkości i zmienia się wraz z cenami, nie tylko z użyciem: niższa cena "
+"nie oznacza niższej emisji."
+
+msgid "Estimates"
+msgstr "Szacunki"
+
+msgid "Estimates, not measured"
+msgstr "Szacunki, niezmierzone"
+
+msgid "Export as CSV"
+msgstr "Eksportuj do CSV"
+
+msgid ""
+"First look at the share of the costs without data. Read the provider figures "
+"and the estimates separately: they are not calculated the same way."
+msgstr ""
+"Najpierw sprawdź udział kosztów bez danych. Dane dostawców i szacunki czytaj "
+"oddzielnie: nie są obliczane w ten sam sposób."
+
+msgid "Given"
+msgstr "Podano"
+
+msgid "Import a carbon file"
+msgstr "Importuj plik emisji"
+
+msgid ""
+"Market-based: takes into account the electricity contracts of the provider. "
+"Location-based: uses the average electricity of the place. These are two "
+"views of the same emissions: never add them."
+msgstr ""
+"Według rynku: uwzględnia umowy dostawcy na energię elektryczną. Według "
+"lokalizacji: używa średniej energii w danym miejscu. To dwa ujęcia tych "
+"samych emisji: nigdy ich nie sumuj."
+
+msgid "Method of the provider"
+msgstr "Metoda dostawcy"
+
+msgid "Methods, sources and scopes"
+msgstr "Metody, źródła i zakresy"
+
+msgid "Months given"
+msgstr "Podane miesiące"
+
+msgid ""
+"No cost and no emission on these months. Choose a longer period, or import "
+"costs."
+msgstr ""
+"Brak kosztów i emisji w tych miesiącach. Wybierz dłuższy okres lub "
+"zaimportuj koszty."
+
+msgid "No factor was used on these months."
+msgstr "W tych miesiącach nie użyto żadnego współczynnika."
+
+msgid "No provider file imported on these months."
+msgstr "Nie zaimportowano pliku dostawcy dla tych miesięcy."
+
+msgid ""
+"Only the first %1$d of %2$d lines are listed; the totals and the CSV export "
+"include them all."
+msgstr ""
+"Wyświetlono tylko pierwsze %1$d z %2$d wierszy; sumy i eksport CSV obejmują "
+"wszystkie."
+
+msgid "Provider figure"
+msgstr "Dane dostawcy"
+
+msgid "Provider figures"
+msgstr "Dane dostawców"
+
+msgid "Scopes"
+msgstr "Zakresy"
+
+msgid ""
+"Some provider files give no figure by resource. The total of the account is "
+"then shared between its costs, in proportion: it becomes an estimate, in the "
+"orange column."
+msgstr ""
+"Niektóre pliki dostawców nie podają danych według zasobów. Suma konta jest "
+"wtedy dzielona proporcjonalnie między jego koszty: staje się szacunkiem w "
+"pomarańczowej kolumnie."
+
+msgid ""
+"The Carbon plugin of GLPI is active: it calculates the footprint of the "
+"computers, monitors and network equipment. Those emissions are not repeated "
+"here."
+msgstr ""
+"Wtyczka Carbon dla GLPI jest aktywna: oblicza ślad komputerów, monitorów i "
+"urządzeń sieciowych. Te emisje nie są tu powtarzane."
+
+msgid "The carbon footprint is turned off"
+msgstr "Ślad węglowy jest wyłączony"
+
+msgid ""
+"The provider figures and the estimates are not added together: different "
+"methods, different scopes. A cost is in one of the three parts only."
+msgstr ""
+"Danych dostawców i szacunków nie sumuje się: różne metody, różne zakresy. "
+"Koszt należy tylko do jednej z trzech części."
+
+msgid ""
+"This page shows the emissions linked to your costs, in kg CO2e, for complete "
+"months."
+msgstr ""
+"Ta strona pokazuje emisje związane z Twoimi kosztami, w kg CO2e, dla pełnych "
+"miesięcy."
+
+msgid "Total of each column"
+msgstr "Suma każdej kolumny"
+
+msgid "Turn it on in the settings"
+msgstr "Włącz w ustawieniach"
+
+msgid "Version of the method"
+msgstr "Wersja metody"
+
+msgid "Why some costs have no carbon data"
+msgstr "Dlaczego niektóre koszty nie mają danych o emisjach"
+
+msgid "amount spent x factor"
+msgstr "wydana kwota x współczynnik"
+
+msgid "calculated by the provider"
+msgstr "obliczone przez dostawcę"
+
+msgid "given on another line"
+msgstr "podano w innym wierszu"
+
+msgid "neither given nor estimated"
+msgstr "ani podane, ani oszacowane"
+
+msgid "not measured"
+msgstr "niezmierzone"
+
+msgid "%s corrected"
+msgstr "poprawione: %s"
+
+msgid "AWS Data Exports, Carbon emissions table, CSV format."
+msgstr "AWS Data Exports, tabela Carbon emissions, format CSV."
+
+msgid "Accepted files"
+msgstr "Akceptowane pliki"
+
+msgid "Azure only"
+msgstr "Tylko Azure"
+
+msgid ""
+"Bring the emissions calculated by AWS, Azure or Google Cloud into GLPI, to "
+"read them next to the costs."
+msgstr ""
+"Wprowadź do GLPI emisje obliczone przez AWS, Azure lub Google Cloud, aby "
+"czytać je obok kosztów."
+
+msgid "CSV or JSON file, %s MB at most."
+msgstr "Plik CSV lub JSON, maksymalnie %s MB."
+
+msgid ""
+"Carbon Footprint export to BigQuery: the table in JSON format, or the result "
+"of the query published by Google in CSV or JSON. That query only gives the "
+"location-based figures."
+msgstr ""
+"Eksport Carbon Footprint do BigQuery: tabela w formacie JSON lub wynik "
+"zapytania opublikowanego przez Google w CSV lub JSON. To zapytanie podaje "
+"tylko dane według lokalizacji."
+
+msgid "Carbon import log"
+msgstr "Dziennik importów emisji"
+
+msgid ""
+"Carbon optimization, report by resource (ItemDetailsReport) from the API or "
+"the script published by Microsoft, JSON format. The CSV file of the Azure "
+"portal is not read: its columns are not documented."
+msgstr ""
+"Carbon optimization, raport według zasobów (ItemDetailsReport) z API lub ze "
+"skryptu opublikowanego przez Microsoft, format JSON. Plik CSV z portalu "
+"Azure nie jest odczytywany: jego kolumny nie są udokumentowane."
+
+msgid "Choose the entity that holds the costs of this account."
+msgstr "Wybierz encję, do której należą koszty tego konta."
+
+msgid "Delete this import and its carbon figures?"
+msgstr "Usunąć ten import i jego dane o emisjach?"
+
+msgid "Documentation"
+msgstr "Dokumentacja"
+
+msgid "Figures of an older method to remove: %s"
+msgstr "Dane starszej metody do usunięcia: %s"
+
+msgid "Figures to correct: %s"
+msgstr "Dane do poprawienia: %s"
+
+msgid "File of the provider"
+msgstr "Plik dostawcy"
+
+msgid "Import these figures"
+msgstr "Importuj te dane"
+
+msgid "Location-based (kg CO2e)"
+msgstr "Według lokalizacji (kg CO2e)"
+
+msgid "Market-based (kg CO2e)"
+msgstr "Według rynku (kg CO2e)"
+
+msgid "Month of the report"
+msgstr "Miesiąc raportu"
+
+msgid "No carbon file imported yet."
+msgstr "Nie zaimportowano jeszcze żadnego pliku emisji."
+
+msgid "Older method than the figures already here, ignored: %s"
+msgstr "Metoda starsza niż istniejące dane, pominięte: %s"
+
+msgid "Open the Carbon view"
+msgstr "Otwórz widok Emisje"
+
+msgid ""
+"The Azure report says neither its month nor its scopes: give them here. "
+"Leave empty for the other providers."
+msgstr ""
+"Raport Azure nie podaje miesiąca ani zakresów: podaj je tutaj. Dla innych "
+"dostawców pozostaw puste."
+
+msgid "The report was requested with scopes 1, 2 and 3"
+msgstr "Raport zamówiono z zakresami 1, 2 i 3"
+
+msgid ""
+"Upload the file of the provider, check the preview, then confirm. Importing "
+"it again corrects the figures without duplicates."
+msgstr ""
+"Prześlij plik dostawcy, sprawdź podgląd i potwierdź. Ponowny import poprawia "
+"dane bez duplikatów."
+
+msgid ""
+"Carbon figures of AWS, Azure and Google Cloud: they are imported on their "
+"own page."
+msgstr ""
+"Dane o emisjach AWS, Azure i Google Cloud: importuje się je na osobnej "
+"stronie."
+
+msgid "Carbon"
+msgstr "Emisje"
+
+msgid "Estimated figure"
+msgstr "Szacunek"
+
+msgid "OUTSCALE account saved."
+msgstr "Konto OUTSCALE zapisane."
+
+msgid "OUTSCALE account deleted; the costs already read are kept."
+msgstr "Konto OUTSCALE usunięte; odczytane już koszty zostają zachowane."
+
+msgid "Connection to OUTSCALE failed: %s"
+msgstr "Połączenie z OUTSCALE nie powiodło się: %s"
+
+msgid "OUTSCALE read failed, the costs already read are kept: %s"
+msgstr ""
+"Odczyt z OUTSCALE nie powiódł się, odczytane już koszty zostają zachowane: %s"
+
+msgid "OUTSCALE cannot be reached (network, proxy or firewall)."
+msgstr "OUTSCALE jest nieosiągalny (sieć, proxy lub zapora)."
+
+msgid "OUTSCALE limits the number of calls: try again in a few minutes."
+msgstr "OUTSCALE ogranicza liczbę wywołań: spróbuj ponownie za kilka minut."
+
+msgid "OUTSCALE is unavailable: try again later."
+msgstr "OUTSCALE jest niedostępny: spróbuj ponownie później."
+
+msgid "OUTSCALE sent an unexpected answer."
+msgstr "OUTSCALE przesłał nieoczekiwaną odpowiedź."
+
+msgid "OUTSCALE account"
+msgid_plural "OUTSCALE accounts"
+msgstr[0] "Konto OUTSCALE"
+msgstr[1] "Konta OUTSCALE"
+msgstr[2] "Kont OUTSCALE"
+
+msgid "OUTSCALE accounts"
+msgstr "Konta OUTSCALE"
+
+msgid "Add an OUTSCALE account"
+msgstr "Dodaj konto OUTSCALE"
+
+msgid "Delete this OUTSCALE account? The costs already read are kept."
+msgstr "Usunąć to konto OUTSCALE? Odczytane już koszty zostają zachowane."
+
+msgid "What OUTSCALE does not give"
+msgstr "Czego OUTSCALE nie podaje"
+
+msgid "Manage the OUTSCALE accounts"
+msgstr "Zarządzaj kontami OUTSCALE"
+
+msgid "No OUTSCALE account yet."
+msgstr "Brak konta OUTSCALE."
+
+msgid "Read from OUTSCALE"
+msgstr "Odczyt z OUTSCALE"
+
+msgid "Connection to OUTSCALE works: the key may read the consumption."
+msgstr "Połączenie z OUTSCALE działa: klucz może odczytywać zużycie."
+
+msgid ""
+"OUTSCALE does not recognise the access key: check the two keys and the "
+"region."
+msgstr "OUTSCALE nie rozpoznaje klucza dostępu: sprawdź oba klucze i region."
+
+msgid ""
+"This key may not read the consumption: allow the api:ReadConsumptionAccount "
+"action."
+msgstr ""
+"Ten klucz nie może odczytywać zużycia: zezwól na działanie "
+"api:ReadConsumptionAccount."
+
+msgid ""
+"OUTSCALE locked the access after too many failed attempts: wait before "
+"trying again."
+msgstr ""
+"OUTSCALE zablokował dostęp po zbyt wielu nieudanych próbach: odczekaj przed "
+"kolejną próbą."
+
+msgid ""
+"The API access rules of the OUTSCALE account refuse this server: allow its "
+"IP address."
+msgstr ""
+"Reguły dostępu do API konta OUTSCALE odrzucają ten serwer: zezwól na jego "
+"adres IP."
+
+msgid ""
+"OUTSCALE has not computed the consumption of these days yet: read again "
+"tomorrow."
+msgstr ""
+"OUTSCALE nie obliczył jeszcze zużycia z tych dni: odczytaj ponownie jutro."
+
+msgid "OUTSCALE refused the request."
+msgstr "OUTSCALE odrzucił żądanie."
+
+msgid "OUTSCALE gives prices without their currency, so no cost is imported."
+msgstr ""
+"OUTSCALE podaje ceny bez waluty, dlatego żaden koszt nie jest importowany."
+
+msgid ""
+"OUTSCALE gives the consumption of this account without any price, so no cost "
+"is imported."
+msgstr ""
+"OUTSCALE podaje zużycie tego konta bez żadnej ceny, dlatego żaden koszt nie "
+"jest importowany."
+
+msgid "The keys of this account are missing."
+msgstr "Brakuje kluczy tego konta."
+
+msgid "Choose a region of the list."
+msgstr "Wybierz region z listy."
+
+msgid "Not saved: the region changed. Enter its two keys again."
+msgstr ""
+"Nie zapisano: region został zmieniony. Wprowadź ponownie jego dwa klucze."
+
+msgid "Enter the access key ID and the secret key together."
+msgstr "Wprowadź razem identyfikator klucza dostępu i klucz tajny."
+
+msgid ""
+"OUTSCALE read up to %1$s: %2$d new lines, %3$d already known, %4$d amounts "
+"corrected."
+msgstr ""
+"OUTSCALE odczytano do %1$s: nowe wiersze: %2$d, już znane: %3$d, poprawione "
+"kwoty: %4$d."
+
+msgid "Lines left out because OUTSCALE gives no price for them: %d."
+msgstr "Wiersze pominięte, ponieważ OUTSCALE nie podaje ich ceny: %d."
+
+msgid ""
+"Monthly consumption per resource, read on request from the OUTSCALE API."
+msgstr ""
+"Miesięczne zużycie według zasobu, odczytywane na żądanie z API OUTSCALE."
+
+msgid ""
+"A binding amount: OUTSCALE gives its consumption for information, only the "
+"invoice is binding. A line without a price is counted and left out, never "
+"estimated."
+msgstr ""
+"Wiążącej kwoty: OUTSCALE podaje zużycie informacyjnie, wiążąca jest tylko "
+"faktura. Wiersz bez ceny jest liczony i pomijany, nigdy szacowany."
+
+msgid ""
+"A detail per day: the plugin asks for one total per month and resource. "
+"These costs are therefore left out of the anomaly detection."
+msgstr ""
+"Podziału na dni: wtyczka pobiera jedną sumę na miesiąc i zasób. Dlatego "
+"koszty te są pomijane w wykrywaniu anomalii."
+
+msgid "Also read the linked accounts"
+msgstr "Odczytuj także konta powiązane"
+
+msgid ""
+"Create an EIM user whose policy only allows the api:ReadConsumptionAccount "
+"action, then an access key for this user. The plugin only reads the "
+"consumption: it changes nothing at OUTSCALE. The keys are encrypted by GLPI "
+"and never shown again."
+msgstr ""
+"Utwórz użytkownika EIM, którego polityka zezwala tylko na działanie "
+"api:ReadConsumptionAccount, a następnie klucz dostępu dla tego użytkownika. "
+"Wtyczka tylko odczytuje zużycie: niczego nie zmienia w OUTSCALE. Klucze są "
+"szyfrowane przez GLPI i nigdy więcej nie są pokazywane."
+
+msgid ""
+"Only for the key of a paying account: OUTSCALE returns nothing to a linked "
+"account that asks for this."
+msgstr ""
+"Tylko dla klucza konta płacącego: OUTSCALE nie zwraca nic kontu powiązanemu, "
+"które o to prosi."
+
+msgid ""
+"The region of your OUTSCALE account; one account here per region. Changing "
+"it requires entering the two keys again."
+msgstr ""
+"Region Twojego konta OUTSCALE; tutaj jedno konto na region. Jego zmiana "
+"wymaga ponownego wprowadzenia obu kluczy."
+
+msgid "With the linked accounts"
+msgstr "Z kontami powiązanymi"
+
+msgid ""
+"Reads the monthly consumption per resource, up to yesterday. OUTSCALE gives "
+"one total per month, without a detail per day. The current month is "
+"corrected at each read; a closed month never changes. A failed read writes "
+"nothing."
+msgstr ""
+"Odczytuje miesięczne zużycie według zasobu, do wczoraj. OUTSCALE podaje "
+"jedną sumę na miesiąc, bez podziału na dni. Bieżący miesiąc jest korygowany "
+"przy każdym odczycie; zamknięty miesiąc nigdy się nie zmienia. Nieudany "
+"odczyt niczego nie zapisuje."
+
+msgid "Project with its tickets and changes"
+msgstr "Projekt z jego zgłoszeniami i zmianami"
+
+msgid "This project"
+msgstr "Ten projekt"
+
+msgid "Estimate of"
+msgstr "Szacunek dla"
+
+msgid ""
+"Partial total: your profile cannot read some of the linked tickets or "
+"changes. Their estimates, if any, are not counted."
+msgstr ""
+"Suma częściowa: Twój profil nie może odczytać niektórych powiązanych "
+"zgłoszeń lub zmian. Ich szacunki, jeśli istnieją, nie są wliczane."
+
+msgid ""
+"Adds the estimates of the tickets and changes linked to this project, and of "
+"the tickets linked to its tasks. Each one counts once. Do not enter the same "
+"resource in two of them. Sub-projects are not included."
+msgstr ""
+"Dodaje szacunki zgłoszeń i zmian powiązanych z tym projektem oraz zgłoszeń "
+"powiązanych z jego zadaniami. Każdy liczy się tylko raz. Nie wpisuj tego "
+"samego zasobu w dwóch z nich. Podprojekty nie są uwzględnione."
+
+msgid ""
+"Compared with the lines of this project only, without its tickets and "
+"changes."
+msgstr "Porównano tylko z wierszami tego projektu, bez jego zgłoszeń i zmian."

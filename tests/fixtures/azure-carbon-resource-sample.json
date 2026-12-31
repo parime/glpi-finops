@@ -1,0 +1,35 @@
+{
+  "subscriptionAccessDecisionList": [
+    {"subscriptionId": "00000000-0000-0000-0000-000000000000", "decision": "Allowed"}
+  ],
+  "value": [
+    {
+      "dataType": "ResourceItemDetailsData",
+      "latestMonthEmissions": 0.1,
+      "previousMonthEmissions": 0.05,
+      "monthOverMonthEmissionsChangeRatio": 1,
+      "monthlyEmissionsChangeValue": 0.05,
+      "itemName": "rgName1",
+      "resourceGroup": "rgGroup",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgGroup/providers/microsoft.storage/storageaccounts/rgName1",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "categoryType": "Resource",
+      "resourceType": "microsoft.storage/storageaccounts",
+      "location": "east us"
+    },
+    {
+      "dataType": "ResourceItemDetailsData",
+      "latestMonthEmissions": 2.5,
+      "previousMonthEmissions": 0.05,
+      "monthOverMonthEmissionsChangeRatio": 1,
+      "monthlyEmissionsChangeValue": 0.05,
+      "itemName": "rgName2",
+      "resourceGroup": "rgGroup",
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgGroup/providers/microsoft.storage/storageaccounts/rgName2",
+      "subscriptionId": "00000000-0000-0000-0000-000000000000",
+      "categoryType": "Resource",
+      "resourceType": "microsoft.storage/storageaccounts",
+      "location": "east us"
+    }
+  ]
+}

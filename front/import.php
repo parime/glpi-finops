@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\AiAccount;
 use GlpiPlugin\Finops\AwsAccount;
 use GlpiPlugin\Finops\AzureSubscription;
+use GlpiPlugin\Finops\Carbon\FactorSets;
 use GlpiPlugin\Finops\ClosedMonth;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
@@ -32,6 +33,7 @@ use GlpiPlugin\Finops\Import\UploadedCsv;
 use GlpiPlugin\Finops\ImportSource;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\OpenCostCluster;
+use GlpiPlugin\Finops\OutscaleAccount;
 use GlpiPlugin\Finops\OvhAccount;
 use GlpiPlugin\Finops\SangforAccount;
 use GlpiPlugin\Finops\ScalewayAccount;
@@ -196,6 +198,8 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'file_action'   => Menu::url('importsource'),
     'file_config'   => ImportSource::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
     'file_task_on'  => ImportSource::taskIsOn(),
+    // Émissions données par les fournisseurs (issue #21), si l'empreinte carbone est activée.
+    'carbon_import_url' => FactorSets::isEnabled() ? Menu::url(Menu::TAB_CARBON_IMPORT) : '',
     // Lecture des fournisseurs d'IA générative (issue #171).
     'ai_accounts'   => AiAccount::listing(),
     'ai_url'        => Menu::url('aiprovider'),
@@ -229,6 +233,10 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'scaleway_accounts' => ScalewayAccount::listing(),
     'scaleway_url'      => Menu::url('scaleway'),
     'scaleway_config'   => ScalewayAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    // Lecture des comptes OUTSCALE (issue #28).
+    'outscale_accounts' => OutscaleAccount::listing(),
+    'outscale_url'      => Menu::url('outscale'),
+    'outscale_config'   => OutscaleAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
     // Lecture des clusters Kubernetes par OpenCost (issue #131).
     'opencost_clusters' => OpenCostCluster::listing(),
     'opencost_url'      => Menu::url('opencost'),

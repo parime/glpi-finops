@@ -1,0 +1,359 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Empreinte carbone (issue #21) à côté du coût : chiffres des fournisseurs, estimations et coût sans donnée,
+   toujours dans trois colonnes. Aucun total ne les réunit. #}
+
+{% macro amounts(costs) %}
+   {% for currency, amount in costs %}
+      <div>{{ amount|number_format(2, '.', ' ') }} {{ currency }}</div>
+      {% else %}<span class="text-muted">-</span>
+   {% endfor %}
+{% endmacro %}
+
+{# Un chiffre très petit n'est pas affiché comme zéro. #}
+{% macro kilos(value) %}
+   {% if value is null %}<span class="text-muted">-</span>
+   {% elseif value > 0 and value < 0.01 %}&lt; 0.01
+   {% else %}{{ value|number_format(2, '.', ' ') }}{% endif %}
+{% endmacro %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'carbon',
+      purpose: __('This page shows the emissions linked to your costs, in kg CO2e, for complete months.', 'finops'),
+      expected: __('First look at the share of the costs without data. Read the provider figures and the estimates separately: they are not calculated the same way.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   {% if not enabled %}
+      <div class="card">
+         <div class="card-body">
+            <div class="empty">
+               <div class="empty-icon"><i class="ti ti-leaf" aria-hidden="true"></i></div>
+               <p class="empty-title">{{ __('The carbon footprint is turned off', 'finops') }}</p>
+               {% if config_url %}
+                  <div class="empty-action">
+                     <a href="{{ config_url }}" class="btn btn-primary">
+                        <i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Turn it on in the settings', 'finops') }}
+                     </a>
+                  </div>
+               {% else %}
+                  <p class="empty-subtitle text-muted">{{ __('An administrator can turn it on in the settings of the plugin.', 'finops') }}</p>
+               {% endif %}
+            </div>
+         </div>
+      </div>
+   {% else %}
+      <form method="get" action="{{ page_url }}" class="row g-2 align-items-end mb-3">
+         <div class="col-auto">
+            <label class="form-label" for="finops-carbon-group">{{ __('Detail by', 'finops') }}</label>
+            <select class="form-select" id="finops-carbon-group" name="group">
+               {% for key, label in groups %}
+                  <option value="{{ key }}"{{ key == filters.group ? ' selected' }}>{{ label }}</option>
+               {% endfor %}
+            </select>
+         </div>
+         <div class="col-auto">
+            <label class="form-label" for="finops-carbon-months">{{ __('Complete months', 'finops') }}</label>
+            <select class="form-select" id="finops-carbon-months" name="months">
+               {% for value in periods %}
+                  <option value="{{ value }}"{{ value == filters.months ? ' selected' }}>{{ value }}</option>
+               {% endfor %}
+            </select>
+         </div>
+         <div class="col-auto">
+            <label class="form-label" for="finops-carbon-method">{{ __('Provider figures', 'finops') }}</label>
+            <select class="form-select" id="finops-carbon-method" name="method">
+               {% for key, label in methods %}
+                  <option value="{{ key }}"{{ key == filters.method ? ' selected' }}>{{ label }}</option>
+               {% endfor %}
+            </select>
+         </div>
+         <div class="col-auto">
+            <button type="submit" class="btn btn-primary">
+               <i class="ti ti-filter me-1" aria-hidden="true"></i>{{ __('Filter', 'finops') }}
+            </button>
+            <a href="{{ export_url }}" class="btn btn-outline-secondary">
+               <i class="ti ti-download me-1" aria-hidden="true"></i>{{ __('Export as CSV', 'finops') }}
+            </a>
+            {% if import_url %}
+               <a href="{{ import_url }}" class="btn btn-outline-secondary">
+                  <i class="ti ti-file-import me-1" aria-hidden="true"></i>{{ __('Import a carbon file', 'finops') }}
+               </a>
+            {% endif %}
+         </div>
+         <div class="col-auto text-muted pb-2">
+            <i class="ti ti-calendar me-1" aria-hidden="true"></i>
+            <bdi>{{ from }}</bdi> <i class="ti ti-arrow-right" aria-hidden="true"></i> <bdi>{{ to }}</bdi>
+         </div>
+      </form>
+
+      {% if rows is empty %}
+         <div class="alert alert-info" role="status">
+            <i class="ti ti-info-circle me-1" aria-hidden="true"></i>
+            {{ __('No cost and no emission on these months. Choose a longer period, or import costs.', 'finops') }}
+         </div>
+      {% else %}
+         <div class="row row-cards mb-3">
+            {% for part in [
+               {
+                  key: 'provider', icon: 'ti-building-factory-2', color: 'bg-success-subtle text-success-emphasis',
+                  title: __('Provider figures', 'finops'), kilos: summary.provider_kg,
+                  hint: methods[filters.method] ~ ', ' ~ __('calculated by the provider', 'finops'),
+               },
+               {
+                  key: 'estimate', icon: 'ti-calculator', color: 'bg-warning-subtle text-warning-emphasis',
+                  title: __('Estimates, not measured', 'finops'), kilos: summary.estimate_kg,
+                  hint: __('amount spent x factor', 'finops'),
+               },
+               {
+                  key: 'none', icon: 'ti-help', color: 'bg-secondary-subtle text-secondary-emphasis',
+                  title: __('Costs without carbon data', 'finops'), kilos: null,
+                  hint: __('neither given nor estimated', 'finops'),
+               },
+            ] %}
+               <div class="col-md-4">
+                  <div class="card card-sm h-100">
+                     <div class="card-body d-flex">
+                        <span class="avatar me-3 {{ part.color }}"><i class="ti {{ part.icon }}" aria-hidden="true"></i></span>
+                        <div>
+                           <div class="text-muted">{{ part.title }}</div>
+                           {% if part.key != 'none' %}
+                              <div class="fw-bold fs-3">
+                                 {% if part.kilos is null %}{{ __('None', 'finops') }}{% else %}{{ _self.kilos(part.kilos) }} kg CO2e{% endif %}
+                              </div>
+                           {% endif %}
+                           {% for currency, share in shares %}
+                              <div class="{{ part.key == 'none' ? 'fw-bold fs-3' }}">
+                                 {{ __('%1$s %% of the costs in %2$s', 'finops')|format(share[part.key]|number_format(1, '.', ' '), currency) }}
+                              </div>
+                           {% endfor %}
+                           <div class="small text-muted">{{ part.hint }}</div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            {% endfor %}
+         </div>
+         <p class="text-muted">
+            <i class="ti ti-info-circle me-1" aria-hidden="true"></i>
+            {{ __('The provider figures and the estimates are not added together: different methods, different scopes. A cost is in one of the three parts only.', 'finops') }}
+         </p>
+
+         {% if shared %}
+            <div class="alert alert-info" role="status" style="max-width: 1100px;">
+               <i class="ti ti-chart-pie me-1" aria-hidden="true"></i>
+               {{ __('Some provider files give no figure by resource. The total of the account is then shared between its costs, in proportion: it becomes an estimate, in the orange column.', 'finops') }}
+            </div>
+         {% endif %}
+
+         <div class="card mb-3">
+            <div class="card-header">
+               <h3 class="card-title">
+                  <i class="ti ti-leaf me-2" aria-hidden="true"></i>{{ __('Costs and emissions', 'finops') }}
+               </h3>
+            </div>
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table" id="finops-carbon-table">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ groups[filters.group] }}</th>
+                        <th scope="col" class="text-end">{{ __('Cost', 'finops') }}</th>
+                        <th scope="col" class="text-end">
+                           {{ __('Provider figure', 'finops') }}
+                           <div class="small text-muted text-lowercase">kg CO2e, {{ methods[filters.method] }}</div>
+                        </th>
+                        <th scope="col" class="text-end">
+                           <span class="badge bg-warning-subtle text-warning-emphasis">
+                              <i class="ti ti-calculator me-1" aria-hidden="true"></i>{{ __('Estimated figure', 'finops') }}
+                           </span>
+                           <div class="small text-muted text-lowercase">kg CO2e, {{ __('not measured', 'finops') }}</div>
+                        </th>
+                        <th scope="col" class="text-end">{{ __('Cost without carbon data', 'finops') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for row in rows|slice(0, max_rows) %}
+                        <tr>
+                           <td class="text-break">
+                              {% if row.url %}
+                                 <a href="{{ row.url }}" class="text-decoration-underline">{{ row.label }}</a>
+                              {% elseif row.label != '' %}{{ row.label }}
+                              {% else %}
+                                 <em>
+                                    {{- filters.group == 'application'
+                                       ? __('Without a visible application', 'finops')
+                                       : __('Not specified', 'finops') -}}
+                                 </em>
+                              {% endif %}
+                              {% if row.provider %}<div class="small text-muted">{{ row.provider }}</div>{% endif %}
+                           </td>
+                           <td class="text-end text-nowrap">{{ _self.amounts(row.costs) }}</td>
+                           <td class="text-end">
+                              {% if row.elsewhere %}
+                                 <span class="small text-muted">{{ __('given on another line', 'finops') }}</span>
+                              {% else %}{{ _self.kilos(row.provider_kg) }}{% endif %}
+                           </td>
+                           <td class="text-end">{{ _self.kilos(row.estimate_kg) }}</td>
+                           <td class="text-end text-nowrap">{{ _self.amounts(row.uncovered) }}</td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+                  <tfoot>
+                     <tr class="fw-bold">
+                        <td>{{ __('Total of each column', 'finops') }}</td>
+                        <td class="text-end text-nowrap">{{ _self.amounts(totals.costs) }}</td>
+                        <td class="text-end">{{ _self.kilos(totals.provider_kg) }}</td>
+                        <td class="text-end">{{ _self.kilos(totals.estimate_kg) }}</td>
+                        <td class="text-end text-nowrap">{{ _self.amounts(totals.uncovered) }}</td>
+                     </tr>
+                  </tfoot>
+               </table>
+            </div>
+            <div class="card-footer small text-muted">
+               {% if rows|length > max_rows %}
+                  <div>{{ __('Only the first %1$d of %2$d lines are listed; the totals and the CSV export include them all.', 'finops')|format(max_rows, rows|length) }}</div>
+               {% endif %}
+               {% if filters.group == 'service' or filters.group == 'region' %}
+                  <div>{{ __('A provider may use one name in its bill and another in its carbon file: the cost and the emissions are then on two lines, and "given on another line" says so.', 'finops') }}</div>
+               {% endif %}
+               <div>{{ __('An estimate follows the net amount paid: a credit or a discount lowers it, taxes raise it.', 'finops') }}</div>
+            </div>
+         </div>
+
+         {% if gaps is not empty %}
+            <div class="card mb-3">
+               <div class="card-header">
+                  <h3 class="card-title">
+                     <i class="ti ti-help me-2" aria-hidden="true"></i>{{ __('Why some costs have no carbon data', 'finops') }}
+                  </h3>
+               </div>
+               <div class="table-responsive">
+                  <table class="table table-vcenter card-table">
+                     <thead>
+                        <tr>
+                           <th scope="col">{{ __('Reason', 'finops') }}</th>
+                           <th scope="col" class="text-end">{{ __('Cost', 'finops') }}</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        {% for reason, costs in gaps %}
+                           <tr>
+                              <td>
+                                 {{ reasons[reason] }}
+                                 {% if reason == 'rate' and rates_url %}
+                                    <a href="{{ rates_url }}" class="text-decoration-underline">{{ __('Enter the rates', 'finops') }}</a>
+                                 {% elseif reason in ['off', 'factor'] and config_url %}
+                                    <a href="{{ config_url }}" class="text-decoration-underline">{{ __('Open the settings', 'finops') }}</a>
+                                 {% endif %}
+                              </td>
+                              <td class="text-end text-nowrap">{{ _self.amounts(costs) }}</td>
+                           </tr>
+                        {% endfor %}
+                     </tbody>
+                  </table>
+               </div>
+            </div>
+         {% endif %}
+
+         <div class="card mb-3">
+            <div class="card-header">
+               <h3 class="card-title">
+                  <i class="ti ti-book me-2" aria-hidden="true"></i>{{ __('Methods, sources and scopes', 'finops') }}
+               </h3>
+            </div>
+            <div class="card-body">
+               <h4>{{ __('Provider figures', 'finops') }}</h4>
+               <p>
+                  {{ __('Each provider calculates its figures with its own method and shares them between its customers. They cover scopes 1, 2 and 3 of the provider, which are your scope 3.', 'finops') }}
+                  {{ __('Market-based: takes into account the electricity contracts of the provider. Location-based: uses the average electricity of the place. These are two views of the same emissions: never add them.', 'finops') }}
+               </p>
+               {% if perimeter is empty %}
+                  <p class="text-muted">{{ __('No provider file imported on these months.', 'finops') }}</p>
+               {% else %}
+                  <div class="table-responsive">
+                     <table class="table table-sm table-vcenter">
+                        <thead>
+                           <tr>
+                              <th scope="col">{{ __('Provider', 'finops') }}</th>
+                              <th scope="col">{{ __('Months given', 'finops') }}</th>
+                              {% for label in methods %}<th scope="col">{{ label }}</th>{% endfor %}
+                              <th scope="col">{{ __('Scopes', 'finops') }}</th>
+                              <th scope="col">{{ __('Version of the method', 'finops') }}</th>
+                              <th scope="col">{{ __('Source', 'finops') }}</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           {% for line in perimeter %}
+                              <tr>
+                                 <td>{{ line.provider }}</td>
+                                 <td>{{ line.months|join(', ') }}</td>
+                                 {% for key in methods|keys %}
+                                    <td>
+                                       <i class="ti {{ line[key] ? 'ti-check text-success' : 'ti-minus text-muted' }}" aria-hidden="true"></i>
+                                       {{ line[key] ? __('Given', 'finops') : __('Not given', 'finops') }}
+                                    </td>
+                                 {% endfor %}
+                                 <td>1, 2, 3</td>
+                                 <td>{{ line.versions is empty ? __('Not specified', 'finops') : line.versions|join(', ') }}</td>
+                                 <td>
+                                    {% if line.url %}
+                                       <a href="{{ line.url }}" target="_blank" rel="noopener noreferrer"
+                                          class="text-decoration-underline">{{ __('Method of the provider', 'finops') }}</a>
+                                    {% endif %}
+                                 </td>
+                              </tr>
+                           {% endfor %}
+                        </tbody>
+                     </table>
+                  </div>
+               {% endif %}
+
+               <h4 class="mt-3">{{ __('Estimates', 'finops') }}</h4>
+               <p>
+                  {{ __('Estimate = amount spent x factor (spend-based method). It gives an order of magnitude and changes with prices, not only with usage: a lower price is not a lower emission.', 'finops') }}
+               </p>
+               {% if sets is empty %}
+                  <p class="text-muted mb-0">{{ __('No factor was used on these months.', 'finops') }}</p>
+               {% else %}
+                  <ul class="mb-0">
+                     {% for set in sets %}
+                        <li>
+                           <strong>{{ set.name }}</strong> {{ set.version }}, {{ set.published_on }},
+                           {% if set.source starts with 'https://' %}
+                              <a href="{{ set.source }}" target="_blank" rel="noopener noreferrer"
+                                 class="text-decoration-underline">{{ set.source }}</a>
+                           {%- else %}{{ set.source }}{% endif %}, {{ set.license }}.
+                           {% if set.builtin %}
+                              {{ __('Average of the United States for data processing and hosting, 0.093 kg CO2e per 2022 dollar, for the whole supply chain. It knows neither the region nor the service, and prices since 2022 are not corrected.', 'finops') }}
+                           {% endif %}
+                        </li>
+                     {% endfor %}
+                  </ul>
+               {% endif %}
+
+               {% if carbon_plugin %}
+                  <p class="mt-3 mb-0">
+                     <i class="ti ti-plug me-1" aria-hidden="true"></i>
+                     {{ __('The Carbon plugin of GLPI is active: it calculates the footprint of the computers, monitors and network equipment. Those emissions are not repeated here.', 'finops') }}
+                  </p>
+               {% endif %}
+            </div>
+         </div>
+      {% endif %}
+   {% endif %}
+</div>

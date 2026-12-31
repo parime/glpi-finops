@@ -23,6 +23,7 @@ dans GLPI et les relie aux actifs qu'ils financent.
   rapport par mois terminé, principal de service en lecture seule), Google Cloud
   (export de facturation lu dans BigQuery, volume estimé puis borné), OVHcloud (factures et consommation Public Cloud),
   Scaleway (consommation mensuelle par projet et catégorie de produit),
+  OUTSCALE (consommation mensuelle par ressource),
   IA générative (coûts OpenAI et Anthropic par projet, modèle et clé d'API) et Sangfor SCP
   (machines virtuelles chiffrées selon votre grille de prix).
 - **Virtualisation sur site** : coût par machine et par jour sous Proxmox VE et VMware vSphere (API en lecture
@@ -31,6 +32,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
   capacité inutilisée à part. Il répartit le coût des nœuds déjà importé, sans jamais gonfler un total.
 - **Services conteneurisés** : avec le plugin Inventaire Docker, le coût de chaque service d'après celui de son
   hôte, et ce qu'il réserve au-delà de sa consommation mesurée, en devise.
+- **Empreinte carbone** à côté des coûts (désactivée par défaut) : chiffres d'AWS, d'Azure et de Google Cloud importés,
+  estimation facultative et étiquetée comme telle, part des coûts sans donnée toujours affichée.
 - **Licences Microsoft 365** achetées, attribuées et inutilisées (Microsoft Graph, lecture seule) :
   économie mensuelle estimée et ticket de revue ; aucun nom enregistré, rien d'ajouté aux totaux.
 - **Contrats et licences de GLPI** à côté des coûts importés, répartis dans le temps : désactivé par
@@ -65,6 +68,9 @@ dans GLPI et les relie aux actifs qu'ils financent.
   projection de fin de période, notifications, ticket proposé en cas de dépassement.
 - **Commandes** imputées aux budgets GLPI ou FinOps, sur activation : réceptions, factures, demande d'achat
   par ticket, montant engagé et disponible, sans compter deux fois ce qui est commandé puis facturé.
+- **Estimation avant déploiement** sur un ticket, un changement ou un projet (avec le total de ses tickets et
+  changements), sur activation : lignes saisies, fichier Infracost, prix publics d'Azure ou grille sur site,
+  reste sur le budget visé, puis comparaison au coût réel.
 - **Anomalies de coût** par fournisseur et par service, méthode expliquée à l'écran.
 - **Prévisions et tendances** : projection de fin de mois, prévision à trois mois avec fourchette.
 - **Étiquettes virtuelles** : vos règles complètent ou regroupent les étiquettes du fournisseur, avec aperçu,

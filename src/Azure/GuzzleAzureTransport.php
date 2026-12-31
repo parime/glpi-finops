@@ -37,13 +37,17 @@ final class GuzzleAzureTransport implements AzureTransport
     /**
      * @param bool $allowSelfSigned Certificat non vérifié, sur choix explicite de l'administrateur.
      * @param bool $rawBody Corps tel qu'il est stocké, sans décompresser un objet marqué « gzip ».
+     * @param int|null $maxSeconds Durée totale au plus d'une réponse ; sinon 120 secondes sans donnée reçue.
      */
-    public function __construct(bool $allowSelfSigned = false, bool $rawBody = false)
-    {
+    public function __construct(
+        bool $allowSelfSigned = false,
+        bool $rawBody = false,
+        private readonly ?int $maxSeconds = null
+    ) {
         global $CFG_GLPI;
 
-        $options = ['timeout' => 120, 'connect_timeout' => 5, 'http_errors' => false, 'allow_redirects' => false,
-            'verify' => !$allowSelfSigned, 'decode_content' => !$rawBody];
+        $options = ['timeout' => $maxSeconds ?? 120, 'connect_timeout' => 5, 'http_errors' => false,
+            'allow_redirects' => false, 'verify' => !$allowSelfSigned, 'decode_content' => !$rawBody];
         $options += Http::proxyOption((array) $CFG_GLPI);
         $this->client = new Client($options);
     }
@@ -57,12 +61,17 @@ final class GuzzleAzureTransport implements AzureTransport
         if ($body !== '') {
             $options['body'] = $body;
         }
+        $deadline = $this->maxSeconds === null ? INF : microtime(true) + $this->maxSeconds;
         try {
             $response = $this->client->request($method, $url, $options);
             $stream = $response->getBody();
             $content = '';
             while (!$stream->eof() && strlen($content) <= $maxBytes) {
                 $content .= $stream->read(65536);
+                if (microtime(true) > $deadline) {
+                    $stream->close();
+                    throw new AzureException(AzureException::R_NETWORK, 'timeout');
+                }
             }
             $stream->close();
         } catch (GuzzleException $e) {

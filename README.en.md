@@ -22,6 +22,7 @@ they pay for.
   per finished month, read-only service principal), Google Cloud (billing export read in
   BigQuery, volume estimated then limited), OVHcloud (invoices and Public Cloud usage),
   Scaleway (monthly consumption per project and product category),
+  OUTSCALE (monthly consumption per resource),
   generative AI (OpenAI and Anthropic costs per project, model and API key) and Sangfor SCP (virtual
   machines costed from a price grid you set).
 - **On-premises virtualization**: cost per machine and per day on Proxmox VE and VMware vSphere (read-only API)
@@ -30,6 +31,8 @@ they pay for.
   shown apart. It splits the cost of the nodes already imported and never inflates a total.
 - **Containerized services**: with the Docker Inventory plugin, the cost of each service from the cost of its
   host, and what it reserves above its measured usage, as an amount.
+- **Carbon footprint** next to the costs (off by default): figures of AWS, Azure and Google Cloud imported, optional
+  estimate labelled as such, share of the costs without data always shown.
 - **Microsoft 365 licenses** bought, assigned and unused (Microsoft Graph, read only): estimated
   monthly saving and review ticket; no name stored, nothing added to the totals.
 - **Provider dependency**: share of each provider in the spending, linked GLPI suppliers and, with GRC
@@ -63,6 +66,9 @@ they pay for.
   projection, notifications, proposed ticket when a budget is overrun.
 - **Purchase orders** charged to the GLPI or FinOps budgets, once turned on: receipts, invoices, purchase
   request by ticket, committed and available amounts, never counting twice what is ordered then invoiced.
+- **Estimate before deployment** on a ticket, a change or a project (with the total of its tickets and changes),
+  once turned on: lines entered by hand, Infracost file, Azure public prices or on-premises price list, what is left
+  on the budget, then comparison with the actual cost.
 - **Cost anomalies** per provider and service, method explained on screen.
 - **Forecasts and trends**: month-end projection, three-month forecast with a confidence range.
 - **Virtual tags**: your own rules fill in or group the provider tags, with a preview, without changing

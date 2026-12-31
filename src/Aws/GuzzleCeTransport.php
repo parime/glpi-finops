@@ -25,7 +25,7 @@ use GuzzleHttp\Exception\GuzzleException;
 
 /**
  * Transport réel : client HTTP livré avec GLPI, derrière le proxy de la configuration de GLPI.
- * Seulement des POST vers l'adresse fixe de Cost Explorer, sans suivre de redirection.
+ * Seulement des POST vers une adresse fixe (Cost Explorer, API OUTSCALE), sans suivre de redirection.
  * En GLPI 11, une adresse refusée par la liste d'adresses autorisées côté serveur de GLPI
  * (GLPI_SERVERSIDE_URL_ALLOWLIST ; protocole et hôte, voir Compat\Http::allowlistUrl()) n'est
  * jamais appelée (motif R_URL_NOT_ALLOWED).

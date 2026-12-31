@@ -157,6 +157,8 @@
             </div>
          </div>
       </form>
+      {# Empreinte carbone (issue #21). #}
+      {% include '@finops/_config_carbon.html.twig' %}
    {% elseif tab == 'setup' %}
       {% include '@finops/_setup_wizard.html.twig' %}
    {% elseif tab == 'native' %}
@@ -221,6 +223,7 @@
       {% include '@finops/_gcp_accounts.html.twig' %}
       {% include '@finops/_m365_tenants.html.twig' %}
       {% include '@finops/_ovh_accounts.html.twig' %}
+      {% include '@finops/_outscale_accounts.html.twig' %}
       {% include '@finops/_scaleway_accounts.html.twig' %}
       {% include '@finops/_sangfor_accounts.html.twig' %}
       {% include '@finops/_virt_platforms.html.twig' %}

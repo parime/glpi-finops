@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops;
 
+use GlpiPlugin\Finops\Carbon\FactorSets;
+
 /**
  * Réglages du plugin, enregistrés dans la configuration de GLPI (contexte plugin:finops) et
  * modifiés seulement depuis la page de configuration du plugin (front/config.php).
@@ -65,11 +67,17 @@ final class Config
         'native_contracts' => '0',
         'native_licenses'  => '0',
         'native_currency'  => '',
+        // Empreinte carbone (issue #21) : désactivée, et aucun jeu de facteurs, donc aucune estimation.
+        'carbon_enabled'    => '0',
+        'carbon_factor_set' => '',
         // Commandes imputées aux budgets (issue #140) : désactivées, montants comparés hors taxe (net) ou taxe
         // comprise (gross), et demande d'achat validée exigée avant de valider une commande.
         'purchase_orders'  => '0',
         'purchase_basis'   => PurchaseMath::BASIS_NET,
         'purchase_request' => '0',
+        // Estimations avant déploiement (issue #170) : désactivées, et lecture des prix publics d'Azure à part.
+        'estimates'        => '0',
+        'estimates_azure'  => '0',
         // Ressources sous-utilisées (issue #8) : seuil CPU (%), fenêtre d'observation (jours) et
         // économie estimée d'un redimensionnement (% du coût mensuel).
         'underused_cpu'         => '5',
@@ -229,6 +237,25 @@ final class Config
     }
 
     /**
+     * Empreinte carbone (issue #21), onglet Général : activation et jeu de facteurs des estimations.
+     *
+     * @param array<string, mixed> $input
+     * @return bool Faux si le jeu est inconnu : rien n'est enregistré.
+     */
+    public static function saveCarbon(array $input): bool
+    {
+        $set = is_string($input['carbon_factor_set'] ?? null) ? $input['carbon_factor_set'] : '';
+        if ($set !== '' && !isset(FactorSets::all()[$set])) {
+            return false;
+        }
+        \Config::setConfigurationValues(self::CONTEXT, [
+            'carbon_enabled' => empty($input['carbon_enabled']) ? '0' : '1', 'carbon_factor_set' => $set,
+        ]);
+
+        return true;
+    }
+
+    /**
      * Commandes imputées aux budgets (issue #140).
      *
      * @param array<string, mixed> $input
@@ -240,6 +267,19 @@ final class Config
             'purchase_orders'  => empty($input['purchase_orders']) ? '0' : '1',
             'purchase_basis'   => $gross ? PurchaseMath::BASIS_GROSS : PurchaseMath::BASIS_NET,
             'purchase_request' => empty($input['purchase_request']) ? '0' : '1',
+        ]);
+    }
+
+    /**
+     * Estimations avant déploiement (issue #170), onglet Commandes et estimations.
+     *
+     * @param array<string, mixed> $input
+     */
+    public static function saveEstimates(array $input): void
+    {
+        \Config::setConfigurationValues(self::CONTEXT, [
+            'estimates'       => empty($input['estimates']) ? '0' : '1',
+            'estimates_azure' => empty($input['estimates_azure']) ? '0' : '1',
         ]);
     }
 

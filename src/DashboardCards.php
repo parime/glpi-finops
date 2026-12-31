@@ -28,6 +28,7 @@ use GlpiPlugin\Finops\Install\GcpTables;
 use GlpiPlugin\Finops\Install\ImportSourceTables;
 use GlpiPlugin\Finops\Install\M365Tables;
 use GlpiPlugin\Finops\Install\OpenCostTables;
+use GlpiPlugin\Finops\Install\OutscaleTables;
 use GlpiPlugin\Finops\Install\OvhTables;
 use GlpiPlugin\Finops\Install\SangforTables;
 use GlpiPlugin\Finops\Install\ScalewayTables;
@@ -465,6 +466,7 @@ final class DashboardCards
             GcpTables::ACCOUNTS,
             ImportSourceTables::SOURCES,
             M365Tables::TENANTS,
+            OutscaleTables::ACCOUNTS,
             OvhTables::ACCOUNTS,
             SangforTables::ACCOUNTS,
             ScalewayTables::ACCOUNTS,
