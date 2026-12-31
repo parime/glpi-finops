@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Coût des applications (issue #16), Gestion > FinOps > Coûts : une table par monnaie, puis les
    applications dont aucun coût n'est connu. #}
 
@@ -116,11 +118,11 @@
                            {% for nature, label in natures %}
                               <td class="text-end text-nowrap">
                                  {% if row.values[nature] is defined %}
-                                    {{ row.values[nature]|number_format(2, '.', ' ') }}
+                                    {{ fmt.number(row.values[nature]) }}
                                  {% else %}-{% endif %}
                               </td>
                            {% endfor %}
-                           <td class="text-end text-nowrap fw-bold">{{ row.total|number_format(2, '.', ' ') }}</td>
+                           <td class="text-end text-nowrap fw-bold">{{ fmt.number(row.total) }}</td>
                            <td>{{ _self.notes(row) }}</td>
                            {% if grc %}<td>{{ _self.processes(processes[row.id]|default([])) }}</td>{% endif %}
                         </tr>
@@ -130,7 +132,7 @@
                      <tr class="fw-bold">
                         <td colspan="{{ 1 + natures|length }}">{{ __('Total', 'finops') }}</td>
                         <td class="text-end text-nowrap">
-                           {{ table.total|number_format(2, '.', ' ') }} {{ table.currency }}
+                           {{ fmt.number(table.total) }} {{ table.currency }}
                         </td>
                         <td colspan="{{ grc ? 2 : 1 }}"></td>
                      </tr>

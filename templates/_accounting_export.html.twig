@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Export comptable (issue #22), dans Gestion > FinOps > Répartition : coûts d'un mois par entité et
    centre de coût, au format réglé dans la configuration ; mois clos et journal des exports, des
    entités de la session. Exporter : droit UPDATE ; rouvrir un mois : droit PURGE (vérifiés par
@@ -82,7 +84,7 @@
                <tbody>
                   {% for closed in accounting.closed %}
                      <tr>
-                        <td>{{ closed.month }}</td>
+                        <td>{{ fmt.month(closed.month) }}</td>
                         <td>{{ closed.entities|join(', ') }}</td>
                         <td>{{ closed.user }}</td>
                         <td>{{ closed.date }}</td>
@@ -132,7 +134,7 @@
                            {{ entry.action_label }}
                            {% if entry.closing %}{% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Month closed', 'finops')} %}{% endif %}
                         </td>
-                        <td>{{ entry.month }}</td>
+                        <td>{{ fmt.month(entry.month) }}</td>
                         <td>{{ entry.entity }}{% if entry.recursive %} <span class="text-muted small">({{ __('Child entities') }})</span>{% endif %}</td>
                         <td>{{ entry.user }}</td>
                         <td>

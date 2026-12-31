@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Onglet Support de la configuration (issue #166, vue client et coûts de ticket #156) : tarif horaire par
    défaut, catégories de tâches non facturables, tarif propre à un technicien. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
@@ -72,7 +74,7 @@
                {% for rate in support_rates %}
                   <tr>
                      <td>{{ rate.technician }}</td>
-                     <td class="text-end">{{ rate.rate|number_format(2, '.', ' ') }} {{ rate.currency }}</td>
+                     <td class="text-end">{{ fmt.number(rate.rate) }} {{ rate.currency }}</td>
                      <td class="text-end">
                         <form method="post" action="">
                            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />

@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Tickets hors contrat (issue #156), Gestion > FinOps > Coûts > Tickets hors contrat : temps d'aucun forfait. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 
@@ -68,7 +70,7 @@
          <div class="card-header">
             <h3 class="card-title"><i class="ti ti-file-off me-2"></i>{{ __('Tickets outside any contract', 'finops') }}</h3>
             {% if report.rows is not empty %}
-               <div class="card-actions text-muted">{{ __('Tickets: %1$d, hours: %2$s', 'finops')|format(report.rows|length, report.hours|number_format(2, '.', ' ')) }}</div>
+               <div class="card-actions text-muted">{{ __('Tickets: %1$d, hours: %2$s', 'finops')|format(report.rows|length, fmt.number(report.hours)) }}</div>
             {% endif %}
          </div>
          {% if report.rows is empty %}
@@ -98,7 +100,7 @@
                            <td><a class="text-decoration-underline" href="{{ row.url }}">#{{ row.id }}</a> {{ row.name }}</td>
                            <td>{{ row.entity }}</td>
                            <td>{{ row.tasks }}<div class="small text-muted text-nowrap">{{ row.first }}{% if row.last != row.first %} - {{ row.last }}{% endif %}</div></td>
-                           <td class="text-end fw-bold">{{ row.hours|number_format(2, '.', ' ') }}</td>
+                           <td class="text-end fw-bold">{{ fmt.number(row.hours) }}</td>
                            <td>
                               {% include '@finops/_badge.html.twig' with reasons[row.reason] %}
                               {% for contract in row.contracts %}<div class="small">{% if contract.url %}<a class="text-decoration-underline" href="{{ contract.url }}">{{ contract.name }}</a>{% else %}{{ contract.name }}{% endif %}</div>{% endfor %}

@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Dernier inventaire d'une plateforme de virtualisation (issue #10) : machines et allocations, coût, jours
    lus et jours sans lecture, rattachement de chaque machine à un ordinateur de GLPI. #}
 <div class="container-fluid mt-2">
@@ -47,7 +49,7 @@
             {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s vCPU allocated', 'finops')|format(inventory.totals.vcpu)} %}
             {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s GB of memory allocated', 'finops')|format((inventory.totals.memory_mb / 1024)|round(1))} %}
             {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s GB of disk allocated', 'finops')|format((inventory.totals.disk_mb / 1024)|round(1))} %}
-            {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Cost of a full month in this state: %s', 'finops')|format(inventory.totals.cost|number_format(2, '.', ' ') ~ ' ' ~ platform.currency)} %}
+            {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Cost of a full month in this state: %s', 'finops')|format(fmt.number(inventory.totals.cost) ~ ' ' ~ platform.currency)} %}
             {% if inventory.totals.without_cost %}
                {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('%s without a cost', 'finops')|format(inventory.totals.without_cost)} %}
             {% endif %}
@@ -61,7 +63,7 @@
             <ul class="mb-0">
                {% for month in inventory.coverage %}
                   <li>
-                     <strong>{{ month.month }}{{ month.host ? ', ' ~ month.host : '' }}</strong>{{ _n(': %s day with a cost.', ': %s days with a cost.', month.read, 'finops')|format(month.read) }}
+                     <strong>{{ fmt.month(month.month) }}{{ month.host ? ', ' ~ month.host : '' }}</strong>{{ _n(': %s day with a cost.', ': %s days with a cost.', month.read, 'finops')|format(month.read) }}
                      {% if month.missing is not empty %}
                         <span class="text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Days without a cost (not read, price missing or month closed): %s.', 'finops')|format(month.missing|map(day => day|slice(8, 2))|join(', ')) }}</span>
                      {% endif %}
@@ -118,7 +120,7 @@
                         </td>
                         <td class="text-end">
                            {% if vm.monthly_cost is not null %}
-                              {{ vm.monthly_cost|number_format(2, '.', ' ') }} {{ platform.currency }}
+                              {{ fmt.number(vm.monthly_cost) }} {{ platform.currency }}
                            {% elseif vm.is_readable %}
                               {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Price missing', 'finops')} %}
                               {% if config_url %}<div class="small mt-1"><a class="text-decoration-underline" href="{{ config_url }}">{{ __('Set the prices', 'finops') }}</a></div>{% endif %}

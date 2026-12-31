@@ -13,5 +13,7 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Période affichée : un seul mois s'écrit une fois, sinon « du premier au dernier ». Reçoit from et to. #}
-{{ from == to ? from : __('From %1$s to %2$s', 'finops')|format(from, to) }}
+{{ from == to ? fmt.month(from) : __('From %1$s to %2$s', 'finops')|format(fmt.month(from), fmt.month(to)) }}

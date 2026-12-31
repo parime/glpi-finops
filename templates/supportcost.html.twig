@@ -13,12 +13,14 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Rapport des coûts du support (issue #166), Gestion > FinOps > Coûts > Coûts du support : filtres,
    totaux, regroupement choisi, tendance mensuelle. Un montant non saisi s'affiche « - », jamais 0. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import _self as ui %}
 
-{% macro number(value) %}{% if value is null %}<span class="text-muted">-</span>{% else %}{{ value|number_format(2, '.', ' ') }}{% endif %}{% endmacro %}
+{% macro number(value) %}{% if value is null %}<span class="text-muted">-</span>{% else %}{{ fmt.number(value) }}{% endif %}{% endmacro %}
 
 {% macro cells(row) %}
    {% import _self as ui %}
@@ -152,8 +154,8 @@
                <tbody>
                   {% for row in report.months %}
                      <tr>
-                        <td>{{ row.month }}</td>{{ ui.cells(row) }}
-                        <td class="text-end">{% if row.change is null %}<span class="text-muted">-</span>{% else %}{{ row.change > 0 ? '+' : '' }}{{ row.change|number_format(1, '.', ' ') }} %{% endif %}</td>
+                        <td>{{ fmt.month(row.month) }}</td>{{ ui.cells(row) }}
+                        <td class="text-end">{% if row.change is null %}<span class="text-muted">-</span>{% else %}{{ row.change > 0 ? '+' : '' }}{{ fmt.number(row.change, 1) }} %{% endif %}</td>
                      </tr>
                   {% endfor %}
                </tbody>

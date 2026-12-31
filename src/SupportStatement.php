@@ -742,7 +742,7 @@ final class SupportStatement
 
         return ['done' => $done, 'message' => sprintf($done
             ? __('Month %s closed for this customer.', 'finops')
-            : __('Month %s is already closed for this customer.', 'finops'), $month)];
+            : __('Month %s is already closed for this customer.', 'finops'), Display::month($month))];
     }
 
     /**
@@ -757,6 +757,6 @@ final class SupportStatement
 
         return ['done' => $done, 'message' => sprintf($done
             ? __('Month %s reopened for this customer.', 'finops')
-            : __('Month %s is not closed for this customer.', 'finops'), $filters['month'])];
+            : __('Month %s is not closed for this customer.', 'finops'), Display::month($filters['month']))];
     }
 }

@@ -13,13 +13,15 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Recommandations d'économies des fournisseurs (issue #132), sous-page de l'onglet Optimisation :
    économies identifiées et réalisées par devise, sources lues, recommandations avec leur ressource,
    leur actif, leur suivi (à étudier, retenue, écartée avec motif) et le ticket proposé. Rien n'est
    appliqué chez le fournisseur. #}
 {% import _self as ui %}
 
-{% macro money(amount, currency) %}{{ amount|number_format(2, '.', ' ') }} {{ currency }}{% endmacro %}
+{% macro money(amount, currency) %}{{ fmt.number(amount) }} {{ currency }}{% endmacro %}
 
 {% macro amounts(byCurrency) %}
    {% for currency, amount in byCurrency %}<div>{{ _self.money(amount, currency) }}</div>{% else %}<div>0.00</div>{% endfor %}

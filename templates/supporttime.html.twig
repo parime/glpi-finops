@@ -13,14 +13,16 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Relevé mensuel du temps passé par client (issue #166), Gestion > FinOps > Coûts > Temps passé par
    client : client et mois, totaux, une ligne par client puis une par tâche, export, clôture. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import _self as ui %}
 
-{% macro amounts(amounts) %}{% if amounts is empty %}<span class="text-muted">-</span>{% else %}{% for currency, amount in amounts %}<div class="text-nowrap">{{ amount|number_format(2, '.', ' ') }} {{ currency }}</div>{% endfor %}{% endif %}{% endmacro %}
+{% macro amounts(amounts) %}{% if amounts is empty %}<span class="text-muted">-</span>{% else %}{% for currency, amount in amounts %}<div class="text-nowrap">{{ fmt.number(amount) }} {{ currency }}</div>{% endfor %}{% endif %}{% endmacro %}
 
-{% macro hours(value) %}{{ value > 0 ? value|number_format(2, '.', ' ') : '-' }}{% endmacro %}
+{% macro hours(value) %}{{ value > 0 ? fmt.number(value) : '-' }}{% endmacro %}
 
 {% macro hidden(filters) %}
    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
@@ -115,7 +117,7 @@
          <div class="card mb-3">
             <div class="card-header">
                <h3 class="card-title"><i class="ti ti-building me-2"></i>{{ __('Summary by customer', 'finops') }}</h3>
-               <div class="card-actions text-muted small">{{ filters.month }}</div>
+               <div class="card-actions text-muted small">{{ fmt.month(filters.month) }}</div>
             </div>
             <div class="table-responsive">
                <table class="table table-sm table-hover card-table mb-0" id="finops-time-clients">
@@ -197,9 +199,9 @@
                               <td>{{ credit.name }}</td>
                               <td class="text-nowrap">{{ credit.begin_date }} - {{ credit.end_date }}</td>
                               <td class="text-end">{{ ui.hours(credit.available) }} {{ credit.unit_suffix }}</td>
-                              <td class="text-end">{{ credit.month_consumed|number_format(2, '.', ' ') }} {{ credit.unit_suffix }}</td>
-                              <td class="text-end">{{ credit.consumed|number_format(2, '.', ' ') }} {{ credit.unit_suffix }}</td>
-                              <td class="text-end{{ credit.remaining < 0 ? ' text-danger fw-bold' : '' }}">{{ credit.remaining|number_format(2, '.', ' ') }} {{ credit.unit_suffix }}</td>
+                              <td class="text-end">{{ fmt.number(credit.month_consumed) }} {{ credit.unit_suffix }}</td>
+                              <td class="text-end">{{ fmt.number(credit.consumed) }} {{ credit.unit_suffix }}</td>
+                              <td class="text-end{{ credit.remaining < 0 ? ' text-danger fw-bold' : '' }}">{{ fmt.number(credit.remaining) }} {{ credit.unit_suffix }}</td>
                            </tr>
                         {% endfor %}
                      {% endfor %}
@@ -276,10 +278,10 @@
                            <td><a class="text-decoration-underline" href="{{ path('/front/ticket.form.php') }}?id={{ line.tickets_id }}">#{{ line.tickets_id }}</a> {{ line.ticket }}</td>
                            <td>{% if line.technician %}{{ line.technician }}{% else %}<span class="text-muted">{{ __('Without technician', 'finops') }}</span>{% endif %}</td>
                            <td>{% if line.category %}{{ line.category }}{% else %}<span class="text-muted">-</span>{% endif %}</td>
-                           <td class="text-end">{% if line.seconds > 0 %}{{ (line.seconds / 3600)|number_format(2, '.', ' ') }}{% else %}<span class="text-muted">{{ __('Not entered', 'finops') }}</span>{% endif %}</td>
+                           <td class="text-end">{% if line.seconds > 0 %}{{ fmt.number(line.seconds / 3600) }}{% else %}<span class="text-muted">{{ __('Not entered', 'finops') }}</span>{% endif %}</td>
                            <td>{% include '@finops/_badge.html.twig' with statuses[line.status] ?? {kind: 'neutral', label: line.status} %}</td>
-                           <td class="text-end">{% if line.rate is not null %}{{ line.rate|number_format(2, '.', ' ') }} {{ line.currency }}{% elseif line.status == 'billable' %}<span class="text-muted">{{ __('No rate', 'finops') }}</span>{% else %}<span class="text-muted">-</span>{% endif %}</td>
-                           <td class="text-end">{% if line.amount is not null %}{{ line.amount|number_format(2, '.', ' ') }} {{ line.currency }}{% elseif line.status == 'billable' %}<span class="text-muted">{{ __('Unknown', 'finops') }}</span>{% else %}<span class="text-muted">-</span>{% endif %}</td>
+                           <td class="text-end">{% if line.rate is not null %}{{ fmt.number(line.rate) }} {{ line.currency }}{% elseif line.status == 'billable' %}<span class="text-muted">{{ __('No rate', 'finops') }}</span>{% else %}<span class="text-muted">-</span>{% endif %}</td>
+                           <td class="text-end">{% if line.amount is not null %}{{ fmt.number(line.amount) }} {{ line.currency }}{% elseif line.status == 'billable' %}<span class="text-muted">{{ __('Unknown', 'finops') }}</span>{% else %}<span class="text-muted">-</span>{% endif %}</td>
                         </tr>
                      {% endfor %}
                   </tbody>

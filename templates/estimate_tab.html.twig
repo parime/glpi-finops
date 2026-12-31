@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Onglet « Estimation FinOps » d'un ticket, d'un changement ou d'un projet (issue #170) : totaux, budget visé, coût
    réel, lignes, puis les façons d'en ajouter (saisie, grille sur site, prix publics d'Azure, fichier d'Infracost). #}
 {% import '@finops/_purchase.html.twig' as p %}
@@ -36,7 +38,7 @@
    <div class="text-muted small">{{ label }}</div>
    <div class="h2 mb-0">{{ p.money(total.total, currency) }}</div>
    {% if total.uncounted is not empty %}
-      {% set amounts = total.uncounted|map(r => r.amount|number_format(2, '.', ' ') ~ ' ' ~ r.currency)|join(', ') %}
+      {% set amounts = total.uncounted|map(r => fmt.number(r.amount) ~ ' ' ~ r.currency)|join(', ') %}
       <div class="small text-warning-emphasis">
          <i class="ti ti-alert-triangle me-1"></i>
          {{ __('Not converted, no exchange rate for this month: %s.', 'finops')|format(amounts) }}
@@ -215,12 +217,12 @@
                <div class="alert {{ budget.left < 0 ? 'alert-danger' : 'alert-info' }} mt-2 mb-0" role="note">
                   <i class="ti {{ budget.left < 0 ? 'ti-alert-octagon' : 'ti-info-circle' }} me-2"></i>
                   {{ _n('Estimate over %1$d month: %2$s.', 'Estimate over %1$d months: %2$s.', budget.months, 'finops')
-                     |format(budget.months, budget.planned.total|number_format(2, '.', ' ') ~ ' ' ~ budget.figures.currency) }}
+                     |format(budget.months, fmt.number(budget.planned.total) ~ ' ' ~ budget.figures.currency) }}
                   <strong>
                      {{ (budget.left < 0
                         ? __('The budget would be exceeded. Left afterwards: %s.', 'finops')
                         : __('Left on the budget afterwards: %s.', 'finops'))
-                        |format(budget.left|number_format(2, '.', ' ') ~ ' ' ~ budget.figures.currency) }}
+                        |format(fmt.number(budget.left) ~ ' ' ~ budget.figures.currency) }}
                   </strong>
                   {{ p.uncounted(budget.planned.uncounted) }}
                </div>

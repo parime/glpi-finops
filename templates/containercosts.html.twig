@@ -13,17 +13,19 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Coût des services conteneurisés (issue #13), sous-page de Gestion > FinOps > Coûts : coût des hôtes d'un mois,
    part de chaque service, surdimensionnement, hôtes, puis environnements. Une table par devise. #}
 {% macro cores(value) %}
    {%- if value is null %}-{% else -%}
-      {{ __('%s core(s)', 'finops')|format((value / 1000000)|number_format(2, '.', ' ')) }}
+      {{ __('%s core(s)', 'finops')|format(fmt.number(value / 1000000)) }}
    {%- endif -%}
 {% endmacro %}
 
 {% macro memory(value) %}
    {%- if value is null %}-{% else -%}
-      {{ __('%s GiB', 'finops')|format((value / 1073741824)|number_format(2, '.', ' ')) }}
+      {{ __('%s GiB', 'finops')|format(fmt.number(value / 1073741824)) }}
    {%- endif -%}
 {% endmacro %}
 
@@ -96,7 +98,7 @@
             <label class="form-label" for="finops-container-month">{{ __('Month', 'finops') }}</label>
             <select class="form-select" id="finops-container-month" name="month">
                {% for value in months %}
-                  <option value="{{ value }}"{{ value == month ? ' selected' }}>{{ value }}</option>
+                  <option value="{{ value }}"{{ value == month ? ' selected' }}>{{ fmt.month(value) }}</option>
                {% endfor %}
             </select>
          </div>
@@ -140,7 +142,7 @@
                   <div class="card card-sm"><div class="card-body d-flex align-items-center">
                      <span class="bg-{{ card.color }}-lt avatar me-3"><i class="ti {{ card.icon }}" aria-hidden="true"></i></span>
                      <div>
-                        <div class="fw-bold">{{ card.value|number_format(2, '.', ' ') }} {{ total.currency }}</div>
+                        <div class="fw-bold">{{ fmt.number(card.value) }} {{ total.currency }}</div>
                         <div class="text-muted small">{{ card.label }}</div>
                      </div>
                   </div></div>
@@ -173,12 +175,12 @@
                      {% for row in table.rows %}
                         <tr>
                            {{ _self.service(row) }}
-                           <td class="text-end text-nowrap fw-bold">{{ row.costs[table.currency]|number_format(2, '.', ' ') }}</td>
+                           <td class="text-end text-nowrap fw-bold">{{ fmt.number(row.costs[table.currency]) }}</td>
                            <td class="text-end text-nowrap">
                               {% if row.is_oversized %}
                                  <span class="badge bg-warning-subtle text-warning-emphasis">
                                     <i class="ti ti-arrows-minimize me-1" aria-hidden="true"></i>
-                                    {{- row.oversized[table.currency]|number_format(2, '.', ' ') -}}
+                                    {{- fmt.number(row.oversized[table.currency]) -}}
                                  </span>
                               {% else %}-{% endif %}
                            </td>
@@ -189,8 +191,8 @@
                   <tfoot>
                      <tr class="fw-bold">
                         <td colspan="4">{{ __('Total', 'finops') }}</td>
-                        <td class="text-end text-nowrap">{{ table.total|number_format(2, '.', ' ') }} {{ table.currency }}</td>
-                        <td class="text-end text-nowrap">{{ table.oversized|number_format(2, '.', ' ') }} {{ table.currency }}</td>
+                        <td class="text-end text-nowrap">{{ fmt.number(table.total) }} {{ table.currency }}</td>
+                        <td class="text-end text-nowrap">{{ fmt.number(table.oversized) }} {{ table.currency }}</td>
                         <td></td>
                      </tr>
                   </tfoot>
@@ -265,7 +267,7 @@
                               {% for column in ['total', 'services', 'free', 'disk'] %}
                                  <td class="text-end text-nowrap{{ column == 'total' ? ' fw-bold' }}">
                                     {% for currency, cost in row.costs %}
-                                       <div>{% if cost[column] is null or (column == 'disk' and cost.disk == 0) %}-{% else %}{{ cost[column]|number_format(2, '.', ' ') }} {{ currency }}{% endif %}</div>
+                                       <div>{% if cost[column] is null or (column == 'disk' and cost.disk == 0) %}-{% else %}{{ fmt.number(cost[column]) }} {{ currency }}{% endif %}</div>
                                     {% else %}-{% endfor %}
                                  </td>
                               {% endfor %}
@@ -330,7 +332,7 @@
                               </td>
                               <td class="text-end text-nowrap">
                                  {% for currency, cost in row.costs %}
-                                    <div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>
+                                    <div>{{ fmt.number(cost) }} {{ currency }}</div>
                                  {% else %}-{% endfor %}
                               </td>
                               <td>

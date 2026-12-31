@@ -145,7 +145,7 @@ final class DashboardCards
 
         return self::big(
             round($month['current'], 2),
-            sprintf(__('Cost of %1$s (%2$s)', 'finops'), $month['month'], $month['currency']),
+            sprintf(__('Cost of %1$s (%2$s)', 'finops'), Display::month($month['month']), $month['currency']),
             'ti ti-report-money'
         );
     }
@@ -171,8 +171,8 @@ final class DashboardCards
             $trend,
             sprintf(
                 __('Change from %1$s to %2$s, in %% (%3$s)', 'finops'),
-                DashboardMath::previousMonth($month['month']),
-                $month['month'],
+                Display::month(DashboardMath::previousMonth($month['month'])),
+                Display::month($month['month']),
                 $month['currency']
             ),
             $trend > 0 ? 'ti ti-trending-up' : 'ti ti-trending-down'
@@ -266,7 +266,7 @@ final class DashboardCards
         if ($end === null) {
             return self::big(
                 $report['last_total'],
-                sprintf(__('Cost of %1$s (%2$s)', 'finops'), $report['last_month'], $report['currency']),
+                sprintf(__('Cost of %1$s (%2$s)', 'finops'), Display::month($report['last_month']), $report['currency']),
                 'ti ti-calendar-stats',
                 Menu::url(Menu::TAB_FORECAST)
             );
@@ -276,10 +276,10 @@ final class DashboardCards
             $end['projected'],
             sprintf(
                 __('Projected end of %1$s (%2$s), range %3$s to %4$s', 'finops'),
-                $report['last_month'],
+                Display::month($report['last_month']),
                 $report['currency'],
-                number_format($end['low'], 2, '.', ' '),
-                number_format($end['high'], 2, '.', ' ')
+                Display::number($end['low']),
+                Display::number($end['high'])
             ),
             'ti ti-calendar-stats',
             Menu::url(Menu::TAB_FORECAST)
@@ -349,9 +349,9 @@ final class DashboardCards
                     $metric['name'],
                     $metric['currency'],
                     $metric['unit'],
-                    $month['month'],
-                    number_format((float) $month['cost'], 2, '.', ' '),
-                    (float) $month['quantity']
+                    Display::month($month['month']),
+                    Display::number($month['cost']),
+                    Display::short($month['quantity'])
                 ),
                 'url'    => $metric['url'],
             ];
@@ -528,7 +528,7 @@ final class DashboardCards
 
         return [
             'data'  => $data === [] ? ['nodata' => true] : $data,
-            'label' => sprintf('%1$s (%2$s, %3$s)', $label, $month['month'], $month['currency']),
+            'label' => sprintf('%1$s (%2$s, %3$s)', $label, Display::month($month['month']), $month['currency']),
             'icon'  => 'ti ti-report-money',
         ];
     }

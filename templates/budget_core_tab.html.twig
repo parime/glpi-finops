@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Onglet FinOps d'un budget natif de GLPI (Gestion > Budgets) : les budgets FinOps qui lui sont
    rattachés, avec leur consommation et leur statut sur la période en cours (issue #9). #}
 {% if figures %}
@@ -64,10 +66,10 @@
                   <tr>
                      <td><a href="{{ row.url }}"><i class="ti ti-wallet me-1"></i>{{ row.name }}</a></td>
                      <td>{{ row.scope_label }}{% if row.scope_value %} <code>{{ row.scope_value }}</code>{% endif %}</td>
-                     <td>{{ row.period_label }} <code>{{ row.period_key }}</code></td>
-                     <td class="text-end">{{ row.consumed|number_format(2, '.', ' ') }} {{ row.currency }} ({{ row.ratio }} %)</td>
-                     <td class="text-end">{{ row.amount|number_format(2, '.', ' ') }} {{ row.currency }}</td>
-                     <td class="text-end">{{ row.projected is null ? '-' : row.projected|number_format(2, '.', ' ') ~ ' ' ~ row.currency }}</td>
+                     <td>{{ row.period_label }} ({{ fmt.month(row.period_key) }})</td>
+                     <td class="text-end">{{ fmt.number(row.consumed) }} {{ row.currency }} ({{ row.ratio }} %)</td>
+                     <td class="text-end">{{ fmt.number(row.amount) }} {{ row.currency }}</td>
+                     <td class="text-end">{{ row.projected is null ? '-' : fmt.number(row.projected) ~ ' ' ~ row.currency }}</td>
                      <td>{% include '@finops/_badge.html.twig' with {kind: s.kind, label: s.label} %}</td>
                   </tr>
                {% endfor %}

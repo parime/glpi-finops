@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 
 {# Machines virtuelles facturées absentes du parc (issue #261) : aperçu, puis création des ordinateurs cochés. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
@@ -89,7 +91,7 @@
                            <td><i class="ti ti-cloud me-1 text-muted" aria-hidden="true"></i>{{ row.provider }}</td>
                            <td class="text-break">{{ row.account ?: '-' }}</td>
                            <td class="text-nowrap">{{ row.last_seen|formatted_date }}</td>
-                           <td class="text-end text-nowrap">{{ row.currency ? row.monthly_cost|number_format(2, '.', ' ') ~ ' ' ~ row.currency : '-' }}</td>
+                           <td class="text-end text-nowrap">{{ row.currency ? fmt.number(row.monthly_cost) ~ ' ' ~ row.currency : '-' }}</td>
                         </tr>
                      {% endfor %}
                   </tbody>

@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 
 {# Comptes AWS lus par Cost Explorer (issue #3), onglet « Sources de coûts » de la configuration :
    liste, ajout, modification, test de connexion, suppression. Les clés ne sont jamais réaffichées :
@@ -143,7 +145,7 @@
                            <div class="small text-muted">
                               {{ _n('%d month', '%d months', account.months, 'finops')|format(account.months) }},
                               {{ _n('%d paid call at most', '%d paid calls at most', account.max_calls, 'finops')|format(account.max_calls) }}
-                              ({{ account.max_cost }} USD)
+                              ({{ fmt.number(account.max_cost) }} USD)
                            </div>
                         </td>
                         <td>{{ account.entity }}</td>

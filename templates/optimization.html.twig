@@ -13,12 +13,14 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Ressources sous-utilisées (issue #8), Gestion > FinOps > Optimisation : chiffres clés, ce qui est
    mesurable avec les données importées, constats avec l'économie estimée et l'action proposée,
    ticket proposé et marquage « justifiée ». Rien n'est arrêté ni supprimé par le plugin. #}
 {% import _self as ui %}
 
-{% macro money(amount, currency) %}{{ amount|number_format(2, '.', ' ') }} {{ currency }}{% endmacro %}
+{% macro money(amount, currency) %}{{ fmt.number(amount) }} {{ currency }}{% endmacro %}
 
 {# Preuve du constat, en clair. #}
 {% macro evidence(row) %}

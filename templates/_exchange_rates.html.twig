@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Taux de change mensuels (issue #25), dans Gestion > FinOps > Import quand une devise de référence est
    choisie : saisie d'un taux, import CSV, taux manquants et taux enregistrés. #}
 {% import '@finops/_rate_macros.html.twig' as macros %}
@@ -45,7 +47,7 @@
                {{ __('Rates missing for imported costs of the last 12 months:', 'finops') }}
             </strong>
             <ul class="mb-0">
-               {% for currency, months in rates_missing %}<li>{{ currency }}: {{ months|join(', ') }}</li>{% endfor %}
+               {% for currency, months in rates_missing %}<li>{{ currency }}: {{ fmt.months(months) }}</li>{% endfor %}
             </ul>
          </div>
       {% endif %}
@@ -118,7 +120,7 @@
             <tbody>
                {% for rate in rates %}
                   <tr>
-                     <td class="text-nowrap">{{ rate.month }}</td>
+                     <td class="text-nowrap">{{ fmt.month(rate.month) }}</td>
                      <td class="text-nowrap">{{ macros.sentence(rate.currency, rate.rate, reference) }}</td>
                      <td>{{ rate.user }}</td>
                      <td class="text-nowrap">{{ rate.date|formatted_datetime }}</td>

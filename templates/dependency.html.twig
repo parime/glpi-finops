@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Dépendance aux fournisseurs (issue #14), Gestion > FinOps > Coûts : part de chaque fournisseur, un
    tableau par monnaie, fournisseurs de GLPI reliés, puis processus métier de GRC Manager s'il est actif. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
@@ -91,11 +93,11 @@
                               <div class="progress" style="height: 8px;" role="progressbar" aria-valuenow="{{ row.share|round }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ __('Share', 'finops') }}">
                                  <div class="progress-bar" style="width: {{ row.share|round }}%"></div>
                               </div>
-                              <div class="small mt-1">{{ row.share|number_format(1, '.', ' ') }} %</div>
+                              <div class="small mt-1">{{ fmt.number(row.share, 1) }} %</div>
                            {% endif %}
                         </td>
-                        <td class="text-end text-nowrap">{{ row.total|number_format(2, '.', ' ') }}</td>
-                        <td class="text-end text-nowrap">{{ row.last|number_format(2, '.', ' ') }}</td>
+                        <td class="text-end text-nowrap">{{ fmt.number(row.total) }}</td>
+                        <td class="text-end text-nowrap">{{ fmt.number(row.last) }}</td>
                         <td>
                            {% for supplier in suppliers[row.provider]|default([]) %}
                               {% set info = supplier_info[supplier.id]|default(null) %}
@@ -131,7 +133,7 @@
                <tfoot>
                   <tr class="fw-bold">
                      <td colspan="2">{{ __('Total', 'finops') }}</td>
-                     <td class="text-end text-nowrap">{{ table.total|number_format(2, '.', ' ') }} {{ table.currency }}</td>
+                     <td class="text-end text-nowrap">{{ fmt.number(table.total) }} {{ table.currency }}</td>
                      <td colspan="{{ grc_processes ? 3 : 2 }}"></td>
                   </tr>
                </tfoot>
@@ -190,7 +192,7 @@
                            </td>
                            <td class="text-end">{{ process.assets }}</td>
                            <td class="text-end text-nowrap">
-                              {% for currency, cost in process.costs %}<div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>{% else %}-{% endfor %}
+                              {% for currency, cost in process.costs %}<div>{{ fmt.number(cost) }} {{ currency }}</div>{% else %}-{% endfor %}
                            </td>
                         </tr>
                      {% endfor %}

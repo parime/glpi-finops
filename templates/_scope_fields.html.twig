@@ -1,0 +1,37 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Coûts suivis par un budget ou une métrique : tout, ou une valeur parmi celles des coûts importés (ScopeValues),
+   avec la saisie libre. Reçoit type, value, scopes, known, label, hint et value_hint. Le champ de la valeur et ses
+   propositions suivent le type choisi (_form_conditions.html.twig, à inclure en fin de formulaire). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set list_id = 'finops-scope-values-' ~ random() %}
+{{ fields.dropdownArrayField('scope_type', type, scopes, label, {
+   'add_field_html': '<div class="form-hint">' ~ hint|e ~ '</div>',
+}) }}
+<div data-finops-field="scope_type" data-finops-when="provider account cost_center tag">
+   {{ fields.textField('scope_value', value, __('Scope value', 'finops'), {
+      'maxlength': 255,
+      'additional_attributes': {'list': list_id, 'autocomplete': 'off'},
+      'add_field_html': '<div class="form-hint">' ~ value_hint|e ~ '</div>',
+   }) }}
+   <datalist id="{{ list_id }}">
+      {% for scope, values in known %}
+         {% for option in values %}
+            <option value="{{ option }}" data-finops-field="scope_type" data-finops-when="{{ scope }}"></option>
+         {% endfor %}
+      {% endfor %}
+   </datalist>
+</div>

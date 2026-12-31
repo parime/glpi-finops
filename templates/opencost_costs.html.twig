@@ -13,12 +13,14 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 
 {# Coûts d'un cluster Kubernetes par namespace et charge de travail (issue #131), sous-page de la
    répartition : estimation d'OpenCost, part du coût déjà facturé des nœuds, coût inutilisé à part,
    rattachement de chaque namespace à une application. #}
 {% macro amounts(costs) %}
-   {% for currency, cost in costs %}<div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>{% else %}<span class="text-muted">{{ __('None', 'finops') }}</span>{% endfor %}
+   {% for currency, cost in costs %}<div>{{ fmt.number(cost) }} {{ currency }}</div>{% else %}<span class="text-muted">{{ __('None', 'finops') }}</span>{% endfor %}
 {% endmacro %}
 {% import _self as ui %}
 
@@ -40,7 +42,7 @@
                <form method="get" action="{{ page_url }}" class="d-flex gap-2">
                   <input type="hidden" name="id" value="{{ cluster.id }}" />
                   <select class="form-select form-select-sm" name="month" aria-label="{{ __('Month', 'finops') }}">
-                     {% for month in report.months %}<option value="{{ month }}"{{ month == report.month ? ' selected' : '' }}>{{ month }}</option>{% endfor %}
+                     {% for month in report.months %}<option value="{{ month }}"{{ month == report.month ? ' selected' : '' }}>{{ fmt.month(month) }}</option>{% endfor %}
                   </select>
                   <button type="submit" class="btn btn-sm btn-outline-secondary">{{ __('Show', 'finops') }}</button>
                </form>
@@ -64,10 +66,10 @@
          {% else %}
             <div class="d-flex flex-wrap gap-2 mb-2">
                {% include '@finops/_opencost_mode.html.twig' with {mode: report.billing_mode, scope: report.billed_scope} %}
-               {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Cost according to OpenCost: %s', 'finops')|format(report.total|number_format(2, '.', ' ') ~ ' ' ~ report.currency)} %}
+               {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Cost according to OpenCost: %s', 'finops')|format(fmt.number(report.total) ~ ' ' ~ report.currency)} %}
                {% include '@finops/_badge.html.twig' with {
                   kind: report.idle_share >= 50 ? 'warning' : 'neutral',
-                  label: __('Idle capacity: %1$s (%2$s %%)', 'finops')|format(report.idle|number_format(2, '.', ' ') ~ ' ' ~ report.currency, report.idle_share)
+                  label: __('Idle capacity: %1$s (%2$s %%)', 'finops')|format(fmt.number(report.idle) ~ ' ' ~ report.currency, fmt.short(report.idle_share))
                } %}
                {% include '@finops/_badge.html.twig' with {
                   kind: report.days < report.month_days ? 'warning' : 'ok',
@@ -139,7 +141,7 @@
                                           {% for workload in row.workloads %}
                                              <tr>
                                                 <td>{{ workload.name ?: __('Pods without a controller', 'finops') }}{% if workload.kind %} <span class="text-muted">({{ workload.kind }})</span>{% endif %}</td>
-                                                <td class="text-end text-nowrap">{{ workload.cost|number_format(2, '.', ' ') }} {{ report.currency }}</td>
+                                                <td class="text-end text-nowrap">{{ fmt.number(workload.cost) }} {{ report.currency }}</td>
                                                 {% if with_billed %}<td class="text-end text-nowrap">{{ ui.amounts(workload.billed) }}</td>{% endif %}
                                              </tr>
                                           {% endfor %}
@@ -148,8 +150,8 @@
                                  </details>
                               {% endif %}
                            </td>
-                           <td class="text-end text-nowrap">{{ row.cost|number_format(2, '.', ' ') }} {{ report.currency }}</td>
-                           <td class="text-end">{{ row.share }}</td>
+                           <td class="text-end text-nowrap">{{ fmt.number(row.cost) }} {{ report.currency }}</td>
+                           <td class="text-end">{{ fmt.short(row.share) }}</td>
                            {% if with_billed %}<td class="text-end text-nowrap">{{ ui.amounts(row.billed) }}</td>{% endif %}
                            <td>
                               {% if row.linked %}
@@ -180,7 +182,7 @@
                      <tfoot>
                         <tr>
                            <th>{{ __('Total', 'finops') }}</th>
-                           <th class="text-end text-nowrap">{{ report.total|number_format(2, '.', ' ') }} {{ report.currency }}</th>
+                           <th class="text-end text-nowrap">{{ fmt.number(report.total) }} {{ report.currency }}</th>
                            <td></td>
                            <th class="text-end text-nowrap">{{ ui.amounts(report.billed_totals) }}</th>
                            <td></td>

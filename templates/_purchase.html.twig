@@ -13,11 +13,13 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Éléments communs aux écrans des commandes (issue #140). #}
 
 {# Montant à deux décimales et sa devise, sans retour à la ligne. #}
 {% macro money(amount, currency) %}
-   <span class="text-nowrap">{{ amount|number_format(2, '.', ' ') }} {{ currency }}</span>
+   <span class="text-nowrap">{{ fmt.number(amount) }} {{ currency }}</span>
 {% endmacro %}
 
 {% macro badge(key, labels) %}
@@ -69,7 +71,7 @@
          [__('already entered in GLPI', 'finops'), f.native],
       ] %}
          {% if part[1] != 0 %}
-            {% set parts = parts|merge([part[0] ~ ' ' ~ part[1]|number_format(2, '.', ' ')]) %}
+            {% set parts = parts|merge([part[0] ~ ' ' ~ fmt.number(part[1])]) %}
          {% endif %}
       {% endfor %}
       {% if parts is not empty %}{{ __('Spent: %s.', 'finops')|format(parts|join(', ')) }}{% endif %}
@@ -83,7 +85,7 @@
    {% if rows is not empty %}
       <div class="small text-warning-emphasis mt-1">
          <i class="ti ti-alert-triangle me-1"></i>
-         {% set amounts = rows|map(r => r.amount|number_format(2, '.', ' ') ~ ' ' ~ r.currency)|join(', ') %}
+         {% set amounts = rows|map(r => fmt.number(r.amount) ~ ' ' ~ r.currency)|join(', ') %}
          {{ __('Not counted, no exchange rate to the currency of the budget: %s.', 'finops')|format(amounts) }}
       </div>
    {% endif %}

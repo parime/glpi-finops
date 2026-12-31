@@ -13,12 +13,14 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Empreinte carbone (issue #21) à côté du coût : chiffres des fournisseurs, estimations et coût sans donnée,
    toujours dans trois colonnes. Aucun total ne les réunit. #}
 
 {% macro amounts(costs) %}
    {% for currency, amount in costs %}
-      <div>{{ amount|number_format(2, '.', ' ') }} {{ currency }}</div>
+      <div>{{ fmt.number(amount) }} {{ currency }}</div>
       {% else %}<span class="text-muted">-</span>
    {% endfor %}
 {% endmacro %}
@@ -27,7 +29,7 @@
 {% macro kilos(value) %}
    {% if value is null %}<span class="text-muted">-</span>
    {% elseif value > 0 and value < 0.01 %}&lt; 0.01
-   {% else %}{{ value|number_format(2, '.', ' ') }}{% endif %}
+   {% else %}{{ fmt.number(value) }}{% endif %}
 {% endmacro %}
 
 <div class="container-fluid mt-2">
@@ -140,7 +142,7 @@
                            {% endif %}
                            {% for currency, share in shares %}
                               <div class="{{ part.key == 'none' ? 'fw-bold fs-3' }}">
-                                 {{ __('%1$s %% of the costs in %2$s', 'finops')|format(share[part.key]|number_format(1, '.', ' '), currency) }}
+                                 {{ __('%1$s %% of the costs in %2$s', 'finops')|format(fmt.number(share[part.key], 1), currency) }}
                               </div>
                            {% endfor %}
                            <div class="small text-muted">{{ part.hint }}</div>
@@ -302,7 +304,7 @@
                            {% for line in perimeter %}
                               <tr>
                                  <td>{{ line.provider }}</td>
-                                 <td>{{ line.months|join(', ') }}</td>
+                                 <td>{{ fmt.months(line.months) }}</td>
                                  {% for key in methods|keys %}
                                     <td>
                                        <i class="ti {{ line[key] ? 'ti-check text-success' : 'ti-minus text-muted' }}" aria-hidden="true"></i>

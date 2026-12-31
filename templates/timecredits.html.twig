@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Forfaits de temps (issue #138), sous-page de Gestion > FinOps > Budgets : liste des forfaits des
    entités de la session (filtre des forfaits en alerte, épuisés ou en dépassement), fiche d'un
    forfait (solde, relevé mensuel des tâches, export CSV, alertes, modification). #}
@@ -81,9 +83,9 @@
                      <dd class="col-7">{{ roundings[selected.rounding] ?? selected.rounding }}</dd>
                      {% if selected.consumed_value is not null %}
                         <dt class="col-5">{{ __('Value of the consumed time', 'finops') }}</dt>
-                        <dd class="col-7">{{ selected.consumed_value|number_format(2, '.', ' ') }} {{ selected.currency }}</dd>
+                        <dd class="col-7">{{ fmt.number(selected.consumed_value) }} {{ selected.currency }}</dd>
                         <dt class="col-5">{{ __('Value of the overrun', 'finops') }}</dt>
-                        <dd class="col-7 {{ selected.overrun_value > 0 ? 'text-danger fw-bold' : '' }}">{{ selected.overrun_value|number_format(2, '.', ' ') }} {{ selected.currency }}</dd>
+                        <dd class="col-7 {{ selected.overrun_value > 0 ? 'text-danger fw-bold' : '' }}">{{ fmt.number(selected.overrun_value) }} {{ selected.currency }}</dd>
                      {% endif %}
                      <dt class="col-5">{{ __('Time credit manager', 'finops') }}</dt>
                      <dd class="col-7">{% if selected.manager %}{{ selected.manager.name }}{% else %}<span class="text-muted">-</span>{% endif %}</dd>
@@ -106,7 +108,7 @@
                   <input type="hidden" name="id" value="{{ selected.id }}" />
                   <select name="month" class="form-select form-select-sm" aria-label="{{ __('Month', 'finops') }}" onchange="this.form.submit()">
                      <option value="">{{ __('Whole period', 'finops') }}</option>
-                     {% for m in months %}<option value="{{ m }}" {{ m == month ? 'selected' : '' }}>{{ m }}</option>{% endfor %}
+                     {% for m in months %}<option value="{{ m }}" {{ m == month ? 'selected' : '' }}>{{ fmt.month(m) }}</option>{% endfor %}
                   </select>
                   <noscript><button type="submit" class="btn btn-sm btn-outline-secondary">{{ __('Show', 'finops') }}</button></noscript>
                </form>
@@ -116,7 +118,7 @@
          {{ tc.tasks(tasks, page_url, can_manage, true) }}
          {% if tasks is not empty %}
             <div class="card-footer small">
-               <strong>{{ __('Total counted: %s hours', 'finops')|format(tasks|reduce((sum, t) => sum + t.counted, 0)|number_format(2, '.', ' ')) }}</strong>
+               <strong>{{ __('Total counted: %s hours', 'finops')|format(fmt.number(tasks|reduce((sum, t) => sum + t.counted, 0))) }}</strong>
             </div>
          {% endif %}
       </div>

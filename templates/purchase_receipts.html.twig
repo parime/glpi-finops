@@ -48,8 +48,8 @@
                         <td class="text-end">
                            {% if line.remaining > 0 %}
                               <input type="number" name="quantity[{{ line.id }}]" min="0" max="{{ line.remaining }}" step="1"
-                                     value="" class="form-control form-control-sm text-end d-inline-block"
-                                     style="width: 7rem;" placeholder="0"
+                                     value="{{ line.remaining }}" class="form-control form-control-sm text-end d-inline-block"
+                                     style="width: 7rem;"
                                      aria-label="{{ __('Quantity received: %s', 'finops')|format(line.name) }}" />
                            {% else %}
                               <i class="ti ti-circle-check text-success" title="{{ __('Received', 'finops') }}"></i>
@@ -62,6 +62,9 @@
          </table>
       </div>
       {% if entering %}
+         <div class="card-body py-2 small text-muted">
+            {{ __('The quantities offered are what is left to receive: lower them if only a part was delivered, 0 for a line that did not arrive. Nothing is recorded until you click.', 'finops') }}
+         </div>
          <div class="card-footer d-flex flex-wrap align-items-end gap-3">
             <div>
                <label class="form-label" for="finops-receipt-date">{{ __('Delivery date') }}</label>

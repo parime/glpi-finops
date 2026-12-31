@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Finops\Import;
 
 use GlpiPlugin\Finops\Gcp\BillingLines;
+use Normalizer;
 
 /**
  * Lecture sûre d'un fichier de coûts au format CSV commun (source « csv ») : date, fournisseur,
@@ -74,6 +75,18 @@ final class CsvCostParser
         'tags'     => ['tags', 'labels'],
         'region'   => ['region', 'region_id', 'region_code'],
     ];
+    /** Noms français usuels des mêmes colonnes, écrits sans accent (l'en-tête est lu sans accent ni majuscule). */
+    public const FRENCH = [
+        'date'     => ['jour', 'date_usage', 'date_utilisation', 'date_consommation', 'date_facturation'],
+        'provider' => ['fournisseur', 'prestataire'],
+        'account'  => ['compte', 'id_compte', 'nom_compte', 'numero_compte', 'abonnement', 'projet'],
+        'service'  => ['nom_service', 'produit', 'nom_produit', 'categorie'],
+        'resource' => ['ressource', 'id_ressource', 'nom_ressource'],
+        'cost'     => ['cout', 'montant', 'cout_total', 'montant_total'],
+        'currency' => ['devise', 'code_devise', 'monnaie'],
+        'tags'     => ['etiquettes', 'etiquette'],
+        'region'   => ['nom_region', 'code_region'],
+    ];
     public const REQUIRED = ['date', 'provider', 'cost'];
 
     // Erreurs de fichier (le fichier entier est refusé).
@@ -83,6 +96,7 @@ final class CsvCostParser
     public const E_BINARY = 'binary';
     public const E_CODE = 'code';
     public const E_COLUMNS = 'missing_columns';
+    public const E_AMBIGUOUS = 'ambiguous_columns';
     public const E_TOO_MANY_COLUMNS = 'too_many_columns';
     public const E_TOO_MANY_LINES = 'too_many_lines';
     // Erreurs de ligne (la ligne seule est rejetée).
@@ -254,6 +268,11 @@ final class CsvCostParser
         }
         if ($format === self::FORMAT_GCP) {
             return self::readGcp($stream, $delimiter, $header);
+        }
+        $ambiguous = $format === self::FORMAT_CSV ? self::ambiguous($header) : [];
+        if ($ambiguous !== []) {
+            fclose($stream);
+            return self::fatal(self::E_AMBIGUOUS, $ambiguous);
         }
         $map = match ($format) {
             self::FORMAT_FOCUS   => FocusFormat::mapHeader($header),
@@ -546,15 +565,63 @@ final class CsvCostParser
     {
         $map = [];
         foreach ($header as $position => $name) {
-            $normalized = trim((string) preg_replace('/[^a-z0-9]+/', '_', strtolower(trim((string) $name))), '_');
-            foreach (self::COLUMNS as $column => $aliases) {
-                if (!isset($map[$column]) && in_array($normalized, $aliases, true)) {
-                    $map[$column] = [$position];
-                }
+            $column = self::columnOf(self::normalize((string) $name));
+            if ($column !== null) {
+                $map[$column] ??= [$position];
             }
         }
 
         return $map;
+    }
+
+    /** Nom de colonne comparable : sans accent, en minuscules, « _ » pour les séparateurs. */
+    private static function normalize(string $name): string
+    {
+        $plain = Normalizer::normalize($name, Normalizer::FORM_D);
+        $plain = preg_replace('/\p{Mn}+/u', '', $plain === false ? $name : $plain);
+
+        return trim((string) preg_replace('/[^a-z0-9]+/', '_', strtolower(trim((string) $plain))), '_');
+    }
+
+    private static function columnOf(string $normalized): ?string
+    {
+        foreach (self::COLUMNS as $column => $aliases) {
+            if (in_array($normalized, $aliases, true) || in_array($normalized, self::FRENCH[$column], true)) {
+                return $column;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Noms de l'en-tête entre lesquels choisir serait deviner : le même nom deux fois, ou un nom français à
+     * côté d'un autre nom de la même colonne (« Coût » et « Montant »). Deux synonymes anglais restent admis,
+     * le premier l'emporte : des fichiers ont à la fois account_id et account_name.
+     *
+     * @param list<string|null> $header
+     * @return list<string> Noms tels qu'écrits dans le fichier, vide si tout est clair.
+     */
+    private static function ambiguous(array $header): array
+    {
+        $found = [];
+        foreach ($header as $name) {
+            $normalized = self::normalize((string) $name);
+            $column = self::columnOf($normalized);
+            if ($column !== null) {
+                $found[$column][] = [$normalized, str_replace(',', ' ', self::clean((string) $name))];
+            }
+        }
+        $names = [];
+        foreach ($found as $column => $list) {
+            $normalized = array_column($list, 0);
+            $french = array_intersect($normalized, self::FRENCH[$column]) !== [];
+            if (count($list) > 1 && ($french || count(array_unique($normalized)) < count($list))) {
+                $names = array_merge($names, array_column($list, 1));
+            }
+        }
+
+        return $names;
     }
 
     public static function guessDelimiter(string $line): string

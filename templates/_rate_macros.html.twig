@@ -13,8 +13,9 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Sens du taux écrit en clair (issue #25) : 1 USD = 0.92 EUR. #}
 {% macro sentence(currency, rate, reference) %}
-   {%- set text = rate matches '/^[0-9.]+$/' ? rate : rate|number_format(10, '.', '') -%}
-   <bdi>1 {{ currency }} = {{ '.' in text ? text|trim('0', 'right')|trim('.', 'right') : text }} {{ reference }}</bdi>
+   <bdi>1 {{ currency }} = {{ fmt.short(rate, 10) }} {{ reference }}</bdi>
 {%- endmacro %}

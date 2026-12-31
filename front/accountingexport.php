@@ -17,6 +17,7 @@
 
 use GlpiPlugin\Finops\AccountingExport;
 use GlpiPlugin\Finops\AllocationMath;
+use GlpiPlugin\Finops\Display;
 use GlpiPlugin\Finops\Menu;
 
 // Export comptable (issue #22), lancé depuis Gestion > FinOps > Répartition. Exporter un mois (et le
@@ -52,8 +53,8 @@ if (isset($_POST['reopen'])) {
     }
     $count = AccountingExport::reopen($month);
     $message = $count > 0
-        ? sprintf(__('Month %s reopened: its costs can be imported or deleted again.', 'finops'), $month)
-        : sprintf(__('Month %s is not closed in your entities.', 'finops'), $month);
+        ? sprintf(__('Month %s reopened: its costs can be imported or deleted again.', 'finops'), Display::month($month))
+        : sprintf(__('Month %s is not closed in your entities.', 'finops'), Display::month($month));
     Session::addMessageAfterRedirect(htmlescape($message), false, $count > 0 ? INFO : WARNING);
 }
 

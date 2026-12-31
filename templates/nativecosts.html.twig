@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Contrats et licences de GLPI (issue #15), Gestion > FinOps > Coûts : totaux des 12 derniers mois à
    côté des coûts importés, puis chaque objet avec sa répartition, son échéance et la décision prise. #}
 <div class="container-fluid mt-2">
@@ -139,13 +141,13 @@
                               </td>
                               <td class="small">
                                  {% for part in row.shown %}
-                                    <div>{{ part.cost|number_format(2, '.', ' ') }} : {{ part.from }} <i class="ti ti-arrow-right" aria-hidden="true"></i> {{ part.to }} <span class="text-muted">({{ rules[part.rule] }})</span></div>
+                                    <div>{{ fmt.number(part.cost) }} : {{ part.from }} <i class="ti ti-arrow-right" aria-hidden="true"></i> {{ part.to }} <span class="text-muted">({{ rules[part.rule] }})</span></div>
                                  {% else %}
                                     <span class="text-muted">{{ __('No dated amount', 'finops') }}</span>
                                  {% endfor %}
                                  {% if row.parts|length > row.shown|length %}<div class="text-muted">+ {{ row.parts|length - row.shown|length }}</div>{% endif %}
                               </td>
-                              <td class="text-end">{{ row.month|number_format(2, '.', ' ') }}</td>
+                              <td class="text-end">{{ fmt.number(row.month) }}</td>
                               <td>
                                  {% if row.covered %}
                                     <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-link me-1"></i>{{ __('Covered by its contract', 'finops') }}</span>

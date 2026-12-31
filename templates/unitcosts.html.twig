@@ -13,13 +13,15 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Coûts unitaires (issue #167), Gestion > FinOps > Coûts > Coût unitaire : liste des métriques
    métier, fiche d'une métrique (mois, valeurs, réglages, alertes), création. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import _self as ui %}
 
 {# Formulaire d'une métrique (création : metric null). #}
-{% macro form(metric, page_url, entity, sources, scopes, defaults) %}
+{% macro form(metric, page_url, entity, sources, scopes, defaults, known) %}
    {% import 'components/form/fields_macros.html.twig' as fields %}
    {% set creation = metric is null %}
    <form method="post" action="{{ page_url }}" autocomplete="off">
@@ -38,42 +40,56 @@
       {{ fields.dropdownArrayField('source', creation ? 'manual' : metric.source, sources, __('Monthly values', 'finops'), {
          'add_field_html': '<div class="form-hint">' ~ __('Where the number of units comes from. GLPI counts only the entities of the metric. Users, computers and saved searches are counted as they are today, for the current month: past months stay empty. Solved tickets can be counted for past months. A saved search is only counted with the button of this page. Changing this setting or the entities erases the values counted in GLPI.', 'finops')|e ~ '</div>',
       }) }}
-      {{ fields.dropdownField('SavedSearch', 'savedsearches_id', creation ? 0 : metric.savedsearches_id, __('Saved search', 'finops'), {
-         'add_field_html': '<div class="form-hint">' ~ __('Only used with the values from a saved search.', 'finops')|e ~ '</div>',
-      }) }}
-      {{ fields.dropdownField('Entity', 'entities_id', creation ? entity : metric.entities_id, __('Entity'), {
-         'add_field_html': '<div class="form-hint">' ~ __('The costs and the counts of this entity only.', 'finops')|e ~ '</div>',
-      }) }}
-      {{ fields.sliderField('is_recursive', creation ? 0 : (metric.is_recursive ? 1 : 0), __('Child entities'), {
-         'add_field_html': '<div class="form-hint">' ~ __('Also include the child entities. The unit cost is only shown to people who see all of them.', 'finops')|e ~ '</div>',
-      }) }}
-      {{ fields.dropdownArrayField('scope_type', creation ? 'entity' : metric.scope_type, scopes, __('Costs to divide', 'finops'), {
-         'add_field_html': '<div class="form-hint">' ~ __('Every cost of the entity, one provider, one account, one cost center (tag %s) or any tag written key=value (for example application=crm).', 'finops')|format(defaults.cost_center_tag)|e ~ '</div>',
-      }) }}
-      {{ fields.textField('scope_value', creation ? '' : metric.scope_value, __('Scope value', 'finops'), {
-         'maxlength': 255,
-         'add_field_html': '<div class="form-hint">' ~ __('Exactly as written in the cost lines. Leave empty for the whole entity.', 'finops')|e ~ '</div>',
-      }) }}
-      {{ fields.textField('currency', creation ? defaults.currency : metric.currency, __('Currency', 'finops'), {
-         'maxlength': 3,
-         'add_field_html': '<div class="form-hint">' ~ __('ISO 4217 code. Only the cost lines in this currency are counted: amounts are never converted.', 'finops')|e ~ '</div>',
-      }) }}
-      {{ fields.numberField('threshold', creation or metric.threshold == 0 ? '' : metric.threshold, __('Alert above this unit cost', 'finops'), {
-         'min': 0,
-         'step': 'any',
-         'add_field_html': '<div class="form-hint">' ~ __('Checked on the last complete month. Empty: no alert.', 'finops')|e ~ '</div>',
-      }) }}
-      {{ fields.numberField('increase_threshold', creation ? defaults.increase : metric.increase_threshold, __('Alert above this increase (%)', 'finops'), {
-         'min': 0,
-         'max': 10000,
-         'step': 1,
-         'add_field_html': '<div class="form-hint">' ~ __('Increase from one month to the next. 0: no alert.', 'finops')|e ~ '</div>',
-      }) }}
-      {{ fields.sliderField('is_active', creation ? 1 : (metric.is_active ? 1 : 0), __('Active')) }}
-      {{ fields.textareaField('comment', creation ? '' : metric.comment, __('Comments'), {'rows': 2}) }}
+      <div data-finops-field="source" data-finops-when="savedsearch">
+         {{ fields.dropdownField('SavedSearch', 'savedsearches_id', creation ? 0 : metric.savedsearches_id, __('Saved search', 'finops'), {
+            'add_field_html': '<div class="form-hint">' ~ __('Only used with the values from a saved search.', 'finops')|e ~ '</div>',
+         }) }}
+      </div>
+      {% include '@finops/_scope_fields.html.twig' with {
+         type: creation ? 'entity' : metric.scope_type,
+         value: creation ? '' : metric.scope_value,
+         scopes: scopes,
+         known: known,
+         label: __('Costs to divide', 'finops'),
+         hint: __('Every cost of the entity, one provider, one account, one cost center (tag %s) or any tag written key=value (for example application=crm).', 'finops')|format(defaults.cost_center_tag),
+         value_hint: __('Pick a value found in the imported costs, or type another one exactly as the provider writes it. For a tag: key=value (env=prod).', 'finops'),
+      } only %}
+      {# Le reste a déjà une valeur qui convient : à ouvrir seulement pour la changer. #}
+      <details class="card finops-fold mb-3">
+         <summary class="card-header fw-bold">
+            <i class="ti ti-adjustments me-2" aria-hidden="true"></i>{{ __('More settings: currency, entity, alerts', 'finops') }}
+            <i class="ti ti-chevron-down ms-auto finops-fold-icon" aria-hidden="true"></i>
+         </summary>
+         <div class="card-body">
+            {{ fields.textField('currency', creation ? defaults.currency : metric.currency, __('Currency', 'finops'), {
+               'maxlength': 3,
+               'add_field_html': '<div class="form-hint">' ~ __('ISO 4217 code. Only the cost lines in this currency are counted: amounts are never converted.', 'finops')|e ~ '</div>',
+            }) }}
+            {{ fields.dropdownField('Entity', 'entities_id', creation ? entity : metric.entities_id, __('Entity'), {
+               'add_field_html': '<div class="form-hint">' ~ __('The costs and the counts of this entity only.', 'finops')|e ~ '</div>',
+            }) }}
+            {{ fields.sliderField('is_recursive', creation ? 0 : (metric.is_recursive ? 1 : 0), __('Child entities'), {
+               'add_field_html': '<div class="form-hint">' ~ __('Also include the child entities. The unit cost is only shown to people who see all of them.', 'finops')|e ~ '</div>',
+            }) }}
+            {{ fields.numberField('threshold', creation or metric.threshold == 0 ? '' : metric.threshold, __('Alert above this unit cost', 'finops'), {
+               'min': 0,
+               'step': 'any',
+               'add_field_html': '<div class="form-hint">' ~ __('Checked on the last complete month. Empty: no alert.', 'finops')|e ~ '</div>',
+            }) }}
+            {{ fields.numberField('increase_threshold', creation ? defaults.increase : metric.increase_threshold, __('Alert above this increase (%)', 'finops'), {
+               'min': 0,
+               'max': 10000,
+               'step': 1,
+               'add_field_html': '<div class="form-hint">' ~ __('Increase from one month to the next. 0: no alert.', 'finops')|e ~ '</div>',
+            }) }}
+            {{ fields.sliderField('is_active', creation ? 1 : (metric.is_active ? 1 : 0), __('Active')) }}
+            {{ fields.textareaField('comment', creation ? '' : metric.comment, __('Comments'), {'rows': 2}) }}
+         </div>
+      </details>
       <button type="submit" name="{{ creation ? 'add' : 'update' }}" value="1" class="btn btn-primary">
          <i class="ti ti-device-floppy me-1"></i>{{ creation ? __('Add') : __('Save') }}
       </button>
+      {% include '@finops/_form_conditions.html.twig' only %}
    </form>
 {% endmacro %}
 
@@ -81,7 +97,9 @@
    {% include '@finops/_page_help.html.twig' with {
       page: 'unitcost',
       purpose: __('What one unit costs each month: imported costs divided by a business metric (users, computers, solved tickets, customers, transactions...).', 'finops'),
-      expected: __('Create a metric, give or count its monthly values, then watch how the unit cost changes. A month without a value or without costs is shown as not computable, never as zero.', 'finops'),
+      expected: can_manage
+         ? __('Create a metric, give or count its monthly values, then watch how the unit cost changes. A month without a value or without costs is shown as not computable, never as zero.', 'finops')
+         : __('Look at how the unit cost changes from month to month. A month without a value or without costs is shown as not computable, never as zero.', 'finops'),
    } %}
 
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
@@ -106,7 +124,7 @@
             <div class="card-actions"><a href="{{ page_url }}" class="btn btn-sm btn-ghost-secondary">{{ __('Cancel') }}</a></div>
          </div>
          <div class="card-body">
-            {{ ui.form(null, page_url, entity, sources, scopes, defaults) }}
+            {{ ui.form(null, page_url, entity, sources, scopes, defaults, known) }}
          </div>
       </div>
    {% endif %}
@@ -155,21 +173,21 @@
                      {% for month in selected.months|reverse %}
                         <tr>
                            <td>
-                              {{ month.month }}
+                              {{ fmt.month(month.month) }}
                               {% if not month.complete %}
                                  {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('In progress', 'finops')} %}
                               {% endif %}
                            </td>
-                           <td class="text-end">{{ month.cost is null ? '-' : month.cost|number_format(2, '.', ' ') }}</td>
-                           <td class="text-end">{{ month.quantity is null ? '-' : month.quantity|number_format(month.quantity == month.quantity|round(0, 'floor') ? 0 : 2, '.', ' ') }}</td>
+                           <td class="text-end">{{ month.cost is null ? '-' : fmt.number(month.cost) }}</td>
+                           <td class="text-end">{{ month.quantity is null ? '-' : fmt.short(month.quantity) }}</td>
                            <td class="text-end">
                               {% if month.value is null %}
                                  <span class="text-muted small">{{ __('Not computable', 'finops') }} : {{ selected.reasons[month.reason] }}</span>
                               {% else %}
-                                 <span class="fw-bold">{{ month.value|number_format(2, '.', ' ') }}</span>
+                                 <span class="fw-bold">{{ fmt.number(month.value) }}</span>
                               {% endif %}
                            </td>
-                           <td class="text-end">{{ month.change is null ? '-' : (month.change > 0 ? '+' : '') ~ month.change ~ ' %' }}</td>
+                           <td class="text-end">{{ month.change is null ? '-' : (month.change > 0 ? '+' : '') ~ fmt.short(month.change) ~ ' %' }}</td>
                            {% if editable and selected.source == 'manual' %}
                               <td class="text-end">
                                  {% if month.quantity is not null %}
@@ -247,7 +265,7 @@
                {% else %}
                   <ul class="list-unstyled mb-0">
                      {% for alert in history %}
-                        <li>{{ alert.month }} : {{ levels[alert.level] ?? alert.level }} ({{ alert.unit_cost|number_format(2, '.', ' ') }} {{ alert.currency }} = {{ alert.cost|number_format(2, '.', ' ') }} / {{ alert.quantity|number_format(2, '.', ' ') }})</li>
+                        <li>{{ fmt.month(alert.month) }} : {{ levels[alert.level] ?? alert.level }} ({{ fmt.number(alert.unit_cost) }} {{ alert.currency }} = {{ fmt.number(alert.cost) }} / {{ fmt.number(alert.quantity) }})</li>
                      {% endfor %}
                   </ul>
                {% endif %}
@@ -257,7 +275,7 @@
          {% if editable %}
             <div class="card-body">
                <h4><i class="ti ti-settings me-1"></i>{{ __('Edit the metric', 'finops') }}</h4>
-               <div style="max-width: 1100px;">{{ ui.form(selected, page_url, entity, sources, scopes, defaults) }}</div>
+               <div style="max-width: 1100px;">{{ ui.form(selected, page_url, entity, sources, scopes, defaults, known) }}</div>
             </div>
          {% endif %}
          {% if can_purge and not selected.restricted %}
