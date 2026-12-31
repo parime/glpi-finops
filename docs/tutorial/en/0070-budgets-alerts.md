@@ -11,10 +11,12 @@
    2026-11-02,ovhcloud,projet-demo,Public Cloud,vm-web-01,10,EUR,cost-center=MKT;env=prod
    ```
 
-3. **Management > FinOps > Budgets**, **New budget**: name, entity, **Scope** (whole entity, one
-   provider, one account, one cost center or a `key=value` tag), **Scope value** (`ovhcloud`,
-   `projet-demo`, `MKT` or `env=prod`), **Period** (monthly, quarterly, yearly), amount and currency.
-   A **Budget owner** receives the alerts; an optional **GLPI budget** links this follow-up to the
+3. **Management > FinOps > Budgets**, **New budget**: name, amount and currency, **Period** (monthly,
+   quarterly, yearly) and **Scope** (whole entity, one provider, one account, one cost center or a
+   `key=value` tag). The **Scope value** (`ovhcloud`, `projet-demo`, `MKT` or `env=prod`) is picked
+   among those of the imported costs; another one can be typed. The **More settings** block holds the
+   entity, the thresholds, the **Budget owner**, who receives the alerts, and an optional **GLPI
+   budget**, which links this follow-up to the
    envelope of Management > Budgets, which gets a FinOps tab.
 4. For the current period, the list shows the **consumed** amount, the **projection** at the end of
    the period (the observed daily rate extended to the whole period) and the **status**: within

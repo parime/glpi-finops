@@ -9,7 +9,9 @@
    ```
 
    The `date`, `provider` and `cost` columns are required; other names are accepted
-   (`subscription`, `amount`, `resource_id`...). Separator: comma, semicolon or tab.
+   (`subscription`, `amount`, `resource_id`...), French names included, with or without accents
+   (`jour`, `fournisseur`, `compte`, `montant`, `devise`...). If two columns have the same meaning, for
+   example `Coût` and `Montant`, the file is refused and the message names them: keep only one. Separator: comma, semicolon or tab.
 
    An export in the **FOCUS** format (FinOps Open Cost and Usage Specification 1.0 or later,
    https://focus.finops.org/focus-specification/), produced by AWS, Azure, Google Cloud or Oracle,
