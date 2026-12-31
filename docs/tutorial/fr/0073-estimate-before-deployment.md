@@ -3,7 +3,7 @@
 Les données de cet exemple sont fictives. L'estimation se fait sur un ticket ou un changement. Elle reste une
 estimation : elle n'est jamais ajoutée aux coûts, aux montants engagés ni aux budgets.
 
-1. **Configuration > Plugins > FinOps**, onglet **Commandes et estimations** : activer **Utiliser les
+1. **Configuration > Plugins > FinOps**, onglet **Achats** : activer **Utiliser les
    estimations** et enregistrer. **Autoriser les prix publics d'Azure** est un choix séparé, facultatif.
 2. Ouvrir le ticket « Nouveau serveur pour la paie », onglet **Estimation FinOps**.
 3. Sous **Ajouter une ressource** : « Licence de paie », prix unitaire 120,50, prix par **Mois**, puis

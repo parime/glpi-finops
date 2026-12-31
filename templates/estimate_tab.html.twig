@@ -107,7 +107,7 @@
 <div class="p-2" style="max-width: 1200px;">
    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
       <h3 class="mb-0"><i class="ti ti-calculator me-2"></i>{{ __('Cost estimate before deployment', 'finops') }}</h3>
-      {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Estimate', 'finops')} only %}
+      {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Estimate only', 'finops')} only %}
       {% if lines is not empty %}
          <a href="{{ export_url }}" class="btn btn-sm btn-outline-secondary ms-auto">
             <i class="ti ti-file-download me-1"></i>{{ __('Export the estimate (CSV)', 'finops') }}

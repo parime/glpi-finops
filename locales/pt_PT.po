@@ -10872,8 +10872,8 @@ msgstr[1] "%d preços públicos encontrados."
 msgid "Azure publishes no price for this size in this region."
 msgstr "O Azure não publica nenhum preço para este tamanho nesta região."
 
-msgid "Orders and estimates"
-msgstr "Pedidos e estimativas"
+msgid "Purchases"
+msgstr "Compras"
 
 msgid "FinOps estimate"
 msgstr "Estimativa FinOps"
@@ -11200,3 +11200,6 @@ msgstr "por mês"
 #, php-format
 msgid "price of %s"
 msgstr "preço de %s"
+
+msgid "Estimate only"
+msgstr "Apenas uma estimativa"

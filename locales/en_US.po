@@ -10728,8 +10728,8 @@ msgstr[1] "%d public prices found."
 msgid "Azure publishes no price for this size in this region."
 msgstr "Azure publishes no price for this size in this region."
 
-msgid "Orders and estimates"
-msgstr "Orders and estimates"
+msgid "Purchases"
+msgstr "Purchases"
 
 msgid "FinOps estimate"
 msgstr "FinOps estimate"
@@ -11056,3 +11056,6 @@ msgstr "per month"
 #, php-format
 msgid "price of %s"
 msgstr "price of %s"
+
+msgid "Estimate only"
+msgstr "Estimate only"

@@ -152,6 +152,17 @@ final class EstimateTest extends TestCase
         return EstimateStore::lines((int) (EstimateStore::find($item)['id'] ?? 0));
     }
 
+    /**
+     * @return array<string, mixed>
+     */
+    private function search(CommonDBTM $item): array
+    {
+        $search = EstimateStore::lastSearch($item);
+        $this->assertNotNull($search);
+
+        return $search;
+    }
+
     private static function tab(CommonDBTM $item): string
     {
         ob_start();
@@ -381,7 +392,7 @@ final class EstimateTest extends TestCase
             $this->assertSame(2, EstimateStore::searchAzure($ticket, self::SEARCH, $fake));
         }
         $this->assertCount(1, $fake->requests, 'la réponse du jour est reprise');
-        $search = EstimateStore::lastSearch($ticket);
+        $search = $this->search($ticket);
         $this->assertTrue($search['fresh']);
         $this->assertNull(EstimateStore::lastSearch($this->ticket()), 'une recherche reste sur son ticket');
         $this->assertStringContainsString('Virtual Machines Dsv5 Series', self::tab($ticket));
@@ -398,8 +409,7 @@ final class EstimateTest extends TestCase
 
         $fake->items = [FakeRetailPrices::item(['unitOfMeasure' => '10K', 'armSkuName' => 'Autre'])];
         EstimateStore::searchAzure($ticket, ['sku' => 'Autre'] + self::SEARCH, $fake);
-        $key = EstimateStore::lastSearch($ticket)['offers'][0]['key'] ?? '';
-        $this->assertNotSame('', $key);
+        $key = $this->search($ticket)['offers'][0]['key'];
         $this->refused(static fn () => EstimateStore::addFromAzure($ticket, ['offer' => $key]));
         $this->assertSame(0, EstimateStore::searchAzure($ticket, ['sku' => 'Inconnu'] + self::SEARCH, $fake));
         $this->assertStringContainsString('Inconnu', self::tab($ticket));
@@ -424,10 +434,10 @@ final class EstimateTest extends TestCase
         $DB->update(EstimateTables::PRICES, ['date_creation' => date('Y-m-d H:i:s', time() - 2 * DAY_TIMESTAMP)], [
             new \Glpi\DBAL\QueryExpression('true'),
         ]);
-        $this->assertFalse(EstimateStore::lastSearch($ticket)['fresh'] ?? null);
+        $this->assertFalse($this->search($ticket)['fresh']);
         EstimateStore::searchAzure($ticket, self::SEARCH, $fake);
         $this->assertCount(2, $fake->requests);
-        $this->assertTrue(EstimateStore::lastSearch($ticket)['fresh'] ?? null);
+        $this->assertTrue($this->search($ticket)['fresh']);
     }
 
     public function testTheOnPremisesPriceListIsReused(): void

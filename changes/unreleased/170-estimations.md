@@ -1,7 +1,7 @@
 ### Added
 
 - **Estimation du coût avant déploiement** (issue #170), désactivée par défaut : **Configuration > Plugins > FinOps >
-  Commandes et estimations**, puis onglet **Estimation FinOps** d'un ticket ou d'un changement.
+  Achats**, puis onglet **Estimation FinOps** d'un ticket ou d'un changement.
   - **Lignes** : ressource, quantité, prix mensuel ou horaire, durée ; total par mois et sur 12 mois, dans la devise de
     référence avec les taux de change saisis.
   - **Budget visé** : ce qui resterait après l'estimation. Une estimation n'est jamais ajoutée au réalisé, à l'engagé ni

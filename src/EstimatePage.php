@@ -193,7 +193,7 @@ final class EstimatePage
             $hourly = $line['price_unit'] === EstimateMath::UNIT_HOUR;
 
             return [
-                __('Estimate', 'finops'), $line['name'], $line['detail'], $number($line['quantity'], 4),
+                __('Estimate only', 'finops'), $line['name'], $line['detail'], $number($line['quantity'], 4),
                 $line['unit_price'] === null ? '' : $number($line['unit_price'], 8),
                 $hourly ? __('Hour', 'finops') : __('Month', 'finops'),
                 $hourly ? $number($line['hours'], 2) : '', $line['months'],

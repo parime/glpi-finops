@@ -3,7 +3,7 @@
 The data of this example is fictitious. You need a supplier (Management > Suppliers) and a budget in
 Management > Budgets with an amount and dates, for example "IT" with 10,000 EUR for the year.
 
-1. **Setup > Plugins > FinOps**, **Orders and estimates** tab: turn on **Use purchase orders**, choose the
+1. **Setup > Plugins > FinOps**, **Purchases** tab: turn on **Use purchase orders**, choose the
    **Amounts compared with the budgets** (excluding or including tax, as in your budgets) and save.
 2. **Management > FinOps > Budgets**, **Purchase orders** button, then **New order**: what is ordered, the
    number of the purchase order, the supplier and the **Budget charged**. **Create the draft**.

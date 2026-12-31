@@ -3,7 +3,7 @@
 The data in this example is made up. The estimate is made on a ticket or a change. It stays an estimate: it is
 never added to the costs, to the committed amounts or to the budgets.
 
-1. **Setup > Plugins > FinOps**, **Orders and estimates** tab: turn on **Use estimates** and save. **Allow the
+1. **Setup > Plugins > FinOps**, **Purchases** tab: turn on **Use estimates** and save. **Allow the
    Azure public prices** is a separate, optional choice.
 2. Open the ticket "New payroll server", **FinOps estimate** tab.
 3. Under **Add a resource**: "Payroll licence", unit price 120.50, price per **Month**, then **Add to the

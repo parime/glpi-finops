@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 03:37+0000\n"
+"POT-Creation-Date: 2026-12-31 03:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1662,7 +1662,7 @@ msgid "Contracts and licenses"
 msgstr ""
 
 #: src/ConfigPage.php:66
-msgid "Orders and estimates"
+msgid "Purchases"
 msgstr ""
 
 #: src/ConfigPage.php:67
@@ -2223,9 +2223,9 @@ msgstr ""
 msgid "Origin of the price"
 msgstr ""
 
-#: src/EstimatePage.php:196 templates/_gcp_read.html.twig
+#: src/EstimatePage.php:196 templates/_opencost_mode.html.twig
 #: templates/estimate_tab.html.twig
-msgid "Estimate"
+msgid "Estimate only"
 msgstr ""
 
 #: src/EstimatePage.php:198 templates/estimate_tab.html.twig
@@ -6574,6 +6574,10 @@ msgid "Detailed export"
 msgstr ""
 
 #: templates/_gcp_read.html.twig
+msgid "Estimate"
+msgstr ""
+
+#: templates/_gcp_read.html.twig
 #, php-format
 msgid "Estimate: %s"
 msgstr ""
@@ -6841,10 +6845,6 @@ msgstr ""
 
 #: templates/_opencost_mode.html.twig
 msgid "Added to the totals"
-msgstr ""
-
-#: templates/_opencost_mode.html.twig
-msgid "Estimate only"
 msgstr ""
 
 #: templates/_opencost_mode.html.twig

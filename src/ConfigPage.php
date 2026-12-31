@@ -63,7 +63,7 @@ final class ConfigPage
             self::TAB_SETUP   => [__('Setup assistant', 'finops'), 'ti ti-list-check'],
             self::TAB_SOURCES => [__('Cost sources', 'finops'), 'ti ti-plug-connected'],
             self::TAB_NATIVE  => [__('Contracts and licenses', 'finops'), 'ti ti-file-text'],
-            self::TAB_PURCHASES => [__('Orders and estimates', 'finops'), PurchaseOrder::getIcon()],
+            self::TAB_PURCHASES => [__('Purchases', 'finops'), PurchaseOrder::getIcon()],
             self::TAB_SUPPORT => [__('Support', 'finops'), 'ti ti-headset'],
             self::TAB_ABOUT   => [__('About', 'finops'), 'ti ti-info-circle'],
         ];
