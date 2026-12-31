@@ -191,7 +191,8 @@
                            {% if editable and selected.source == 'manual' %}
                               <td class="text-end">
                                  {% if month.quantity is not null %}
-                                    <form method="post" action="{{ page_url }}" class="d-inline">
+                                    <form method="post" action="{{ page_url }}" class="d-inline"
+                                       onsubmit="return confirm('{{ __('Delete this value?', 'finops')|e('js') }}');">
                                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
                                        <input type="hidden" name="id" value="{{ selected.id }}" />
                                        <input type="hidden" name="month" value="{{ month.month }}" />

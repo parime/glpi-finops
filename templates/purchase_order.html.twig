@@ -236,6 +236,7 @@
                                     {{ __('Save') }}
                                  </button>
                                  <button type="submit" name="delete_line" value="{{ line.id }}" formnovalidate
+                                         onclick="return confirm('{{ __('Remove this line?', 'finops')|e('js') }}');"
                                          class="btn btn-sm btn-ghost-danger" title="{{ __('Remove the line', 'finops') }}">
                                     <i class="ti ti-trash"></i>
                                     <span class="visually-hidden">{{ __('Remove the line', 'finops') }}</span>

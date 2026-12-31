@@ -323,7 +323,8 @@
                                  <i class="ti ti-pencil"></i>
                                  <span class="visually-hidden">{{ __('Edit the line', 'finops') }}</span>
                               </button>
-                              <form method="post" action="{{ form_url }}" class="d-inline">
+                              <form method="post" action="{{ form_url }}" class="d-inline"
+                                 onsubmit="return confirm('{{ __('Remove this line?', 'finops')|e('js') }}');">
                                  {{ ui.hidden(target) }}
                                  <button type="submit" name="delete_line" value="{{ line.id }}"
                                          class="btn btn-sm btn-ghost-danger" title="{{ __('Remove the line', 'finops') }}">

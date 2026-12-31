@@ -57,7 +57,8 @@
                      <td>{% if rate.current %}{% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('In force', 'finops')} %}{% else %}{% include '@finops/_badge.html.twig' with {kind: 'neutral', label: rate.begin_date > 'now'|date('Y-m-d') ? __('Upcoming', 'finops') : __('Replaced', 'finops')} %}{% endif %}</td>
                      <td class="text-end">
                         {% if can_manage %}
-                           <form method="post" action="{{ page_url }}">
+                           <form method="post" action="{{ page_url }}"
+                              onsubmit="return confirm('{{ __('Delete this hourly rate?', 'finops')|e('js') }}');">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
                               <input type="hidden" name="id" value="{{ selected.id }}" />
                               <button type="submit" name="delete_rate" value="{{ rate.id }}" class="btn btn-sm btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Delete') }}</button>

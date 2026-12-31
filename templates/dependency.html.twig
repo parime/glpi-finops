@@ -106,7 +106,8 @@
                                  {% if info and info.tier %}{{ _self.level(info.tier_level, __('Criticality: %s', 'finops')|format(info.tier), 'ti-stairs-up') }}{% endif %}
                                  {% if info and info.risks > 0 %}{{ _self.level(info.risk_level, _n('%1$d open risk, highest level: %2$s', '%1$d open risks, highest level: %2$s', info.risks, 'finops')|format(info.risks, info.risk), 'ti-alert-triangle') }}{% endif %}
                                  {% if can_link and supplier.can_edit %}
-                                    <form method="post" action="{{ page_url }}?months={{ months }}" class="d-inline">
+                                    <form method="post" action="{{ page_url }}?months={{ months }}" class="d-inline"
+                                       onsubmit="return confirm('{{ __('Remove this link? The supplier is kept.', 'finops')|e('js') }}');">
                                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
                                        <input type="hidden" name="provider" value="{{ row.provider }}" />
                                        <input type="hidden" name="suppliers_id" value="{{ supplier.id }}" />

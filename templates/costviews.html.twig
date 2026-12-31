@@ -156,7 +156,8 @@
                            {% if not recipient.reads %}
                               {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Receives nothing: no right on these costs', 'finops')} %}
                            {% endif %}
-                           <form method="post" action="{{ page_url }}" class="d-inline">
+                           <form method="post" action="{{ page_url }}" class="d-inline"
+                              onsubmit="return confirm('{{ __('Remove this recipient?', 'finops')|e('js') }}');">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
                               <input type="hidden" name="id" value="{{ selected.id }}" />
                               <button type="submit" name="remove_recipient" value="{{ recipient.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove this recipient', 'finops') }}" aria-label="{{ __('Remove this recipient', 'finops') }}"><i class="ti ti-trash"></i></button>

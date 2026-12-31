@@ -237,7 +237,8 @@
                         <i class="ti ti-link me-1"></i>{{ __('Link', 'finops') }}
                      </button>
                      {% if selected.asset %}
-                        <button type="submit" name="unlink" value="1" class="btn btn-outline-danger">
+                        <button type="submit" name="unlink" value="1" class="btn btn-outline-danger"
+                                onclick="return confirm('{{ __('Remove the link with this asset? The costs are kept.', 'finops')|e('js') }}');">
                            <i class="ti ti-unlink me-1"></i>{{ __('Remove the link', 'finops') }}
                         </button>
                      {% endif %}
