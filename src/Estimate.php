@@ -34,8 +34,9 @@ use Ticket;
  * publics d'Azure s'active à part.
  *
  * Lire demande le droit de lecture de FinOps et celui de lire l'élément ; écrire, le droit UPDATE des deux. Un élément
- * à la corbeille se lit sans se modifier ; un modèle de projet n'a pas d'estimation. Pas d'accès depuis l'interface simplifiée. Cette classe n'est pas un objet enregistré (CommonDBTM) : ses
- * tables ne sont ainsi lisibles que par cet onglet et son export, jamais par l'API ni par la recherche de GLPI.
+ * à la corbeille se lit sans se modifier ; un modèle de projet n'a pas d'estimation. Pas d'accès depuis
+ * l'interface simplifiée. Cette classe n'est pas un objet enregistré (CommonDBTM) : ses tables ne sont ainsi lisibles
+ * que par cet onglet et son export, jamais par l'API ni par la recherche de GLPI.
  */
 class Estimate extends CommonGLPI
 {

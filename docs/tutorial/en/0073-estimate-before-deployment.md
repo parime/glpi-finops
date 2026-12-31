@@ -35,8 +35,8 @@ ticket linked to one of its tasks, has an estimate:
 
 A project template has no estimate. A project in the trash keeps its own, read only.
 
-After the deployment, link the new server to the ticket, the change or the project in its **Items** tab. As soon as FinOps has
-imported a full month of costs for it, the tab compares the estimate with the actual cost.
+After the deployment, link the new server to the ticket, the change or the project in its **Items** tab. As soon as
+FinOps has imported a full month of costs for it, the tab compares the estimate with the actual cost.
 
 The public prices ignore your discounts, reservations and licences already paid for. For AWS and Google Cloud,
 enter the price by hand or import an Infracost file.

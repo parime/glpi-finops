@@ -70,7 +70,9 @@
                         <td class="text-end">
                            {{ p.money(total.total, project.currency) }}
                            {% for other in total.uncounted %}
-                              <div class="small text-warning-emphasis">+ {{ p.money(other.amount, other.currency) }}</div>
+                              <div class="small text-warning-emphasis">
+                                 + {{ p.money(other.amount, other.currency) }}
+                              </div>
                            {% endfor %}
                         </td>
                      {% endfor %}

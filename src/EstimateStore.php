@@ -32,8 +32,8 @@ use GlpiPlugin\Finops\Virtual\PriceGrid;
 use Session;
 
 /**
- * Estimation d'un ticket, d'un changement ou d'un projet (issue #170) : lignes, budget visé, prix publics déjà lus. L'appelant a
- * vérifié les droits (Estimate::item()). Rien n'est écrit dans l'élément, les coûts ou les budgets.
+ * Estimation d'un ticket, d'un changement ou d'un projet (issue #170) : lignes, budget visé, prix publics déjà lus.
+ * L'appelant a vérifié les droits (Estimate::item()). Rien n'est écrit dans l'élément, les coûts ou les budgets.
  *
  * @phpstan-import-type Offer from AzureRetailPrices
  * @phpstan-type Line array{id: int, source: string, name: string, detail: string, quantity: float,

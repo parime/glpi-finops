@@ -28,8 +28,8 @@ use Project;
 
 /**
  * Coût réel à côté de l'estimation (issue #170), sans aucun lien nouveau : les éléments déjà liés au ticket, au
- * changement ou au projet (onglet Éléments de GLPI), auxquels des ressources de coût sont rattachées dans FinOps. Montants lus par
- * CostApi, donc avec ses droits et ses entités.
+ * changement ou au projet (onglet Éléments de GLPI), auxquels des ressources de coût sont rattachées dans FinOps.
+ * Montants lus par CostApi, donc avec ses droits et ses entités.
  *
  * @phpstan-type Actual array{month: string, total: float, uncounted: list<array{currency: string, amount: float}>,
  *     items: list<array{name: string, url: string}>}
