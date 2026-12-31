@@ -120,10 +120,11 @@
    </form>
 {% endmacro %}
 
-<div class="card mt-3" style="max-width: 1100px;">
-   <div class="card-header">
+<details class="card mt-3 finops-fold" id="finops-source-opencost" style="max-width: 1100px;"{{ opencost_clusters is empty ? '' : ' open' }}>
+   <summary class="card-header">
       <h3 class="card-title"><i class="ti ti-topology-star-3 me-2"></i>{{ __('Kubernetes clusters (OpenCost)', 'finops') }}</h3>
-   </div>
+      <i class="ti ti-chevron-down ms-auto finops-fold-icon" aria-hidden="true"></i>
+   </summary>
    <div class="card-body">
       <p class="text-muted">{{ __('OpenCost, a free tool installed in the cluster, computes what each namespace and workload costs. The plugin only reads it, once per finished day.', 'finops') }}</p>
       {% if opencost_clusters is not empty %}
@@ -179,4 +180,4 @@
          <div class="mt-2">{{ _self.cluster_form(null, opencost_action, entity, currency, opencost_options) }}</div>
       </details>
    </div>
-</div>
+</details>

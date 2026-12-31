@@ -41,25 +41,9 @@
 
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
 
-   <div class="mb-3">
-      <a href="{{ costs_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-arrow-left me-1"></i>{{ __('Costs', 'finops') }}</a>
-   </div>
-
-   <div class="card mb-3" style="max-width: 1100px;">
-      <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-math-function me-2"></i>{{ __('How the forecasts are computed', 'finops') }}</h3>
-         <div class="card-actions">
-            <a href="{{ budget_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-wallet me-1"></i>{{ __('Budgets', 'finops') }}</a>
-         </div>
-      </div>
-      <div class="card-body">
-         <ul class="mb-2">
-            <li>{{ __('End of the current month: cost already consumed plus the average daily cost times the remaining days. Range: 1.96 times the spread of the daily costs, times the square root of the remaining days.', 'finops') }}</li>
-            <li>{{ __('Next months: straight line fitted on the totals of the last %1$d complete months (at least %2$d), then extended. Range: usual 95 %% prediction interval of that line, wider the further it goes.', 'finops')|format(history, min_months) }}</li>
-            <li>{{ __('Trend: slope of the same line over the last %1$d complete months, as a share of the average monthly cost; stable below %2$s %%.', 'finops')|format(trend_months, stable) }}</li>
-         </ul>
-         <p class="text-muted small mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('One section per currency: amounts in different currencies are never added. Only the costs of the entities you are working in are used. A forecast is an estimate from past costs: a new project or a price change is not foreseen.', 'finops') }}</p>
-      </div>
+   <div class="d-flex flex-wrap gap-2 mb-3">
+      <a href="{{ costs_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-arrow-left me-1"></i>{{ __('Back to the costs', 'finops') }}</a>
+      <a href="{{ budget_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-wallet me-1"></i>{{ __('Budgets', 'finops') }}</a>
    </div>
 
    {% for r in reports %}
@@ -187,4 +171,20 @@
          </div>
       </div>
    {% endfor %}
+
+   {# Méthode, après les chiffres : utile à qui veut vérifier, pas pour lire la page. #}
+   <details class="card finops-fold" style="max-width: 1100px;">
+      <summary class="card-header fw-bold">
+         <i class="ti ti-math-function me-2" aria-hidden="true"></i>{{ __('How the forecasts are computed', 'finops') }}
+         <i class="ti ti-chevron-down ms-auto finops-fold-icon" aria-hidden="true"></i>
+      </summary>
+      <div class="card-body">
+         <ul class="mb-2">
+            <li>{{ __('End of the current month: cost already consumed plus the average daily cost times the remaining days. Range: 1.96 times the spread of the daily costs, times the square root of the remaining days.', 'finops') }}</li>
+            <li>{{ __('Next months: straight line fitted on the totals of the last %1$d complete months (at least %2$d), then extended. Range: usual 95 %% prediction interval of that line, wider the further it goes.', 'finops')|format(history, min_months) }}</li>
+            <li>{{ __('Trend: slope of the same line over the last %1$d complete months, as a share of the average monthly cost; stable below %2$s %%.', 'finops')|format(trend_months, stable) }}</li>
+         </ul>
+         <p class="text-muted small mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('One section per currency: amounts in different currencies are never added. Only the costs of the entities you are working in are used. A forecast is an estimate from past costs: a new project or a price change is not foreseen.', 'finops') }}</p>
+      </div>
+   </details>
 </div>

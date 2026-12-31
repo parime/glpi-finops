@@ -391,7 +391,11 @@ final class CostImporter
             CsvCostParser::E_BINARY           => __('The file is not a text file.', 'finops'),
             CsvCostParser::E_CODE             => __('The file contains program code and was refused.', 'finops'),
             CsvCostParser::E_COLUMNS          => sprintf(
-                __('Required columns missing: %s.', 'finops'),
+                __(
+                    'Required columns missing: %s. The accepted names are listed on the Import page, under '
+                    . '"Expected columns".',
+                    'finops'
+                ),
                 implode(', ', $missing)
             ),
             CsvCostParser::E_TOO_MANY_COLUMNS => __('The file has too many columns.', 'finops'),

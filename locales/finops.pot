@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 10:14+0000\n"
+"POT-Creation-Date: 2026-12-31 16:50+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -49,33 +49,33 @@ msgstr ""
 msgid "AI provider read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/allocation.php:47 front/budget.php:43 front/carbonimport.php:56
-#: front/import.php:56 front/unitcost.php:58 src/CostView.php:190
+#: front/allocation.php:48 front/budget.php:44 front/carbonimport.php:57
+#: front/import.php:57 front/unitcost.php:59 src/CostView.php:190
 #: src/VirtualTag.php:225
 msgid "Choose an entity you have access to."
 msgstr ""
 
-#: front/allocation.php:54 front/allocation.php:66
+#: front/allocation.php:55 front/allocation.php:67
 msgid "Chargeback rule saved."
 msgstr ""
 
-#: front/allocation.php:73
+#: front/allocation.php:74
 msgid "Chargeback rule deleted."
 msgstr ""
 
-#: front/allocation.php:109
+#: front/allocation.php:110
 msgid "Chargeback"
 msgstr ""
 
-#: front/allocation.php:109
+#: front/allocation.php:110
 msgid "Report"
 msgstr ""
 
-#: front/allocation.php:109
+#: front/allocation.php:110
 msgid "Showback"
 msgstr ""
 
-#: front/allocation.php:110 src/NotificationTargetCostBudget.php:120
+#: front/allocation.php:111 src/NotificationTargetCostBudget.php:120
 #: templates/budgets.html.twig templates/costviews.html.twig
 #: templates/customercredits.html.twig templates/pdf/supportstatement.html.twig
 #: templates/supporttime.html.twig templates/ticket_budget.html.twig
@@ -84,34 +84,35 @@ msgstr ""
 msgid "Period"
 msgstr ""
 
-#: front/allocation.php:111 templates/allocation.html.twig
+#: front/allocation.php:112 templates/allocation.html.twig
 msgid "Allocated by"
 msgstr ""
 
-#: front/allocation.php:117
+#: front/allocation.php:118
 msgid "Included"
 msgstr ""
 
-#: front/allocation.php:117 templates/_support_nav.html.twig
-#: templates/overview.html.twig templates/supportcost.html.twig
+#: front/allocation.php:118 src/PageTitle.php:63
+#: templates/_support_nav.html.twig templates/overview.html.twig
+#: templates/supportcost.html.twig
 msgid "Support costs"
 msgstr ""
 
-#: front/allocation.php:120 src/ChargebackRule.php:44
+#: front/allocation.php:121 src/ChargebackRule.php:44
 msgid "Chargeback rule"
 msgid_plural "Chargeback rules"
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/allocation.php:121 templates/allocation.html.twig
+#: front/allocation.php:122 templates/allocation.html.twig
 msgid "Shared costs"
 msgstr ""
 
-#: front/allocation.php:123 templates/allocation.html.twig
+#: front/allocation.php:124 templates/allocation.html.twig
 msgid "Allocation key"
 msgstr ""
 
-#: front/anomaly.php:35
+#: front/anomaly.php:36
 #, php-format
 msgid ""
 "%1$d cost series checked: %2$d anomalies, %3$d new, %4$d no longer valid."
@@ -182,25 +183,25 @@ msgstr ""
 msgid "Azure read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/budget.php:50 front/budget.php:62
+#: front/budget.php:51 front/budget.php:63
 msgid "Budget saved."
 msgstr ""
 
-#: front/budget.php:69
+#: front/budget.php:70
 msgid "Budget deleted with its alert history."
 msgstr ""
 
-#: front/budget.php:80
+#: front/budget.php:81
 msgid "An open ticket already exists for this budget and this period."
 msgstr ""
 
-#: front/budget.php:95 src/CostBudget.php:455
+#: front/budget.php:96 src/CostBudget.php:455
 #, php-format
 msgid "%1$d budgets checked, %2$d new alerts"
 msgstr ""
 
-#: front/carbonfactor.php:40 front/config.php:53 front/config.php:61
-#: front/config.php:83 front/config.php:91 front/config.php:98
+#: front/carbonfactor.php:40 front/config.php:54 front/config.php:62
+#: front/config.php:84 front/config.php:92 front/config.php:99
 msgid "Settings saved."
 msgstr ""
 
@@ -237,79 +238,79 @@ msgstr ""
 msgid "Unknown factor set: nothing deleted."
 msgstr ""
 
-#: front/carbonimport.php:71
+#: front/carbonimport.php:72
 msgid "No valid carbon line in the file."
 msgstr ""
 
-#: front/carbonimport.php:89 front/import.php:105
+#: front/carbonimport.php:90 front/import.php:106
 msgid "The preview has expired: upload the file again."
 msgstr ""
 
-#: front/carbonimport.php:98
+#: front/carbonimport.php:99
 #, php-format
 msgid ""
 "Import done: %1$d new lines, %2$d corrected, %3$d already known, %4$d not "
 "imported."
 msgstr ""
 
-#: front/carbonimport.php:113
+#: front/carbonimport.php:114
 msgid "Import deleted with its carbon figures."
 msgstr ""
 
-#: front/commitment.php:41
+#: front/commitment.php:42
 msgid "No contract created: the end date of this commitment is not known."
 msgstr ""
 
-#: front/commitment.php:46
+#: front/commitment.php:47
 msgid "A contract already exists for this commitment."
 msgstr ""
 
-#: front/config.php:70 front/timecredit.php:91
+#: front/config.php:71 front/timecredit.php:92
 msgid "Rate saved."
 msgstr ""
 
-#: front/config.php:71
+#: front/config.php:72
 msgid "Choose a technician and give an hourly rate of zero or more."
 msgstr ""
 
-#: front/config.php:75 front/timecredit.php:82
+#: front/config.php:76 front/timecredit.php:83
 msgid "Rate deleted."
 msgstr ""
 
-#: front/config.php:84 src/EstimateStore.php:261 src/M365License.php:138
+#: front/config.php:85 src/EstimateStore.php:261 src/M365License.php:138
 msgid "Give the currency as a three-letter code (EUR, USD...)."
 msgstr ""
 
-#: front/config.php:111
+#: front/config.php:112
 msgid "Unknown action."
 msgstr ""
 
-#: front/costview.php:56 front/costview.php:60
+#: front/costview.php:57 front/costview.php:61
 msgid "View saved."
 msgstr ""
 
-#: front/costview.php:64
+#: front/costview.php:65
 msgid "View deleted."
 msgstr ""
 
-#: front/costview.php:74
+#: front/costview.php:75
 msgid "Recipient added."
 msgstr ""
 
-#: front/costview.php:75
+#: front/costview.php:76
 msgid ""
 "Not added: choose a group, or a person with the right to read these costs."
 msgstr ""
 
-#: front/costview.php:82
+#: front/costview.php:83
 msgid "Recipient removed."
 msgstr ""
 
-#: front/dependency.php:38
+#: front/dependency.php:39
 msgid "Suppliers updated."
 msgstr ""
 
-#: front/dependency.php:39
+#: front/dependency.php:40
 msgid "Nothing saved: choose a provider and a GLPI supplier of your entities."
 msgstr ""
 
@@ -330,7 +331,7 @@ msgstr ""
 msgid "Budget of the estimate saved. The budget itself is not changed."
 msgstr ""
 
-#: front/estimate.form.php:61 front/exchangerate.php:85 front/unitcost.php:96
+#: front/estimate.form.php:61 front/exchangerate.php:85 front/unitcost.php:97
 msgid "The file could not be read, or it is too large."
 msgstr ""
 
@@ -406,7 +407,7 @@ msgid ""
 "rate."
 msgstr ""
 
-#: front/exchangerate.php:93 front/unitcost.php:101
+#: front/exchangerate.php:93 front/unitcost.php:102
 #, php-format
 msgid "Nothing imported. Wrong lines: %s"
 msgstr ""
@@ -451,40 +452,40 @@ msgstr ""
 msgid "Google Cloud read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/import.php:64 src/Files/FileLog.php:286
+#: front/import.php:65 src/Files/FileLog.php:286
 msgid "No valid cost line in the file."
 msgstr ""
 
-#: front/import.php:68 src/Import/CostImporter.php:408
+#: front/import.php:69 src/Import/CostImporter.php:412
 msgid "The file cannot be read."
 msgstr ""
 
-#: front/import.php:118
+#: front/import.php:119
 #, php-format
 msgid "Import done: %1$d new lines, %2$d already known, %3$d rejected."
 msgstr ""
 
-#: front/import.php:125
+#: front/import.php:126
 #, php-format
 msgid "%d amount corrected."
 msgid_plural "%d amounts corrected."
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/import.php:140 src/GcpAccount.php:349 src/VirtPlatform.php:690
+#: front/import.php:141 src/GcpAccount.php:436 src/VirtPlatform.php:690
 #, php-format
 msgid "%d line belongs to a closed month and was not imported."
 msgid_plural "%d lines belong to a closed month and were not imported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/import.php:162
+#: front/import.php:163
 msgid ""
 "This import contains costs of a closed month: reopen the month before "
 "deleting it."
 msgstr ""
 
-#: front/import.php:171
+#: front/import.php:172
 msgid "Import deleted with its cost lines."
 msgstr ""
 
@@ -519,89 +520,89 @@ msgstr ""
 msgid "This file will be read again at the next read."
 msgstr ""
 
-#: front/m365.php:43
+#: front/m365.php:44
 msgid "Microsoft 365 tenant saved."
 msgstr ""
 
-#: front/m365.php:67
+#: front/m365.php:68
 msgid "Microsoft 365 tenant deleted."
 msgstr ""
 
-#: front/m365.php:74
+#: front/m365.php:75
 msgid "Connection to Microsoft Graph works: the licenses can be read."
 msgstr ""
 
-#: front/m365.php:75
+#: front/m365.php:76
 #, php-format
 msgid "Connection to Microsoft Graph failed: %s"
 msgstr ""
 
-#: front/m365.php:84
+#: front/m365.php:85
 #, php-format
 msgid "Reading failed, the previous figures are kept: %s"
 msgstr ""
 
-#: front/m365.php:92
+#: front/m365.php:93
 msgid "Price saved."
 msgstr ""
 
-#: front/missingmachine.php:39
+#: front/missingmachine.php:40
 #, php-format
 msgid "Computers created in GLPI and linked to their costs: %d."
 msgstr ""
 
-#: front/missingmachine.php:45
+#: front/missingmachine.php:46
 #, php-format
 msgid ""
 "Machines left aside: %d. They are already linked, look like an existing "
 "asset, or are outside your rights."
 msgstr ""
 
-#: front/missingmachine.php:51
+#: front/missingmachine.php:52
 msgid "Check at least one machine."
 msgstr ""
 
-#: front/nativecost.php:40
+#: front/nativecost.php:41
 #, php-format
 msgid "%d decision saved."
 msgid_plural "%d decisions saved."
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/nativecost.php:41
+#: front/nativecost.php:42
 msgid "Nothing saved: tick at least one contract or license you may read."
 msgstr ""
 
-#: front/opencost.php:40
+#: front/opencost.php:41
 msgid "Kubernetes cluster saved."
 msgstr ""
 
-#: front/opencost.php:70
+#: front/opencost.php:71
 msgid ""
 "This cluster has costs in a closed month: reopen the month before deleting "
 "it."
 msgstr ""
 
-#: front/opencost.php:76
+#: front/opencost.php:77
 msgid "Kubernetes cluster deleted; the cost lines already created are kept."
 msgstr ""
 
-#: front/opencost.php:93
+#: front/opencost.php:94
 #, php-format
 msgid "%d namespace linked."
 msgid_plural "%d namespaces linked."
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/optimization.php:49
+#: front/optimization.php:50
 msgid "An open ticket already exists for this resource and this finding."
 msgstr ""
 
-#: front/optimization.php:68
+#: front/optimization.php:69
 msgid "Finding marked as justified until its review date."
 msgstr ""
 
-#: front/optimization.php:77
+#: front/optimization.php:78
 msgid "Justification removed: the finding is to review again."
 msgstr ""
 
@@ -645,71 +646,71 @@ msgstr ""
 msgid "OVHcloud read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/purchaseorder.form.php:51
+#: front/purchaseorder.form.php:52
 msgid "Order saved. Now add its lines."
 msgstr ""
 
-#: front/purchaseorder.form.php:62
+#: front/purchaseorder.form.php:63
 msgid "Order deleted."
 msgstr ""
 
-#: front/purchaseorder.form.php:73
+#: front/purchaseorder.form.php:74
 msgid "Order saved."
 msgstr ""
 
-#: front/purchaseorder.form.php:78 src/PurchaseOrder.php:365
+#: front/purchaseorder.form.php:79 src/PurchaseOrder.php:365
 #, php-format
 msgid "New status: %s"
 msgstr ""
 
-#: front/purchaseorder.form.php:89
+#: front/purchaseorder.form.php:90
 #, php-format
 msgid "%d unit received."
 msgid_plural "%d units received."
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/purchaseorder.form.php:92
+#: front/purchaseorder.form.php:93
 msgid "Receipt removed."
 msgstr ""
 
-#: front/purchaseorder.form.php:97
+#: front/purchaseorder.form.php:98
 #, php-format
 msgid "%d asset created."
 msgid_plural "%d assets created."
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/purchaseorder.form.php:101
+#: front/purchaseorder.form.php:102
 msgid ""
 "Your profile cannot write the financial information: supplier, price and "
 "order number were not filled in."
 msgstr ""
 
-#: front/purchaseorder.form.php:107
+#: front/purchaseorder.form.php:108
 msgid "Invoice recorded."
 msgstr ""
 
-#: front/purchaseorder.form.php:110
+#: front/purchaseorder.form.php:111
 msgid "Invoice removed."
 msgstr ""
 
-#: front/purchaseorder.php:47 templates/budgets.html.twig
+#: front/purchaseorder.php:48 templates/budgets.html.twig
 #: templates/purchase_order.html.twig templates/purchase_orders.html.twig
 #: templates/purchase_supplier_tab.html.twig
 msgid "Purchase orders"
 msgstr ""
 
-#: front/purchaseorder.php:48 templates/purchase_order.html.twig
+#: front/purchaseorder.php:49 templates/purchase_order.html.twig
 msgid "Order lines"
 msgstr ""
 
-#: front/purchaseorder.php:49 src/PurchaseOrder.php:448
+#: front/purchaseorder.php:50 src/PurchaseOrder.php:448
 #: templates/purchase_invoices.html.twig
 msgid "Invoices"
 msgstr ""
 
-#: front/recommendation.php:50
+#: front/recommendation.php:52
 msgid "Reading the recommendations is not enabled for this account."
 msgstr ""
 
@@ -726,46 +727,46 @@ msgstr ""
 msgid "A ticket already exists for this recommendation."
 msgstr ""
 
-#: front/resource.php:40
+#: front/resource.php:41
 msgid "Link removed."
 msgstr ""
 
-#: front/resource.php:40 front/sangfor.php:89 front/virtualization.php:128
+#: front/resource.php:41 front/sangfor.php:90 front/virtualization.php:129
 msgid "Resource linked to the asset."
 msgstr ""
 
-#: front/resource.php:43 front/sangfor.php:91 front/virtualization.php:130
+#: front/resource.php:44 front/sangfor.php:92 front/virtualization.php:131
 msgid "Choose an asset you can see."
 msgstr ""
 
-#: front/resource.php:56
+#: front/resource.php:57
 #, php-format
 msgid "Resources linked to the proposed assets: %s."
 msgstr ""
 
-#: front/resource.php:62
+#: front/resource.php:63
 #, php-format
 msgid ""
 "%s proposals not applied: the resource is already linked, or the proposal "
 "changed."
 msgstr ""
 
-#: front/sangfor.php:39
+#: front/sangfor.php:40
 msgid "Sangfor SCP platform saved."
 msgstr ""
 
-#: front/sangfor.php:63
+#: front/sangfor.php:64
 msgid "Sangfor SCP platform deleted; the costs already read are kept."
 msgstr ""
 
-#: front/sangfor.php:72
+#: front/sangfor.php:73
 #, php-format
 msgid ""
 "Sangfor SCP read: %1$d virtual machines, %2$d new cost lines, %3$d already "
 "known."
 msgstr ""
 
-#: front/sangfor.php:80
+#: front/sangfor.php:81
 #, php-format
 msgid ""
 "Sangfor SCP read failed, the inventory and the costs already read are kept: "
@@ -808,137 +809,137 @@ msgstr ""
 msgid "Flat fee deleted."
 msgstr ""
 
-#: front/timecredit.php:59 front/timecredit.php:73
+#: front/timecredit.php:60 front/timecredit.php:74
 msgid "Time credit saved."
 msgstr ""
 
-#: front/timecredit.php:92
+#: front/timecredit.php:93
 msgid "Give an hourly rate of zero or more and its first day."
 msgstr ""
 
-#: front/timecredit.php:107
+#: front/timecredit.php:108
 msgid "Another writing is in progress: try again."
 msgstr ""
 
-#: front/timecredit.php:110
+#: front/timecredit.php:111
 #, php-format
 msgid "Ticket costs added: %1$d, updated: %2$d, removed: %3$d."
 msgstr ""
 
-#: front/timecredit.php:119
+#: front/timecredit.php:120
 #, php-format
 msgid ""
 "Costs left out because your GLPI rights on the ticket or its costs do not "
 "allow it: %d."
 msgstr ""
 
-#: front/timecredit.php:128
+#: front/timecredit.php:129
 msgid "Time credit deleted. The contract, tickets and tasks are kept."
 msgstr ""
 
-#: front/timecredit.php:136 src/TimeCredit.php:636
+#: front/timecredit.php:137 src/TimeCredit.php:636
 #, php-format
 msgid "%1$d time credits checked, %2$d new alerts"
 msgstr ""
 
-#: front/timecredit.php:152
+#: front/timecredit.php:153
 msgid "The task is no longer counted in the time credits."
 msgstr ""
 
-#: front/timecredit.php:153
+#: front/timecredit.php:154
 msgid "The task is counted again in the time credits."
 msgstr ""
 
-#: front/timecredit.php:195
+#: front/timecredit.php:196
 msgid ""
 "Writing the ticket costs is turned off in the configuration of the plugin."
 msgstr ""
 
-#: front/unitcost.php:68 front/unitcost.php:75
+#: front/unitcost.php:69 front/unitcost.php:76
 msgid "Metric saved."
 msgstr ""
 
-#: front/unitcost.php:84
+#: front/unitcost.php:85
 msgid "Metric deleted with its values and alert history."
 msgstr ""
 
-#: front/unitcost.php:88
+#: front/unitcost.php:89
 msgid "The values of this metric are counted in GLPI."
 msgstr ""
 
-#: front/unitcost.php:108
+#: front/unitcost.php:109
 #, php-format
 msgid "%d monthly values imported."
 msgstr ""
 
-#: front/unitcost.php:112
+#: front/unitcost.php:113
 msgid "Give the month as YYYY-MM."
 msgstr ""
 
-#: front/unitcost.php:116
+#: front/unitcost.php:117
 msgid "Value deleted."
 msgstr ""
 
-#: front/unitcost.php:120
+#: front/unitcost.php:121
 msgid "Give a value of zero or more."
 msgstr ""
 
-#: front/unitcost.php:123
+#: front/unitcost.php:124
 msgid "Value saved."
 msgstr ""
 
-#: front/unitcost.php:128
+#: front/unitcost.php:129
 #, php-format
 msgid "%d monthly values counted in GLPI."
 msgstr ""
 
-#: front/unitcost.php:129
+#: front/unitcost.php:130
 msgid "Nothing could be counted: check the saved search and your rights."
 msgstr ""
 
-#: front/unitcost.php:141 src/BusinessMetric.php:341
+#: front/unitcost.php:142 src/BusinessMetric.php:341
 #, php-format
 msgid "%1$d metrics checked, %2$d new alerts"
 msgstr ""
 
-#: front/virtualization.php:41
+#: front/virtualization.php:42
 msgid "Virtualization platform saved."
 msgstr ""
 
-#: front/virtualization.php:60
+#: front/virtualization.php:61
 #, php-format
 msgid ""
 "The platform was not read, the inventory and the costs already read are "
 "kept: %s"
 msgstr ""
 
-#: front/virtualization.php:87
+#: front/virtualization.php:88
 msgid "Virtualization platform deleted; the costs already read are kept."
-msgstr ""
-
-#: front/virtualization.php:92
-#, php-format
-msgid "The connection works: %d machines are visible."
 msgstr ""
 
 #: front/virtualization.php:93
 #, php-format
+msgid "The connection works: %d machines are visible."
+msgstr ""
+
+#: front/virtualization.php:94
+#, php-format
 msgid "The connection failed: %s"
 msgstr ""
 
-#: front/virtualization.php:97
+#: front/virtualization.php:98
 msgid "Prices saved."
 msgstr ""
 
-#: front/virtualization.php:101
+#: front/virtualization.php:102
 msgid "Prices deleted."
 msgstr ""
 
-#: front/virtualtag.php:48
+#: front/virtualtag.php:49
 msgid "Virtual tag deleted."
 msgstr ""
 
-#: front/virtualtag.php:63
+#: front/virtualtag.php:64
 msgid "Virtual tag saved."
 msgstr ""
 
@@ -1150,7 +1151,7 @@ msgstr ""
 msgid "Lines the provider gives without an API key: %d."
 msgstr ""
 
-#: src/AiAccount.php:191 src/GcpAccount.php:356 src/ScalewayAccount.php:173
+#: src/AiAccount.php:191 src/GcpAccount.php:443 src/ScalewayAccount.php:173
 #, php-format
 msgid "Unreadable lines left out: %d."
 msgstr ""
@@ -1200,8 +1201,9 @@ msgstr ""
 msgid "Cost"
 msgstr ""
 
-#: src/ApplianceCost.php:43 templates/_converted_services.html.twig
-#: templates/overview.html.twig templates/servicecosts.html.twig
+#: src/ApplianceCost.php:43 src/PageTitle.php:62
+#: templates/_converted_services.html.twig templates/overview.html.twig
+#: templates/servicecosts.html.twig
 msgid "Application costs"
 msgstr ""
 
@@ -1487,7 +1489,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/AzureSubscription.php:479 src/M365Tenant.php:283
-#: src/ProviderRecommendation.php:792
+#: src/ProviderRecommendation.php:911
 #, php-format
 msgid "%d call made."
 msgid_plural "%d calls made."
@@ -1554,7 +1556,7 @@ msgstr ""
 msgid "Budget at risk, projection above the budget: %s"
 msgstr ""
 
-#: src/BudgetTicket.php:177 src/ProviderRecommendation.php:715
+#: src/BudgetTicket.php:177 src/ProviderRecommendation.php:835
 #: src/PurchaseRequest.php:181 src/UnderusedTicket.php:141
 msgid "The ticket could not be created."
 msgstr ""
@@ -1928,33 +1930,33 @@ msgid ""
 "side URL allowlist (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
 msgstr ""
 
-#: src/ConfigPage.php:62 src/SetupWizard.php:119 templates/config.html.twig
+#: src/ConfigPage.php:68 src/SetupWizard.php:118 templates/config.html.twig
 msgid "General"
 msgstr ""
 
-#: src/ConfigPage.php:63 templates/_setup_wizard.html.twig
+#: src/ConfigPage.php:69 templates/_setup_wizard.html.twig
 msgid "Setup assistant"
 msgstr ""
 
-#: src/ConfigPage.php:64 src/SetupWizard.php:107 templates/config.html.twig
+#: src/ConfigPage.php:70 src/SetupWizard.php:106 templates/config.html.twig
 #: templates/m365_licenses.html.twig templates/recommendations.html.twig
 msgid "Cost sources"
 msgstr ""
 
-#: src/ConfigPage.php:65 templates/_service_rules.html.twig
-#: templates/overview.html.twig
+#: src/ConfigPage.php:71 src/PageTitle.php:57
+#: templates/_service_rules.html.twig templates/overview.html.twig
 msgid "Contracts and licenses"
 msgstr ""
 
-#: src/ConfigPage.php:66
+#: src/ConfigPage.php:72
 msgid "Purchases"
 msgstr ""
 
-#: src/ConfigPage.php:67
+#: src/ConfigPage.php:73
 msgid "Support"
 msgstr ""
 
-#: src/ConfigPage.php:68 templates/config.html.twig
+#: src/ConfigPage.php:74 templates/config.html.twig
 msgid "About"
 msgstr ""
 
@@ -2688,139 +2690,191 @@ msgstr ""
 msgid "The storage sent an unexpected answer."
 msgstr ""
 
-#: src/Gcp/GcpException.php:106
+#: src/Gcp/GcpException.php:164
 msgid "Google Cloud cannot be reached (network, proxy or firewall)."
 msgstr ""
 
-#: src/Gcp/GcpException.php:107
+#: src/Gcp/GcpException.php:165
 msgid "The service account key of this connection is missing or unreadable."
 msgstr ""
 
-#: src/Gcp/GcpException.php:109
+#: src/Gcp/GcpException.php:167
 msgid ""
 "Google refuses the service account key: it is deleted, disabled or expired, "
 "or the clock of the GLPI server is wrong."
 msgstr ""
 
-#: src/Gcp/GcpException.php:114
+#: src/Gcp/GcpException.php:172
 msgid ""
 "The service account lacks a right: BigQuery Data Viewer on the billing "
 "export dataset and BigQuery Job User on the project that runs the queries."
 msgstr ""
 
-#: src/Gcp/GcpException.php:118
+#: src/Gcp/GcpException.php:176
 msgid "Google finds no such project, dataset or table: check the table."
 msgstr ""
 
-#: src/Gcp/GcpException.php:119
+#: src/Gcp/GcpException.php:177
 msgid "Billing is not enabled on the project that runs the queries."
 msgstr ""
 
-#: src/Gcp/GcpException.php:120
+#: src/Gcp/GcpException.php:178
 msgid "The BigQuery quota of the project is used up: try again later."
 msgstr ""
 
-#: src/Gcp/GcpException.php:121
+#: src/Gcp/GcpException.php:179
 msgid "Google limits the number of calls: try again in a few minutes."
 msgstr ""
 
-#: src/Gcp/GcpException.php:123
+#: src/Gcp/GcpException.php:181
 msgid ""
 "The query would read more than the limit of this connection: it was not run "
 "and nothing is billed. Reduce the number of months or raise the limit."
 msgstr ""
 
-#: src/Gcp/GcpException.php:128
+#: src/Gcp/GcpException.php:186
 msgid ""
 "This table is not partitioned by arrival date (for example a view or a "
 "copy): each read would scan it entirely. Enter the table that Cloud Billing "
 "exports."
 msgstr ""
 
-#: src/Gcp/GcpException.php:132
+#: src/Gcp/GcpException.php:190
 msgid "The query is not finished yet: try again in a few minutes."
 msgstr ""
 
-#: src/Gcp/GcpException.php:134
+#: src/Gcp/GcpException.php:192
 msgid ""
 "Too many cost lines to read at once: reduce the number of months, or use the "
 "standard export."
 msgstr ""
 
-#: src/Gcp/GcpException.php:137
+#: src/Gcp/GcpException.php:195
 msgid "Google refused the query: check the table."
 msgstr ""
 
-#: src/Gcp/GcpException.php:138
+#: src/Gcp/GcpException.php:196
 msgid "Google Cloud is unavailable: try again later."
 msgstr ""
 
-#: src/Gcp/GcpException.php:140
+#: src/Gcp/GcpException.php:198
+msgid ""
+"The service account may not read the recommendations of this project: in "
+"Google Cloud, give it the Compute Recommender Viewer role on this project, "
+"wait a few minutes, then read again."
+msgstr ""
+
+#: src/Gcp/GcpException.php:203
+msgid ""
+"The Recommender API is not turned on: enable it in Google Cloud, in the "
+"project where the service account was created, wait a few minutes, then read "
+"again."
+msgstr ""
+
+#: src/Gcp/GcpException.php:208
+msgid ""
+"Google does not recognize this project or this zone: check how they are "
+"written in the settings of the connection."
+msgstr ""
+
+#: src/Gcp/GcpException.php:213
+msgid ""
+"The number of reads allowed by Google is reached (100 per day and per "
+"organization without a support plan): try again tomorrow, or reduce the "
+"number of zones."
+msgstr ""
+
+#: src/Gcp/GcpException.php:218
+msgid ""
+"No zone to check: none was found in the costs already read. Enter the zones "
+"of your virtual machines in the settings of the connection."
+msgstr ""
+
+#: src/Gcp/GcpException.php:223
+msgid ""
+"Too many projects, zones or recommendations for one read: enter fewer "
+"projects or zones in the settings of the connection."
+msgstr ""
+
+#: src/Gcp/GcpException.php:228
 msgid "Google Cloud sent an unexpected answer."
 msgstr ""
 
-#: src/GcpAccount.php:65
+#: src/GcpAccount.php:69
 msgid "Google Cloud connection"
 msgid_plural "Google Cloud connections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/GcpAccount.php:113
+#: src/GcpAccount.php:117
 msgid "Give the connection a name."
 msgstr ""
 
-#: src/GcpAccount.php:122
+#: src/GcpAccount.php:126
 msgid ""
 "Enter the full name of the table that Cloud Billing exports: "
 "project.dataset.gcp_billing_export_v1_... (standard) or "
 "project.dataset.gcp_billing_export_resource_v1_... (detailed)."
 msgstr ""
 
-#: src/GcpAccount.php:137
+#: src/GcpAccount.php:141
 msgid ""
 "A project ID has 6 to 30 characters: lowercase letters, digits and hyphens."
 msgstr ""
 
-#: src/GcpAccount.php:179
+#: src/GcpAccount.php:150
+msgid ""
+"Recommendations: enter project IDs such as my-project and zones such as "
+"europe-west1-b, separated by commas."
+msgstr ""
+
+#: src/GcpAccount.php:161
+#, php-format
+msgid ""
+"Recommendations: at most %d zones in all, each zone counting once per "
+"project."
+msgstr ""
+
+#: src/GcpAccount.php:231
 msgid ""
 "This is not a service account key: paste the whole content of the JSON file "
 "downloaded from Google Cloud."
 msgstr ""
 
-#: src/GcpAccount.php:190
+#: src/GcpAccount.php:242
 msgid "The service account key is required."
 msgstr ""
 
-#: src/GcpAccount.php:195
+#: src/GcpAccount.php:247
 msgid ""
 "Not saved: the table or the project changed. Enter the service account key "
 "again."
 msgstr ""
 
-#: src/GcpAccount.php:322
+#: src/GcpAccount.php:409
 #, php-format
 msgid ""
 "A read would scan %1$s, more than the limit of %2$s: it will be refused."
 msgstr ""
 
-#: src/GcpAccount.php:323
+#: src/GcpAccount.php:410
 #, php-format
 msgid "A read would scan %1$s (limit: %2$s). Nothing was read or billed."
 msgstr ""
 
-#: src/GcpAccount.php:337
+#: src/GcpAccount.php:424
 #, php-format
 msgid ""
 "Google Cloud read: %1$d new lines, %2$d already known, %3$d amounts "
 "corrected."
 msgstr ""
 
-#: src/GcpAccount.php:342
+#: src/GcpAccount.php:429
 #, php-format
 msgid "Volume billed by BigQuery: %s."
 msgstr ""
 
-#: src/GcpAccount.php:366
+#: src/GcpAccount.php:453
 #, php-format
 msgid ""
 "%d line left out: its month is already imported from another source for the "
@@ -2885,40 +2939,42 @@ msgstr ""
 msgid "The file contains program code and was refused."
 msgstr ""
 
-#: src/Import/CostImporter.php:394
+#: src/Import/CostImporter.php:395
 #, php-format
-msgid "Required columns missing: %s."
-msgstr ""
-
-#: src/Import/CostImporter.php:397
-msgid "The file has too many columns."
-msgstr ""
-
-#: src/Import/CostImporter.php:398
-msgid "The file has too many lines."
-msgstr ""
-
-#: src/Import/CostImporter.php:399
-msgid "Invalid date (expected YYYY-MM-DD or DD/MM/YYYY)."
-msgstr ""
-
-#: src/Import/CostImporter.php:400
-msgid "Missing or invalid provider."
+msgid ""
+"Required columns missing: %s. The accepted names are listed on the Import "
+"page, under \"Expected columns\"."
 msgstr ""
 
 #: src/Import/CostImporter.php:401
-msgid "Invalid cost (expected a number)."
+msgid "The file has too many columns."
 msgstr ""
 
 #: src/Import/CostImporter.php:402
-msgid "Invalid currency (expected a three-letter code)."
+msgid "The file has too many lines."
 msgstr ""
 
 #: src/Import/CostImporter.php:403
-msgid "Too many cells on the line."
+msgid "Invalid date (expected YYYY-MM-DD or DD/MM/YYYY)."
+msgstr ""
+
+#: src/Import/CostImporter.php:404
+msgid "Missing or invalid provider."
 msgstr ""
 
 #: src/Import/CostImporter.php:405
+msgid "Invalid cost (expected a number)."
+msgstr ""
+
+#: src/Import/CostImporter.php:406
+msgid "Invalid currency (expected a three-letter code)."
+msgstr ""
+
+#: src/Import/CostImporter.php:407
+msgid "Too many cells on the line."
+msgstr ""
+
+#: src/Import/CostImporter.php:409
 msgid ""
 "Ambiguous date: the file does not show whether the day or the month comes "
 "first."
@@ -3176,23 +3232,23 @@ msgstr[1] ""
 msgid "Reads the Microsoft 365 licenses of the tenants marked for it"
 msgstr ""
 
-#: src/Menu.php:155 templates/forecast.html.twig
+#: src/Menu.php:155 src/PageTitle.php:40
 msgid "Costs"
 msgstr ""
 
-#: src/Menu.php:171
+#: src/Menu.php:171 src/PageTitle.php:43
 msgid "Anomalies"
 msgstr ""
 
-#: src/Menu.php:177 src/SetupWizard.php:148
+#: src/Menu.php:177 src/PageTitle.php:44 src/SetupWizard.php:148
 msgid "Allocation"
 msgstr ""
 
-#: src/Menu.php:183 templates/commitments.html.twig
+#: src/Menu.php:183 src/PageTitle.php:45
 msgid "Optimization"
 msgstr ""
 
-#: src/Menu.php:190
+#: src/Menu.php:190 src/PageTitle.php:46
 msgid "Import"
 msgstr ""
 
@@ -3751,6 +3807,69 @@ msgid ""
 "saved keys are only used with the region they were entered for."
 msgstr ""
 
+#: src/PageTitle.php:47 templates/_config_carbon.html.twig
+msgid "Carbon footprint"
+msgstr ""
+
+#: src/PageTitle.php:49 templates/optimization.html.twig
+msgid "Commitments"
+msgstr ""
+
+#: src/PageTitle.php:51 templates/containercosts.html.twig
+#: templates/overview.html.twig
+msgid "Containerized services"
+msgstr ""
+
+#: src/PageTitle.php:52 templates/costviews.html.twig
+#: templates/overview.html.twig
+msgid "Saved views"
+msgstr ""
+
+#: src/PageTitle.php:53 templates/overview.html.twig
+msgid "Provider dependency"
+msgstr ""
+
+#: src/PageTitle.php:54 templates/overview.html.twig
+msgid "Forecast and trends"
+msgstr ""
+
+#: src/PageTitle.php:55 templates/optimization.html.twig
+#: templates/recommendations.html.twig
+msgid "Microsoft 365 licenses"
+msgstr ""
+
+#: src/PageTitle.php:56 templates/missingmachines.html.twig
+#: templates/resources.html.twig
+msgid "Machines missing from GLPI"
+msgstr ""
+
+#: src/PageTitle.php:58 src/Source/OpenCostSource.php:38
+#: templates/import.html.twig
+msgid "OpenCost (Kubernetes)"
+msgstr ""
+
+#: src/PageTitle.php:60 templates/optimization.html.twig
+msgid "Provider recommendations"
+msgstr ""
+
+#: src/PageTitle.php:64 templates/_support_nav.html.twig
+msgid "Time spent by customer"
+msgstr ""
+
+#: src/PageTitle.php:65 templates/_support_nav.html.twig
+#: templates/supportuncovered.html.twig
+msgid "Tickets outside any contract"
+msgstr ""
+
+#: src/PageTitle.php:67 templates/overview.html.twig
+msgid "Unit costs"
+msgstr ""
+
+#: src/PageTitle.php:69 templates/allocation.html.twig
+#: templates/virtualtags.html.twig
+msgid "Virtual tags"
+msgstr ""
+
 #: src/Pricing/InfracostFile.php:230
 msgid "This file is not readable JSON."
 msgstr ""
@@ -3822,138 +3941,159 @@ msgstr ""
 msgid "Customer view of the time credits (own entity, read only)"
 msgstr ""
 
-#: src/ProviderRecommendation.php:90
+#: src/ProviderRecommendation.php:109
 msgid "Provider recommendation"
 msgid_plural "Provider recommendations"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ProviderRecommendation.php:142
+#: src/ProviderRecommendation.php:161
 msgid "To review"
 msgstr ""
 
-#: src/ProviderRecommendation.php:145
+#: src/ProviderRecommendation.php:164
 msgid "Accepted"
 msgstr ""
 
-#: src/ProviderRecommendation.php:148
+#: src/ProviderRecommendation.php:167
 msgid "Achieved"
 msgstr ""
 
-#: src/ProviderRecommendation.php:151 src/ProviderRecommendation.php:574
+#: src/ProviderRecommendation.php:170 src/ProviderRecommendation.php:681
+#: src/ProviderRecommendation.php:687
 msgid "Dismissed"
 msgstr ""
 
-#: src/ProviderRecommendation.php:154
+#: src/ProviderRecommendation.php:173
 msgid "No longer proposed"
 msgstr ""
 
-#: src/ProviderRecommendation.php:555
-msgid "Resize"
-msgstr ""
-
-#: src/ProviderRecommendation.php:556
+#: src/ProviderRecommendation.php:659 src/ProviderRecommendation.php:663
 msgid "Stop"
 msgstr ""
 
-#: src/ProviderRecommendation.php:557
+#: src/ProviderRecommendation.php:660 src/ProviderRecommendation.php:662
+msgid "Resize"
+msgstr ""
+
+#: src/ProviderRecommendation.php:664
 msgid "Upgrade to a newer generation"
 msgstr ""
 
-#: src/ProviderRecommendation.php:558
+#: src/ProviderRecommendation.php:665
 msgid "Purchase a Savings Plan"
 msgstr ""
 
-#: src/ProviderRecommendation.php:559
+#: src/ProviderRecommendation.php:666
 msgid "Purchase reserved instances"
 msgstr ""
 
-#: src/ProviderRecommendation.php:560
+#: src/ProviderRecommendation.php:667
 msgid "Migrate to Graviton"
 msgstr ""
 
-#: src/ProviderRecommendation.php:561 templates/_exchange_rates.html.twig
+#: src/ProviderRecommendation.php:668 templates/_exchange_rates.html.twig
 #: templates/carbonimport.html.twig templates/import.html.twig
 msgid "Delete"
 msgstr ""
 
-#: src/ProviderRecommendation.php:562
+#: src/ProviderRecommendation.php:669
 msgid "Scale in"
 msgstr ""
 
-#: src/ProviderRecommendation.php:572
+#: src/ProviderRecommendation.php:679 src/ProviderRecommendation.php:683
 msgid "New"
 msgstr ""
 
-#: src/ProviderRecommendation.php:573
+#: src/ProviderRecommendation.php:680
 msgid "Postponed"
 msgstr ""
 
-#: src/ProviderRecommendation.php:575
+#: src/ProviderRecommendation.php:682 src/ProviderRecommendation.php:685
 msgid "Completed"
 msgstr ""
 
-#: src/ProviderRecommendation.php:588
+#: src/ProviderRecommendation.php:684 src/TimeCredit.php:138
+#: templates/overview.html.twig templates/purchase_orders.html.twig
+#: templates/unitcosts.html.twig
+msgid "In progress"
+msgstr ""
+
+#: src/ProviderRecommendation.php:686 templates/m365_licenses.html.twig
+#: templates/recommendations.html.twig
+msgid "Failed"
+msgstr ""
+
+#: src/ProviderRecommendation.php:700
+#, php-format
+msgid "Priority: %s"
+msgstr ""
+
+#: src/ProviderRecommendation.php:703
 msgid "Very low"
 msgstr ""
 
-#: src/ProviderRecommendation.php:589
+#: src/ProviderRecommendation.php:704
 msgid "Low"
 msgstr ""
 
-#: src/ProviderRecommendation.php:590
+#: src/ProviderRecommendation.php:705
 msgid "Medium"
 msgstr ""
 
-#: src/ProviderRecommendation.php:591
+#: src/ProviderRecommendation.php:706
 msgid "High"
 msgstr ""
 
-#: src/ProviderRecommendation.php:592
+#: src/ProviderRecommendation.php:707
 msgid "Very high"
 msgstr ""
 
-#: src/ProviderRecommendation.php:597
+#: src/ProviderRecommendation.php:712
 #, php-format
 msgid "Effort: %s"
 msgstr ""
 
-#: src/ProviderRecommendation.php:598
+#: src/ProviderRecommendation.php:713
 #, php-format
 msgid "Impact: %s"
 msgstr ""
 
-#: src/ProviderRecommendation.php:645
+#: src/ProviderRecommendation.php:765
 msgid "You are not allowed to change this recommendation."
 msgstr ""
 
-#: src/ProviderRecommendation.php:648
+#: src/ProviderRecommendation.php:768
 msgid "Unknown status."
 msgstr ""
 
-#: src/ProviderRecommendation.php:652
+#: src/ProviderRecommendation.php:772
 msgid "Explain why the recommendation is dismissed."
 msgstr ""
 
-#: src/ProviderRecommendation.php:662
+#: src/ProviderRecommendation.php:782
 msgid "The status could not be saved."
 msgstr ""
 
-#: src/ProviderRecommendation.php:688
+#: src/ProviderRecommendation.php:808
 msgid "You are not allowed to create a ticket for this recommendation."
 msgstr ""
 
-#: src/ProviderRecommendation.php:702
+#: src/ProviderRecommendation.php:822
 #, php-format
 msgid "Savings recommendation: %1$s (%2$s)"
 msgstr ""
 
-#: src/ProviderRecommendation.php:779
+#: src/ProviderRecommendation.php:849
+msgid "Reads the savings recommendations of the cloud accounts marked for it"
+msgstr ""
+
+#: src/ProviderRecommendation.php:898
 #, php-format
 msgid "Recommendations read: %1$d new, %2$d updated, %3$d no longer proposed."
 msgstr ""
 
-#: src/ProviderRecommendation.php:786
+#: src/ProviderRecommendation.php:905
 #, php-format
 msgid "%d recommendation left out: incomplete answer."
 msgid_plural "%d recommendations left out: incomplete answer."
@@ -4459,42 +4599,42 @@ msgstr ""
 
 #: src/SetupWizard.php:100
 msgid ""
-"Without a cost source, every FinOps page stays empty. Add an AWS account, an "
-"Azure subscription, an OVHcloud account or a Sangfor platform (read only), "
-"or import a CSV cost file from Management > FinOps > Import."
+"Without a cost source, every FinOps page stays empty. Connect your provider "
+"here (read only: nothing is changed on its side), or import a CSV cost file "
+"from Management > FinOps > Import."
 msgstr ""
 
-#: src/SetupWizard.php:111
+#: src/SetupWizard.php:110
 msgid "Check the default currency"
 msgstr ""
 
-#: src/SetupWizard.php:113
+#: src/SetupWizard.php:112
 msgid ""
 "Used when a cost line gives no currency, and for the budgets. The euro is "
 "used until the settings are saved once: check it, change it if needed, then "
 "save."
 msgstr ""
 
-#: src/SetupWizard.php:123
+#: src/SetupWizard.php:122
 msgid "Create a first budget"
 msgstr ""
 
-#: src/SetupWizard.php:125
+#: src/SetupWizard.php:124
 msgid ""
 "A budget follows the costs of an entity, a provider, an account or a cost "
 "center over a month, a quarter or a year, and raises an alert at its "
 "thresholds."
 msgstr ""
 
-#: src/SetupWizard.php:138
+#: src/SetupWizard.php:137
 msgid "Define the chargeback rules"
 msgstr ""
 
-#: src/SetupWizard.php:140
+#: src/SetupWizard.php:139
 msgid ""
 "A chargeback rule sends the costs of a tag, an account or a provider to an "
-"entity or a cost center, and spreads the shared costs. It feeds the showback "
-"and the accounting export."
+"entity or a cost center, and spreads the shared costs. It feeds the "
+"chargeback statements and the accounting export."
 msgstr ""
 
 #: src/SetupWizard.php:153
@@ -4537,7 +4677,7 @@ msgstr ""
 msgid "Administration > Profiles > (profile) > FinOps"
 msgstr ""
 
-#: src/Source/AiProviderSource.php:36
+#: src/Source/AiProviderSource.php:36 templates/import.html.twig
 msgid "Generative AI (OpenAI, Anthropic)"
 msgstr ""
 
@@ -4548,7 +4688,7 @@ msgid ""
 msgstr ""
 
 #: src/Source/AutomaticFileSource.php:35 templates/_file_sources.html.twig
-#: templates/_files_read.html.twig
+#: templates/_files_read.html.twig templates/import.html.twig
 msgid "Files read automatically"
 msgstr ""
 
@@ -4652,10 +4792,6 @@ msgstr ""
 msgid ""
 "Licenses bought, assigned and unused, with the estimated saving. No cost "
 "line is created: the totals never change."
-msgstr ""
-
-#: src/Source/OpenCostSource.php:38
-msgid "OpenCost (Kubernetes)"
 msgstr ""
 
 #: src/Source/OpenCostSource.php:44
@@ -5000,11 +5136,6 @@ msgstr ""
 msgid "Upcoming"
 msgstr ""
 
-#: src/TimeCredit.php:138 templates/purchase_orders.html.twig
-#: templates/unitcosts.html.twig
-msgid "In progress"
-msgstr ""
-
 #: src/TimeCredit.php:139 templates/commitments.html.twig
 msgid "Ended"
 msgstr ""
@@ -5171,17 +5302,17 @@ msgid ""
 "without usage, when a CSV file gives the consumed quantity."
 msgstr ""
 
-#: src/UnderusedAlert.php:55
+#: src/UnderusedAlert.php:57
 msgid "Under-used resources alert"
 msgid_plural "Under-used resources alerts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/UnderusedAlert.php:89
+#: src/UnderusedAlert.php:91
 msgid "New under-used resources"
 msgstr ""
 
-#: src/UnderusedAlert.php:168
+#: src/UnderusedAlert.php:171
 msgid "Sends the new under-used resources, if the alert is turned on"
 msgstr ""
 
@@ -5489,22 +5620,6 @@ msgstr ""
 msgid "Give the default value."
 msgstr ""
 
-#: templates/_account_read.html.twig templates/_ai_read.html.twig
-#: templates/_aws_read.html.twig templates/_azure_read.html.twig
-#: templates/_files_read.html.twig templates/_gcp_read.html.twig
-#: templates/_opencost_read.html.twig templates/_ovh_read.html.twig
-#: templates/_sangfor_read.html.twig templates/_virt_read.html.twig
-msgid "Add one in the settings (Cost sources tab)"
-msgstr ""
-
-#: templates/_account_read.html.twig templates/_ai_read.html.twig
-#: templates/_aws_read.html.twig templates/_azure_read.html.twig
-#: templates/_files_read.html.twig templates/_gcp_read.html.twig
-#: templates/_opencost_read.html.twig templates/_ovh_read.html.twig
-#: templates/_sangfor_read.html.twig templates/_virt_read.html.twig
-msgid "An administrator adds them in the settings of the plugin."
-msgstr ""
-
 #: templates/_account_read.html.twig templates/_ai_accounts.html.twig
 #: templates/_ai_read.html.twig templates/_aws_accounts.html.twig
 #: templates/_aws_read.html.twig templates/_azure_read.html.twig
@@ -5641,8 +5756,15 @@ msgstr ""
 #: templates/_accounting_export.html.twig
 msgid ""
 "The accounting export is recorded in a journal and can close the month: it "
-"needs the update right on FinOps. The showback above can still be exported "
-"in CSV."
+"needs the update right on FinOps. The consumption table above can still be "
+"exported in CSV."
+msgstr ""
+
+#: templates/_accounting_export.html.twig
+#, php-format
+msgid ""
+"The month in progress (%s) is not complete yet: export and close a finished "
+"month."
 msgstr ""
 
 #: templates/_ai_accounts.html.twig
@@ -5758,10 +5880,6 @@ msgid "Manage the generative AI accounts"
 msgstr ""
 
 #: templates/_ai_read.html.twig
-msgid "No generative AI account yet."
-msgstr ""
-
-#: templates/_ai_read.html.twig
 msgid "Read from a generative AI provider"
 msgstr ""
 
@@ -5813,6 +5931,7 @@ msgid "Add an AWS account"
 msgstr ""
 
 #: templates/_aws_accounts.html.twig templates/_azure_subscriptions.html.twig
+#: templates/_gcp_accounts.html.twig
 msgid "Also read the savings recommendations"
 msgstr ""
 
@@ -5942,10 +6061,6 @@ msgstr ""
 msgid "Manage the AWS accounts"
 msgstr ""
 
-#: templates/_aws_read.html.twig
-msgid "No AWS account yet."
-msgstr ""
-
 #: templates/_aws_read.html.twig templates/_azure_read.html.twig
 msgid "Nothing yet"
 msgstr ""
@@ -5996,10 +6111,6 @@ msgstr ""
 #: templates/_azure_read.html.twig
 #, php-format
 msgid "Months before %s"
-msgstr ""
-
-#: templates/_azure_read.html.twig
-msgid "No Azure subscription yet."
 msgstr ""
 
 #: templates/_azure_read.html.twig
@@ -6183,10 +6294,6 @@ msgstr ""
 #: templates/_config_carbon.html.twig templates/_exchange_rates.html.twig
 #: templates/import.html.twig templates/unitcosts.html.twig
 msgid "CSV file"
-msgstr ""
-
-#: templates/_config_carbon.html.twig
-msgid "Carbon footprint"
 msgstr ""
 
 #: templates/_config_carbon.html.twig
@@ -6918,7 +7025,8 @@ msgid_plural "%d files to check"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/_files_read.html.twig
+#: templates/_files_read.html.twig templates/carbonimport.html.twig
+#: templates/import.html.twig
 #, php-format
 msgid "%d new line"
 msgid_plural "%d new lines"
@@ -6972,10 +7080,6 @@ msgid "Manage the folders and storages"
 msgstr ""
 
 #: templates/_files_read.html.twig
-msgid "No folder or storage yet."
-msgstr ""
-
-#: templates/_files_read.html.twig
 #, php-format
 msgid ""
 "Nothing is read by itself for now: an administrator must turn on the "
@@ -7009,8 +7113,17 @@ msgid "BigQuery Job User on the project that runs the queries."
 msgstr ""
 
 #: templates/_gcp_accounts.html.twig
+msgid "Compute Recommender Viewer (read only)."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
 msgid ""
 "Create a service account with only these two roles, then a JSON key for it:"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+#, php-format
+msgid "Daily scheduled task, disabled at first: \"%s\"."
 msgstr ""
 
 #: templates/_gcp_accounts.html.twig
@@ -7019,6 +7132,22 @@ msgstr ""
 
 #: templates/_gcp_accounts.html.twig
 msgid "Export table"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid ""
+"For the recommendations, separated by commas. Empty: the projects of these "
+"machines, or the one of the key."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid ""
+"For the recommendations, separated by commas. Empty: the zones of the "
+"machines found in a detailed export."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "Free and read only: the plugin never stops or changes a machine."
 msgstr ""
 
 #: templates/_gcp_accounts.html.twig
@@ -7036,8 +7165,35 @@ msgid ""
 msgstr ""
 
 #: templates/_gcp_accounts.html.twig
+msgid "Google help"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid ""
+"Idle or oversized virtual machines found by Google, with the estimated "
+"saving."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "If Google refuses the access, the message says what to correct."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "In FinOps > Optimization > Provider recommendations, read them once."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
 msgid ""
 "In Google Cloud, turn on the standard or detailed billing export to BigQuery."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid ""
+"In the connection, tick \"Also read the savings recommendations\", then save."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "In the project of the service account, enable the Recommender API."
 msgstr ""
 
 #: templates/_gcp_accounts.html.twig
@@ -7047,6 +7203,18 @@ msgstr ""
 #: templates/_gcp_accounts.html.twig
 msgid ""
 "It runs and pays for the queries. Empty: the one of the service account."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "On each project to check, give the service account one more role:"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "Optional: idle or oversized virtual machines"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "Projects to check"
 msgstr ""
 
 #: templates/_gcp_accounts.html.twig
@@ -7072,6 +7240,14 @@ msgid ""
 msgstr ""
 
 #: templates/_gcp_accounts.html.twig
+msgid "They are shown in FinOps > Optimization > Provider recommendations."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "To change this list, enter the key again."
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
 msgid "Volume limit per read (GiB)"
 msgstr ""
 
@@ -7081,6 +7257,10 @@ msgstr ""
 
 #: templates/_gcp_accounts.html.twig
 msgid "Which rights?"
+msgstr ""
+
+#: templates/_gcp_accounts.html.twig
+msgid "Zones to check"
 msgstr ""
 
 #: templates/_gcp_queries.html.twig
@@ -7143,10 +7323,6 @@ msgstr ""
 
 #: templates/_gcp_read.html.twig
 msgid "Manage the Google Cloud connections"
-msgstr ""
-
-#: templates/_gcp_read.html.twig
-msgid "No Google Cloud connection yet."
 msgstr ""
 
 #: templates/_gcp_read.html.twig
@@ -7397,10 +7573,6 @@ msgid "Splits costs already imported"
 msgstr ""
 
 #: templates/_opencost_read.html.twig
-msgid "No Kubernetes cluster yet."
-msgstr ""
-
-#: templates/_opencost_read.html.twig
 msgid "Read from OpenCost (Kubernetes)"
 msgstr ""
 
@@ -7474,10 +7646,6 @@ msgstr ""
 
 #: templates/_outscale_read.html.twig
 msgid "Manage the OUTSCALE accounts"
-msgstr ""
-
-#: templates/_outscale_read.html.twig
-msgid "No OUTSCALE account yet."
 msgstr ""
 
 #: templates/_outscale_read.html.twig
@@ -7555,10 +7723,6 @@ msgid "Manage the OVHcloud accounts"
 msgstr ""
 
 #: templates/_ovh_read.html.twig
-msgid "No OVHcloud account yet."
-msgstr ""
-
-#: templates/_ovh_read.html.twig
 msgid "Read from OVHcloud"
 msgstr ""
 
@@ -7596,6 +7760,11 @@ msgstr ""
 
 #: templates/_page_help.html.twig
 msgid "What is this page for?"
+msgstr ""
+
+#: templates/_period.html.twig templates/appliance_cost_tab.html.twig
+#, php-format
+msgid "From %1$s to %2$s"
 msgstr ""
 
 #: templates/_plugin_version.html.twig
@@ -7840,10 +8009,6 @@ msgstr ""
 msgid "Manage the Sangfor SCP platforms"
 msgstr ""
 
-#: templates/_sangfor_read.html.twig
-msgid "No Sangfor SCP platform yet."
-msgstr ""
-
 #: templates/_sangfor_read.html.twig templates/_virt_read.html.twig
 msgid "Not read yet"
 msgstr ""
@@ -7914,10 +8079,6 @@ msgstr ""
 
 #: templates/_scaleway_read.html.twig
 msgid "Manage the Scaleway accounts"
-msgstr ""
-
-#: templates/_scaleway_read.html.twig
-msgid "No Scaleway account yet."
 msgstr ""
 
 #: templates/_scaleway_read.html.twig
@@ -8114,14 +8275,6 @@ msgid ""
 "Travel, setup or any other amount billed on top of the time. It is added to "
 "the amount to bill, the customer statement and the accounting export of this "
 "month, then kept as is once the month is closed."
-msgstr ""
-
-#: templates/_support_nav.html.twig templates/supportuncovered.html.twig
-msgid "Tickets outside any contract"
-msgstr ""
-
-#: templates/_support_nav.html.twig
-msgid "Time spent by customer"
 msgstr ""
 
 #: templates/_timecredit.html.twig
@@ -8538,7 +8691,7 @@ msgid ""
 "prices."
 msgstr ""
 
-#: templates/_virt_platforms.html.twig
+#: templates/_virt_platforms.html.twig templates/import.html.twig
 msgid "On-premises virtualization"
 msgstr ""
 
@@ -8646,10 +8799,6 @@ msgid "Manage the virtualization platforms and their prices"
 msgstr ""
 
 #: templates/_virt_read.html.twig
-msgid "No virtualization platform yet."
-msgstr ""
-
-#: templates/_virt_read.html.twig
 #, php-format
 msgid "PowerShell command that makes the CSV file (%s)"
 msgstr ""
@@ -8750,6 +8899,10 @@ msgstr ""
 
 #: templates/allocation.html.twig
 msgid "Chargeback statement"
+msgstr ""
+
+#: templates/allocation.html.twig
+msgid "Consumption by recipient"
 msgstr ""
 
 #: templates/allocation.html.twig templates/supportcost.html.twig
@@ -8879,10 +9032,6 @@ msgid "Show"
 msgstr ""
 
 #: templates/allocation.html.twig
-msgid "Showback: consumption by recipient"
-msgstr ""
-
-#: templates/allocation.html.twig
 msgid ""
 "Statement to send to the recipients: nothing is booked in GLPI or in an "
 "accounting tool."
@@ -8917,10 +9066,6 @@ msgstr ""
 msgid "To (month)"
 msgstr ""
 
-#: templates/allocation.html.twig templates/virtualtags.html.twig
-msgid "Virtual tags"
-msgstr ""
-
 #: templates/allocation.html.twig
 msgid ""
 "Who consumes what: the imported costs split by GLPI entity, cost center, tag "
@@ -8946,6 +9091,10 @@ msgstr ""
 #: templates/allocation.html.twig
 #, php-format
 msgid "shared costs to spread: %s"
+msgstr ""
+
+#: templates/anomalies.html.twig
+msgid "All severities"
 msgstr ""
 
 #: templates/anomalies.html.twig
@@ -8984,8 +9133,8 @@ msgstr ""
 #: templates/commitments.html.twig templates/containercosts.html.twig
 #: templates/dependency.html.twig templates/nativecosts.html.twig
 #: templates/optimization.html.twig templates/purchase_orders.html.twig
-#: templates/recommendations.html.twig templates/servicecosts.html.twig
-#: templates/timecredits.html.twig
+#: templates/recommendations.html.twig templates/resources.html.twig
+#: templates/servicecosts.html.twig templates/timecredits.html.twig
 msgid "Filter"
 msgstr ""
 
@@ -9121,11 +9270,6 @@ msgid "Everything converted, at the rate of each month"
 msgstr ""
 
 #: templates/appliance_cost_tab.html.twig
-#, php-format
-msgid "From %1$s to %2$s"
-msgstr ""
-
-#: templates/appliance_cost_tab.html.twig
 msgid "Items, contracts and licenses of the application"
 msgstr ""
 
@@ -9218,7 +9362,6 @@ msgid "Also count the costs of the child entities."
 msgstr ""
 
 #: templates/budgets.html.twig templates/forecast.html.twig
-#: templates/purchase_orders.html.twig templates/timecredits.html.twig
 msgid "Budgets"
 msgstr ""
 
@@ -9464,6 +9607,15 @@ msgid ""
 "the service, and prices since 2022 are not corrected."
 msgstr ""
 
+#: templates/carbon.html.twig templates/containercosts.html.twig
+#: templates/costviews.html.twig templates/dependency.html.twig
+#: templates/forecast.html.twig templates/nativecosts.html.twig
+#: templates/servicecosts.html.twig templates/supportcost.html.twig
+#: templates/supporttime.html.twig templates/supportuncovered.html.twig
+#: templates/unitcosts.html.twig
+msgid "Back to the costs"
+msgstr ""
+
 #: templates/carbon.html.twig templates/dependency.html.twig
 #: templates/servicecosts.html.twig
 msgid "Complete months"
@@ -9670,11 +9822,6 @@ msgstr ""
 msgid "%s corrected"
 msgstr ""
 
-#: templates/carbonimport.html.twig templates/import.html.twig
-#, php-format
-msgid "%s new lines"
-msgstr ""
-
 #: templates/carbonimport.html.twig
 msgid "AWS Data Exports, Carbon emissions table, CSV format."
 msgstr ""
@@ -9845,6 +9992,11 @@ msgid ""
 "Amortized amounts: an upfront payment is spread over its term. \"Not in the "
 "export\": for Azure, import the amortized cost export instead of the actual "
 "one; AWS leaves these columns empty for some services."
+msgstr ""
+
+#: templates/commitments.html.twig templates/m365_licenses.html.twig
+#: templates/recommendations.html.twig
+msgid "Back to the under-used resources"
 msgstr ""
 
 #: templates/commitments.html.twig
@@ -10025,6 +10177,11 @@ msgid ""
 msgstr ""
 
 #: templates/config.html.twig
+msgid ""
+"Choose whether the contracts and licenses already in GLPI count in the costs."
+msgstr ""
+
+#: templates/config.html.twig
 msgid "Cost center tag"
 msgstr ""
 
@@ -10049,11 +10206,22 @@ msgid "Default warning threshold (%)"
 msgstr ""
 
 #: templates/config.html.twig
+msgid ""
+"Enter the hourly rates used to turn the time spent on tickets into a cost."
+msgstr ""
+
+#: templates/config.html.twig
 msgid "Estimated saving of a smaller size (%)"
 msgstr ""
 
 #: templates/config.html.twig
 msgid "File upload"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Follow the steps in order: each one opens the right setting and shows "
+"whether it is done."
 msgstr ""
 
 #: templates/config.html.twig
@@ -10107,6 +10275,10 @@ msgid "Minimum increase of an anomaly"
 msgstr ""
 
 #: templates/config.html.twig
+msgid "Not set up"
+msgstr ""
+
+#: templates/config.html.twig
 msgid ""
 "Number of days, up to the last imported cost of each resource, over which "
 "the CPU usage and the consumed quantity are read."
@@ -10121,6 +10293,20 @@ msgstr ""
 
 #: templates/config.html.twig
 msgid "Observation window (days)"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"One GLPI notification per entity and per day at most, with the new findings "
+"and the AWS, Azure and Google Cloud recommendations to review. Each finding "
+"is reported once. Uses the \"FinOps - Under-used resources\" notification, "
+"whose recipients are set in Setup > Notifications. Off: nothing is sent."
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Open the block of your provider, fill in the access, then test the "
+"connection. The costs are then read from the Import page."
 msgstr ""
 
 #: templates/config.html.twig
@@ -10159,6 +10345,10 @@ msgid ""
 msgstr ""
 
 #: templates/config.html.twig
+msgid "Read the version of the plugin, useful when you ask for help."
+msgstr ""
+
+#: templates/config.html.twig
 msgid "Read-only API"
 msgstr ""
 
@@ -10183,6 +10373,10 @@ msgstr ""
 
 #: templates/config.html.twig
 msgid "Send a GLPI notification for each new anomaly"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Set up"
 msgstr ""
 
 #: templates/config.html.twig
@@ -10215,6 +10409,12 @@ msgstr ""
 msgid ""
 "The plugin only reads from the providers: it never stops, deletes or changes "
 "anything on their side."
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Turn on the purchase orders if you want to follow orders, deliveries and "
+"invoices against the budgets."
 msgstr ""
 
 #: templates/config.html.twig
@@ -10283,10 +10483,6 @@ msgstr ""
 
 #: templates/containercosts.html.twig
 msgid "Container hosts"
-msgstr ""
-
-#: templates/containercosts.html.twig templates/overview.html.twig
-msgid "Containerized services"
 msgstr ""
 
 #: templates/containercosts.html.twig
@@ -10515,10 +10711,6 @@ msgstr ""
 
 #: templates/costviews.html.twig
 msgid "Remove this recipient"
-msgstr ""
-
-#: templates/costviews.html.twig templates/overview.html.twig
-msgid "Saved views"
 msgstr ""
 
 #: templates/costviews.html.twig
@@ -11146,6 +11338,10 @@ msgid "Amounts to correct: %s"
 msgstr ""
 
 #: templates/import.html.twig
+msgid "An administrator adds them in the settings of the plugin."
+msgstr ""
+
+#: templates/import.html.twig
 msgid ""
 "Azure Cost Management exports (cost and usage details, actual or amortized "
 "cost, CSV file, gzip-compressed or not) are recognised from their columns: "
@@ -11172,8 +11368,8 @@ msgstr ""
 
 #: templates/import.html.twig
 msgid ""
-"Bring the costs of a provider into GLPI from a CSV file, whatever the "
-"provider."
+"Bring the costs of a provider into GLPI: from a CSV file, whatever the "
+"provider, or by reading a connected provider."
 msgstr ""
 
 #: templates/import.html.twig
@@ -11185,6 +11381,10 @@ msgstr ""
 msgid ""
 "Carbon figures of AWS, Azure and Google Cloud: they are imported on their "
 "own page."
+msgstr ""
+
+#: templates/import.html.twig
+msgid "Connect a cost source"
 msgstr ""
 
 #: templates/import.html.twig
@@ -11214,6 +11414,10 @@ msgid "Delete this import and its cost lines?"
 msgstr ""
 
 #: templates/import.html.twig
+msgid "Example of the smallest file accepted:"
+msgstr ""
+
+#: templates/import.html.twig
 msgid "Expected columns"
 msgstr ""
 
@@ -11232,6 +11436,13 @@ msgstr ""
 msgid ""
 "First line: column names. Separator: comma, semicolon or tab. Other names "
 "accepted for each column:"
+msgstr ""
+
+#: templates/import.html.twig
+msgid ""
+"GLPI can also read the costs by itself, without a file and without changing "
+"anything at the provider. Once set up, a source appears on this page with "
+"its \"Read now\" button."
 msgstr ""
 
 #: templates/import.html.twig
@@ -11260,6 +11471,10 @@ msgstr ""
 
 #: templates/import.html.twig
 msgid "No import yet."
+msgstr ""
+
+#: templates/import.html.twig
+msgid "Provider files accepted as they are: FOCUS, AWS, Azure, Google Cloud"
 msgstr ""
 
 #: templates/import.html.twig
@@ -11343,10 +11558,6 @@ msgstr ""
 msgid "Assigned to nobody, per month"
 msgstr ""
 
-#: templates/m365_licenses.html.twig templates/recommendations.html.twig
-msgid "Back to the under-used resources"
-msgstr ""
-
 #: templates/m365_licenses.html.twig
 msgid "Bought"
 msgstr ""
@@ -11373,10 +11584,6 @@ msgstr ""
 
 #: templates/m365_licenses.html.twig
 msgid "Enter the price of one license"
-msgstr ""
-
-#: templates/m365_licenses.html.twig templates/recommendations.html.twig
-msgid "Failed"
 msgstr ""
 
 #: templates/m365_licenses.html.twig
@@ -11560,16 +11767,12 @@ msgid ""
 "of GLPI decide whether it completes this computer or creates another one."
 msgstr ""
 
-#: templates/missingmachines.html.twig templates/resources.html.twig
+#: templates/missingmachines.html.twig
 msgid "Last seen"
 msgstr ""
 
 #: templates/missingmachines.html.twig
 msgid "Link them from the Resources page"
-msgstr ""
-
-#: templates/missingmachines.html.twig templates/resources.html.twig
-msgid "Machines missing from GLPI"
 msgstr ""
 
 #: templates/missingmachines.html.twig
@@ -11578,7 +11781,7 @@ msgid "Machines not shown because a GLPI asset looks like them: %d."
 msgstr ""
 
 #: templates/missingmachines.html.twig
-msgid "No machine is missing"
+msgid "No machine to add"
 msgstr ""
 
 #: templates/missingmachines.html.twig
@@ -11743,6 +11946,10 @@ msgstr[1] ""
 msgid "Application in GLPI"
 msgstr ""
 
+#: templates/opencost_costs.html.twig templates/virtualtags.html.twig
+msgid "Back to the allocation"
+msgstr ""
+
 #: templates/opencost_costs.html.twig
 msgid ""
 "Check the split of the month, then link each namespace to its application. "
@@ -11856,10 +12063,6 @@ msgid "Change the justification"
 msgstr ""
 
 #: templates/optimization.html.twig
-msgid "Commitments"
-msgstr ""
-
-#: templates/optimization.html.twig
 #, php-format
 msgid "Consumed quantity 0 on the %1$d days measured (window of %2$d days)."
 msgstr ""
@@ -11889,7 +12092,8 @@ msgstr ""
 msgid "Justified until %s"
 msgstr ""
 
-#: templates/optimization.html.twig templates/ticket_underused.html.twig
+#: templates/optimization.html.twig templates/resources.html.twig
+#: templates/ticket_underused.html.twig
 #, php-format
 msgid "Last cost: %s"
 msgstr ""
@@ -11904,10 +12108,6 @@ msgid "Measured on %d resource"
 msgid_plural "Measured on %d resources"
 msgstr[0] ""
 msgstr[1] ""
-
-#: templates/optimization.html.twig templates/recommendations.html.twig
-msgid "Microsoft 365 licenses"
-msgstr ""
 
 #: templates/optimization.html.twig
 msgid "Microsoft 365 licenses paid for and not used, estimated monthly saving:"
@@ -11936,7 +12136,7 @@ msgstr ""
 
 #: templates/optimization.html.twig
 msgid ""
-"No under-used resource found with the data available. Check above what your "
+"No under-used resource found with the data available. See below what your "
 "data can measure."
 msgstr ""
 
@@ -11968,10 +12168,6 @@ msgstr ""
 msgid ""
 "Proposed ticket: it is created only when you click, prefilled with the "
 "finding, then opened so that you can complete it."
-msgstr ""
-
-#: templates/optimization.html.twig
-msgid "Provider recommendations"
 msgstr ""
 
 #: templates/optimization.html.twig
@@ -12038,6 +12234,13 @@ msgid "tags"
 msgstr ""
 
 #: templates/overview.html.twig
+#, php-format
+msgid "%d cost line"
+msgid_plural "%d cost lines"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/overview.html.twig
 msgid ""
 "Amounts in different currencies are added up only once converted into the "
 "reference currency, at the rate of their month."
@@ -12052,8 +12255,12 @@ msgstr ""
 msgid "Carbon"
 msgstr ""
 
-#: templates/overview.html.twig templates/virtualtags.html.twig
-msgid "Cost lines"
+#: templates/overview.html.twig
+msgid "Connect a provider"
+msgstr ""
+
+#: templates/overview.html.twig
+msgid "Cost of the month in progress"
 msgstr ""
 
 #: templates/overview.html.twig
@@ -12061,24 +12268,19 @@ msgid "Costs by provider and by month"
 msgstr ""
 
 #: templates/overview.html.twig
-msgid "Export the costs of your provider as CSV, then import the file."
-msgstr ""
-
-#: templates/overview.html.twig
-msgid "Forecast and trends"
+msgid ""
+"FinOps follows what your IT costs: cloud, virtual machines, contracts and "
+"support. This page shows these costs by provider and by month."
 msgstr ""
 
 #: templates/overview.html.twig
 msgid ""
-"Import a cost file, then review the months and providers that cost the most."
+"Import a cost file or connect a provider, then look at the months and "
+"providers that cost the most."
 msgstr ""
 
 #: templates/overview.html.twig
 msgid "Last import"
-msgstr ""
-
-#: templates/overview.html.twig
-msgid "Provider dependency"
 msgstr ""
 
 #: templates/overview.html.twig templates/resources.html.twig
@@ -12087,12 +12289,14 @@ msgstr ""
 
 #: templates/overview.html.twig
 msgid ""
-"This page shows what your cloud and virtualised resources cost, by provider "
-"and by month."
+"The costs appear here once a person in charge of FinOps has imported them or "
+"connected a provider."
 msgstr ""
 
 #: templates/overview.html.twig
-msgid "Unit costs"
+msgid ""
+"Two ways to start: import a CSV file exported from your provider, or connect "
+"the provider so that GLPI reads its costs by itself."
 msgstr ""
 
 #: templates/overview.html.twig templates/unitcosts.html.twig
@@ -12409,6 +12613,10 @@ msgid ""
 "goods are received."
 msgstr ""
 
+#: templates/purchase_orders.html.twig templates/timecredits.html.twig
+msgid "Back to the budgets"
+msgstr ""
+
 #: templates/purchase_orders.html.twig
 msgid ""
 "Create an order as a draft, choose its budget, add its lines, approve it, "
@@ -12584,6 +12792,13 @@ msgid "Identified monthly savings"
 msgstr ""
 
 #: templates/recommendations.html.twig
+msgid ""
+"In the plugin configuration, tab \"Cost sources\", edit an AWS account, an "
+"Azure subscription or a Google Cloud connection and tick \"Also read the "
+"savings recommendations\". The same keys as for the costs are used."
+msgstr ""
+
+#: templates/recommendations.html.twig
 msgid "No account reads the recommendations yet"
 msgstr ""
 
@@ -12638,6 +12853,15 @@ msgid ""
 msgstr ""
 
 #: templates/recommendations.html.twig
+msgid ""
+"The savings recommendations computed by the cloud providers themselves "
+"(Azure Advisor, AWS Cost Optimization Hub, Google Cloud Recommender): "
+"resizing, idle resources, reservations and savings plans, with the estimated "
+"monthly saving. AWS and Azure take your discounts into account. Each one is "
+"linked to the FinOps resource and to the GLPI asset when they are known."
+msgstr ""
+
+#: templates/recommendations.html.twig
 msgid "Where the recommendations come from"
 msgstr ""
 
@@ -12684,13 +12908,19 @@ msgstr ""
 
 #: templates/resources.html.twig
 #, php-format
-msgid ""
-"%s proposals of a GLPI asset on this page. Check the ones that are right, "
-"then confirm: nothing is linked without your confirmation."
-msgstr ""
+msgid "%d proposal of a GLPI asset on this page."
+msgid_plural "%d proposals of a GLPI asset on this page."
+msgstr[0] ""
+msgstr[1] ""
 
 #: templates/resources.html.twig
 msgid "Asset"
+msgstr ""
+
+#: templates/resources.html.twig
+msgid ""
+"Check the ones that are right, then confirm: nothing is linked without your "
+"confirmation."
 msgstr ""
 
 #: templates/resources.html.twig
@@ -12756,6 +12986,12 @@ msgstr ""
 #: templates/resources.html.twig
 #, php-format
 msgid "Missing: %s"
+msgstr ""
+
+#: templates/resources.html.twig
+msgid ""
+"No GLPI asset could be proposed for the resources of this page: open a "
+"resource to choose its asset yourself."
 msgstr ""
 
 #: templates/resources.html.twig
@@ -12905,6 +13141,11 @@ msgstr ""
 #: templates/sangfor_inventory.html.twig
 #: templates/virtualization_inventory.html.twig
 msgid "Asset in GLPI"
+msgstr ""
+
+#: templates/sangfor_inventory.html.twig
+#: templates/virtualization_inventory.html.twig
+msgid "Back to the import"
 msgstr ""
 
 #: templates/sangfor_inventory.html.twig
@@ -13739,10 +13980,6 @@ msgid "Assigned value, or name of the provider tag"
 msgstr ""
 
 #: templates/virtualtags.html.twig
-msgid "Back to the allocation"
-msgstr ""
-
-#: templates/virtualtags.html.twig
 msgid "Choose a field"
 msgstr ""
 
@@ -13752,6 +13989,10 @@ msgstr ""
 
 #: templates/virtualtags.html.twig
 msgid "Comparison"
+msgstr ""
+
+#: templates/virtualtags.html.twig
+msgid "Cost lines"
 msgstr ""
 
 #: templates/virtualtags.html.twig
@@ -13930,127 +14171,4 @@ msgstr ""
 
 #: templates/virtualtags.html.twig
 msgid "then assign"
-msgstr ""
-
-#: templates/config.html.twig
-msgid "One GLPI notification per entity and per day at most, with the new findings and the AWS, Azure and Google Cloud recommendations to review. Each finding is reported once. Uses the \"FinOps - Under-used resources\" notification, whose recipients are set in Setup > Notifications. Off: nothing is sent."
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-msgid "Optional: idle or oversized virtual machines"
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-msgid "In the project of the service account, enable the Recommender API."
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-msgid "Google help"
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-msgid "On each project to check, give the service account one more role:"
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-msgid "Compute Recommender Viewer (read only)."
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-msgid "In the connection, tick \"Also read the savings recommendations\", then save."
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-msgid "In FinOps > Optimization > Provider recommendations, read them once."
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-msgid "If Google refuses the access, the message says what to correct."
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-msgid "For the recommendations, separated by commas. Empty: the zones of the machines found in a detailed export."
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-msgid "For the recommendations, separated by commas. Empty: the projects of these machines, or the one of the key."
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-msgid "To change this list, enter the key again."
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-msgid "Idle or oversized virtual machines found by Google, with the estimated saving."
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-msgid "Free and read only: the plugin never stops or changes a machine."
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-msgid "They are shown in FinOps > Optimization > Provider recommendations."
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-#, php-format
-msgid "Daily scheduled task, disabled at first: \"%s\"."
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-msgid "Zones to check"
-msgstr ""
-
-#: templates/_gcp_accounts.html.twig
-msgid "Projects to check"
-msgstr ""
-
-#: templates/recommendations.html.twig
-msgid "The savings recommendations computed by the cloud providers themselves (Azure Advisor, AWS Cost Optimization Hub, Google Cloud Recommender): resizing, idle resources, reservations and savings plans, with the estimated monthly saving. AWS and Azure take your discounts into account. Each one is linked to the FinOps resource and to the GLPI asset when they are known."
-msgstr ""
-
-#: templates/recommendations.html.twig
-msgid "In the plugin configuration, tab \"Cost sources\", edit an AWS account, an Azure subscription or a Google Cloud connection and tick \"Also read the savings recommendations\". The same keys as for the costs are used."
-msgstr ""
-
-#: src/Gcp/GcpException.php:198
-msgid "The service account may not read the recommendations of this project: in Google Cloud, give it the Compute Recommender Viewer role on this project, wait a few minutes, then read again."
-msgstr ""
-
-#: src/Gcp/GcpException.php:203
-msgid "The Recommender API is not turned on: enable it in Google Cloud, in the project where the service account was created, wait a few minutes, then read again."
-msgstr ""
-
-#: src/Gcp/GcpException.php:208
-msgid "Google does not recognize this project or this zone: check how they are written in the settings of the connection."
-msgstr ""
-
-#: src/Gcp/GcpException.php:213
-msgid "The number of reads allowed by Google is reached (100 per day and per organization without a support plan): try again tomorrow, or reduce the number of zones."
-msgstr ""
-
-#: src/Gcp/GcpException.php:218
-msgid "No zone to check: none was found in the costs already read. Enter the zones of your virtual machines in the settings of the connection."
-msgstr ""
-
-#: src/Gcp/GcpException.php:223
-msgid "Too many projects, zones or recommendations for one read: enter fewer projects or zones in the settings of the connection."
-msgstr ""
-
-#: src/GcpAccount.php:150
-msgid "Recommendations: enter project IDs such as my-project and zones such as europe-west1-b, separated by commas."
-msgstr ""
-
-#: src/GcpAccount.php:161
-#, php-format
-msgid "Recommendations: at most %d zones in all, each zone counting once per project."
-msgstr ""
-
-#: src/ProviderRecommendation.php:700
-#, php-format
-msgid "Priority: %s"
-msgstr ""
-
-#: src/ProviderRecommendation.php:849
-msgid "Reads the savings recommendations of the cloud accounts marked for it"
 msgstr ""

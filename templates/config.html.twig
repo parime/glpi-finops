@@ -17,11 +17,20 @@
    première configuration, sources de coûts, à propos. Un formulaire par onglet qui en a besoin, aide visible sous chaque champ. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 
+{% set expected = {
+   general: __('Choose the default currency and the largest file accepted, then check which cost sources are available.', 'finops'),
+   setup: __('Follow the steps in order: each one opens the right setting and shows whether it is done.', 'finops'),
+   sources: __('Open the block of your provider, fill in the access, then test the connection. The costs are then read from the Import page.', 'finops'),
+   native: __('Choose whether the contracts and licenses already in GLPI count in the costs.', 'finops'),
+   purchases: __('Turn on the purchase orders if you want to follow orders, deliveries and invoices against the budgets.', 'finops'),
+   support: __('Enter the hourly rates used to turn the time spent on tickets into a cost.', 'finops'),
+   about: __('Read the version of the plugin, useful when you ask for help.', 'finops'),
+} %}
 <div class="container-fluid mt-2">
    {% include '@finops/_page_help.html.twig' with {
       page: 'config',
       purpose: __('All the settings of the FinOps plugin, and only here.', 'finops'),
-      expected: __('Choose the default currency and the largest file accepted, then check which cost sources are available.', 'finops'),
+      expected: expected[tab] ?? expected.general,
    } %}
 
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
@@ -192,10 +201,33 @@
                      </tr>
                   </thead>
                   <tbody>
+                     {# Bloc de réglage de chaque source et comptes déjà réglés ; sans bloc : rien à régler. #}
+                     {% set blocks = {
+                        'automatic-files': ['files', file_sources],
+                        'ai-provider': ['ai', ai_accounts],
+                        'aws-ce': ['aws', aws_accounts],
+                        'azure-api': ['azure', azure_subscriptions],
+                        'gcp-bigquery': ['gcp', gcp_accounts],
+                        'microsoft365': ['m365', m365_tenants],
+                        'ovhcloud': ['ovh', ovh_accounts],
+                        'outscale-consumption': ['outscale', outscale_accounts],
+                        'scaleway-billing': ['scaleway', scaleway_accounts],
+                        'sangfor-scp': ['sangfor', sangfor_accounts],
+                        'hyperv': ['virt', virt_platforms|filter(p => p.kind == 'hyperv')],
+                        'proxmox': ['virt', virt_platforms|filter(p => p.kind == 'proxmox')],
+                        'vmware': ['virt', virt_platforms|filter(p => p.kind == 'vmware')],
+                        'opencost': ['opencost', opencost_clusters],
+                     } %}
                      {% for source in sources %}
+                        {% set block = blocks[source.key] ?? null %}
                         <tr>
                            <td>
-                              <i class="{{ source.icon }} me-1"></i><strong>{{ source.label }}</strong>
+                              <i class="{{ source.icon }} me-1"></i>
+                              {% if block %}
+                                 <a href="#finops-source-{{ block[0] }}" class="fw-bold">{{ source.label }}</a>
+                              {% else %}
+                                 <strong>{{ source.label }}</strong>
+                              {% endif %}
                               <div class="small text-muted">{{ source.description }}</div>
                            </td>
                            <td>
@@ -206,7 +238,11 @@
                               {% endif %}
                            </td>
                            <td>
-                              {% if source.available %}
+                              {% if source.available and block and block[1] is not empty %}
+                                 {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Set up', 'finops')} %}
+                              {% elseif source.available and block %}
+                                 {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Not set up', 'finops')} %}
+                              {% elseif source.available %}
                                  {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Available', 'finops')} %}
                               {% else %}
                                  {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Planned', 'finops')} %}
@@ -231,6 +267,20 @@
       {% include '@finops/_sangfor_accounts.html.twig' %}
       {% include '@finops/_virt_platforms.html.twig' %}
       {% include '@finops/_opencost_clusters.html.twig' %}
+      <script>
+         // Un lien vers une source ouvre son bloc, replié tant que rien n'y est réglé.
+         (function () {
+            const open = function () {
+               const block = document.getElementById(window.location.hash.slice(1));
+               if (block && block.matches('details.finops-fold')) {
+                  block.open = true;
+                  block.scrollIntoView();
+               }
+            };
+            window.addEventListener('hashchange', open);
+            open();
+         })();
+      </script>
    {% else %}
       <div class="card" style="max-width: 1100px;">
          <div class="card-header">

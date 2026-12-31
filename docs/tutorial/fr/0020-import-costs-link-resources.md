@@ -48,8 +48,8 @@
    raison) ; rien n'est encore écrit.
 3. Cliquer sur **Importer les nouvelles lignes**. Relancer le même fichier ne crée aucun doublon ;
    le journal en bas de page garde chaque import, que l'on peut supprimer avec ses lignes.
-4. **Gestion > FinOps > Coûts** : une table par devise, les mois en lignes, les fournisseurs en
-   colonnes. La carte orange compte les ressources pas encore rattachées à un actif.
+4. **Gestion > FinOps > Coûts** : le coût du mois en cours, puis une table par devise, les mois en
+   lignes, les fournisseurs en colonnes. La carte orange compte les ressources pas encore rattachées à un actif.
 5. **Gestion > FinOps > Ressources** : cliquer sur une ressource marquée « Non rattachée », choisir
    le type d'actif (ordinateur, application, matériel réseau) et l'actif, puis **Rattacher**.
    L'ordinateur reçoit un onglet **FinOps** avec ses ressources et leur coût par mois.

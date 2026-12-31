@@ -219,3 +219,22 @@
     html:has(link[href*="/finops-page.css"]) .page-body) :is(.card.bg-danger-subtle, .card.bg-info-subtle, .card.bg-primary-subtle, .card.bg-secondary-subtle, .card.bg-success-subtle, .card.bg-warning-subtle) {
     background-color: color-mix(in srgb, var(--tblr-primary) 18%, var(--tblr-body-bg)) !important;
 }
+
+/* Blocs repliables en carte : l'en-tête se voit cliquable, le chevron se retourne une fois ouvert. */
+html:has(link[href*="/finops-page.css"]) .page-body .finops-fold > summary {
+    flex-wrap: nowrap;
+    cursor: pointer;
+    list-style: none;
+}
+
+html:has(link[href*="/finops-page.css"]) .page-body .finops-fold > summary::-webkit-details-marker {
+    display: none;
+}
+
+html:has(link[href*="/finops-page.css"]) .page-body .finops-fold:not([open]) > summary {
+    border-bottom: 0;
+}
+
+html:has(link[href*="/finops-page.css"]) .page-body .finops-fold[open] > summary .finops-fold-icon {
+    transform: rotate(180deg);
+}

@@ -21,4 +21,4 @@
    une facture rectificative, puis on exporte et on clôt de nouveau.
 
 L'export comptable demande le droit de modification sur FinOps : il est journalisé et peut clore
-le mois. Avec le seul droit de lecture, le relevé de showback reste exportable en CSV.
+le mois. Avec le seul droit de lecture, le tableau de consommation reste exportable en CSV.

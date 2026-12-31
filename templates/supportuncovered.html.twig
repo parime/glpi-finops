@@ -23,6 +23,7 @@
       expected: __('For each ticket: link it to the right contract (Contracts tab of the ticket), add a time credit to its contract, or bill the time from the Time spent by customer page.', 'finops'),
    } %}
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+   {% include '@finops/_back.html.twig' with {page: 'overview', label: __('Back to the costs', 'finops')} only %}
    {% include '@finops/_support_nav.html.twig' with {current: 'uncovered'} %}
 
    {% set query = {'entity': filters.entity, 'recursive': filters.recursive ? 1 : 0, 'from': filters.from, 'to': filters.to} %}

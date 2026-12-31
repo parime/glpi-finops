@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\BudgetMonitor;
 use GlpiPlugin\Finops\BusinessMetric;
 use GlpiPlugin\Finops\Carbon\FactorSets;
+use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\CostReport;
 use GlpiPlugin\Finops\DockerBridge;
 use GlpiPlugin\Finops\ExchangeRate;
@@ -37,6 +38,7 @@ Html::header(PageTitle::of('overview'), '', 'management', Menu::class, Menu::TAB
 TemplateRenderer::getInstance()->display('@finops/overview.html.twig', [
     'tabs'       => Menu::tabs(Menu::TAB_OVERVIEW),
     'tables'     => $tables,
+    'month'      => date('Y-m'),
     // Totaux dans la devise de référence (issue #25), null sans devise de référence.
     'converted'        => ExchangeRate::convertTables($tables),
     'native_converted' => ExchangeRate::convertTables($nativeTables),
@@ -70,6 +72,6 @@ TemplateRenderer::getInstance()->display('@finops/overview.html.twig', [
     'support_url' => Menu::url(Menu::TAB_SUPPORT),
     // Prévisions et tendances (issue #17).
     'forecast_url' => Menu::url(Menu::TAB_FORECAST),
-    'config_url' => Session::haveRight('config', UPDATE) ? Menu::url('config') : '',
+    'config_url' => Session::haveRight('config', UPDATE) ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
 ]);
 Html::footer();

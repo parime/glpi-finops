@@ -197,50 +197,50 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     // Fichiers lus automatiquement d'un dossier ou d'un stockage objet (issue #24).
     'file_sources'  => ImportSource::listing(true),
     'file_action'   => Menu::url('importsource'),
-    'file_config'   => ImportSource::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    'file_config'   => ImportSource::canCreate() ? ConfigPage::sourceUrl('files') : '',
     'file_task_on'  => ImportSource::taskIsOn(),
     // Émissions données par les fournisseurs (issue #21), si l'empreinte carbone est activée.
     'carbon_import_url' => FactorSets::isEnabled() ? Menu::url(Menu::TAB_CARBON_IMPORT) : '',
     // Lecture des fournisseurs d'IA générative (issue #171).
     'ai_accounts'   => AiAccount::listing(),
     'ai_url'        => Menu::url('aiprovider'),
-    'ai_config'     => AiAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    'ai_config'     => AiAccount::canCreate() ? ConfigPage::sourceUrl('ai') : '',
     // Lecture des comptes AWS par Cost Explorer (issue #3).
     'aws_accounts'  => AwsAccount::listing(),
     'aws_url'       => Menu::url('aws'),
-    'aws_config'    => AwsAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    'aws_config'    => AwsAccount::canCreate() ? ConfigPage::sourceUrl('aws') : '',
     // Lecture des abonnements Azure par l'API Cost Details (issue #4).
     'azure_subscriptions' => AzureSubscription::listing(),
     'azure_url'           => Menu::url('azure'),
-    'azure_config'        => AzureSubscription::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    'azure_config'        => AzureSubscription::canCreate() ? ConfigPage::sourceUrl('azure') : '',
     // Lecture de l'export de facturation Google Cloud dans BigQuery (issue #5).
     'gcp_accounts'  => GcpAccount::listing(),
     'gcp_url'       => Menu::url('gcp'),
-    'gcp_config'    => GcpAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    'gcp_config'    => GcpAccount::canCreate() ? ConfigPage::sourceUrl('gcp') : '',
     'gcp_queries'   => GcpAccount::exampleQueries(),
     // Lecture des comptes OVHcloud (issue #26).
     'ovh_accounts'  => OvhAccount::listing(),
     'ovh_url'       => Menu::url('ovh'),
-    'ovh_config'    => OvhAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    'ovh_config'    => OvhAccount::canCreate() ? ConfigPage::sourceUrl('ovh') : '',
     // Lecture des plateformes Sangfor SCP (issue #11).
     'sangfor_accounts' => SangforAccount::listing(),
     'sangfor_url'      => Menu::url('sangfor'),
-    'sangfor_config'   => SangforAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    'sangfor_config'   => SangforAccount::canCreate() ? ConfigPage::sourceUrl('sangfor') : '',
     // Lecture des plateformes de virtualisation sur site (issue #10).
     'virt_platforms'   => VirtPlatform::listing(),
     'virt_url'         => Menu::url('virtualization'),
-    'virt_config'      => VirtPlatform::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    'virt_config'      => VirtPlatform::canCreate() ? ConfigPage::sourceUrl('virt') : '',
     // Lecture des organisations Scaleway par l'API Billing (issue #27).
     'scaleway_accounts' => ScalewayAccount::listing(),
     'scaleway_url'      => Menu::url('scaleway'),
-    'scaleway_config'   => ScalewayAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    'scaleway_config'   => ScalewayAccount::canCreate() ? ConfigPage::sourceUrl('scaleway') : '',
     // Lecture des comptes OUTSCALE (issue #28).
     'outscale_accounts' => OutscaleAccount::listing(),
     'outscale_url'      => Menu::url('outscale'),
-    'outscale_config'   => OutscaleAccount::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    'outscale_config'   => OutscaleAccount::canCreate() ? ConfigPage::sourceUrl('outscale') : '',
     // Lecture des clusters Kubernetes par OpenCost (issue #131).
     'opencost_clusters' => OpenCostCluster::listing(),
     'opencost_url'      => Menu::url('opencost'),
-    'opencost_config'   => OpenCostCluster::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
+    'opencost_config'   => OpenCostCluster::canCreate() ? ConfigPage::sourceUrl('opencost') : '',
 ]);
 Html::footer();

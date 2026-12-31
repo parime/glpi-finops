@@ -18,14 +18,18 @@
 <div class="container-fluid mt-2">
    {% include '@finops/_page_help.html.twig' with {
       page: 'overview',
-      purpose: __('This page shows what your cloud and virtualised resources cost, by provider and by month.', 'finops'),
-      expected: __('Import a cost file, then review the months and providers that cost the most.', 'finops'),
+      purpose: __('FinOps follows what your IT costs: cloud, virtual machines, contracts and support. This page shows these costs by provider and by month.', 'finops'),
+      expected: __('Import a cost file or connect a provider, then look at the months and providers that cost the most.', 'finops'),
    } %}
 
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
 
    {# Coûts unitaires (issue #167), sous-page des coûts : une métrique par ligne, dernier mois terminé. #}
-   <div class="mb-3">
+   <div class="d-flex flex-wrap gap-2 mb-3">
+      {# Prévisions et tendances (issue #17), sous-page des coûts. #}
+      {% if tables is not empty %}
+         <a href="{{ forecast_url }}" class="btn btn-outline-primary"><i class="ti ti-chart-line me-1"></i>{{ __('Forecast and trends', 'finops') }}</a>
+      {% endif %}
       <a href="{{ unitcost_url }}" class="btn btn-outline-primary"><i class="ti ti-divide me-1"></i>{{ __('Unit costs', 'finops') }}</a>
       {# Coûts du support (issue #166), sous-page des coûts. #}
       <a href="{{ support_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-headset me-1"></i>{{ __('Support costs', 'finops') }}</a>
@@ -46,6 +50,8 @@
       {# Vues de coûts enregistrées et envoyées (issue #169), sous-page des coûts. #}
       <a href="{{ views_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-bookmark me-1"></i>{{ __('Saved views', 'finops') }}</a>
    </div>
+   {# Coûts unitaires, contrats et licences : après les chiffres clés quand des coûts sont importés. #}
+   {% set others_html %}
    {% if unit_costs is not empty %}
       <div class="card mb-3">
          <div class="card-header">
@@ -61,38 +67,50 @@
       title: __('Imported costs, contracts and licenses', 'finops'),
       rates_url: rates_url|default(''),
    } only %}
+   {% endset %}
 
    {% if tables is empty %}
+      {{ others_html|raw }}
       <div class="card">
          <div class="card-body">
             <div class="empty">
                <div class="empty-icon"><i class="ti ti-report-money"></i></div>
                <p class="empty-title">{{ __('No cost imported yet', 'finops') }}</p>
-               <p class="empty-subtitle text-muted">
-                  {{ __('Export the costs of your provider as CSV, then import the file.', 'finops') }}
-               </p>
-               {% if import_url %}
-                  <div class="empty-action">
-                     <a href="{{ import_url }}" class="btn btn-primary">
-                        <i class="ti ti-file-import me-1"></i>{{ __('Import a cost file', 'finops') }}
-                     </a>
+               {% if import_url or config_url %}
+                  <p class="empty-subtitle text-muted">
+                     {{ __('Two ways to start: import a CSV file exported from your provider, or connect the provider so that GLPI reads its costs by itself.', 'finops') }}
+                  </p>
+                  <div class="empty-action d-flex flex-wrap justify-content-center gap-2">
+                     {% if import_url %}
+                        <a href="{{ import_url }}" class="btn btn-primary">
+                           <i class="ti ti-file-import me-1"></i>{{ __('Import a cost file', 'finops') }}
+                        </a>
+                     {% endif %}
+                     {% if config_url %}
+                        <a href="{{ config_url }}" class="btn btn-outline-primary">
+                           <i class="ti ti-plug-connected me-1" aria-hidden="true"></i>{{ __('Connect a provider', 'finops') }}
+                        </a>
+                     {% endif %}
                   </div>
+               {% else %}
+                  <p class="empty-subtitle text-muted">
+                     {{ __('The costs appear here once a person in charge of FinOps has imported them or connected a provider.', 'finops') }}
+                  </p>
                {% endif %}
             </div>
          </div>
       </div>
    {% else %}
-      {# Prévisions et tendances (issue #17), sous-page des coûts. #}
-      <div class="mb-3">
-         <a href="{{ forecast_url }}" class="btn btn-outline-primary"><i class="ti ti-chart-line me-1"></i>{{ __('Forecast and trends', 'finops') }}</a>
-      </div>
       <div class="row row-cards mb-3">
          <div class="col-sm-6 col-lg-3">
             <div class="card card-sm"><div class="card-body d-flex align-items-center">
                <span class="bg-blue-lt avatar me-3"><i class="ti ti-receipt"></i></span>
                <div>
-                  <div class="fw-bold">{{ summary.lines }}</div>
-                  <div class="text-muted small">{{ __('Cost lines', 'finops') }}</div>
+                  {% for table in tables %}
+                     {% set current = table.rows|filter(r => r.month == month)|first %}
+                     <div class="fw-bold">{{ (current ? current.total : 0)|number_format(2, '.', ' ') }} {{ table.currency }}</div>
+                  {% endfor %}
+                  <div class="text-muted small">{{ __('Cost of the month in progress', 'finops') }}</div>
                </div>
             </div></div>
          </div>
@@ -123,7 +141,10 @@
                <span class="bg-secondary-lt avatar me-3"><i class="ti ti-clock"></i></span>
                <div>
                   <div class="fw-bold">{{ summary.last_import ? summary.last_import|date('Y-m-d H:i') : '-' }}</div>
-                  <div class="text-muted small">{{ __('Last import', 'finops') }}</div>
+                  <div class="text-muted small">
+                     {{ __('Last import', 'finops') }}
+                     ({{ _n('%d cost line', '%d cost lines', summary.lines, 'finops')|format(summary.lines) }})
+                  </div>
                </div>
             </div></div>
          </div>
@@ -194,7 +215,11 @@
                   <tbody>
                      {% for row in table.rows %}
                         <tr>
-                           <td><i class="ti ti-calendar me-1 text-muted"></i>{{ row.month }}</td>
+                           <td><i class="ti ti-calendar me-1 text-muted"></i>{{ row.month }}
+                              {% if row.month == month %}
+                                 {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('In progress', 'finops')} %}
+                              {% endif %}
+                           </td>
                            {% for provider in table.providers %}
                               <td class="text-end">
                                  {{ row.values[provider] is defined ? row.values[provider]|number_format(2, '.', ' ') : '-' }}
@@ -227,5 +252,6 @@
          <i class="ti ti-info-circle me-1"></i>
          {{ converted|default(null) ? __('Amounts in different currencies are added up only once converted into the reference currency, at the rate of their month.', 'finops') : __('Amounts in different currencies are never added up: one table per currency.', 'finops') }}
       </p>
+      {{ others_html|raw }}
    {% endif %}
 </div>

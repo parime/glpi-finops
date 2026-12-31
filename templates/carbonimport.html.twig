@@ -46,7 +46,7 @@
          <div class="card-body">
             <div class="d-flex flex-wrap gap-2 mb-3">
                {% include '@finops/_badge.html.twig' with {kind: 'info', label: preview.format} %}
-               {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('%s new lines', 'finops')|format(preview.new|length)} %}
+               {% include '@finops/_badge.html.twig' with {kind: 'ok', label: _n('%d new line', '%d new lines', preview.new|length, 'finops')|format(preview.new|length)} %}
                {% if preview.revised is not empty %}
                   {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Figures to correct: %s', 'finops')|format(preview.revised|length)} %}
                {% endif %}
@@ -230,7 +230,7 @@
                         <td>{{ import.entity }}</td>
                         <td>{{ import.user }}</td>
                         <td>
-                           {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('%s new lines', 'finops')|format(import.created)} %}
+                           {% include '@finops/_badge.html.twig' with {kind: 'ok', label: _n('%d new line', '%d new lines', import.created, 'finops')|format(import.created)} %}
                            {% if import.updated > 0 %}
                               {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('%s corrected', 'finops')|format(import.updated)} %}
                            {% endif %}

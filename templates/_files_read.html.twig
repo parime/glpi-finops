@@ -35,115 +35,102 @@
       <p class="text-muted">
          {{ __('GLPI takes the new cost files from a server folder or an online storage, with the same checks as a file uploaded by hand. A file is read only once, and is never moved, changed or deleted.', 'finops') }}
       </p>
-      {% if file_sources is empty %}
-         <p class="mb-0">
-            <i class="ti ti-info-circle me-1"></i>{{ __('No folder or storage yet.', 'finops') }}
-            {% if file_config %}
-               <a href="{{ file_config }}" class="text-decoration-underline">
-                  {{- __('Add one in the settings (Cost sources tab)', 'finops') -}}
-               </a>
-            {% else %}
-               {{ __('An administrator adds them in the settings of the plugin.', 'finops') }}
-            {% endif %}
-         </p>
-      {% else %}
-         {% if not file_task_on %}
-            <div class="alert alert-warning" role="status">
-               <div>
-                  <i class="ti ti-alert-triangle me-1"></i>
-                  {{ __('Nothing is read by itself for now: an administrator must turn on the automatic action "%s" (Setup > Automatic actions). "Read now" works without it.', 'finops')|format('costfiles') }}
-               </div>
+      {% if not file_task_on %}
+         <div class="alert alert-warning" role="status">
+            <div>
+               <i class="ti ti-alert-triangle me-1"></i>
+               {{ __('Nothing is read by itself for now: an administrator must turn on the automatic action "%s" (Setup > Automatic actions). "Read now" works without it.', 'finops')|format('costfiles') }}
             </div>
-         {% endif %}
-         {% for source in file_sources %}
-            <div class="border rounded p-3 mb-3">
-               <div class="d-flex flex-wrap gap-2 align-items-start">
-                  <div class="flex-grow-1">
-                     <h4 class="mb-1">
-                        <i class="ti {{ source.icon }} me-1"></i>{{ source.name }}
-                        <span class="small text-muted fw-normal">{{ source.kind_label }}, {{ source.entity }}</span>
-                     </h4>
-                     {% if source.to_check > 0 %}
-                        {% include '@finops/_badge.html.twig' with {
-                           kind: 'warning',
-                           label: _n('%d file to check', '%d files to check', source.to_check, 'finops')
-                              |format(source.to_check),
-                        } %}
-                     {% endif %}
-                     {% include '@finops/_ovh_status.html.twig' with {account: source} %}
-                     {% if source.summary and source.status == 'ok' %}<div class="mt-1">{{ source.summary }}</div>{% endif %}
-                     {% if not source.is_scheduled %}
-                        <div class="small text-muted mt-1">
-                           {{ __('Read only when someone clicks "Read now".', 'finops') }}
-                        </div>
-                     {% endif %}
-                  </div>
-                  <div class="text-nowrap">
-                     {{ _self.action(
-                        file_action,
-                        source.id,
-                        'test',
-                        'ti-plug-connected',
-                        __('Test', 'finops'),
-                        'btn-outline-secondary'
-                     ) }}
-                     {{ _self.action(
-                        file_action,
-                        source.id,
-                        'read',
-                        'ti-refresh',
-                        __('Read now', 'finops'),
-                        'btn-primary'
-                     ) }}
-                  </div>
-               </div>
-               {% if source.files is not empty %}
-                  <details class="mt-2" {{ source.to_check > 0 ? 'open' : '' }}>
-                     <summary>{{ __('Last files read', 'finops') }}</summary>
-                     <div class="table-responsive mt-2">
-                        <table class="table table-sm table-vcenter mb-0">
-                           <thead>
-                              <tr>
-                                 <th>{{ __('Date', 'finops') }}</th>
-                                 <th>{{ __('File', 'finops') }}</th>
-                                 <th>{{ __('Result', 'finops') }}</th>
-                                 <th scope="col"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>
-                              </tr>
-                           </thead>
-                           <tbody>
-                              {% for file in source.files %}
-                                 <tr>
-                                    <td class="text-nowrap">{{ file.date }}</td>
-                                    <td class="text-break">{{ file.name }}</td>
-                                    <td>{{ _self.result(file) }}</td>
-                                    <td class="text-end">
-                                       {% if file.retry %}
-                                          <form method="post" action="{{ file_action }}">
-                                             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
-                                             <input type="hidden" name="id" value="{{ source.id }}" />
-                                             <button type="submit" name="forget" value="{{ file.id }}"
-                                                     class="btn btn-sm btn-outline-secondary text-nowrap">
-                                                <i class="ti ti-rotate me-1"></i>{{ __('Read again', 'finops') }}
-                                             </button>
-                                          </form>
-                                       {% endif %}
-                                    </td>
-                                 </tr>
-                              {% endfor %}
-                           </tbody>
-                        </table>
+         </div>
+      {% endif %}
+      {% for source in file_sources %}
+         <div class="border rounded p-3 mb-3">
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+               <div class="flex-grow-1">
+                  <h4 class="mb-1">
+                     <i class="ti {{ source.icon }} me-1"></i>{{ source.name }}
+                     <span class="small text-muted fw-normal">{{ source.kind_label }}, {{ source.entity }}</span>
+                  </h4>
+                  {% if source.to_check > 0 %}
+                     {% include '@finops/_badge.html.twig' with {
+                        kind: 'warning',
+                        label: _n('%d file to check', '%d files to check', source.to_check, 'finops')
+                           |format(source.to_check),
+                     } %}
+                  {% endif %}
+                  {% include '@finops/_ovh_status.html.twig' with {account: source} %}
+                  {% if source.summary and source.status == 'ok' %}<div class="mt-1">{{ source.summary }}</div>{% endif %}
+                  {% if not source.is_scheduled %}
+                     <div class="small text-muted mt-1">
+                        {{ __('Read only when someone clicks "Read now".', 'finops') }}
                      </div>
-                  </details>
-               {% endif %}
+                  {% endif %}
+               </div>
+               <div class="text-nowrap">
+                  {{ _self.action(
+                     file_action,
+                     source.id,
+                     'test',
+                     'ti-plug-connected',
+                     __('Test', 'finops'),
+                     'btn-outline-secondary'
+                  ) }}
+                  {{ _self.action(
+                     file_action,
+                     source.id,
+                     'read',
+                     'ti-refresh',
+                     __('Read now', 'finops'),
+                     'btn-primary'
+                  ) }}
+               </div>
             </div>
-         {% endfor %}
-         {% if file_config %}
-            <p class="small mb-0">
-               <a href="{{ file_config }}" class="text-decoration-underline">
-                  {{- __('Manage the folders and storages', 'finops') -}}
-               </a>
-            </p>
-         {% endif %}
+            {% if source.files is not empty %}
+               <details class="mt-2" {{ source.to_check > 0 ? 'open' : '' }}>
+                  <summary>{{ __('Last files read', 'finops') }}</summary>
+                  <div class="table-responsive mt-2">
+                     <table class="table table-sm table-vcenter mb-0">
+                        <thead>
+                           <tr>
+                              <th>{{ __('Date', 'finops') }}</th>
+                              <th>{{ __('File', 'finops') }}</th>
+                              <th>{{ __('Result', 'finops') }}</th>
+                              <th scope="col"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           {% for file in source.files %}
+                              <tr>
+                                 <td class="text-nowrap">{{ file.date }}</td>
+                                 <td class="text-break">{{ file.name }}</td>
+                                 <td>{{ _self.result(file) }}</td>
+                                 <td class="text-end">
+                                    {% if file.retry %}
+                                       <form method="post" action="{{ file_action }}">
+                                          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                                          <input type="hidden" name="id" value="{{ source.id }}" />
+                                          <button type="submit" name="forget" value="{{ file.id }}"
+                                                  class="btn btn-sm btn-outline-secondary text-nowrap">
+                                             <i class="ti ti-rotate me-1"></i>{{ __('Read again', 'finops') }}
+                                          </button>
+                                       </form>
+                                    {% endif %}
+                                 </td>
+                              </tr>
+                           {% endfor %}
+                        </tbody>
+                     </table>
+                  </div>
+               </details>
+            {% endif %}
+         </div>
+      {% endfor %}
+      {% if file_config %}
+         <p class="small mb-0">
+            <a href="{{ file_config }}" class="text-decoration-underline">
+               {{- __('Manage the folders and storages', 'finops') -}}
+            </a>
+         </p>
       {% endif %}
    </div>
 </div>

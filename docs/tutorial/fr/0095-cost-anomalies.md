@@ -16,8 +16,8 @@
    2026-11-15,demo-cloud,compte-demo,Compute,vm-demo,200,EUR
    ```
 
-3. **Gestion > FinOps > Anomalies** : le bloc **Comment les anomalies sont détectées** rappelle la
-   méthode avec les seuils en vigueur. **Détecter maintenant** recalcule les 31 derniers jours des
+3. **Gestion > FinOps > Anomalies** : le bloc **Comment les anomalies sont détectées**, à ouvrir sous la
+   liste, rappelle la méthode avec les seuils en vigueur. **Détecter maintenant** recalcule les 31 derniers jours des
    entités de la session ; l'action automatique `costanomalies` le fait chaque jour pour toutes les
    entités.
 4. Chaque ligne donne le jour, le fournisseur et le service, le **coût du jour**, le **coût

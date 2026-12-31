@@ -45,6 +45,9 @@
                   <span class="form-check-label">{{ __('Close the month: no cost of this month can then be imported or deleted in these entities', 'finops') }}</span>
                </label>
             </div>
+            <div class="col-12 order-last form-hint">
+               {{ __('The month in progress (%s) is not complete yet: export and close a finished month.', 'finops')|format(accounting.in_progress) }}
+            </div>
             <div class="col-lg-4">
                <button type="submit" name="export" value="1" class="btn btn-primary">
                   <i class="ti ti-download me-1"></i>{{ __('Export for accounting', 'finops') }}
@@ -54,7 +57,7 @@
          {% include '@finops/_download_form.html.twig' with {form_id: 'finops-accounting-export', action: 'export'} only %}
       {% else %}
          <div class="alert alert-info mb-0" role="note">
-            <i class="ti ti-info-circle me-2"></i>{{ __('The accounting export is recorded in a journal and can close the month: it needs the update right on FinOps. The showback above can still be exported in CSV.', 'finops') }}
+            <i class="ti ti-info-circle me-2"></i>{{ __('The accounting export is recorded in a journal and can close the month: it needs the update right on FinOps. The consumption table above can still be exported in CSV.', 'finops') }}
          </div>
       {% endif %}
    </div>

@@ -44,6 +44,9 @@ final class UploadedCsv
         if ((int) $file['size'] > Config::maxUploadBytes()) {
             return CostImporter::errorLabel(CsvCostParser::E_TOO_LARGE);
         }
+        if ((int) $file['size'] === 0) {
+            return CostImporter::errorLabel(CsvCostParser::E_EMPTY);
+        }
 
         return CostFileCheck::isText((string) $file['tmp_name'], (string) $file['name'])
             ? ''

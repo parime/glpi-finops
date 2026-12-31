@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Tests\Unit;
 
+use GlpiPlugin\Finops\Import\CostImporter;
+use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Import\UploadedCsv;
 use PHPUnit\Framework\TestCase;
 
@@ -66,5 +68,11 @@ final class UploadedCsvTest extends TestCase
         $this->assertNotSame('', $this->error('a,b', ['size' => PHP_INT_MAX]));
         $this->assertNotSame('', $this->error("\x89PNG\r\n\x1A\n\0\0\0\rIHDR"));
         $this->assertNotSame('', $this->error((string) gzencode('a,b')), 'gzip under a .csv name');
+    }
+
+    public function testAnEmptyFileIsCalledEmpty(): void
+    {
+        $this->assertSame(CostImporter::errorLabel(CsvCostParser::E_EMPTY), $this->error(''));
+        $this->assertNotSame(CostImporter::errorLabel(CsvCostParser::E_BINARY), $this->error(''));
     }
 }

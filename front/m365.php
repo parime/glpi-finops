@@ -40,7 +40,7 @@ $id = (int) ($_POST['id'] ?? 0);
 // clair compris, dans la session (saveInput).
 $input = array_diff_key($_POST, ['add' => true, 'update' => true]);
 $pageUrl = Menu::url(Menu::TAB_M365);
-$configUrl = ConfigPage::url(ConfigPage::TAB_SOURCES);
+$configUrl = ConfigPage::sourceUrl('m365');
 $saved = __('Microsoft 365 tenant saved.', 'finops');
 
 if (isset($_POST['add'])) {

@@ -62,6 +62,7 @@
    } %}
 
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+   {% include '@finops/_back.html.twig' with {page: 'overview', label: __('Back to the costs', 'finops')} only %}
 
    <div class="mb-3">
       <a href="{{ page_url }}?new=1" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('New view', 'finops') }}</a>

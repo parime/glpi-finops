@@ -38,7 +38,7 @@ $id = (int) ($_POST['id'] ?? $_GET['id'] ?? 0);
 // Saisie sans les clés « add » et « update » : GLPI garderait sinon le formulaire, secret en clair compris,
 // dans la session (saveInput).
 $input = array_diff_key($_POST, ['add' => true, 'update' => true]);
-$configUrl = ConfigPage::url(ConfigPage::TAB_SOURCES);
+$configUrl = ConfigPage::sourceUrl('virt');
 $saved = __('Virtualization platform saved.', 'finops');
 $configActions = ['add', 'update', 'purge', 'test', 'price_save', 'price_delete'];
 
