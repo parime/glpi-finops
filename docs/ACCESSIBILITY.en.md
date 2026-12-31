@@ -41,7 +41,9 @@ The remaining defect in the light theme is in the item header drawn by GLPI.
 - **Titles**: each page has its own title, and announced heading levels are not skipped.
 - **Charts**: the plugin screens draw none. Their figures are in tables, and each progress bar has a name and
   its value written next to it.
-- **GLPI 11.0.13**: @GLPI11EN@
+- **GLPI 11.0.13**: same measurements on 96 screens, latest version of the plugin. Without axe-core defect:
+  94 in the light theme, 95 in the dark theme. The remaining defects come from GLPI (item header, rights grid
+  of a profile). No scrolling in both directions at 320 px.
 
 ## Known defects
 
@@ -58,6 +60,7 @@ These elements cannot be fixed in the plugin. The measurements exclude the heade
 items, select2 lists, date fields and dashboards.
 
 - Name of the object in the item header: contrast of 4.1:1 in the light theme.
+- Rights grid of a profile on GLPI 11: checkboxes without a label.
 - "i" and "+" buttons of dropdown lists, actions menu and back button of items: focus hard to see.
 - FinOps cards of the GLPI dashboard: GLPI draws their charts. The same figures are in tables in the plugin
   screens.

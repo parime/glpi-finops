@@ -41,7 +41,9 @@ Le défaut restant en thème clair est dans l'en-tête de fiche dessiné par GLP
 - **Titres** : chaque page a son propre titre, et les niveaux annoncés ne sautent pas.
 - **Graphiques** : les écrans du plugin n'en dessinent pas. Leurs chiffres sont dans des tableaux, et chaque
   barre de progression a un nom et sa valeur écrite à côté.
-- **GLPI 11.0.13** : @GLPI11@
+- **GLPI 11.0.13** : mêmes mesures sur 96 écrans, dernière version du plugin. Sans défaut axe-core :
+  94 en thème clair, 95 en thème sombre. Les défauts restants viennent de GLPI (en-tête de fiche, grille des
+  droits d'un profil). Aucun défilement dans les deux sens à 320 px.
 
 ## Défauts connus
 
@@ -60,6 +62,7 @@ Ces éléments ne se corrigent pas dans le plugin. Les mesures excluent l'en-tê
 d'onglets des fiches, les listes déroulantes select2, les champs de date et les tableaux de bord.
 
 - Nom de l'objet dans l'en-tête des fiches : contraste de 4,1:1 en thème clair.
+- Grille des droits d'un profil sous GLPI 11 : cases à cocher sans libellé.
 - Boutons « i » et « + » des listes déroulantes, menu d'actions et bouton de retour des fiches : focus peu
   visible.
 - Cartes FinOps du tableau de bord de GLPI : GLPI dessine leurs graphiques. Les mêmes chiffres sont en
