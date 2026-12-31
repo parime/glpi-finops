@@ -8,6 +8,79 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-31
+
+### Added
+
+- **Coût des machines virtuelles sur site** (issue #10), une ligne par machine et par jour lu, calculée d'après
+  les vCPU, la mémoire et le disque alloués et vos prix (plateforme, cluster ou hôte). Désactivé tant qu'aucune
+  plateforme n'est ajoutée (**Configuration > Plugins > FinOps**, onglet **Sources de coûts**).
+  - **Proxmox VE** : machines virtuelles et conteneurs LXC lus par l'API avec un jeton en lecture seule.
+  - **Hyper-V** : fichier CSV produit par une commande PowerShell donnée sur la page d'import.
+  - **VMware vSphere** (vCenter 7.0 ou plus) : API en lecture seule, ou fichier CSV produit par PowerCLI.
+- Un jour sans lecture est annoncé et n'a pas de coût ; un prix absent est signalé, jamais compté à zéro ; une
+  machine éteinte ne coûte que son disque ; un mois clos ne change pas (issue #10).
+- Chaque machine est proposée au rattachement à son ordinateur dans GLPI, par son UUID puis par son nom.
+
+- **Import planifié depuis un dossier ou un stockage objet** (issue #24) : GLPI lit lui-même les nouveaux
+  fichiers de coûts d'un dossier du serveur, d'un stockage **S3** (Amazon et compatibles) ou d'un conteneur
+  **Azure Blob**, avec les mêmes contrôles que l'import manuel. Réglage dans **Configuration > Plugins >
+  FinOps**, onglet **Sources de coûts** ; résultats et bouton **Lire maintenant** dans **Gestion > FinOps >
+  Import**.
+  - Désactivé par défaut : l'action automatique **costfiles** est à activer par un administrateur.
+  - Un fichier n'est lu qu'une fois ; un fichier refusé est signalé une fois, avec sa raison.
+  - Un fichier remplacé dont des lignes déjà importées ont changé est mis de côté, pour ne rien compter deux
+    fois.
+  - Rien n'est modifié ni supprimé à la source. Les dossiers permis se règlent sur le serveur
+    (`PLUGIN_FINOPS_IMPORT_DIRS`).
+
+### Changed
+
+- **Vues enregistrées** : liens soulignés, pastilles pour le partage et la fréquence d'envoi, et une
+  explication quand la liste est vide.
+
+### Fixed
+
+- **Sangfor SCP** : un certificat non reconnu est annoncé comme tel, et non plus comme une plateforme injoignable.
+
+## [0.24.0] - 2026-12-30
+
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
+
+### Added
+
+- **Réservations et plans d'économies** (issue #20) : **Gestion > FinOps > Optimisation > Engagements** montre,
+  mois par mois, l'utilisation de chaque engagement, la couverture de l'usage par service et les échéances, à
+  partir des exports AWS (Cost and Usage Report), Azure et FOCUS importés.
+  - Une donnée absente de l'export est annoncée comme telle, jamais affichée à 0 %. Seul l'export AWS donne
+    la date de fin.
+  - Un bouton crée le contrat GLPI qui porte l'échéance ; rien n'est créé sans ce clic.
+  - Les fichiers importés avant cette version sont à supprimer du journal des imports, puis à réimporter.
+
+- **Total converti dans une devise de référence** (issue #25) : avec une devise choisie dans la configuration
+  du plugin et des taux mensuels saisis ou importés en CSV (**Gestion > FinOps > Import**), les pages **Coûts**,
+  **Contrats et licences** et **Coût des applications** affichent un total converti à côté des montants
+  d'origine, avec les taux utilisés et leur mois.
+  - Sans devise de référence, rien ne change : deux devises ne s'additionnent jamais.
+  - Un taux manquant n'est jamais remplacé par celui d'un autre mois : le montant n'est pas converti et le
+    total est marqué partiel.
+  - Les taux d'un mois clos ne changent plus tant que le mois n'est pas rouvert.
+  - Rien n'est cherché sur Internet.
+
+- **Coûts Google Cloud** (issue #5), désactivés tant qu'aucune connexion n'est réglée. L'export de facturation
+  standard ou détaillé est lu dans BigQuery avec un compte de service en lecture seule (**Configuration >
+  Plugins > FinOps**, onglet **Sources de coûts**), ou déposé en CSV à partir de la requête donnée sur la page
+  d'import. Crédits, remises, taxes et ajustements compris, dans le mois de leur facture.
+- **Volume lu dans BigQuery maîtrisé** (issue #5) : il est estimé gratuitement avant toute lecture, et une
+  requête qui dépasserait le plafond réglé (10 Gio au départ) est refusée avant d'être facturée.
+- Les **lignes tardives** de Google corrigent les montants déjà importés, sans doublon ni changement d'un mois
+  clos (issue #5) ; l'aperçu d'un fichier annonce ces corrections et leur montant.
+
+### Fixed
+
+- Sur GLPI 12, les encadrés d'aide des sources de coûts (AWS, Azure, OVHcloud, Scaleway, Sangfor SCP et IA)
+  ne s'affichent plus en colonnes étroites.
+
 ## [0.23.0] - 2026-12-30
 
 - Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).

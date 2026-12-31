@@ -18,6 +18,7 @@
    historique des alertes), création. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import _self as ui %}
+{% import '@finops/_purchase.html.twig' as purchase %}
 
 {# Statut d'un budget, en badge de la charte. #}
 {% macro status(status, statuses) %}
@@ -27,13 +28,20 @@
 
 {# Barre de progression du consommé, colorée selon le statut, avec le repère du seuil d'alerte. #}
 {% macro progress(row) %}
-   {% set color = row.status == 'exceeded' ? 'bg-danger' : (row.status in ['warning', 'at_risk'] ? 'bg-warning' : 'bg-success') %}
+   {% set color = row.status in ['exceeded', 'over_committed'] ? 'bg-danger' : (row.status in ['warning', 'at_risk'] ? 'bg-warning' : 'bg-success') %}
    <div class="progress" style="height: 8px; min-width: 120px;" role="progressbar" aria-valuenow="{{ row.ratio }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ __('Consumed (%)', 'finops') }}">
       <div class="progress-bar {{ color }}" style="width: {{ min(100, row.ratio) }}%"></div>
+      {% if row.committed > 0 %}
+         {# Commandes pas encore facturées (issue #140). #}
+         <div class="progress-bar bg-secondary progress-bar-striped" style="width: {{ max(0, min(100, row.engaged_ratio) - min(100, row.ratio)) }}%"></div>
+      {% endif %}
    </div>
    <div class="small text-muted mt-1">
       {{ row.consumed|number_format(2, '.', ' ') }} / {{ row.amount|number_format(2, '.', ' ') }} {{ row.currency }}
       <span class="ms-1">({{ row.ratio }} %)</span>
+      {% if row.committed > 0 %}
+         <div>{{ __('Committed amount', 'finops') }}: {{ row.committed|number_format(2, '.', ' ') }} {{ row.currency }}</div>
+      {% endif %}
    </div>
 {% endmacro %}
 
@@ -155,6 +163,10 @@
          </a>
       </div>
       <div class="col-12 col-xl-3 d-flex flex-wrap align-items-center gap-2">
+         {# Commandes imputées aux budgets (issue #140) : sous-page des budgets. #}
+         {% if purchases_url %}
+            <a href="{{ purchases_url }}" class="btn btn-outline-primary"><i class="ti ti-shopping-cart me-1"></i>{{ __('Purchase orders', 'finops') }}</a>
+         {% endif %}
          {# Forfaits de temps (issue #138) : sous-page des budgets. #}
          <a href="{{ timecredits_url }}" class="btn btn-outline-primary"><i class="ti ti-hourglass me-1"></i>{{ __('Time credits', 'finops') }}</a>
          {% if can_manage %}
@@ -199,7 +211,7 @@
                {% set open_ticket = tickets|filter(t => t.is_open and t.period_key == selected.period_key)|first %}
                {% if open_ticket and open_ticket.url %}
                   <a href="{{ open_ticket.url }}" class="btn btn-sm btn-outline-warning"><i class="ti ti-ticket me-1"></i>{{ __('Open the ticket #%d', 'finops')|format(open_ticket.tickets_id) }}</a>
-               {% elseif can_ticket and selected.status in ['exceeded', 'warning', 'at_risk'] %}
+               {% elseif can_ticket and selected.status in ['exceeded', 'over_committed', 'warning', 'at_risk'] %}
                   <form method="post" action="{{ page_url }}" class="d-inline" onsubmit="return confirm('{{ __('Create a ticket prefilled with the figures of this budget?', 'finops')|e('js') }}');">
                      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
                      <input type="hidden" name="id" value="{{ selected.id }}" />
@@ -212,7 +224,7 @@
             </div>
          </div>
          <div class="card-body">
-            {% if can_ticket and selected.status in ['exceeded', 'warning', 'at_risk'] and selected.open_tickets == 0 %}
+            {% if can_ticket and selected.status in ['exceeded', 'over_committed', 'warning', 'at_risk'] and selected.open_tickets == 0 %}
                <div class="alert alert-warning d-flex align-items-center" role="status">
                   <i class="ti ti-ticket me-2"></i>
                   <div>{{ __('This budget needs attention: you can create a ticket to follow the overspend (button "Create a ticket"). Nothing is created without your click.', 'finops') }}</div>
@@ -242,6 +254,12 @@
                   <dl class="row mb-0 mt-2">
                      <dt class="col-6">{{ __('Remaining', 'finops') }}</dt>
                      <dd class="col-6 {{ selected.remaining < 0 ? 'text-danger fw-bold' : '' }}">{{ selected.remaining|number_format(2, '.', ' ') }} {{ selected.currency }}</dd>
+                     {% if selected.invoiced != 0 or selected.committed > 0 %}
+                        <dt class="col-6">{{ __('Invoiced on purchase orders', 'finops') }}</dt>
+                        <dd class="col-6">{{ selected.invoiced|number_format(2, '.', ' ') }} {{ selected.currency }}</dd>
+                        <dt class="col-6">{{ __('Ordered, not invoiced yet', 'finops') }}</dt>
+                        <dd class="col-6">{{ selected.committed|number_format(2, '.', ' ') }} {{ selected.currency }}</dd>
+                     {% endif %}
                      <dt class="col-6">{{ __('Projection at the end of the period', 'finops') }}</dt>
                      <dd class="col-6 {{ selected.projected is not null and selected.projected > selected.amount ? 'text-warning fw-bold' : '' }}">
                         {{ selected.projected is null ? '-' : selected.projected|number_format(2, '.', ' ') ~ ' ' ~ selected.currency }}
@@ -253,6 +271,10 @@
                      <dt class="col-6">{{ __('Last check', 'finops') }}</dt>
                      <dd class="col-6">{{ selected.last_check ? selected.last_check|date('Y-m-d H:i') : __('Never', 'finops') }}</dd>
                   </dl>
+                  {{ purchase.uncounted(selected.uncounted) }}
+                  {% if purchases_url %}
+                     <a href="{{ purchases_url }}?target=finops_{{ selected.id }}" class="text-decoration-underline">{{ __('Purchase orders of this budget', 'finops') }}</a>
+                  {% endif %}
                </div>
             </div>
             {% if selected.comment %}<p class="text-muted">{{ selected.comment|nl2br }}</p>{% endif %}
@@ -280,7 +302,7 @@
                               <td>{{ alert.date|date('Y-m-d H:i') }}</td>
                               <td><code>{{ alert.period_key }}</code></td>
                               <td>
-                                 {% set kind = alert.level == 'exceeded' ? 'danger' : 'warning' %}
+                                 {% set kind = alert.level in ['exceeded', 'committed'] ? 'danger' : 'warning' %}
                                  {% include '@finops/_badge.html.twig' with {kind: kind, label: levels[alert.level] ?? alert.level} %}
                               </td>
                               <td class="text-end">{{ alert.consumed|number_format(2, '.', ' ') }} {{ alert.currency }} ({{ alert.ratio }} %)</td>
@@ -330,7 +352,7 @@
                            <tr>
                               <td>{% if t.url %}<a href="{{ t.url }}"><i class="ti ti-ticket me-1"></i>#{{ t.tickets_id }} {{ t.name }}</a>{% else %}#{{ t.tickets_id }}{% endif %}</td>
                               <td><code>{{ t.period_key }}</code></td>
-                              <td>{% include '@finops/_badge.html.twig' with {kind: t.level == 'exceeded' ? 'danger' : 'warning', label: levels[t.level] ?? t.level} %}</td>
+                              <td>{% include '@finops/_badge.html.twig' with {kind: t.level in ['exceeded', 'committed'] ? 'danger' : 'warning', label: levels[t.level] ?? t.level} %}</td>
                               <td>{% include '@finops/_badge.html.twig' with {kind: t.is_open ? 'warning' : 'ok', label: t.status} %}</td>
                               <td>{{ t.date ? t.date|date('Y-m-d H:i') : '-' }}</td>
                            </tr>

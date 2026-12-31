@@ -80,6 +80,9 @@ class Menu extends MenuBase
     public const TAB_CARBON = 'carbon';
     public const TAB_CARBON_IMPORT = 'carbonimport';
 
+    /** Commandes imputées aux budgets (issue #140) : sous-page de l'onglet Budgets. */
+    public const TAB_PURCHASES = 'purchaseorder';
+
     public static function getTypeName($nb = 0)
     {
         return __('FinOps', 'finops');

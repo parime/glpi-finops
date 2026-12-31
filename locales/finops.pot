@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 02:42+0000\n"
+"POT-Creation-Date: 2026-12-31 03:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -49,7 +49,7 @@ msgstr ""
 msgid "AI provider read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/allocation.php:47 front/budget.php:42 front/carbonimport.php:56
+#: front/allocation.php:47 front/budget.php:43 front/carbonimport.php:56
 #: front/import.php:55 front/unitcost.php:58 src/CostView.php:190
 #: src/VirtualTag.php:225
 msgid "Choose an entity you have access to."
@@ -75,7 +75,7 @@ msgstr ""
 msgid "Showback"
 msgstr ""
 
-#: front/allocation.php:110 src/NotificationTargetCostBudget.php:118
+#: front/allocation.php:110 src/NotificationTargetCostBudget.php:120
 #: templates/budgets.html.twig templates/costviews.html.twig
 #: templates/customercredits.html.twig templates/pdf/supportstatement.html.twig
 #: templates/supporttime.html.twig templates/ticket_budget.html.twig
@@ -182,25 +182,25 @@ msgstr ""
 msgid "Azure read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/budget.php:49 front/budget.php:61
+#: front/budget.php:50 front/budget.php:62
 msgid "Budget saved."
 msgstr ""
 
-#: front/budget.php:68
+#: front/budget.php:69
 msgid "Budget deleted with its alert history."
 msgstr ""
 
-#: front/budget.php:79
+#: front/budget.php:80
 msgid "An open ticket already exists for this budget and this period."
 msgstr ""
 
-#: front/budget.php:94 src/CostBudget.php:442
+#: front/budget.php:95 src/CostBudget.php:455
 #, php-format
 msgid "%1$d budgets checked, %2$d new alerts"
 msgstr ""
 
 #: front/carbonfactor.php:40 front/config.php:52 front/config.php:60
-#: front/config.php:82
+#: front/config.php:82 front/config.php:90
 msgid "Settings saved."
 msgstr ""
 
@@ -280,7 +280,7 @@ msgstr ""
 msgid "Give the currency as a three-letter code (EUR, USD...)."
 msgstr ""
 
-#: front/config.php:96
+#: front/config.php:103
 msgid "Unknown action."
 msgstr ""
 
@@ -563,6 +563,70 @@ msgstr ""
 #: front/ovh.php:73
 #, php-format
 msgid "OVHcloud read failed, the costs already read are kept: %s"
+msgstr ""
+
+#: front/purchaseorder.form.php:51
+msgid "Order saved. Now add its lines."
+msgstr ""
+
+#: front/purchaseorder.form.php:62
+msgid "Order deleted."
+msgstr ""
+
+#: front/purchaseorder.form.php:73
+msgid "Order saved."
+msgstr ""
+
+#: front/purchaseorder.form.php:78 src/PurchaseOrder.php:364
+#, php-format
+msgid "New status: %s"
+msgstr ""
+
+#: front/purchaseorder.form.php:89
+#, php-format
+msgid "%d unit received."
+msgid_plural "%d units received."
+msgstr[0] ""
+msgstr[1] ""
+
+#: front/purchaseorder.form.php:92
+msgid "Receipt removed."
+msgstr ""
+
+#: front/purchaseorder.form.php:97
+#, php-format
+msgid "%d asset created."
+msgid_plural "%d assets created."
+msgstr[0] ""
+msgstr[1] ""
+
+#: front/purchaseorder.form.php:101
+msgid ""
+"Your profile cannot write the financial information: supplier, price and "
+"order number were not filled in."
+msgstr ""
+
+#: front/purchaseorder.form.php:107
+msgid "Invoice recorded."
+msgstr ""
+
+#: front/purchaseorder.form.php:110
+msgid "Invoice removed."
+msgstr ""
+
+#: front/purchaseorder.php:47 src/ConfigPage.php:66 templates/budgets.html.twig
+#: templates/purchase_order.html.twig templates/purchase_orders.html.twig
+#: templates/purchase_supplier_tab.html.twig
+msgid "Purchase orders"
+msgstr ""
+
+#: front/purchaseorder.php:48 templates/purchase_order.html.twig
+msgid "Order lines"
+msgstr ""
+
+#: front/purchaseorder.php:49 src/PurchaseOrder.php:447
+#: templates/purchase_invoices.html.twig
+msgid "Invoices"
 msgstr ""
 
 #: front/recommendation.php:50
@@ -870,7 +934,7 @@ msgid "Amount"
 msgstr ""
 
 #: src/AccountingExport.php:286 src/ChargebackRule.php:76
-#: src/ChargebackRule.php:111 src/CostBudget.php:95
+#: src/ChargebackRule.php:111 src/CostBudget.php:98
 #: src/SupportStatement.php:636
 msgid "Cost center"
 msgstr ""
@@ -879,13 +943,16 @@ msgstr ""
 #: src/CostViewReport.php:151 src/NativeCostReport.php:222
 #: src/NotificationTargetBusinessMetric.php:91
 #: src/NotificationTargetCostAnomaly.php:81
-#: src/NotificationTargetCostBudget.php:122
-#: src/NotificationTargetCostView.php:164 src/SupportCost.php:551
+#: src/NotificationTargetCostBudget.php:124
+#: src/NotificationTargetCostView.php:164 src/PurchaseOrder.php:157
+#: src/PurchaseReport.php:350 src/PurchaseReport.php:389
+#: src/PurchaseReport.php:415 src/SupportCost.php:551
 #: src/SupportStatement.php:636 templates/_config_support.html.twig
 #: templates/_exchange_rates.html.twig templates/_sangfor_accounts.html.twig
 #: templates/_support_fees.html.twig templates/_timecredit.html.twig
 #: templates/_virt_platforms.html.twig templates/budgets.html.twig
-#: templates/m365_licenses.html.twig templates/unitcosts.html.twig
+#: templates/m365_licenses.html.twig templates/purchase_order.html.twig
+#: templates/unitcosts.html.twig
 msgid "Currency"
 msgstr ""
 
@@ -1075,7 +1142,7 @@ msgstr ""
 msgid "Counted in the totals"
 msgstr ""
 
-#: src/ApplianceCost.php:300 src/CostBudget.php:127
+#: src/ApplianceCost.php:300 src/CostBudget.php:134
 msgid "No cost in this period"
 msgstr ""
 
@@ -1352,16 +1419,20 @@ msgid_plural "Budget alerts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/BudgetMonitor.php:49
+#: src/BudgetMonitor.php:53
 msgid "Budget warning threshold reached"
 msgstr ""
 
-#: src/BudgetMonitor.php:50 src/CostBudget.php:138
+#: src/BudgetMonitor.php:54 src/CostBudget.php:145
 msgid "Budget exceeded"
 msgstr ""
 
-#: src/BudgetMonitor.php:51
+#: src/BudgetMonitor.php:55
 msgid "Budget projection above the amount"
+msgstr ""
+
+#: src/BudgetMonitor.php:56
+msgid "Budget exceeded by the purchase orders"
 msgstr ""
 
 #: src/BudgetTicket.php:44
@@ -1389,16 +1460,21 @@ msgstr ""
 
 #: src/BudgetTicket.php:152
 #, php-format
-msgid "Budget warning threshold reached: %s"
+msgid "Budget exceeded by the purchase orders: %s"
 msgstr ""
 
 #: src/BudgetTicket.php:153
 #, php-format
+msgid "Budget warning threshold reached: %s"
+msgstr ""
+
+#: src/BudgetTicket.php:154
+#, php-format
 msgid "Budget at risk, projection above the budget: %s"
 msgstr ""
 
-#: src/BudgetTicket.php:176 src/ProviderRecommendation.php:715
-#: src/UnderusedTicket.php:141
+#: src/BudgetTicket.php:177 src/ProviderRecommendation.php:715
+#: src/PurchaseRequest.php:181 src/UnderusedTicket.php:141
 msgid "The ticket could not be created."
 msgstr ""
 
@@ -1469,7 +1545,7 @@ msgstr ""
 msgid "Give the provider, account, cost center or tag whose costs are divided."
 msgstr ""
 
-#: src/BusinessMetric.php:192 src/ChargebackRule.php:183 src/CostBudget.php:196
+#: src/BusinessMetric.php:192 src/ChargebackRule.php:183 src/CostBudget.php:204
 msgid "A tag scope is written key=value."
 msgstr ""
 
@@ -1483,7 +1559,7 @@ msgid ""
 msgstr ""
 
 #: src/Carbon/CarbonReport.php:81 src/Carbon/CarbonReport.php:460
-#: src/ChargebackRule.php:79 src/ChargebackRule.php:108 src/CostBudget.php:93
+#: src/ChargebackRule.php:79 src/ChargebackRule.php:108 src/CostBudget.php:96
 #: src/CostView.php:135 src/NotificationTargetCostAnomaly.php:75
 #: src/VirtualTag.php:100 templates/_ai_accounts.html.twig
 #: templates/carbon.html.twig templates/commitments.html.twig
@@ -1701,7 +1777,7 @@ msgstr ""
 msgid "Provider service"
 msgstr ""
 
-#: src/ChargebackRule.php:80 src/ChargebackRule.php:109 src/CostBudget.php:94
+#: src/ChargebackRule.php:80 src/ChargebackRule.php:109 src/CostBudget.php:97
 #: src/CostView.php:137 src/VirtualTag.php:101 templates/carbonimport.html.twig
 #: templates/costviews.html.twig templates/import.html.twig
 #: templates/resources.html.twig templates/ticket_recommendation.html.twig
@@ -1729,7 +1805,7 @@ msgstr ""
 msgid "Only the unallocated costs"
 msgstr ""
 
-#: src/ChargebackRule.php:112 src/CostBudget.php:96
+#: src/ChargebackRule.php:112 src/CostBudget.php:99
 msgid "Tag (key=value)"
 msgstr ""
 
@@ -1769,29 +1845,29 @@ msgid ""
 "side URL allowlist (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
 msgstr ""
 
-#: src/ConfigPage.php:59 src/SetupWizard.php:119 templates/config.html.twig
+#: src/ConfigPage.php:62 src/SetupWizard.php:119 templates/config.html.twig
 msgid "General"
 msgstr ""
 
-#: src/ConfigPage.php:60 templates/_setup_wizard.html.twig
+#: src/ConfigPage.php:63 templates/_setup_wizard.html.twig
 msgid "Setup assistant"
 msgstr ""
 
-#: src/ConfigPage.php:61 src/SetupWizard.php:107 templates/config.html.twig
+#: src/ConfigPage.php:64 src/SetupWizard.php:107 templates/config.html.twig
 #: templates/m365_licenses.html.twig templates/recommendations.html.twig
 msgid "Cost sources"
 msgstr ""
 
-#: src/ConfigPage.php:62 templates/_service_rules.html.twig
+#: src/ConfigPage.php:65 templates/_service_rules.html.twig
 #: templates/overview.html.twig
 msgid "Contracts and licenses"
 msgstr ""
 
-#: src/ConfigPage.php:63
+#: src/ConfigPage.php:67
 msgid "Support"
 msgstr ""
 
-#: src/ConfigPage.php:64 templates/config.html.twig
+#: src/ConfigPage.php:68 templates/config.html.twig
 msgid "About"
 msgstr ""
 
@@ -1955,62 +2031,67 @@ msgstr ""
 msgid "%1$d cost series checked, %2$d new anomalies"
 msgstr ""
 
-#: src/CostBudget.php:63 templates/ticket_budget.html.twig
+#: src/CostBudget.php:66 src/PurchaseReport.php:349
+#: templates/purchase_order.html.twig templates/ticket_budget.html.twig
 msgid "Budget"
 msgid_plural "Budgets"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/CostBudget.php:92
+#: src/CostBudget.php:95
 msgid "Whole entity"
 msgstr ""
 
-#: src/CostBudget.php:106
+#: src/CostBudget.php:109
 msgid "Monthly"
 msgstr ""
 
-#: src/CostBudget.php:107
+#: src/CostBudget.php:110
 msgid "Quarterly"
 msgstr ""
 
-#: src/CostBudget.php:108
+#: src/CostBudget.php:111
 msgid "Yearly"
 msgstr ""
 
-#: src/CostBudget.php:120
+#: src/CostBudget.php:123
 msgid "Exceeded"
 msgstr ""
 
-#: src/CostBudget.php:121 src/CostBudget.php:137 src/TimeCredit.php:123
+#: src/CostBudget.php:125 src/CostBudget.php:147
+msgid "Exceeded by the purchase orders"
+msgstr ""
+
+#: src/CostBudget.php:128 src/CostBudget.php:144 src/TimeCredit.php:123
 #: src/TimeCredit.php:149
 msgid "Warning threshold reached"
 msgstr ""
 
-#: src/CostBudget.php:123
+#: src/CostBudget.php:130
 msgid "At risk: projection above budget"
 msgstr ""
 
-#: src/CostBudget.php:126
+#: src/CostBudget.php:133
 msgid "Within budget"
 msgstr ""
 
-#: src/CostBudget.php:139
+#: src/CostBudget.php:146
 msgid "Projection above budget"
 msgstr ""
 
-#: src/CostBudget.php:179
+#: src/CostBudget.php:187
 msgid "Give the budget a name."
 msgstr ""
 
-#: src/CostBudget.php:193
+#: src/CostBudget.php:201
 msgid "Give the provider, account, cost center or tag the budget applies to."
 msgstr ""
 
-#: src/CostBudget.php:207
+#: src/CostBudget.php:215
 msgid "Give a budget amount above zero."
 msgstr ""
 
-#: src/CostBudget.php:430
+#: src/CostBudget.php:443
 msgid "Compares each budget with the imported costs and sends the alerts"
 msgstr ""
 
@@ -2117,7 +2198,7 @@ msgstr ""
 msgid "Not sent: no email address, or notification turned off"
 msgstr ""
 
-#: src/DashboardCards.php:70 src/Menu.php:85
+#: src/DashboardCards.php:70 src/Menu.php:88
 msgid "FinOps"
 msgstr ""
 
@@ -2849,27 +2930,28 @@ msgstr[1] ""
 msgid "Reads the Microsoft 365 licenses of the tenants marked for it"
 msgstr ""
 
-#: src/Menu.php:152 templates/forecast.html.twig
+#: src/Menu.php:155 templates/forecast.html.twig
 msgid "Costs"
 msgstr ""
 
-#: src/Menu.php:168
+#: src/Menu.php:171
 msgid "Anomalies"
 msgstr ""
 
-#: src/Menu.php:174 src/SetupWizard.php:148
+#: src/Menu.php:177 src/SetupWizard.php:148
 msgid "Allocation"
 msgstr ""
 
-#: src/Menu.php:180 templates/commitments.html.twig
+#: src/Menu.php:183 templates/commitments.html.twig
 msgid "Optimization"
 msgstr ""
 
-#: src/Menu.php:187
+#: src/Menu.php:190
 msgid "Import"
 msgstr ""
 
-#: src/NativeCostReport.php:48 templates/timecredits.html.twig
+#: src/NativeCostReport.php:48 templates/purchase_orders.html.twig
+#: templates/timecredits.html.twig
 msgid "All"
 msgstr ""
 
@@ -2894,7 +2976,7 @@ msgstr ""
 msgid "Count it"
 msgstr ""
 
-#: src/NativeCostReport.php:65
+#: src/NativeCostReport.php:65 templates/purchase_order.html.twig
 msgid "Already in the imported costs"
 msgstr ""
 
@@ -3001,37 +3083,51 @@ msgstr ""
 msgid "Budget owner"
 msgstr ""
 
-#: src/NotificationTargetCostBudget.php:117 templates/budget_core_tab.html.twig
+#: src/NotificationTargetCostBudget.php:119 templates/budget_core_tab.html.twig
 #: templates/budget_ticket_tab.html.twig templates/budgets.html.twig
 #: templates/ticket_budget.html.twig
 msgid "Scope"
 msgstr ""
 
-#: src/NotificationTargetCostBudget.php:119 templates/budget_core_tab.html.twig
+#: src/NotificationTargetCostBudget.php:121 templates/budget_core_tab.html.twig
 #: templates/budget_ticket_tab.html.twig templates/budgets.html.twig
 msgid "Current period"
 msgstr ""
 
-#: src/NotificationTargetCostBudget.php:121 templates/budget_core_tab.html.twig
+#: src/NotificationTargetCostBudget.php:123 templates/budget_core_tab.html.twig
 #: templates/budget_ticket_tab.html.twig templates/budgets.html.twig
 #: templates/ticket_budget.html.twig
 msgid "Budget amount"
 msgstr ""
 
-#: src/NotificationTargetCostBudget.php:123
+#: src/NotificationTargetCostBudget.php:125
 #: src/NotificationTargetTimeCredit.php:122 templates/budget_core_tab.html.twig
 #: templates/budget_ticket_tab.html.twig templates/budgets.html.twig
 #: templates/ticket_budget.html.twig templates/timecredits.html.twig
 msgid "Consumed"
 msgstr ""
 
-#: src/NotificationTargetCostBudget.php:124
+#: src/NotificationTargetCostBudget.php:126 src/PurchaseReport.php:352
+#: templates/_purchase.html.twig templates/budgets.html.twig
+#: templates/purchase_order.html.twig
+msgid "Committed amount"
+msgstr ""
+
+#: src/NotificationTargetCostBudget.php:127
+#: src/NotificationTargetTimeCredit.php:121 templates/_purchase.html.twig
+#: templates/config.html.twig templates/customercredits.html.twig
+#: templates/pdf/supportstatement.html.twig templates/supporttime.html.twig
+#: templates/timecredits.html.twig
+msgid "Available"
+msgstr ""
+
+#: src/NotificationTargetCostBudget.php:128
 #: src/NotificationTargetTimeCredit.php:124 templates/_timecredit.html.twig
 #: templates/budgets.html.twig
 msgid "Consumed (%)"
 msgstr ""
 
-#: src/NotificationTargetCostBudget.php:125 templates/budgets.html.twig
+#: src/NotificationTargetCostBudget.php:129 templates/budgets.html.twig
 #: templates/ticket_budget.html.twig
 msgid "Projection at the end of the period"
 msgstr ""
@@ -3072,12 +3168,6 @@ msgstr ""
 #: src/NotificationTargetTimeCredit.php:56 templates/_timecredit.html.twig
 #: templates/timecredits.html.twig
 msgid "Time credit manager"
-msgstr ""
-
-#: src/NotificationTargetTimeCredit.php:121 templates/config.html.twig
-#: templates/customercredits.html.twig templates/pdf/supportstatement.html.twig
-#: templates/supporttime.html.twig templates/timecredits.html.twig
-msgid "Available"
 msgstr ""
 
 #: src/NotificationTargetTimeCredit.php:123 templates/budgets.html.twig
@@ -3452,6 +3542,349 @@ msgid "%d recommendation left out: incomplete answer."
 msgid_plural "%d recommendations left out: incomplete answer."
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/PurchaseAssets.php:145
+msgid "Every asset of this receipt already exists."
+msgstr ""
+
+#: src/PurchaseAssets.php:148 templates/purchase_receipts.html.twig
+msgid "Your profile cannot create this type of asset in GLPI."
+msgstr ""
+
+#: src/PurchaseAssets.php:153
+#, php-format
+msgid "Give a number of assets from 1 to %d."
+msgstr ""
+
+#: src/PurchaseAssets.php:175
+msgid "There are more serial numbers than assets to create."
+msgstr ""
+
+#: src/PurchaseAssets.php:178
+msgid "The same serial number is given twice."
+msgstr ""
+
+#: src/PurchaseAssets.php:227
+#, php-format
+msgid "Assets created: %1$d (%2$s)"
+msgstr ""
+
+#: src/PurchaseBudget.php:207
+msgid "No budget"
+msgstr ""
+
+#: src/PurchaseBudget.php:209
+msgid "GLPI budgets"
+msgstr ""
+
+#: src/PurchaseBudget.php:210
+msgid "FinOps budgets"
+msgstr ""
+
+#: src/PurchaseEntries.php:57
+#, php-format
+msgid "Line saved: %1$s, quantity %2$d"
+msgstr ""
+
+#: src/PurchaseEntries.php:76
+msgid "Describe what is ordered on this line."
+msgstr ""
+
+#: src/PurchaseEntries.php:79
+msgid "Give a whole quantity of one or more."
+msgstr ""
+
+#: src/PurchaseEntries.php:83
+msgid "Give a unit price of zero or more and a tax rate from 0 to 100."
+msgstr ""
+
+#: src/PurchaseEntries.php:87
+msgid "This amount is too high."
+msgstr ""
+
+#: src/PurchaseEntries.php:110
+#, php-format
+msgid "Line removed: %s"
+msgstr ""
+
+#: src/PurchaseEntries.php:134
+msgid "Give the quantity received on at least one line."
+msgstr ""
+
+#: src/PurchaseEntries.php:148
+#, php-format
+msgid "%1$s: only %2$d left to receive. Nothing was recorded."
+msgstr ""
+
+#: src/PurchaseEntries.php:162
+#, php-format
+msgid "Received: %1$s, quantity %2$d"
+msgstr ""
+
+#: src/PurchaseEntries.php:183
+msgid "Assets were created from this receipt: it can no longer be removed."
+msgstr ""
+
+#: src/PurchaseEntries.php:187
+#, php-format
+msgid "Receipt removed: quantity %d"
+msgstr ""
+
+#: src/PurchaseEntries.php:206
+msgid "Give the number of the invoice."
+msgstr ""
+
+#: src/PurchaseEntries.php:209
+msgid "Give the amount of the invoice."
+msgstr ""
+
+#: src/PurchaseEntries.php:220
+#, php-format
+msgid "Invoice %s is already recorded on this order."
+msgstr ""
+
+#: src/PurchaseEntries.php:231
+#, php-format
+msgid "Invoice recorded: %s"
+msgstr ""
+
+#: src/PurchaseEntries.php:245
+#, php-format
+msgid "Invoice removed: %s"
+msgstr ""
+
+#: src/PurchaseEntries.php:255
+#, php-format
+msgid "The month %s is closed: its invoices no longer change."
+msgstr ""
+
+#: src/PurchaseEntries.php:271 src/PurchaseOrder.php:348
+#: src/PurchaseOrder.php:403
+msgid "This action is no longer possible: the order has changed."
+msgstr ""
+
+#: src/PurchaseEntries.php:316
+msgid "Give a valid date."
+msgstr ""
+
+#: src/PurchaseOrder.php:62 templates/_purchase.html.twig
+msgid "Purchase order"
+msgid_plural "Purchase orders"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/PurchaseOrder.php:113
+msgid "Draft"
+msgstr ""
+
+#: src/PurchaseOrder.php:114
+msgid "Approved"
+msgstr ""
+
+#: src/PurchaseOrder.php:115
+msgid "Sent to the supplier"
+msgstr ""
+
+#: src/PurchaseOrder.php:116
+msgid "Partly received"
+msgstr ""
+
+#: src/PurchaseOrder.php:117 templates/purchase_invoices.html.twig
+#: templates/purchase_order.html.twig templates/purchase_receipts.html.twig
+msgid "Received"
+msgstr ""
+
+#: src/PurchaseOrder.php:118
+msgid "Settled"
+msgstr ""
+
+#: src/PurchaseOrder.php:119
+msgid "Cancelled"
+msgstr ""
+
+#: src/PurchaseOrder.php:131
+msgid "Not invoiced"
+msgstr ""
+
+#: src/PurchaseOrder.php:132
+msgid "Partly invoiced"
+msgstr ""
+
+#: src/PurchaseOrder.php:133
+msgid "Invoiced as ordered"
+msgstr ""
+
+#: src/PurchaseOrder.php:134
+msgid "Invoiced above the order"
+msgstr ""
+
+#: src/PurchaseOrder.php:149 src/PurchaseReport.php:349
+#: templates/purchase_order.html.twig
+msgid "Expected delivery"
+msgstr ""
+
+#: src/PurchaseOrder.php:153 templates/budgets.html.twig
+msgid "GLPI budget"
+msgstr ""
+
+#: src/PurchaseOrder.php:155
+msgid "FinOps budget"
+msgstr ""
+
+#: src/PurchaseOrder.php:213
+msgid "Say what is ordered: the name of the order is empty."
+msgstr ""
+
+#: src/PurchaseOrder.php:297
+#, php-format
+msgid ""
+"%s: choose one that you can read and that applies to the entity of the order."
+msgstr ""
+
+#: src/PurchaseOrder.php:353
+msgid "Add at least one line before approving the order."
+msgstr ""
+
+#: src/PurchaseOrder.php:388
+msgid "Someone else is changing this order: try again in a moment."
+msgstr ""
+
+#: src/PurchaseOrder.php:446
+msgid "Receipts"
+msgstr ""
+
+#: src/PurchaseReport.php:349 templates/_purchase.html.twig
+#: templates/_timecredit_rates.html.twig templates/budget_core_tab.html.twig
+#: templates/budget_ticket_tab.html.twig templates/budgets.html.twig
+#: templates/config.html.twig templates/customercredits.html.twig
+#: templates/optimization.html.twig templates/recommendations.html.twig
+#: templates/timecredit_contract_tab.html.twig templates/timecredits.html.twig
+msgid "Status"
+msgstr ""
+
+#: src/PurchaseReport.php:350 src/PurchaseReport.php:391
+#: src/PurchaseReport.php:416 templates/purchase_invoices.html.twig
+#: templates/purchase_order.html.twig
+msgid "Tax"
+msgstr ""
+
+#: src/PurchaseReport.php:350 src/PurchaseReport.php:390
+#: src/PurchaseReport.php:416 templates/purchase_invoices.html.twig
+#: templates/purchase_order.html.twig templates/ticket_purchase.html.twig
+msgid "Total excluding tax"
+msgstr ""
+
+#: src/PurchaseReport.php:351
+msgid "Compared with the budget"
+msgstr ""
+
+#: src/PurchaseReport.php:351 templates/_purchase.html.twig
+#: templates/purchase_invoices.html.twig templates/purchase_order.html.twig
+msgid "Invoiced"
+msgstr ""
+
+#: src/PurchaseReport.php:351 src/PurchaseReport.php:391
+#: src/PurchaseReport.php:416 templates/purchase_invoices.html.twig
+#: templates/purchase_order.html.twig templates/ticket_purchase.html.twig
+msgid "Total including tax"
+msgstr ""
+
+#: src/PurchaseReport.php:352 templates/purchase_invoices.html.twig
+msgid "Difference invoiced - ordered"
+msgstr ""
+
+#: src/PurchaseReport.php:353
+msgid "Invoicing"
+msgstr ""
+
+#: src/PurchaseReport.php:388 templates/purchase_order.html.twig
+#: templates/purchase_receipts.html.twig
+msgid "Quantity ordered"
+msgstr ""
+
+#: src/PurchaseReport.php:389 templates/purchase_receipts.html.twig
+msgid "Left to receive"
+msgstr ""
+
+#: src/PurchaseReport.php:389 templates/purchase_receipts.html.twig
+msgid "Quantity received"
+msgstr ""
+
+#: src/PurchaseReport.php:390 templates/purchase_order.html.twig
+msgid "Tax rate (%)"
+msgstr ""
+
+#: src/PurchaseReport.php:390 templates/purchase_order.html.twig
+msgid "Unit price"
+msgstr ""
+
+#: src/PurchaseReport.php:415 templates/purchase_invoices.html.twig
+msgid "Invoice date"
+msgstr ""
+
+#: src/PurchaseRequest.php:55
+msgid "No purchase request"
+msgstr ""
+
+#: src/PurchaseRequest.php:56
+msgid "The ticket no longer exists"
+msgstr ""
+
+#: src/PurchaseRequest.php:57
+msgid "Approver to choose in the ticket"
+msgstr ""
+
+#: src/PurchaseRequest.php:58
+msgid "Waiting for approval"
+msgstr ""
+
+#: src/PurchaseRequest.php:59
+msgid "Granted"
+msgstr ""
+
+#: src/PurchaseRequest.php:60 templates/_files_read.html.twig
+msgid "Refused"
+msgstr ""
+
+#: src/PurchaseRequest.php:104
+msgid ""
+"A granted purchase request is needed before approving an order: create it "
+"first."
+msgstr ""
+
+#: src/PurchaseRequest.php:112
+#, php-format
+msgid "The purchase request is not granted yet (%s)."
+msgstr ""
+
+#: src/PurchaseRequest.php:118
+#, php-format
+msgid ""
+"The order is above the amount that was granted (%s): create a new purchase "
+"request."
+msgstr ""
+
+#: src/PurchaseRequest.php:146
+msgid "Your profile cannot create a ticket in GLPI."
+msgstr ""
+
+#: src/PurchaseRequest.php:153
+msgid "Add at least one line before asking for approval."
+msgstr ""
+
+#: src/PurchaseRequest.php:156
+msgid "A purchase request already exists for this order."
+msgstr ""
+
+#: src/PurchaseRequest.php:162
+#, php-format
+msgid "Purchase request: %s"
+msgstr ""
+
+#: src/PurchaseRequest.php:186
+#, php-format
+msgid "Purchase request: ticket %d"
+msgstr ""
 
 #: src/Sangfor/ScpException.php:52
 msgid "Sangfor SCP cannot be reached (address, network, proxy or firewall)."
@@ -4154,7 +4587,8 @@ msgstr ""
 msgid "Upcoming"
 msgstr ""
 
-#: src/TimeCredit.php:138 templates/unitcosts.html.twig
+#: src/TimeCredit.php:138 templates/purchase_orders.html.twig
+#: templates/unitcosts.html.twig
 msgid "In progress"
 msgstr ""
 
@@ -5334,8 +5768,7 @@ msgstr ""
 msgid "Factor set of the estimates"
 msgstr ""
 
-#: templates/_config_carbon.html.twig templates/carbon.html.twig
-#: templates/config.html.twig
+#: templates/_config_carbon.html.twig templates/config.html.twig
 msgid "License"
 msgstr ""
 
@@ -5348,10 +5781,6 @@ msgid ""
 "One factor per line, in kg CO2e per unit of currency spent. Leave service or "
 "region empty for all of them; * as provider means every provider, except on-"
 "premises machines."
-msgstr ""
-
-#: templates/_config_carbon.html.twig templates/_config_native.html.twig
-msgid "Open the page"
 msgstr ""
 
 #: templates/_config_carbon.html.twig
@@ -5405,6 +5834,10 @@ msgid ""
 "own table. The closed months keep their currency."
 msgstr ""
 
+#: templates/_config_native.html.twig templates/_config_purchases.html.twig
+msgid "Open the page"
+msgstr ""
+
 #: templates/_config_native.html.twig
 msgid ""
 "Reads the Costs tab of the contracts. Only people allowed to read the "
@@ -5431,6 +5864,59 @@ msgid ""
 "Shows the amounts already entered in GLPI next to the imported costs. The "
 "contracts and licenses are only read, never changed, and none is counted "
 "until someone chooses so on the page."
+msgstr ""
+
+#: templates/_config_purchases.html.twig
+msgid ""
+"Adds the Purchase orders button to Management > FinOps > Budgets, and counts "
+"the orders in the budgets and their alerts. Turned off again, the orders are "
+"kept but neither shown nor counted."
+msgstr ""
+
+#: templates/_config_purchases.html.twig
+msgid "Amounts compared with the budgets"
+msgstr ""
+
+#: templates/_config_purchases.html.twig
+msgid ""
+"An order can then be approved only after its purchase request, a GLPI "
+"ticket, has been granted by its approvers."
+msgstr ""
+
+#: templates/_config_purchases.html.twig
+msgid ""
+"Choose the same as your budgets. Also used for the value of the assets "
+"created on receipt."
+msgstr ""
+
+#: templates/_config_purchases.html.twig
+msgid "Daily use: Management > FinOps > Budgets > Purchase orders."
+msgstr ""
+
+#: templates/_config_purchases.html.twig
+msgid "Excluding tax"
+msgstr ""
+
+#: templates/_config_purchases.html.twig
+msgid "Including tax"
+msgstr ""
+
+#: templates/_config_purchases.html.twig
+msgid "Purchase orders charged to the budgets"
+msgstr ""
+
+#: templates/_config_purchases.html.twig
+msgid ""
+"Records what is ordered, received and invoiced, so that a budget shows what "
+"is really left. Nothing is sent to the suppliers."
+msgstr ""
+
+#: templates/_config_purchases.html.twig
+msgid "Require a purchase request"
+msgstr ""
+
+#: templates/_config_purchases.html.twig
+msgid "Use purchase orders"
 msgstr ""
 
 #: templates/_config_support.html.twig
@@ -5662,6 +6148,7 @@ msgstr ""
 
 #: templates/_exchange_rates.html.twig templates/carbonimport.html.twig
 #: templates/import.html.twig templates/opencost_costs.html.twig
+#: templates/purchase_invoices.html.twig
 msgid "Closed month"
 msgstr ""
 
@@ -6010,10 +6497,6 @@ msgstr ""
 
 #: templates/_files_read.html.twig
 msgid "Read only when someone clicks \"Read now\"."
-msgstr ""
-
-#: templates/_files_read.html.twig
-msgid "Refused"
 msgstr ""
 
 #: templates/_gcp_accounts.html.twig
@@ -6637,6 +7120,59 @@ msgstr ""
 
 #: templates/_plugin_version.html.twig
 msgid "the check is turned off in the settings below"
+msgstr ""
+
+#: templates/_purchase.html.twig
+#, php-format
+msgid "Current period: %s."
+msgstr ""
+
+#: templates/_purchase.html.twig
+msgid "Initial amount"
+msgstr ""
+
+#: templates/_purchase.html.twig
+msgid "Late delivery"
+msgstr ""
+
+#: templates/_purchase.html.twig
+#, php-format
+msgid "Not counted, no exchange rate to the currency of the budget: %s."
+msgstr ""
+
+#: templates/_purchase.html.twig templates/purchase_invoices.html.twig
+#: templates/purchase_order.html.twig
+msgid "Ordered"
+msgstr ""
+
+#: templates/_purchase.html.twig
+#, php-format
+msgid "Share of the budget spent (%1$d %%) and committed (%2$d %%)"
+msgstr ""
+
+#: templates/_purchase.html.twig
+msgid "Spent"
+msgstr ""
+
+#: templates/_purchase.html.twig
+#, php-format
+msgid "Spent: %s."
+msgstr ""
+
+#: templates/_purchase.html.twig
+msgid "already entered in GLPI"
+msgstr ""
+
+#: templates/_purchase.html.twig
+msgid "imported costs"
+msgstr ""
+
+#: templates/_purchase.html.twig
+msgid "invoices"
+msgstr ""
+
+#: templates/_purchase.html.twig
+msgid "not counted: imported costs"
 msgstr ""
 
 #: templates/_sangfor_accounts.html.twig
@@ -7268,14 +7804,6 @@ msgstr ""
 msgid "Replaced"
 msgstr ""
 
-#: templates/_timecredit_rates.html.twig templates/budget_core_tab.html.twig
-#: templates/budget_ticket_tab.html.twig templates/budgets.html.twig
-#: templates/config.html.twig templates/customercredits.html.twig
-#: templates/optimization.html.twig templates/recommendations.html.twig
-#: templates/timecredit_contract_tab.html.twig templates/timecredits.html.twig
-msgid "Status"
-msgstr ""
-
 #: templates/_timecredit_rates.html.twig
 msgid ""
 "The hours of each rate are added up, then the amount is rounded to the cent."
@@ -7886,8 +8414,9 @@ msgstr ""
 #: templates/anomalies.html.twig templates/carbon.html.twig
 #: templates/commitments.html.twig templates/containercosts.html.twig
 #: templates/dependency.html.twig templates/nativecosts.html.twig
-#: templates/optimization.html.twig templates/recommendations.html.twig
-#: templates/servicecosts.html.twig templates/timecredits.html.twig
+#: templates/optimization.html.twig templates/purchase_orders.html.twig
+#: templates/recommendations.html.twig templates/servicecosts.html.twig
+#: templates/timecredits.html.twig
 msgid "Filter"
 msgstr ""
 
@@ -8056,6 +8585,12 @@ msgid "Without a known cost: missing from the total"
 msgstr ""
 
 #: templates/budget_core_tab.html.twig
+msgid ""
+"Committed amount: ordered and not invoiced yet. An asset received from an "
+"order is counted once, with its order."
+msgstr ""
+
+#: templates/budget_core_tab.html.twig
 msgid "FinOps budgets of this GLPI budget"
 msgstr ""
 
@@ -8072,6 +8607,10 @@ msgstr ""
 #: templates/budget_core_tab.html.twig templates/budget_ticket_tab.html.twig
 #: templates/budgets.html.twig
 msgid "Projection"
+msgstr ""
+
+#: templates/budget_core_tab.html.twig
+msgid "What is left on this budget"
 msgstr ""
 
 #: templates/budget_ticket_tab.html.twig
@@ -8110,7 +8649,7 @@ msgid "Also count the costs of the child entities."
 msgstr ""
 
 #: templates/budgets.html.twig templates/forecast.html.twig
-#: templates/timecredits.html.twig
+#: templates/purchase_orders.html.twig templates/timecredits.html.twig
 msgid "Budgets"
 msgstr ""
 
@@ -8191,14 +8730,14 @@ msgid ""
 "For example \"Production cloud 2026\" or \"Marketing OVHcloud account\"."
 msgstr ""
 
-#: templates/budgets.html.twig
-msgid "GLPI budget"
-msgstr ""
-
 #: templates/budgets.html.twig templates/unitcosts.html.twig
 msgid ""
 "ISO 4217 code. Only the cost lines in this currency are counted: amounts are "
 "never converted."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Invoiced on purchase orders"
 msgstr ""
 
 #: templates/budgets.html.twig templates/unitcosts.html.twig
@@ -8250,6 +8789,10 @@ msgid ""
 msgstr ""
 
 #: templates/budgets.html.twig
+msgid "Ordered, not invoiced yet"
+msgstr ""
+
+#: templates/budgets.html.twig
 msgid ""
 "Proposed ticket: it is created only when you click, prefilled with the "
 "figures of the period, then opened so that you can complete it."
@@ -8260,6 +8803,10 @@ msgid ""
 "Provider, account or cost center exactly as written in the cost lines (for "
 "example ovhcloud, 123456789012, CC-MKT), or key=value for a tag (env=prod). "
 "Leave empty for the whole entity."
+msgstr ""
+
+#: templates/budgets.html.twig
+msgid "Purchase orders of this budget"
 msgstr ""
 
 #: templates/budgets.html.twig
@@ -9345,6 +9892,7 @@ msgid "Empty: a personal view, seen by you and its recipients only."
 msgstr ""
 
 #: templates/costviews.html.twig templates/nativecosts.html.twig
+#: templates/purchase_orders.html.twig
 msgid "Export (CSV)"
 msgstr ""
 
@@ -10718,6 +11266,399 @@ msgstr ""
 msgid "Time credits at the end of the month"
 msgstr ""
 
+#: templates/purchase_invoices.html.twig templates/purchase_order.html.twig
+#: templates/purchase_orders.html.twig
+msgid "Amounts excluding tax."
+msgstr ""
+
+#: templates/purchase_invoices.html.twig templates/purchase_order.html.twig
+#: templates/purchase_orders.html.twig
+msgid "Amounts including tax."
+msgstr ""
+
+#: templates/purchase_invoices.html.twig
+msgid ""
+"More is invoiced than received so far: check that the rest is on its way."
+msgstr ""
+
+#: templates/purchase_invoices.html.twig
+msgid "No invoice yet."
+msgstr ""
+
+#: templates/purchase_invoices.html.twig
+msgid "Order and invoices compared"
+msgstr ""
+
+#: templates/purchase_invoices.html.twig
+msgid "Record an invoice"
+msgstr ""
+
+#: templates/purchase_invoices.html.twig
+msgid "Record the invoice"
+msgstr ""
+
+#: templates/purchase_invoices.html.twig templates/purchase_receipts.html.twig
+msgid "Recorded by"
+msgstr ""
+
+#: templates/purchase_invoices.html.twig templates/purchase_receipts.html.twig
+msgid "Remove"
+msgstr ""
+
+#: templates/purchase_invoices.html.twig
+msgid "Remove this invoice?"
+msgstr ""
+
+#: templates/purchase_invoices.html.twig
+msgid ""
+"The amounts offered are what is left to invoice: replace them with those of "
+"the invoice. For a credit note, enter negative amounts. Attach the invoice "
+"itself in the Documents tab."
+msgstr ""
+
+#: templates/purchase_invoices.html.twig
+msgid ""
+"The supplier invoiced more than the order: check the invoice before paying "
+"it."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "A GLPI budget (Management > Budgets) or a FinOps budget."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Add the line"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Amount requested:"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Approve the order"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid ""
+"Approve this order? Its amount will be committed on the budget and its lines "
+"will no longer change."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+#, php-format
+msgid "Approving this order would exceed the budget. Available afterwards: %s."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Asset type"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+#, php-format
+msgid "Available on the budget once this order is approved: %s."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Back to draft"
+msgstr ""
+
+#: templates/purchase_order.html.twig templates/ticket_purchase.html.twig
+msgid "Budget charged"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Cancel the order"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Cancel this order?"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Choose it first: the budgets offered depend on it."
+msgstr ""
+
+#: templates/purchase_order.html.twig templates/purchase_orders.html.twig
+msgid ""
+"Committed amount: ordered and not invoiced yet. A draft counts for nothing."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Create the draft"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Create the purchase request (ticket)"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Delete the order"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Delete this order for good?"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Details of the order"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Everything is received and invoiced: you can settle the order."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid ""
+"For a cloud purchase whose costs FinOps imports: the order is followed here "
+"but not counted a second time on the budget."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "For example \"Laptops for the sales team\"."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "For example 14-inch laptop"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Left empty: the day the order is approved."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Mark as sent to the supplier"
+msgstr ""
+
+#: templates/purchase_order.html.twig templates/purchase_orders.html.twig
+msgid "New order"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid ""
+"Next: record the deliveries in the Receipts tab and the invoices in the "
+"Invoices tab."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "No budget is chosen: this order is not counted anywhere."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Not an asset"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid ""
+"Not counted here: the cost of this order already arrives with the imported "
+"costs."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid ""
+"Optional: opens a GLPI ticket with the need and the amount. Choose the "
+"approvers there; the order can then be approved only once the ticket is "
+"granted."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Purchase request"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Remove the line"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Reopen the order"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Settle the order"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Settle this order? What is not invoiced is given back to the budget."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+#, php-format
+msgid ""
+"The costs of this supplier are also imported (%s). If this order is part of "
+"them, tick \"Already in the imported costs\" while it is a draft, so that it "
+"is not counted twice."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "The one printed on the purchase order."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid ""
+"The order is saved as a draft: you then add its lines and attach the quote "
+"in its Documents tab."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid ""
+"Three-letter code. In another currency than the budget, the order is "
+"converted only with the exchange rates entered in FinOps."
+msgstr ""
+
+#: templates/purchase_order.html.twig templates/ticket_purchase.html.twig
+msgid "What is ordered"
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid ""
+"With an asset type, the matching records can be created in GLPI when the "
+"goods are received."
+msgstr ""
+
+#: templates/purchase_order.html.twig
+msgid "Your profile cannot read this budget."
+msgstr ""
+
+#: templates/purchase_orders.html.twig
+msgid ""
+"Create an order as a draft, choose its budget, add its lines, approve it, "
+"then record the deliveries and the invoices. Settle it when nothing more is "
+"expected: what is left is given back to the budget."
+msgstr ""
+
+#: templates/purchase_orders.html.twig
+msgid "Drafts"
+msgstr ""
+
+#: templates/purchase_orders.html.twig
+msgid "Its orders"
+msgstr ""
+
+#: templates/purchase_orders.html.twig
+msgid "Late deliveries"
+msgstr ""
+
+#: templates/purchase_orders.html.twig
+msgid "Name, number, supplier"
+msgstr ""
+
+#: templates/purchase_orders.html.twig
+msgid "No order matches"
+msgstr ""
+
+#: templates/purchase_orders.html.twig
+msgid "No order yet"
+msgstr ""
+
+#: templates/purchase_orders.html.twig
+#, php-format
+msgid ""
+"Only the first %1$d orders of %2$d are shown: filter the list or export it."
+msgstr ""
+
+#: templates/purchase_orders.html.twig
+msgid "Orders are created by a user allowed to manage the budgets."
+msgstr ""
+
+#: templates/purchase_orders.html.twig
+msgid "Show all orders"
+msgstr ""
+
+#: templates/purchase_orders.html.twig
+msgid ""
+"Start with a draft: nothing is counted on a budget until you approve it."
+msgstr ""
+
+#: templates/purchase_orders.html.twig
+msgid ""
+"What has been ordered from the suppliers, what was received and invoiced, "
+"and what is left on each budget once the orders not invoiced yet are taken "
+"off."
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid "A number is added when there are several."
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid "Assets created from this order"
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid "Create the records"
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid "Create these records in GLPI?"
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid "Delivery note number"
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid "Everything ordered has been received."
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid "In this delivery"
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid "No receipt yet."
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid "Number of records"
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid "Optional: they can be added later."
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+#, php-format
+msgid "Quantity received: %s"
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid "Record the receipt"
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid "Recorded receipts"
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+#, php-format
+msgid "Records to create in GLPI: %1$d (%2$s)"
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid "Remove this receipt?"
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid "Serial numbers, one per line"
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid ""
+"Supplier, price, order number and dates are copied to their Management tab. "
+"Nothing is created without your confirmation."
+msgstr ""
+
+#: templates/purchase_receipts.html.twig
+msgid "What is received"
+msgstr ""
+
+#: templates/purchase_supplier_tab.html.twig
+msgid "All the orders"
+msgstr ""
+
+#: templates/purchase_supplier_tab.html.twig
+msgid "No order for this supplier."
+msgstr ""
+
 #: templates/recommendations.html.twig
 #, php-format
 msgid "%d recommendation"
@@ -11538,6 +12479,15 @@ msgid ""
 "Ticket proposed by the FinOps plugin and created by the requester. Explain "
 "the cause of the overspend and the decision taken (raise the budget, reduce "
 "the resources)."
+msgstr ""
+
+#: templates/ticket_purchase.html.twig
+msgid ""
+"A purchase needs your approval. To answer: Approvals tab of this ticket."
+msgstr ""
+
+#: templates/ticket_purchase.html.twig
+msgid "Open the order in FinOps"
 msgstr ""
 
 #: templates/ticket_recommendation.html.twig

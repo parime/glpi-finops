@@ -84,6 +84,13 @@ if (isset($_POST['update_native'])) {
     Html::redirect(ConfigPage::url(ConfigPage::TAB_NATIVE));
 }
 
+// Commandes imputées aux budgets (issue #140), onglet Commandes.
+if (isset($_POST['update_purchases'])) {
+    Config::savePurchases($_POST);
+    Session::addMessageAfterRedirect(htmlescape(__('Settings saved.', 'finops')), false, INFO);
+    Html::redirect(ConfigPage::url(ConfigPage::TAB_PURCHASES));
+}
+
 // Assistant de première configuration (issue #128) : il ne garde que son propre état (étapes
 // passées, assistant terminé), jamais un réglage du plugin.
 $wizard = SetupWizard::forPlugin();
@@ -186,6 +193,8 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     'carbon_sets'    => $tab === ConfigPage::TAB_GENERAL ? FactorSets::all() : [],
     'carbon_action'  => Menu::url('carbonfactor'),
     'carbon_columns' => FactorCsv::COLUMNS,
+    // Commandes imputées aux budgets (issue #140).
+    'purchases_url'   => Menu::url(Menu::TAB_PURCHASES),
     // Relevé du temps passé (issue #166).
     'support_rates'      => $tab === ConfigPage::TAB_SUPPORT ? SupportRates::listing() : [],
     'support_categories' => SupportRates::freeCategories(),

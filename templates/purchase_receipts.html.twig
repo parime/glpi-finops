@@ -1,0 +1,202 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Onglet « Réceptions » d'une commande (issue #140) : livraison par ligne, matériels à créer, historique. #}
+{% import '@finops/_purchase.html.twig' as p %}
+
+<div class="p-3" style="max-width: 1300px;">
+   <form method="post" action="{{ form_url }}" class="card mb-3">
+      {{ p.hidden(order.id) }}
+      <div class="card-header py-2">
+         <h3 class="card-title"><i class="ti ti-package me-2"></i>{{ __('What is received', 'finops') }}</h3>
+      </div>
+      <div class="table-responsive">
+         {% set left = lines|filter(l => l.remaining > 0) %}
+         {% set entering = can_edit and is_open and left is not empty %}
+         <table class="table table-sm table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('Description') }}</th>
+                  <th>{{ __('Reference') }}</th>
+                  <th class="text-end">{{ __('Quantity ordered', 'finops') }}</th>
+                  <th class="text-end">{{ __('Quantity received', 'finops') }}</th>
+                  <th class="text-end">{{ __('Left to receive', 'finops') }}</th>
+                  {% if entering %}<th class="text-end">{{ __('In this delivery', 'finops') }}</th>{% endif %}
+               </tr>
+            </thead>
+            <tbody>
+               {% for line in lines %}
+                  <tr>
+                     <td>{{ line.name }}</td>
+                     <td>{{ line.reference }}</td>
+                     <td class="text-end">{{ line.quantity }}</td>
+                     <td class="text-end">{{ line.received }}</td>
+                     <td class="text-end {{ line.remaining > 0 ? 'fw-bold' : 'text-muted' }}">{{ line.remaining }}</td>
+                     {% if entering %}
+                        <td class="text-end">
+                           {% if line.remaining > 0 %}
+                              <input type="number" name="quantity[{{ line.id }}]" min="0" max="{{ line.remaining }}" step="1"
+                                     value="" class="form-control form-control-sm text-end d-inline-block"
+                                     style="width: 7rem;" placeholder="0"
+                                     aria-label="{{ __('Quantity received: %s', 'finops')|format(line.name) }}" />
+                           {% else %}
+                              <i class="ti ti-circle-check text-success" title="{{ __('Received', 'finops') }}"></i>
+                           {% endif %}
+                        </td>
+                     {% endif %}
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+      {% if entering %}
+         <div class="card-footer d-flex flex-wrap align-items-end gap-3">
+            <div>
+               <label class="form-label" for="finops-receipt-date">{{ __('Delivery date') }}</label>
+               <input type="date" id="finops-receipt-date" name="receipt_date" value="{{ today }}" required
+                      class="form-control form-control-sm" />
+            </div>
+            <div>
+               <label class="form-label" for="finops-delivery-number">{{ __('Delivery note number', 'finops') }}</label>
+               <input type="text" id="finops-delivery-number" name="delivery_number" maxlength="100"
+                      class="form-control form-control-sm" />
+            </div>
+            <button type="submit" name="receive" value="1" class="btn btn-sm btn-primary">
+               <i class="ti ti-package-import me-1"></i>{{ __('Record the receipt', 'finops') }}
+            </button>
+         </div>
+      {% elseif left is empty %}
+         <div class="card-footer text-muted">{{ __('Everything ordered has been received.', 'finops') }}</div>
+      {% endif %}
+   </form>
+
+   {% if can_edit %}
+      {% for receipt in pending %}
+         <div class="card mb-3 border-info-subtle">
+            <div class="card-header py-2">
+               <h3 class="card-title">
+                  <i class="ti ti-devices-plus me-2"></i>
+                  {{ __('Records to create in GLPI: %1$d (%2$s)', 'finops')|format(receipt.missing, receipt.label) }}
+               </h3>
+            </div>
+            <div class="card-body">
+               <p class="mb-2">{{ receipt.name }}, {{ receipt.date|formatted_date }}</p>
+               {% if not receipt.can_create %}
+                  <p class="text-muted mb-0">
+                     {{ __('Your profile cannot create this type of asset in GLPI.', 'finops') }}
+                  </p>
+               {% else %}
+                  <form method="post" action="{{ form_url }}" class="row g-2"
+                        onsubmit="return confirm('{{ __('Create these records in GLPI?', 'finops')|e('js') }}');">
+                     {{ p.hidden(order.id) }}
+                     <input type="hidden" name="receipt" value="{{ receipt.id }}" />
+                     <div class="col-md-2">
+                        <label class="form-label" for="finops-count-{{ receipt.id }}">
+                           {{ __('Number of records', 'finops') }}
+                        </label>
+                        <input type="number" id="finops-count-{{ receipt.id }}" name="count" required min="1" step="1"
+                               max="{{ min(max, receipt.missing) }}" value="{{ min(max, receipt.missing) }}"
+                               class="form-control form-control-sm" />
+                     </div>
+                     <div class="col-md-4">
+                        <label class="form-label" for="finops-name-{{ receipt.id }}">{{ __('Name') }}</label>
+                        <input type="text" id="finops-name-{{ receipt.id }}" name="name" value="{{ receipt.name }}"
+                               maxlength="240" class="form-control form-control-sm" />
+                        <div class="form-hint">{{ __('A number is added when there are several.', 'finops') }}</div>
+                     </div>
+                     <div class="col-md-4">
+                        <label class="form-label" for="finops-serials-{{ receipt.id }}">
+                           {{ __('Serial numbers, one per line', 'finops') }}
+                        </label>
+                        <textarea id="finops-serials-{{ receipt.id }}" name="serials" rows="3"
+                                  class="form-control form-control-sm"></textarea>
+                        <div class="form-hint">{{ __('Optional: they can be added later.', 'finops') }}</div>
+                     </div>
+                     <div class="col-md-2 d-flex align-items-start pt-4">
+                        <button type="submit" name="create_assets" value="1" class="btn btn-sm btn-outline-primary">
+                           <i class="ti ti-plus me-1"></i>{{ __('Create the records', 'finops') }}
+                        </button>
+                     </div>
+                     <div class="col-12 small text-muted">
+                        {{ __('Supplier, price, order number and dates are copied to their Management tab. Nothing is created without your confirmation.', 'finops') }}
+                     </div>
+                  </form>
+               {% endif %}
+            </div>
+         </div>
+      {% endfor %}
+   {% endif %}
+
+   {% if created is not empty %}
+      <div class="card mb-3">
+         <div class="card-header py-2">
+            <h3 class="card-title"><i class="ti ti-devices me-2"></i>{{ __('Assets created from this order', 'finops') }}</h3>
+         </div>
+         <div class="card-body py-2">
+            {% for item in created %}
+               <span class="me-3 text-nowrap">{{ item.label }}: {{ p.link(item) }}</span>
+            {% endfor %}
+         </div>
+      </div>
+   {% endif %}
+
+   <div class="card">
+      <div class="card-header py-2">
+         <h3 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Recorded receipts', 'finops') }}</h3>
+      </div>
+      {% if receipts is empty %}
+         <div class="card-body text-muted">{{ __('No receipt yet.', 'finops') }}</div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-sm table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th>{{ __('Delivery date') }}</th>
+                     <th>{{ __('Description') }}</th>
+                     <th class="text-end">{{ __('Quantity received', 'finops') }}</th>
+                     <th>{{ __('Delivery note number', 'finops') }}</th>
+                     <th>{{ __('Recorded by', 'finops') }}</th>
+                     <th></th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for receipt in receipts %}
+                     <tr>
+                        <td>{{ receipt.receipt_date|formatted_date }}</td>
+                        <td>{{ receipt.line }}</td>
+                        <td class="text-end">{{ receipt.quantity }}</td>
+                        <td>{{ receipt.delivery_number ?: '-' }}</td>
+                        <td>{{ receipt.user }}</td>
+                        <td class="text-end">
+                           {% if can_edit and can_undo and is_open %}
+                              <form method="post" action="{{ form_url }}"
+                                    onsubmit="return confirm('{{ __('Remove this receipt?', 'finops')|e('js') }}');">
+                                 {{ p.hidden(order.id) }}
+                                 <button type="submit" name="delete_receipt" value="{{ receipt.id }}"
+                                         class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'finops') }}">
+                                    <i class="ti ti-trash"></i>
+                                    <span class="visually-hidden">{{ __('Remove', 'finops') }}</span>
+                                 </button>
+                              </form>
+                           {% endif %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>

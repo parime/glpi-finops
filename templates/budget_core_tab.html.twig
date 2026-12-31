@@ -15,6 +15,22 @@
 
 {# Onglet FinOps d'un budget natif de GLPI (Gestion > Budgets) : les budgets FinOps qui lui sont
    rattachés, avec leur consommation et leur statut sur la période en cours (issue #9). #}
+{% if figures %}
+   {# Commandes (issue #140) : engagé, réalisé et disponible de ce budget. #}
+   {% import '@finops/_purchase.html.twig' as p %}
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title"><i class="ti ti-scale me-2"></i>{{ __('What is left on this budget', 'finops') }}</h3>
+      </div>
+      <div class="card-body">
+         {{ p.figures(figures) }}
+         <p class="small text-muted mb-0 mt-2">
+            {{ __('Committed amount: ordered and not invoiced yet. An asset received from an order is counted once, with its order.', 'finops') }}
+         </p>
+      </div>
+      {% if orders is not empty %}{{ p.table(orders, order_statuses, billings) }}{% endif %}
+   </div>
+{% endif %}
 <div class="card">
    <div class="card-header">
       <h3 class="card-title"><i class="ti ti-wallet me-2"></i>{{ __('FinOps budgets of this GLPI budget', 'finops') }}</h3>

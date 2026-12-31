@@ -65,6 +65,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
   du temps passé par client, valorisé, exportable et figé à la clôture.
 - **Budgets** par entité, fournisseur, compte, centre de coût ou étiquette : seuils d'alerte,
   projection de fin de période, notifications, ticket proposé en cas de dépassement.
+- **Commandes** imputées aux budgets GLPI ou FinOps, sur activation : réceptions, factures, demande d'achat
+  par ticket, montant engagé et disponible, sans compter deux fois ce qui est commandé puis facturé.
 - **Anomalies de coût** par fournisseur et par service, méthode expliquée à l'écran.
 - **Prévisions et tendances** : projection de fin de mois, prévision à trois mois avec fourchette.
 - **Étiquettes virtuelles** : vos règles complètent ou regroupent les étiquettes du fournisseur, avec aperçu,
