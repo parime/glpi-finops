@@ -122,10 +122,14 @@ if ($id > 0) {
 } elseif (!PurchaseOrder::canCreate()) {
     throw new AccessDeniedHttpException();
 }
+$entity = (int) ($_GET['entities_id'] ?? Session::getActiveEntity());
+if (!Session::haveAccessToEntity($entity)) {
+    $entity = (int) Session::getActiveEntity();
+}
 Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_BUDGETS);
 $order->display([
     'id'           => $id,
-    'entities_id'  => (int) ($_GET['entities_id'] ?? Session::getActiveEntity()),
+    'entities_id'  => $entity,
     'suppliers_id' => (int) ($_GET['suppliers_id'] ?? 0),
 ]);
 Html::footer();
