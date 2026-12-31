@@ -39,7 +39,8 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
         $DB->insert(CarbonTables::EMISSIONS, [
             'entities_id'   => $entity, 'plugin_finops_carbonimports_id' => (int) $import['id'],
             'provider'      => 'carbone-securite-' . strtolower($suffix), 'account' => 'compte', 'service' => 'Compute',
-            'region'        => 'region', 'usage_month' => date('Y-m'), 'kg_market' => 1, 'kg_location' => 2,
+            'region'        => 'region', 'kg_market' => 1, 'kg_location' => 2,
+            'usage_month'   => date('Y-m', strtotime('first day of last month')),
             'model_version' => 'v1', 'source_key' => hash('sha256', 'carbone-securite-' . $suffix),
         ]);
     }

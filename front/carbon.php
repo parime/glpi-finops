@@ -19,7 +19,6 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\Carbon\CarbonReport;
 use GlpiPlugin\Finops\Carbon\FactorSets;
 use GlpiPlugin\Finops\CarbonImport;
-use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\DependencyMath;
 use GlpiPlugin\Finops\ExchangeRate;
 use GlpiPlugin\Finops\Menu;
@@ -46,6 +45,6 @@ TemplateRenderer::getInstance()->display('@finops/carbon.html.twig', $page + [
     'export_url' => Menu::url('carbon.export', $filters),
     'import_url' => CarbonImport::canCreate() ? Menu::url(Menu::TAB_CARBON_IMPORT) : '',
     'rates_url'  => ExchangeRate::canManage() ? Menu::url(Menu::TAB_IMPORT) . '#finops-rates' : '',
-    'config_url' => Session::haveRight('config', UPDATE) ? ConfigPage::url() . '#finops-carbon' : '',
+    'config_url' => Session::haveRight('config', UPDATE) ? FactorSets::configUrl() : '',
 ]);
 Html::footer();

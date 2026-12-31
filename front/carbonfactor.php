@@ -19,7 +19,6 @@ use GlpiPlugin\Finops\Carbon\FactorCsv;
 use GlpiPlugin\Finops\Carbon\FactorSets;
 use GlpiPlugin\Finops\CarbonImport;
 use GlpiPlugin\Finops\Config;
-use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Import\UploadedCsv;
 
@@ -30,7 +29,7 @@ Session::checkRight('config', UPDATE);
 
 $back = static function (string $message, bool $ok = false): never {
     Session::addMessageAfterRedirect(htmlescape($message), false, $ok ? INFO : ERROR);
-    Html::redirect(ConfigPage::url() . '#finops-carbon');
+    Html::redirect(FactorSets::configUrl());
 };
 $text = static fn (string $field): string => is_string($_POST[$field] ?? null)
     ? CsvCostParser::clean($_POST[$field])
@@ -76,4 +75,4 @@ if (isset($_POST['update'])) {
         default            => __('Unknown factor set: nothing deleted.', 'finops'),
     }, $result === FactorSets::SAVED);
 }
-Html::redirect(ConfigPage::url() . '#finops-carbon');
+Html::redirect(FactorSets::configUrl());

@@ -10449,3 +10449,407 @@ msgstr "Ihr Profil darf die Dienste des Plugins Docker-Inventar nicht lesen."
 
 msgid "of which oversized"
 msgstr "davon überdimensioniert"
+
+msgid "Unknown factor set: nothing saved."
+msgstr "Unbekannter Faktorensatz: nichts gespeichert."
+
+msgid "Nothing saved: these lines of the file are not valid: %s."
+msgstr "Nichts gespeichert: Diese Zeilen der Datei sind ungültig: %s."
+
+msgid "Factor set added. Choose it in the list above to use it."
+msgstr "Faktorensatz hinzugefügt. Wählen Sie ihn in der Liste oben aus, um ihn zu verwenden."
+
+msgid "This name and version already exist: give the new set another version."
+msgstr "Dieser Name und diese Version sind bereits vorhanden: Geben Sie dem neuen Satz eine andere Version."
+
+msgid "Nothing saved: fill in every field, with at least one factor."
+msgstr "Nichts gespeichert: Füllen Sie alle Felder aus, mit mindestens einem Faktor."
+
+msgid "Factor set deleted."
+msgstr "Faktorensatz gelöscht."
+
+msgid "This set is in use, or kept by a closed month: it cannot be deleted."
+msgstr "Dieser Satz wird verwendet oder von einem abgeschlossenen Monat aufbewahrt: Er kann nicht gelöscht werden."
+
+msgid "Unknown factor set: nothing deleted."
+msgstr "Unbekannter Faktorensatz: nichts gelöscht."
+
+msgid "No valid carbon line in the file."
+msgstr "Keine gültige Emissionszeile in der Datei."
+
+msgid "Import done: %1$d new lines, %2$d corrected, %3$d already known, %4$d not imported."
+msgstr "Import abgeschlossen: %1$d neue Zeilen, %2$d korrigiert, %3$d bereits bekannt, %4$d nicht importiert."
+
+msgid "Import deleted with its carbon figures."
+msgstr "Import mit seinen Emissionswerten gelöscht."
+
+msgid "Market-based"
+msgstr "Marktbasiert"
+
+msgid "Location-based"
+msgstr "Standortbasiert"
+
+msgid "The provider does not give this method: try the other one in the filter above."
+msgstr "Der Anbieter liefert diese Methode nicht: Versuchen Sie die andere im Filter oben."
+
+msgid "The provider file of the month does not contain this account or resource."
+msgstr "Die Datei des Anbieters für diesen Monat enthält dieses Konto oder diese Ressource nicht."
+
+msgid "The total of the account cannot be shared: costs in several currencies, or credits above the costs."
+msgstr "Die Summe des Kontos kann nicht aufgeteilt werden: Kosten in mehreren Währungen oder Gutschriften über den Kosten."
+
+msgid "No provider file, and no emission factor set chosen."
+msgstr "Keine Datei des Anbieters und kein Satz von Emissionsfaktoren ausgewählt."
+
+msgid "On-premises machines: not estimated from their cost. The Carbon plugin of GLPI covers computers."
+msgstr "Lokale Maschinen: keine Schätzung aus ihren Kosten. Das GLPI-Plugin Carbon deckt die Computer ab."
+
+msgid "No provider file, and no factor for this provider in the set."
+msgstr "Keine Datei des Anbieters und kein Faktor für diesen Anbieter im Satz."
+
+msgid "No provider file, and the exchange rate towards the currency of the factor is missing."
+msgstr "Keine Datei des Anbieters, und der Wechselkurs zur Währung des Faktors fehlt."
+
+msgid "Total of the provider shared by cost"
+msgstr "Summe des Anbieters nach Kosten aufgeteilt"
+
+msgid "Without a visible application"
+msgstr "Ohne sichtbare Anwendung"
+
+msgid "Cost (%s)"
+msgstr "Kosten (%s)"
+
+msgid "Cost without carbon data (%s)"
+msgstr "Kosten ohne CO2-Daten (%s)"
+
+msgid "Method of the provider figure"
+msgstr "Methode des Anbieterwerts"
+
+msgid "Provider figure (kg CO2e)"
+msgstr "Wert des Anbieters (kg CO2e)"
+
+msgid "Estimate, not measured (kg CO2e)"
+msgstr "Schätzung, nicht gemessen (kg CO2e)"
+
+msgid "Source of the estimate"
+msgstr "Quelle der Schätzung"
+
+msgid "Carbon import"
+msgid_plural "Carbon imports"
+msgstr[0] "Emissionsimport"
+msgstr[1] "Emissionsimporte"
+
+msgid "Choose a CSV or JSON file."
+msgstr "Wählen Sie eine CSV- oder JSON-Datei."
+
+msgid "Only .csv, .txt, .json and .jsonl files, compressed with gzip or not, are accepted."
+msgstr "Nur Dateien .csv, .txt, .json und .jsonl, mit oder ohne gzip-Komprimierung, werden akzeptiert."
+
+msgid "AWS Data Exports, carbon emissions"
+msgstr "AWS Data Exports, CO2-Emissionen"
+
+msgid "Azure Carbon optimization, report by resource"
+msgstr "Azure Carbon optimization, Bericht nach Ressource"
+
+msgid "Google Cloud Carbon Footprint"
+msgstr "Google Cloud Carbon Footprint"
+
+msgid "This file is not one of the carbon files read here: see the accepted files below."
+msgstr "Diese Datei gehört nicht zu den hier gelesenen Emissionsdateien: siehe die akzeptierten Dateien unten."
+
+msgid "This Azure report is not the one by resource: ask for ItemDetailsReport with the Resource category."
+msgstr "Dieser Azure-Bericht ist nicht der nach Ressource: Fordern Sie ItemDetailsReport mit der Kategorie Resource an."
+
+msgid "This Azure answer is only one page of the report: gather all the pages in one file first."
+msgstr "Diese Azure-Antwort ist nur eine Seite des Berichts: Fassen Sie zuerst alle Seiten in einer Datei zusammen."
+
+msgid "Azure does not write the month in its report: choose the month, then upload the file again."
+msgstr "Azure schreibt den Monat nicht in seinen Bericht: Wählen Sie den Monat und laden Sie die Datei erneut hoch."
+
+msgid "Azure does not write the scopes in its report: confirm that scopes 1, 2 and 3 were requested."
+msgstr "Azure schreibt die Scopes nicht in seinen Bericht: Bestätigen Sie, dass Scope 1, 2 und 3 angefordert wurden."
+
+msgid "The file mixes two versions of the provider method for the same month: import the latest one only."
+msgstr "Die Datei mischt zwei Versionen der Anbietermethode für denselben Monat: Importieren Sie nur die neueste."
+
+msgid "Unreadable line."
+msgstr "Nicht lesbare Zeile."
+
+msgid "The period is not one whole month."
+msgstr "Der Zeitraum ist kein ganzer Monat."
+
+msgid "Unknown unit: only metric tons (MTCO2e) are documented by AWS."
+msgstr "Unbekannte Einheit: AWS dokumentiert nur metrische Tonnen (MTCO2e)."
+
+msgid "The account, project or subscription is missing."
+msgstr "Das Konto, das Projekt oder das Abonnement fehlt."
+
+msgid "Missing or invalid emission (expected zero or more)."
+msgstr "Emission fehlt oder ist ungültig (null oder mehr erwartet)."
+
+msgid "The same line appears twice with different values."
+msgstr "Dieselbe Zeile erscheint zweimal mit unterschiedlichen Werten."
+
+msgid "Add the factor set"
+msgstr "Faktorensatz hinzufügen"
+
+msgid "Add your own factor set"
+msgstr "Eigenen Faktorensatz hinzufügen"
+
+msgid "Address or reference of the publication, shown next to each estimate."
+msgstr "Adresse oder Referenz der Veröffentlichung, neben jeder Schätzung angezeigt."
+
+msgid "Adds a Carbon button in Management > FinOps > Costs, and the import of the provider files in the Import tab."
+msgstr "Fügt eine Schaltfläche CO2 unter Verwaltung > FinOps > Kosten hinzu sowie den Import der Anbieterdateien auf der Registerkarte Import."
+
+msgid "An estimate multiplies the amount spent by a factor: it gives an order of magnitude, not a measure. The closed months keep the set in use when they were closed."
+msgstr "Eine Schätzung multipliziert den ausgegebenen Betrag mit einem Faktor: Sie liefert eine Größenordnung, keine Messung. Abgeschlossene Monate behalten den Satz, der bei ihrem Abschluss galt."
+
+msgid "Available factor sets"
+msgstr "Verfügbare Faktorensätze"
+
+msgid "Carbon footprint"
+msgstr "CO2-Fußabdruck"
+
+msgid "Columns:"
+msgstr "Spalten:"
+
+msgid "Delete the factor set %s"
+msgstr "Faktorensatz %s löschen"
+
+msgid "Example with fictitious values."
+msgstr "Beispiel mit fiktiven Werten."
+
+msgid "Factor set of the estimates"
+msgstr "Faktorensatz der Schätzungen"
+
+msgid "None: nothing is estimated"
+msgstr "Keiner: nichts wird geschätzt"
+
+msgid "One factor per line, in kg CO2e per unit of currency spent. Leave service or region empty for all of them; * as provider means every provider, except on-premises machines."
+msgstr "Ein Faktor pro Zeile, in kg CO2e pro ausgegebener Währungseinheit. Lassen Sie service oder region leer, um alle abzudecken; * als Anbieter steht für alle Anbieter, außer lokalen Maschinen."
+
+msgid "Published on"
+msgstr "Veröffentlicht am"
+
+msgid "Show the carbon footprint"
+msgstr "CO2-Fußabdruck anzeigen"
+
+msgid "Shows emissions in kg CO2e next to the costs: the figures given by the providers, and, if you choose a factor set, an estimate for the costs without a provider figure. The two are never added together."
+msgstr "Zeigt Emissionen in kg CO2e neben den Kosten: die Werte der Anbieter und, wenn Sie einen Faktorensatz wählen, eine Schätzung für Kosten ohne Anbieterwert. Beide werden nie addiert."
+
+msgid "The set supplied with the plugin is one United States average for data processing and hosting: 0.093 kg CO2e per 2022 dollar. It applies to AWS, Azure, Google Cloud, OVHcloud and Scaleway, and knows neither the region nor the service. A cost in another currency needs its exchange rate."
+msgstr "Der mit dem Plugin gelieferte Satz ist ein einziger US-Durchschnitt für Datenverarbeitung und Hosting: 0,093 kg CO2e pro Dollar von 2022. Er gilt für AWS, Azure, Google Cloud, OVHcloud und Scaleway und kennt weder Region noch Dienst. Kosten in einer anderen Währung benötigen ihren Wechselkurs."
+
+msgid "%1$s %% of the costs in %2$s"
+msgstr "%1$s %% der Kosten in %2$s"
+
+msgid "A provider may use one name in its bill and another in its carbon file: the cost and the emissions are then on two lines, and \"given on another line\" says so."
+msgstr "Ein Anbieter kann in seiner Rechnung einen Namen und in seiner Emissionsdatei einen anderen verwenden: Kosten und Emissionen stehen dann in zwei Zeilen, und \"in einer anderen Zeile angegeben\" weist darauf hin."
+
+msgid "An administrator can turn it on in the settings of the plugin."
+msgstr "Ein Administrator kann ihn in den Einstellungen des Plugins einschalten."
+
+msgid "An estimate follows the net amount paid: a credit or a discount lowers it, taxes raise it."
+msgstr "Eine Schätzung folgt dem gezahlten Nettobetrag: Eine Gutschrift oder ein Rabatt senkt sie, Steuern erhöhen sie."
+
+msgid "Average of the United States for data processing and hosting, 0.093 kg CO2e per 2022 dollar, for the whole supply chain. It knows neither the region nor the service, and prices since 2022 are not corrected."
+msgstr "US-Durchschnitt für Datenverarbeitung und Hosting, 0,093 kg CO2e pro Dollar von 2022, für die gesamte Lieferkette. Er kennt weder Region noch Dienst, und die Preisentwicklung seit 2022 wird nicht korrigiert."
+
+msgid "Cost without carbon data"
+msgstr "Kosten ohne CO2-Daten"
+
+msgid "Costs and emissions"
+msgstr "Kosten und Emissionen"
+
+msgid "Costs without carbon data"
+msgstr "Kosten ohne CO2-Daten"
+
+msgid "Detail by"
+msgstr "Aufschlüsseln nach"
+
+msgid "Each provider calculates its figures with its own method and shares them between its customers. They cover scopes 1, 2 and 3 of the provider, which are your scope 3."
+msgstr "Jeder Anbieter berechnet seine Werte mit eigener Methode und teilt sie unter seinen Kunden auf. Sie umfassen Scope 1, 2 und 3 des Anbieters, die Ihrem Scope 3 entsprechen."
+
+msgid "Enter the rates"
+msgstr "Kurse eingeben"
+
+msgid "Estimate = amount spent x factor (spend-based method). It gives an order of magnitude and changes with prices, not only with usage: a lower price is not a lower emission."
+msgstr "Schätzung = ausgegebener Betrag x Faktor (ausgabenbasierte Methode). Sie liefert eine Größenordnung und ändert sich mit den Preisen, nicht nur mit der Nutzung: Ein niedrigerer Preis ist keine niedrigere Emission."
+
+msgid "Estimates"
+msgstr "Schätzungen"
+
+msgid "Estimates, not measured"
+msgstr "Schätzungen, nicht gemessen"
+
+msgid "Export as CSV"
+msgstr "Als CSV exportieren"
+
+msgid "First look at the share of the costs without data. Read the provider figures and the estimates separately: they are not calculated the same way."
+msgstr "Sehen Sie sich zuerst den Anteil der Kosten ohne Daten an. Lesen Sie Anbieterwerte und Schätzungen getrennt: Sie werden nicht gleich berechnet."
+
+msgid "Given"
+msgstr "Angegeben"
+
+msgid "Import a carbon file"
+msgstr "Emissionsdatei importieren"
+
+msgid "Market-based: takes into account the electricity contracts of the provider. Location-based: uses the average electricity of the place. These are two views of the same emissions: never add them."
+msgstr "Marktbasiert: berücksichtigt die Stromverträge des Anbieters. Standortbasiert: verwendet den durchschnittlichen Strom des Ortes. Es sind zwei Sichten auf dieselben Emissionen: Addieren Sie sie nie."
+
+msgid "Method of the provider"
+msgstr "Methode des Anbieters"
+
+msgid "Methods, sources and scopes"
+msgstr "Methoden, Quellen und Scopes"
+
+msgid "Months given"
+msgstr "Angegebene Monate"
+
+msgid "No cost and no emission on these months. Choose a longer period, or import costs."
+msgstr "Keine Kosten und keine Emissionen in diesen Monaten. Wählen Sie einen längeren Zeitraum oder importieren Sie Kosten."
+
+msgid "No factor was used on these months."
+msgstr "In diesen Monaten wurde kein Faktor verwendet."
+
+msgid "No provider file imported on these months."
+msgstr "Keine Anbieterdatei für diese Monate importiert."
+
+msgid "Only the first %1$d of %2$d lines are listed; the totals and the CSV export include them all."
+msgstr "Nur die ersten %1$d von %2$d Zeilen werden angezeigt; Summen und CSV-Export enthalten alle."
+
+msgid "Provider figure"
+msgstr "Wert des Anbieters"
+
+msgid "Provider figures"
+msgstr "Werte der Anbieter"
+
+msgid "Scopes"
+msgstr "Scopes"
+
+msgid "Some provider files give no figure by resource. The total of the account is then shared between its costs, in proportion: it becomes an estimate, in the orange column."
+msgstr "Einige Anbieterdateien enthalten keinen Wert je Ressource. Die Summe des Kontos wird dann anteilig auf seine Kosten verteilt: Sie wird zu einer Schätzung in der orangefarbenen Spalte."
+
+msgid "The Carbon plugin of GLPI is active: it calculates the footprint of the computers, monitors and network equipment. Those emissions are not repeated here."
+msgstr "Das GLPI-Plugin Carbon ist aktiv: Es berechnet den Fußabdruck der Computer, Monitore und Netzwerkgeräte. Diese Emissionen werden hier nicht wiederholt."
+
+msgid "The carbon footprint is turned off"
+msgstr "Der CO2-Fußabdruck ist ausgeschaltet"
+
+msgid "The provider figures and the estimates are not added together: different methods, different scopes. A cost is in one of the three parts only."
+msgstr "Anbieterwerte und Schätzungen werden nicht addiert: unterschiedliche Methoden, unterschiedliche Scopes. Kosten gehören nur zu einem der drei Teile."
+
+msgid "This page shows the emissions linked to your costs, in kg CO2e, for complete months."
+msgstr "Diese Seite zeigt die mit Ihren Kosten verbundenen Emissionen in kg CO2e für vollständige Monate."
+
+msgid "Total of each column"
+msgstr "Summe jeder Spalte"
+
+msgid "Turn it on in the settings"
+msgstr "In den Einstellungen einschalten"
+
+msgid "Version of the method"
+msgstr "Version der Methode"
+
+msgid "Why some costs have no carbon data"
+msgstr "Warum manche Kosten keine CO2-Daten haben"
+
+msgid "amount spent x factor"
+msgstr "ausgegebener Betrag x Faktor"
+
+msgid "calculated by the provider"
+msgstr "vom Anbieter berechnet"
+
+msgid "given on another line"
+msgstr "in einer anderen Zeile angegeben"
+
+msgid "neither given nor estimated"
+msgstr "weder angegeben noch geschätzt"
+
+msgid "not measured"
+msgstr "nicht gemessen"
+
+msgid "%s corrected"
+msgstr "%s korrigiert"
+
+msgid "AWS Data Exports, Carbon emissions table, CSV format."
+msgstr "AWS Data Exports, Tabelle Carbon emissions, CSV-Format."
+
+msgid "Accepted files"
+msgstr "Akzeptierte Dateien"
+
+msgid "Azure only"
+msgstr "Nur Azure"
+
+msgid "Bring the emissions calculated by AWS, Azure or Google Cloud into GLPI, to read them next to the costs."
+msgstr "Holen Sie die von AWS, Azure oder Google Cloud berechneten Emissionen in GLPI, um sie neben den Kosten zu lesen."
+
+msgid "CSV or JSON file, %s MB at most."
+msgstr "CSV- oder JSON-Datei, höchstens %s MB."
+
+msgid "Carbon Footprint export to BigQuery: the table in JSON format, or the result of the query published by Google in CSV or JSON. That query only gives the location-based figures."
+msgstr "Export von Carbon Footprint nach BigQuery: die Tabelle im JSON-Format oder das Ergebnis der von Google veröffentlichten Abfrage in CSV oder JSON. Diese Abfrage liefert nur standortbasierte Werte."
+
+msgid "Carbon import log"
+msgstr "Protokoll der Emissionsimporte"
+
+msgid "Carbon optimization, report by resource (ItemDetailsReport) from the API or the script published by Microsoft, JSON format. The CSV file of the Azure portal is not read: its columns are not documented."
+msgstr "Carbon optimization, Bericht nach Ressource (ItemDetailsReport) aus der API oder dem von Microsoft veröffentlichten Skript, JSON-Format. Die CSV-Datei des Azure-Portals wird nicht gelesen: Ihre Spalten sind nicht dokumentiert."
+
+msgid "Choose the entity that holds the costs of this account."
+msgstr "Wählen Sie die Entität, der die Kosten dieses Kontos zugeordnet sind."
+
+msgid "Delete this import and its carbon figures?"
+msgstr "Diesen Import und seine Emissionswerte löschen?"
+
+msgid "Documentation"
+msgstr "Dokumentation"
+
+msgid "Figures of an older method to remove: %s"
+msgstr "Zu entfernende Werte einer älteren Methode: %s"
+
+msgid "Figures to correct: %s"
+msgstr "Zu korrigierende Werte: %s"
+
+msgid "File of the provider"
+msgstr "Datei des Anbieters"
+
+msgid "Import these figures"
+msgstr "Diese Werte importieren"
+
+msgid "Location-based (kg CO2e)"
+msgstr "Standortbasiert (kg CO2e)"
+
+msgid "Market-based (kg CO2e)"
+msgstr "Marktbasiert (kg CO2e)"
+
+msgid "Month of the report"
+msgstr "Monat des Berichts"
+
+msgid "No carbon file imported yet."
+msgstr "Noch keine Emissionsdatei importiert."
+
+msgid "Older method than the figures already here, ignored: %s"
+msgstr "Ältere Methode als die vorhandenen Werte, ignoriert: %s"
+
+msgid "Open the Carbon view"
+msgstr "CO2-Ansicht öffnen"
+
+msgid "The Azure report says neither its month nor its scopes: give them here. Leave empty for the other providers."
+msgstr "Der Azure-Bericht nennt weder seinen Monat noch seine Scopes: Geben Sie sie hier an. Für die anderen Anbieter leer lassen."
+
+msgid "The report was requested with scopes 1, 2 and 3"
+msgstr "Der Bericht wurde mit Scope 1, 2 und 3 angefordert"
+
+msgid "Upload the file of the provider, check the preview, then confirm. Importing it again corrects the figures without duplicates."
+msgstr "Laden Sie die Datei des Anbieters hoch, prüfen Sie die Vorschau und bestätigen Sie. Ein erneuter Import korrigiert die Werte ohne Duplikate."
+
+msgid "Carbon figures of AWS, Azure and Google Cloud: they are imported on their own page."
+msgstr "Emissionswerte von AWS, Azure und Google Cloud: Sie werden auf einer eigenen Seite importiert."
+
+msgid "Carbon"
+msgstr "CO2"
+
+msgid "Estimated figure"
+msgstr "Schätzung"

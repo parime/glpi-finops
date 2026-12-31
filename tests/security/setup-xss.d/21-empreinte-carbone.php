@@ -31,7 +31,8 @@ $out['carbonimport'] = $insert('carbonimports', [
 $insert('carbonemissions', [
     'entities_id'   => $ids['a'], 'plugin_finops_carbonimports_id' => $out['carbonimport'],
     'provider'      => substr($canary, 0, 64), 'account' => $canary, 'service' => $canary, 'region' => $canary,
-    'usage_month'   => date('Y-m'), 'kg_market' => 1, 'kg_location' => 2, 'model_version' => substr($canary, 0, 32),
+    'usage_month'   => date('Y-m', strtotime('first day of last month')),
+    'kg_market'     => 1, 'kg_location' => 2, 'model_version' => substr($canary, 0, 32),
     'source_key'    => hash('sha256', 'carbone-xss'),
 ]);
 $insert('carbonfactorsets', [

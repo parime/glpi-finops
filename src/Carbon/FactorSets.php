@@ -20,7 +20,9 @@ declare(strict_types=1);
 namespace GlpiPlugin\Finops\Carbon;
 
 use GlpiPlugin\Finops\Config;
+use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\Install\CarbonTables;
+use GlpiPlugin\Finops\Menu;
 use Session;
 
 /**
@@ -56,6 +58,14 @@ final class FactorSets
     public const DUPLICATE = 'duplicate';
     public const IN_USE = 'in_use';
     public const INVALID = 'invalid';
+
+    /**
+     * Réglage de l'empreinte carbone. L'onglet est nommé : sans lui, l'assistant de configuration peut s'ouvrir.
+     */
+    public static function configUrl(): string
+    {
+        return Menu::url('config', ['tab' => ConfigPage::TAB_GENERAL]) . '#finops-carbon';
+    }
 
     public static function isEnabled(): bool
     {

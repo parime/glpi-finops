@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 23:14+0000\n"
+"POT-Creation-Date: 2026-12-31 02:42+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -49,8 +49,9 @@ msgstr ""
 msgid "AI provider read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/allocation.php:47 front/budget.php:42 front/import.php:54
-#: front/unitcost.php:58 src/CostView.php:190 src/VirtualTag.php:225
+#: front/allocation.php:47 front/budget.php:42 front/carbonimport.php:56
+#: front/import.php:55 front/unitcost.php:58 src/CostView.php:190
+#: src/VirtualTag.php:225
 msgid "Choose an entity you have access to."
 msgstr ""
 
@@ -193,9 +194,66 @@ msgstr ""
 msgid "An open ticket already exists for this budget and this period."
 msgstr ""
 
-#: front/budget.php:94 src/CostBudget.php:440
+#: front/budget.php:94 src/CostBudget.php:442
 #, php-format
 msgid "%1$d budgets checked, %2$d new alerts"
+msgstr ""
+
+#: front/carbonfactor.php:40 front/config.php:52 front/config.php:60
+#: front/config.php:82
+msgid "Settings saved."
+msgstr ""
+
+#: front/carbonfactor.php:40
+msgid "Unknown factor set: nothing saved."
+msgstr ""
+
+#: front/carbonfactor.php:54
+#, php-format
+msgid "Nothing saved: these lines of the file are not valid: %s."
+msgstr ""
+
+#: front/carbonfactor.php:66
+msgid "Factor set added. Choose it in the list above to use it."
+msgstr ""
+
+#: front/carbonfactor.php:67
+msgid "This name and version already exist: give the new set another version."
+msgstr ""
+
+#: front/carbonfactor.php:68
+msgid "Nothing saved: fill in every field, with at least one factor."
+msgstr ""
+
+#: front/carbonfactor.php:73
+msgid "Factor set deleted."
+msgstr ""
+
+#: front/carbonfactor.php:74
+msgid "This set is in use, or kept by a closed month: it cannot be deleted."
+msgstr ""
+
+#: front/carbonfactor.php:75
+msgid "Unknown factor set: nothing deleted."
+msgstr ""
+
+#: front/carbonimport.php:71
+msgid "No valid carbon line in the file."
+msgstr ""
+
+#: front/carbonimport.php:89 front/import.php:104
+msgid "The preview has expired: upload the file again."
+msgstr ""
+
+#: front/carbonimport.php:98
+#, php-format
+msgid ""
+"Import done: %1$d new lines, %2$d corrected, %3$d already known, %4$d not "
+"imported."
+msgstr ""
+
+#: front/carbonimport.php:113
+msgid "Import deleted with its carbon figures."
 msgstr ""
 
 #: front/commitment.php:41
@@ -206,27 +264,23 @@ msgstr ""
 msgid "A contract already exists for this commitment."
 msgstr ""
 
-#: front/config.php:50 front/config.php:58 front/config.php:80
-msgid "Settings saved."
-msgstr ""
-
-#: front/config.php:67 front/timecredit.php:91
+#: front/config.php:69 front/timecredit.php:91
 msgid "Rate saved."
 msgstr ""
 
-#: front/config.php:68
+#: front/config.php:70
 msgid "Choose a technician and give an hourly rate of zero or more."
 msgstr ""
 
-#: front/config.php:72 front/timecredit.php:82
+#: front/config.php:74 front/timecredit.php:82
 msgid "Rate deleted."
 msgstr ""
 
-#: front/config.php:81 src/M365License.php:138
+#: front/config.php:83 src/M365License.php:138
 msgid "Give the currency as a three-letter code (EUR, USD...)."
 msgstr ""
 
-#: front/config.php:94
+#: front/config.php:96
 msgid "Unknown action."
 msgstr ""
 
@@ -355,44 +409,40 @@ msgstr ""
 msgid "Google Cloud read failed, the costs already read are kept: %s"
 msgstr ""
 
-#: front/import.php:62 src/Files/FileLog.php:286
+#: front/import.php:63 src/Files/FileLog.php:286
 msgid "No valid cost line in the file."
 msgstr ""
 
-#: front/import.php:66 src/Import/CostImporter.php:408
+#: front/import.php:67 src/Import/CostImporter.php:408
 msgid "The file cannot be read."
 msgstr ""
 
-#: front/import.php:103
-msgid "The preview has expired: upload the file again."
-msgstr ""
-
-#: front/import.php:116
+#: front/import.php:117
 #, php-format
 msgid "Import done: %1$d new lines, %2$d already known, %3$d rejected."
 msgstr ""
 
-#: front/import.php:123
+#: front/import.php:124
 #, php-format
 msgid "%d amount corrected."
 msgid_plural "%d amounts corrected."
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/import.php:138 src/GcpAccount.php:349 src/VirtPlatform.php:690
+#: front/import.php:139 src/GcpAccount.php:349 src/VirtPlatform.php:690
 #, php-format
 msgid "%d line belongs to a closed month and was not imported."
 msgid_plural "%d lines belong to a closed month and were not imported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/import.php:160
+#: front/import.php:161
 msgid ""
 "This import contains costs of a closed month: reopen the month before "
 "deleting it."
 msgstr ""
 
-#: front/import.php:169
+#: front/import.php:170
 msgid "Import deleted with its cost lines."
 msgstr ""
 
@@ -642,7 +692,7 @@ msgstr ""
 msgid "Time credit deleted. The contract, tickets and tasks are kept."
 msgstr ""
 
-#: front/timecredit.php:136 src/TimeCredit.php:634
+#: front/timecredit.php:136 src/TimeCredit.php:636
 #, php-format
 msgid "%1$d time credits checked, %2$d new alerts"
 msgstr ""
@@ -798,12 +848,13 @@ msgstr ""
 msgid "Entity ID"
 msgstr ""
 
-#: src/AccountingExport.php:285 src/CostView.php:140
-#: src/NativeCostReport.php:222 src/NotificationTargetBusinessMetric.php:87
-#: src/SupportCost.php:550 templates/_accounting_export.html.twig
-#: templates/_converted_months.html.twig templates/_exchange_rates.html.twig
-#: templates/_native_months.html.twig templates/_unitcost_table.html.twig
-#: templates/appliance_cost_tab.html.twig templates/commitments.html.twig
+#: src/AccountingExport.php:285 src/Carbon/CarbonReport.php:80
+#: src/CostView.php:140 src/NativeCostReport.php:222
+#: src/NotificationTargetBusinessMetric.php:87 src/SupportCost.php:550
+#: templates/_accounting_export.html.twig templates/_converted_months.html.twig
+#: templates/_exchange_rates.html.twig templates/_native_months.html.twig
+#: templates/_unitcost_table.html.twig templates/appliance_cost_tab.html.twig
+#: templates/carbonimport.html.twig templates/commitments.html.twig
 #: templates/containercosts.html.twig templates/customercredits.html.twig
 #: templates/forecast.html.twig templates/opencost_costs.html.twig
 #: templates/overview.html.twig templates/pdf/supportstatement.html.twig
@@ -819,7 +870,7 @@ msgid "Amount"
 msgstr ""
 
 #: src/AccountingExport.php:286 src/ChargebackRule.php:76
-#: src/ChargebackRule.php:111 src/CostBudget.php:94
+#: src/ChargebackRule.php:111 src/CostBudget.php:95
 #: src/SupportStatement.php:636
 msgid "Cost center"
 msgstr ""
@@ -980,7 +1031,7 @@ msgstr ""
 
 #: src/Allocation.php:252 src/Allocation.php:272 src/Allocation.php:273
 #: src/NotificationTargetCostView.php:159 src/SupportCost.php:551
-#: src/SupportStatement.php:629 src/TimeCredit.php:586
+#: src/SupportStatement.php:629 src/TimeCredit.php:588
 #: templates/_converted_months.html.twig
 #: templates/_converted_services.html.twig templates/_native_months.html.twig
 #: templates/allocation.html.twig templates/appliance_cost_tab.html.twig
@@ -994,10 +1045,10 @@ msgstr ""
 #: src/Allocation.php:263 src/ApplianceCost.php:60 src/CostViewReport.php:151
 #: src/DashboardCards.php:311 src/NotificationTargetBusinessMetric.php:89
 #: src/NotificationTargetCostView.php:163 templates/_unitcost_table.html.twig
-#: templates/allocation.html.twig templates/containercosts.html.twig
-#: templates/costviews.html.twig templates/forecast.html.twig
-#: templates/import.html.twig templates/unitcosts.html.twig
-#: templates/virtualtags.html.twig
+#: templates/allocation.html.twig templates/carbon.html.twig
+#: templates/containercosts.html.twig templates/costviews.html.twig
+#: templates/forecast.html.twig templates/import.html.twig
+#: templates/unitcosts.html.twig templates/virtualtags.html.twig
 msgid "Cost"
 msgstr ""
 
@@ -1024,7 +1075,7 @@ msgstr ""
 msgid "Counted in the totals"
 msgstr ""
 
-#: src/ApplianceCost.php:300 src/CostBudget.php:126
+#: src/ApplianceCost.php:300 src/CostBudget.php:127
 msgid "No cost in this period"
 msgstr ""
 
@@ -1305,7 +1356,7 @@ msgstr[1] ""
 msgid "Budget warning threshold reached"
 msgstr ""
 
-#: src/BudgetMonitor.php:50 src/CostBudget.php:137
+#: src/BudgetMonitor.php:50 src/CostBudget.php:138
 msgid "Budget exceeded"
 msgstr ""
 
@@ -1418,7 +1469,7 @@ msgstr ""
 msgid "Give the provider, account, cost center or tag whose costs are divided."
 msgstr ""
 
-#: src/BusinessMetric.php:192 src/ChargebackRule.php:183 src/CostBudget.php:195
+#: src/BusinessMetric.php:192 src/ChargebackRule.php:183 src/CostBudget.php:196
 msgid "A tag scope is written key=value."
 msgstr ""
 
@@ -1429,6 +1480,213 @@ msgstr ""
 #: src/BusinessMetric.php:327
 msgid ""
 "Counts the business metrics taken from GLPI and sends the unit cost alerts"
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:81 src/Carbon/CarbonReport.php:460
+#: src/ChargebackRule.php:79 src/ChargebackRule.php:108 src/CostBudget.php:93
+#: src/CostView.php:135 src/NotificationTargetCostAnomaly.php:75
+#: src/VirtualTag.php:100 templates/_ai_accounts.html.twig
+#: templates/carbon.html.twig templates/commitments.html.twig
+#: templates/costviews.html.twig templates/dependency.html.twig
+#: templates/import.html.twig templates/recommendations.html.twig
+#: templates/resource_tab.html.twig templates/resources.html.twig
+#: templates/ticket_recommendation.html.twig
+#: templates/ticket_underused.html.twig
+#: templates/underused_ticket_tab.html.twig
+msgid "Provider"
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:82 src/CostView.php:136
+#: src/NotificationTargetCostAnomaly.php:76 templates/carbonimport.html.twig
+#: templates/commitments.html.twig templates/containercosts.html.twig
+#: templates/costviews.html.twig templates/import.html.twig
+#: templates/recommendations.html.twig templates/resource_tab.html.twig
+#: templates/resources.html.twig templates/ticket_underused.html.twig
+#: templates/underused_ticket_tab.html.twig
+msgid "Service"
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:83 src/VirtualTag.php:103
+#: templates/_file_sources.html.twig templates/carbonimport.html.twig
+#: templates/ticket_recommendation.html.twig
+msgid "Region"
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:84 templates/_converted_services.html.twig
+#: templates/containercosts.html.twig templates/servicecosts.html.twig
+msgid "Application"
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:94
+msgid "Market-based"
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:95
+msgid "Location-based"
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:106
+msgid ""
+"The provider does not give this method: try the other one in the filter "
+"above."
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:110
+msgid ""
+"The provider file of the month does not contain this account or resource."
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:114
+msgid ""
+"The total of the account cannot be shared: costs in several currencies, or "
+"credits above the costs."
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:117
+msgid "No provider file, and no emission factor set chosen."
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:119
+msgid ""
+"On-premises machines: not estimated from their cost. The Carbon plugin of "
+"GLPI covers computers."
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:122
+msgid "No provider file, and no factor for this provider in the set."
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:124
+msgid ""
+"No provider file, and the exchange rate towards the currency of the factor "
+"is missing."
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:436
+msgid "Total of the provider shared by cost"
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:444 templates/carbon.html.twig
+msgid "Without a visible application"
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:445 src/DashboardCards.php:522
+#: templates/carbon.html.twig templates/forecast.html.twig
+msgid "Not specified"
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:463
+#, php-format
+msgid "Cost (%s)"
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:464
+#, php-format
+msgid "Cost without carbon data (%s)"
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:469
+msgid "Method of the provider figure"
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:469
+msgid "Provider figure (kg CO2e)"
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:470
+msgid "Estimate, not measured (kg CO2e)"
+msgstr ""
+
+#: src/Carbon/CarbonReport.php:470
+msgid "Source of the estimate"
+msgstr ""
+
+#: src/CarbonImport.php:55
+msgid "Carbon import"
+msgid_plural "Carbon imports"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/CarbonImport.php:126
+msgid "Choose a CSV or JSON file."
+msgstr ""
+
+#: src/CarbonImport.php:131
+msgid ""
+"Only .csv, .txt, .json and .jsonl files, compressed with gzip or not, are "
+"accepted."
+msgstr ""
+
+#: src/CarbonImport.php:350
+msgid "AWS Data Exports, carbon emissions"
+msgstr ""
+
+#: src/CarbonImport.php:351
+msgid "Azure Carbon optimization, report by resource"
+msgstr ""
+
+#: src/CarbonImport.php:352
+msgid "Google Cloud Carbon Footprint"
+msgstr ""
+
+#: src/CarbonImport.php:363
+msgid ""
+"This file is not one of the carbon files read here: see the accepted files "
+"below."
+msgstr ""
+
+#: src/CarbonImport.php:367
+msgid ""
+"This Azure report is not the one by resource: ask for ItemDetailsReport with "
+"the Resource category."
+msgstr ""
+
+#: src/CarbonImport.php:371
+msgid ""
+"This Azure answer is only one page of the report: gather all the pages in "
+"one file first."
+msgstr ""
+
+#: src/CarbonImport.php:375
+msgid ""
+"Azure does not write the month in its report: choose the month, then upload "
+"the file again."
+msgstr ""
+
+#: src/CarbonImport.php:379
+msgid ""
+"Azure does not write the scopes in its report: confirm that scopes 1, 2 and "
+"3 were requested."
+msgstr ""
+
+#: src/CarbonImport.php:383
+msgid ""
+"The file mixes two versions of the provider method for the same month: "
+"import the latest one only."
+msgstr ""
+
+#: src/CarbonImport.php:386
+msgid "Unreadable line."
+msgstr ""
+
+#: src/CarbonImport.php:387
+msgid "The period is not one whole month."
+msgstr ""
+
+#: src/CarbonImport.php:388
+msgid "Unknown unit: only metric tons (MTCO2e) are documented by AWS."
+msgstr ""
+
+#: src/CarbonImport.php:389
+msgid "The account, project or subscription is missing."
+msgstr ""
+
+#: src/CarbonImport.php:390
+msgid "Missing or invalid emission (expected zero or more)."
+msgstr ""
+
+#: src/CarbonImport.php:391
+msgid "The same line appears twice with different values."
 msgstr ""
 
 #: src/ChargebackRule.php:75
@@ -1443,22 +1701,10 @@ msgstr ""
 msgid "Provider service"
 msgstr ""
 
-#: src/ChargebackRule.php:79 src/ChargebackRule.php:108 src/CostBudget.php:92
-#: src/CostView.php:135 src/NotificationTargetCostAnomaly.php:75
-#: src/VirtualTag.php:100 templates/_ai_accounts.html.twig
-#: templates/commitments.html.twig templates/costviews.html.twig
-#: templates/dependency.html.twig templates/import.html.twig
-#: templates/recommendations.html.twig templates/resource_tab.html.twig
+#: src/ChargebackRule.php:80 src/ChargebackRule.php:109 src/CostBudget.php:94
+#: src/CostView.php:137 src/VirtualTag.php:101 templates/carbonimport.html.twig
+#: templates/costviews.html.twig templates/import.html.twig
 #: templates/resources.html.twig templates/ticket_recommendation.html.twig
-#: templates/ticket_underused.html.twig
-#: templates/underused_ticket_tab.html.twig
-msgid "Provider"
-msgstr ""
-
-#: src/ChargebackRule.php:80 src/ChargebackRule.php:109 src/CostBudget.php:93
-#: src/CostView.php:137 src/VirtualTag.php:101 templates/costviews.html.twig
-#: templates/import.html.twig templates/resources.html.twig
-#: templates/ticket_recommendation.html.twig
 #: templates/ticket_underused.html.twig
 msgid "Account"
 msgstr ""
@@ -1483,7 +1729,7 @@ msgstr ""
 msgid "Only the unallocated costs"
 msgstr ""
 
-#: src/ChargebackRule.php:112 src/CostBudget.php:95
+#: src/ChargebackRule.php:112 src/CostBudget.php:96
 msgid "Tag (key=value)"
 msgstr ""
 
@@ -1709,62 +1955,62 @@ msgstr ""
 msgid "%1$d cost series checked, %2$d new anomalies"
 msgstr ""
 
-#: src/CostBudget.php:62 templates/ticket_budget.html.twig
+#: src/CostBudget.php:63 templates/ticket_budget.html.twig
 msgid "Budget"
 msgid_plural "Budgets"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/CostBudget.php:91
+#: src/CostBudget.php:92
 msgid "Whole entity"
 msgstr ""
 
-#: src/CostBudget.php:105
+#: src/CostBudget.php:106
 msgid "Monthly"
 msgstr ""
 
-#: src/CostBudget.php:106
+#: src/CostBudget.php:107
 msgid "Quarterly"
 msgstr ""
 
-#: src/CostBudget.php:107
+#: src/CostBudget.php:108
 msgid "Yearly"
 msgstr ""
 
-#: src/CostBudget.php:119
+#: src/CostBudget.php:120
 msgid "Exceeded"
 msgstr ""
 
-#: src/CostBudget.php:120 src/CostBudget.php:136 src/TimeCredit.php:122
-#: src/TimeCredit.php:148
+#: src/CostBudget.php:121 src/CostBudget.php:137 src/TimeCredit.php:123
+#: src/TimeCredit.php:149
 msgid "Warning threshold reached"
 msgstr ""
 
-#: src/CostBudget.php:122
+#: src/CostBudget.php:123
 msgid "At risk: projection above budget"
 msgstr ""
 
-#: src/CostBudget.php:125
+#: src/CostBudget.php:126
 msgid "Within budget"
 msgstr ""
 
-#: src/CostBudget.php:138
+#: src/CostBudget.php:139
 msgid "Projection above budget"
 msgstr ""
 
-#: src/CostBudget.php:178
+#: src/CostBudget.php:179
 msgid "Give the budget a name."
 msgstr ""
 
-#: src/CostBudget.php:192
+#: src/CostBudget.php:193
 msgid "Give the provider, account, cost center or tag the budget applies to."
 msgstr ""
 
-#: src/CostBudget.php:206
+#: src/CostBudget.php:207
 msgid "Give a budget amount above zero."
 msgstr ""
 
-#: src/CostBudget.php:428
+#: src/CostBudget.php:430
 msgid "Compares each budget with the imported costs and sends the alerts"
 msgstr ""
 
@@ -1796,15 +2042,6 @@ msgstr ""
 
 #: src/CostView.php:125
 msgid "Last 12 months"
-msgstr ""
-
-#: src/CostView.php:136 src/NotificationTargetCostAnomaly.php:76
-#: templates/commitments.html.twig templates/containercosts.html.twig
-#: templates/costviews.html.twig templates/import.html.twig
-#: templates/recommendations.html.twig templates/resource_tab.html.twig
-#: templates/resources.html.twig templates/ticket_underused.html.twig
-#: templates/underused_ticket_tab.html.twig
-msgid "Service"
 msgstr ""
 
 #: src/CostView.php:138 src/Resource.php:49 templates/import.html.twig
@@ -1880,7 +2117,7 @@ msgstr ""
 msgid "Not sent: no email address, or notification turned off"
 msgstr ""
 
-#: src/DashboardCards.php:70 src/Menu.php:82
+#: src/DashboardCards.php:70 src/Menu.php:85
 msgid "FinOps"
 msgstr ""
 
@@ -1997,10 +2234,6 @@ msgstr ""
 
 #: src/DashboardCards.php:483
 msgid "Cost sources whose last reading failed"
-msgstr ""
-
-#: src/DashboardCards.php:522 templates/forecast.html.twig
-msgid "Not specified"
 msgstr ""
 
 #: src/EntraPrincipalInput.php:42
@@ -2616,23 +2849,23 @@ msgstr[1] ""
 msgid "Reads the Microsoft 365 licenses of the tenants marked for it"
 msgstr ""
 
-#: src/Menu.php:149 templates/forecast.html.twig
+#: src/Menu.php:152 templates/forecast.html.twig
 msgid "Costs"
 msgstr ""
 
-#: src/Menu.php:165
+#: src/Menu.php:168
 msgid "Anomalies"
 msgstr ""
 
-#: src/Menu.php:171 src/SetupWizard.php:148
+#: src/Menu.php:174 src/SetupWizard.php:148
 msgid "Allocation"
 msgstr ""
 
-#: src/Menu.php:177 templates/commitments.html.twig
+#: src/Menu.php:180 templates/commitments.html.twig
 msgid "Optimization"
 msgstr ""
 
-#: src/Menu.php:184
+#: src/Menu.php:187
 msgid "Import"
 msgstr ""
 
@@ -3127,7 +3360,7 @@ msgid "Migrate to Graviton"
 msgstr ""
 
 #: src/ProviderRecommendation.php:561 templates/_exchange_rates.html.twig
-#: templates/import.html.twig
+#: templates/carbonimport.html.twig templates/import.html.twig
 msgid "Delete"
 msgstr ""
 
@@ -3788,7 +4021,7 @@ msgid "Flat fee"
 msgstr ""
 
 #: src/SupportStatement.php:633 src/SupportUncovered.php:286
-#: src/TimeCredit.php:591
+#: src/TimeCredit.php:593
 msgid "Ticket ID"
 msgstr ""
 
@@ -3796,7 +4029,7 @@ msgstr ""
 msgid "Duration (minutes)"
 msgstr ""
 
-#: src/SupportStatement.php:634 src/TimeCredit.php:592
+#: src/SupportStatement.php:634 src/TimeCredit.php:594
 #: templates/_timecredit.html.twig templates/_timecredit_rates.html.twig
 #: templates/customercredits.html.twig templates/pdf/supportstatement.html.twig
 #: templates/supporttime.html.twig
@@ -3809,7 +4042,7 @@ msgid "Billing"
 msgstr ""
 
 #: src/SupportStatement.php:635 src/SupportUncovered.php:288
-#: src/TimeCredit.php:592 templates/_timecredit.html.twig
+#: src/TimeCredit.php:594 templates/_timecredit.html.twig
 #: templates/customercredits.html.twig templates/pdf/supportstatement.html.twig
 #: templates/supporttime.html.twig templates/supportuncovered.html.twig
 msgid "Duration (hours)"
@@ -3861,8 +4094,8 @@ msgstr ""
 msgid "Tasks already in a closed statement"
 msgstr ""
 
-#: src/SupportUncovered.php:289 templates/containercosts.html.twig
-#: templates/supportuncovered.html.twig
+#: src/SupportUncovered.php:289 templates/carbon.html.twig
+#: templates/containercosts.html.twig templates/supportuncovered.html.twig
 msgid "Reason"
 msgstr ""
 
@@ -3870,96 +4103,96 @@ msgstr ""
 msgid "Time credits that could apply"
 msgstr ""
 
-#: src/TimeCredit.php:53
+#: src/TimeCredit.php:54
 msgid "Time credit"
 msgid_plural "Time credits"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/TimeCredit.php:80
+#: src/TimeCredit.php:81
 msgid "Hours"
 msgstr ""
 
-#: src/TimeCredit.php:81
+#: src/TimeCredit.php:82
 msgid "Days"
 msgstr ""
 
-#: src/TimeCredit.php:93
+#: src/TimeCredit.php:94
 msgid "hours"
 msgstr ""
 
-#: src/TimeCredit.php:94
+#: src/TimeCredit.php:95
 msgid "days"
 msgstr ""
 
-#: src/TimeCredit.php:103
+#: src/TimeCredit.php:104
 msgid "Exact duration of each task"
 msgstr ""
 
-#: src/TimeCredit.php:105
+#: src/TimeCredit.php:106
 #, php-format
 msgid "Each task rounded up to %d minutes"
 msgstr ""
 
-#: src/TimeCredit.php:119 templates/timecredits.html.twig
+#: src/TimeCredit.php:120 templates/timecredits.html.twig
 msgid "Overrun"
 msgstr ""
 
-#: src/TimeCredit.php:120
+#: src/TimeCredit.php:121
 msgid "Used up"
 msgstr ""
 
-#: src/TimeCredit.php:125
+#: src/TimeCredit.php:126
 msgid "Within the credit"
 msgstr ""
 
-#: src/TimeCredit.php:126
+#: src/TimeCredit.php:127
 msgid "Nothing consumed yet"
 msgstr ""
 
-#: src/TimeCredit.php:136 templates/_timecredit_rates.html.twig
+#: src/TimeCredit.php:137 templates/_timecredit_rates.html.twig
 msgid "Upcoming"
 msgstr ""
 
-#: src/TimeCredit.php:137 templates/unitcosts.html.twig
+#: src/TimeCredit.php:138 templates/unitcosts.html.twig
 msgid "In progress"
 msgstr ""
 
-#: src/TimeCredit.php:138 templates/commitments.html.twig
+#: src/TimeCredit.php:139 templates/commitments.html.twig
 msgid "Ended"
 msgstr ""
 
-#: src/TimeCredit.php:149 src/TimeCreditMonitor.php:51
+#: src/TimeCredit.php:150 src/TimeCreditMonitor.php:51
 msgid "Time credit used up"
 msgstr ""
 
-#: src/TimeCredit.php:176
+#: src/TimeCredit.php:177
 msgid "Choose the contract of the time credit."
 msgstr ""
 
-#: src/TimeCredit.php:188
+#: src/TimeCredit.php:189
 msgid "Give the time credit a name."
 msgstr ""
 
-#: src/TimeCredit.php:203
+#: src/TimeCredit.php:204
 msgid "Give the number of hours or days bought, above zero."
 msgstr ""
 
-#: src/TimeCredit.php:263
+#: src/TimeCredit.php:264
 msgid ""
 "Give the first and last day of the period, the last day after the first."
 msgstr ""
 
-#: src/TimeCredit.php:592 templates/_timecredit.html.twig
+#: src/TimeCredit.php:594 templates/_timecredit.html.twig
 #: templates/customercredits.html.twig
 msgid "Counted (hours)"
 msgstr ""
 
-#: src/TimeCredit.php:593
+#: src/TimeCredit.php:595
 msgid "Not counted because"
 msgstr ""
 
-#: src/TimeCredit.php:620
+#: src/TimeCredit.php:622
 msgid ""
 "Compares each time credit with the duration of the tasks and sends the alerts"
 msgstr ""
@@ -4281,11 +4514,6 @@ msgid_plural "Virtual tags"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/VirtualTag.php:103 templates/_file_sources.html.twig
-#: templates/ticket_recommendation.html.twig
-msgid "Region"
-msgstr ""
-
 #: src/VirtualTag.php:104
 msgid "Resource name or ID"
 msgstr ""
@@ -4450,7 +4678,7 @@ msgid ""
 msgstr ""
 
 #: templates/_accounting_export.html.twig templates/_files_read.html.twig
-#: templates/import.html.twig
+#: templates/carbonimport.html.twig templates/import.html.twig
 msgid "Date"
 msgstr ""
 
@@ -4495,7 +4723,7 @@ msgid ""
 msgstr ""
 
 #: templates/_accounting_export.html.twig templates/_files_read.html.twig
-#: templates/import.html.twig
+#: templates/carbonimport.html.twig templates/import.html.twig
 msgid "Result"
 msgstr ""
 
@@ -5051,6 +5279,113 @@ msgstr ""
 msgid "Which service principal?"
 msgstr ""
 
+#: templates/_config_carbon.html.twig
+msgid "Add the factor set"
+msgstr ""
+
+#: templates/_config_carbon.html.twig
+msgid "Add your own factor set"
+msgstr ""
+
+#: templates/_config_carbon.html.twig
+msgid "Address or reference of the publication, shown next to each estimate."
+msgstr ""
+
+#: templates/_config_carbon.html.twig
+msgid ""
+"Adds a Carbon button in Management > FinOps > Costs, and the import of the "
+"provider files in the Import tab."
+msgstr ""
+
+#: templates/_config_carbon.html.twig
+msgid ""
+"An estimate multiplies the amount spent by a factor: it gives an order of "
+"magnitude, not a measure. The closed months keep the set in use when they "
+"were closed."
+msgstr ""
+
+#: templates/_config_carbon.html.twig
+msgid "Available factor sets"
+msgstr ""
+
+#: templates/_config_carbon.html.twig templates/_exchange_rates.html.twig
+#: templates/import.html.twig templates/unitcosts.html.twig
+msgid "CSV file"
+msgstr ""
+
+#: templates/_config_carbon.html.twig
+msgid "Carbon footprint"
+msgstr ""
+
+#: templates/_config_carbon.html.twig
+msgid "Columns:"
+msgstr ""
+
+#: templates/_config_carbon.html.twig
+#, php-format
+msgid "Delete the factor set %s"
+msgstr ""
+
+#: templates/_config_carbon.html.twig
+msgid "Example with fictitious values."
+msgstr ""
+
+#: templates/_config_carbon.html.twig
+msgid "Factor set of the estimates"
+msgstr ""
+
+#: templates/_config_carbon.html.twig templates/carbon.html.twig
+#: templates/config.html.twig
+msgid "License"
+msgstr ""
+
+#: templates/_config_carbon.html.twig
+msgid "None: nothing is estimated"
+msgstr ""
+
+#: templates/_config_carbon.html.twig
+msgid ""
+"One factor per line, in kg CO2e per unit of currency spent. Leave service or "
+"region empty for all of them; * as provider means every provider, except on-"
+"premises machines."
+msgstr ""
+
+#: templates/_config_carbon.html.twig templates/_config_native.html.twig
+msgid "Open the page"
+msgstr ""
+
+#: templates/_config_carbon.html.twig
+msgid "Published on"
+msgstr ""
+
+#: templates/_config_carbon.html.twig
+msgid "Show the carbon footprint"
+msgstr ""
+
+#: templates/_config_carbon.html.twig
+msgid ""
+"Shows emissions in kg CO2e next to the costs: the figures given by the "
+"providers, and, if you choose a factor set, an estimate for the costs "
+"without a provider figure. The two are never added together."
+msgstr ""
+
+#: templates/_config_carbon.html.twig templates/carbon.html.twig
+#: templates/config.html.twig
+msgid "Source"
+msgstr ""
+
+#: templates/_config_carbon.html.twig
+msgid ""
+"The set supplied with the plugin is one United States average for data "
+"processing and hosting: 0.093 kg CO2e per 2022 dollar. It applies to AWS, "
+"Azure, Google Cloud, OVHcloud and Scaleway, and knows neither the region nor "
+"the service. A cost in another currency needs its exchange rate."
+msgstr ""
+
+#: templates/_config_carbon.html.twig templates/config.html.twig
+msgid "Version"
+msgstr ""
+
 #: templates/_config_native.html.twig
 msgid "Costs of the GLPI contracts and licenses"
 msgstr ""
@@ -5068,10 +5403,6 @@ msgid ""
 "GLPI stores no currency with its amounts: give the one you use (EUR, "
 "USD...). Nothing is converted, and costs in another currency stay in their "
 "own table. The closed months keep their currency."
-msgstr ""
-
-#: templates/_config_native.html.twig
-msgid "Open the page"
 msgstr ""
 
 #: templates/_config_native.html.twig
@@ -5269,11 +5600,6 @@ msgstr ""
 msgid "Rate of the month"
 msgstr ""
 
-#: templates/_converted_services.html.twig templates/containercosts.html.twig
-#: templates/servicecosts.html.twig
-msgid "Application"
-msgstr ""
-
 #: templates/_converted_services.html.twig
 #, php-format
 msgid "Not converted: %s"
@@ -5334,13 +5660,8 @@ msgstr ""
 msgid "Same page: \"Application (client) ID\"."
 msgstr ""
 
-#: templates/_exchange_rates.html.twig templates/import.html.twig
-#: templates/unitcosts.html.twig
-msgid "CSV file"
-msgstr ""
-
-#: templates/_exchange_rates.html.twig templates/import.html.twig
-#: templates/opencost_costs.html.twig
+#: templates/_exchange_rates.html.twig templates/carbonimport.html.twig
+#: templates/import.html.twig templates/opencost_costs.html.twig
 msgid "Closed month"
 msgstr ""
 
@@ -5625,17 +5946,20 @@ msgid_plural "%d new lines"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/_files_read.html.twig templates/import.html.twig
+#: templates/_files_read.html.twig templates/carbonimport.html.twig
+#: templates/import.html.twig
 #, php-format
 msgid "%s already imported"
 msgstr ""
 
-#: templates/_files_read.html.twig templates/import.html.twig
+#: templates/_files_read.html.twig templates/carbonimport.html.twig
+#: templates/import.html.twig
 #, php-format
 msgid "%s in a closed month"
 msgstr ""
 
-#: templates/_files_read.html.twig templates/import.html.twig
+#: templates/_files_read.html.twig templates/carbonimport.html.twig
+#: templates/import.html.twig
 #, php-format
 msgid "%s rejected"
 msgstr ""
@@ -5644,7 +5968,8 @@ msgstr ""
 msgid "Already read"
 msgstr ""
 
-#: templates/_files_read.html.twig templates/import.html.twig
+#: templates/_files_read.html.twig templates/carbonimport.html.twig
+#: templates/import.html.twig
 msgid "File"
 msgstr ""
 
@@ -7558,11 +7883,11 @@ msgid ""
 "import or a new threshold updates them."
 msgstr ""
 
-#: templates/anomalies.html.twig templates/commitments.html.twig
-#: templates/containercosts.html.twig templates/dependency.html.twig
-#: templates/nativecosts.html.twig templates/optimization.html.twig
-#: templates/recommendations.html.twig templates/servicecosts.html.twig
-#: templates/timecredits.html.twig
+#: templates/anomalies.html.twig templates/carbon.html.twig
+#: templates/commitments.html.twig templates/containercosts.html.twig
+#: templates/dependency.html.twig templates/nativecosts.html.twig
+#: templates/optimization.html.twig templates/recommendations.html.twig
+#: templates/servicecosts.html.twig templates/timecredits.html.twig
 msgid "Filter"
 msgstr ""
 
@@ -7994,6 +8319,390 @@ msgstr ""
 msgid "projection"
 msgstr ""
 
+#: templates/carbon.html.twig
+#, php-format
+msgid "%1$s %% of the costs in %2$s"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid ""
+"A provider may use one name in its bill and another in its carbon file: the "
+"cost and the emissions are then on two lines, and \"given on another line\" "
+"says so."
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "An administrator can turn it on in the settings of the plugin."
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid ""
+"An estimate follows the net amount paid: a credit or a discount lowers it, "
+"taxes raise it."
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid ""
+"Average of the United States for data processing and hosting, 0.093 kg CO2e "
+"per 2022 dollar, for the whole supply chain. It knows neither the region nor "
+"the service, and prices since 2022 are not corrected."
+msgstr ""
+
+#: templates/carbon.html.twig templates/dependency.html.twig
+#: templates/servicecosts.html.twig
+msgid "Complete months"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Cost without carbon data"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Costs and emissions"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Costs without carbon data"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Detail by"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid ""
+"Each provider calculates its figures with its own method and shares them "
+"between its customers. They cover scopes 1, 2 and 3 of the provider, which "
+"are your scope 3."
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Enter the rates"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid ""
+"Estimate = amount spent x factor (spend-based method). It gives an order of "
+"magnitude and changes with prices, not only with usage: a lower price is not "
+"a lower emission."
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Estimated figure"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Estimates"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Estimates, not measured"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Export as CSV"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid ""
+"First look at the share of the costs without data. Read the provider figures "
+"and the estimates separately: they are not calculated the same way."
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Given"
+msgstr ""
+
+#: templates/carbon.html.twig templates/carbonimport.html.twig
+#: templates/import.html.twig
+msgid "Import a carbon file"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid ""
+"Market-based: takes into account the electricity contracts of the provider. "
+"Location-based: uses the average electricity of the place. These are two "
+"views of the same emissions: never add them."
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Method of the provider"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Methods, sources and scopes"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Months given"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid ""
+"No cost and no emission on these months. Choose a longer period, or import "
+"costs."
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "No factor was used on these months."
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "No provider file imported on these months."
+msgstr ""
+
+#: templates/carbon.html.twig templates/opencost_costs.html.twig
+#: templates/resources.html.twig
+msgid "None"
+msgstr ""
+
+#: templates/carbon.html.twig templates/recommendations.html.twig
+msgid "Not given"
+msgstr ""
+
+#: templates/carbon.html.twig
+#, php-format
+msgid ""
+"Only the first %1$d of %2$d lines are listed; the totals and the CSV export "
+"include them all."
+msgstr ""
+
+#: templates/carbon.html.twig templates/nativecosts.html.twig
+msgid "Open the settings"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Provider figure"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Provider figures"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Scopes"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid ""
+"Some provider files give no figure by resource. The total of the account is "
+"then shared between its costs, in proportion: it becomes an estimate, in the "
+"orange column."
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid ""
+"The Carbon plugin of GLPI is active: it calculates the footprint of the "
+"computers, monitors and network equipment. Those emissions are not repeated "
+"here."
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "The carbon footprint is turned off"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid ""
+"The provider figures and the estimates are not added together: different "
+"methods, different scopes. A cost is in one of the three parts only."
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid ""
+"This page shows the emissions linked to your costs, in kg CO2e, for complete "
+"months."
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Total of each column"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Turn it on in the settings"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Version of the method"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "Why some costs have no carbon data"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "amount spent x factor"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "calculated by the provider"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "given on another line"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "neither given nor estimated"
+msgstr ""
+
+#: templates/carbon.html.twig
+msgid "not measured"
+msgstr ""
+
+#: templates/carbonimport.html.twig
+#, php-format
+msgid "%s corrected"
+msgstr ""
+
+#: templates/carbonimport.html.twig templates/import.html.twig
+#, php-format
+msgid "%s new lines"
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid "AWS Data Exports, Carbon emissions table, CSV format."
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid "Accepted files"
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid "Azure only"
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid ""
+"Bring the emissions calculated by AWS, Azure or Google Cloud into GLPI, to "
+"read them next to the costs."
+msgstr ""
+
+#: templates/carbonimport.html.twig
+#, php-format
+msgid "CSV or JSON file, %s MB at most."
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid ""
+"Carbon Footprint export to BigQuery: the table in JSON format, or the result "
+"of the query published by Google in CSV or JSON. That query only gives the "
+"location-based figures."
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid "Carbon import log"
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid ""
+"Carbon optimization, report by resource (ItemDetailsReport) from the API or "
+"the script published by Microsoft, JSON format. The CSV file of the Azure "
+"portal is not read: its columns are not documented."
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid "Choose the entity that holds the costs of this account."
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid "Delete this import and its carbon figures?"
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid "Documentation"
+msgstr ""
+
+#: templates/carbonimport.html.twig
+#, php-format
+msgid "Figures of an older method to remove: %s"
+msgstr ""
+
+#: templates/carbonimport.html.twig
+#, php-format
+msgid "Figures to correct: %s"
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid "File of the provider"
+msgstr ""
+
+#: templates/carbonimport.html.twig templates/import.html.twig
+msgid "First new lines"
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid "Import these figures"
+msgstr ""
+
+#: templates/carbonimport.html.twig templates/import.html.twig
+#, php-format
+msgid "Line %1$s: %2$s"
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid "Location-based (kg CO2e)"
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid "Market-based (kg CO2e)"
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid "Month of the report"
+msgstr ""
+
+#: templates/carbonimport.html.twig templates/import.html.twig
+msgid "Months"
+msgstr ""
+
+#: templates/carbonimport.html.twig templates/import.html.twig
+#, php-format
+msgid ""
+"Months already exported and closed: %s. Their lines will not be imported; "
+"the month must be reopened first (Management > FinOps > Allocation)."
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid "No carbon file imported yet."
+msgstr ""
+
+#: templates/carbonimport.html.twig
+#, php-format
+msgid "Older method than the figures already here, ignored: %s"
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid "Open the Carbon view"
+msgstr ""
+
+#: templates/carbonimport.html.twig templates/import.html.twig
+msgid "Preview"
+msgstr ""
+
+#: templates/carbonimport.html.twig templates/import.html.twig
+msgid "Preview before import"
+msgstr ""
+
+#: templates/carbonimport.html.twig templates/import.html.twig
+msgid "Rejected lines"
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid ""
+"The Azure report says neither its month nor its scopes: give them here. "
+"Leave empty for the other providers."
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid "The report was requested with scopes 1, 2 and 3"
+msgstr ""
+
+#: templates/carbonimport.html.twig
+msgid ""
+"Upload the file of the provider, check the preview, then confirm. Importing "
+"it again corrects the figures without duplicates."
+msgstr ""
+
 #: templates/commitments.html.twig
 #, php-format
 msgid "%d day left"
@@ -8262,10 +8971,6 @@ msgid ""
 msgstr ""
 
 #: templates/config.html.twig
-msgid "License"
-msgstr ""
-
-#: templates/config.html.twig
 msgid "Low CPU threshold (%)"
 msgstr ""
 
@@ -8367,10 +9072,6 @@ msgid ""
 msgstr ""
 
 #: templates/config.html.twig
-msgid "Source"
-msgstr ""
-
-#: templates/config.html.twig
 msgid ""
 "Tag keys every resource should carry, separated by commas (for example "
 "owner, cost-center, env). Letter case is ignored. Leave empty to turn the "
@@ -8412,10 +9113,6 @@ msgid ""
 "Uses the \"FinOps - Cost anomaly\" notification, whose recipients are set in "
 "Setup > Notifications. Off: anomalies are only listed in Management > FinOps "
 "> Anomalies."
-msgstr ""
-
-#: templates/config.html.twig
-msgid "Version"
 msgstr ""
 
 #: templates/containercosts.html.twig
@@ -8820,10 +9517,6 @@ msgstr ""
 msgid "Business processes"
 msgstr ""
 
-#: templates/dependency.html.twig templates/servicecosts.html.twig
-msgid "Complete months"
-msgstr ""
-
 #: templates/dependency.html.twig
 msgid ""
 "Cost of the assets linked to the process in GRC Manager and to a resource in "
@@ -9057,11 +9750,6 @@ msgid "in progress"
 msgstr ""
 
 #: templates/import.html.twig
-#, php-format
-msgid "%s new lines"
-msgstr ""
-
-#: templates/import.html.twig
 msgid "AWS CUR format"
 msgstr ""
 
@@ -9115,6 +9803,12 @@ msgid "CSV or text file, %s MB at most."
 msgstr ""
 
 #: templates/import.html.twig
+msgid ""
+"Carbon figures of AWS, Azure and Google Cloud: they are imported on their "
+"own page."
+msgstr ""
+
+#: templates/import.html.twig
 msgid "Corrections"
 msgstr ""
 
@@ -9162,10 +9856,6 @@ msgid ""
 msgstr ""
 
 #: templates/import.html.twig
-msgid "First new lines"
-msgstr ""
-
-#: templates/import.html.twig
 msgid "Google Cloud, detailed export"
 msgstr ""
 
@@ -9186,39 +9876,11 @@ msgid "Import the new lines"
 msgstr ""
 
 #: templates/import.html.twig
-#, php-format
-msgid "Line %1$s: %2$s"
-msgstr ""
-
-#: templates/import.html.twig
-msgid "Months"
-msgstr ""
-
-#: templates/import.html.twig
-#, php-format
-msgid ""
-"Months already exported and closed: %s. Their lines will not be imported; "
-"the month must be reopened first (Management > FinOps > Allocation)."
-msgstr ""
-
-#: templates/import.html.twig
 msgid "New costs"
 msgstr ""
 
 #: templates/import.html.twig
 msgid "No import yet."
-msgstr ""
-
-#: templates/import.html.twig
-msgid "Preview"
-msgstr ""
-
-#: templates/import.html.twig
-msgid "Preview before import"
-msgstr ""
-
-#: templates/import.html.twig
-msgid "Rejected lines"
 msgstr ""
 
 #: templates/import.html.twig
@@ -9561,10 +10223,6 @@ msgid "No end date"
 msgstr ""
 
 #: templates/nativecosts.html.twig
-msgid "Open the settings"
-msgstr ""
-
-#: templates/nativecosts.html.twig
 msgid ""
 "Renewed contract: nothing is added until a new cost line is entered in GLPI."
 msgstr ""
@@ -9676,10 +10334,6 @@ msgstr ""
 msgid ""
 "No imported cost matches \"%1$s: %2$s\" for this month: there is nothing to "
 "split yet."
-msgstr ""
-
-#: templates/opencost_costs.html.twig templates/resources.html.twig
-msgid "None"
 msgstr ""
 
 #: templates/opencost_costs.html.twig
@@ -9947,6 +10601,10 @@ msgid ""
 "Amounts in different currencies are never added up: one table per currency."
 msgstr ""
 
+#: templates/overview.html.twig
+msgid "Carbon"
+msgstr ""
+
 #: templates/overview.html.twig templates/virtualtags.html.twig
 msgid "Cost lines"
 msgstr ""
@@ -10106,10 +10764,6 @@ msgstr ""
 
 #: templates/recommendations.html.twig
 msgid "No recommendation in this list."
-msgstr ""
-
-#: templates/recommendations.html.twig
-msgid "Not given"
 msgstr ""
 
 #: templates/recommendations.html.twig

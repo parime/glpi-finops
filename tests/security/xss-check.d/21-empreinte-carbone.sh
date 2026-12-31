@@ -18,4 +18,4 @@ for group in month provider service region application; do
   check "empreinte carbone par $group" "$P/carbon.php?group=$group"
 done
 check "imports des émissions" "$P/carbonimport.php"
-check "jeux de facteurs d'émission" "$P/config.php"
+check "jeux de facteurs d'émission" "$P/config.php?tab=general"

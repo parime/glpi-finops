@@ -10037,3 +10037,407 @@ msgstr "Your profile cannot read the services of the Docker Inventory plugin."
 
 msgid "of which oversized"
 msgstr "of which oversized"
+
+msgid "Unknown factor set: nothing saved."
+msgstr "Unknown factor set: nothing saved."
+
+msgid "Nothing saved: these lines of the file are not valid: %s."
+msgstr "Nothing saved: these lines of the file are not valid: %s."
+
+msgid "Factor set added. Choose it in the list above to use it."
+msgstr "Factor set added. Choose it in the list above to use it."
+
+msgid "This name and version already exist: give the new set another version."
+msgstr "This name and version already exist: give the new set another version."
+
+msgid "Nothing saved: fill in every field, with at least one factor."
+msgstr "Nothing saved: fill in every field, with at least one factor."
+
+msgid "Factor set deleted."
+msgstr "Factor set deleted."
+
+msgid "This set is in use, or kept by a closed month: it cannot be deleted."
+msgstr "This set is in use, or kept by a closed month: it cannot be deleted."
+
+msgid "Unknown factor set: nothing deleted."
+msgstr "Unknown factor set: nothing deleted."
+
+msgid "No valid carbon line in the file."
+msgstr "No valid carbon line in the file."
+
+msgid "Import done: %1$d new lines, %2$d corrected, %3$d already known, %4$d not imported."
+msgstr "Import done: %1$d new lines, %2$d corrected, %3$d already known, %4$d not imported."
+
+msgid "Import deleted with its carbon figures."
+msgstr "Import deleted with its carbon figures."
+
+msgid "Market-based"
+msgstr "Market-based"
+
+msgid "Location-based"
+msgstr "Location-based"
+
+msgid "The provider does not give this method: try the other one in the filter above."
+msgstr "The provider does not give this method: try the other one in the filter above."
+
+msgid "The provider file of the month does not contain this account or resource."
+msgstr "The provider file of the month does not contain this account or resource."
+
+msgid "The total of the account cannot be shared: costs in several currencies, or credits above the costs."
+msgstr "The total of the account cannot be shared: costs in several currencies, or credits above the costs."
+
+msgid "No provider file, and no emission factor set chosen."
+msgstr "No provider file, and no emission factor set chosen."
+
+msgid "On-premises machines: not estimated from their cost. The Carbon plugin of GLPI covers computers."
+msgstr "On-premises machines: not estimated from their cost. The Carbon plugin of GLPI covers computers."
+
+msgid "No provider file, and no factor for this provider in the set."
+msgstr "No provider file, and no factor for this provider in the set."
+
+msgid "No provider file, and the exchange rate towards the currency of the factor is missing."
+msgstr "No provider file, and the exchange rate towards the currency of the factor is missing."
+
+msgid "Total of the provider shared by cost"
+msgstr "Total of the provider shared by cost"
+
+msgid "Without a visible application"
+msgstr "Without a visible application"
+
+msgid "Cost (%s)"
+msgstr "Cost (%s)"
+
+msgid "Cost without carbon data (%s)"
+msgstr "Cost without carbon data (%s)"
+
+msgid "Method of the provider figure"
+msgstr "Method of the provider figure"
+
+msgid "Provider figure (kg CO2e)"
+msgstr "Provider figure (kg CO2e)"
+
+msgid "Estimate, not measured (kg CO2e)"
+msgstr "Estimate, not measured (kg CO2e)"
+
+msgid "Source of the estimate"
+msgstr "Source of the estimate"
+
+msgid "Carbon import"
+msgid_plural "Carbon imports"
+msgstr[0] "Carbon import"
+msgstr[1] "Carbon imports"
+
+msgid "Choose a CSV or JSON file."
+msgstr "Choose a CSV or JSON file."
+
+msgid "Only .csv, .txt, .json and .jsonl files, compressed with gzip or not, are accepted."
+msgstr "Only .csv, .txt, .json and .jsonl files, compressed with gzip or not, are accepted."
+
+msgid "AWS Data Exports, carbon emissions"
+msgstr "AWS Data Exports, carbon emissions"
+
+msgid "Azure Carbon optimization, report by resource"
+msgstr "Azure Carbon optimization, report by resource"
+
+msgid "Google Cloud Carbon Footprint"
+msgstr "Google Cloud Carbon Footprint"
+
+msgid "This file is not one of the carbon files read here: see the accepted files below."
+msgstr "This file is not one of the carbon files read here: see the accepted files below."
+
+msgid "This Azure report is not the one by resource: ask for ItemDetailsReport with the Resource category."
+msgstr "This Azure report is not the one by resource: ask for ItemDetailsReport with the Resource category."
+
+msgid "This Azure answer is only one page of the report: gather all the pages in one file first."
+msgstr "This Azure answer is only one page of the report: gather all the pages in one file first."
+
+msgid "Azure does not write the month in its report: choose the month, then upload the file again."
+msgstr "Azure does not write the month in its report: choose the month, then upload the file again."
+
+msgid "Azure does not write the scopes in its report: confirm that scopes 1, 2 and 3 were requested."
+msgstr "Azure does not write the scopes in its report: confirm that scopes 1, 2 and 3 were requested."
+
+msgid "The file mixes two versions of the provider method for the same month: import the latest one only."
+msgstr "The file mixes two versions of the provider method for the same month: import the latest one only."
+
+msgid "Unreadable line."
+msgstr "Unreadable line."
+
+msgid "The period is not one whole month."
+msgstr "The period is not one whole month."
+
+msgid "Unknown unit: only metric tons (MTCO2e) are documented by AWS."
+msgstr "Unknown unit: only metric tons (MTCO2e) are documented by AWS."
+
+msgid "The account, project or subscription is missing."
+msgstr "The account, project or subscription is missing."
+
+msgid "Missing or invalid emission (expected zero or more)."
+msgstr "Missing or invalid emission (expected zero or more)."
+
+msgid "The same line appears twice with different values."
+msgstr "The same line appears twice with different values."
+
+msgid "Add the factor set"
+msgstr "Add the factor set"
+
+msgid "Add your own factor set"
+msgstr "Add your own factor set"
+
+msgid "Address or reference of the publication, shown next to each estimate."
+msgstr "Address or reference of the publication, shown next to each estimate."
+
+msgid "Adds a Carbon button in Management > FinOps > Costs, and the import of the provider files in the Import tab."
+msgstr "Adds a Carbon button in Management > FinOps > Costs, and the import of the provider files in the Import tab."
+
+msgid "An estimate multiplies the amount spent by a factor: it gives an order of magnitude, not a measure. The closed months keep the set in use when they were closed."
+msgstr "An estimate multiplies the amount spent by a factor: it gives an order of magnitude, not a measure. The closed months keep the set in use when they were closed."
+
+msgid "Available factor sets"
+msgstr "Available factor sets"
+
+msgid "Carbon footprint"
+msgstr "Carbon footprint"
+
+msgid "Columns:"
+msgstr "Columns:"
+
+msgid "Delete the factor set %s"
+msgstr "Delete the factor set %s"
+
+msgid "Example with fictitious values."
+msgstr "Example with fictitious values."
+
+msgid "Factor set of the estimates"
+msgstr "Factor set of the estimates"
+
+msgid "None: nothing is estimated"
+msgstr "None: nothing is estimated"
+
+msgid "One factor per line, in kg CO2e per unit of currency spent. Leave service or region empty for all of them; * as provider means every provider, except on-premises machines."
+msgstr "One factor per line, in kg CO2e per unit of currency spent. Leave service or region empty for all of them; * as provider means every provider, except on-premises machines."
+
+msgid "Published on"
+msgstr "Published on"
+
+msgid "Show the carbon footprint"
+msgstr "Show the carbon footprint"
+
+msgid "Shows emissions in kg CO2e next to the costs: the figures given by the providers, and, if you choose a factor set, an estimate for the costs without a provider figure. The two are never added together."
+msgstr "Shows emissions in kg CO2e next to the costs: the figures given by the providers, and, if you choose a factor set, an estimate for the costs without a provider figure. The two are never added together."
+
+msgid "The set supplied with the plugin is one United States average for data processing and hosting: 0.093 kg CO2e per 2022 dollar. It applies to AWS, Azure, Google Cloud, OVHcloud and Scaleway, and knows neither the region nor the service. A cost in another currency needs its exchange rate."
+msgstr "The set supplied with the plugin is one United States average for data processing and hosting: 0.093 kg CO2e per 2022 dollar. It applies to AWS, Azure, Google Cloud, OVHcloud and Scaleway, and knows neither the region nor the service. A cost in another currency needs its exchange rate."
+
+msgid "%1$s %% of the costs in %2$s"
+msgstr "%1$s %% of the costs in %2$s"
+
+msgid "A provider may use one name in its bill and another in its carbon file: the cost and the emissions are then on two lines, and \"given on another line\" says so."
+msgstr "A provider may use one name in its bill and another in its carbon file: the cost and the emissions are then on two lines, and \"given on another line\" says so."
+
+msgid "An administrator can turn it on in the settings of the plugin."
+msgstr "An administrator can turn it on in the settings of the plugin."
+
+msgid "An estimate follows the net amount paid: a credit or a discount lowers it, taxes raise it."
+msgstr "An estimate follows the net amount paid: a credit or a discount lowers it, taxes raise it."
+
+msgid "Average of the United States for data processing and hosting, 0.093 kg CO2e per 2022 dollar, for the whole supply chain. It knows neither the region nor the service, and prices since 2022 are not corrected."
+msgstr "Average of the United States for data processing and hosting, 0.093 kg CO2e per 2022 dollar, for the whole supply chain. It knows neither the region nor the service, and prices since 2022 are not corrected."
+
+msgid "Cost without carbon data"
+msgstr "Cost without carbon data"
+
+msgid "Costs and emissions"
+msgstr "Costs and emissions"
+
+msgid "Costs without carbon data"
+msgstr "Costs without carbon data"
+
+msgid "Detail by"
+msgstr "Detail by"
+
+msgid "Each provider calculates its figures with its own method and shares them between its customers. They cover scopes 1, 2 and 3 of the provider, which are your scope 3."
+msgstr "Each provider calculates its figures with its own method and shares them between its customers. They cover scopes 1, 2 and 3 of the provider, which are your scope 3."
+
+msgid "Enter the rates"
+msgstr "Enter the rates"
+
+msgid "Estimate = amount spent x factor (spend-based method). It gives an order of magnitude and changes with prices, not only with usage: a lower price is not a lower emission."
+msgstr "Estimate = amount spent x factor (spend-based method). It gives an order of magnitude and changes with prices, not only with usage: a lower price is not a lower emission."
+
+msgid "Estimates"
+msgstr "Estimates"
+
+msgid "Estimates, not measured"
+msgstr "Estimates, not measured"
+
+msgid "Export as CSV"
+msgstr "Export as CSV"
+
+msgid "First look at the share of the costs without data. Read the provider figures and the estimates separately: they are not calculated the same way."
+msgstr "First look at the share of the costs without data. Read the provider figures and the estimates separately: they are not calculated the same way."
+
+msgid "Given"
+msgstr "Given"
+
+msgid "Import a carbon file"
+msgstr "Import a carbon file"
+
+msgid "Market-based: takes into account the electricity contracts of the provider. Location-based: uses the average electricity of the place. These are two views of the same emissions: never add them."
+msgstr "Market-based: takes into account the electricity contracts of the provider. Location-based: uses the average electricity of the place. These are two views of the same emissions: never add them."
+
+msgid "Method of the provider"
+msgstr "Method of the provider"
+
+msgid "Methods, sources and scopes"
+msgstr "Methods, sources and scopes"
+
+msgid "Months given"
+msgstr "Months given"
+
+msgid "No cost and no emission on these months. Choose a longer period, or import costs."
+msgstr "No cost and no emission on these months. Choose a longer period, or import costs."
+
+msgid "No factor was used on these months."
+msgstr "No factor was used on these months."
+
+msgid "No provider file imported on these months."
+msgstr "No provider file imported on these months."
+
+msgid "Only the first %1$d of %2$d lines are listed; the totals and the CSV export include them all."
+msgstr "Only the first %1$d of %2$d lines are listed; the totals and the CSV export include them all."
+
+msgid "Provider figure"
+msgstr "Provider figure"
+
+msgid "Provider figures"
+msgstr "Provider figures"
+
+msgid "Scopes"
+msgstr "Scopes"
+
+msgid "Some provider files give no figure by resource. The total of the account is then shared between its costs, in proportion: it becomes an estimate, in the orange column."
+msgstr "Some provider files give no figure by resource. The total of the account is then shared between its costs, in proportion: it becomes an estimate, in the orange column."
+
+msgid "The Carbon plugin of GLPI is active: it calculates the footprint of the computers, monitors and network equipment. Those emissions are not repeated here."
+msgstr "The Carbon plugin of GLPI is active: it calculates the footprint of the computers, monitors and network equipment. Those emissions are not repeated here."
+
+msgid "The carbon footprint is turned off"
+msgstr "The carbon footprint is turned off"
+
+msgid "The provider figures and the estimates are not added together: different methods, different scopes. A cost is in one of the three parts only."
+msgstr "The provider figures and the estimates are not added together: different methods, different scopes. A cost is in one of the three parts only."
+
+msgid "This page shows the emissions linked to your costs, in kg CO2e, for complete months."
+msgstr "This page shows the emissions linked to your costs, in kg CO2e, for complete months."
+
+msgid "Total of each column"
+msgstr "Total of each column"
+
+msgid "Turn it on in the settings"
+msgstr "Turn it on in the settings"
+
+msgid "Version of the method"
+msgstr "Version of the method"
+
+msgid "Why some costs have no carbon data"
+msgstr "Why some costs have no carbon data"
+
+msgid "amount spent x factor"
+msgstr "amount spent x factor"
+
+msgid "calculated by the provider"
+msgstr "calculated by the provider"
+
+msgid "given on another line"
+msgstr "given on another line"
+
+msgid "neither given nor estimated"
+msgstr "neither given nor estimated"
+
+msgid "not measured"
+msgstr "not measured"
+
+msgid "%s corrected"
+msgstr "%s corrected"
+
+msgid "AWS Data Exports, Carbon emissions table, CSV format."
+msgstr "AWS Data Exports, Carbon emissions table, CSV format."
+
+msgid "Accepted files"
+msgstr "Accepted files"
+
+msgid "Azure only"
+msgstr "Azure only"
+
+msgid "Bring the emissions calculated by AWS, Azure or Google Cloud into GLPI, to read them next to the costs."
+msgstr "Bring the emissions calculated by AWS, Azure or Google Cloud into GLPI, to read them next to the costs."
+
+msgid "CSV or JSON file, %s MB at most."
+msgstr "CSV or JSON file, %s MB at most."
+
+msgid "Carbon Footprint export to BigQuery: the table in JSON format, or the result of the query published by Google in CSV or JSON. That query only gives the location-based figures."
+msgstr "Carbon Footprint export to BigQuery: the table in JSON format, or the result of the query published by Google in CSV or JSON. That query only gives the location-based figures."
+
+msgid "Carbon import log"
+msgstr "Carbon import log"
+
+msgid "Carbon optimization, report by resource (ItemDetailsReport) from the API or the script published by Microsoft, JSON format. The CSV file of the Azure portal is not read: its columns are not documented."
+msgstr "Carbon optimization, report by resource (ItemDetailsReport) from the API or the script published by Microsoft, JSON format. The CSV file of the Azure portal is not read: its columns are not documented."
+
+msgid "Choose the entity that holds the costs of this account."
+msgstr "Choose the entity that holds the costs of this account."
+
+msgid "Delete this import and its carbon figures?"
+msgstr "Delete this import and its carbon figures?"
+
+msgid "Documentation"
+msgstr "Documentation"
+
+msgid "Figures of an older method to remove: %s"
+msgstr "Figures of an older method to remove: %s"
+
+msgid "Figures to correct: %s"
+msgstr "Figures to correct: %s"
+
+msgid "File of the provider"
+msgstr "File of the provider"
+
+msgid "Import these figures"
+msgstr "Import these figures"
+
+msgid "Location-based (kg CO2e)"
+msgstr "Location-based (kg CO2e)"
+
+msgid "Market-based (kg CO2e)"
+msgstr "Market-based (kg CO2e)"
+
+msgid "Month of the report"
+msgstr "Month of the report"
+
+msgid "No carbon file imported yet."
+msgstr "No carbon file imported yet."
+
+msgid "Older method than the figures already here, ignored: %s"
+msgstr "Older method than the figures already here, ignored: %s"
+
+msgid "Open the Carbon view"
+msgstr "Open the Carbon view"
+
+msgid "The Azure report says neither its month nor its scopes: give them here. Leave empty for the other providers."
+msgstr "The Azure report says neither its month nor its scopes: give them here. Leave empty for the other providers."
+
+msgid "The report was requested with scopes 1, 2 and 3"
+msgstr "The report was requested with scopes 1, 2 and 3"
+
+msgid "Upload the file of the provider, check the preview, then confirm. Importing it again corrects the figures without duplicates."
+msgstr "Upload the file of the provider, check the preview, then confirm. Importing it again corrects the figures without duplicates."
+
+msgid "Carbon figures of AWS, Azure and Google Cloud: they are imported on their own page."
+msgstr "Carbon figures of AWS, Azure and Google Cloud: they are imported on their own page."
+
+msgid "Carbon"
+msgstr "Carbon"
+
+msgid "Estimated figure"
+msgstr "Estimated figure"

@@ -32,7 +32,6 @@ use GlpiPlugin\Finops\Carbon\ProviderFile;
 use GlpiPlugin\Finops\CarbonImport;
 use GlpiPlugin\Finops\ClosedMonth;
 use GlpiPlugin\Finops\Config;
-use GlpiPlugin\Finops\ConfigPage;
 use GlpiPlugin\Finops\DependencyMath;
 use GlpiPlugin\Finops\ExchangeRate;
 use GlpiPlugin\Finops\Install\CarbonTables;
@@ -415,7 +414,8 @@ final class CarbonTest extends TestCase
         $labels = array_map(CarbonImport::errorLabel(...), $codes);
         $this->assertCount(count($codes), array_unique($labels));
         $this->assertStringContainsString(Menu::TAB_CARBON_IMPORT, CarbonImport::getFormURL());
-        $this->assertNotSame('', CarbonImport::getTypeName(1) . CarbonImport::getIcon() . ConfigPage::url());
+        $this->assertNotSame('', CarbonImport::getTypeName(1) . CarbonImport::getIcon());
+        $this->assertStringEndsWith('tab=general#finops-carbon', FactorSets::configUrl());
     }
 
     public function testUploadChecks(): void
