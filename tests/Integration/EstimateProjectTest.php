@@ -15,6 +15,7 @@
  * -------------------------------------------------------------------------
  */
 
+declare(strict_types=1);
 
 namespace GlpiPlugin\Finops\Tests\Integration;
 
@@ -268,7 +269,8 @@ final class EstimateProjectTest extends EstimateTestCase
         $this->assertSame('EUR', $total['currency']);
         $this->assertEqualsWithDelta(100.0, $total['month']['total'], 0.001);
         $missing = [['currency' => 'USD', 'amount' => 10.0]];
-        $this->assertEquals([$missing, $missing], [$total['month']['uncounted'], $total['rows'][1]['month']['uncounted']]);
+        $this->assertEquals($missing, $total['month']['uncounted']);
+        $this->assertEquals($missing, $total['rows'][1]['month']['uncounted']);
         $this->assertStringContainsString('10.00 USD', self::tab($project));
 
         \Config::setConfigurationValues('plugin:finops', ['reference_currency' => 'EUR']);

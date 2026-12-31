@@ -76,7 +76,7 @@ function plugin_init_finops(): void
     Plugin::registerClass(CostView::class, ['notificationtemplates_types' => true]);
     // Commandes imputées aux budgets (issue #140) : documents joints de GLPI, onglet des fournisseurs.
     Plugin::registerClass(PurchaseOrder::class, ['document_types' => true, 'addtabon' => ['Supplier']]);
-    // Estimation avant déploiement (issue #170) : onglet des tickets, des changements et des projets, si elle est activée.
+    // Estimation avant déploiement (issue #170), si elle est activée : onglet des tickets, changements et projets.
     Plugin::registerClass(Estimate::class, ['addtabon' => Estimate::ITEMTYPES]);
     // Forfaits de temps (issue #138) : onglet des contrats (périodes de crédit) et des tickets liés
     // à un contrat qui a un forfait (solde, tâches décomptées), modèle de notification réglable.
