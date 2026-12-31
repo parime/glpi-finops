@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [0.32.0] - 2026-12-31
 
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
+
 ### Changed
 
 - **Montants et mois lisibles** : les montants suivent le format de nombre choisi dans les préférences GLPI, et les
