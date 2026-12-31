@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops;
 
+use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Finops\Compat\Base\RecordBase;
 use Html;
 use Session;
@@ -43,12 +44,11 @@ final class ApiAccountForm
         // Saisie sans les clés « add » et « update » : GLPI garderait sinon le formulaire, clé en clair
         // comprise, dans la session (saveInput).
         $input = array_diff_key($post, ['add' => true, 'update' => true]);
-        if (isset($input['entities_id'])) {
-            $entity = (int) $input['entities_id'];
-            unset($input['entities_id']);
-            if (Session::haveAccessToEntity($entity)) {
-                $input['entities_id'] = $entity;
-            }
+        // Entité absente ou hors de la session : retirée de la saisie.
+        $entity = (int) ($input['entities_id'] ?? -1);
+        unset($input['entities_id']);
+        if (Session::haveAccessToEntity($entity)) {
+            $input['entities_id'] = $entity;
         }
         match (true) {
             isset($post['add'])    => self::add($account, $input, $texts['saved']),
@@ -61,6 +61,14 @@ final class ApiAccountForm
         Html::redirect(ConfigPage::url(ConfigPage::TAB_SOURCES));
     }
 
+    /** Même refus que Session::checkRight() ; la session est déjà contrôlée par la page (checkLoginUser). */
+    private static function requireRight(string $name, int $right): void
+    {
+        if (!Session::haveRight($name, $right)) {
+            throw new AccessDeniedHttpException();
+        }
+    }
+
     private static function say(string $message, int $level = INFO): void
     {
         Session::addMessageAfterRedirect(htmlescape($message), false, $level);
@@ -71,11 +79,9 @@ final class ApiAccountForm
      */
     private static function add(RecordBase $account, array $input, string $saved): void
     {
-        Session::checkRight('config', UPDATE);
-        // Sans entité permise, l'ajout est refusé ici plutôt que fait dans l'entité racine.
-        if (!isset($input['entities_id'])) {
-            Html::displayRightError();
-        }
+        self::requireRight('config', UPDATE);
+        // Sans entité permise : aucune entité, donc refusé par check(), plutôt que l'entité racine.
+        $input += ['entities_id' => -1];
         $account->check(-1, CREATE, $input);
         if ($account->add($input) !== false) {
             self::say($saved);
@@ -87,7 +93,7 @@ final class ApiAccountForm
      */
     private static function update(RecordBase $account, int $id, array $input, string $saved): void
     {
-        Session::checkRight('config', UPDATE);
+        self::requireRight('config', UPDATE);
         $account->check($id, UPDATE);
         if ($account->update(['id' => $id] + $input)) {
             self::say($saved);
@@ -96,7 +102,7 @@ final class ApiAccountForm
 
     private static function purge(RecordBase $account, int $id, string $deleted): void
     {
-        Session::checkRight('config', UPDATE);
+        self::requireRight('config', UPDATE);
         $account->check($id, PURGE);
         $account->delete(['id' => $id], true);
         self::say($deleted);
@@ -108,7 +114,7 @@ final class ApiAccountForm
         string $works,
         string $failed
     ): void {
-        Session::checkRight('config', UPDATE);
+        self::requireRight('config', UPDATE);
         $account->check($id, UPDATE);
         $result = $account->testConnection();
         $result['ok'] ? self::say($works) : self::say(sprintf($failed, $result['message']), ERROR);
@@ -116,7 +122,7 @@ final class ApiAccountForm
 
     private static function read(ScalewayAccount|OutscaleAccount $account, int $id, string $failed): never
     {
-        Session::checkRight(Menu::RIGHTNAME, CREATE);
+        self::requireRight(Menu::RIGHTNAME, CREATE);
         $account->check($id, READ);
         $result = $account->readCosts();
         if ($result['ok']) {
