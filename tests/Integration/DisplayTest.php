@@ -74,7 +74,8 @@ final class DisplayTest extends TestCase
 
         // Mêmes textes dans un gabarit, y compris repris par un autre filtre.
         $template = "{% import '@finops/_format.html.twig' as fmt %}"
-            . "{{ fmt.number(-1234.5) }}|{{ '%s EUR'|format(fmt.short(1234.5)) }}|{{ fmt.months(['2026-12', '2026']) }}";
+            . "{{ fmt.number(-1234.5) }}|{{ '%s EUR'|format(fmt.short(1234.5)) }}|"
+            . "{{ fmt.months(['2026-12', '2026']) }}";
         $this->assertSame(
             "$amount|$short EUR|$m, 2026",
             TemplateRenderer::getInstance()->renderFromStringTemplate($template)

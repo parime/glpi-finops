@@ -173,6 +173,8 @@ TemplateRenderer::getInstance()->display('@finops/unitcosts.html.twig', [
     ],
     'entity'     => (int) Session::getActiveEntity(),
     // Valeurs proposées dans le formulaire, lu seulement par qui peut l'ouvrir.
-    'known'      => BusinessMetric::canCreate() && ($selected !== null || !empty($_GET['new'])) ? ScopeValues::known() : [],
+    'known'      => BusinessMetric::canCreate() && ($selected !== null || !empty($_GET['new']))
+        ? ScopeValues::known()
+        : [],
 ]);
 Html::footer();

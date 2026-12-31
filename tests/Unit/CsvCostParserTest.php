@@ -185,7 +185,8 @@ final class CsvCostParserTest extends TestCase
         $this->assertNull($result['fatal']);
         $this->assertSame('42', $result['rows'][0]['account'], 'le premier synonyme anglais l\'emporte');
         foreach (CsvCostParser::FRENCH as $column => $names) {
-            $this->assertSame([], array_intersect($names, array_merge(...array_values(CsvCostParser::COLUMNS))), $column);
+            $english = array_merge(...array_values(CsvCostParser::COLUMNS));
+            $this->assertSame([], array_intersect($names, $english), $column);
         }
         $all = array_merge(...array_values(CsvCostParser::FRENCH));
         $this->assertSame(count($all), count(array_unique($all)), 'un nom français désigne une seule colonne');

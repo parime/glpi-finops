@@ -53,7 +53,10 @@ if (isset($_POST['reopen'])) {
     }
     $count = AccountingExport::reopen($month);
     $message = $count > 0
-        ? sprintf(__('Month %s reopened: its costs can be imported or deleted again.', 'finops'), Display::month($month))
+        ? sprintf(
+            __('Month %s reopened: its costs can be imported or deleted again.', 'finops'),
+            Display::month($month)
+        )
         : sprintf(__('Month %s is not closed in your entities.', 'finops'), Display::month($month));
     Session::addMessageAfterRedirect(htmlescape($message), false, $count > 0 ? INFO : WARNING);
 }
