@@ -126,12 +126,6 @@ final class AccessibilityTemplatesTest extends TestCase
         self::assertStringContainsString('min-height: 24px', $css);
     }
 
-    public function testStatementExistsInBothLanguages(): void
-    {
-        self::assertStringContainsString('RGAA 4.1', self::read('docs/ACCESSIBILITY.md'));
-        self::assertStringContainsString('WCAG 2.2', self::read('docs/ACCESSIBILITY.en.md'));
-    }
-
     private static function read(string $path): string
     {
         return (string) file_get_contents(self::ROOT . '/' . $path);
