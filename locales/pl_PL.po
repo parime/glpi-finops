@@ -11270,6 +11270,3 @@ msgstr "za miesiąc"
 #, php-format
 msgid "price of %s"
 msgstr "cena z %s"
-
-msgid "Estimate only"
-msgstr "Tylko szacunek"

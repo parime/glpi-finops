@@ -11056,6 +11056,3 @@ msgstr "per month"
 #, php-format
 msgid "price of %s"
 msgstr "price of %s"
-
-msgid "Estimate only"
-msgstr "Estimate only"

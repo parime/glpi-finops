@@ -11468,6 +11468,3 @@ msgstr "pro Monat"
 #, php-format
 msgid "price of %s"
 msgstr "Preis vom %s"
-
-msgid "Estimate only"
-msgstr "Nur eine Schätzung"
