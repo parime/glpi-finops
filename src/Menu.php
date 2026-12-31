@@ -76,6 +76,9 @@ class Menu extends MenuBase
     public const TAB_SERVICES = 'servicecost';
     /** Coût des services conteneurisés de l'Inventaire Docker (issue #13) : sous-page de l'onglet Coûts. */
     public const TAB_CONTAINERS = 'containercost';
+    /** Empreinte carbone (issue #21) : sous-page de l'onglet Coûts, et import de l'onglet Import. */
+    public const TAB_CARBON = 'carbon';
+    public const TAB_CARBON_IMPORT = 'carbonimport';
 
     public static function getTypeName($nb = 0)
     {

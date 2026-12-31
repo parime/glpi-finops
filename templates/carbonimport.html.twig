@@ -1,0 +1,262 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Import des émissions données par un fournisseur (issue #21) : dépôt, aperçu, confirmation, journal. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+<div class="container-fluid mt-2">
+   {% include '@finops/_page_help.html.twig' with {
+      page: 'carbonimport',
+      purpose: __('Bring the emissions calculated by AWS, Azure or Google Cloud into GLPI, to read them next to the costs.', 'finops'),
+      expected: __('Upload the file of the provider, check the preview, then confirm. Importing it again corrects the figures without duplicates.', 'finops'),
+   } %}
+
+   {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+
+   <p>
+      <a href="{{ carbon_url }}" class="text-decoration-underline">
+         <i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Open the Carbon view', 'finops') }}
+      </a>
+   </p>
+
+   {% if preview %}
+      {% set changes = preview.new|length + preview.revised|length + preview.obsolete|length %}
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title">
+               <i class="ti ti-eye me-2" aria-hidden="true"></i>{{ __('Preview before import', 'finops') }}
+            </h3>
+            <div class="card-actions small text-muted">
+               <i class="ti ti-file me-1" aria-hidden="true"></i>{{ preview.filename }}
+               <i class="ti ti-building ms-2 me-1" aria-hidden="true"></i>{{ preview.entity_name }}
+            </div>
+         </div>
+         <div class="card-body">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+               {% include '@finops/_badge.html.twig' with {kind: 'info', label: preview.format} %}
+               {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('%s new lines', 'finops')|format(preview.new|length)} %}
+               {% if preview.revised is not empty %}
+                  {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Figures to correct: %s', 'finops')|format(preview.revised|length)} %}
+               {% endif %}
+               {% if preview.obsolete is not empty %}
+                  {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Figures of an older method to remove: %s', 'finops')|format(preview.obsolete|length)} %}
+               {% endif %}
+               {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s already imported', 'finops')|format(preview.known)} %}
+               {% if preview.older > 0 %}
+                  {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('Older method than the figures already here, ignored: %s', 'finops')|format(preview.older)} %}
+               {% endif %}
+               {% include '@finops/_badge.html.twig' with {
+                  kind: preview.rejected > 0 ? 'warning' : 'neutral',
+                  label: __('%s rejected', 'finops')|format(preview.rejected),
+               } %}
+               {% if preview.frozen > 0 %}
+                  {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('%s in a closed month', 'finops')|format(preview.frozen)} %}
+               {% endif %}
+            </div>
+            {% if preview.frozen > 0 %}
+               <div class="alert alert-warning" role="status">
+                  <i class="ti ti-lock me-2" aria-hidden="true"></i>
+                  {{ __('Months already exported and closed: %s. Their lines will not be imported; the month must be reopened first (Management > FinOps > Allocation).', 'finops')|format(preview.frozen_months|join(', ')) }}
+               </div>
+            {% endif %}
+            <p><strong>{{ __('Months', 'finops') }}</strong> {{ preview.months|join(', ') }}</p>
+            {% if preview.new is not empty %}
+               <h4 class="subheader">{{ __('First new lines', 'finops') }}</h4>
+               <div class="table-responsive">
+                  <table class="table table-sm table-vcenter">
+                     <thead>
+                        <tr>
+                           <th scope="col">{{ __('Month', 'finops') }}</th>
+                           <th scope="col">{{ __('Account', 'finops') }}</th>
+                           <th scope="col">{{ __('Service', 'finops') }}</th>
+                           <th scope="col">{{ __('Region', 'finops') }}</th>
+                           <th scope="col" class="text-end">{{ __('Market-based (kg CO2e)', 'finops') }}</th>
+                           <th scope="col" class="text-end">{{ __('Location-based (kg CO2e)', 'finops') }}</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        {% for line in preview.new|slice(0, 10) %}
+                           <tr>
+                              <td>{{ line.usage_month }}</td>
+                              <td class="text-break">{{ line.account }}</td>
+                              <td class="text-break">{{ line.service }}</td>
+                              <td>{{ line.region }}</td>
+                              <td class="text-end">{{ line.kg_market is null ? '-' : line.kg_market|number_format(2, '.', ' ') }}</td>
+                              <td class="text-end">{{ line.kg_location is null ? '-' : line.kg_location|number_format(2, '.', ' ') }}</td>
+                           </tr>
+                        {% endfor %}
+                     </tbody>
+                  </table>
+               </div>
+            {% endif %}
+            {% if preview.errors is not empty %}
+               <div class="alert alert-warning mt-3">
+                  <h4 class="alert-title">
+                     <i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Rejected lines', 'finops') }}
+                  </h4>
+                  <ul class="mb-0">
+                     {% for error in preview.errors %}
+                        <li>{{ __('Line %1$s: %2$s', 'finops')|format(error.line, error.message) }}</li>
+                     {% endfor %}
+                  </ul>
+               </div>
+            {% endif %}
+         </div>
+         <div class="card-footer">
+            <form method="post" action="{{ page_url }}" class="d-flex flex-wrap gap-2">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+               <input type="hidden" name="token" value="{{ preview.token }}" />
+               <input type="hidden" name="month" value="{{ preview.month }}" />
+               <input type="hidden" name="scopes" value="{{ preview.scopes ? 1 : 0 }}" />
+               <button type="submit" name="confirm" value="1" class="btn btn-primary"{{ changes == 0 ? ' disabled' }}>
+                  <i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Import these figures', 'finops') }}
+               </button>
+               <button type="submit" name="cancel" value="1" class="btn btn-outline-secondary">
+                  <i class="ti ti-x me-1" aria-hidden="true"></i>{{ __('Cancel') }}
+               </button>
+            </form>
+         </div>
+      </div>
+   {% else %}
+      <form method="post" action="{{ page_url }}" enctype="multipart/form-data">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+         <div class="card mb-3" style="max-width: 1100px;">
+            <div class="card-header">
+               <h3 class="card-title">
+                  <i class="ti ti-file-upload me-2" aria-hidden="true"></i>{{ __('Import a carbon file', 'finops') }}
+               </h3>
+            </div>
+            <div class="card-body">
+               {{ fields.dropdownField('Entity', 'entities_id', entity, __('Entity'), {
+                  'add_field_html': '<div class="form-hint">' ~ __('Choose the entity that holds the costs of this account.', 'finops')|e ~ '</div>',
+               }) }}
+               <div class="form-field row col-12 mb-2">
+                  <label class="col-form-label col-xxl-5 text-xxl-end" for="finops-carbon-file">
+                     {{ __('File of the provider', 'finops') }}
+                  </label>
+                  <div class="col-xxl-7 field-container">
+                     <input type="file" class="form-control" id="finops-carbon-file" name="carbon_file" required
+                        accept=".csv,.txt,.json,.jsonl,.ndjson,.gz" />
+                     <div class="form-hint">{{ __('CSV or JSON file, %s MB at most.', 'finops')|format(max_mb) }}</div>
+                  </div>
+               </div>
+               <fieldset class="border rounded p-3 mb-3">
+                  <legend class="h4 mb-2">
+                     <i class="ti ti-brand-azure me-1" aria-hidden="true"></i>{{ __('Azure only', 'finops') }}
+                  </legend>
+                  <p class="text-muted">
+                     {{ __('The Azure report says neither its month nor its scopes: give them here. Leave empty for the other providers.', 'finops') }}
+                  </p>
+                  <label class="form-label" for="finops-carbon-month">{{ __('Month of the report', 'finops') }}</label>
+                  <input type="month" class="form-control mb-2" id="finops-carbon-month" name="month"
+                     placeholder="YYYY-MM" pattern="20[0-9]{2}-[0-9]{2}" style="max-width: 220px;" />
+                  <label class="form-check mb-0">
+                     <input type="checkbox" class="form-check-input" name="scopes" value="1" />
+                     <span class="form-check-label">{{ __('The report was requested with scopes 1, 2 and 3', 'finops') }}</span>
+                  </label>
+               </fieldset>
+               <h4 class="subheader">{{ __('Accepted files', 'finops') }}</h4>
+               <ul class="small mb-0">
+                  <li>
+                     <strong>AWS</strong>:
+                     {{ __('AWS Data Exports, Carbon emissions table, CSV format.', 'finops') }}
+                     <a href="https://docs.aws.amazon.com/cur/latest/userguide/table-dictionary-carbon-emissions.html"
+                        target="_blank" rel="noopener noreferrer" class="text-decoration-underline">
+                        {{- __('Documentation', 'finops') }}</a>
+                  </li>
+                  <li>
+                     <strong>Azure</strong>:
+                     {{ __('Carbon optimization, report by resource (ItemDetailsReport) from the API or the script published by Microsoft, JSON format. The CSV file of the Azure portal is not read: its columns are not documented.', 'finops') }}
+                     <a href="https://learn.microsoft.com/en-us/azure/carbon-optimization/tutorial-export-python"
+                        target="_blank" rel="noopener noreferrer" class="text-decoration-underline">
+                        {{- __('Documentation', 'finops') }}</a>
+                  </li>
+                  <li>
+                     <strong>Google Cloud</strong>:
+                     {{ __('Carbon Footprint export to BigQuery: the table in JSON format, or the result of the query published by Google in CSV or JSON. That query only gives the location-based figures.', 'finops') }}
+                     <a href="https://docs.cloud.google.com/carbon-footprint/docs/export"
+                        target="_blank" rel="noopener noreferrer" class="text-decoration-underline">
+                        {{- __('Documentation', 'finops') }}</a>
+                  </li>
+               </ul>
+            </div>
+            <div class="card-footer">
+               <button type="submit" name="upload" value="1" class="btn btn-primary">
+                  <i class="ti ti-eye me-1" aria-hidden="true"></i>{{ __('Preview', 'finops') }}
+               </button>
+            </div>
+         </div>
+      </form>
+   {% endif %}
+
+   <div class="card mb-3">
+      <div class="card-header">
+         <h3 class="card-title">
+            <i class="ti ti-history me-2" aria-hidden="true"></i>{{ __('Carbon import log', 'finops') }}
+         </h3>
+      </div>
+      {% if imports is empty %}
+         <div class="card-body text-muted">{{ __('No carbon file imported yet.', 'finops') }}</div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead>
+                  <tr>
+                     <th scope="col">{{ __('Date', 'finops') }}</th>
+                     <th scope="col">{{ __('File', 'finops') }}</th>
+                     <th scope="col">{{ __('Entity') }}</th>
+                     <th scope="col">{{ __('User') }}</th>
+                     <th scope="col">{{ __('Result', 'finops') }}</th>
+                     <th scope="col"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for import in imports %}
+                     <tr>
+                        <td class="text-nowrap">{{ import.date|date('Y-m-d H:i') }}</td>
+                        <td class="text-break">{{ import.filename }}<div class="small text-muted">{{ import.format }}</div></td>
+                        <td>{{ import.entity }}</td>
+                        <td>{{ import.user }}</td>
+                        <td>
+                           {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('%s new lines', 'finops')|format(import.created)} %}
+                           {% if import.updated > 0 %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('%s corrected', 'finops')|format(import.updated)} %}
+                           {% endif %}
+                           {% if import.rejected > 0 %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('%s rejected', 'finops')|format(import.rejected)} %}
+                           {% endif %}
+                        </td>
+                        <td class="text-end">
+                           {% if import.frozen %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Closed month', 'finops')} %}
+                           {% elseif can_purge %}
+                              <form method="post" action="{{ page_url }}"
+                                 onsubmit="return confirm('{{ __('Delete this import and its carbon figures?', 'finops')|e('js') }}');">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                                 <input type="hidden" name="id" value="{{ import.id }}" />
+                                 <button type="submit" name="purge" value="1" class="btn btn-sm btn-outline-danger">
+                                    <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Delete', 'finops') }}
+                                 </button>
+                              </form>
+                           {% endif %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>

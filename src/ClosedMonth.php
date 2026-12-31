@@ -21,6 +21,7 @@ namespace GlpiPlugin\Finops;
 
 use DbUtils;
 use Dropdown;
+use GlpiPlugin\Finops\Carbon\FactorSets;
 use GlpiPlugin\Finops\Install\AccountingExportTables;
 use GlpiPlugin\Finops\Install\CostTables;
 
@@ -93,6 +94,8 @@ final class ClosedMonth
         VirtualTagResolver::freeze($open, $month, $now);
         // Contrats et licences de GLPI (issue #15) : totaux du moment, eux aussi gardés avec le mois.
         NativeCostMonths::freeze($open, $month, $now);
+        // Empreinte carbone (issue #21) : jeu de facteurs du moment.
+        FactorSets::freeze($open, $month, $now);
         $closed = 0;
         foreach ($open as $entity) {
             $DB->insert(AccountingExportTables::CLOSED_MONTHS, [
@@ -126,6 +129,7 @@ final class ClosedMonth
         $DB->delete(AccountingExportTables::CLOSED_MONTHS, $where);
         VirtualTagResolver::release($where['entities_id'], $month);
         NativeCostMonths::release($where['entities_id'], $month);
+        FactorSets::release($where['entities_id'], $month);
 
         return $count;
     }

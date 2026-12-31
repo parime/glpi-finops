@@ -21,6 +21,8 @@ use GlpiPlugin\Finops\AiAccount;
 use GlpiPlugin\Finops\AssetMatcher;
 use GlpiPlugin\Finops\AwsAccount;
 use GlpiPlugin\Finops\AzureSubscription;
+use GlpiPlugin\Finops\Carbon\FactorCsv;
+use GlpiPlugin\Finops\Carbon\FactorSets;
 use GlpiPlugin\Finops\ChargebackRule;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
@@ -180,6 +182,11 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     // Coûts des contrats et des licences de GLPI (issue #15).
     'native_currency' => Config::nativeCurrency(),
     'native_url'      => Menu::url(Menu::TAB_NATIVE),
+    // Empreinte carbone (issue #21), onglet Général : jeux de facteurs disponibles.
+    'carbon_sets'    => $tab === ConfigPage::TAB_GENERAL ? FactorSets::all() : [],
+    'carbon_action'  => Menu::url('carbonfactor'),
+    'carbon_url'     => Menu::url(Menu::TAB_CARBON),
+    'carbon_columns' => FactorCsv::COLUMNS,
     // Relevé du temps passé (issue #166).
     'support_rates'      => $tab === ConfigPage::TAB_SUPPORT ? SupportRates::listing() : [],
     'support_categories' => SupportRates::freeCategories(),
