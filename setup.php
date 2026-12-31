@@ -90,6 +90,12 @@ function plugin_init_finops(): void
     $PLUGIN_HOOKS[Hooks::MENU_TOADD]['finops'] = ['management' => [Menu::class]];
     $PLUGIN_HOOKS[Hooks::CONFIG_PAGE]['finops'] = 'front/config.php';
 
+    // Contraste des textes (palettes sombres comprises) : écrans et onglets du plugin seulement.
+    $PLUGIN_HOOKS[Hooks::ADD_CSS]['finops'][] = 'css/finops-screens.css';
+    if (str_contains((string) ($_SERVER['REQUEST_URI'] ?? ''), '/finops/front/')) {
+        $PLUGIN_HOOKS[Hooks::ADD_CSS]['finops'][] = 'css/finops-page.css';
+    }
+
     // Vue client des forfaits de temps (issue #156), interface simplifiée : le cœur ne garde sur un
     // profil simplifié que les droits de cette liste. Entrée de menu seulement avec ce droit.
     if (!in_array(CustomerCredits::RIGHTNAME, \Profile::$helpdesk_rights, true)) {
