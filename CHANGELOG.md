@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [0.25.0] - 2026-12-31
 
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
+
 ### Added
 
 - **Coût des machines virtuelles sur site** (issue #10), une ligne par machine et par jour lu, calculée d'après
