@@ -51,7 +51,7 @@ final class HyperVSource implements CostSource
 
     public function kind(): string
     {
-        return self::KIND_API;
+        return self::KIND_FILE;
     }
 
     public function isAvailable(): bool

@@ -19,7 +19,7 @@
 <div class="container-fluid mt-2">
    {% include '@finops/_page_help.html.twig' with {
       page: 'import',
-      purpose: __('Bring the costs of a provider into GLPI from a CSV file, whatever the provider.', 'finops'),
+      purpose: __('Bring the costs of a provider into GLPI: from a CSV file, whatever the provider, or by reading a connected provider.', 'finops'),
       expected: __('Upload the file, check the preview, then confirm. Importing the same file again creates no duplicate.', 'finops'),
    } %}
 
@@ -64,7 +64,7 @@
                         : __('Google Cloud, standard export', 'finops') }}
                   </span>
                {% endif %}
-               {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('%s new lines', 'finops')|format(preview.new)} %}
+               {% include '@finops/_badge.html.twig' with {kind: 'ok', label: _n('%d new line', '%d new lines', preview.new, 'finops')|format(preview.new)} %}
                {% if preview.revised > 0 %}
                   {% include '@finops/_badge.html.twig' with {
                      kind: 'info',
@@ -214,6 +214,10 @@
                   <p class="small text-muted mb-2">
                      {{ __('First line: column names. Separator: comma, semicolon or tab. Other names accepted for each column:', 'finops') }}
                   </p>
+                  <p class="small text-muted mb-1">{{ __('Example of the smallest file accepted:', 'finops') }}</p>
+                  <pre class="small mb-2">date;provider;service;cost;currency
+2026-01-15;ovhcloud;Public Cloud;12.50;EUR
+2026-01-16;ovhcloud;Public Cloud;13.10;EUR</pre>
                   <ul class="small mb-2">
                      {% for column, aliases in columns %}
                         <li>
@@ -226,16 +230,19 @@
                   <p class="small text-muted mb-2">
                      {{ __('Dates as YYYY-MM-DD or DD/MM/YYYY. Without currency, %s is used. Tags as key=value;key2=value2 or a JSON object.', 'finops')|format(currency) }}
                   </p>
-                  <p class="small text-muted mb-2">
-                     <i class="ti ti-file-certificate me-1"></i>{{ __('Exports in the FOCUS format (FinOps Open Cost and Usage Specification 1.0 or later, from AWS, Azure, Google Cloud, Oracle...) are recognised from their columns and imported as is: the billed cost (BilledCost) is used.', 'finops') }}
-                  </p>
-                  <p class="small text-muted mb-2">
-                     <i class="ti ti-brand-aws me-1"></i>{{ __('AWS Cost and Usage Reports (legacy CUR or CUR 2.0, CSV file, gzip-compressed or not) are recognised from their columns: the unblended cost (UnblendedCost) of each line is imported, with the resource tags of the legacy CUR.', 'finops') }}
-                  </p>
-                  <p class="small text-muted mb-2">
-                     <i class="ti ti-brand-azure me-1"></i>{{ __('Azure Cost Management exports (cost and usage details, actual or amortized cost, CSV file, gzip-compressed or not) are recognised from their columns: the cost in billing currency (CostInBillingCurrency) of each line is imported. Import either the actual or the amortized export of a period, not both.', 'finops') }}
-                  </p>
-                  {% include '@finops/_gcp_queries.html.twig' %}
+                  <details>
+                     <summary class="small fw-bold mb-2">{{ __('Provider files accepted as they are: FOCUS, AWS, Azure, Google Cloud', 'finops') }}</summary>
+                     <p class="small text-muted mb-2">
+                        <i class="ti ti-file-certificate me-1"></i>{{ __('Exports in the FOCUS format (FinOps Open Cost and Usage Specification 1.0 or later, from AWS, Azure, Google Cloud, Oracle...) are recognised from their columns and imported as is: the billed cost (BilledCost) is used.', 'finops') }}
+                     </p>
+                     <p class="small text-muted mb-2">
+                        <i class="ti ti-brand-aws me-1"></i>{{ __('AWS Cost and Usage Reports (legacy CUR or CUR 2.0, CSV file, gzip-compressed or not) are recognised from their columns: the unblended cost (UnblendedCost) of each line is imported, with the resource tags of the legacy CUR.', 'finops') }}
+                     </p>
+                     <p class="small text-muted mb-2">
+                        <i class="ti ti-brand-azure me-1"></i>{{ __('Azure Cost Management exports (cost and usage details, actual or amortized cost, CSV file, gzip-compressed or not) are recognised from their columns: the cost in billing currency (CostInBillingCurrency) of each line is imported. Import either the actual or the amortized export of a period, not both.', 'finops') }}
+                     </p>
+                     {% include '@finops/_gcp_queries.html.twig' %}
+                  </details>
                </div>
             </div>
             <div class="card-footer">
@@ -247,7 +254,9 @@
       </form>
    {% endif %}
 
-   {% if reference|default('') and not preview %}
+   {# Aperçu : la seule chose à faire est de confirmer ou d'annuler, le reste de la page attend. #}
+   {% if not preview %}
+   {% if reference|default('') %}
       {% include '@finops/_exchange_rates.html.twig' %}
    {% endif %}
 
@@ -263,17 +272,56 @@
          </div>
       </div>
    {% endif %}
-   {% include '@finops/_files_read.html.twig' %}
-   {% include '@finops/_ai_read.html.twig' %}
-   {% include '@finops/_aws_read.html.twig' %}
-   {% include '@finops/_azure_read.html.twig' %}
-   {% include '@finops/_gcp_read.html.twig' %}
-   {% include '@finops/_ovh_read.html.twig' %}
-   {% include '@finops/_outscale_read.html.twig' %}
-   {% include '@finops/_scaleway_read.html.twig' %}
-   {% include '@finops/_sangfor_read.html.twig' %}
-   {% include '@finops/_virt_read.html.twig' %}
-   {% include '@finops/_opencost_read.html.twig' %}
+   {# Sources lues par GLPI : une carte pour celles qui sont réglées, un seul encadré pour les autres. #}
+   {% set read_sources = [
+      {key: 'files', rows: file_sources, config: file_config, icon: 'ti-folder-down', label: __('Files read automatically', 'finops')},
+      {key: 'ai', rows: ai_accounts, config: ai_config, icon: 'ti-sparkles', label: __('Generative AI (OpenAI, Anthropic)', 'finops')},
+      {key: 'aws', rows: aws_accounts, config: aws_config, icon: 'ti-brand-aws', label: 'AWS'},
+      {key: 'azure', rows: azure_subscriptions, config: azure_config, icon: 'ti-brand-azure', label: 'Azure'},
+      {key: 'gcp', rows: gcp_accounts, config: gcp_config, icon: 'ti-brand-google', label: 'Google Cloud'},
+      {key: 'ovh', rows: ovh_accounts, config: ovh_config, icon: 'ti-cloud-down', label: 'OVHcloud'},
+      {key: 'outscale', rows: outscale_accounts, config: outscale_config, icon: 'ti-cloud-lock', label: 'OUTSCALE'},
+      {key: 'scaleway', rows: scaleway_accounts, config: scaleway_config, icon: 'ti-cloud-computing', label: 'Scaleway'},
+      {key: 'sangfor', rows: sangfor_accounts, config: sangfor_config, icon: 'ti-server-2', label: 'Sangfor SCP'},
+      {key: 'virt', rows: virt_platforms, config: virt_config, icon: 'ti-stack-2', label: __('On-premises virtualization', 'finops')},
+      {key: 'opencost', rows: opencost_clusters, config: opencost_config, icon: 'ti-topology-star-3', label: __('OpenCost (Kubernetes)', 'finops')},
+   ] %}
+   {% for source in read_sources|filter(s => s.rows is not empty) %}
+      {% include '@finops/_' ~ source.key ~ '_read.html.twig' %}
+   {% endfor %}
+   {% set other_sources = read_sources|filter(s => s.rows is empty) %}
+   {% if other_sources is not empty %}
+      <div class="card mb-3" id="finops-other-sources" style="max-width: 1100px;">
+         <div class="card-header">
+            <h3 class="card-title">
+               <i class="ti ti-plug-connected me-2" aria-hidden="true"></i>{{ __('Connect a cost source', 'finops') }}
+            </h3>
+         </div>
+         <div class="card-body">
+            <p class="text-muted">
+               {{ __('GLPI can also read the costs by itself, without a file and without changing anything at the provider. Once set up, a source appears on this page with its "Read now" button.', 'finops') }}
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+               {% for source in other_sources %}
+                  {% if source.config %}
+                     <a href="{{ source.config }}" class="btn btn-sm btn-outline-secondary">
+                        <i class="ti {{ source.icon }} me-1" aria-hidden="true"></i>{{ source.label }}
+                     </a>
+                  {% else %}
+                     <span class="badge bg-secondary-subtle text-secondary-emphasis">
+                        <i class="ti {{ source.icon }} me-1" aria-hidden="true"></i>{{ source.label }}
+                     </span>
+                  {% endif %}
+               {% endfor %}
+            </div>
+            {% if not (other_sources|first).config %}
+               <p class="small text-muted mt-2 mb-0">
+                  {{ __('An administrator adds them in the settings of the plugin.', 'finops') }}
+               </p>
+            {% endif %}
+         </div>
+      </div>
+   {% endif %}
 
    <div class="card">
       <div class="card-header">
@@ -302,7 +350,7 @@
                         <td>{{ import.entity }}</td>
                         <td>{{ import.user }}</td>
                         <td>
-                           {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('%s new lines', 'finops')|format(import.created)} %}
+                           {% include '@finops/_badge.html.twig' with {kind: 'ok', label: _n('%d new line', '%d new lines', import.created, 'finops')|format(import.created)} %}
                            {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('%s already imported', 'finops')|format(import.known)} %}
                            {% if import.rejected > 0 %}
                               {% include '@finops/_badge.html.twig' with {kind: 'warning', label: __('%s rejected', 'finops')|format(import.rejected)} %}
@@ -331,4 +379,5 @@
          </div>
       {% endif %}
    </div>
+   {% endif %}
 </div>

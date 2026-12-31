@@ -48,6 +48,7 @@
       expected: __('Pick the months and the grouping, look at the trend, then export the table. To bill a customer for the time spent, open "Time spent by customer".', 'finops'),
    } %}
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+   {% include '@finops/_back.html.twig' with {page: 'overview', label: __('Back to the costs', 'finops')} only %}
    {% include '@finops/_support_nav.html.twig' with {current: 'costs'} %}
 
    <form method="get" action="{{ page_url }}" class="card mb-3">
@@ -107,7 +108,7 @@
    <div class="card mb-3">
       <div class="card-header">
          <h3 class="card-title"><i class="ti ti-headset me-2"></i>{{ __('Support costs', 'finops') }} : {{ dimensions[filters.by] }}</h3>
-         <div class="card-actions text-muted small">{{ filters.from }} / {{ filters.to }} ; {{ __('Costs in %s', 'finops')|format(report.currency) }}</div>
+         <div class="card-actions text-muted small">{% include '@finops/_period.html.twig' with {from: filters.from, to: filters.to} only %} ; {{ __('Costs in %s', 'finops')|format(report.currency) }}</div>
       </div>
       {% if report.rows is empty %}
          <div class="card-body">

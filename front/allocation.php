@@ -173,6 +173,7 @@ TemplateRenderer::getInstance()->display('@finops/allocation.html.twig', [
     'accounting'  => [
         'url'        => Menu::url('accountingexport'),
         'month'      => $period['to'],
+        'in_progress' => date('Y-m'),
         'can_export' => AccountingExport::canCreate(),
         'can_reopen' => AccountingExport::canReopen(),
         'format'     => AccountingExport::formatLabel(implode('|', Config::csvSettings())),

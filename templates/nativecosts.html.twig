@@ -23,6 +23,7 @@
    } %}
 
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+   {% include '@finops/_back.html.twig' with {page: 'overview', label: __('Back to the costs', 'finops')} only %}
 
    {% if enabled is empty %}
       <div class="alert alert-info d-block" style="max-width: 1100px;">

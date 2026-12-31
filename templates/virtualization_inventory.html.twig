@@ -23,6 +23,7 @@
    } %}
 
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+   {% include '@finops/_back.html.twig' with {page: 'import', label: __('Back to the import', 'finops')} only %}
 
    <div class="card mb-3">
       <div class="card-header">

@@ -29,11 +29,36 @@
 
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
 
-   {# Méthode, réglages et détection à la demande. #}
-   <div class="card mb-3" style="max-width: 1100px;">
+   {# Filtre de gravité. #}
+   <form method="get" action="{{ page_url }}" class="card mb-3" style="max-width: 1100px;">
+      <div class="card-body row g-2 align-items-end">
+         <div class="col-sm-6 col-lg-4">
+            <label class="form-label" for="finops-severity">{{ __('Severity', 'finops') }}</label>
+            <select class="form-select" id="finops-severity" name="severity">
+               <option value="">{{ __('All severities', 'finops') }}</option>
+               <option value="strong"{{ severity == 'strong' ? ' selected' : '' }}>{{ __('Strong', 'finops') }}</option>
+               <option value="moderate"{{ severity == 'moderate' ? ' selected' : '' }}>{{ __('Moderate', 'finops') }}</option>
+            </select>
+         </div>
+         <div class="col-sm-6 col-lg-2">
+            <button type="submit" class="btn btn-outline-primary"><i class="ti ti-filter me-1"></i>{{ __('Filter', 'finops') }}</button>
+         </div>
+      </div>
+   </form>
+
+   {# Anomalies. #}
+   <div class="card mb-3">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-math-function me-2"></i>{{ __('How anomalies are detected', 'finops') }}</h3>
-         <div class="card-actions d-flex flex-wrap gap-2">
+         <h3 class="card-title">
+            <i class="ti ti-activity-heartbeat me-2"></i>{{ __('Anomalies of the last %d days', 'finops')|format(list_days) }}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2">{{ total_rows }}</span>
+         </h3>
+         <div class="card-actions d-flex flex-wrap gap-2 align-items-center">
+            {% if settings.notify %}
+               {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('GLPI notification on', 'finops')} %}
+            {% else %}
+               {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('GLPI notification off', 'finops')} %}
+            {% endif %}
             {% if config_url %}
                <a href="{{ config_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-adjustments me-1"></i>{{ __('Thresholds', 'finops') }}</a>
             {% endif %}
@@ -46,49 +71,6 @@
                </form>
             {% endif %}
          </div>
-      </div>
-      <div class="card-body">
-         <ul class="mb-2">
-            <li>{{ __('Usual daily cost: median of the %d previous days, a day without cost counting as zero.', 'finops')|format(settings.window) }}</li>
-            <li>{{ __('Usual spread: median absolute deviation of those days, times 1.4826, and at least a tenth of the usual cost.', 'finops') }}</li>
-            <li>{{ __('Anomaly: cost of the day above the usual cost by at least %1$s times the usual spread and by at least %2$s (in the currency of the costs).', 'finops')|format(settings.factor, settings.min_amount|number_format(2, '.', ' ')) }}</li>
-            <li>{{ __('Strong anomaly: score of at least %s, twice the threshold.', 'finops')|format(settings.factor * 2) }}</li>
-         </ul>
-         <p class="text-muted small mb-0">
-            <i class="ti ti-info-circle me-1"></i>{{ __('Each provider, service, entity and currency is a separate series: amounts in different currencies are never added. A day needs at least %1$d days of history. The last %2$d days are checked again at each detection, so a re-import or a new threshold updates them.', 'finops')|format(min_history, detect_days) }}
-            {% if settings.notify %}
-               {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('GLPI notification on', 'finops')} %}
-            {% else %}
-               {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('GLPI notification off', 'finops')} %}
-            {% endif %}
-         </p>
-      </div>
-   </div>
-
-   {# Filtre de gravité. #}
-   <form method="get" action="{{ page_url }}" class="card mb-3" style="max-width: 1100px;">
-      <div class="card-body row g-2 align-items-end">
-         <div class="col-sm-6 col-lg-4">
-            <label class="form-label" for="finops-severity">{{ __('Severity', 'finops') }}</label>
-            <select class="form-select" id="finops-severity" name="severity">
-               <option value="">{{ __('All') }}</option>
-               <option value="strong"{{ severity == 'strong' ? ' selected' : '' }}>{{ __('Strong', 'finops') }}</option>
-               <option value="moderate"{{ severity == 'moderate' ? ' selected' : '' }}>{{ __('Moderate', 'finops') }}</option>
-            </select>
-         </div>
-         <div class="col-sm-6 col-lg-2">
-            <button type="submit" class="btn btn-outline-primary"><i class="ti ti-filter me-1"></i>{{ __('Filter', 'finops') }}</button>
-         </div>
-      </div>
-   </form>
-
-   {# Anomalies. #}
-   <div class="card">
-      <div class="card-header">
-         <h3 class="card-title">
-            <i class="ti ti-activity-heartbeat me-2"></i>{{ __('Anomalies of the last %d days', 'finops')|format(list_days) }}
-            <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2">{{ total_rows }}</span>
-         </h3>
       </div>
       {% if rows is empty %}
          <div class="card-body">
@@ -144,4 +126,23 @@
          </div>
       {% endif %}
    </div>
+
+   {# Méthode, après la liste : utile à qui veut vérifier, pas pour lire la page. #}
+   <details class="card finops-fold" style="max-width: 1100px;">
+      <summary class="card-header fw-bold">
+         <i class="ti ti-math-function me-2" aria-hidden="true"></i>{{ __('How anomalies are detected', 'finops') }}
+         <i class="ti ti-chevron-down ms-auto finops-fold-icon" aria-hidden="true"></i>
+      </summary>
+      <div class="card-body">
+         <ul class="mb-2">
+            <li>{{ __('Usual daily cost: median of the %d previous days, a day without cost counting as zero.', 'finops')|format(settings.window) }}</li>
+            <li>{{ __('Usual spread: median absolute deviation of those days, times 1.4826, and at least a tenth of the usual cost.', 'finops') }}</li>
+            <li>{{ __('Anomaly: cost of the day above the usual cost by at least %1$s times the usual spread and by at least %2$s (in the currency of the costs).', 'finops')|format(settings.factor, settings.min_amount|number_format(2, '.', ' ')) }}</li>
+            <li>{{ __('Strong anomaly: score of at least %s, twice the threshold.', 'finops')|format(settings.factor * 2) }}</li>
+         </ul>
+         <p class="text-muted small mb-0">
+            <i class="ti ti-info-circle me-1"></i>{{ __('Each provider, service, entity and currency is a separate series: amounts in different currencies are never added. A day needs at least %1$d days of history. The last %2$d days are checked again at each detection, so a re-import or a new threshold updates them.', 'finops')|format(min_history, detect_days) }}
+         </p>
+      </div>
+   </details>
 </div>

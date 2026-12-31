@@ -52,11 +52,7 @@
 
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
 
-   <p>
-      <a href="{{ optimization_url }}" class="btn btn-sm btn-outline-primary">
-         <i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Optimization', 'finops') }}
-      </a>
-   </p>
+   {% include '@finops/_back.html.twig' with {page: 'optimization', label: __('Back to the under-used resources', 'finops')} only %}
 
    {% if months is empty %}
       <div class="card">

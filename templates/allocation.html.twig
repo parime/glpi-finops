@@ -139,8 +139,8 @@
    {# Showback. #}
    <div class="card mb-3" style="max-width: 1100px;">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-chart-pie me-2"></i>{{ __('Showback: consumption by recipient', 'finops') }}</h3>
-         <div class="card-actions text-muted small">{{ period.from }} / {{ period.to }}</div>
+         <h3 class="card-title"><i class="ti ti-chart-pie me-2"></i>{{ __('Consumption by recipient', 'finops') }}</h3>
+         <div class="card-actions text-muted small">{% include '@finops/_period.html.twig' with period only %}</div>
       </div>
       {% if support|default(false) %}
          <div class="card-body py-2 border-bottom small text-muted">
@@ -276,7 +276,7 @@
          </div>
          <div class="card-body pb-0">
             <p class="text-muted small mb-2">
-               {{ period.from }} / {{ period.to }} ;
+               {% include '@finops/_period.html.twig' with period only %} ;
                {{ __('Recipients', 'finops') }} : {{ selected.dimension_label }}{% if selected.tag_key %} <code>{{ selected.tag_key }}</code>{% endif %} ;
                {{ __('Shared costs', 'finops') }} : {{ selected.shared_label }}{% if selected.shared_value %} <code>{{ selected.shared_value }}</code>{% endif %} ;
                {{ __('Allocation key', 'finops') }} : {{ selected.method_label }}

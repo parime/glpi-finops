@@ -36,6 +36,7 @@
       expected: __('Pick the customer (a GLPI entity) and the month, check the lines without duration or rate, export the statement, then close the month so that it no longer changes.', 'finops'),
    } %}
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+   {% include '@finops/_back.html.twig' with {page: 'overview', label: __('Back to the costs', 'finops')} only %}
    {% include '@finops/_support_nav.html.twig' with {current: 'time'} %}
 
    <form method="get" action="{{ page_url }}" class="card mb-3">

@@ -31,7 +31,7 @@ $id = (int) ($_POST['id'] ?? 0);
 // Saisie sans les clés « add » et « update » : GLPI garderait sinon le formulaire, secret client en
 // clair compris, dans la session (saveInput).
 $input = array_diff_key($_POST, ['add' => true, 'update' => true]);
-$configUrl = ConfigPage::url(ConfigPage::TAB_SOURCES);
+$configUrl = ConfigPage::sourceUrl('azure');
 
 if (isset($_POST['add'])) {
     Session::checkRight('config', UPDATE);

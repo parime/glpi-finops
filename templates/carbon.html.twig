@@ -38,6 +38,7 @@
    } %}
 
    {% include '@finops/_section_nav.html.twig' with {tabs: tabs} %}
+   {% include '@finops/_back.html.twig' with {page: 'overview', label: __('Back to the costs', 'finops')} only %}
 
    {% if not enabled %}
       <div class="card">

@@ -26,65 +26,54 @@
       <p class="small">
          <i class="ti ti-coin me-1"></i>{{ __('AWS bills 0.01 USD for each call (one call per page of results). "Read now" asks only for the days not read yet.', 'finops') }}
       </p>
-      {% if aws_accounts is empty %}
-         <p class="mb-0">
-            <i class="ti ti-info-circle me-1"></i>{{ __('No AWS account yet.', 'finops') }}
-            {% if aws_config %}
-               <a href="{{ aws_config }}"><i class="ti ti-arrow-right me-1"></i>{{ __('Add one in the settings (Cost sources tab)', 'finops') }}</a>
-            {% else %}
-               {{ __('An administrator adds them in the settings of the plugin.', 'finops') }}
-            {% endif %}
-         </p>
-      {% else %}
-         <div class="table-responsive">
-            <table class="table table-vcenter card-table">
-               <thead>
+      <div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('Name') }}</th>
+                  <th>{{ __('Entity') }}</th>
+                  <th>{{ __('Months read', 'finops') }}</th>
+                  <th>{{ __('Read up to', 'finops') }}</th>
+                  <th>{{ __('Last read', 'finops') }}</th>
+                  <th scope="col"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for account in aws_accounts %}
                   <tr>
-                     <th>{{ __('Name') }}</th>
-                     <th>{{ __('Entity') }}</th>
-                     <th>{{ __('Months read', 'finops') }}</th>
-                     <th>{{ __('Read up to', 'finops') }}</th>
-                     <th>{{ __('Last read', 'finops') }}</th>
-                     <th scope="col"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>
+                     <td><strong>{{ account.name }}</strong></td>
+                     <td>{{ account.entity }}</td>
+                     <td>{{ account.months }}</td>
+                     <td>
+                        {% if account.read_until %}
+                           {{ __('Final days before %s', 'finops')|format(account.read_until) }}
+                        {% else %}
+                           <span class="text-muted">{{ __('Nothing yet', 'finops') }}</span>
+                        {% endif %}
+                     </td>
+                     <td>
+                        {% include '@finops/_ovh_status.html.twig' with {account: account} %}
+                        {% if account.status == 'ok' and account.last_calls > 0 %}
+                           <div class="small text-muted">{{ _n('%d paid call', '%d paid calls', account.last_calls, 'finops')|format(account.last_calls) }}</div>
+                        {% endif %}
+                     </td>
+                     <td class="text-end">
+                        <form method="post" action="{{ aws_url }}">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                           <input type="hidden" name="id" value="{{ account.id }}" />
+                           <button type="submit" name="read" value="1" class="btn btn-sm btn-primary" {{ account.keys_set ? '' : 'disabled' }}
+                                   title="{{ _n('%1$d paid call at most (%2$s USD)', '%1$d paid calls at most (%2$s USD)', account.max_calls, 'finops')|format(account.max_calls, account.max_cost) }}">
+                              <i class="ti ti-refresh me-1"></i>{{ __('Read now', 'finops') }}
+                           </button>
+                        </form>
+                     </td>
                   </tr>
-               </thead>
-               <tbody>
-                  {% for account in aws_accounts %}
-                     <tr>
-                        <td><strong>{{ account.name }}</strong></td>
-                        <td>{{ account.entity }}</td>
-                        <td>{{ account.months }}</td>
-                        <td>
-                           {% if account.read_until %}
-                              {{ __('Final days before %s', 'finops')|format(account.read_until) }}
-                           {% else %}
-                              <span class="text-muted">{{ __('Nothing yet', 'finops') }}</span>
-                           {% endif %}
-                        </td>
-                        <td>
-                           {% include '@finops/_ovh_status.html.twig' with {account: account} %}
-                           {% if account.status == 'ok' and account.last_calls > 0 %}
-                              <div class="small text-muted">{{ _n('%d paid call', '%d paid calls', account.last_calls, 'finops')|format(account.last_calls) }}</div>
-                           {% endif %}
-                        </td>
-                        <td class="text-end">
-                           <form method="post" action="{{ aws_url }}">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
-                              <input type="hidden" name="id" value="{{ account.id }}" />
-                              <button type="submit" name="read" value="1" class="btn btn-sm btn-primary" {{ account.keys_set ? '' : 'disabled' }}
-                                      title="{{ _n('%1$d paid call at most (%2$s USD)', '%1$d paid calls at most (%2$s USD)', account.max_calls, 'finops')|format(account.max_calls, account.max_cost) }}">
-                                 <i class="ti ti-refresh me-1"></i>{{ __('Read now', 'finops') }}
-                              </button>
-                           </form>
-                        </td>
-                     </tr>
-                  {% endfor %}
-               </tbody>
-            </table>
-         </div>
-         {% if aws_config %}
-            <p class="small mt-2 mb-0"><a href="{{ aws_config }}"><i class="ti ti-settings me-1"></i>{{ __('Manage the AWS accounts', 'finops') }}</a></p>
-         {% endif %}
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+      {% if aws_config %}
+         <p class="small mt-2 mb-0"><a href="{{ aws_config }}"><i class="ti ti-settings me-1"></i>{{ __('Manage the AWS accounts', 'finops') }}</a></p>
       {% endif %}
    </div>
 </div>

@@ -128,57 +128,6 @@
       </div>
    </div>
 
-   {# Ce qui est mesurable avec les données importées, et ce qui ne l'est pas. #}
-   <div class="card mb-3" style="max-width: 1100px;">
-      <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-ruler-measure me-2"></i>{{ __('What your data can measure', 'finops') }}</h3>
-         {% if config_url %}
-            <div class="card-actions">
-               <a href="{{ config_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-adjustments me-1"></i>{{ __('Thresholds', 'finops') }}</a>
-            </div>
-         {% endif %}
-      </div>
-      <div class="card-body">
-         <p class="text-muted small">
-            {{ __('The plugin only uses the imported costs and the state given with them. A finding is shown only when the data can show it: without data, the check is not measurable, never assumed. Thresholds: CPU below %1$d %% over %2$d days, %3$d %% of the monthly cost saved by a smaller size.', 'finops')|format(settings.cpu_threshold, settings.days, settings.rightsizing) }}
-         </p>
-         <div class="table-responsive">
-            <table class="table table-vcenter card-table table-sm">
-               <thead>
-                  <tr>
-                     <th>{{ __('Finding', 'finops') }}</th>
-                     <th>{{ __('Data needed', 'finops') }}</th>
-                     <th>{{ __('Where it comes from', 'finops') }}</th>
-                     <th>{{ __('Status', 'finops') }}</th>
-                  </tr>
-               </thead>
-               <tbody>
-                  {% for key, d in detections %}
-                     {% set signal = signal_of[key] %}
-                     {% set count = coverage[signal] ?? 0 %}
-                     <tr>
-                        <td><i class="{{ d.icon }} me-1" aria-hidden="true"></i>{{ d.label }}</td>
-                        <td>{{ signals[signal].label }} <span class="text-muted small">({{ __('tags', 'finops') }} <code>{{ signals[signal].tags }}</code>)</span></td>
-                        <td class="small">{{ signals[signal].source }}</td>
-                        <td>
-                           {% if count > 0 %}
-                              {% include '@finops/_badge.html.twig' with {kind: 'ok', label: _n('Measured on %d resource', 'Measured on %d resources', count, 'finops')|format(count)} %}
-                           {% else %}
-                              {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Not measurable: no data', 'finops')} %}
-                           {% endif %}
-                        </td>
-                     </tr>
-                  {% endfor %}
-               </tbody>
-            </table>
-         </div>
-         <p class="mt-3 mb-1 fw-bold"><i class="ti ti-eye-off me-1 text-muted"></i>{{ __('Never measurable with the current sources', 'finops') }}</p>
-         <ul class="mb-0 small">
-            {% for line in not_measurable %}<li>{{ line }}</li>{% endfor %}
-         </ul>
-      </div>
-   </div>
-
    {# Filtres. #}
    <form method="get" action="{{ page_url }}" class="card mb-3" style="max-width: 1100px;">
       <div class="card-body row g-2 align-items-end">
@@ -212,6 +161,11 @@
             {{ view == 'justified' ? __('Justified findings', 'finops') : __('Findings to review', 'finops') }}
             <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2">{{ total_rows }}</span>
          </h3>
+         {% if config_url %}
+            <div class="card-actions">
+               <a href="{{ config_url }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-adjustments me-1"></i>{{ __('Thresholds', 'finops') }}</a>
+            </div>
+         {% endif %}
       </div>
       {% if rows is empty %}
          <div class="card-body">
@@ -223,7 +177,7 @@
                   {% if import_url %}<a href="{{ import_url }}" class="ms-1"><i class="ti ti-file-import me-1"></i>{{ __('Import costs', 'finops') }}</a>{% endif %}
                </p>
             {% else %}
-               <p class="text-muted mb-0"><i class="ti ti-circle-check me-1 text-success"></i>{{ __('No under-used resource found with the data available. Check above what your data can measure.', 'finops') }}</p>
+               <p class="text-muted mb-0"><i class="ti ti-circle-check me-1 text-success"></i>{{ __('No under-used resource found with the data available. See below what your data can measure.', 'finops') }}</p>
             {% endif %}
          </div>
       {% else %}
@@ -329,4 +283,51 @@
          </div>
       {% endif %}
    </div>
+
+   {# Ce qui est mesurable avec les données importées, et ce qui ne l'est pas. #}
+   <details class="card mt-3 finops-fold" style="max-width: 1100px;">
+      <summary class="card-header">
+         <h3 class="card-title"><i class="ti ti-ruler-measure me-2"></i>{{ __('What your data can measure', 'finops') }}</h3>
+         <i class="ti ti-chevron-down ms-auto finops-fold-icon" aria-hidden="true"></i>
+      </summary>
+      <div class="card-body">
+         <p class="text-muted small">
+            {{ __('The plugin only uses the imported costs and the state given with them. A finding is shown only when the data can show it: without data, the check is not measurable, never assumed. Thresholds: CPU below %1$d %% over %2$d days, %3$d %% of the monthly cost saved by a smaller size.', 'finops')|format(settings.cpu_threshold, settings.days, settings.rightsizing) }}
+         </p>
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table table-sm">
+               <thead>
+                  <tr>
+                     <th>{{ __('Finding', 'finops') }}</th>
+                     <th>{{ __('Data needed', 'finops') }}</th>
+                     <th>{{ __('Where it comes from', 'finops') }}</th>
+                     <th>{{ __('Status', 'finops') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for key, d in detections %}
+                     {% set signal = signal_of[key] %}
+                     {% set count = coverage[signal] ?? 0 %}
+                     <tr>
+                        <td><i class="{{ d.icon }} me-1" aria-hidden="true"></i>{{ d.label }}</td>
+                        <td>{{ signals[signal].label }} <span class="text-muted small">({{ __('tags', 'finops') }} <code>{{ signals[signal].tags }}</code>)</span></td>
+                        <td class="small">{{ signals[signal].source }}</td>
+                        <td>
+                           {% if count > 0 %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'ok', label: _n('Measured on %d resource', 'Measured on %d resources', count, 'finops')|format(count)} %}
+                           {% else %}
+                              {% include '@finops/_badge.html.twig' with {kind: 'neutral', label: __('Not measurable: no data', 'finops')} %}
+                           {% endif %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+         <p class="mt-3 mb-1 fw-bold"><i class="ti ti-eye-off me-1 text-muted"></i>{{ __('Never measurable with the current sources', 'finops') }}</p>
+         <ul class="mb-0 small">
+            {% for line in not_measurable %}<li>{{ line }}</li>{% endfor %}
+         </ul>
+      </div>
+   </details>
 </div>

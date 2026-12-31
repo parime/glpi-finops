@@ -114,12 +114,13 @@
 {% endmacro %}
 
 {% set delete_question = __('Delete this Google Cloud connection? The costs already read are kept.', 'finops') %}
-<div class="card mt-3" style="max-width: 1100px;">
-   <div class="card-header">
+<details class="card mt-3 finops-fold" id="finops-source-gcp" style="max-width: 1100px;"{{ gcp_accounts is empty ? '' : ' open' }}>
+   <summary class="card-header">
       <h3 class="card-title">
          <i class="ti ti-brand-google me-2"></i>{{ __('Google Cloud connections (BigQuery)', 'finops') }}
       </h3>
-   </div>
+      <i class="ti ti-chevron-down ms-auto finops-fold-icon" aria-hidden="true"></i>
+   </summary>
    <div class="card-body">
       {% set billing_hint = __(
          'Google bills a query by the volume it reads. The volume is estimated first, for free.',
@@ -247,4 +248,4 @@
          <div class="mt-2">{{ _self.account_form(null, gcp_action, gcp_limits, entity) }}</div>
       </details>
    </div>
-</div>
+</details>

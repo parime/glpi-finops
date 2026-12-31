@@ -287,7 +287,11 @@
          {% if match_rules is not empty %}
             <div class="card-body border-bottom py-2 small">
                <i class="ti ti-bulb me-1 text-muted"></i>
-               {{ __('%s proposals of a GLPI asset on this page. Check the ones that are right, then confirm: nothing is linked without your confirmation.', 'finops')|format(proposals|length) }}
+               {% if proposals is empty %}
+                  {{ __('No GLPI asset could be proposed for the resources of this page: open a resource to choose its asset yourself.', 'finops') }}
+               {% else %}
+                  {{ __('%s proposals of a GLPI asset on this page. Check the ones that are right, then confirm: nothing is linked without your confirmation.', 'finops')|format(proposals|length) }}
+               {% endif %}
             </div>
          {% endif %}
          <div class="table-responsive">
@@ -302,8 +306,6 @@
                      {% endif %}
                      <th>{{ __('Resource', 'finops') }}</th>
                      <th>{{ __('Provider', 'finops') }}</th>
-                     <th>{{ __('Account', 'finops') }}</th>
-                     <th>{{ __('Service', 'finops') }}</th>
                      <th>{{ __('Last seen', 'finops') }}</th>
                      <th class="text-end">{{ __('Total cost', 'finops') }}</th>
                      <th>{{ __('Mandatory tags', 'finops') }}</th>
@@ -323,10 +325,12 @@
                            </td>
                         {% endif %}
                         <td class="text-break"><a href="{{ page_url }}?id={{ row.id }}">{{ row.resource }}</a></td>
-                        <td><i class="ti ti-cloud me-1 text-muted"></i>{{ row.provider }}</td>
-                        <td>{{ row.account }}</td>
-                        <td>{{ row.service }}</td>
-                        <td>{{ row.last_seen }}</td>
+                        <td><i class="ti ti-cloud me-1 text-muted"></i>{{ row.provider }}
+                           <div class="small text-muted text-break">
+                              {{ [row.account, row.service]|filter(v => v != '')|join(' · ') }}
+                           </div>
+                        </td>
+                        <td class="text-nowrap">{{ row.last_seen }}</td>
                         <td class="text-end text-nowrap">
                            {% for currency, cost in row.costs %}
                               <div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>
