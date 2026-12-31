@@ -17,7 +17,10 @@
    onglet du ticket. #}
 
 {# Quantité dans l'unité du forfait (« 12.50 heures »). #}
-{% macro qty(value, row) %}{{ value|number_format(2, '.', ' ') }} {{ row.unit_suffix }}{% endmacro %}
+{% macro qty(value, row) %}
+   {% import '@finops/_format.html.twig' as fmt -%}
+   {{ fmt.number(value) }} {{ row.unit_suffix }}
+{%- endmacro %}
 
 {# Forfait d'une entité qui a des entités filles (issue #156). #}
 {% macro children() %}{{ __('This time credit is for the entity of its contract only, not for its child entities. A ticket of a child entity uses it only if it is linked to this contract, and the balance never appears in the statement or the customer view of a child entity. To give a child entity its own hours, create a contract and a time credit in it.', 'finops') }}{% endmacro %}
@@ -50,6 +53,7 @@
 
 {# Tâches décomptées : durée réelle, durée décomptée, marquage « non décomptée ». #}
 {% macro tasks(tasks, page_url, can_manage, show_ticket) %}
+   {% import '@finops/_format.html.twig' as fmt -%}
    {% if tasks is empty %}
       <div class="card-body">
          <p class="text-muted mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('No task with a duration in this period yet. The time entered in the tasks of the tickets linked to the contract is counted here.', 'finops') }}</p>
@@ -75,8 +79,8 @@
                      <td>{{ task.date }}</td>
                      <td>{{ task.technician }}</td>
                      <td>{{ task.category }}</td>
-                     <td class="text-end">{{ task.hours|number_format(2, '.', ' ') }}</td>
-                     <td class="text-end {{ task.excluded ? 'text-muted text-decoration-line-through' : 'fw-bold' }}">{{ task.counted|number_format(2, '.', ' ') }}</td>
+                     <td class="text-end">{{ fmt.number(task.hours) }}</td>
+                     <td class="text-end {{ task.excluded ? 'text-muted text-decoration-line-through' : 'fw-bold' }}">{{ fmt.number(task.counted) }}</td>
                      <td>
                         {% if task.excluded %}
                            {% include '@finops/_badge.html.twig' with {kind: 'info', label: __('Not counted', 'finops')} %}

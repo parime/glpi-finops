@@ -1451,15 +1451,6 @@ msgstr ""
 "überschritten. Vorlagen und Empfänger der Warnungen werden unter Einrichtung "
 "> Benachrichtigungen festgelegt."
 
-msgid ""
-"Provider, account or cost center exactly as written in the cost lines (for "
-"example ovhcloud, 123456789012, CC-MKT), or key=value for a tag (env=prod). "
-"Leave empty for the whole entity."
-msgstr ""
-"Anbieter, Konto oder Kostenstelle genau wie in den Kostenzeilen geschrieben "
-"(zum Beispiel ovhcloud, 123456789012, CC-MKT) oder Schlüssel=Wert für ein "
-"Tag (env=prod). Leer lassen für die ganze Entität."
-
 msgid "Quarterly"
 msgstr "Vierteljährlich"
 
@@ -4713,10 +4704,6 @@ msgid ""
 msgstr ""
 "Alle Kosten der Einheit, ein Anbieter, ein Konto, eine Kostenstelle (Tag %s) "
 "oder ein Tag in der Form Schlüssel=Wert (z. B. application=crm)."
-
-msgid "Exactly as written in the cost lines. Leave empty for the whole entity."
-msgstr ""
-"Genau wie in den Kostenzeilen geschrieben. Für die ganze Einheit leer lassen."
 
 msgid "Alert above this unit cost"
 msgstr "Warnung oberhalb dieser Stückkosten"
@@ -12694,3 +12681,40 @@ msgstr "Für die Ressourcen dieser Seite konnte kein GLPI-Asset vorgeschlagen we
 
 msgid "Back to the import"
 msgstr "Zurück zum Import"
+
+#, php-format
+msgid "Several columns of the file have the same meaning: %s. Keep only one of them, or rename the others, then import the file again."
+msgstr "Mehrere Spalten der Datei haben dieselbe Bedeutung: %s. Behalten Sie nur eine davon oder benennen Sie die anderen um, und importieren Sie die Datei dann erneut."
+
+msgid "Look at the exceeded or at-risk budgets first, then ask their owner what explains them."
+msgstr "Sehen Sie sich zuerst die überschrittenen oder gefährdeten Budgets an und fragen Sie dann die verantwortliche Person nach dem Grund."
+
+msgid "More settings: entity, alerts, owner, GLPI budget"
+msgstr "Weitere Einstellungen: Entität, Warnungen, verantwortliche Person, GLPI-Budget"
+
+msgid "Pick a value found in the imported costs, or type another one exactly as the provider writes it. For a tag: key=value (env=prod)."
+msgstr "Wählen Sie einen Wert aus den importierten Kosten oder geben Sie einen anderen genau so ein, wie der Anbieter ihn schreibt. Für ein Tag: Schlüssel=Wert (env=prod)."
+
+msgid "Capitals and accents do not matter."
+msgstr "Groß- und Kleinschreibung sowie Akzente spielen keine Rolle."
+
+msgid "Costs by use"
+msgstr "Kosten nach Verwendung"
+
+msgid "Follow the costs"
+msgstr "Kosten verfolgen"
+
+msgid "Look at the months and providers that cost the most. The costs are kept up to date by the people in charge of FinOps."
+msgstr "Sehen Sie sich die Monate und Anbieter mit den höchsten Kosten an. Die Kosten werden von den für FinOps zuständigen Personen aktuell gehalten."
+
+msgid "Providers and environment"
+msgstr "Anbieter und Umwelt"
+
+msgid "The quantities offered are what is left to receive: lower them if only a part was delivered, 0 for a line that did not arrive. Nothing is recorded until you click."
+msgstr "Vorgeschlagen wird die noch ausstehende Menge: Verringern Sie sie bei einer Teillieferung, 0 für eine nicht gelieferte Position. Vor Ihrem Klick wird nichts gespeichert."
+
+msgid "Look at how the unit cost changes from month to month. A month without a value or without costs is shown as not computable, never as zero."
+msgstr "Sehen Sie sich an, wie sich die Stückkosten von Monat zu Monat ändern. Ein Monat ohne Wert oder ohne Kosten wird als nicht berechenbar angezeigt, nie als null."
+
+msgid "More settings: currency, entity, alerts"
+msgstr "Weitere Einstellungen: Währung, Entität, Warnungen"

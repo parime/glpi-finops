@@ -22,6 +22,7 @@ namespace GlpiPlugin\Finops\Tests\Integration;
 use Computer;
 use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\CostReport;
+use GlpiPlugin\Finops\Display;
 use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Install\CostTables;
@@ -151,7 +152,7 @@ final class CostImporterTest extends TestCase
         Resource::displayTabContentForItem($computer);
         $html = (string) ob_get_clean();
         $this->assertStringContainsString('vm-test-1', $html);
-        $this->assertStringContainsString('2026-10', $html);
+        $this->assertStringContainsString(Display::month('2026-10'), $html);
 
         $this->assertTrue(Resource::link($id, '', 0));
         $this->assertSame(0, (int) (new Resource())->find(['id' => $id])[$id]['items_id']);

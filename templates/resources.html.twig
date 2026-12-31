@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Ressources vues dans les coûts, filtrables, et formulaire de rattachement à un actif de GLPI. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import _self as tag_ui %}
@@ -79,7 +81,7 @@
          {% if compliance.required is not empty and compliance.rate is not null %}
             <div class="card-actions">
                {% set rate_kind = compliance.rate == 100 ? 'ok' : (compliance.rate >= 80 ? 'warning' : 'danger') %}
-               {% include '@finops/_badge.html.twig' with {kind: rate_kind, label: __('Compliance rate: %s', 'finops')|format(compliance.rate ~ ' %')} %}
+               {% include '@finops/_badge.html.twig' with {kind: rate_kind, label: __('Compliance rate: %s', 'finops')|format(fmt.short(compliance.rate) ~ ' %')} %}
             </div>
          {% endif %}
       </div>
@@ -105,7 +107,7 @@
                   {{ __('%1$s of %2$s resources have all the mandatory tags.', 'finops')|format(compliance.compliant, compliance.total) }}
                   {# Part couverte par des étiquettes virtuelles (issue #168). #}
                   {% if compliance.covered > 0 %}
-                     {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('%1$s more completed by virtual tags (%2$s in total)', 'finops')|format(compliance.covered, compliance.covered_rate ~ ' %')} %}
+                     {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('%1$s more completed by virtual tags (%2$s in total)', 'finops')|format(compliance.covered, fmt.short(compliance.covered_rate) ~ ' %')} %}
                   {% endif %}
                   {% if compliance.owner_tag %}
                      {% if compliance.owner_missing > 0 %}
@@ -145,7 +147,7 @@
                               {% endif %}
                               <td>
                                  {% set group_kind = group.rate == 100 ? 'ok' : (group.rate >= 80 ? 'warning' : 'danger') %}
-                                 {% include '@finops/_badge.html.twig' with {kind: group_kind, label: group.rate ~ ' %'} %}
+                                 {% include '@finops/_badge.html.twig' with {kind: group_kind, label: fmt.short(group.rate) ~ ' %'} %}
                               </td>
                            </tr>
                         {% endfor %}
@@ -332,7 +334,7 @@
                         </td>
                         <td class="text-end text-nowrap">
                            {% for currency, cost in row.costs %}
-                              <div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>
+                              <div>{{ fmt.number(cost) }} {{ currency }}</div>
                            {% endfor %}
                            <div class="small text-muted">{{ __('Last cost: %s', 'finops')|format(row.last_seen) }}</div>
                         </td>

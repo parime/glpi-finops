@@ -33,7 +33,10 @@ suivi des coûts. Toutes les données citées sont fictives.
    ```
 
    Les colonnes `date`, `provider` et `cost` sont obligatoires ; d'autres noms sont acceptés
-   (`subscription`, `amount`, `resource_id`...). Séparateur virgule, point-virgule ou tabulation.
+   (`subscription`, `amount`, `resource_id`...), y compris en français, avec ou sans accent (`jour`,
+   `fournisseur`, `compte`, `montant`, `devise`...). Un nom anglais l'emporte sur un nom français.
+   Si le fichier contient à la fois `Coût` et `Montant`, sans nom anglais, il est refusé et le message
+   nomme les colonnes : n'en garder qu'une. Séparateur virgule, point-virgule ou tabulation.
 
    Un export au format **FOCUS** (FinOps Open Cost and Usage Specification 1.0 ou plus récente,
    https://focus.finops.org/focus-specification/), produit par AWS, Azure, Google Cloud ou
@@ -573,11 +576,12 @@ nouveau le fichier corrige les mois ouverts ; un mois clos doit être rouvert.
    2026-11-02,ovhcloud,projet-demo,Public Cloud,vm-web-01,10,EUR,cost-center=MKT;env=prod
    ```
 
-3. **Gestion > FinOps > Budgets**, **Nouveau budget** : nom, entité, **Portée** (toute l'entité, un
-   fournisseur, un compte, un centre de coût ou une étiquette `clé=valeur`), **Valeur de la portée**
-   (`ovhcloud`, `projet-demo`, `MKT` ou `env=prod`), **Période** (mensuel, trimestriel, annuel),
-   montant et devise. Un **Responsable du budget** reçoit les alertes ; un **Budget GLPI** facultatif
-   relie ce suivi à l'enveloppe de Gestion > Budgets, qui gagne un onglet FinOps.
+3. **Gestion > FinOps > Budgets**, **Nouveau budget** : nom, montant et devise, **Période** (mensuel,
+   trimestriel, annuel) et **Portée** (toute l'entité, un fournisseur, un compte, un centre de coût ou
+   une étiquette `clé=valeur`). La **Valeur de la portée** (`ovhcloud`, `projet-demo`, `MKT` ou
+   `env=prod`) se choisit parmi celles des coûts importés ; une autre peut être écrite.
+   Le bloc **Autres réglages** contient l'entité, les seuils, le **Responsable du budget**, qui reçoit
+   les alertes, et un **Budget GLPI** facultatif, qui relie ce suivi à l'enveloppe de Gestion > Budgets, qui gagne un onglet FinOps.
 4. La liste donne, pour la période en cours, le **consommé**, la **projection** de fin de période (le
    rythme journalier observé étendu à toute la période) et le **statut** : dans le budget, en
    risque (projection au-dessus du budget), seuil d'alerte atteint, dépassé. Les cartes **Budgets
@@ -612,8 +616,8 @@ Gestion > Budgets avec un montant et des dates, par exemple « Informatique » �
    l'onglet Validations de ce ticket ; la commande devient approuvable quand la demande est accordée.
 5. **Approuver la commande** : 5 000 EUR passent en **Montant engagé** et le **Disponible** du budget baisse
    d'autant. Rien n'est envoyé au fournisseur ; **Marquer comme envoyée au fournisseur** note l'envoi.
-6. À la livraison, onglet **Réceptions** : saisir 2 dans **Dans cette livraison**, le numéro du bon de
-   livraison, puis **Enregistrer la réception**. GLPI propose alors de créer les 2 fiches d'ordinateur :
+6. À la livraison, onglet **Réceptions** : **Dans cette livraison** propose déjà la quantité qui reste
+   à recevoir ; mettre 2, saisir le numéro du bon de livraison, puis **Enregistrer la réception**. GLPI propose alors de créer les 2 fiches d'ordinateur :
    vérifier le nom, coller les numéros de série, **Créer les fiches**. Le fournisseur, le prix et le numéro de
    commande sont copiés dans leur onglet Gestion.
 7. À la facture, onglet **Factures** : numéro, date et montants. L'écran compare le commandé, le reçu et le
@@ -674,8 +678,9 @@ Cloud, saisir le prix à la main ou importer un fichier Infracost.
 ### Étape 23 : Suivre le coût d'un utilisateur, d'un poste ou d'un ticket
 
 1. Ouvrez **Gestion > FinOps > Coûts**, puis **Coûts unitaires**, et cliquez sur **Nouvelle métrique**.
-2. Donnez un nom (« Cloud par utilisateur »), l'unité, l'entité, les coûts à diviser (toute l'entité,
-   un fournisseur, un compte, un centre de coût ou une étiquette) et la devise.
+2. Donnez un nom (« Cloud par utilisateur »), l'unité et les coûts à diviser (toute l'entité,
+   un fournisseur, un compte, un centre de coût ou une étiquette) ; les valeurs connues sont proposées.
+   La devise, l'entité et les alertes sont dans **Autres réglages**.
 3. Choisissez d'où viennent les valeurs mensuelles :
    - **saisie ou fichier CSV** (`mois;valeur`, par exemple `2026-01;250`) pour vos clients ou transactions ;
    - **GLPI** : utilisateurs actifs, ordinateurs, tickets résolus dans le mois ou résultats d'une
@@ -684,7 +689,7 @@ Cloud, saisir le prix à la main ou importer un fichier Infracost.
      12 derniers mois.
 4. Lisez le tableau : coût, valeur, coût unitaire et évolution. Un mois sans valeur, à zéro ou sans
    coût importé affiche **Non calculable** et la raison.
-5. Facultatif : indiquez un coût unitaire maximal ou une hausse en % pour recevoir une alerte
+5. Facultatif : dans **Autres réglages**, indiquez un coût unitaire maximal ou une hausse en % pour recevoir une alerte
    (tâche automatique `unitcostalerts`, modèle dans Configuration > Notifications).
 
 Les chiffres ne sont montrés qu'aux personnes qui voient toutes les entités de la métrique.
@@ -1280,7 +1285,10 @@ then cost tracking. All the data quoted is fictitious.
    ```
 
    The `date`, `provider` and `cost` columns are required; other names are accepted
-   (`subscription`, `amount`, `resource_id`...). Separator: comma, semicolon or tab.
+   (`subscription`, `amount`, `resource_id`...), French names included, with or without accents
+   (`jour`, `fournisseur`, `compte`, `montant`, `devise`...). An English name wins over a French
+   one. If the file has both `Coût` and `Montant` and no English name, it is refused and the message
+   names the columns: keep only one. Separator: comma, semicolon or tab.
 
    An export in the **FOCUS** format (FinOps Open Cost and Usage Specification 1.0 or later,
    https://focus.finops.org/focus-specification/), produced by AWS, Azure, Google Cloud or Oracle,
@@ -1807,10 +1815,12 @@ the open months; a closed month must be reopened.
    2026-11-02,ovhcloud,projet-demo,Public Cloud,vm-web-01,10,EUR,cost-center=MKT;env=prod
    ```
 
-3. **Management > FinOps > Budgets**, **New budget**: name, entity, **Scope** (whole entity, one
-   provider, one account, one cost center or a `key=value` tag), **Scope value** (`ovhcloud`,
-   `projet-demo`, `MKT` or `env=prod`), **Period** (monthly, quarterly, yearly), amount and currency.
-   A **Budget owner** receives the alerts; an optional **GLPI budget** links this follow-up to the
+3. **Management > FinOps > Budgets**, **New budget**: name, amount and currency, **Period** (monthly,
+   quarterly, yearly) and **Scope** (whole entity, one provider, one account, one cost center or a
+   `key=value` tag). The **Scope value** (`ovhcloud`, `projet-demo`, `MKT` or `env=prod`) is picked
+   among those of the imported costs; another one can be typed. The **More settings** block holds the
+   entity, the thresholds, the **Budget owner**, who receives the alerts, and an optional **GLPI
+   budget**, which links this follow-up to the
    envelope of Management > Budgets, which gets a FinOps tab.
 4. For the current period, the list shows the **consumed** amount, the **projection** at the end of
    the period (the observed daily rate extended to the whole period) and the **status**: within
@@ -1844,9 +1854,9 @@ Management > Budgets with an amount and dates, for example "IT" with 10,000 EUR 
    Approvals tab of this ticket; the order can be approved once the request is granted.
 5. **Approve the order**: 5,000 EUR become a **Committed amount** and the **Available** amount of the budget
    drops accordingly. Nothing is sent to the supplier; **Mark as sent to the supplier** records the sending.
-6. On delivery, **Receipts** tab: enter 2 under **In this delivery**, the delivery note number, then
-   **Record the receipt**. GLPI then offers to create the 2 computers: check the name, paste the serial
-   numbers, **Create the records**. The supplier, price and order number are copied to their Management tab.
+6. On delivery, **Receipts** tab: **In this delivery** already offers the quantity left to receive;
+   set it to 2, enter the delivery note number, then **Record the receipt**. GLPI then offers to create
+   the 2 computers: check the name, paste the serial numbers, **Create the records**. The supplier, price and order number are copied to their Management tab.
 7. When the invoice arrives, **Invoices** tab: number, date and amounts. The screen compares what is
    ordered, received and invoiced. The invoiced amount leaves the committed amount and joins the **Spent**
    amount: it is never counted twice.
@@ -1905,8 +1915,9 @@ enter the price by hand or import an Infracost file.
 ### Step 23: Follow the cost of a user, a computer or a ticket
 
 1. Open **Management > FinOps > Costs**, then **Unit costs**, and click **New metric**.
-2. Give a name ("Cloud per user"), the unit, the entity, the costs to divide (whole entity, provider,
-   account, cost center or tag) and the currency.
+2. Give a name ("Cloud per user"), the unit and the costs to divide (whole entity, provider,
+   account, cost center or tag); the known values are offered. The currency, the entity and the alerts
+   are under **More settings**.
 3. Choose where the monthly values come from:
    - **typed in or CSV file** (`month;value`, for example `2026-01;250`) for customers or transactions;
    - **GLPI**: active users, computers, tickets solved in the month or results of a saved search.
@@ -1914,7 +1925,7 @@ enter the price by hand or import an Infracost file.
      month. Tickets can be counted again for the last 12 months.
 4. Read the table: cost, value, unit cost and change. A month without a value, at zero or without
    imported cost shows **Not computable** and the reason.
-5. Optional: give a maximum unit cost or an increase in % to be alerted (automatic action
+5. Optional: under **More settings**, give a maximum unit cost or an increase in % to be alerted (automatic action
    `unitcostalerts`, template in Setup > Notifications).
 
 The figures are only shown to people who see all the entities of the metric.

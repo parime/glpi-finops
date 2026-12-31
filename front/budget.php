@@ -24,6 +24,7 @@ use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\PageTitle;
 use GlpiPlugin\Finops\PurchaseOrder;
+use GlpiPlugin\Finops\ScopeValues;
 
 // Budgets et alertes de surcoût (issue #9), Gestion > FinOps > Budgets. Lecture : droit READ du
 // plugin ; créer et modifier un budget : droit UPDATE et entité du budget ; supprimer : droit PURGE ;
@@ -141,6 +142,8 @@ TemplateRenderer::getInstance()->display('@finops/budgets.html.twig', [
         'cost_center_tag' => $config['cost_center_tag'],
     ],
     'entity'     => (int) Session::getActiveEntity(),
+    // Valeurs proposées dans le formulaire, lu seulement par qui peut l'ouvrir.
+    'known'      => CostBudget::canCreate() && ($selected !== null || !empty($_GET['new'])) ? ScopeValues::known() : [],
     'import_url' => Session::haveRight(Menu::RIGHTNAME, CREATE) ? Menu::url(Menu::TAB_IMPORT) : '',
     'purchases_url' => PurchaseOrder::canView() ? Menu::url(Menu::TAB_PURCHASES) : '',
     'timecredits_url' => Menu::url(\GlpiPlugin\Finops\TimeCredit::PAGE),

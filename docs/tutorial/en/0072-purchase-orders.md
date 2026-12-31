@@ -14,9 +14,9 @@ Management > Budgets with an amount and dates, for example "IT" with 10,000 EUR 
    Approvals tab of this ticket; the order can be approved once the request is granted.
 5. **Approve the order**: 5,000 EUR become a **Committed amount** and the **Available** amount of the budget
    drops accordingly. Nothing is sent to the supplier; **Mark as sent to the supplier** records the sending.
-6. On delivery, **Receipts** tab: enter 2 under **In this delivery**, the delivery note number, then
-   **Record the receipt**. GLPI then offers to create the 2 computers: check the name, paste the serial
-   numbers, **Create the records**. The supplier, price and order number are copied to their Management tab.
+6. On delivery, **Receipts** tab: **In this delivery** already offers the quantity left to receive;
+   set it to 2, enter the delivery note number, then **Record the receipt**. GLPI then offers to create
+   the 2 computers: check the name, paste the serial numbers, **Create the records**. The supplier, price and order number are copied to their Management tab.
 7. When the invoice arrives, **Invoices** tab: number, date and amounts. The screen compares what is
    ordered, received and invoiced. The invoiced amount leaves the committed amount and joins the **Spent**
    amount: it is never counted twice.

@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Applications dans la devise de référence (issue #25) : toutes monnaies réunies, montants d'origine à
    côté, puis les taux de chaque mois. #}
 <div class="card mb-3">
@@ -44,11 +46,11 @@
                   </td>
                   <td class="text-end text-nowrap">
                      {% for currency, amount in row.originals %}
-                        <div>{{ amount|number_format(2, '.', ' ') }} {{ currency }}</div>
+                        <div>{{ fmt.number(amount) }} {{ currency }}</div>
                      {% endfor %}
                   </td>
                   <td class="text-end text-nowrap fw-bold">
-                     {{ row.total is null ? '-' : row.total|number_format(2, '.', ' ') }}
+                     {{ row.total is null ? '-' : fmt.number(row.total) }}
                   </td>
                   <td>
                      {% if row.hidden > 0 or row.hidden_resources > 0 %}
@@ -58,9 +60,9 @@
                         </span>
                      {% endif %}
                      {% for gap in row.missing %}
-                        <span class="badge bg-warning-subtle text-warning-emphasis" title="{{ gap.months|join(', ') }}">
+                        <span class="badge bg-warning-subtle text-warning-emphasis" title="{{ fmt.months(gap.months) }}">
                            <i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>
-                           {% set amount = gap.amount|number_format(2, '.', ' ') ~ ' ' ~ gap.currency %}
+                           {% set amount = fmt.number(gap.amount) ~ ' ' ~ gap.currency %}
                            {{- __('Not converted: %s', 'finops')|format(amount) -}}
                         </span>
                      {% endfor %}
@@ -73,7 +75,7 @@
                <td colspan="2">{{ __('Total', 'finops') }}</td>
                <td class="text-end text-nowrap">
                   {% if converted.total.total is null %}-{% else %}
-                     {{ converted.total.total|number_format(2, '.', ' ') }} {{ converted.total.reference }}
+                     {{ fmt.number(converted.total.total) }} {{ converted.total.reference }}
                   {% endif %}
                </td>
                <td></td>

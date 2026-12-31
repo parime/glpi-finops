@@ -13,13 +13,15 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Licences Microsoft 365 (issue #172), Gestion > FinOps > Optimisation : chiffres clés, locataires lus,
    produits avec leurs unités, leur prix et le coût des licences payées sans être utilisées, ticket de
    revue proposé. Aucune licence n'est retirée ; aucun montant n'entre dans les totaux de coûts. #}
 {% import _self as ui %}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 
-{% macro money(amount, currency) %}{{ amount|number_format(2, '.', ' ') }} {{ currency }}{% endmacro %}
+{% macro money(amount, currency) %}{{ fmt.number(amount) }} {{ currency }}{% endmacro %}
 
 {# Nombre lu, ou « Non vérifié » : un nombre inconnu n'est jamais affiché comme zéro. #}
 {% macro units(value) %}

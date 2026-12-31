@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Import des émissions données par un fournisseur (issue #21) : dépôt, aperçu, confirmation, journal. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 
@@ -89,12 +91,12 @@
                      <tbody>
                         {% for line in preview.new|slice(0, 10) %}
                            <tr>
-                              <td>{{ line.usage_month }}</td>
+                              <td>{{ fmt.month(line.usage_month) }}</td>
                               <td class="text-break">{{ line.account }}</td>
                               <td class="text-break">{{ line.service }}</td>
                               <td>{{ line.region }}</td>
-                              <td class="text-end">{{ line.kg_market is null ? '-' : line.kg_market|number_format(2, '.', ' ') }}</td>
-                              <td class="text-end">{{ line.kg_location is null ? '-' : line.kg_location|number_format(2, '.', ' ') }}</td>
+                              <td class="text-end">{{ line.kg_market is null ? '-' : fmt.number(line.kg_market) }}</td>
+                              <td class="text-end">{{ line.kg_location is null ? '-' : fmt.number(line.kg_location) }}</td>
                            </tr>
                         {% endfor %}
                      </tbody>

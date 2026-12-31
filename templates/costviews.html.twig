@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Vues de coûts enregistrées (issue #169), Gestion > FinOps > Coûts > Vues enregistrées : liste,
    résultat d'une vue, destinataires, journal des envois, création et modification. #}
 {% import _self as ui %}
@@ -85,7 +87,7 @@
          <div class="card-header">
             <h3 class="card-title">
                <i class="ti ti-bookmark me-2"></i>{{ selected.name }}
-               <span class="badge bg-info-subtle text-info-emphasis ms-2"><i class="ti ti-calendar me-1"></i>{{ selected.period_label }} ({{ report.from }}{{ report.from != report.to ? ' - ' ~ report.to : '' }})</span>
+               <span class="badge bg-info-subtle text-info-emphasis ms-2"><i class="ti ti-calendar me-1"></i>{{ selected.period_label }} ({{ fmt.month(report.from) }}{{ report.from != report.to ? ' - ' ~ fmt.month(report.to) : '' }})</span>
             </h3>
             <div class="card-actions">
                {% if report.rows is not empty %}
@@ -119,7 +121,7 @@
                      {% for row in report.rows %}
                         <tr>
                            <td>{{ row.label ?: '-' }}</td>
-                           <td class="text-end">{{ row.amount|number_format(2, '.', ' ') }} {{ row.currency }}</td>
+                           <td class="text-end">{{ fmt.number(row.amount) }} {{ row.currency }}</td>
                         </tr>
                      {% endfor %}
                   </tbody>
@@ -127,7 +129,7 @@
                      {% for currency, total in report.totals %}
                         <tr class="fw-bold">
                            <td>{{ __('Total', 'finops') }}</td>
-                           <td class="text-end">{{ total|number_format(2, '.', ' ') }} {{ currency }}</td>
+                           <td class="text-end">{{ fmt.number(total) }} {{ currency }}</td>
                         </tr>
                      {% endfor %}
                   </tfoot>
@@ -182,7 +184,7 @@
                   <ul class="list-unstyled mb-0">
                      {% for sending in history %}
                         <li>
-                           {{ sending.date|date('Y-m-d H:i') }} : {{ sending.user }} ({{ sending.period }})
+                           {{ sending.date|date('Y-m-d H:i') }} : {{ sending.user }} ({{ fmt.month(sending.period) }})
                            {% set status = statuses[sending.status]|default({kind: 'neutral', label: sending.status}) %}
                            {% include '@finops/_badge.html.twig' with {kind: status.kind, label: status.label} %}
                         </li>

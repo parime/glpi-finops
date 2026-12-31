@@ -13,12 +13,14 @@
  # -------------------------------------------------------------------------
  #}
 
+{% import '@finops/_format.html.twig' as fmt %}
+
 {# Engagements (issue #20), Gestion > FinOps > Optimisation : échéances, utilisation et couverture d'un mois. #}
 
-{% macro money(value, currency) %}{{ value|number_format(2, '.', ' ') }} {{ currency }}{% endmacro %}
+{% macro money(value, currency) %}{{ fmt.number(value) }} {{ currency }}{% endmacro %}
 
 {% macro share(rate) %}
-   <span class="fw-bold">{{ (100 * rate)|number_format(1, '.', ' ') }} %</span>
+   <span class="fw-bold">{{ fmt.number(100 * rate, 1) }} %</span>
 {% endmacro %}
 
 {% macro missing(label) %}
@@ -149,7 +151,7 @@
             <label class="form-label" for="finops-commitment-month">{{ __('Month', 'finops') }}</label>
             <select class="form-select" id="finops-commitment-month" name="month">
                {% for value in months %}
-                  <option value="{{ value }}"{{ value == month ? ' selected' }}>{{ value }}</option>
+                  <option value="{{ value }}"{{ value == month ? ' selected' }}>{{ fmt.month(value) }}</option>
                {% endfor %}
             </select>
          </div>

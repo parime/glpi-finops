@@ -26,6 +26,7 @@ use GlpiPlugin\Finops\Allocation;
 use GlpiPlugin\Finops\AllocationMath;
 use GlpiPlugin\Finops\ClosedMonth;
 use GlpiPlugin\Finops\CostImport;
+use GlpiPlugin\Finops\Display;
 use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Install\CostTables;
 use GlpiPlugin\Finops\Install\OpenCostTables;
@@ -471,7 +472,7 @@ final class OpenCostClusterTest extends TestCase
         $appliance->getFromDB($this->appliances[0]);
         ob_start();
         Resource::displayTabContentForItem($appliance);
-        $this->assertStringContainsString($month, (string) ob_get_clean());
+        $this->assertStringContainsString(Display::month($month), (string) ob_get_clean());
     }
 
     public function testRightsAndEntities(): void

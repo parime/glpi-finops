@@ -313,7 +313,7 @@ class AccountingExport extends RecordBase
             $totals = json_decode((string) $row['totals'], true);
             $parts = [];
             foreach (is_array($totals) ? $totals : [] as $currency => $amount) {
-                $parts[] = number_format((float) $amount, 2, '.', ' ') . ' ' . $currency;
+                $parts[] = Display::number($amount) . ' ' . $currency;
             }
             $rows[] = [
                 'id'           => (int) $row['id'],

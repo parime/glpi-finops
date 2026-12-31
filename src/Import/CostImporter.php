@@ -398,6 +398,14 @@ final class CostImporter
                 ),
                 implode(', ', $missing)
             ),
+            CsvCostParser::E_AMBIGUOUS        => sprintf(
+                __(
+                    'Several columns of the file have the same meaning: %s. Keep only one of them, or rename the '
+                    . 'others, then import the file again.',
+                    'finops'
+                ),
+                implode(', ', $missing)
+            ),
             CsvCostParser::E_TOO_MANY_COLUMNS => __('The file has too many columns.', 'finops'),
             CsvCostParser::E_TOO_MANY_LINES   => __('The file has too many lines.', 'finops'),
             CsvCostParser::E_DATE             => __('Invalid date (expected YYYY-MM-DD or DD/MM/YYYY).', 'finops'),
