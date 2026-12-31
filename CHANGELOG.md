@@ -8,6 +8,62 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-31
+
+### Added
+
+- **Estimation du coût avant déploiement** (issue #170), désactivée par défaut : **Configuration > Plugins > FinOps >
+  Achats**, puis onglet **Estimation FinOps** d'un ticket, d'un changement ou d'un projet.
+  - **Lignes** : ressource, quantité, prix mensuel ou horaire, durée ; total par mois et sur 12 mois, dans la devise de
+    référence avec les taux de change saisis.
+  - **Budget visé** : ce qui resterait après l'estimation. Une estimation n'est jamais ajoutée au réalisé, à l'engagé ni
+    au budget.
+  - **Import d'un fichier JSON d'Infracost** (toute l'infrastructure ou seulement ce que le changement ajoute). GLPI
+    n'exécute pas Infracost et n'appelle pas son service.
+  - **Prix publics d'Azure** sur clic, après une autorisation séparée : seuls la région, la taille et la devise sont
+    envoyés à Microsoft. Le prix est daté ; un prix introuvable est dit, jamais deviné.
+  - **Machine virtuelle sur site** : prix repris de la grille de la plateforme de virtualisation.
+  - **Estimation et coût réel** côte à côte quand des éléments liés au ticket, au changement ou au projet ont des
+    coûts importés.
+  - **Export CSV**, au format de l'export comptable.
+
+- **Estimation d'un projet** (issue #170) : l'onglet **Estimation FinOps** d'un projet a ses propres lignes et le total
+  avec les tickets et changements liés au projet ou à ses tâches. Chacun compte une seule fois, dans une devise commune.
+  Si le profil ne peut pas lire l'un d'eux, le total est annoncé comme partiel.
+
+- **Empreinte carbone à côté des coûts** (issue #21), en kg CO2e : **Gestion > FinOps > Coûts**, bouton **Carbone**, par
+  mois, fournisseur, service, région ou application, avec export CSV. Désactivée par défaut : **Configuration > Plugins >
+  FinOps**, onglet **Général**.
+  - **Chiffres des fournisseurs** : import des fichiers d'AWS (Data Exports), d'Azure (Carbon optimization, rapport par
+    ressource) et de Google Cloud (Carbon Footprint). Aperçu avant import, correction sans doublon, mois clos inchangés.
+    Selon le fournisseur, chiffre fondé sur le marché ou sur le lieu, scopes 1, 2 et 3.
+  - **Estimation facultative** quand le fournisseur ne donne rien : montant dépensé x facteur d'émission. Le plugin
+    fournit un facteur public de l'agence américaine de l'environnement (EPA), et accepte votre propre jeu de facteurs,
+    daté et versionné. Un mois clos garde le jeu de sa clôture.
+  - Une estimation porte toujours son étiquette, sa méthode et sa source ; elle n'est jamais additionnée aux chiffres
+    des fournisseurs. La part des coûts sans donnée carbone est toujours affichée, avec sa raison.
+
+- **Source OUTSCALE** (issue #28) : consommation mensuelle d'un compte OUTSCALE par ressource, lue par l'action
+  `ReadConsumptionAccount`, en lecture seule.
+  - **Réglages** : Configuration > Plugins > FinOps, onglet Sources de coûts, carte Comptes OUTSCALE. Région choisie
+    dans la liste officielle, clés chiffrées et jamais réaffichées, test de connexion, comptes liés en option.
+  - **Lecture** : Gestion > FinOps > Import, carte Lire depuis OUTSCALE, sur clic. Le mois en cours est corrigé à
+    chaque lecture, sans doublon ; un mois clos ne change jamais.
+  - Seuls les prix donnés par OUTSCALE sont importés : une ligne sans prix est signalée, jamais estimée. Sans
+    monnaie, rien n'est importé.
+  - Construite d'après la documentation officielle, pas encore essayée avec un vrai compte.
+
+### Changed
+
+- Les formulaires et la carte de lecture de Scaleway partagent leur code avec ceux d'OUTSCALE, sans changement
+  visible.
+
+### Fixed
+
+- **Textes illisibles dans les palettes sombres de GLPI** (#251). Aide des formulaires, textes et boutons de
+  couleur, étiquettes et fonds clairs des écrans du plugin suivent maintenant le thème, en palette sombre
+  comme en palette claire. Les écrans de GLPI ne sont pas modifiés.
+
 ## [0.26.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
