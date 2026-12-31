@@ -266,7 +266,11 @@ final class DashboardCards
         if ($end === null) {
             return self::big(
                 $report['last_total'],
-                sprintf(__('Cost of %1$s (%2$s)', 'finops'), Display::month($report['last_month']), $report['currency']),
+                sprintf(
+                    __('Cost of %1$s (%2$s)', 'finops'),
+                    Display::month($report['last_month']),
+                    $report['currency']
+                ),
                 'ti ti-calendar-stats',
                 Menu::url(Menu::TAB_FORECAST)
             );
