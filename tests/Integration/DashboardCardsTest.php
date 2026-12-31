@@ -22,6 +22,7 @@ namespace GlpiPlugin\Finops\Tests\Integration;
 use Entity;
 use GlpiPlugin\Finops\CostImport;
 use GlpiPlugin\Finops\DashboardCards;
+use GlpiPlugin\Finops\Display;
 use GlpiPlugin\Finops\Import\CostImporter;
 use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Install\CostTables;
@@ -169,7 +170,7 @@ final class DashboardCardsTest extends TestCase
     {
         $cost = DashboardCards::monthCost();
         $this->assertSame(125.0, $cost['number']);
-        $this->assertStringContainsString('2026-03', $cost['label']);
+        $this->assertStringContainsString(Display::month('2026-03'), $cost['label']);
         $this->assertStringContainsString('EUR', $cost['label']);
         $this->assertStringContainsString('/plugins/finops/', DashboardCards::unlinkedResources()['url']);
 
@@ -181,7 +182,7 @@ final class DashboardCardsTest extends TestCase
             static fn (array $row): array => [$row['label'], $row['number']],
             $providers['data']
         ));
-        $this->assertStringContainsString('2026-03', $providers['label']);
+        $this->assertStringContainsString(Display::month('2026-03'), $providers['label']);
 
         $services = DashboardCards::topServices(['label' => 'L']);
         $this->assertSame([['Compute', 80.0], ['Storage', 30.0], ['Network', 15.0]], array_map(

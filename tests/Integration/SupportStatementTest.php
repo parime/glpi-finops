@@ -24,6 +24,7 @@ use Contract;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\AccountingExport;
 use GlpiPlugin\Finops\Config;
+use GlpiPlugin\Finops\Display;
 use GlpiPlugin\Finops\Install\SupportTables;
 use GlpiPlugin\Finops\Install\TimeCreditTables;
 use GlpiPlugin\Finops\Menu;
@@ -212,7 +213,7 @@ final class SupportStatementTest extends TestCase
         $this->assertSame([$this->clientA], $this->build()['open']);
         $result = SupportStatement::requestClose($this->filters());
         $this->assertTrue($result['done']);
-        $this->assertStringContainsString(self::MONTH, $result['message']);
+        $this->assertStringContainsString(Display::month(self::MONTH), $result['message']);
         $this->assertFalse(SupportStatement::requestClose($this->filters())['done']);
 
         // Durée, tarif, titre et suppression ensuite : le relevé clos garde ses lignes.

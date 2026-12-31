@@ -132,6 +132,65 @@ final class CsvCostParserTest extends TestCase
         $this->assertSame([], $result['rows']);
     }
 
+    public function testReadsFrenchColumnNames(): void
+    {
+        $rows = "2026-10-01;ovhcloud;Compte 1;Public Cloud;vm-1;1 234,50;EUR;env=prod;GRA\n";
+        $english = $this->parse("date;provider;account;service;resource;cost;currency;tags;region\n" . $rows);
+        $this->assertSame('1234.500000', $english['rows'][0]['cost']);
+        $headers = [
+            'Date;Fournisseur;Compte;Service;Ressource;Coût;Devise;Étiquettes;Région',
+            'JOUR;PRESTATAIRE;ABONNEMENT;PRODUIT;NOM RESSOURCE;MONTANT TOTAL;MONNAIE;ETIQUETTE;NOM_REGION',
+        ];
+        foreach ($headers as $header) {
+            $this->assertSame($english['rows'], $this->parse($header . "\n" . $rows)['rows'], $header);
+        }
+        // Accents décomposés (macOS) et encodage Windows-1252 (Excel).
+        $decomposed = str_replace('Coût', "Cou\u{302}t", $headers[0]);
+        $this->assertSame($english['rows'], $this->parse($decomposed . "\n" . $rows)['rows']);
+        $windows = mb_convert_encoding($headers[0] . "\n" . $rows, 'Windows-1252', 'UTF-8');
+        $this->assertSame($english['rows'], $this->parse($windows)['rows']);
+    }
+
+    /**
+     * @return array<string, array{string, list<string>}>
+     */
+    public static function ambiguousHeaders(): array
+    {
+        return [
+            'French synonyms'    => ['date;fournisseur;Coût;Montant', ['Coût', 'Montant']],
+            'French and English' => ['date;fournisseur;provider;cost', ['fournisseur', 'provider']],
+            'same name twice'    => ['date;provider;cost;Cost', ['cost', 'Cost']],
+            'two fields'         => ['date;jour;provider;cost;coût', ['date', 'jour', 'cost', 'coût']],
+        ];
+    }
+
+    /**
+     * @param list<string> $names
+     */
+    #[DataProvider('ambiguousHeaders')]
+    public function testRefusesAmbiguousColumns(string $header, array $names): void
+    {
+        $result = $this->parse($header . "\n2026-10-01;aws;1;2\n");
+
+        $this->assertSame(CsvCostParser::E_AMBIGUOUS, $result['fatal']);
+        $this->assertSame($names, $result['missing']);
+        $this->assertSame([], $result['rows']);
+    }
+
+    public function testKeepsEnglishSynonymsAndUnknownColumns(): void
+    {
+        $result = $this->parse(
+            "date;provider;account_id;account_name;cost;note;note\n2026-10-01;aws;42;Prod;1;a;b\n"
+        );
+        $this->assertNull($result['fatal']);
+        $this->assertSame('42', $result['rows'][0]['account'], 'le premier synonyme anglais l\'emporte');
+        foreach (CsvCostParser::FRENCH as $column => $names) {
+            $this->assertSame([], array_intersect($names, array_merge(...array_values(CsvCostParser::COLUMNS))), $column);
+        }
+        $all = array_merge(...array_values(CsvCostParser::FRENCH));
+        $this->assertSame(count($all), count(array_unique($all)), 'un nom français désigne une seule colonne');
+    }
+
     public function testRefusesAFileLargerThanTheLimitBeforeReadingIt(): void
     {
         $result = $this->parse(self::HEADER . str_repeat("2026-10-01,aws,1,EC2,i-1,1,USD,\n", 100), 512);
