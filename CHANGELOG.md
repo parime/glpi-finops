@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [0.30.0] - 2026-12-31
 
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
+
 ### Added
 
 - **Déclaration d'accessibilité** (issue #272) : `docs/ACCESSIBILITY.md` et `docs/ACCESSIBILITY.en.md` disent ce qui a
