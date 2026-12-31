@@ -185,7 +185,6 @@ TemplateRenderer::getInstance()->display('@finops/config.html.twig', [
     // Empreinte carbone (issue #21), onglet Général : jeux de facteurs disponibles.
     'carbon_sets'    => $tab === ConfigPage::TAB_GENERAL ? FactorSets::all() : [],
     'carbon_action'  => Menu::url('carbonfactor'),
-    'carbon_url'     => Menu::url(Menu::TAB_CARBON),
     'carbon_columns' => FactorCsv::COLUMNS,
     // Relevé du temps passé (issue #166).
     'support_rates'      => $tab === ConfigPage::TAB_SUPPORT ? SupportRates::listing() : [],
