@@ -38,7 +38,7 @@ final class AccessibilityTemplatesTest extends TestCase
     {
         self::assertSame([], self::offenders(
             '#<(a|button|summary)\b' . self::ATTRIBUTES . '>\s*(?:<i\b[^>]*></i>\s*)+</\1>#s',
-            static fn(string $control): bool => !str_contains($control, 'aria-label=')
+            static fn (string $control): bool => !str_contains($control, 'aria-label=')
         ), 'Bouton ou lien réduit à une icône : ajouter aria-label.');
     }
 
@@ -68,7 +68,7 @@ final class AccessibilityTemplatesTest extends TestCase
         $bars = '#<div\b' . self::ATTRIBUTES . '>#s';
         self::assertSame([], self::offenders(
             $bars,
-            static fn(string $bar): bool => preg_match('/class="progress"/', $bar) === 1
+            static fn (string $bar): bool => preg_match('/class="progress"/', $bar) === 1
                 && (!str_contains($bar, 'aria-label=') || preg_match('/role="(?:progressbar|img)"/', $bar) !== 1)
         ), 'Barre de progression sans rôle ni nom.');
         self::assertSame(
@@ -82,7 +82,7 @@ final class AccessibilityTemplatesTest extends TestCase
     {
         self::assertSame([], self::offenders(
             '#<(?:img|svg|canvas)\b' . self::ATTRIBUTES . '>#s',
-            static fn(string $tag): bool => preg_match('/\b(?:alt|aria-label|aria-hidden)=/', $tag) !== 1
+            static fn (string $tag): bool => preg_match('/\b(?:alt|aria-label|aria-hidden)=/', $tag) !== 1
         ), 'Image ou graphique sans texte de remplacement.');
     }
 
