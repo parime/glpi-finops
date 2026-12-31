@@ -221,19 +221,19 @@
 }
 
 /* Blocs repliables en carte : l'en-tête se voit cliquable, le chevron se retourne une fois ouvert. */
-.finops-fold > summary {
+html:has(link[href*="/finops-page.css"]) .page-body .finops-fold > summary {
     cursor: pointer;
     list-style: none;
 }
 
-.finops-fold > summary::-webkit-details-marker {
+html:has(link[href*="/finops-page.css"]) .page-body .finops-fold > summary::-webkit-details-marker {
     display: none;
 }
 
-.finops-fold:not([open]) > summary {
+html:has(link[href*="/finops-page.css"]) .page-body .finops-fold:not([open]) > summary {
     border-bottom: 0;
 }
 
-.finops-fold[open] > summary .finops-fold-icon {
+html:has(link[href*="/finops-page.css"]) .page-body .finops-fold[open] > summary .finops-fold-icon {
     transform: rotate(180deg);
 }

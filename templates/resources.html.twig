@@ -69,7 +69,7 @@
    <div class="alert alert-info d-flex align-items-center" style="max-width: 1100px;">
       <i class="ti ti-server-off me-2 fs-2" aria-hidden="true"></i>
       <div class="flex-fill">{{ __('Virtual machines you pay for and that GLPI does not know can be added to the assets, after a preview.', 'finops') }}</div>
-      <a href="{{ missing_url }}" class="btn btn-sm btn-primary ms-2"><i class="ti ti-arrow-right me-1" aria-hidden="true"></i>{{ __('Machines missing from GLPI', 'finops') }}</a>
+      <a href="{{ missing_url }}" class="btn btn-sm btn-primary ms-2 flex-shrink-0"><i class="ti ti-arrow-right me-1" aria-hidden="true"></i>{{ __('Machines missing from GLPI', 'finops') }}</a>
    </div>
 
    {# Étiquetage obligatoire (issue #19) : taux de conformité, par fournisseur et par compte. #}
@@ -290,7 +290,8 @@
                {% if proposals is empty %}
                   {{ __('No GLPI asset could be proposed for the resources of this page: open a resource to choose its asset yourself.', 'finops') }}
                {% else %}
-                  {{ __('%s proposals of a GLPI asset on this page. Check the ones that are right, then confirm: nothing is linked without your confirmation.', 'finops')|format(proposals|length) }}
+                  {{ _n('%d proposal of a GLPI asset on this page.', '%d proposals of a GLPI asset on this page.', proposals|length, 'finops')|format(proposals|length) }}
+                  {{ __('Check the ones that are right, then confirm: nothing is linked without your confirmation.', 'finops') }}
                {% endif %}
             </div>
          {% endif %}
@@ -306,7 +307,6 @@
                      {% endif %}
                      <th>{{ __('Resource', 'finops') }}</th>
                      <th>{{ __('Provider', 'finops') }}</th>
-                     <th>{{ __('Last seen', 'finops') }}</th>
                      <th class="text-end">{{ __('Total cost', 'finops') }}</th>
                      <th>{{ __('Mandatory tags', 'finops') }}</th>
                      {% if compliance.owner_tag %}<th>{{ __('Owner', 'finops') }}</th>{% endif %}
@@ -324,13 +324,14 @@
                               {% endif %}
                            </td>
                         {% endif %}
-                        <td class="text-break"><a href="{{ page_url }}?id={{ row.id }}">{{ row.resource }}</a></td>
+                        <td class="text-break"><a href="{{ page_url }}?id={{ row.id }}">{{ row.resource }}</a>
+                           <div class="small text-muted">{{ __('Last cost: %s', 'finops')|format(row.last_seen) }}</div>
+                        </td>
                         <td><i class="ti ti-cloud me-1 text-muted"></i>{{ row.provider }}
                            <div class="small text-muted text-break">
                               {{ [row.account, row.service]|filter(v => v != '')|join(' · ') }}
                            </div>
                         </td>
-                        <td class="text-nowrap">{{ row.last_seen }}</td>
                         <td class="text-end text-nowrap">
                            {% for currency, cost in row.costs %}
                               <div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>

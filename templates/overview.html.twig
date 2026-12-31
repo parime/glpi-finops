@@ -50,6 +50,8 @@
       {# Vues de coûts enregistrées et envoyées (issue #169), sous-page des coûts. #}
       <a href="{{ views_url|default('') }}" class="btn btn-outline-primary"><i class="ti ti-bookmark me-1"></i>{{ __('Saved views', 'finops') }}</a>
    </div>
+   {# Coûts unitaires, contrats et licences : après les chiffres clés quand des coûts sont importés. #}
+   {% set others_html %}
    {% if unit_costs is not empty %}
       <div class="card mb-3">
          <div class="card-header">
@@ -65,8 +67,10 @@
       title: __('Imported costs, contracts and licenses', 'finops'),
       rates_url: rates_url|default(''),
    } only %}
+   {% endset %}
 
    {% if tables is empty %}
+      {{ others_html|raw }}
       <div class="card">
          <div class="card-body">
             <div class="empty">
@@ -248,5 +252,6 @@
          <i class="ti ti-info-circle me-1"></i>
          {{ converted|default(null) ? __('Amounts in different currencies are added up only once converted into the reference currency, at the rate of their month.', 'finops') : __('Amounts in different currencies are never added up: one table per currency.', 'finops') }}
       </p>
+      {{ others_html|raw }}
    {% endif %}
 </div>

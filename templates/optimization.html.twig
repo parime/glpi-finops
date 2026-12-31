@@ -47,7 +47,7 @@
    <div class="alert alert-info d-flex align-items-center" style="max-width: 1100px;">
       <i class="ti ti-pig-money me-2 fs-2" aria-hidden="true"></i>
       <div class="flex-fill">{{ __('Azure Advisor and AWS Cost Optimization Hub also compute their own savings recommendations, with your discounts.', 'finops') }}</div>
-      <a href="{{ recommendations_url }}" class="btn btn-sm btn-primary ms-2"><i class="ti ti-arrow-right me-1"></i>{{ __('Provider recommendations', 'finops') }}</a>
+      <a href="{{ recommendations_url }}" class="btn btn-sm btn-primary ms-2 flex-shrink-0"><i class="ti ti-arrow-right me-1"></i>{{ __('Provider recommendations', 'finops') }}</a>
    </div>
 
    {# Licences Microsoft 365 payées sans être utilisées (issue #172) : montant à part, jamais ajouté aux
@@ -62,7 +62,7 @@
             <strong>{% for currency, amount in m365_savings %}{{ ui.money(amount, currency) }}{{ loop.last ? '' : ' + ' }}{% endfor %}</strong>
          {% endif %}
       </div>
-      <a href="{{ m365_url }}" class="btn btn-sm btn-primary ms-2"><i class="ti ti-arrow-right me-1"></i>{{ __('Microsoft 365 licenses', 'finops') }}</a>
+      <a href="{{ m365_url }}" class="btn btn-sm btn-primary ms-2 flex-shrink-0"><i class="ti ti-arrow-right me-1"></i>{{ __('Microsoft 365 licenses', 'finops') }}</a>
    </div>
 
    {# Réservations et plans d'économies (issue #20). #}
@@ -71,7 +71,7 @@
       <div class="flex-fill">
          {{ __('Reservations and savings plans: check that they are used, and see when they end.', 'finops') }}
       </div>
-      <a href="{{ commitments_url|default('') }}" class="btn btn-sm btn-primary ms-2">
+      <a href="{{ commitments_url|default('') }}" class="btn btn-sm btn-primary ms-2 flex-shrink-0">
          <i class="ti ti-arrow-right me-1" aria-hidden="true"></i>{{ __('Commitments', 'finops') }}
       </a>
    </div>
