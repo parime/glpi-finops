@@ -322,7 +322,7 @@ final class PurchaseReport
         };
 
         return AccountingCsv::build([
-            __('Order', 'finops'), __('Order number'), __('Entity'), Supplier::getTypeName(1), ...$header,
+            PurchaseOrder::getTypeName(1), __('Order number'), __('Entity'), Supplier::getTypeName(1), ...$header,
         ], $lines, Config::csvSettings());
     }
 

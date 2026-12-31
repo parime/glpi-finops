@@ -47,7 +47,7 @@
    <div class="row g-2 text-center mb-2">
       {% for part in [
          [__('Initial amount', 'finops'), f.initial, ''],
-         [__('Spent', 'finops'), f.spent, 'text-primary'],
+         [__('Spent', 'finops'), f.spent, ''],
          [__('Committed amount', 'finops'), f.committed, 'text-warning-emphasis'],
          [__('Available', 'finops'), f.available, f.available < 0 ? 'text-danger' : 'text-success-emphasis'],
       ] %}
@@ -93,10 +93,10 @@
 {% macro table(rows, statuses, billings) %}
    {% import _self as p %}
    <div class="table-responsive">
-      <table class="table table-vcenter card-table table-striped">
+      <table class="table table-sm table-vcenter card-table table-striped">
          <thead>
             <tr>
-               <th>{{ __('Order', 'finops') }}</th>
+               <th>{{ _n('Purchase order', 'Purchase orders', 1, 'finops') }}</th>
                <th>{{ __('Supplier') }}</th>
                <th>{{ __('Date') }}</th>
                <th>{{ __('Status', 'finops') }}</th>

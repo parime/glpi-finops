@@ -26,19 +26,18 @@
       <input type="text" form="{{ form }}" name="name" value="{{ line.name|default('') }}" required maxlength="255"
              class="form-control form-control-sm" aria-label="{{ __('Description') }}"
              placeholder="{{ __('For example 14-inch laptop', 'finops') }}" />
-   </td>
-   <td>
-      <input type="text" form="{{ form }}" name="reference" value="{{ line.reference|default('') }}" maxlength="100"
-             class="form-control form-control-sm" aria-label="{{ __('Reference') }}" />
-   </td>
-   <td>
-      <select form="{{ form }}" name="itemtype" class="form-select form-select-sm"
-              aria-label="{{ __('Asset type', 'finops') }}">
-         <option value="">{{ __('Not an asset', 'finops') }}</option>
-         {% for value, label in itemtypes %}
-            <option value="{{ value }}" {{ value == line.itemtype|default('') ? 'selected' }}>{{ label }}</option>
-         {% endfor %}
-      </select>
+      <div class="d-flex gap-1 mt-1">
+         <input type="text" form="{{ form }}" name="reference" value="{{ line.reference|default('') }}" maxlength="100"
+                class="form-control form-control-sm" aria-label="{{ __('Reference') }}"
+                placeholder="{{ __('Reference') }}" />
+         <select form="{{ form }}" name="itemtype" class="form-select form-select-sm"
+                 aria-label="{{ __('Asset type', 'finops') }}">
+            <option value="">{{ __('Not an asset', 'finops') }}</option>
+            {% for value, label in itemtypes %}
+               <option value="{{ value }}" {{ value == line.itemtype|default('') ? 'selected' }}>{{ label }}</option>
+            {% endfor %}
+         </select>
+      </div>
    </td>
    <td>
       <input type="number" form="{{ form }}" name="quantity" value="{{ line.quantity|default(1) }}" required min="1"
@@ -140,7 +139,7 @@
       <div class="card mb-3">
          <div class="card-header py-2">
             <h3 class="card-title">
-               <i class="ti ti-wallet me-2"></i>{{ __('Budget', 'finops') }}{{ budget ? ':' }}
+               <i class="ti ti-wallet me-2"></i>{{ __('Budget', 'finops') }}
                {% if budget %}{{ p.link(budget) }}{% endif %}
             </h3>
          </div>
@@ -213,8 +212,6 @@
                <thead>
                   <tr>
                      <th style="min-width: 14rem;">{{ __('Description') }}</th>
-                     <th>{{ __('Reference') }}</th>
-                     <th>{{ __('Asset type', 'finops') }}</th>
                      <th class="text-end">{{ __('Quantity ordered', 'finops') }}</th>
                      <th class="text-end">{{ __('Unit price', 'finops') }}</th>
                      <th class="text-end">{{ __('Tax rate (%)', 'finops') }}</th>
@@ -244,9 +241,12 @@
                               </form>
                            </td>
                         {% else %}
-                           <td>{{ line.name }}</td>
-                           <td>{{ line.reference }}</td>
-                           <td>{{ itemtypes[line.itemtype] ?? '-' }}</td>
+                           <td>
+                              {{ line.name }}
+                              <div class="small text-muted">
+                                 {{ [line.reference, itemtypes[line.itemtype] ?? '']|filter(v => v)|join(' - ') }}
+                              </div>
+                           </td>
                            <td class="text-end">{{ line.quantity }}</td>
                            <td class="text-end">{{ p.money(line.unit_price, summary.currency) }}</td>
                            <td class="text-end">{{ line.tax_rate }}</td>
@@ -277,7 +277,7 @@
                         [__('Total including tax', 'finops'), summary.totals.gross],
                      ] %}
                         <tr>
-                           <th colspan="6" class="text-end">{{ total[0] }}</th>
+                           <th colspan="4" class="text-end">{{ total[0] }}</th>
                            <th class="text-end">{{ p.money(total[1], summary.currency) }}</th>
                            {% if draft and can_edit %}<th></th>{% endif %}
                         </tr>
@@ -360,12 +360,16 @@
             <dl class="row mb-0 {{ can_edit ? 'mt-3' }}">
                <dt class="col-sm-3">{{ __('Supplier') }}</dt>
                <dd class="col-sm-9">{{ p.link(supplier) }}</dd>
-               <dt class="col-sm-3">{{ __('Order number') }}</dt>
-               <dd class="col-sm-9">{{ order.number ?: '-' }}</dd>
+               {% if not can_edit or locked %}
+                  <dt class="col-sm-3">{{ __('Order number') }}</dt>
+                  <dd class="col-sm-9">{{ order.number ?: '-' }}</dd>
+               {% endif %}
                <dt class="col-sm-3">{{ __('Order date') }}</dt>
                <dd class="col-sm-9">{{ order.order_date ? order.order_date|formatted_date : '-' }}</dd>
-               <dt class="col-sm-3">{{ __('Expected delivery', 'finops') }}</dt>
-               <dd class="col-sm-9">{{ order.expected_date ? order.expected_date|formatted_date : '-' }}</dd>
+               {% if not can_edit or locked %}
+                  <dt class="col-sm-3">{{ __('Expected delivery', 'finops') }}</dt>
+                  <dd class="col-sm-9">{{ order.expected_date ? order.expected_date|formatted_date : '-' }}</dd>
+               {% endif %}
                {% if not can_edit and order.comment %}
                   <dt class="col-sm-3">{{ __('Comments') }}</dt>
                   <dd class="col-sm-9">{{ order.comment|nl2br }}</dd>
