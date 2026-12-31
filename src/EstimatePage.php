@@ -22,6 +22,7 @@ namespace GlpiPlugin\Finops;
 use CommonDBTM;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\Pricing\AzureRetailPrices;
+use Project;
 
 /**
  * Onglet « Estimation FinOps » et son export (issue #170). Droits vérifiés par l'appelant (Estimate::item()).
@@ -46,6 +47,8 @@ final class EstimatePage
                 $lines
             ),
             'summary'     => $summary,
+            'project'     => $item instanceof Project ? EstimateProject::of($item) : null,
+            'is_project'  => $item instanceof Project,
             'unpriced'    => (int) ($estimate['unpriced'] ?? 0),
             'author'      => $estimate === null ? '' : getUserName((int) $estimate['users_id']),
             'date'        => (string) ($estimate['date_mod'] ?? ''),
@@ -91,11 +94,12 @@ final class EstimatePage
      * Totaux du premier mois et des douze premiers mois, convertis avec les taux du mois en cours.
      *
      * @param list<Line> $lines
+     * @param string|null $currency Devise des totaux ; choisie d'après les lignes par défaut.
      * @return array{currency: string, month: Total, year: Total, unknown: int, partial: int}
      */
-    public static function summary(array $lines): array
+    public static function summary(array $lines, ?string $currency = null): array
     {
-        $currency = EstimateMath::currency($lines, ExchangeRate::reference(), Config::defaultCurrency());
+        $currency ??= EstimateMath::currency($lines, ExchangeRate::reference(), Config::defaultCurrency());
 
         return [
             'currency' => $currency,

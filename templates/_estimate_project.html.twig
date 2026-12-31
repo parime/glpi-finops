@@ -1,0 +1,85 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Projet avec ses tickets et changements (issue #170) : total commun, puis une ligne par élément lisible. #}
+{% import '@finops/_purchase.html.twig' as p %}
+{% import '@finops/estimate_tab.html.twig' as ui %}
+<div class="card mb-3" id="finops-estimate-project">
+   <div class="card-header py-2">
+      <h4 class="card-title">
+         <i class="ti ti-sum me-2"></i>{{ __('Project with its tickets and changes', 'finops') }}
+      </h4>
+   </div>
+   <div class="card-body py-2">
+      {% if project.is_hidden %}
+         <div class="alert alert-warning mb-2" role="note">
+            <i class="ti ti-eye-off me-2"></i>
+            {{ __('Partial total: your profile cannot read some of the linked tickets or changes. Their estimates, if any, are not counted.', 'finops') }}
+         </div>
+      {% endif %}
+      {% if project.rows is not empty %}
+         <div class="row g-3">
+            <div class="col-md-6">
+               {{ ui.total(__('Estimated cost per month', 'finops'), project.month, project.currency) }}
+            </div>
+            <div class="col-md-6">
+               {{ ui.total(__('Estimated cost over 12 months', 'finops'), project.year, project.currency) }}
+            </div>
+         </div>
+         {{ ui.low(project, project.unpriced) }}
+      {% endif %}
+      <p class="small text-muted mt-2 mb-0">
+         {{ __('Adds the estimates of the tickets and changes linked to this project, and of the tickets linked to its tasks. Each one counts once. Do not enter the same resource in two of them. Sub-projects are not included.', 'finops') }}
+      </p>
+   </div>
+   {% if project.rows is not empty %}
+      <div class="table-responsive">
+         <table class="table table-sm table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('Estimate of', 'finops') }}</th>
+                  <th class="text-end">{{ __('Estimated cost per month', 'finops') }}</th>
+                  <th class="text-end">{{ __('Estimated cost over 12 months', 'finops') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for row in project.rows %}
+                  <tr>
+                     <td class="text-break">
+                        {{ p.link(row) }}
+                        <div class="small text-muted"><i class="{{ row.icon }} me-1"></i>{{ row.type }}</div>
+                        {% if row.is_low %}
+                           {% include '@finops/_badge.html.twig' with {
+                              kind: 'warning', label: __('Incomplete price', 'finops'),
+                           } only %}
+                        {% endif %}
+                     </td>
+                     {% for total in [row.month, row.year] %}
+                        <td class="text-end">
+                           {{ p.money(total.total, project.currency) }}
+                           {% for other in total.uncounted %}
+                              <div class="small text-warning-emphasis">
+                                 + {{ p.money(other.amount, other.currency) }}
+                              </div>
+                           {% endfor %}
+                        </td>
+                     {% endfor %}
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+</div>

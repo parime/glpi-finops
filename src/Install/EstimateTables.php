@@ -22,8 +22,8 @@ namespace GlpiPlugin\Finops\Install;
 use Migration;
 
 /**
- * Estimations avant déploiement (issue #170) : une par ticket ou changement, ses lignes, et les prix publics déjà
- * lus. Sans entité propre : les droits et l'entité sont ceux du ticket ou du changement.
+ * Estimations avant déploiement (issue #170) : une par ticket, changement ou projet, ses lignes, et les prix publics
+ * déjà lus. Sans entité propre : les droits et l'entité sont ceux de l'élément estimé.
  */
 final class EstimateTables implements FeatureTables
 {

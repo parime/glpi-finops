@@ -32,8 +32,8 @@ use GlpiPlugin\Finops\Virtual\PriceGrid;
 use Session;
 
 /**
- * Estimation d'un ticket ou d'un changement (issue #170) : lignes, budget visé, prix publics déjà lus. L'appelant a
- * vérifié les droits (Estimate::item()). Rien n'est écrit dans le ticket, le changement, les coûts ou les budgets.
+ * Estimation d'un ticket, d'un changement ou d'un projet (issue #170) : lignes, budget visé, prix publics déjà lus.
+ * L'appelant a vérifié les droits (Estimate::item()). Rien n'est écrit dans l'élément, les coûts ou les budgets.
  *
  * @phpstan-import-type Offer from AzureRetailPrices
  * @phpstan-type Line array{id: int, source: string, name: string, detail: string, quantity: float,
@@ -75,6 +75,40 @@ final class EstimateStore
     }
 
     /**
+     * Estimations de plusieurs éléments d'un même type, avec leurs lignes. L'appelant a vérifié qu'ils sont lisibles.
+     *
+     * @param list<int> $ids
+     * @return array<int, array{unpriced: int, lines: list<Line>}> Par identifiant de l'élément.
+     */
+    public static function ofItems(string $itemtype, array $ids): array
+    {
+        global $DB;
+
+        $estimates = $ids === [] ? [] : iterator_to_array($DB->request([
+            'SELECT' => ['id', 'items_id', 'unpriced'],
+            'FROM'   => EstimateTables::ESTIMATES,
+            'WHERE'  => ['itemtype' => $itemtype, 'items_id' => $ids],
+        ]), false);
+        $lines = [];
+        $rows = $estimates === [] ? [] : $DB->request([
+            'FROM'  => EstimateTables::LINES,
+            'WHERE' => [EstimateTables::FOREIGN_KEY => array_column($estimates, 'id')],
+            'ORDER' => 'id',
+        ]);
+        foreach ($rows as $row) {
+            $lines[(int) $row[EstimateTables::FOREIGN_KEY]][] = self::present($row);
+        }
+        $found = [];
+        foreach ($estimates as $row) {
+            $found[(int) $row['items_id']] = [
+                'unpriced' => (int) $row['unpriced'], 'lines' => $lines[(int) $row['id']] ?? [],
+            ];
+        }
+
+        return $found;
+    }
+
+    /**
      * @return list<Line>
      */
     public static function lines(int $estimate): array
@@ -87,7 +121,16 @@ final class EstimateStore
             'ORDER' => 'id',
         ]), false);
 
-        return array_map(static fn (array $row): array => [
+        return array_map(self::present(...), $rows);
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @return Line
+     */
+    private static function present(array $row): array
+    {
+        return [
             'id'         => (int) $row['id'],
             'source'     => (string) $row['source'],
             'name'       => (string) $row['name'],
@@ -100,7 +143,7 @@ final class EstimateStore
             'months'     => (int) $row['months'],
             'is_partial' => (int) $row['is_partial'] === 1,
             'price_date' => (string) $row['price_date'],
-        ], $rows);
+        ];
     }
 
     /**
@@ -281,7 +324,7 @@ final class EstimateStore
         self::touch($item);
     }
 
-    /** Efface l'estimation et ses lignes. Aussi appelé quand le ticket ou le changement est supprimé pour de bon. */
+    /** Efface l'estimation et ses lignes. Aussi appelé quand l'élément est supprimé pour de bon. */
     public static function forget(CommonDBTM $item): void
     {
         global $DB;
@@ -295,7 +338,7 @@ final class EstimateStore
 
     /**
      * Budget visé, « core_12 » (GLPI) ou « finops_5 » ; vide : aucun. Il doit être lisible et valoir pour l'entité du
-     * ticket ou du changement. Le budget n'est pas modifié.
+     * ticket, du changement ou du projet. Le budget n'est pas modifié.
      *
      * @throws EstimateException
      */
@@ -477,7 +520,7 @@ final class EstimateStore
     }
 
     /**
-     * Dernière recherche de cette personne sur ce ticket ou ce changement, avec ses prix datés.
+     * Dernière recherche de cette personne sur cet élément, avec ses prix datés.
      *
      * @return array{query: array{region: string, sku: string, currency: string}, date: string, offers: list<Offer>,
      *     fresh: bool}|null

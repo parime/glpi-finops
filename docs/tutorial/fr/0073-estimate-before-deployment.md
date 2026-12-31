@@ -1,7 +1,7 @@
 ### Estimer le coût d'une demande avant de la déployer
 
-Les données de cet exemple sont fictives. L'estimation se fait sur un ticket ou un changement. Elle reste une
-estimation : elle n'est jamais ajoutée aux coûts, aux montants engagés ni aux budgets.
+Les données de cet exemple sont fictives. L'estimation se fait sur un ticket, un changement ou un projet.
+Elle reste une estimation : elle n'est jamais ajoutée aux coûts, aux montants engagés ni aux budgets.
 
 1. **Configuration > Plugins > FinOps**, onglet **Achats** : activer **Utiliser les
    estimations** et enregistrer. **Autoriser les prix publics d'Azure** est un choix séparé, facultatif.
@@ -24,7 +24,18 @@ estimation : elle n'est jamais ajoutée aux coûts, aux montants engagés ni aux
    crayon de la ligne.
 9. **Exporter l'estimation (CSV)** pour la joindre à une validation.
 
-Après le déploiement, lier le nouveau serveur au ticket ou au changement par son onglet **Éléments**. Dès que
+Pour un projet, ouvrir **Outils > Projets**, le projet « Nouveau site », onglet **Estimation FinOps** : les étapes 3 à 9
+sont les mêmes. L'encadré **Projet avec ses tickets et ses changements** apparaît dès qu'un ticket ou un changement lié
+au projet, ou un ticket lié à une de ses tâches, a une estimation :
+
+- chacun compte une seule fois, même lié à la fois au projet et à une tâche ;
+- ne pas saisir la même ressource dans le projet et dans un de ses tickets : elle compterait deux fois ;
+- **Total partiel** : votre profil ne peut pas lire certains tickets ou changements liés, leurs montants manquent ;
+- le budget visé et l'export CSV portent sur les lignes du projet seulement ; les sous-projets ne sont pas compris.
+
+Un modèle de projet n'a pas d'estimation. Un projet à la corbeille garde la sienne, en lecture seule.
+
+Après le déploiement, lier le nouveau serveur au ticket, au changement ou au projet par son onglet **Éléments**. Dès que
 FinOps a importé un mois complet de coûts pour lui, l'onglet compare l'estimation et le coût réel.
 
 Les prix publics ne tiennent pas compte de vos remises, réservations ou licences déjà payées. Pour AWS et Google

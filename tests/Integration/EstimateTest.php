@@ -20,17 +20,13 @@ declare(strict_types=1);
 namespace GlpiPlugin\Finops\Tests\Integration;
 
 use Budget;
-use Change;
 use Change_Item;
 use CommonDBTM;
 use Computer;
-use Entity;
-use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\Estimate;
 use GlpiPlugin\Finops\EstimateActual;
-use GlpiPlugin\Finops\EstimateException;
 use GlpiPlugin\Finops\EstimatePage;
 use GlpiPlugin\Finops\EstimateStore;
 use GlpiPlugin\Finops\Import\CostImporter;
@@ -47,7 +43,6 @@ use GlpiPlugin\Finops\Tests\Fake\FakeRetailPrices;
 use GlpiPlugin\Finops\Tests\Fake\InfracostSamples;
 use GlpiPlugin\Finops\VirtPlatform;
 use Item_Ticket;
-use PHPUnit\Framework\TestCase;
 use Session;
 use Ticket;
 
@@ -55,102 +50,9 @@ use Ticket;
  * Estimations avant déploiement (issue #170) dans la base de test : droits et entités, totaux, budget, imports, prix
  * publics et coût réel. Données fictives, supprimées à la fin. Aucun texte traduit comparé.
  */
-final class EstimateTest extends TestCase
+final class EstimateTest extends EstimateTestCase
 {
-    private const PROVIDER = 'finops-test-estimate';
     private const SEARCH = ['region' => 'westeurope', 'sku' => 'Standard_D2s_v5', 'currency' => 'EUR'];
-
-    /** @var array<string, string> */
-    private array $config = [];
-    /** @var array<string, mixed> */
-    private array $session = [];
-    private int $entity = 0;
-    private int $other = 0;
-    /** @var list<array{0: CommonDBTM, 1: int}> */
-    private array $created = [];
-
-    protected function setUp(): void
-    {
-        $this->config = Config::load();
-        $this->session = $_SESSION['glpiactiveprofile'];
-        Config::saveEstimates(['estimates' => '1', 'estimates_azure' => '1']);
-        \Config::setConfigurationValues('plugin:finops', [
-            'reference_currency' => '', 'default_currency' => 'EUR', 'native_currency' => 'EUR',
-        ]);
-        Session::changeActiveEntities(0, true);
-        $suffix = bin2hex(random_bytes(3));
-        $this->entity = $this->make(new Entity(), ['name' => 'FinOps estimation ' . $suffix, 'entities_id' => 0]);
-        $this->other = $this->make(new Entity(), ['name' => 'Voisine ' . $suffix, 'entities_id' => 0]);
-        Session::changeActiveEntities(0, true);
-    }
-
-    protected function tearDown(): void
-    {
-        global $DB;
-
-        $_SESSION['glpiactiveprofile'] = $this->session;
-        $_SESSION['glpiactiveprofile']['interface'] = 'central';
-        Session::changeActiveEntities(0, true);
-        foreach (array_reverse($this->created) as [$item, $id]) {
-            $item->delete(['id' => $id], true);
-        }
-        foreach ([CostTables::LINES, CostTables::RESOURCES] as $table) {
-            $DB->delete($table, ['provider' => self::PROVIDER]);
-        }
-        $DB->delete(CostTables::IMPORTS, ['entities_id' => [$this->entity, $this->other]]);
-        $DB->delete(EstimateTables::PRICES, [new \Glpi\DBAL\QueryExpression('true')]);
-        $DB->delete(ExchangeRateTables::RATES, ['usage_month' => date('Y-m'), 'currency' => 'USD']);
-        \Config::setConfigurationValues('plugin:finops', $this->config);
-        unset($_SESSION['plugin_finops_estimate']);
-        $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
-    }
-
-    /**
-     * @param array<string, mixed> $input
-     */
-    private function make(CommonDBTM $item, array $input): int
-    {
-        $id = (int) $item->add($input);
-        $this->assertGreaterThan(0, $id, $item::class);
-        $this->created[] = [$item, $id];
-        $item->getFromDB($id);
-
-        return $id;
-    }
-
-    private function ticket(int $entity = 0): Ticket
-    {
-        $ticket = new Ticket();
-        $this->make($ticket, ['name' => 'Nouvelle VM', 'content' => 'Besoin',
-            'entities_id' => $entity ?: $this->entity]);
-
-        return $ticket;
-    }
-
-    private function change(): Change
-    {
-        $change = new Change();
-        $this->make($change, ['name' => 'Migration', 'content' => 'Plan', 'entities_id' => $this->entity]);
-
-        return $change;
-    }
-
-    /**
-     * @param array<string, mixed> $input
-     */
-    private static function line(CommonDBTM $item, array $input = []): void
-    {
-        EstimateStore::saveLine($item, $input + ['name' => 'Serveur', 'quantity' => '2', 'unit_price' => '50,00',
-            'price_unit' => 'month', 'currency' => 'EUR', 'hours' => '', 'months' => '12']);
-    }
-
-    /**
-     * @return list<array<string, mixed>>
-     */
-    private static function lines(CommonDBTM $item): array
-    {
-        return EstimateStore::lines((int) (EstimateStore::find($item)['id'] ?? 0));
-    }
 
     /**
      * @return array<string, mixed>
@@ -161,39 +63,6 @@ final class EstimateTest extends TestCase
         $this->assertNotNull($search);
 
         return $search;
-    }
-
-    private static function tab(CommonDBTM $item): string
-    {
-        ob_start();
-        $shown = Estimate::displayTabContentForItem($item);
-        $html = (string) ob_get_clean();
-
-        return $shown ? $html : '';
-    }
-
-    private function refused(callable $operation): void
-    {
-        try {
-            $operation();
-        } catch (EstimateException $e) {
-            $this->assertNotSame('', $e->getMessage());
-
-            return;
-        }
-        $this->fail('Une opération impossible a été acceptée.');
-    }
-
-    private function denied(CommonDBTM $item, int $right): void
-    {
-        try {
-            Estimate::item($item::getType(), $item->getID(), $right);
-        } catch (AccessDeniedHttpException) {
-            $this->addToAssertionCount(1);
-
-            return;
-        }
-        $this->fail('Accès accordé à tort.');
     }
 
     public function testATicketAndAChangeGetTheirTotals(): void

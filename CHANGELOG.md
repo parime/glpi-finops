@@ -8,7 +8,48 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-31
+
+### Added
+
+- **Coût des services conteneurisés** (issue #13), avec le plugin Inventaire Docker 0.33.0 ou plus : **Gestion >
+  FinOps > Coûts**, bouton **Services conteneurisés**, et lien depuis la ressource ou l'ordinateur d'un hôte. Le coût
+  d'un hôte (Swarm, Kubernetes, Docker autonome) est réparti selon ce que chaque service réserve, rapporté à la taille
+  de l'hôte. Ce coût est déjà dans les coûts importés : aucun total ne change. Aucun réglage, lecture seule.
+  - **Surdimensionnement en devise** : pour les services que l'Inventaire Docker juge surdimensionnés, coût de ce
+    qu'ils réservent au-delà de la plus haute consommation mesurée.
+  - **Hôtes** : coût réparti, non réservé, disque et jours sans coût. Une machine sur site est séparée entre
+    processeur, mémoire et disque d'après ses prix.
+  - **Environnements** : une recette qui réserve plus que la production est signalée.
+  - Hôte non rattaché, sans coût ou de taille inconnue, service sans réservation : signalés, jamais estimés.
+
+- **Commandes imputées aux budgets** (issue #140), désactivées par défaut : **Configuration > Plugins > FinOps >
+  Commandes**, puis **Gestion > FinOps > Budgets > Commandes**.
+  - **Commande** : fournisseur GLPI, lignes (quantité, prix unitaire, taxe), budget GLPI ou budget FinOps visé, devis et
+    factures joints par l'onglet Documents, statuts de brouillon à soldée, historique GLPI.
+  - **Réceptions** par ligne et par quantité. Les ordinateurs, écrans et autres matériels reçus peuvent être créés dans
+    GLPI, seulement sur confirmation et avec le droit GLPI de créer ce type ; leur onglet Gestion est rempli.
+  - **Factures** rapprochées de la commande, avec l'écart entre facturé et commandé.
+  - **Budget** : montant initial, réalisé, engagé et disponible, sur la commande, dans la liste et dans l'onglet FinOps
+    du budget GLPI. Un montant commandé puis facturé, ou un matériel issu d'une commande, n'est compté qu'une fois.
+  - **Alerte « Budget dépassé par les commandes »** pour les budgets FinOps, par les notifications GLPI.
+  - **Demande d'achat** facultative : un ticket GLPI avec sa validation native ; la commande n'est approuvable qu'une
+    fois la demande accordée, dans la limite du montant accordé. Un réglage la rend obligatoire.
+  - **Export CSV** des commandes, des lignes et des factures, au format de l'export comptable.
+  - Une autre devise n'est convertie qu'avec les taux de change saisis ; un mois clos n'accepte plus de facture.
+
+### Changed
+
+- Contrôles communs de l'intégration continue en version 1.20.0 (glpi-plugin-security).
+
+### Fixed
+
+- Sous GLPI 12, le nom du responsable d'un budget, d'une étiquette ou d'un forfait mène de nouveau à la fiche de son
+  compte pour les personnes autorisées, sans attendre la ressaisie du mot de passe (la fiche la demande toujours).
+
 ## [0.25.0] - 2026-12-31
+
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
 
 ### Added
 
