@@ -18,7 +18,7 @@
 
 3. **Gestion > FinOps > Optimisation** : les cartes donnent les **Constats à traiter**, l'**Économie
    mensuelle estimée** et les **Constats justifiés**. Le bloc **Ce que vos données permettent de
-   mesurer** indique pour chaque constat (VM arrêtée mais facturée, disque non attaché, adresse IP
+   mesurer**, à ouvrir sous la liste, indique pour chaque constat (VM arrêtée mais facturée, disque non attaché, adresse IP
    réservée non utilisée, facturée sans usage, CPU faible) combien de ressources portent la donnée,
    ou **Non mesurable : aucune donnée** ; il liste aussi ce que les sources actuelles ne mesurent
    jamais (mémoire, réseau, CPU des VM Sangfor, état des ressources OVHcloud).

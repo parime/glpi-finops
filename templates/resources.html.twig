@@ -324,9 +324,7 @@
                               {% endif %}
                            </td>
                         {% endif %}
-                        <td class="text-break"><a href="{{ page_url }}?id={{ row.id }}">{{ row.resource }}</a>
-                           <div class="small text-muted">{{ __('Last cost: %s', 'finops')|format(row.last_seen) }}</div>
-                        </td>
+                        <td class="text-break"><a href="{{ page_url }}?id={{ row.id }}">{{ row.resource }}</a></td>
                         <td><i class="ti ti-cloud me-1 text-muted"></i>{{ row.provider }}
                            <div class="small text-muted text-break">
                               {{ [row.account, row.service]|filter(v => v != '')|join(' · ') }}
@@ -336,6 +334,7 @@
                            {% for currency, cost in row.costs %}
                               <div>{{ cost|number_format(2, '.', ' ') }} {{ currency }}</div>
                            {% endfor %}
+                           <div class="small text-muted">{{ __('Last cost: %s', 'finops')|format(row.last_seen) }}</div>
                         </td>
                         <td>{{ tag_ui.tagging(row.missing_tags, compliance.required) }}</td>
                         {% if compliance.owner_tag %}<td>{{ tag_ui.owner(row.owner) }}</td>{% endif %}

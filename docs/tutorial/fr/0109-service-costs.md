@@ -7,7 +7,7 @@
 3. L'onglet **Coût** de l'application donne le total des 12 derniers mois terminés, le détail par nature et
    par mois, puis chaque élément avec la part comptée. **Aucun coût connu** signale ce qui manque au total.
 4. **Gestion > FinOps > Coûts**, bouton **Coût des applications** : le total de chaque application sur 1, 3, 6
-   ou 12 mois, une table par monnaie.
+   ou 12 mois, une table par devise.
 
 La règle : chaque coût n'est compté qu'une fois, et ce que partagent plusieurs éléments ou applications est
 divisé en parts égales entre eux. Exemple : un serveur à 100 € par mois utilisé par deux applications compte

@@ -222,6 +222,7 @@
 
 /* Blocs repliables en carte : l'en-tête se voit cliquable, le chevron se retourne une fois ouvert. */
 html:has(link[href*="/finops-page.css"]) .page-body .finops-fold > summary {
+    flex-wrap: nowrap;
     cursor: pointer;
     list-style: none;
 }
