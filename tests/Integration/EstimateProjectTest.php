@@ -77,7 +77,11 @@ final class EstimateProjectTest extends EstimateTestCase
     }
 
     /**
-     * Ticket nommé, avec une ligne à ce prix mensuel.
+     * Élément renommé, avec une ligne à ce prix mensuel.
+     *
+     * @template T of CommonDBTM
+     * @param T $item
+     * @return T
      */
     private function priced(CommonDBTM $item, string $name, string $price): CommonDBTM
     {
@@ -298,7 +302,7 @@ final class EstimateProjectTest extends EstimateTestCase
             'provider' => self::PROVIDER, 'entities_id' => $this->entity,
         ]])->current();
         $this->assertTrue(Resource::link((int) $row['id'], 'Computer', $computer->getID()));
-        $this->assertNull(EstimateActual::of($project, 'EUR', '2026-03-15'));
+        $this->assertStringNotContainsString('srv-projet', self::tab($project));
         $this->make(new Item_Project(), ['projects_id' => $project->getID(), 'itemtype' => 'Computer',
             'items_id' => $computer->getID()]);
         $actual = EstimateActual::of($project, 'EUR', '2026-03-15');
