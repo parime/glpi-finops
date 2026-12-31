@@ -17,6 +17,7 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\AssetMatcher;
+use GlpiPlugin\Finops\ContainerCost;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\Resource;
 use GlpiPlugin\Finops\TagCompliance;
@@ -99,6 +100,9 @@ TemplateRenderer::getInstance()->display('@finops/resources.html.twig', [
     'back'        => http_build_query(array_filter(['search' => $search, 'unlinked' => $unlinked ? 1 : 0,
         'tofix' => $toFix ? 1 : 0, 'start' => $start])),
     'match_rules' => AssetMatcher::rules(),
+    // Hôte de conteneurs (issue #13) : à quoi sert ce coût.
+    'containers_url' => ($selected['itemtype'] ?? '') === 'Computer'
+        ? ContainerCost::urlForComputer((int) $selected['items_id']) : '',
     'import_url'  => Session::haveRight(Menu::RIGHTNAME, CREATE) ? Menu::url(Menu::TAB_IMPORT) : '',
 ]);
 Html::footer();

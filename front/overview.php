@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\BudgetMonitor;
 use GlpiPlugin\Finops\BusinessMetric;
 use GlpiPlugin\Finops\CostReport;
+use GlpiPlugin\Finops\DockerBridge;
 use GlpiPlugin\Finops\ExchangeRate;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\NativeCost;
@@ -57,6 +58,8 @@ TemplateRenderer::getInstance()->display('@finops/overview.html.twig', [
     'dependency_url' => Menu::url(Menu::TAB_DEPENDENCY),
     // Coût des applications (issue #16).
     'services_url' => Menu::url(Menu::TAB_SERVICES),
+    // Services conteneurisés (issue #13) : seulement avec l'Inventaire Docker, pour qui peut le lire.
+    'containers_url' => (new DockerBridge())->canRead() ? Menu::url(Menu::TAB_CONTAINERS) : '',
     // Vues enregistrées (issue #169).
     'views_url' => Menu::url(Menu::TAB_VIEWS),
     // Coûts du support et relevé du temps passé (issue #166).

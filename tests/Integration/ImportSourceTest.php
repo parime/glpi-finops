@@ -437,6 +437,8 @@ final class ImportSourceTest extends TestCase
         $other = new \mysqli();
         $this->assertTrue($this->holdLock($other, (int) $source->getID()));
         $busy = $this->read($source);
+        // MySQL ne rend le verrou d'une connexion fermée qu'un peu plus tard : rendu avant de fermer.
+        $other->query('DO RELEASE_ALL_LOCKS()');
         $other->close();
         $this->assertFalse($busy['ok']);
         $this->assertSame((new FileSourceException(FileSourceException::R_BUSY))->label(), $busy['message']);

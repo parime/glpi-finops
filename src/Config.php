@@ -65,6 +65,11 @@ final class Config
         'native_contracts' => '0',
         'native_licenses'  => '0',
         'native_currency'  => '',
+        // Commandes imputées aux budgets (issue #140) : désactivées, montants comparés hors taxe (net) ou taxe
+        // comprise (gross), et demande d'achat validée exigée avant de valider une commande.
+        'purchase_orders'  => '0',
+        'purchase_basis'   => PurchaseMath::BASIS_NET,
+        'purchase_request' => '0',
         // Ressources sous-utilisées (issue #8) : seuil CPU (%), fenêtre d'observation (jours) et
         // économie estimée d'un redimensionnement (% du coût mensuel).
         'underused_cpu'         => '5',
@@ -221,6 +226,21 @@ final class Config
         ]);
 
         return true;
+    }
+
+    /**
+     * Commandes imputées aux budgets (issue #140).
+     *
+     * @param array<string, mixed> $input
+     */
+    public static function savePurchases(array $input): void
+    {
+        $gross = ($input['purchase_basis'] ?? '') === PurchaseMath::BASIS_GROSS;
+        \Config::setConfigurationValues(self::CONTEXT, [
+            'purchase_orders'  => empty($input['purchase_orders']) ? '0' : '1',
+            'purchase_basis'   => $gross ? PurchaseMath::BASIS_GROSS : PurchaseMath::BASIS_NET,
+            'purchase_request' => empty($input['purchase_request']) ? '0' : '1',
+        ]);
     }
 
     public static function nativeCurrency(): string

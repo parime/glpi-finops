@@ -22,8 +22,8 @@ namespace GlpiPlugin\Finops;
 use NotificationTarget;
 
 /**
- * Notification GLPI des alertes de budget (issue #9) : trois événements (seuil d'alerte atteint,
- * budget dépassé, projection au-dessus du budget), déclenchés par BudgetMonitor. Modèle et
+ * Notification GLPI des alertes de budget (issue #9) : seuil d'alerte atteint, budget
+ * dépassé par le réalisé ou par les commandes, projection au-dessus du budget, déclenchés par BudgetMonitor. Modèle et
  * destinataires réglables dans Configuration > Notifications ; cible propre « Responsable du
  * budget » en plus de celles du cœur.
  *
@@ -92,6 +92,8 @@ class NotificationTargetCostBudget extends NotificationTarget
         $this->data['##budget.amount##'] = self::amount((float) $fields['amount']);
         $this->data['##budget.currency##'] = (string) $fields['currency'];
         $this->data['##budget.consumed##'] = self::amount((float) $evaluation['consumed']);
+        $this->data['##budget.committed##'] = self::amount((float) $evaluation['committed']);
+        $this->data['##budget.remaining##'] = self::amount((float) $evaluation['remaining']);
         $this->data['##budget.ratio##'] = (string) (int) $evaluation['ratio'];
         $this->data['##budget.projected##'] = $evaluation['projected'] === null
             ? '-'
@@ -121,6 +123,8 @@ class NotificationTargetCostBudget extends NotificationTarget
             'budget.amount'      => __('Budget amount', 'finops'),
             'budget.currency'    => __('Currency', 'finops'),
             'budget.consumed'    => __('Consumed', 'finops'),
+            'budget.committed'   => __('Committed amount', 'finops'),
+            'budget.remaining'   => __('Available', 'finops'),
             'budget.ratio'       => __('Consumed (%)', 'finops'),
             'budget.projected'   => __('Projection at the end of the period', 'finops'),
             'budget.url'         => __('URL'),

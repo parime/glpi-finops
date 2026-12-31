@@ -21,6 +21,7 @@ namespace GlpiPlugin\Finops;
 
 use CommonDBTM;
 use CommonGLPI;
+use Computer;
 use DbUtils;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\Compat\Base\RecordBase;
@@ -289,6 +290,9 @@ class Resource extends RecordBase
             'months'        => CostReport::byMonthForResources($rows),
             // Part des nœuds d'un cluster Kubernetes (issue #131), déjà comptée avec eux.
             'kubernetes'    => OpenCostReport::sharesForResources($rows),
+            // Hôte de conteneurs (issue #13).
+            'containers_url' => $item instanceof Computer
+                ? ContainerCost::urlForComputer((int) $item->getID()) : '',
             'resources_url' => Menu::url(Menu::TAB_RESOURCES),
             'can_link'      => self::canUpdate(),
         ]);

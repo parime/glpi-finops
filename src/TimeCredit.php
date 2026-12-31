@@ -25,6 +25,7 @@ use CronTask;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\Compat\Base\RecordBase;
+use GlpiPlugin\Finops\Compat\ReAuthentication;
 use GlpiPlugin\Finops\Import\CsvCostParser;
 use GlpiPlugin\Finops\Install\TimeCreditTables;
 use Session;
@@ -449,7 +450,8 @@ class TimeCredit extends RecordBase
             if ($user->getFromDB((int) $row['users_id'])) {
                 $manager = [
                     'name' => $user->getFriendlyName(),
-                    'url'  => $user->can((int) $user->getID(), READ) ? $user->getLinkURL() : '',
+                    'url'  => ReAuthentication::canReadUser($user, (int) $user->getID())
+                        ? $user->getLinkURL() : '',
                 ];
             }
         }

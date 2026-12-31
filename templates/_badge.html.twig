@@ -16,7 +16,8 @@
 {# Badge de statut, couleurs et icônes communes à tous les plugins (charte section 8) :
    ok (vert), warning (orange), danger (rouge), info (bleu), neutral (gris), en classes de thème
    -subtle/-emphasis : les bg-X-lt n'atteignent pas le contraste WCAG AA (axe-core).
-   Usage : {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Up to date', 'finops')} %} #}
+   Usage : {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Up to date', 'finops')} %}
+   Avec wrap: true, un texte long passe à la ligne dans une colonne étroite. #}
 {% set styles = {
    'ok':      ['bg-success-subtle text-success-emphasis', 'ti-circle-check'],
    'warning': ['bg-warning-subtle text-warning-emphasis', 'ti-alert-triangle'],
@@ -25,4 +26,4 @@
    'neutral': ['bg-secondary-subtle text-secondary-emphasis', 'ti-circle-dashed'],
 } %}
 {% set style = styles[kind] ?? styles['neutral'] %}
-<span class="badge {{ style[0] }}"><i class="ti {{ style[1] }} me-1"></i>{{ label }}</span>
+<span class="badge {{ style[0] }}{{ wrap|default(false) ? ' text-wrap text-start' }}"><i class="ti {{ style[1] }} me-1"></i>{{ label }}</span>

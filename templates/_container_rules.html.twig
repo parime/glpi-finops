@@ -1,0 +1,45 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Règle du partage du coût d'un hôte entre ses services conteneurisés (issue #13). #}
+<div class="alert alert-info d-block" style="max-width: 1100px;">
+   <div>
+      <i class="ti ti-scale me-1" aria-hidden="true"></i>
+      <strong>{{ __('A service pays the part of the host that it reserves. This cost is already in the imported costs: it is not added to any total.', 'finops') }}</strong>
+   </div>
+   <details class="mt-2">
+      <summary>{{ __('How the cost is divided', 'finops') }}</summary>
+      <ul class="mb-0 mt-2">
+         <li>
+            {{ __('Share of a service = its processor and memory reservations x its running instances / size of the host. Without a reservation, its limit is used, as in the Docker inventory.', 'finops') }}
+         </li>
+         <li>
+            {{ __('On-premises machine: processor, memory and disk are separated with your current prices, and the disk is not divided. Other host, or missing price: half for the processor, half for the memory.', 'finops') }}
+         </li>
+         <li>
+            {{ __('What no service reserves stays apart. If the reservations exceed the size of the host, its cost is divided in proportion to them.', 'finops') }}
+         </li>
+         <li>
+            {{ __('Oversizing: for the services that the Docker inventory finds oversized, the cost of what they reserve above the highest measured usage. The bill only drops if the host itself is reduced.', 'finops') }}
+         </li>
+         <li>
+            {{ __('The reservations and hosts of the last inventory are applied to the chosen month. Contracts, licenses and the purchase price of the host are not included.', 'finops') }}
+         </li>
+         <li>
+            {{ __('A Proxmox VE LXC container is a machine with its own cost: it is not listed here.', 'finops') }}
+         </li>
+      </ul>
+   </details>
+</div>

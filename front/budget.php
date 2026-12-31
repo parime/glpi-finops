@@ -22,6 +22,7 @@ use GlpiPlugin\Finops\BudgetTicket;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\CostBudget;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\PurchaseOrder;
 
 // Budgets et alertes de surcoût (issue #9), Gestion > FinOps > Budgets. Lecture : droit READ du
 // plugin ; créer et modifier un budget : droit UPDATE et entité du budget ; supprimer : droit PURGE ;
@@ -109,7 +110,7 @@ if (isset($_GET['id'])) {
     $tickets = BudgetTicket::forBudget((int) $_GET['id']);
 }
 $status = (string) ($_GET['status'] ?? '');
-if (!in_array($status, ['', 'risk', 'exceeded', 'warning', 'at_risk', 'ok', 'no_data'], true)) {
+if (!in_array($status, ['', 'risk', 'exceeded', 'over_committed', 'warning', 'at_risk', 'ok', 'no_data'], true)) {
     $status = '';
 }
 $config = Config::load();
@@ -140,6 +141,7 @@ TemplateRenderer::getInstance()->display('@finops/budgets.html.twig', [
     ],
     'entity'     => (int) Session::getActiveEntity(),
     'import_url' => Session::haveRight(Menu::RIGHTNAME, CREATE) ? Menu::url(Menu::TAB_IMPORT) : '',
+    'purchases_url' => PurchaseOrder::canView() ? Menu::url(Menu::TAB_PURCHASES) : '',
     'timecredits_url' => Menu::url(\GlpiPlugin\Finops\TimeCredit::PAGE),
 ]);
 Html::footer();

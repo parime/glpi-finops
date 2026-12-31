@@ -1,0 +1,33 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Contenu du ticket d'une demande d'achat (issue #140). #}
+<p>{{ __('A purchase needs your approval. To answer: Approvals tab of this ticket.', 'finops') }}</p>
+<p>
+   {{ __('What is ordered', 'finops') }}: <strong>{{ order.name }}</strong><br />
+   {{ __('Total excluding tax', 'finops') }}: {{ totals.net|number_format(2, '.', ' ') }} {{ order.currency }}<br />
+   {{ __('Total including tax', 'finops') }}: {{ totals.gross|number_format(2, '.', ' ') }} {{ order.currency }}<br />
+   {{ __('Budget charged', 'finops') }}: {{ budget ?: '-' }}
+</p>
+<ul>
+   {% for line in lines %}
+      <li>
+         {{ line.quantity }} x {{ line.name }}{{ line.reference ? ' (' ~ line.reference ~ ')' }}:
+         {{ line.totals.net|number_format(2, '.', ' ') }} {{ order.currency }}
+      </li>
+   {% endfor %}
+</ul>
+{% if order.comment %}<p>{{ order.comment|nl2br }}</p>{% endif %}
+<p><a href="{{ url }}">{{ __('Open the order in FinOps', 'finops') }}</a></p>
