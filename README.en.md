@@ -30,6 +30,8 @@ they pay for.
   shown apart. It splits the cost of the nodes already imported and never inflates a total.
 - **Containerized services**: with the Docker Inventory plugin, the cost of each service from the cost of its
   host, and what it reserves above its measured usage, as an amount.
+- **Carbon footprint** next to the costs (off by default): figures of AWS, Azure and Google Cloud imported, optional
+  estimate labelled as such, share of the costs without data always shown.
 - **Microsoft 365 licenses** bought, assigned and unused (Microsoft Graph, read only): estimated
   monthly saving and review ticket; no name stored, nothing added to the totals.
 - **Provider dependency**: share of each provider in the spending, linked GLPI suppliers and, with GRC

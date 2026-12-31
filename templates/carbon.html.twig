@@ -333,13 +333,11 @@
                   <ul class="mb-0">
                      {% for set in sets %}
                         <li>
-                           <strong>{{ set.name }}</strong> {{ set.version }}, {{ set.published_on }}.
-                           {{ __('Source', 'finops') }}:
+                           <strong>{{ set.name }}</strong> {{ set.version }}, {{ set.published_on }},
                            {% if set.source starts with 'https://' %}
                               <a href="{{ set.source }}" target="_blank" rel="noopener noreferrer"
                                  class="text-decoration-underline">{{ set.source }}</a>
-                           {% else %}{{ set.source }}{% endif %}.
-                           {{ __('License', 'finops') }}: {{ set.license }}.
+                           {%- else %}{{ set.source }}{% endif %} ({{ set.license }}).
                            {% if set.builtin %}
                               {{ __('Average of the United States for data processing and hosting, 0.093 kg CO2e per 2022 dollar, for the whole supply chain. It knows neither the region nor the service, and prices since 2022 are not corrected.', 'finops') }}
                            {% endif %}
