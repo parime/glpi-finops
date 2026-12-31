@@ -61,6 +61,8 @@ they pay for.
   statement per customer, valued, exportable and frozen once closed.
 - **Budgets** per entity, provider, account, cost centre or tag: alert thresholds, end-of-period
   projection, notifications, proposed ticket when a budget is overrun.
+- **Purchase orders** charged to the GLPI or FinOps budgets, once turned on: receipts, invoices, purchase
+  request by ticket, committed and available amounts, never counting twice what is ordered then invoiced.
 - **Cost anomalies** per provider and service, method explained on screen.
 - **Forecasts and trends**: month-end projection, three-month forecast with a confidence range.
 - **Virtual tags**: your own rules fill in or group the provider tags, with a preview, without changing
