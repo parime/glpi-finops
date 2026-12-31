@@ -24,20 +24,22 @@ use CommonDBTM;
 use CommonGLPI;
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Finops\Install\EstimateTables;
+use Project;
 use Session;
 use Ticket;
 
 /**
- * Estimation du coût d'une demande ou d'un changement avant déploiement (issue #170) : onglet « Estimation FinOps »
- * des tickets et des changements. Désactivée par défaut ; la lecture des prix publics d'Azure s'active à part.
+ * Estimation du coût d'une demande, d'un changement ou d'un projet avant déploiement (issue #170) : onglet
+ * « Estimation FinOps » des tickets, des changements et des projets. Désactivée par défaut ; la lecture des prix
+ * publics d'Azure s'active à part.
  *
- * Lire demande le droit de lecture de FinOps et celui de lire le ticket ou le changement ; écrire, le droit UPDATE des
- * deux. Pas d'accès depuis l'interface simplifiée. Cette classe n'est pas un objet enregistré (CommonDBTM) : ses
+ * Lire demande le droit de lecture de FinOps et celui de lire l'élément ; écrire, le droit UPDATE des deux. Un élément
+ * à la corbeille se lit sans se modifier ; un modèle de projet n'a pas d'estimation. Pas d'accès depuis l'interface simplifiée. Cette classe n'est pas un objet enregistré (CommonDBTM) : ses
  * tables ne sont ainsi lisibles que par cet onglet et son export, jamais par l'API ni par la recherche de GLPI.
  */
 class Estimate extends CommonGLPI
 {
-    public const ITEMTYPES = [Ticket::class, Change::class];
+    public const ITEMTYPES = [Ticket::class, Change::class, Project::class];
 
     public static function getTypeName($nb = 0)
     {
@@ -62,7 +64,7 @@ class Estimate extends CommonGLPI
         return self::enabled() && Config::load()['estimates_azure'] === '1';
     }
 
-    /** Droit d'ouvrir une estimation, avant celui de lire le ticket ou le changement. */
+    /** Droit d'ouvrir une estimation, avant celui de lire l'élément. */
     public static function canOpen(): bool
     {
         return self::enabled() && Menu::canView() && Session::getCurrentInterface() === 'central';
@@ -71,12 +73,19 @@ class Estimate extends CommonGLPI
     /** L'appelant a vérifié que l'élément est lisible. */
     public static function canEdit(CommonDBTM $item): bool
     {
-        return self::canOpen() && (bool) Session::haveRight(Menu::RIGHTNAME, UPDATE)
+        return self::canOpen() && !$item->isDeleted() && (bool) Session::haveRight(Menu::RIGHTNAME, UPDATE)
             && $item->can((int) $item->getID(), UPDATE);
     }
 
+    /** Ticket, changement ou projet enregistré, qui n'est pas un modèle. */
+    private static function supports(CommonGLPI $item): bool
+    {
+        return $item instanceof CommonDBTM && in_array($item::getType(), self::ITEMTYPES, true)
+            && !$item->isNewItem() && !$item->isTemplate();
+    }
+
     /**
-     * Ticket ou changement demandé, si la personne peut lire (READ) ou modifier (UPDATE) son estimation.
+     * Ticket, changement ou projet demandé, si la personne peut lire (READ) ou modifier (UPDATE) son estimation.
      *
      * @throws AccessDeniedHttpException
      */
@@ -86,14 +95,14 @@ class Estimate extends CommonGLPI
         $id = is_scalar($id) ? (int) $id : 0;
         if ($class !== null && $id > 0 && self::canOpen()) {
             $item = new $class();
-            if ($item->can($id, READ) && ($right === READ || self::canEdit($item))) {
+            if ($item->can($id, READ) && self::supports($item) && ($right === READ || self::canEdit($item))) {
                 return $item;
             }
         }
         throw new AccessDeniedHttpException();
     }
 
-    /** Adresse du ticket ou du changement, ouverte sur l'onglet de l'estimation. */
+    /** Adresse de l'élément, ouverte sur l'onglet de l'estimation. */
     public static function tabUrl(CommonDBTM $item): string
     {
         return $item::getFormURLWithID((int) $item->getID()) . '&forcetab=' . rawurlencode(self::class . '$1');
@@ -101,10 +110,7 @@ class Estimate extends CommonGLPI
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        if (
-            !$item instanceof CommonDBTM || !in_array($item::getType(), self::ITEMTYPES, true) || $item->isNewItem()
-            || !self::canOpen()
-        ) {
+        if (!$item instanceof CommonDBTM || !self::supports($item) || !self::canOpen()) {
             return '';
         }
         $count = 0;
@@ -121,7 +127,7 @@ class Estimate extends CommonGLPI
     {
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits vérifiés ici.
         if (
-            !$item instanceof CommonDBTM || !in_array($item::getType(), self::ITEMTYPES, true) || !self::canOpen()
+            !$item instanceof CommonDBTM || !self::supports($item) || !self::canOpen()
             || !$item->can((int) $item->getID(), READ)
         ) {
             return false;

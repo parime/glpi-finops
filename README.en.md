@@ -66,8 +66,8 @@ they pay for.
   projection, notifications, proposed ticket when a budget is overrun.
 - **Purchase orders** charged to the GLPI or FinOps budgets, once turned on: receipts, invoices, purchase
   request by ticket, committed and available amounts, never counting twice what is ordered then invoiced.
-- **Estimate before deployment** on a ticket or a change, once turned on: lines entered by hand, Infracost file,
-  Azure public prices or on-premises price list, what is left on the budget, then comparison with the actual cost.
+- **Estimate before deployment** on a ticket, a change or a project (with the total of its tickets and changes),
+  once turned on: lines entered by hand, Infracost file, Azure public prices or on-premises price list, what is left on the budget, then comparison with the actual cost.
 - **Cost anomalies** per provider and service, method explained on screen.
 - **Forecasts and trends**: month-end projection, three-month forecast with a confidence range.
 - **Virtual tags**: your own rules fill in or group the provider tags, with a preview, without changing

@@ -68,8 +68,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
   projection de fin de période, notifications, ticket proposé en cas de dépassement.
 - **Commandes** imputées aux budgets GLPI ou FinOps, sur activation : réceptions, factures, demande d'achat
   par ticket, montant engagé et disponible, sans compter deux fois ce qui est commandé puis facturé.
-- **Estimation avant déploiement** sur un ticket ou un changement, sur activation : lignes saisies, fichier
-  Infracost, prix publics d'Azure ou grille sur site, reste sur le budget visé, puis comparaison au coût réel.
+- **Estimation avant déploiement** sur un ticket, un changement ou un projet (avec le total de ses tickets et
+  changements), sur activation : lignes saisies, fichier Infracost, prix publics d'Azure ou grille sur site, reste sur le budget visé, puis comparaison au coût réel.
 - **Anomalies de coût** par fournisseur et par service, méthode expliquée à l'écran.
 - **Prévisions et tendances** : projection de fin de mois, prévision à trois mois avec fourchette.
 - **Étiquettes virtuelles** : vos règles complètent ou regroupent les étiquettes du fournisseur, avec aperçu,

@@ -13,8 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 
-{# Onglet « Estimation FinOps » d'un ticket ou d'un changement (issue #170) : totaux, budget visé, coût réel, lignes,
-   puis les façons d'en ajouter (saisie, grille sur site, prix publics d'Azure, fichier d'Infracost). #}
+{# Onglet « Estimation FinOps » d'un ticket, d'un changement ou d'un projet (issue #170) : totaux, budget visé, coût
+   réel, lignes, puis les façons d'en ajouter (saisie, grille sur site, prix publics d'Azure, fichier d'Infracost). #}
 {% import '@finops/_purchase.html.twig' as p %}
 {% import _self as ui %}
 
@@ -40,6 +40,28 @@
       <div class="small text-warning-emphasis">
          <i class="ti ti-alert-triangle me-1"></i>
          {{ __('Not converted, no exchange rate for this month: %s.', 'finops')|format(amounts) }}
+      </div>
+   {% endif %}
+{% endmacro %}
+
+{# Total trop bas : prix inconnus ou incomplets. #}
+{% macro low(summary, unpriced) %}
+   {% if summary.unknown or summary.partial or unpriced %}
+      <div class="alert alert-warning" role="note">
+         <i class="ti ti-alert-triangle me-2"></i>
+         {{ __('This estimate is too low:', 'finops') }}
+         {% if summary.unknown %}
+            {{ _n('%d line has no known price.', '%d lines have no known price.', summary.unknown, 'finops')
+               |format(summary.unknown) }}
+         {% endif %}
+         {% if summary.partial %}
+            {{ _n('%d line has an incomplete price.', '%d lines have an incomplete price.', summary.partial, 'finops')
+               |format(summary.partial) }}
+         {% endif %}
+         {% if unpriced %}
+            {{ _n('Infracost does not know %d resource of the file.', 'Infracost does not know %d resources of the file.', unpriced, 'finops')
+               |format(unpriced) }}
+         {% endif %}
       </div>
    {% endif %}
 {% endmacro %}
@@ -115,8 +137,13 @@
       {% endif %}
    </div>
    <p class="text-muted">
-      {{ __('What this request would cost, before anything is bought or deployed. An estimate is never added to the costs, to the committed amounts or to the budgets.', 'finops') }}
+      {{ __('Expected cost, before anything is bought or deployed. An estimate is never added to the costs, to the committed amounts or to the budgets.', 'finops') }}
    </p>
+
+   {% if project %}
+      {% include '@finops/_estimate_project.html.twig' with {project: project} only %}
+      <h4><i class="ti ti-layout-kanban me-2"></i>{{ __('This project', 'finops') }}</h4>
+   {% endif %}
 
    {% if lines is empty %}
       <div class="alert alert-info" role="note">
@@ -138,24 +165,7 @@
             </div></div>
          </div>
       </div>
-      {% if summary.unknown or summary.partial or unpriced %}
-         <div class="alert alert-warning" role="note">
-            <i class="ti ti-alert-triangle me-2"></i>
-            {{ __('This estimate is too low:', 'finops') }}
-            {% if summary.unknown %}
-               {{ _n('%d line has no known price.', '%d lines have no known price.', summary.unknown, 'finops')
-                  |format(summary.unknown) }}
-            {% endif %}
-            {% if summary.partial %}
-               {{ _n('%d line has an incomplete price.', '%d lines have an incomplete price.', summary.partial, 'finops')
-                  |format(summary.partial) }}
-            {% endif %}
-            {% if unpriced %}
-               {{ _n('Infracost does not know %d resource of the file.', 'Infracost does not know %d resources of the file.', unpriced, 'finops')
-                  |format(unpriced) }}
-            {% endif %}
-         </div>
-      {% endif %}
+      {{ ui.low(summary, unpriced) }}
 
       <div class="card mb-3">
          <div class="card-header py-2">
@@ -188,6 +198,11 @@
                      {{ __('Compare with this budget', 'finops') }}
                   </button>
                </form>
+            {% endif %}
+            {% if is_project %}
+               <p class="small text-muted">
+                  {{ __('Compared with the lines of this project only, without its tickets and changes.', 'finops') }}
+               </p>
             {% endif %}
             {% if budget is null %}
                <p class="text-muted mb-0">

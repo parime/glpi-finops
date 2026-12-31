@@ -25,8 +25,8 @@ use GlpiPlugin\Finops\EstimateStore;
 use GlpiPlugin\Finops\Menu;
 use GlpiPlugin\Finops\Pricing\PriceException;
 
-// Écritures de l'onglet « Estimation FinOps » (issue #170) : droit UPDATE de FinOps et droit de modifier le ticket ou
-// le changement. CSRF contrôlé par GLPI sur chaque POST (jeton sous GLPI 11, en-têtes Origin et Sec-Fetch-Site sous
+// Écritures de l'onglet « Estimation FinOps » (issue #170) : droit UPDATE de FinOps et droit de modifier le ticket,
+// le changement ou le projet. CSRF contrôlé par GLPI sur chaque POST (jeton sous GLPI 11, en-têtes Origin et Sec-Fetch-Site sous
 // GLPI 12). Le seul appel vers l'extérieur est la lecture des prix publics d'Azure, sur un clic et si l'administrateur
 // l'a activée.
 Session::checkRight(Menu::RIGHTNAME, UPDATE);

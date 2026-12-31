@@ -65,10 +65,10 @@
       </div>
       <div class="card-body">
          <p class="text-muted">
-            {{ __('What a request or a change would cost, before anything is bought or deployed. An estimate is never added to the costs, to the committed amounts or to the budgets.', 'finops') }}
+            {{ __('What a request, a change or a project would cost, before anything is bought or deployed. An estimate is never added to the costs, to the committed amounts or to the budgets.', 'finops') }}
          </p>
          {{ fields.sliderField('estimates', values.estimates, __('Use estimates', 'finops'), {
-            'add_field_html': ui.hint(__('Adds a FinOps estimate tab to the tickets and changes, for the profiles that read FinOps. Turned off again, the estimates are kept but no longer shown.', 'finops')),
+            'add_field_html': ui.hint(__('Adds a FinOps estimate tab to the tickets, changes and projects, for the profiles that read FinOps. Turned off again, the estimates are kept but no longer shown.', 'finops')),
          }) }}
          {{ fields.sliderField('estimates_azure', values.estimates_azure, __('Allow the Azure public prices', 'finops'), {
             'add_field_html': ui.hint(__('Adds a button that asks prices.azure.com (Microsoft) for a public price. Nothing is sent without a click, then only the region, the size and the currency; no account is needed.', 'finops')),

@@ -1,7 +1,7 @@
 ### Estimate the cost of a request before deploying it
 
-The data in this example is made up. The estimate is made on a ticket or a change. It stays an estimate: it is
-never added to the costs, to the committed amounts or to the budgets.
+The data in this example is made up. The estimate is made on a ticket, a change or a project. It stays an
+estimate: it is never added to the costs, to the committed amounts or to the budgets.
 
 1. **Setup > Plugins > FinOps**, **Purchases** tab: turn on **Use estimates** and save. **Allow the
    Azure public prices** is a separate, optional choice.
@@ -24,7 +24,18 @@ never added to the costs, to the committed amounts or to the budgets.
    pencil of the line.
 9. **Export the estimate (CSV)** to attach it to an approval.
 
-After the deployment, link the new server to the ticket or the change in its **Items** tab. As soon as FinOps has
+For a project, open **Tools > Projects**, the project "New site", **FinOps estimate** tab: steps 3 to 9 are the same.
+The **Project with its tickets and changes** box appears as soon as a ticket or a change linked to the project, or a
+ticket linked to one of its tasks, has an estimate:
+
+- each one counts once, even when it is linked to both the project and a task;
+- do not enter the same resource in the project and in one of its tickets: it would count twice;
+- **Partial total**: your profile cannot read some of the linked tickets or changes, their amounts are missing;
+- the budget concerned and the CSV export cover the lines of the project only; sub-projects are not included.
+
+A project template has no estimate. A project in the trash keeps its own, read only.
+
+After the deployment, link the new server to the ticket, the change or the project in its **Items** tab. As soon as FinOps has
 imported a full month of costs for it, the tab compares the estimate with the actual cost.
 
 The public prices ignore your discounts, reservations and licences already paid for. For AWS and Google Cloud,

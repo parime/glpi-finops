@@ -22,11 +22,13 @@ namespace GlpiPlugin\Finops;
 use Change;
 use Change_Item;
 use CommonDBTM;
+use Item_Project;
 use Item_Ticket;
+use Project;
 
 /**
- * Coût réel à côté de l'estimation (issue #170), sans aucun lien nouveau : les éléments déjà liés au ticket ou au
- * changement (onglet Éléments de GLPI), auxquels des ressources de coût sont rattachées dans FinOps. Montants lus par
+ * Coût réel à côté de l'estimation (issue #170), sans aucun lien nouveau : les éléments déjà liés au ticket, au
+ * changement ou au projet (onglet Éléments de GLPI), auxquels des ressources de coût sont rattachées dans FinOps. Montants lus par
  * CostApi, donc avec ses droits et ses entités.
  *
  * @phpstan-type Actual array{month: string, total: float, uncounted: list<array{currency: string, amount: float}>,
@@ -80,8 +82,11 @@ final class EstimateActual
     {
         global $DB;
 
-        [$table, $field] = $item instanceof Change
-            ? [Change_Item::getTable(), 'changes_id'] : [Item_Ticket::getTable(), 'tickets_id'];
+        [$table, $field] = match (true) {
+            $item instanceof Change  => [Change_Item::getTable(), 'changes_id'],
+            $item instanceof Project => [Item_Project::getTable(), 'projects_id'],
+            default                  => [Item_Ticket::getTable(), 'tickets_id'],
+        };
         $linked = [];
         $iterator = $DB->request([
             'SELECT' => ['itemtype', 'items_id'],

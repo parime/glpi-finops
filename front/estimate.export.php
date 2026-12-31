@@ -23,8 +23,8 @@ use GlpiPlugin\Finops\Estimate;
 use GlpiPlugin\Finops\EstimatePage;
 use GlpiPlugin\Finops\Menu;
 
-// Export CSV d'une estimation (issue #170) : mêmes droits que l'onglet (lecture de FinOps, lecture du ticket ou du
-// changement), au format de l'export comptable.
+// Export CSV d'une estimation (issue #170) : mêmes droits que l'onglet (lecture de FinOps, lecture du ticket, du
+// changement ou du projet), au format de l'export comptable.
 Session::checkRight(Menu::RIGHTNAME, READ);
 $item = Estimate::item($_GET['itemtype'] ?? '', $_GET['items_id'] ?? 0, READ);
 
