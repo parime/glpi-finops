@@ -159,6 +159,17 @@ final class CronTasks
                 'mode'    => 1, // CronTask::MODE_INTERNAL
             ],
         ],
+        // Alerte sur les ressources sous-utilisées (issue #262), une fois par jour : sans effet tant que la
+        // case de la configuration du plugin n'est pas cochée.
+        [
+            'itemtype'  => \GlpiPlugin\Finops\UnderusedAlert::class,
+            'name'      => 'underusedalerts',
+            'frequency' => 86400, // DAY_TIMESTAMP
+            'options'   => [
+                'comment' => 'Sends the new under-used resources of each entity, when the FinOps alert is turned on',
+                'mode'    => 1, // CronTask::MODE_INTERNAL
+            ],
+        ],
         // Coûts unitaires : comptage des métriques et alertes, une fois par jour.
         [
             'itemtype'  => \GlpiPlugin\Finops\BusinessMetric::class,

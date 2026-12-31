@@ -33,3 +33,7 @@
    a **Review date**. The finding moves to **Justified findings** until that date, then comes back
    in the list with the **Review due** badge. **Remove the justification** puts it back to review at
    once.
+7. **Be alerted**: **Setup > Plugins > FinOps**, **General** tab, **Alert on new under-used resources**
+   (off by default). At most one notification per entity and per day, with the new findings and the AWS and
+   Azure recommendations to review on an existing resource. Each finding is reported once. Recipients and
+   template: **Setup > Notifications**, "FinOps - Under-used resources".

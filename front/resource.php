@@ -85,6 +85,7 @@ $page = Resource::page($unlinked, $search, $start, $toFix);
 Html::header(Menu::getTypeName(), '', 'management', Menu::class, Menu::TAB_RESOURCES);
 TemplateRenderer::getInstance()->display('@finops/resources.html.twig', [
     'tabs'        => Menu::tabs(Menu::TAB_RESOURCES),
+    'missing_url' => Menu::url('missingmachine'),
     'page_url'    => $pageUrl,
     'rows'        => $page['rows'],
     'total'       => $page['total'],
