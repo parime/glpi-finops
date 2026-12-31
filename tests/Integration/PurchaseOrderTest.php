@@ -103,7 +103,8 @@ final class PurchaseOrderTest extends TestCase
             (new PurchaseOrder())->delete(['id' => $id], true);
         }
         $DB->delete(PurchaseTables::ORDERS, ['entities_id' => $entities]);
-        foreach ([PurchaseTables::LINES, PurchaseTables::RECEIPTS, PurchaseTables::INVOICES, PurchaseTables::ITEMS] as $t) {
+        $tables = [PurchaseTables::LINES, PurchaseTables::RECEIPTS, PurchaseTables::INVOICES, PurchaseTables::ITEMS];
+        foreach ($tables as $t) {
             $DB->delete($t, ['plugin_finops_purchaseorders_id' => $orders ?: [0]]);
         }
         $DB->delete(CostTables::LINES, ['provider' => self::PROVIDER]);
@@ -196,8 +197,12 @@ final class PurchaseOrderTest extends TestCase
             'receipt_date' => '2026-03-05', 'delivery_number' => 'BL-7']);
     }
 
-    private static function invoice(PurchaseOrder $order, string $net, string $date = '2026-03-08', string $n = 'F1'): void
-    {
+    private static function invoice(
+        PurchaseOrder $order,
+        string $net,
+        string $date = '2026-03-08',
+        string $n = 'F1'
+    ): void {
         PurchaseEntries::invoice($order, ['number' => $n, 'invoice_date' => $date, 'net' => $net, 'tax' => '0']);
     }
 
@@ -271,7 +276,8 @@ final class PurchaseOrderTest extends TestCase
             [['count' => '4'], ['count' => '0'], ['count' => '1', 'serials' => "a\nb"],
                 ['count' => '2', 'serials' => "a\na"], ['count' => '1', 'receipt' => 0]] as $wrong
         ) {
-            $this->refused(static fn (): array => PurchaseAssets::create($order, $wrong + ['receipt' => $receipt['id']]));
+            $input = $wrong + ['receipt' => $receipt['id']];
+            $this->refused(static fn (): array => PurchaseAssets::create($order, $input));
         }
         $serial = bin2hex(random_bytes(4));
         $result = PurchaseAssets::create($order, [
@@ -547,13 +553,15 @@ final class PurchaseOrderTest extends TestCase
         $this->assertCount(2, $names(['supplier' => $this->supplier, 'status' => 'inconnu', 'target' => 'x']));
         $this->assertCount(1, PurchaseBudget::overview(PurchaseReport::rows()));
 
-        Config::save(['csv_separator' => 'semicolon', 'csv_decimal' => 'point', 'csv_encoding' => 'utf-8'] + Config::load());
+        $format = ['csv_separator' => 'semicolon', 'csv_decimal' => 'point', 'csv_encoding' => 'utf-8'];
+        Config::save($format + Config::load());
         $csv = static fn (string $kind): string => PurchaseReport::csv(PurchaseReport::rows(), $kind);
         $orders = $csv(PurchaseReport::EXPORT_ORDERS);
         $this->assertStringContainsString(';500.00;100.00;600.00;500.00;120.50;379.50;-379.50;', $orders);
         $this->assertStringContainsString("'=Brouillon", $orders);
         $this->assertStringContainsString(';P14;5;2;3;EUR;100.00;20.00;500.00', $csv(PurchaseReport::EXPORT_LINES));
-        $this->assertStringContainsString(';F1;2026-03-08;EUR;120.50;0.00;120.50', $csv(PurchaseReport::EXPORT_INVOICES));
+        $invoices = $csv(PurchaseReport::EXPORT_INVOICES);
+        $this->assertStringContainsString(';F1;2026-03-08;EUR;120.50;0.00;120.50', $invoices);
 
         // Sans accès à l'entité, plus rien.
         Session::changeActiveEntities($this->child, false);

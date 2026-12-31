@@ -10181,3 +10181,660 @@ msgstr "Seu perfil não pode ler os serviços do plugin Inventário Docker."
 
 msgid "of which oversized"
 msgstr "dos quais superdimensionado"
+
+msgid "Order saved. Now add its lines."
+msgstr "Pedido salvo. Adicione agora as linhas."
+
+msgid "Order deleted."
+msgstr "Pedido excluído."
+
+msgid "Order saved."
+msgstr "Pedido salvo."
+
+#, php-format
+msgid "New status: %s"
+msgstr "Novo status: %s"
+
+#, php-format
+msgid "%d unit received."
+msgid_plural "%d units received."
+msgstr[0] "%d unidade recebida."
+msgstr[1] "%d unidades recebidas."
+
+msgid "Receipt removed."
+msgstr "Recebimento removido."
+
+#, php-format
+msgid "%d asset created."
+msgid_plural "%d assets created."
+msgstr[0] "%d ativo criado."
+msgstr[1] "%d ativos criados."
+
+msgid "Your profile cannot write the financial information: supplier, price and order number were not filled in."
+msgstr "Seu perfil não pode gravar as informações financeiras: fornecedor, preço e número do pedido não foram preenchidos."
+
+msgid "Invoice recorded."
+msgstr "Fatura registrada."
+
+msgid "Invoice removed."
+msgstr "Fatura removida."
+
+msgid "Purchase orders"
+msgstr "Pedidos"
+
+msgid "Order lines"
+msgstr "Linhas do pedido"
+
+msgid "Invoices"
+msgstr "Faturas"
+
+msgid "Budget exceeded by the purchase orders"
+msgstr "Orçamento excedido pelos pedidos"
+
+#, php-format
+msgid "Budget exceeded by the purchase orders: %s"
+msgstr "Orçamento excedido pelos pedidos: %s"
+
+msgid "Exceeded by the purchase orders"
+msgstr "Excedido pelos pedidos"
+
+msgid "Committed amount"
+msgstr "Valor comprometido"
+
+msgid "Every asset of this receipt already exists."
+msgstr "Todos os ativos deste recebimento já existem."
+
+msgid "Your profile cannot create this type of asset in GLPI."
+msgstr "Seu perfil não pode criar este tipo de ativo no GLPI."
+
+#, php-format
+msgid "Give a number of assets from 1 to %d."
+msgstr "Informe um número de ativos de 1 a %d."
+
+msgid "There are more serial numbers than assets to create."
+msgstr "Há mais números de série do que ativos a criar."
+
+msgid "The same serial number is given twice."
+msgstr "O mesmo número de série foi informado duas vezes."
+
+#, php-format
+msgid "Assets created: %1$d (%2$s)"
+msgstr "Ativos criados: %1$d (%2$s)"
+
+msgid "No budget"
+msgstr "Nenhum orçamento"
+
+msgid "GLPI budgets"
+msgstr "Orçamentos do GLPI"
+
+msgid "FinOps budgets"
+msgstr "Orçamentos FinOps"
+
+#, php-format
+msgid "Line saved: %1$s, quantity %2$d"
+msgstr "Linha salva: %1$s, quantidade %2$d"
+
+msgid "Describe what is ordered on this line."
+msgstr "Descreva o que é pedido nesta linha."
+
+msgid "Give a whole quantity of one or more."
+msgstr "Informe uma quantidade inteira de pelo menos um."
+
+msgid "Give a unit price of zero or more and a tax rate from 0 to 100."
+msgstr "Informe um preço unitário igual ou maior que zero e uma alíquota de 0 a 100."
+
+msgid "This amount is too high."
+msgstr "Este valor é alto demais."
+
+#, php-format
+msgid "Line removed: %s"
+msgstr "Linha removida: %s"
+
+msgid "Give the quantity received on at least one line."
+msgstr "Informe a quantidade recebida em pelo menos uma linha."
+
+#, php-format
+msgid "%1$s: only %2$d left to receive. Nothing was recorded."
+msgstr "%1$s: restam apenas %2$d a receber. Nada foi registrado."
+
+#, php-format
+msgid "Received: %1$s, quantity %2$d"
+msgstr "Recebido: %1$s, quantidade %2$d"
+
+msgid "Assets were created from this receipt: it can no longer be removed."
+msgstr "Ativos foram criados a partir deste recebimento: ele não pode mais ser removido."
+
+#, php-format
+msgid "Receipt removed: quantity %d"
+msgstr "Recebimento removido: quantidade %d"
+
+msgid "Give the number of the invoice."
+msgstr "Informe o número da fatura."
+
+msgid "Give the amount of the invoice."
+msgstr "Informe o valor da fatura."
+
+#, php-format
+msgid "Invoice %s is already recorded on this order."
+msgstr "A fatura %s já está registrada neste pedido."
+
+#, php-format
+msgid "Invoice recorded: %s"
+msgstr "Fatura registrada: %s"
+
+#, php-format
+msgid "Invoice removed: %s"
+msgstr "Fatura removida: %s"
+
+#, php-format
+msgid "The month %s is closed: its invoices no longer change."
+msgstr "O mês %s está fechado: suas faturas não mudam mais."
+
+msgid "This action is no longer possible: the order has changed."
+msgstr "Esta ação não é mais possível: o pedido mudou."
+
+msgid "Give a valid date."
+msgstr "Informe uma data válida."
+
+msgid "Purchase order"
+msgid_plural "Purchase orders"
+msgstr[0] "Pedido"
+msgstr[1] "Pedidos"
+
+msgid "Draft"
+msgstr "Rascunho"
+
+msgid "Approved"
+msgstr "Aprovado"
+
+msgid "Sent to the supplier"
+msgstr "Enviado ao fornecedor"
+
+msgid "Partly received"
+msgstr "Recebido em parte"
+
+msgid "Received"
+msgstr "Recebido"
+
+msgid "Settled"
+msgstr "Liquidado"
+
+msgid "Cancelled"
+msgstr "Cancelado"
+
+msgid "Not invoiced"
+msgstr "Não faturado"
+
+msgid "Partly invoiced"
+msgstr "Faturado em parte"
+
+msgid "Invoiced as ordered"
+msgstr "Faturado conforme o pedido"
+
+msgid "Invoiced above the order"
+msgstr "Faturado acima do pedido"
+
+msgid "Expected delivery"
+msgstr "Entrega prevista"
+
+msgid "FinOps budget"
+msgstr "Orçamento FinOps"
+
+msgid "Say what is ordered: the name of the order is empty."
+msgstr "Informe o que é pedido: o nome do pedido está vazio."
+
+#, php-format
+msgid "%s: choose one that you can read and that applies to the entity of the order."
+msgstr "%s: escolha um que você possa ler e que se aplique à entidade do pedido."
+
+msgid "Add at least one line before approving the order."
+msgstr "Adicione pelo menos uma linha antes de aprovar o pedido."
+
+msgid "Someone else is changing this order: try again in a moment."
+msgstr "Outra pessoa está alterando este pedido: tente novamente em instantes."
+
+msgid "Receipts"
+msgstr "Recebimentos"
+
+msgid "Tax"
+msgstr "Imposto"
+
+msgid "Total excluding tax"
+msgstr "Total sem impostos"
+
+msgid "Compared with the budget"
+msgstr "Comparado com o orçamento"
+
+msgid "Invoiced"
+msgstr "Faturado"
+
+msgid "Total including tax"
+msgstr "Total com impostos"
+
+msgid "Difference invoiced - ordered"
+msgstr "Diferença faturado - pedido"
+
+msgid "Invoicing"
+msgstr "Faturamento"
+
+msgid "Quantity ordered"
+msgstr "Quantidade pedida"
+
+msgid "Left to receive"
+msgstr "Falta receber"
+
+msgid "Quantity received"
+msgstr "Quantidade recebida"
+
+msgid "Tax rate (%)"
+msgstr "Alíquota (%)"
+
+msgid "Unit price"
+msgstr "Preço unitário"
+
+msgid "Invoice date"
+msgstr "Data da fatura"
+
+msgid "No purchase request"
+msgstr "Nenhuma solicitação de compra"
+
+msgid "The ticket no longer exists"
+msgstr "O chamado não existe mais"
+
+msgid "Approver to choose in the ticket"
+msgstr "Escolher o aprovador no chamado"
+
+msgid "Waiting for approval"
+msgstr "Aguardando aprovação"
+
+msgid "Granted"
+msgstr "Concedida"
+
+msgid "A granted purchase request is needed before approving an order: create it first."
+msgstr "É necessária uma solicitação de compra concedida antes de aprovar um pedido: crie-a primeiro."
+
+#, php-format
+msgid "The purchase request is not granted yet (%s)."
+msgstr "A solicitação de compra ainda não foi concedida (%s)."
+
+#, php-format
+msgid "The order is above the amount that was granted (%s): create a new purchase request."
+msgstr "O pedido está acima do valor concedido (%s): crie uma nova solicitação de compra."
+
+msgid "Your profile cannot create a ticket in GLPI."
+msgstr "Seu perfil não pode criar um chamado no GLPI."
+
+msgid "Add at least one line before asking for approval."
+msgstr "Adicione pelo menos uma linha antes de pedir a aprovação."
+
+msgid "A purchase request already exists for this order."
+msgstr "Já existe uma solicitação de compra para este pedido."
+
+#, php-format
+msgid "Purchase request: %s"
+msgstr "Solicitação de compra: %s"
+
+#, php-format
+msgid "Purchase request: ticket %d"
+msgstr "Solicitação de compra: chamado %d"
+
+msgid "Adds the Purchase orders button to Management > FinOps > Budgets, and counts the orders in the budgets and their alerts. Turned off again, the orders are kept but neither shown nor counted."
+msgstr "Adiciona o botão Pedidos em Gestão > FinOps > Orçamentos e conta os pedidos nos orçamentos e em seus alertas. Se desativado, os pedidos são mantidos, mas não são exibidos nem contados."
+
+msgid "Amounts compared with the budgets"
+msgstr "Valores comparados com os orçamentos"
+
+msgid "An order can then be approved only after its purchase request, a GLPI ticket, has been granted by its approvers."
+msgstr "Um pedido só pode então ser aprovado depois que sua solicitação de compra, um chamado do GLPI, for concedida pelos aprovadores."
+
+msgid "Choose the same as your budgets. Also used for the value of the assets created on receipt."
+msgstr "Escolha o mesmo que em seus orçamentos. Também usado para o valor dos ativos criados no recebimento."
+
+msgid "Daily use: Management > FinOps > Budgets > Purchase orders."
+msgstr "Uso diário: Gestão > FinOps > Orçamentos > Pedidos."
+
+msgid "Excluding tax"
+msgstr "Sem impostos"
+
+msgid "Including tax"
+msgstr "Com impostos"
+
+msgid "Purchase orders charged to the budgets"
+msgstr "Pedidos imputados aos orçamentos"
+
+msgid "Records what is ordered, received and invoiced, so that a budget shows what is really left. Nothing is sent to the suppliers."
+msgstr "Registra o que é pedido, recebido e faturado, para que um orçamento mostre o que realmente resta. Nada é enviado aos fornecedores."
+
+msgid "Require a purchase request"
+msgstr "Exigir uma solicitação de compra"
+
+msgid "Use purchase orders"
+msgstr "Usar os pedidos"
+
+#, php-format
+msgid "Current period: %s."
+msgstr "Período atual: %s."
+
+msgid "Initial amount"
+msgstr "Valor inicial"
+
+msgid "Late delivery"
+msgstr "Entrega atrasada"
+
+#, php-format
+msgid "Not counted, no exchange rate to the currency of the budget: %s."
+msgstr "Não contado, sem taxa de câmbio para a moeda do orçamento: %s."
+
+msgid "Ordered"
+msgstr "Pedido"
+
+#, php-format
+msgid "Share of the budget spent (%1$d %%) and committed (%2$d %%)"
+msgstr "Parte do orçamento gasta (%1$d %%) e comprometida (%2$d %%)"
+
+msgid "Spent"
+msgstr "Gasto"
+
+#, php-format
+msgid "Spent: %s."
+msgstr "Gasto: %s."
+
+msgid "already entered in GLPI"
+msgstr "já informado no GLPI"
+
+msgid "imported costs"
+msgstr "custos importados"
+
+msgid "invoices"
+msgstr "faturas"
+
+msgid "not counted: imported costs"
+msgstr "não contado: custos importados"
+
+msgid "Committed amount: ordered and not invoiced yet. An asset received from an order is counted once, with its order."
+msgstr "Valor comprometido: pedido e ainda não faturado. Um ativo recebido de um pedido é contado uma única vez, com o pedido."
+
+msgid "What is left on this budget"
+msgstr "O que resta deste orçamento"
+
+msgid "Invoiced on purchase orders"
+msgstr "Faturado nos pedidos"
+
+msgid "Ordered, not invoiced yet"
+msgstr "Pedido, ainda não faturado"
+
+msgid "Purchase orders of this budget"
+msgstr "Pedidos deste orçamento"
+
+msgid "Amounts excluding tax."
+msgstr "Valores sem impostos."
+
+msgid "Amounts including tax."
+msgstr "Valores com impostos."
+
+msgid "More is invoiced than received so far: check that the rest is on its way."
+msgstr "Foi faturado mais do que o recebido até agora: verifique se o restante está a caminho."
+
+msgid "No invoice yet."
+msgstr "Nenhuma fatura ainda."
+
+msgid "Order and invoices compared"
+msgstr "Pedido e faturas comparados"
+
+msgid "Record an invoice"
+msgstr "Registrar uma fatura"
+
+msgid "Record the invoice"
+msgstr "Registrar a fatura"
+
+msgid "Recorded by"
+msgstr "Registrado por"
+
+msgid "Remove"
+msgstr "Remover"
+
+msgid "Remove this invoice?"
+msgstr "Remover esta fatura?"
+
+msgid "The amounts offered are what is left to invoice: replace them with those of the invoice. For a credit note, enter negative amounts. Attach the invoice itself in the Documents tab."
+msgstr "Os valores propostos são o que falta faturar: substitua-os pelos da fatura. Para uma nota de crédito, informe valores negativos. Anexe a própria fatura na aba Documentos."
+
+msgid "The supplier invoiced more than the order: check the invoice before paying it."
+msgstr "O fornecedor faturou mais do que o pedido: verifique a fatura antes de pagá-la."
+
+msgid "A GLPI budget (Management > Budgets) or a FinOps budget."
+msgstr "Um orçamento do GLPI (Gestão > Orçamentos) ou um orçamento FinOps."
+
+msgid "Add the line"
+msgstr "Adicionar a linha"
+
+msgid "Amount requested:"
+msgstr "Valor solicitado:"
+
+msgid "Approve the order"
+msgstr "Aprovar o pedido"
+
+msgid "Approve this order? Its amount will be committed on the budget and its lines will no longer change."
+msgstr "Aprovar este pedido? O valor será comprometido no orçamento e as linhas não mudarão mais."
+
+#, php-format
+msgid "Approving this order would exceed the budget. Available afterwards: %s."
+msgstr "Aprovar este pedido excederia o orçamento. Disponível depois: %s."
+
+msgid "Asset type"
+msgstr "Tipo de ativo"
+
+#, php-format
+msgid "Available on the budget once this order is approved: %s."
+msgstr "Disponível no orçamento após a aprovação deste pedido: %s."
+
+msgid "Back to draft"
+msgstr "Voltar para rascunho"
+
+msgid "Budget charged"
+msgstr "Orçamento imputado"
+
+msgid "Cancel the order"
+msgstr "Cancelar o pedido"
+
+msgid "Cancel this order?"
+msgstr "Cancelar este pedido?"
+
+msgid "Choose it first: the budgets offered depend on it."
+msgstr "Escolha-a primeiro: os orçamentos propostos dependem dela."
+
+msgid "Committed amount: ordered and not invoiced yet. A draft counts for nothing."
+msgstr "Valor comprometido: pedido e ainda não faturado. Um rascunho não conta."
+
+msgid "Create the draft"
+msgstr "Criar o rascunho"
+
+msgid "Create the purchase request (ticket)"
+msgstr "Criar a solicitação de compra (chamado)"
+
+msgid "Delete the order"
+msgstr "Excluir o pedido"
+
+msgid "Delete this order for good?"
+msgstr "Excluir definitivamente este pedido?"
+
+msgid "Details of the order"
+msgstr "Detalhes do pedido"
+
+msgid "Everything is received and invoiced: you can settle the order."
+msgstr "Tudo foi recebido e faturado: você pode liquidar o pedido."
+
+msgid "For a cloud purchase whose costs FinOps imports: the order is followed here but not counted a second time on the budget."
+msgstr "Para uma compra de nuvem cujos custos o FinOps importa: o pedido é acompanhado aqui, mas não é contado uma segunda vez no orçamento."
+
+msgid "For example \"Laptops for the sales team\"."
+msgstr "Por exemplo, \"Notebooks da equipe comercial\"."
+
+msgid "For example 14-inch laptop"
+msgstr "Por exemplo, notebook de 14 polegadas"
+
+msgid "Left empty: the day the order is approved."
+msgstr "Se ficar vazia: o dia em que o pedido é aprovado."
+
+msgid "Mark as sent to the supplier"
+msgstr "Marcar como enviado ao fornecedor"
+
+msgid "New order"
+msgstr "Novo pedido"
+
+msgid "Next: record the deliveries in the Receipts tab and the invoices in the Invoices tab."
+msgstr "Em seguida: registre as entregas na aba Recebimentos e as faturas na aba Faturas."
+
+msgid "No budget is chosen: this order is not counted anywhere."
+msgstr "Nenhum orçamento escolhido: este pedido não é contado em lugar nenhum."
+
+msgid "Not an asset"
+msgstr "Não é um ativo"
+
+msgid "Not counted here: the cost of this order already arrives with the imported costs."
+msgstr "Não contado aqui: o custo deste pedido já chega com os custos importados."
+
+msgid "Optional: opens a GLPI ticket with the need and the amount. Choose the approvers there; the order can then be approved only once the ticket is granted."
+msgstr "Opcional: abre um chamado do GLPI com a necessidade e o valor. Escolha ali os aprovadores; depois, o pedido só pode ser aprovado quando o chamado for concedido."
+
+msgid "Purchase request"
+msgstr "Solicitação de compra"
+
+msgid "Remove the line"
+msgstr "Remover a linha"
+
+msgid "Reopen the order"
+msgstr "Reabrir o pedido"
+
+msgid "Settle the order"
+msgstr "Liquidar o pedido"
+
+msgid "Settle this order? What is not invoiced is given back to the budget."
+msgstr "Liquidar este pedido? O que não foi faturado volta para o orçamento."
+
+#, php-format
+msgid "The costs of this supplier are also imported (%s). If this order is part of them, tick \"Already in the imported costs\" while it is a draft, so that it is not counted twice."
+msgstr "Os custos deste fornecedor também são importados (%s). Se este pedido faz parte deles, marque \"Já está nos custos importados\" enquanto for um rascunho, para que não seja contado duas vezes."
+
+msgid "The one printed on the purchase order."
+msgstr "O impresso na ordem de compra."
+
+msgid "The order is saved as a draft: you then add its lines and attach the quote in its Documents tab."
+msgstr "O pedido é salvo como rascunho: depois adicione as linhas e anexe a cotação na aba Documentos."
+
+msgid "Three-letter code. In another currency than the budget, the order is converted only with the exchange rates entered in FinOps."
+msgstr "Código de três letras. Em uma moeda diferente da do orçamento, o pedido só é convertido com as taxas de câmbio informadas no FinOps."
+
+msgid "What is ordered"
+msgstr "O que é pedido"
+
+msgid "With an asset type, the matching records can be created in GLPI when the goods are received."
+msgstr "Com um tipo de ativo, as fichas correspondentes podem ser criadas no GLPI no recebimento."
+
+msgid "Your profile cannot read this budget."
+msgstr "Seu perfil não pode ler este orçamento."
+
+msgid "Create an order as a draft, choose its budget, add its lines, approve it, then record the deliveries and the invoices. Settle it when nothing more is expected: what is left is given back to the budget."
+msgstr "Crie um pedido como rascunho, escolha o orçamento, adicione as linhas, aprove-o e depois registre as entregas e as faturas. Liquide-o quando nada mais for esperado: o que resta volta para o orçamento."
+
+msgid "Drafts"
+msgstr "Rascunhos"
+
+msgid "Its orders"
+msgstr "Seus pedidos"
+
+msgid "Late deliveries"
+msgstr "Entregas atrasadas"
+
+msgid "Name, number, supplier"
+msgstr "Nome, número, fornecedor"
+
+msgid "No order matches"
+msgstr "Nenhum pedido corresponde"
+
+msgid "No order yet"
+msgstr "Nenhum pedido ainda"
+
+#, php-format
+msgid "Only the first %1$d orders of %2$d are shown: filter the list or export it."
+msgstr "Apenas os primeiros %1$d pedidos de %2$d são exibidos: filtre a lista ou exporte-a."
+
+msgid "Orders are created by a user allowed to manage the budgets."
+msgstr "Os pedidos são criados por uma pessoa autorizada a gerenciar os orçamentos."
+
+msgid "Show all orders"
+msgstr "Mostrar todos os pedidos"
+
+msgid "Start with a draft: nothing is counted on a budget until you approve it."
+msgstr "Comece com um rascunho: nada é contado em um orçamento até você aprová-lo."
+
+msgid "What has been ordered from the suppliers, what was received and invoiced, and what is left on each budget once the orders not invoiced yet are taken off."
+msgstr "O que foi pedido aos fornecedores, o que foi recebido e faturado, e o que resta em cada orçamento depois de descontados os pedidos ainda não faturados."
+
+msgid "A number is added when there are several."
+msgstr "Um número é acrescentado quando há vários."
+
+msgid "Assets created from this order"
+msgstr "Ativos criados a partir deste pedido"
+
+msgid "Create the records"
+msgstr "Criar as fichas"
+
+msgid "Create these records in GLPI?"
+msgstr "Criar estas fichas no GLPI?"
+
+msgid "Delivery note number"
+msgstr "Número da nota de entrega"
+
+msgid "Everything ordered has been received."
+msgstr "Tudo o que foi pedido foi recebido."
+
+msgid "In this delivery"
+msgstr "Nesta entrega"
+
+msgid "No receipt yet."
+msgstr "Nenhum recebimento ainda."
+
+msgid "Number of records"
+msgstr "Número de fichas"
+
+msgid "Optional: they can be added later."
+msgstr "Opcional: podem ser adicionados mais tarde."
+
+#, php-format
+msgid "Quantity received: %s"
+msgstr "Quantidade recebida: %s"
+
+msgid "Record the receipt"
+msgstr "Registrar o recebimento"
+
+msgid "Recorded receipts"
+msgstr "Recebimentos registrados"
+
+#, php-format
+msgid "Records to create in GLPI: %1$d (%2$s)"
+msgstr "Fichas a criar no GLPI: %1$d (%2$s)"
+
+msgid "Remove this receipt?"
+msgstr "Remover este recebimento?"
+
+msgid "Serial numbers, one per line"
+msgstr "Números de série, um por linha"
+
+msgid "Supplier, price, order number and dates are copied to their Management tab. Nothing is created without your confirmation."
+msgstr "Fornecedor, preço, número do pedido e datas são copiados para a aba Gestão. Nada é criado sem a sua confirmação."
+
+msgid "What is received"
+msgstr "O que é recebido"
+
+msgid "All the orders"
+msgstr "Todos os pedidos"
+
+msgid "No order for this supplier."
+msgstr "Nenhum pedido para este fornecedor."
+
+msgid "A purchase needs your approval. To answer: Approvals tab of this ticket."
+msgstr "Uma compra precisa da sua aprovação. Para responder: aba Aprovações deste chamado."
+
+msgid "Open the order in FinOps"
+msgstr "Abrir o pedido no FinOps"
