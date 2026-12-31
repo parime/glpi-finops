@@ -1,0 +1,135 @@
+{#
+ # -------------------------------------------------------------------------
+ # FinOps plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-finops
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Empreinte carbone (issue #21), onglet Général : activation, jeu de facteurs des estimations, ajout d'un jeu. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set set_names = {'': __('None: nothing is estimated', 'finops')} %}
+{% for set in carbon_sets %}
+   {% set set_names = set_names|merge({(set.id): set.name ~ ' ' ~ set.version ~ ' (' ~ set.published_on ~ ')'}) %}
+{% endfor %}
+
+<div class="card mt-3" id="finops-carbon" style="max-width: 1100px;">
+   <div class="card-header">
+      <h3 class="card-title">
+         <i class="ti ti-leaf me-2" aria-hidden="true"></i>{{ __('Carbon footprint', 'finops') }}
+      </h3>
+   </div>
+   <div class="card-body">
+      <p class="text-muted">
+         {{ __('Shows emissions in kg CO2e next to the costs: the figures given by the providers, and, if you choose a factor set, an estimate for the costs without a provider figure. The two are never added together.', 'finops') }}
+      </p>
+      <form method="post" action="{{ carbon_action }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+         {{ fields.sliderField('carbon_enabled', values.carbon_enabled, __('Show the carbon footprint', 'finops'), {
+            'add_field_html': '<div class="form-hint">' ~ __('Adds a Carbon button in Management > FinOps > Costs, and the import of the provider files in the Import tab.', 'finops')|e ~ '</div>',
+         }) }}
+         {{ fields.dropdownArrayField(
+            'carbon_factor_set',
+            values.carbon_factor_set,
+            set_names,
+            __('Factor set of the estimates', 'finops'),
+            {
+               'add_field_html': '<div class="form-hint">' ~ __('An estimate multiplies the amount spent by a factor: it gives an order of magnitude, not a measure. The closed months keep the set in use when they were closed.', 'finops')|e ~ '</div>',
+            }
+         ) }}
+         <button type="submit" name="update" value="1" class="btn btn-primary">
+            <i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}
+         </button>
+      </form>
+
+      <h4 class="subheader mt-4">{{ __('Available factor sets', 'finops') }}</h4>
+      <div class="table-responsive">
+         <table class="table table-sm table-vcenter">
+            <thead>
+               <tr>
+                  <th scope="col">{{ __('Name') }}</th>
+                  <th scope="col">{{ __('Version', 'finops') }}</th>
+                  <th scope="col">{{ __('Published on', 'finops') }}</th>
+                  <th scope="col">{{ __('Source', 'finops') }}</th>
+                  <th scope="col">{{ __('License', 'finops') }}</th>
+                  <th scope="col"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for set in carbon_sets %}
+                  <tr>
+                     <td class="text-break">{{ set.name }}</td>
+                     <td>{{ set.version }}</td>
+                     <td class="text-nowrap">{{ set.published_on }}</td>
+                     <td class="text-break">
+                        {% if set.source starts with 'https://' %}
+                           <a href="{{ set.source }}" target="_blank" rel="noopener noreferrer"
+                              class="text-decoration-underline">{{ set.source }}</a>
+                        {% else %}{{ set.source }}{% endif %}
+                     </td>
+                     <td class="text-break">{{ set.license }}</td>
+                     <td class="text-end">
+                        {% if not set.builtin %}
+                           <form method="post" action="{{ carbon_action }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                              <input type="hidden" name="set" value="{{ set.id }}" />
+                              <button type="submit" name="purge" value="1" class="btn btn-sm btn-outline-danger"
+                                 aria-label="{{ __('Delete the factor set %s', 'finops')|format(set.name) }}">
+                                 <i class="ti ti-trash" aria-hidden="true"></i>
+                              </button>
+                           </form>
+                        {% endif %}
+                     </td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+      <p class="small text-muted">
+         {{ __('The set supplied with the plugin is one United States average for data processing and hosting: 0.093 kg CO2e per 2022 dollar. It applies to AWS, Azure, Google Cloud, OVHcloud and Scaleway, and knows neither the region nor the service. A cost in another currency needs its exchange rate.', 'finops') }}
+      </p>
+
+      <details>
+         <summary class="mb-2">{{ __('Add your own factor set', 'finops') }}</summary>
+         <form method="post" action="{{ carbon_action }}" enctype="multipart/form-data">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+            {{ fields.textField('name', '', __('Name'), {'required': true, 'maxlength': 255}) }}
+            {{ fields.textField('version', '', __('Version', 'finops'), {'required': true, 'maxlength': 64}) }}
+            {{ fields.dateField('published_on', '', __('Published on', 'finops'), {'required': true}) }}
+            {{ fields.textField('source', '', __('Source', 'finops'), {
+               'required': true,
+               'maxlength': 255,
+               'add_field_html': '<div class="form-hint">' ~ __('Address or reference of the publication, shown next to each estimate.', 'finops')|e ~ '</div>',
+            }) }}
+            {{ fields.textField('license', '', __('License', 'finops'), {'required': true, 'maxlength': 255}) }}
+            <div class="form-field row col-12 mb-2">
+               <label class="col-form-label col-xxl-5 text-xxl-end" for="finops-factor-file">
+                  {{ __('CSV file', 'finops') }}<span class="required">*</span>
+               </label>
+               <div class="col-xxl-7 field-container">
+                  <input type="file" class="form-control" id="finops-factor-file" name="factor_file" required
+                     accept=".csv,.txt,.gz,text/csv,text/plain,application/gzip" />
+                  <div class="form-hint">
+                     {{ __('Columns:', 'finops') }} <code>{{ carbon_columns|join(', ') }}</code>.
+                     {{ __('One factor per line, in kg CO2e per unit of currency spent. Leave service or region empty for all of them; * as provider means every provider, except on-premises machines.', 'finops') }}
+                  </div>
+                  <pre class="small mt-2 mb-0">provider,service,region,currency,kg_per_unit
+ovhcloud,,,EUR,0.05
+aws,AmazonS3,eu-west-3,USD,0.03</pre>
+                  <div class="form-hint">{{ __('Example with fictitious values.', 'finops') }}</div>
+               </div>
+            </div>
+            <button type="submit" name="import" value="1" class="btn btn-outline-secondary">
+               <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add the factor set', 'finops') }}
+            </button>
+         </form>
+      </details>
+   </div>
+</div>

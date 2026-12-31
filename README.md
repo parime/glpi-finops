@@ -31,6 +31,8 @@ dans GLPI et les relie aux actifs qu'ils financent.
   capacité inutilisée à part. Il répartit le coût des nœuds déjà importé, sans jamais gonfler un total.
 - **Services conteneurisés** : avec le plugin Inventaire Docker, le coût de chaque service d'après celui de son
   hôte, et ce qu'il réserve au-delà de sa consommation mesurée, en devise.
+- **Empreinte carbone** à côté des coûts (désactivée par défaut) : chiffres d'AWS, d'Azure et de Google Cloud importés,
+  estimation facultative et étiquetée comme telle, part des coûts sans donnée toujours affichée.
 - **Licences Microsoft 365** achetées, attribuées et inutilisées (Microsoft Graph, lecture seule) :
   économie mensuelle estimée et ticket de revue ; aucun nom enregistré, rien d'ajouté aux totaux.
 - **Contrats et licences de GLPI** à côté des coûts importés, répartis dans le temps : désactivé par

@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Finops\AiAccount;
 use GlpiPlugin\Finops\AwsAccount;
 use GlpiPlugin\Finops\AzureSubscription;
+use GlpiPlugin\Finops\Carbon\FactorSets;
 use GlpiPlugin\Finops\ClosedMonth;
 use GlpiPlugin\Finops\Config;
 use GlpiPlugin\Finops\ConfigPage;
@@ -196,6 +197,8 @@ TemplateRenderer::getInstance()->display('@finops/import.html.twig', [
     'file_action'   => Menu::url('importsource'),
     'file_config'   => ImportSource::canCreate() ? ConfigPage::url(ConfigPage::TAB_SOURCES) : '',
     'file_task_on'  => ImportSource::taskIsOn(),
+    // Émissions données par les fournisseurs (issue #21), si l'empreinte carbone est activée.
+    'carbon_import_url' => FactorSets::isEnabled() ? Menu::url(Menu::TAB_CARBON_IMPORT) : '',
     // Lecture des fournisseurs d'IA générative (issue #171).
     'ai_accounts'   => AiAccount::listing(),
     'ai_url'        => Menu::url('aiprovider'),

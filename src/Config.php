@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Finops;
 
+use GlpiPlugin\Finops\Carbon\FactorSets;
+
 /**
  * Réglages du plugin, enregistrés dans la configuration de GLPI (contexte plugin:finops) et
  * modifiés seulement depuis la page de configuration du plugin (front/config.php).
@@ -65,6 +67,9 @@ final class Config
         'native_contracts' => '0',
         'native_licenses'  => '0',
         'native_currency'  => '',
+        // Empreinte carbone (issue #21) : désactivée, et aucun jeu de facteurs, donc aucune estimation.
+        'carbon_enabled'    => '0',
+        'carbon_factor_set' => '',
         // Commandes imputées aux budgets (issue #140) : désactivées, montants comparés hors taxe (net) ou taxe
         // comprise (gross), et demande d'achat validée exigée avant de valider une commande.
         'purchase_orders'  => '0',
@@ -226,6 +231,25 @@ final class Config
             'native_contracts' => empty($input['native_contracts']) ? '0' : '1',
             'native_licenses'  => empty($input['native_licenses']) ? '0' : '1',
             'native_currency'  => $currency,
+        ]);
+
+        return true;
+    }
+
+    /**
+     * Empreinte carbone (issue #21), onglet Général : activation et jeu de facteurs des estimations.
+     *
+     * @param array<string, mixed> $input
+     * @return bool Faux si le jeu est inconnu : rien n'est enregistré.
+     */
+    public static function saveCarbon(array $input): bool
+    {
+        $set = is_string($input['carbon_factor_set'] ?? null) ? $input['carbon_factor_set'] : '';
+        if ($set !== '' && !isset(FactorSets::all()[$set])) {
+            return false;
+        }
+        \Config::setConfigurationValues(self::CONTEXT, [
+            'carbon_enabled' => empty($input['carbon_enabled']) ? '0' : '1', 'carbon_factor_set' => $set,
         ]);
 
         return true;

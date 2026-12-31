@@ -251,6 +251,18 @@
       {% include '@finops/_exchange_rates.html.twig' %}
    {% endif %}
 
+   {# Émissions données par les fournisseurs (issue #21), sur leur propre page. #}
+   {% if carbon_import_url|default('') %}
+      <div class="card mb-3">
+         <div class="card-body d-flex flex-wrap align-items-center gap-2">
+            <i class="ti ti-leaf text-success fs-2" aria-hidden="true"></i>
+            <span class="me-auto">{{ __('Carbon figures of AWS, Azure and Google Cloud: they are imported on their own page.', 'finops') }}</span>
+            <a href="{{ carbon_import_url }}" class="btn btn-outline-primary">
+               <i class="ti ti-file-import me-1" aria-hidden="true"></i>{{ __('Import a carbon file', 'finops') }}
+            </a>
+         </div>
+      </div>
+   {% endif %}
    {% include '@finops/_files_read.html.twig' %}
    {% include '@finops/_ai_read.html.twig' %}
    {% include '@finops/_aws_read.html.twig' %}
