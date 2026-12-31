@@ -10,8 +10,9 @@
 
    Les colonnes `date`, `provider` et `cost` sont obligatoires ; d'autres noms sont acceptés
    (`subscription`, `amount`, `resource_id`...), y compris en français, avec ou sans accent (`jour`,
-   `fournisseur`, `compte`, `montant`, `devise`...). Si deux colonnes ont le même sens, par exemple
-   `Coût` et `Montant`, le fichier est refusé et le message les nomme : n'en garder qu'une. Séparateur virgule, point-virgule ou tabulation.
+   `fournisseur`, `compte`, `montant`, `devise`...). Un nom anglais l'emporte sur un nom français.
+   Si le fichier contient à la fois `Coût` et `Montant`, sans nom anglais, il est refusé et le message
+   nomme les colonnes : n'en garder qu'une. Séparateur virgule, point-virgule ou tabulation.
 
    Un export au format **FOCUS** (FinOps Open Cost and Usage Specification 1.0 ou plus récente,
    https://focus.finops.org/focus-specification/), produit par AWS, Azure, Google Cloud ou

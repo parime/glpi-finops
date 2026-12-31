@@ -11394,9 +11394,7 @@ msgid "CSV or text file, %s MB at most."
 msgstr ""
 
 #: templates/import.html.twig
-msgid ""
-"Capitals and accents do not matter. Two columns with the same meaning are "
-"refused."
+msgid "Capitals and accents do not matter."
 msgstr ""
 
 #: templates/import.html.twig

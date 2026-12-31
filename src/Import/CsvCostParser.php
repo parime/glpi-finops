@@ -88,6 +88,8 @@ final class CsvCostParser
         'region'   => ['nom_region', 'code_region'],
     ];
     public const REQUIRED = ['date', 'provider', 'cost'];
+    /** Colonnes où un mauvais choix fausserait les coûts. */
+    private const DECISIVE = ['date', 'provider', 'cost', 'currency'];
 
     // Erreurs de fichier (le fichier entier est refusé).
     public const E_UNREADABLE = 'unreadable';
@@ -563,11 +565,15 @@ final class CsvCostParser
      */
     private static function mapHeader(array $header): array
     {
+        $names = array_map(static fn (?string $name): string => self::normalize((string) $name), $header);
         $map = [];
-        foreach ($header as $position => $name) {
-            $column = self::columnOf(self::normalize((string) $name));
-            if ($column !== null) {
-                $map[$column] ??= [$position];
+        // Un nom anglais l'emporte sur un nom français de la même colonne, puis le premier trouvé.
+        foreach ([self::COLUMNS, self::FRENCH] as $known) {
+            foreach ($names as $position => $name) {
+                $column = self::columnOf($name, $known);
+                if ($column !== null) {
+                    $map[$column] ??= [$position];
+                }
             }
         }
 
@@ -583,10 +589,13 @@ final class CsvCostParser
         return trim((string) preg_replace('/[^a-z0-9]+/', '_', strtolower(trim((string) $plain))), '_');
     }
 
-    private static function columnOf(string $normalized): ?string
+    /**
+     * @param array<string, list<string>> $known
+     */
+    private static function columnOf(string $normalized, array $known): ?string
     {
-        foreach (self::COLUMNS as $column => $aliases) {
-            if (in_array($normalized, $aliases, true) || in_array($normalized, self::FRENCH[$column], true)) {
+        foreach ($known as $column => $names) {
+            if (in_array($normalized, $names, true)) {
                 return $column;
             }
         }
@@ -595,29 +604,27 @@ final class CsvCostParser
     }
 
     /**
-     * Noms de l'en-tête entre lesquels choisir serait deviner : le même nom deux fois, ou un nom français à
-     * côté d'un autre nom de la même colonne (« Coût » et « Montant »). Deux synonymes anglais restent admis,
-     * le premier l'emporte : des fichiers ont à la fois account_id et account_name.
+     * Noms français entre lesquels choisir changerait le montant, le jour ou le fournisseur (« Coût » et
+     * « Montant »), quand aucun nom anglais ne tranche. Ailleurs (« Compte » et « Projet »), le premier l'emporte.
      *
      * @param list<string|null> $header
      * @return list<string> Noms tels qu'écrits dans le fichier, vide si tout est clair.
      */
     private static function ambiguous(array $header): array
     {
-        $found = [];
+        $english = $french = [];
         foreach ($header as $name) {
             $normalized = self::normalize((string) $name);
-            $column = self::columnOf($normalized);
+            $english[] = self::columnOf($normalized, self::COLUMNS);
+            $column = self::columnOf($normalized, self::FRENCH);
             if ($column !== null) {
-                $found[$column][] = [$normalized, str_replace(',', ' ', self::clean((string) $name))];
+                $french[$column][] = str_replace(',', ' ', self::clean((string) $name));
             }
         }
         $names = [];
-        foreach ($found as $column => $list) {
-            $normalized = array_column($list, 0);
-            $french = array_intersect($normalized, self::FRENCH[$column]) !== [];
-            if (count($list) > 1 && ($french || count(array_unique($normalized)) < count($list))) {
-                $names = array_merge($names, array_column($list, 1));
+        foreach (array_diff_key($french, array_flip(array_filter($english))) as $column => $list) {
+            if (count($list) > 1 && in_array($column, self::DECISIVE, true)) {
+                $names = array_merge($names, $list);
             }
         }
 

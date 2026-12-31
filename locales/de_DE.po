@@ -12695,8 +12695,8 @@ msgstr "Weitere Einstellungen: Entität, Warnungen, verantwortliche Person, GLPI
 msgid "Pick a value found in the imported costs, or type another one exactly as the provider writes it. For a tag: key=value (env=prod)."
 msgstr "Wählen Sie einen Wert aus den importierten Kosten oder geben Sie einen anderen genau so ein, wie der Anbieter ihn schreibt. Für ein Tag: Schlüssel=Wert (env=prod)."
 
-msgid "Capitals and accents do not matter. Two columns with the same meaning are refused."
-msgstr "Groß- und Kleinschreibung sowie Akzente spielen keine Rolle. Zwei Spalten mit derselben Bedeutung werden abgelehnt."
+msgid "Capitals and accents do not matter."
+msgstr "Groß- und Kleinschreibung sowie Akzente spielen keine Rolle."
 
 msgid "Costs by use"
 msgstr "Kosten nach Verwendung"

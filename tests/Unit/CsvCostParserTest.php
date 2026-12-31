@@ -157,10 +157,9 @@ final class CsvCostParserTest extends TestCase
     public static function ambiguousHeaders(): array
     {
         return [
-            'French synonyms'    => ['date;fournisseur;Coût;Montant', ['Coût', 'Montant']],
-            'French and English' => ['date;fournisseur;provider;cost', ['fournisseur', 'provider']],
-            'same name twice'    => ['date;provider;cost;Cost', ['cost', 'Cost']],
-            'two fields'         => ['date;jour;provider;cost;coût', ['date', 'jour', 'cost', 'coût']],
+            'cost'          => ['date;fournisseur;Coût;Montant', ['Coût', 'Montant']],
+            'same name'     => ['date;fournisseur;Coût;cout', ['Coût', 'cout']],
+            'two fields'    => ['jour;Date usage;provider;Coût;montant', ['jour', 'Date usage', 'Coût', 'montant']],
         ];
     }
 
@@ -175,6 +174,19 @@ final class CsvCostParserTest extends TestCase
         $this->assertSame(CsvCostParser::E_AMBIGUOUS, $result['fatal']);
         $this->assertSame($names, $result['missing']);
         $this->assertSame([], $result['rows']);
+    }
+
+    /** Un fichier accepté avant les noms français donne toujours les mêmes lignes. */
+    public function testAnEnglishNameWinsOverAFrenchOne(): void
+    {
+        $result = $this->parse(
+            "Montant;date;fournisseur;provider;cost;Cost;Produit;Service;Projet;Compte\n"
+            . "9;2026-10-01;autre;aws;1;2;Autre;EC2;P1;C1\n"
+        );
+        $this->assertNull($result['fatal']);
+        $row = $result['rows'][0];
+        $this->assertSame(['aws', '1.000000', 'EC2'], [$row['provider'], $row['cost'], $row['service']]);
+        $this->assertSame('P1', $row['account'], 'sans nom anglais, le premier nom français l\'emporte');
     }
 
     public function testKeepsEnglishSynonymsAndUnknownColumns(): void

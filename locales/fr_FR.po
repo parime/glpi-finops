@@ -12526,8 +12526,8 @@ msgstr "Autres réglages : entité, alertes, responsable, budget GLPI"
 msgid "Pick a value found in the imported costs, or type another one exactly as the provider writes it. For a tag: key=value (env=prod)."
 msgstr "Choisir une valeur trouvée dans les coûts importés, ou en saisir une autre, écrite exactement comme chez le fournisseur. Pour une étiquette : clé=valeur (env=prod)."
 
-msgid "Capitals and accents do not matter. Two columns with the same meaning are refused."
-msgstr "Les majuscules et les accents ne comptent pas. Deux colonnes de même sens sont refusées."
+msgid "Capitals and accents do not matter."
+msgstr "Les majuscules et les accents ne comptent pas."
 
 msgid "Costs by use"
 msgstr "Coûts par usage"

@@ -12374,8 +12374,8 @@ msgstr "Mais configurações: entidade, alertas, responsável, orçamento do GLP
 msgid "Pick a value found in the imported costs, or type another one exactly as the provider writes it. For a tag: key=value (env=prod)."
 msgstr "Escolha um valor encontrado nos custos importados ou digite outro exatamente como o fornecedor o escreve. Para uma etiqueta: chave=valor (env=prod)."
 
-msgid "Capitals and accents do not matter. Two columns with the same meaning are refused."
-msgstr "Maiúsculas e acentos não importam. Duas colunas com o mesmo significado são recusadas."
+msgid "Capitals and accents do not matter."
+msgstr "Maiúsculas e acentos não importam."
 
 msgid "Costs by use"
 msgstr "Custos por uso"

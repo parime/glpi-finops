@@ -12231,8 +12231,8 @@ msgstr "More settings: entity, alerts, owner, GLPI budget"
 msgid "Pick a value found in the imported costs, or type another one exactly as the provider writes it. For a tag: key=value (env=prod)."
 msgstr "Pick a value found in the imported costs, or type another one exactly as the provider writes it. For a tag: key=value (env=prod)."
 
-msgid "Capitals and accents do not matter. Two columns with the same meaning are refused."
-msgstr "Capitals and accents do not matter. Two columns with the same meaning are refused."
+msgid "Capitals and accents do not matter."
+msgstr "Capitals and accents do not matter."
 
 msgid "Costs by use"
 msgstr "Costs by use"
