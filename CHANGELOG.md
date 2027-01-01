@@ -8,12 +8,17 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
-## [0.32.1] - 2027-01-01
+## [0.33.0] - 2027-01-01
 
 ### Changed
 
 - **Formulaires de connexion** : les champs confidentiels (clés, jetons, mots de passe) sont à saisir de nouveau après
   un refus.
+- **Question avant chaque suppression**. Onze boutons retiraient une donnée dès le clic : destinataire d'une vue de coûts,
+  lien entre un fournisseur d'hébergement et une fiche Fournisseur, ligne d'un chiffrage ou d'une commande, lien d'une
+  ressource avec le parc, valeur d'un coût unitaire, jeu de facteurs d'émission, taux horaires, frais et tarif propre à
+  un serveur. Une question précise maintenant ce qui part et, quand c'est utile, ce qui reste. Un test refuse tout
+  nouveau bouton de suppression sans question.
 
 ## [0.32.0] - 2026-12-31
 
