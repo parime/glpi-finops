@@ -8,6 +8,13 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [0.32.1] - 2027-01-01
+
+### Changed
+
+- **Formulaires de connexion** : les champs confidentiels (clés, jetons, mots de passe) sont à saisir de nouveau après
+  un refus.
+
 ## [0.32.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
