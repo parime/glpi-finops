@@ -17,22 +17,23 @@
 
 namespace GlpiPlugin\Finops\Compat\Base;
 
-use CommonDBTM;
 use GlpiPlugin\Finops\Compat\GlpiVersion;
 use GlpiPlugin\Finops\Menu;
+use GlpiPlugin\Finops\SecuredRecord;
 
 /*
  * Parent des objets du plugin enregistrés en base (CostLine, CostImport, Resource) : redéclare
  * $rightname sans type en GLPI 11, typé en GLPI 12 (voir GlpiVersion). Un seul droit pour le plugin,
- * plugin_finops, repris par la constante RIGHTNAME de chaque classe enfant.
+ * plugin_finops, repris par la constante RIGHTNAME de chaque classe enfant. Les colonnes chiffrées
+ * (constante SECURED_FIELDS) restent hors de l'API et de la saisie reprise après un refus.
  */
 if (GlpiVersion::isAtLeast12()) {
-    abstract class RecordBase extends CommonDBTM
+    abstract class RecordBase extends SecuredRecord
     {
         public static string $rightname = Menu::RIGHTNAME;
     }
 } else {
-    abstract class RecordBase extends CommonDBTM
+    abstract class RecordBase extends SecuredRecord
     {
         public static $rightname = Menu::RIGHTNAME;
     }

@@ -12475,3 +12475,30 @@ msgstr "Sprawdź, jak koszt jednostkowy zmienia się z miesiąca na miesiąc. Mi
 
 msgid "More settings: currency, entity, alerts"
 msgstr "Więcej ustawień: waluta, jednostka, alerty"
+
+msgid "Delete this set of emission factors?"
+msgstr "Usunąć ten zestaw współczynników emisji?"
+
+msgid "Delete this hourly rate?"
+msgstr "Usunąć tę stawkę godzinową?"
+
+msgid "Delete this fee?"
+msgstr "Usunąć tę opłatę?"
+
+msgid "Delete this price? The general price applies again."
+msgstr "Usunąć tę cenę? Ponownie obowiązuje cena ogólna."
+
+msgid "Remove this recipient?"
+msgstr "Usunąć tego odbiorcę?"
+
+msgid "Remove this link? The supplier is kept."
+msgstr "Usunąć to powiązanie? Dostawca zostaje zachowany."
+
+msgid "Remove this line?"
+msgstr "Usunąć ten wiersz?"
+
+msgid "Remove the link with this asset? The costs are kept."
+msgstr "Usunąć powiązanie z tym zasobem? Koszty zostają zachowane."
+
+msgid "Delete this value?"
+msgstr "Usunąć tę wartość?"

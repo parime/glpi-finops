@@ -12718,3 +12718,30 @@ msgstr "Sehen Sie sich an, wie sich die Stückkosten von Monat zu Monat ändern.
 
 msgid "More settings: currency, entity, alerts"
 msgstr "Weitere Einstellungen: Währung, Entität, Warnungen"
+
+msgid "Delete this set of emission factors?"
+msgstr "Diesen Satz von Emissionsfaktoren löschen?"
+
+msgid "Delete this hourly rate?"
+msgstr "Diesen Stundensatz löschen?"
+
+msgid "Delete this fee?"
+msgstr "Diese Gebühr löschen?"
+
+msgid "Delete this price? The general price applies again."
+msgstr "Diesen Preis löschen? Der allgemeine Preis gilt wieder."
+
+msgid "Remove this recipient?"
+msgstr "Diesen Empfänger entfernen?"
+
+msgid "Remove this link? The supplier is kept."
+msgstr "Diese Verknüpfung entfernen? Der Lieferant bleibt erhalten."
+
+msgid "Remove this line?"
+msgstr "Diese Zeile entfernen?"
+
+msgid "Remove the link with this asset? The costs are kept."
+msgstr "Die Verknüpfung mit diesem Asset entfernen? Die Kosten bleiben erhalten."
+
+msgid "Delete this value?"
+msgstr "Diesen Wert löschen?"

@@ -77,7 +77,8 @@
                      <td class="text-break">{{ set.license }}</td>
                      <td class="text-end">
                         {% if not set.builtin %}
-                           <form method="post" action="{{ carbon_action }}">
+                           <form method="post" action="{{ carbon_action }}"
+                              onsubmit="return confirm('{{ __('Delete this set of emission factors?', 'finops')|e('js') }}');">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
                               <input type="hidden" name="set" value="{{ set.id }}" />
                               <button type="submit" name="purge" value="1" class="btn btn-sm btn-outline-danger"

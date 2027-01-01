@@ -141,7 +141,8 @@
                         <td class="text-end">{% if price[field] is null %}<span class="text-muted">{{ __('general price', 'finops') }}</span>{% else %}{{ price[field] * 1 }} {{ platform.currency }}{% endif %}</td>
                      {% endfor %}
                      <td class="text-end">
-                        <form method="post" action="{{ virt_action }}" class="d-inline">
+                        <form method="post" action="{{ virt_action }}" class="d-inline"
+                           onsubmit="return confirm('{{ __('Delete this price? The general price applies again.', 'finops')|e('js') }}');">
                            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
                            <input type="hidden" name="id" value="{{ platform.id }}" />
                            <input type="hidden" name="price" value="{{ price.id }}" />

@@ -46,7 +46,8 @@
                         {% if fee.frozen %}
                            {% include '@finops/_badge.html.twig' with {kind: 'ok', label: __('Closed', 'finops')} %}
                         {% elseif can_manage %}
-                           <form method="post" action="{{ form_url }}">
+                           <form method="post" action="{{ form_url }}"
+                              onsubmit="return confirm('{{ __('Delete this fee?', 'finops')|e('js') }}');">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
                               <input type="hidden" name="entity" value="{{ filters.entity }}" />
                               <input type="hidden" name="recursive" value="{{ filters.recursive ? 1 : 0 }}" />

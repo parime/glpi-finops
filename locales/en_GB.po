@@ -12254,3 +12254,30 @@ msgstr "Look at how the unit cost changes from month to month. A month without a
 
 msgid "More settings: currency, entity, alerts"
 msgstr "More settings: currency, entity, alerts"
+
+msgid "Delete this set of emission factors?"
+msgstr "Delete this set of emission factors?"
+
+msgid "Delete this hourly rate?"
+msgstr "Delete this hourly rate?"
+
+msgid "Delete this fee?"
+msgstr "Delete this fee?"
+
+msgid "Delete this price? The general price applies again."
+msgstr "Delete this price? The general price applies again."
+
+msgid "Remove this recipient?"
+msgstr "Remove this recipient?"
+
+msgid "Remove this link? The supplier is kept."
+msgstr "Remove this link? The supplier is kept."
+
+msgid "Remove this line?"
+msgstr "Remove this line?"
+
+msgid "Remove the link with this asset? The costs are kept."
+msgstr "Remove the link with this asset? The costs are kept."
+
+msgid "Delete this value?"
+msgstr "Delete this value?"
