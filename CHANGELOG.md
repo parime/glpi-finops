@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [0.33.0] - 2027-01-01
 
+- Publiée dans le catalogue de la marketplace GLPI (`finops.xml`).
+
 ### Changed
 
 - **Formulaires de connexion** : les champs confidentiels (clés, jetons, mots de passe) sont à saisir de nouveau après
