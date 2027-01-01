@@ -12492,3 +12492,30 @@ msgstr "Guardare come cambia il costo unitario da un mese all'altro. Un mese sen
 
 msgid "More settings: currency, entity, alerts"
 msgstr "Altre impostazioni: valuta, entità, avvisi"
+
+msgid "Delete this set of emission factors?"
+msgstr "Eliminare questo insieme di fattori di emissione?"
+
+msgid "Delete this hourly rate?"
+msgstr "Eliminare questa tariffa oraria?"
+
+msgid "Delete this fee?"
+msgstr "Eliminare questa spesa?"
+
+msgid "Delete this price? The general price applies again."
+msgstr "Eliminare questo prezzo? Si applica di nuovo il prezzo generale."
+
+msgid "Remove this recipient?"
+msgstr "Rimuovere questo destinatario?"
+
+msgid "Remove this link? The supplier is kept."
+msgstr "Rimuovere questo collegamento? Il fornitore viene conservato."
+
+msgid "Remove this line?"
+msgstr "Rimuovere questa riga?"
+
+msgid "Remove the link with this asset? The costs are kept."
+msgstr "Rimuovere il collegamento con questo asset? I costi vengono conservati."
+
+msgid "Delete this value?"
+msgstr "Eliminare questo valore?"

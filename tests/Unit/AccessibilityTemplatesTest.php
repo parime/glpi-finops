@@ -126,6 +126,37 @@ final class AccessibilityTemplatesTest extends TestCase
         self::assertStringContainsString('min-height: 24px', $css);
     }
 
+    /** Une suppression ou un retrait demande toujours confirmation : sur le bouton ou sur son formulaire. */
+    public function testDeletionsAskForConfirmation(): void
+    {
+        $attributes = '(?:\{%.*?%\}|\{\{.*?\}\}|"[^"]*"|\'[^\']*\'|[^>"\'])*?';
+        $verbs = 'purge|delete|remove|unlink|detach|clear|reset|erase';
+        $silent = [];
+        $found = 0;
+        foreach (self::screens() as $path => $source) {
+            preg_match_all('#<button\b' . $attributes . '>#s', $source, $buttons, PREG_OFFSET_CAPTURE);
+            foreach ($buttons[0] as [$button, $offset]) {
+                if (preg_match('/\bname="[^"]*(?:' . $verbs . ')/', $button) !== 1) {
+                    continue;
+                }
+                $found++;
+                $before = substr($source, 0, $offset);
+                $start = strrpos($before, '<form');
+                $form = '';
+                if ($start !== false && strpos($before, '</form>', $start) === false) {
+                    preg_match('#<form\b' . $attributes . '>#s', $source, $match, 0, $start);
+                    $form = $match[0] ?? '';
+                }
+                if (!str_contains($button . $form, 'return confirm(')) {
+                    $silent[] = basename($path) . ' : ' . $button;
+                }
+            }
+        }
+
+        self::assertGreaterThan(30, $found);
+        self::assertSame([], $silent);
+    }
+
     private static function read(string $path): string
     {
         return (string) file_get_contents(self::ROOT . '/' . $path);

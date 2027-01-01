@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 17:51+0000\n"
+"POT-Creation-Date: 2026-12-31 21:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,12 +26,12 @@ msgstr ""
 msgid "Choose the month to reopen."
 msgstr ""
 
-#: front/accountingexport.php:56
+#: front/accountingexport.php:57
 #, php-format
 msgid "Month %s reopened: its costs can be imported or deleted again."
 msgstr ""
 
-#: front/accountingexport.php:57
+#: front/accountingexport.php:60
 #, php-format
 msgid "Month %s is not closed in your entities."
 msgstr ""
@@ -1192,7 +1192,7 @@ msgid "Total"
 msgstr ""
 
 #: src/Allocation.php:263 src/ApplianceCost.php:60 src/CostViewReport.php:151
-#: src/DashboardCards.php:312 src/NotificationTargetBusinessMetric.php:89
+#: src/DashboardCards.php:316 src/NotificationTargetBusinessMetric.php:89
 #: src/NotificationTargetCostView.php:163 templates/_unitcost_table.html.twig
 #: templates/allocation.html.twig templates/carbon.html.twig
 #: templates/containercosts.html.twig templates/costviews.html.twig
@@ -1730,7 +1730,7 @@ msgstr ""
 msgid "Without a visible application"
 msgstr ""
 
-#: src/Carbon/CarbonReport.php:445 src/DashboardCards.php:524
+#: src/Carbon/CarbonReport.php:445 src/DashboardCards.php:528
 #: templates/carbon.html.twig templates/forecast.html.twig
 msgid "Not specified"
 msgstr ""
@@ -2347,7 +2347,7 @@ msgstr ""
 msgid "No cost imported yet"
 msgstr ""
 
-#: src/DashboardCards.php:148 src/DashboardCards.php:269
+#: src/DashboardCards.php:148 src/DashboardCards.php:270
 #, php-format
 msgid "Cost of %1$s (%2$s)"
 msgstr ""
@@ -2371,40 +2371,40 @@ msgstr ""
 msgid "Sudden cost increases in the last %d days"
 msgstr ""
 
-#: src/DashboardCards.php:278
+#: src/DashboardCards.php:282
 #, php-format
 msgid "Projected end of %1$s (%2$s), range %3$s to %4$s"
 msgstr ""
 
-#: src/DashboardCards.php:313 templates/forecast.html.twig
+#: src/DashboardCards.php:317 templates/forecast.html.twig
 msgid "Forecast"
 msgstr ""
 
-#: src/DashboardCards.php:348
+#: src/DashboardCards.php:352
 #, php-format
 msgid "%1$s: %2$s per %3$s, %4$s (%5$s / %6$s)"
 msgstr ""
 
-#: src/DashboardCards.php:361
+#: src/DashboardCards.php:365
 #, php-format
 msgid "%1$s (%2$d not computable)"
 msgstr ""
 
-#: src/DashboardCards.php:396
+#: src/DashboardCards.php:400
 msgid "Threshold reached or projection above budget"
 msgstr ""
 
-#: src/DashboardCards.php:434
+#: src/DashboardCards.php:438
 #, php-format
 msgid "Identified per month (%s)"
 msgstr ""
 
-#: src/DashboardCards.php:439
+#: src/DashboardCards.php:443
 #, php-format
 msgid "Achieved per month (%s)"
 msgstr ""
 
-#: src/DashboardCards.php:485
+#: src/DashboardCards.php:489
 msgid "Cost sources whose last reading failed"
 msgstr ""
 
@@ -6313,6 +6313,10 @@ msgid "Delete the factor set %s"
 msgstr ""
 
 #: templates/_config_carbon.html.twig
+msgid "Delete this set of emission factors?"
+msgstr ""
+
+#: templates/_config_carbon.html.twig
 msgid "Example with fictitious values."
 msgstr ""
 
@@ -6525,6 +6529,10 @@ msgstr ""
 
 #: templates/_config_support.html.twig
 msgid "Default hourly rate"
+msgstr ""
+
+#: templates/_config_support.html.twig templates/_timecredit_rates.html.twig
+msgid "Delete this hourly rate?"
 msgstr ""
 
 #: templates/_config_support.html.twig
@@ -8270,6 +8278,10 @@ msgid "Customer (entity)"
 msgstr ""
 
 #: templates/_support_fees.html.twig
+msgid "Delete this fee?"
+msgstr ""
+
+#: templates/_support_fees.html.twig
 msgid "Flat fees of the month"
 msgstr ""
 
@@ -8662,6 +8674,10 @@ msgstr ""
 msgid ""
 "Delete this platform, its prices and its inventory? The costs already read "
 "are kept."
+msgstr ""
+
+#: templates/_virt_platforms.html.twig
+msgid "Delete this price? The general price applies again."
 msgstr ""
 
 #: templates/_virt_platforms.html.twig templates/estimate_tab.html.twig
@@ -10730,6 +10746,10 @@ msgid "Remove this recipient"
 msgstr ""
 
 #: templates/costviews.html.twig
+msgid "Remove this recipient?"
+msgstr ""
+
+#: templates/costviews.html.twig
 msgid "Send by email"
 msgstr ""
 
@@ -10913,6 +10933,10 @@ msgstr ""
 
 #: templates/dependency.html.twig
 msgid "Remove this link"
+msgstr ""
+
+#: templates/dependency.html.twig
+msgid "Remove this link? The supplier is kept."
 msgstr ""
 
 #: templates/dependency.html.twig
@@ -11149,6 +11173,10 @@ msgstr ""
 
 #: templates/estimate_tab.html.twig templates/purchase_order.html.twig
 msgid "Remove the line"
+msgstr ""
+
+#: templates/estimate_tab.html.twig templates/purchase_order.html.twig
+msgid "Remove this line?"
 msgstr ""
 
 #: templates/estimate_tab.html.twig
@@ -13092,6 +13120,10 @@ msgid "Remove the link"
 msgstr ""
 
 #: templates/resources.html.twig
+msgid "Remove the link with this asset? The costs are kept."
+msgstr ""
+
+#: templates/resources.html.twig
 msgid "Resources appear here when a cost file names them (resource column)."
 msgstr ""
 
@@ -13853,6 +13885,10 @@ msgstr ""
 
 #: templates/unitcosts.html.twig
 msgid "Delete this value"
+msgstr ""
+
+#: templates/unitcosts.html.twig
+msgid "Delete this value?"
 msgstr ""
 
 #: templates/unitcosts.html.twig
